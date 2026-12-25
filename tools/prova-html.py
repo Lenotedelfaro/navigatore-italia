@@ -1,0 +1,32 @@
+"""Prova il file HTML unico con i servizi veri: ricerca, percorsi, guida, satellite."""
+import sys
+from playwright.sync_api import sync_playwright
+f, d = sys.argv[1:3]
+log = open(d + '/esito.txt', 'w')
+def dici(*a): print(*a); print(*a, file=log, flush=True)
+def passo(pg, nome, fn):
+    try: fn(); dici('OK  ', nome)
+    except Exception as e: dici('NO  ', nome, str(e).split('\n')[0][:250])
+    pg.wait_for_timeout(9000); pg.screenshot(path=f'{d}/{nome}.png')
+with sync_playwright() as p:
+    b = p.chromium.launch(args=['--use-angle=swiftshader', '--use-gl=angle', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
+    for nome, dim in (('pc', (1200, 760)), ('telefono', (390, 800))):
+        c = b.new_context(viewport={'width': dim[0], 'height': dim[1]}, locale='it-IT', geolocation={'latitude': 44.4949, 'longitude': 11.3426}, permissions=['geolocation'])
+        pg = c.new_page()
+        pg.on('pageerror', lambda e: dici('ERR ', str(e)[:300]))
+        pg.on('response', lambda r: dici('HTTP', r.status, r.url[:140]) if r.status >= 400 else None)
+        pg.on('requestfailed', lambda r: dici('RETE', r.failure, r.url[:140]) if 'ABORTED' not in (r.failure or '') else None)
+        def apri(): pg.goto('file://' + f); pg.wait_for_function('window.NAV', timeout=90000)
+        def cerca():
+            pg.fill('#q', 'Piazza Maggiore Bologna'); pg.wait_for_selector('#esiti > *', timeout=20000); pg.wait_for_timeout(1500); dici('     esiti:', pg.inner_text('#esiti').replace('\n', ' | ')[:300])
+        def firenze():
+            pg.fill('#q', 'Piazzale Michelangelo Firenze'); pg.wait_for_timeout(4000); dici('     esiti:', pg.inner_text('#esiti').replace('\n', ' | ')[:300]); pg.locator('#esiti > *').first.click()
+            pg.wait_for_selector('.via', timeout=40000); dici('     percorsi:', pg.inner_text('#itinerari').replace('\n', ' | ')[:500])
+        def caselli():
+            pg.get_by_role('button', name='Evita caselli').click(); pg.wait_for_timeout(1000); pg.wait_for_selector('.via', timeout=40000); pg.wait_for_timeout(3000); dici('     percorsi:', pg.inner_text('#itinerari').replace('\n', ' | ')[:500])
+        def guida(): pg.get_by_role('button', name='Prova').click(); pg.wait_for_selector('#cartello', state='visible', timeout=10000); pg.wait_for_timeout(6000); dici('     cartello:', pg.inner_text('#cartello').replace('\n', ' | '))
+        passo(pg, nome + '-1-casa', apri); passo(pg, nome + '-2-cerca', cerca); passo(pg, nome + '-3-firenze', firenze)
+        passo(pg, nome + '-4-senza-caselli', caselli); passo(pg, nome + '-5-guida', guida)
+        if nome == 'pc': passo(pg, 'pc-6-satellite', lambda: pg.evaluate("NAV.cambiaStile('satellite')"))
+        c.close()
+    b.close()
