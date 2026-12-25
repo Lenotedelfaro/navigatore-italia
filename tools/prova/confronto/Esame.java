@@ -14,7 +14,7 @@ public class Esame {
   /** Tipo di tratto: strada, limite, abitato, traffico stimato. */
   static String classe(String w) {
     if (w == null) return "?"; String t = " " + w + " ", h = tag(t, "highway"); if (!tag(t, "route").isEmpty() && h.isEmpty()) return "traghetto"; String m = tag(t, "maxspeed"); if (m.isEmpty()) m = tag(t, tag(t, "reversedirection").equals("yes") ? "maxspeed:backward" : "maxspeed:forward"); if (m.isEmpty()) m = "0";
-    if (!tag(t, "junction").isEmpty()) h += "+rot"; return h + "/" + m + "/" + (tag(t, "estimated_town_class").isEmpty() ? "0" : tag(t, "estimated_town_class")) + "/" + (tag(t, "estimated_traffic_class").isEmpty() ? "0" : tag(t, "estimated_traffic_class"));
+    if (!tag(t, "junction").isEmpty()) h += "+rot"; return h + "/" + m + "/" + (tag(t, "lit").equals("yes") ? "l" : "") + (tag(t, "sidewalk").matches("both|left|right|yes|separate") ? "s" : "") + (t.contains("rban") ? "u" : "") + (t.contains("rural") ? "r" : "") + "/" + (tag(t, "lanes").isEmpty() ? "0" : tag(t, "lanes")) + (tag(t, "oneway").equals("yes") ? "o" : "");
   }
   static RouteRequest q(String[] x) { String[] p = x[2].split(","); RouteRequest q = new RouteRequest(); q.fromLat = Double.parseDouble(p[0]); q.fromLon = Double.parseDouble(p[1]); q.toLat = Double.parseDouble(p[2]); q.toLon = Double.parseDouble(p[3]); return q; }
   static void pezzi(String id, PercorsoOffline po, Route r) throws Exception {

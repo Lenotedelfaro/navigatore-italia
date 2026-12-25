@@ -1,4 +1,4 @@
-giro=3
-modo=pezzi ore
+giro=5
+modo=pezzi
 quanti=300
-tetto=600
+tetto=300
