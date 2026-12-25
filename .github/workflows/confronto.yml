@@ -19,7 +19,10 @@ jobs:
         run: |
           mkdir -p strade classi
           for n in E5_N35 E5_N40 E5_N45 E10_N35 E10_N40 E10_N45 E15_N35 E15_N40; do [ -s strade/$n.rd5 ] || curl -fsSL --retry 5 --retry-all-errors -o strade/$n.rd5 https://brouter.de/brouter/segments4/$n.rd5; done
-          CHIAVE=$(curl -fsS --retry 3 -A NavigatoreItalia/1.0 -H 'Content-Type: application/json' -d '{"azione":"base"}' https://www.lenotedelfaro.it/app/nav/api.php | python3 -c "import json,sys;print(json.load(sys.stdin)['tomtom'])")
+          for t in 1 2 3 4 5; do
+            curl -sS -o r.json -w 'sito: %{http_code} %{content_type}\n' -A NavigatoreItalia/1.0 -H 'Content-Type: application/json' -d '{"azione":"base"}' https://www.lenotedelfaro.it/app/nav/api.php || true
+            CHIAVE=$(python3 -c "import json;print(json.load(open('r.json'))['tomtom'])" 2>/dev/null) && [ -n "$CHIAVE" ] && break; sleep 40
+          done; rm -f r.json
           [ -n "$CHIAVE" ] || { echo '::error::chiave non disponibile'; exit 1; }
           echo "::add-mask::$CHIAVE"; export CHIAVE
           QUANTI=$(sed -n 's/^quanti=//p' tools/prova/confronto/giro.txt); export TETTO=$(sed -n 's/^tetto=//p' tools/prova/confronto/giro.txt)
