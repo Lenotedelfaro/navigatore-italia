@@ -237,7 +237,7 @@ async function inviaKm() { if (!gente.iscritto() || !gente.stato.io?.gara) retur
 diario.pronto().catch(() => {}); mostraVolto(); $('#b-profilo').onclick = paginaProfilo;
 if (location.protocol === 'https:' || window.SITO) gente.sito('base').then((b) => {
   const mia = +(document.querySelector('meta[name=versione]')?.content ?? 0), v = new URLSearchParams(location.search); // il browser può tenere una copia vecchia della pagina
-  if (mia && b.pagina > mia && !guida) { if (v.get('v') !== String(b.pagina)) { v.set('v', b.pagina); location.replace(location.pathname + '?' + v); return; } avviso('C’è una versione nuova: chiudi questa scheda e riaprila.'); }
+  if (mia && b.pagina > mia && !guida) { if (v.get('v') !== String(b.pagina)) { v.set('v', b.pagina); if (invito) v.set('amico', invito); location.replace(location.pathname + '?' + v); return; } avviso('C’è una versione nuova: chiudi questa scheda e riaprila.'); }
   if (b.tomtom !== undefined && b.tomtom !== S.chiaveSito) { S.chiaveSito = b.tomtom; scrivi('chiaveSito', b.tomtom); cambiaStile(); } }).catch(() => {});
 addEventListener('offline', () => avviso(offline ? 'Senza rete: uso la mappa salvata. Per i percorsi serve l’app Android.' : 'Senza rete: i percorsi si calcolano di nuovo quando torna.')); addEventListener('online', () => avviso('Rete tornata'));
 
