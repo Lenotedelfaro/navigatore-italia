@@ -71,7 +71,17 @@ body:has(#itinerari:not([hidden])) #vicini,body:has(#esiti:not([hidden])) #vicin
 a.link{display:block}.google{width:100%}
 dialog .tre button{font-size:14px}
 .testa h2{flex:1}
-#b-amici{position:relative}#b-amici[data-n]:not([data-n=""])::after{content:attr(data-n);position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;border-radius:11px;background:#c2189b;color:#fff;font-size:13px;font-weight:800;line-height:24px}
+#b-menu[data-n]:not([data-n=""])::after{content:"";position:absolute;top:11px;right:9px;width:12px;height:12px;border-radius:6px;background:#c2189b}
 .in-guida #b-amici,.in-guida #b-garage,.in-guida #b-altro{display:none}
 .amico{padding:12px 14px;margin-top:8px;border-radius:14px;background:var(--cam)}.amico b{display:block;font-size:17px}.amico small{display:block;font-size:14px;color:var(--mut)}.amico.nuovo{border:2.5px solid var(--pri)}
 .azioni{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.mini{height:44px;border:2px solid var(--mut);border-radius:12px;background:none;color:var(--ink);font-weight:700;font-size:14px;padding:3px 14px 0}.mini.pieno{background:var(--pri);border-color:var(--pri);color:var(--sup)}
+
+.cerca{position:relative}#b-menu{position:absolute;left:0;top:0;width:54px;height:56px;border:0;background:none;display:grid;place-items:center;z-index:1}.cerca input{padding-left:58px!important}
+#lato #b-intero{display:none}.in-guida #lato #b-intero,.con-percorso #lato #b-intero{display:grid}
+.voci{display:grid;gap:8px}.voce{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:17px}.voce span{flex:1}.voce i{width:14px;height:14px;border-radius:4px}.voce small{display:block;font-size:14px;color:var(--mut)}.voce strong{width:26px;font-size:19px}
+.grosso{font-size:44px;font-weight:800;line-height:1.1;margin:16px 0 0}.barra{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:0 0 8px;background:var(--cam)}
+.posto{padding:7px 0}.posto div{display:flex;justify-content:space-between;gap:10px}.posto span{color:var(--mut);font-size:15px;white-space:nowrap}.posto i{display:block;height:7px;border-radius:4px;background:var(--pri);margin-top:3px}
+.amico em{font-style:normal;font-size:14px;color:var(--ok);margin-left:8px}
+#volte{position:absolute;left:0;right:0;bottom:96px;margin:0 auto;width:min(400px,calc(100% - 24px));box-shadow:0 3px 12px #0c1e3c40;background:var(--su)}#volte button{font-size:14px}
+@media(min-width:801px){#volte{left:12px;right:auto}}
+#guida:has(#volte:not([hidden])) #velocita{bottom:166px}

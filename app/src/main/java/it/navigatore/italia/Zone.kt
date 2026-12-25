@@ -40,7 +40,9 @@ class Zone(private val c: Context) {
     /** Cambia quando la mappa va ricaricata. */
     var versione by mutableStateOf(0); private set
 
-    private val base = "https://github.com/${BuildConfig.DEPOSITO}/releases/download/mappe/"
+    /** Le mappe stanno in un deposito pubblico a parte; quello vecchio resta come riserva. */
+    private val sedi = listOf("https://github.com/Lenotedelfaro/navigatore-mappe/releases/download/mappe/", "https://github.com/${BuildConfig.DEPOSITO}/releases/download/mappe/")
+    private var base = sedi[c.getSharedPreferences("date_mappe", Context.MODE_PRIVATE).getInt("sede", 1)]
     private fun nomi(z: Zona) = listOf("${z.id}.pmtiles", "${z.id}.db") + z.strade.map { "$it.rd5" }
     private fun url(n: String) = if (n.endsWith(".rd5")) "https://brouter.de/brouter/segments4/$n" else base + n
     private fun pronto(n: String) = File(cartella, n).length() > 0
@@ -51,11 +53,11 @@ class Zone(private val c: Context) {
     /** Chiamata lenta: legge dalla rete le dimensioni delle mappe. */
     fun aggiornaCatalogo() {
         try {
-            val j = JSONObject(Http.get(base + "indice.json", 12000)); val o = j.getJSONObject("file"); dataCatalogo = j.optString("data")
+            val j = JSONObject(try { Http.get(sedi[0] + "indice.json", 12000).also { base = sedi[0]; date.edit().putInt("sede", 0).apply() } } catch (e: IOException) { Http.get(sedi[1] + "indice.json", 12000).also { base = sedi[1]; date.edit().putInt("sede", 1).apply() } }); val o = j.getJSONObject("file"); dataCatalogo = j.optString("data")
             catalogo = o.keys().asSequence().associateWith { o.getLong(it) }
             messaggio = ""
         } catch (e: IOException) {
-            messaggio = if (e.message?.contains("404") == true) "Le mappe non sono ancora state pubblicate su GitHub, oppure il repository è privato. Puoi importarle da file." else "Collegati a internet per scaricare le mappe."
+            messaggio = if (e.message?.contains("404") == true) "Le mappe non sono disponibili in questo momento. Riprova più tardi oppure importale da file." else "Collegati a internet per scaricare le mappe."
         } catch (e: Exception) { messaggio = "Elenco delle mappe non leggibile." }
     }
 

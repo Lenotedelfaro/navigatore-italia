@@ -27,6 +27,7 @@ class MainActivity : ComponentActivity() {
         if (prova) {
             intent.getStringExtra("amici")?.let { k -> getSharedPreferences("amici", MODE_PRIVATE).edit().putString("chiave", k).commit() }
             intent.getStringExtra("sito")?.let { m.aggiornamenti.sito = it }
+            if (intent.getBooleanExtra("diario", false)) m.diario.esempio()
         }
         enableEdgeToEdge()
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)

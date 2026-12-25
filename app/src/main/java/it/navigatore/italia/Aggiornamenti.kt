@@ -51,13 +51,15 @@ class Aggiornamenti(private val c: Context) {
     var stato by mutableStateOf(""); private set
     var novita by mutableStateOf(p.getString("novita", "")!!); private set
     var pronta by mutableStateOf(if (p.getInt("codice", 0) > BuildConfig.VERSION_CODE && apk.exists()) p.getString("nome", "")!! else ""); private set
+    /** Versione vista sul sito ma non ancora scaricata, per non consumare dati. */
+    var disponibile by mutableStateOf(""); private set
     /** Aumenta quando cambiano stili o modelli. */
     var contenuti by mutableStateOf(0); private set
     var lavora by mutableStateOf(false); private set
 
     init { if (pronta.isEmpty()) apk.delete() }
 
-    fun daControllare() = System.currentTimeMillis() - p.getLong("quando", 0) > 6 * 3600_000L
+    fun daControllare() = System.currentTimeMillis() - p.getLong("quando", 0) > 10 * 60_000L
 
     @Suppress("DEPRECATION")
     private fun chiave(): PublicKey {
@@ -91,7 +93,7 @@ class Aggiornamenti(private val c: Context) {
                 val voglioApp = codice > BuildConfig.VERSION_CODE && abi != null && !(apk.exists() && p.getInt("codice", 0) == codice)
                 val voglioContenuti = conten > maxOf(BuildConfig.VERSION_CODE, Risorse.versione(c)) && codice <= BuildConfig.VERSION_CODE
                 if (!voglioApp && !voglioContenuti) { stato = if (pronta.isNotEmpty()) "" else "Hai già la versione più recente."; return@leggi }
-                if (!scarica && !sempre) { stato = "C'è un aggiornamento: ${o.getString("nome")}"; return@leggi }
+                if (!scarica && !sempre) { disponibile = o.getString("nome"); novita = o.optString("novita"); stato = "C'è un aggiornamento: $disponibile"; return@leggi }
                 var e: ZipEntry? = z.nextEntry
                 while (e != null) {
                     val n = e.name
@@ -99,7 +101,7 @@ class Aggiornamenti(private val c: Context) {
                     if (voglioApp && n == "app-$abi.apk") {
                         val t = File(c.filesDir, "nuova.parte"); copia(z, t, file.getJSONObject(n), "versione ${o.getString("nome")}")
                         if (!t.renameTo(apk)) throw IOException("Spazio insufficiente sul telefono.")
-                        novita = o.optString("novita"); pronta = o.getString("nome"); p.edit().putInt("codice", codice).putString("nome", pronta).putString("novita", novita).apply(); stato = ""; return@leggi
+                        novita = o.optString("novita"); pronta = o.getString("nome"); disponibile = ""; p.edit().putInt("codice", codice).putString("nome", pronta).putString("novita", novita).apply(); stato = ""; return@leggi
                     }
                     e = z.nextEntry
                 }
@@ -148,8 +150,7 @@ class Aggiornamenti(private val c: Context) {
 class Riapri : BroadcastReceiver() {
     override fun onReceive(c: Context, i: Intent) {
         if (i.action != Intent.ACTION_MY_PACKAGE_REPLACED) return
-        val nm = c.getSystemService(android.app.NotificationManager::class.java); nm.createNotificationChannel(android.app.NotificationChannel("app", "Aggiornamenti", android.app.NotificationManager.IMPORTANCE_DEFAULT))
-        try { nm.notify(2, android.app.Notification.Builder(c, "app").setSmallIcon(R.drawable.notifica).setContentTitle("Navigatore aggiornato alla ${BuildConfig.VERSION_NAME}").setContentText("Tocca per riaprirlo").setAutoCancel(true).setColor(0xFF0B4EA2.toInt()).setContentIntent(PendingIntent.getActivity(c, 2, Intent(c, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)).build()) } catch (e: Exception) { /* notifiche disattivate */ }
+        Periodico.avvisa(c, "Navigatore aggiornato alla ${BuildConfig.VERSION_NAME}", "Tocca per riaprirlo")
     }
 }
 

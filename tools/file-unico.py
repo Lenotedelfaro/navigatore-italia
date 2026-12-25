@@ -4,7 +4,7 @@ R = pathlib.Path(__file__).parent.parent; W = R / 'web'; A = R / 'app/src/main/a
 esb = sys.argv[1]; out = pathlib.Path(sys.argv[2])
 js = subprocess.run([esb, str(W / 'app.js'), '--bundle', '--format=esm', '--minify', '--charset=utf8', f'--alias:three={W}/lib/three.js', f'--alias:three/addons/loaders/GLTFLoader.js={W}/lib/three/loaders/GLTFLoader.js'], capture_output=True, text=True, check=True).stdout
 b64 = lambda b: base64.b64encode(b).decode()
-dati = {str(f.relative_to(A)): b64(gzip.compress(f.read_bytes(), 9)) for d in ('stili', 'glyphs', 'sprite', 'modelli') for f in sorted((A / d).rglob('*')) if f.is_file()}
+dati = {str(f.relative_to(A)): b64(gzip.compress(f.read_bytes(), 9)) for d in ('stili', 'glyphs', 'sprite', 'modelli', 'comuni') for f in sorted((A / d).rglob('*')) if f.is_file()}
 css = (W / 'stile.css').read_text()
 css = re.sub(r'url\(assets/font/([\w.]+)\)', lambda m: 'url(data:font/ttf;base64,' + b64((R / 'app/src/main/res/font' / m[1]).read_bytes()) + ')', css)
 sicuro = lambda s: s.replace('</script', '<\\/script').replace('<!--', '<\\!--')

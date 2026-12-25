@@ -24,15 +24,15 @@ val PIEDI = Veicolo("piedi", "A piedi", "Camminatore con zaino", 1.1f)
 val MIO = Veicolo("mio", "Il mio modello 3D", "File GLB importato", 4.2f)
 
 /** Un luogo salvato: preferito, casa, lavoro o destinazione recente. Stesso formato della versione HTML. */
-data class Voce(val n: String, val d: String, val a: Double, val o: Double, val t: String, val m: Long, val x: Boolean = false) {
+data class Voce(val n: String, val d: String, val a: Double, val o: Double, val t: String, val m: Long, val x: Boolean = false, val c: Int = 1) {
     val chiave get() = if (t == "casa" || t == "lavoro") t else java.lang.String.format(java.util.Locale.ROOT, "%s:%.4f,%.4f", t, a, o)
     fun luogo() = when (t) { "casa" -> Luogo("Casa", listOf(n, d).filter { it.isNotEmpty() }.joinToString(", "), a, o, t); "lavoro" -> Luogo("Lavoro", listOf(n, d).filter { it.isNotEmpty() }.joinToString(", "), a, o, t); else -> Luogo(n, d, a, o, t) }
     companion object {
-        fun elenco(j: JSONArray?): List<Voce> = if (j == null) emptyList() else (0 until j.length()).mapNotNull { i -> j.optJSONObject(i)?.let { v -> val a = v.optDouble("a"); val o = v.optDouble("o"); if (a.isNaN() || o.isNaN()) null else Voce(v.optString("n"), v.optString("d"), a, o, v.optString("t", "recente"), v.optLong("m"), v.optBoolean("x")) } }
-        fun scrivi(l: List<Voce>) = JSONArray().apply { l.forEach { v -> put(JSONObject().put("n", v.n).put("d", v.d).put("a", v.a).put("o", v.o).put("t", v.t).put("m", v.m).apply { if (v.x) put("x", true) }) } }
+        fun elenco(j: JSONArray?): List<Voce> = if (j == null) emptyList() else (0 until j.length()).mapNotNull { i -> j.optJSONObject(i)?.let { v -> val a = v.optDouble("a"); val o = v.optDouble("o"); if (a.isNaN() || o.isNaN()) null else Voce(v.optString("n"), v.optString("d"), a, o, v.optString("t", "recente"), v.optLong("m"), v.optBoolean("x"), v.optInt("c", 1)) } }
+        fun scrivi(l: List<Voce>) = JSONArray().apply { l.forEach { v -> put(JSONObject().put("n", v.n).put("d", v.d).put("a", v.a).put("o", v.o).put("t", v.t).put("m", v.m).put("c", v.c).apply { if (v.x) put("x", true) }) } }
         /** Vince sempre la modifica più recente; le cancellazioni si ricordano per 90 giorni. */
         fun unisci(l: List<Voce>): List<Voce> {
-            val m = HashMap<String, Voce>(); for (v in l) { val p = m[v.chiave]; if (p == null || v.m > p.m) m[v.chiave] = v }
+            val m = HashMap<String, Voce>(); for (v in l) { val p = m[v.chiave]; if (p == null) m[v.chiave] = v else m[v.chiave] = (if (v.m > p.m) v else p).let { k -> if (k.x) k else k.copy(c = maxOf(v.c, p.c)) } }
             val vecchio = System.currentTimeMillis() - 90L * 86_400_000; var r = 0
             return m.values.filter { !it.x || it.m > vecchio }.sortedByDescending { it.m }.filter { it.t != "recente" || it.x || ++r <= 40 }
         }
@@ -61,6 +61,10 @@ class Memoria(c: Context) {
     private var _rete by mutableStateOf(p.getString("rete", "wifi")!!)
     /** Scaricamenti automatici: wifi, sempre oppure mai. */
     var rete: String get() = _rete; set(v) { _rete = v; put("rete", v) }
+    private var _base by mutableStateOf(p.getString("chiaveSito", "")!!)
+    /** Chiave del traffico messa a disposizione dal sito, se la persona non ne ha una sua. */
+    var chiaveSito: String get() = _base; set(v) { _base = v; put("chiaveSito", v) }
+    val traffico: String get() = if (attiva("traffico")) chiave.ifEmpty { chiaveSito } else ""
     private var _conto by mutableStateOf(p.getString("conto", "")!!)
     var conto: String get() = _conto; set(v) { _conto = v; put("conto", v) }
     private var _modo by mutableStateOf(p.getString("modo", "auto")!!)
@@ -78,7 +82,7 @@ class Memoria(c: Context) {
     var giro: Int get() = _giro; set(v) { _giro = v % 4; put("giro", v % 4) }
 
     private var _opz by mutableStateOf(p.getString("opzioni", """{"ztl":true,"limiti":true,"meteo":true,"velox":true,"voce":true}""")!!)
-    fun attiva(k: String): Boolean = JSONObject(_opz).optBoolean(k, k.startsWith("utile-"))
+    fun attiva(k: String): Boolean = JSONObject(_opz).optBoolean(k, k.startsWith("utile-") || k == "traffico")
     fun imposta(k: String, v: Boolean) { _opz = JSONObject(_opz).put(k, v).toString(); put("opzioni", _opz) }
     private var _sterrate by mutableStateOf(p.getInt("sterrate", 0))
     var sterrate: Int get() = _sterrate; set(v) { _sterrate = v; put("sterrate", v) }
@@ -90,9 +94,11 @@ class Memoria(c: Context) {
     var luoghi: List<Voce> get() = _luoghi; set(v) { _luoghi = Voce.unisci(v); put("luoghi", Voce.scrivi(_luoghi)) }
     val preferiti: List<Voce> get() = _luoghi.filter { !it.x && it.t != "recente" }.sortedBy { listOf("casa", "lavoro").indexOf(it.t).let { k -> if (k < 0) 2 else k } }
     val recenti: List<Voce> get() = _luoghi.filter { !it.x && it.t == "recente" }.take(12)
-    fun salva(l: Luogo, tipo: String) { luoghi = _luoghi + Voce(l.nome, l.dove, l.lat, l.lon, tipo, System.currentTimeMillis()) }
+    /** Le destinazioni in cui si è andati almeno tre volte. */
+    val ricorrenti: List<Voce> get() = _luoghi.filter { !it.x && it.c >= 3 && (it.t == "recente" || it.t == "casa" || it.t == "lavoro") }.sortedByDescending { it.c }.take(12)
+    fun salva(l: Luogo, tipo: String) { val v = Voce(l.nome, l.dove, l.lat, l.lon, tipo, System.currentTimeMillis()); luoghi = _luoghi + v.copy(c = 1 + (_luoghi.find { it.chiave == v.chiave && !it.x }?.c ?: 0)) }
     fun togli(v: Voce) { luoghi = _luoghi + v.copy(m = System.currentTimeMillis(), x = true) }
-    fun ricorda(l: Luogo) { if (l.tipo != "casa" && l.tipo != "lavoro") salva(l, "recente") }
+    fun ricorda(l: Luogo) { if (l.tipo == "casa" || l.tipo == "lavoro") _luoghi.find { it.t == l.tipo && !it.x }?.let { v -> luoghi = _luoghi + v.copy(c = v.c + 1, m = System.currentTimeMillis()) } else salva(l, "recente") }
     private var _sosta by mutableStateOf(p.getString("sosta", "")!!)
     var sosta: Luogo? get() = if (_sosta.isEmpty()) null else leggi(JSONObject(_sosta)); set(v) { _sosta = v?.let { scrivi(it).toString() } ?: ""; put("sosta", _sosta) }
 

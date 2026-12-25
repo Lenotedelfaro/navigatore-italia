@@ -129,7 +129,7 @@ export function sole(p, quando = new Date()) {
 export const chiaveVoce = (v) => v.t === 'casa' || v.t === 'lavoro' ? v.t : v.t + ':' + v.a.toFixed(4) + ',' + v.o.toFixed(4);
 export function unisci(...liste) {
   const m = new Map(), vecchio = Date.now() - 90 * 864e5;
-  for (const v of liste.flat()) { if (!v || !Number.isFinite(v.a) || !Number.isFinite(v.o)) continue; const k = chiaveVoce(v), p = m.get(k); if (!p || v.m > p.m) m.set(k, v); }
+  for (const v of liste.flat()) { if (!v || !Number.isFinite(v.a) || !Number.isFinite(v.o)) continue; const k = chiaveVoce(v), p = m.get(k); if (!p) { m.set(k, v); continue; } const w = v.m > p.m ? v : p; m.set(k, w.x ? w : { ...w, c: Math.max(v.c ?? 1, p.c ?? 1) }); }
   const tutte = [...m.values()].filter((v) => !v.x || v.m > vecchio).sort((a, b) => b.m - a.m); let r = 0;
   return tutte.filter((v) => v.t !== 'recente' || v.x || ++r <= 40);
 }

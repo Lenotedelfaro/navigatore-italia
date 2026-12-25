@@ -8,7 +8,7 @@ public final class NavEngine {
     public Maneuver next, after;
     public double toNext;
     public int limit;
-    public boolean unpaved, arrived, offRoute;
+    public boolean unpaved, motorway, arrived, offRoute;
     /** Da pronunciare adesso, null se niente. */
     public String say;
   }
@@ -53,6 +53,7 @@ public final class NavEngine {
     s.bearing = offCount > 0 && heading >= 0 ? heading : Geo.bearing(r.lat[bi - 1], r.lon[bi - 1], r.lat[bi], r.lon[bi]);
     s.limit = r.limit[seg];
     s.unpaved = (r.flags[seg] & Route.STERRATO) != 0;
+    s.motorway = (r.flags[seg] & Route.AUTOSTRADA) != 0;
     s.remainingMeters = Math.max(0, r.meters - along);
     double segLen = r.cum[seg] - r.cum[seg - 1];
     double t = r.time[seg - 1] + (segLen <= 0 ? 0 : (r.time[seg] - r.time[seg - 1]) * (along - r.cum[seg - 1]) / segLen);

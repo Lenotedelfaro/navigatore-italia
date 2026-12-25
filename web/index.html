@@ -39,6 +39,7 @@
 
 <section id="casa" class="strato">
   <div class="cerca">
+    <button id="b-menu" aria-label="Menu"><svg viewBox="0 0 26 26"><path d="M4 7h18M4 13h18M4 19h18"/></svg></button>
     <label for="q" class="solo-voce">Dove vai?</label>
     <input id="q" type="search" placeholder="Dove vai?" autocomplete="off" enterkeyhint="search">
     <div id="esiti" role="listbox" hidden></div>
@@ -49,9 +50,9 @@
 <div id="lato">
   <button id="b-stile" aria-label="Aspetto della mappa"><svg viewBox="0 0 26 26"><path d="M13 3l10 5.500-10 5.500L3 8.500zM3 13.500L13 19l10-5.500M3 18.200l10 5.500 10-5.500"/></svg></button>
   <button id="b-3d" aria-label="Cambia punto di vista">3D</button>
-  <button id="b-garage" aria-label="Garage"><svg viewBox="0 0 26 26"><path d="M4 17v-3.500l2.500-6A2 2 0 0 1 8.400 6.200h9.200a2 2 0 0 1 1.900 1.300l2.500 6V20h-3v-2H7v2H4zM4.500 13h17M7.500 15.500h2M16.500 15.500h2"/></svg></button>
-  <button id="b-amici" aria-label="Amici"><svg viewBox="0 0 26 26"><circle cx="10" cy="9" r="4"/><path d="M3 21c0-4.500 3-6.500 7-6.500s7 2 7 6.500M17.500 5.500a4 4 0 0 1 0 7M19.500 15c2.300.8 3.500 2.800 3.500 6"/></svg></button>
-  <button id="b-altro" aria-label="Impostazioni"><svg viewBox="0 0 26 26"><path d="M4 7h10M20 7h2M4 13h3M13 13h9M4 19h11M21 19h1"/><circle cx="17" cy="7" r="2.500"/><circle cx="10" cy="13" r="2.500"/><circle cx="18" cy="19" r="2.500"/></svg></button>
+  <button id="b-piu" aria-label="Ingrandisci"><svg viewBox="0 0 26 26"><path d="M13 5v16M5 13h16"/></svg></button>
+  <button id="b-meno" aria-label="Rimpicciolisci"><svg viewBox="0 0 26 26"><path d="M5 13h16"/></svg></button>
+  <button id="b-intero" aria-label="Percorso intero"><svg viewBox="0 0 26 26"><path d="M4 9V4h5M22 9V4h-5M4 17v5h5M22 17v5h-5M8 17c3-1 2-7 5-8s4 2 5-1"/></svg></button>
   <button id="b-qui" aria-label="La mia posizione"><svg viewBox="0 0 26 26"><path d="M22 4L3.500 11.500l8 3 3 8z"/></svg></button>
 </div>
 
@@ -61,6 +62,7 @@
   <div id="cartello" aria-live="polite"></div>
   <div id="poi"></div>
   <div id="velocita"><div id="limite"></div><div id="kmh"></div></div>
+  <div id="volte" class="tre" hidden></div>
   <div id="barra">
     <button id="b-fine" aria-label="Termina la navigazione"><svg viewBox="0 0 20 20"><path d="M3 3l14 14M17 3L3 17"/></svg></button>
     <div><div id="arrivo"></div><div id="resta"></div></div>
@@ -68,6 +70,9 @@
   </div>
 </section>
 
+<button hidden id="b-garage" aria-label="Garage"><svg viewBox="0 0 26 26"><path d="M4 17v-3.500l2.500-6A2 2 0 0 1 8.400 6.200h9.200a2 2 0 0 1 1.900 1.300l2.500 6V20h-3v-2H7v2H4zM4.500 13h17M7.500 15.500h2M16.500 15.500h2"/></svg></button>
+<button hidden id="b-amici" aria-label="Amici"><svg viewBox="0 0 26 26"><circle cx="10" cy="9" r="4"/><path d="M3 21c0-4.500 3-6.500 7-6.500s7 2 7 6.500M17.500 5.500a4 4 0 0 1 0 7M19.500 15c2.300.8 3.500 2.800 3.500 6"/></svg></button>
+<button hidden id="b-altro" aria-label="Impostazioni"><svg viewBox="0 0 26 26"><path d="M4 7h10M20 7h2M4 13h3M13 13h9M4 19h11M21 19h1"/><circle cx="17" cy="7" r="2.500"/><circle cx="10" cy="13" r="2.500"/><circle cx="18" cy="19" r="2.500"/></svg></button>
 <dialog id="finestra"></dialog>
 <div id="avviso" role="status" hidden></div>
 <script src="lib/maplibre-gl.js"></script>

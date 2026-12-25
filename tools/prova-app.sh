@@ -9,7 +9,8 @@ adb shell wm size 720x1600; adb shell wm density 280
 apri() { adb shell am force-stop $A; adb shell am start -W -n $A/.MainActivity --ez prova true "$@"; }
 foto() { adb exec-out screencap -p > schermate/$1.png; }
 adb shell settings put global hide_error_dialogs 1; adb logcat -G 8M; adb logcat -c
-apri --es stile giorno --es notte mai --es fase casa; sleep 60; foto 1-casa
+apri --es stile giorno --es notte mai --es fase casa --ez diario true; sleep 60; foto 1-casa
+for g in menu statistiche simula luoghi; do apri --es stile giorno --es notte mai --es fase pagina --es pagina $g; sleep 14; foto 6-$g; done
 apri --es stile giorno --es fase itinerari; sleep 50; foto 2-itinerari
 apri --es stile giorno --es fase guida --es auto utilitaria; sleep 80; foto 3-guida
 apri --es stile realistico --es notte mai --es vista strada --es fase guida --es auto suv; sleep 150; foto 4-strada
@@ -22,6 +23,9 @@ apri --es stile giorno --es fase pagina --es pagina zone; sleep 25; foto 6-mappe
 adb reverse tcp:8099 tcp:8099; K=$(cat amico.txt); L="--es sito http://localhost:8099/ --es amici $K"
 apri --es stile giorno --es fase casa $L; sleep 45; foto 6-amici-mappa
 apri --es stile giorno --es fase pagina --es pagina amici $L; sleep 15; foto 6-amici
+adb shell input swipe 360 1300 360 500 300; sleep 3; foto 6-classifica
+# popup automatico dell'aggiornamento
+apri --es fase casa $L; sleep 45; foto 7-popup
 # aggiornamento dal sito, installato dall'app stessa
 adb shell appops set $A REQUEST_INSTALL_PACKAGES allow
 adb shell dumpsys package $A | grep versionCode > schermate/aggiornamento.txt

@@ -1,6 +1,6 @@
 <?php
 /* Navigatore Italia: utenze, amicizie e viaggi condivisi. Compatibile con PHP 7.0 e successivi, SQLite o MySQL. */
-error_reporting(0); ini_set('display_errors', '0');
+date_default_timezone_set('Europe/Rome'); error_reporting(0); ini_set('display_errors', '0');
 header('Content-Type: application/json; charset=utf-8'); header('Cache-Control: no-store'); header('X-Content-Type-Options: nosniff');
 
 class Errore extends Exception {}
@@ -24,10 +24,11 @@ function archivio($conf) {
     $f = glob("$c/archivio-*.sqlite"); $f = $f ? $f[0] : "$c/archivio-" . caso(16) . '.sqlite';
     $d = new PDO('sqlite:' . $f, null, null, $o); $d->exec('PRAGMA busy_timeout=5000'); $auto = 'INTEGER PRIMARY KEY AUTOINCREMENT'; $coda = '';
   }
-  $d->exec("CREATE TABLE IF NOT EXISTS nav_utenti(id $auto, google VARCHAR(64) NOT NULL UNIQUE, email VARCHAR(190) NOT NULL, nome VARCHAR(60) NOT NULL, codice CHAR(8) NOT NULL UNIQUE, creato INT NOT NULL, visto INT NOT NULL, bloccato INT NOT NULL DEFAULT 0)$coda");
+  $d->exec("CREATE TABLE IF NOT EXISTS nav_utenti(id $auto, google VARCHAR(64) NOT NULL UNIQUE, email VARCHAR(190) NOT NULL, nome VARCHAR(60) NOT NULL, codice CHAR(8) NOT NULL UNIQUE, creato INT NOT NULL, visto INT NOT NULL, bloccato INT NOT NULL DEFAULT 0, attivo INT NOT NULL DEFAULT 0, presenza INT NOT NULL DEFAULT 1, gara INT NOT NULL DEFAULT 0)$coda");
   $d->exec("CREATE TABLE IF NOT EXISTS nav_chiavi(impronta CHAR(64) NOT NULL PRIMARY KEY, utente INT NOT NULL, usata INT NOT NULL)$coda");
   $d->exec("CREATE TABLE IF NOT EXISTS nav_amici(a INT NOT NULL, b INT NOT NULL, stato VARCHAR(8) NOT NULL, creato INT NOT NULL, a_mostra INT NOT NULL DEFAULT 1, b_mostra INT NOT NULL DEFAULT 1, PRIMARY KEY(a,b))$coda");
   $d->exec("CREATE TABLE IF NOT EXISTS nav_viaggi(utente INT NOT NULL PRIMARY KEY, meta VARCHAR(120) NOT NULL, dati TEXT NOT NULL, posto VARCHAR(255) NOT NULL, inizio INT NOT NULL, agg INT NOT NULL)$coda");
+  $d->exec("CREATE TABLE IF NOT EXISTS nav_km(utente INT NOT NULL, disp CHAR(16) NOT NULL, mese CHAR(7) NOT NULL, m_mese INT NOT NULL, m_tot INT NOT NULL, citta INT NOT NULL, paesi INT NOT NULL, PRIMARY KEY(utente,disp))$coda");
   $d->exec("CREATE TABLE IF NOT EXISTS nav_freno(chi VARCHAR(80) NOT NULL, quando INT NOT NULL)$coda");
   return $d;
 }
@@ -61,9 +62,9 @@ function io($r) {
   if ($u['usata'] < time() - 3600) { q('UPDATE nav_chiavi SET usata=? WHERE impronta=?', [time(), $h]); q('UPDATE nav_utenti SET visto=? WHERE id=?', [time(), $u['id']]); }
   $u['impronta'] = $h; $u['id'] = (int)$u['id']; return $u;
 }
-function scheda($u) { return ['id' => (int)$u['id'], 'nome' => $u['nome'], 'email' => $u['email'], 'codice' => $u['codice']]; }
+function scheda($u) { return ['id' => (int)$u['id'], 'nome' => $u['nome'], 'email' => $u['email'], 'codice' => $u['codice'], 'presenza' => (bool)$u['presenza'], 'gara' => (bool)$u['gara']]; }
 function legame($x, $y) { return uno('SELECT * FROM nav_amici WHERE (a=? AND b=?) OR (a=? AND b=?)', [$x, $y, $y, $x]); }
-function cancella($id) { q('DELETE FROM nav_viaggi WHERE utente=?', [$id]); q('DELETE FROM nav_amici WHERE a=? OR b=?', [$id, $id]); q('DELETE FROM nav_chiavi WHERE utente=?', [$id]); q('DELETE FROM nav_utenti WHERE id=?', [$id]); }
+function cancella($id) { q('DELETE FROM nav_km WHERE utente=?', [$id]); q('DELETE FROM nav_viaggi WHERE utente=?', [$id]); q('DELETE FROM nav_amici WHERE a=? OR b=?', [$id, $id]); q('DELETE FROM nav_chiavi WHERE utente=?', [$id]); q('DELETE FROM nav_utenti WHERE id=?', [$id]); }
 function posto($r) { return json_encode(['lat' => round(numero(isset($r['lat']) ? $r['lat'] : null, -90, 90), 5), 'lon' => round(numero(isset($r['lon']) ? $r['lon'] : null, -180, 180), 5), 'dir' => round(numero(isset($r['dir']) ? $r['dir'] : 0, -360, 720)), 'secondi' => round(numero(isset($r['secondi']) ? $r['secondi'] : 0, 0, 1e6)), 'metri' => round(numero(isset($r['metri']) ? $r['metri'] : 0, 0, 1e7))]); }
 
 try {
@@ -71,7 +72,9 @@ try {
   if ($_SERVER['REQUEST_METHOD'] !== 'POST') no('Navigatore Italia: servizio attivo.', 405);
   $corpo = file_get_contents('php://input', false, null, 0, 60001); if (strlen($corpo) > 60000) no('Richiesta troppo grande.', 413);
   $r = json_decode($corpo, true); if (!is_array($r) || !isset($r['azione']) || !is_string($r['azione'])) no('Richiesta non valida.');
-  $db = archivio($conf); $ora = time(); $az = $r['azione'];
+  $ora = time(); $az = $r['azione'];
+  if ($az === 'base') esci(['tomtom' => isset($conf['tomtom']) ? (string)$conf['tomtom'] : '']); // uguale per tutti, senza accesso
+  $db = archivio($conf);
 
   if ($az === 'entra') {
     freno('ip:' . hash('sha256', (isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '') . 'nav'), 30, 3600);
@@ -88,18 +91,33 @@ try {
   $me = io($r); $id = $me['id']; $altro = isset($r['id']) ? (int)$r['id'] : 0;
   switch ($az) {
     case 'elenco':
+      if ($me['presenza'] && !empty($r['presente'])) q('UPDATE nav_utenti SET attivo=? WHERE id=?', [$ora, $id]);
       q('DELETE FROM nav_viaggi WHERE agg<?', [$ora - 3600]); $amici = []; $arrivate = []; $inviate = []; $bloccati = [];
       foreach (q('SELECT * FROM nav_amici WHERE a=? OR b=?', [$id, $id])->fetchAll() as $l) {
         $mia = (int)$l['a'] === $id; $u = uno('SELECT * FROM nav_utenti WHERE id=?', [$mia ? $l['b'] : $l['a']]); if (!$u) continue; $v = ['id' => (int)$u['id'], 'nome' => $u['nome']];
         if ($l['stato'] === 'blocco') { if ($mia) $bloccati[] = $v; continue; }
         if ($l['stato'] === 'attesa') { if ($mia) $inviate[] = $v; else $arrivate[] = $v + ['email' => $u['email']]; continue; }
-        $v['mostro'] = (bool)$l[$mia ? 'a_mostra' : 'b_mostra']; $v['viaggio'] = null;
+        $v['mostro'] = (bool)$l[$mia ? 'a_mostra' : 'b_mostra']; $v['viaggio'] = null; $v['online'] = $u['presenza'] && !$u['bloccato'] && $u['attivo'] > $ora - 120;
         if ($l[$mia ? 'b_mostra' : 'a_mostra'] && !$u['bloccato']) { $t = uno('SELECT * FROM nav_viaggi WHERE utente=? AND agg>?', [$u['id'], $ora - 900]); if ($t) $v['viaggio'] = json_decode($t['dati'], true) + ['meta' => $t['meta'], 'inizio' => (int)$t['inizio'], 'fa' => $ora - $t['agg'], 'posto' => json_decode($t['posto'], true)]; }
         $amici[] = $v;
       }
       usort($amici, function ($x, $y) { return $x['viaggio'] && !$y['viaggio'] ? -1 : ($y['viaggio'] && !$x['viaggio'] ? 1 : strcasecmp($x['nome'], $y['nome'])); });
       // chi ho invitato e non ha ancora accettato compare solo come "in attesa", senza il nome vero
       esci(['io' => scheda($me), 'amici' => $amici, 'arrivate' => $arrivate, 'inviate' => count($inviate), 'bloccati' => $bloccati, 'admin' => in_array($me['email'], array_map('strtolower', $conf['admin']), true)]);
+    case 'preferenze':
+      if (isset($r['presenza'])) q('UPDATE nav_utenti SET presenza=?, attivo=0 WHERE id=?', [empty($r['presenza']) ? 0 : 1, $id]);
+      if (isset($r['gara'])) { q('UPDATE nav_utenti SET gara=? WHERE id=?', [empty($r['gara']) ? 0 : 1, $id]); if (empty($r['gara'])) q('DELETE FROM nav_km WHERE utente=?', [$id]); }
+      esci(['ok' => true]);
+    case 'km': // solo totali, mai i luoghi: e solo di chi partecipa alla classifica
+      if (!$me['gara']) esci(['ok' => false]);
+      $dsp = preg_replace('/[^a-f0-9]/', '', isset($r['disp']) && is_string($r['disp']) ? $r['disp'] : ''); $mese = isset($r['mese']) && is_string($r['mese']) && preg_match('/^20\d\d-[01]\d$/', $r['mese']) ? $r['mese'] : date('Y-m'); if (strlen($dsp) !== 16) no('Dati non validi.');
+      q('DELETE FROM nav_km WHERE utente=? AND disp=?', [$id, $dsp]); $k = uno('SELECT COUNT(*) n FROM nav_km WHERE utente=?', [$id]); if ($k['n'] >= 8) q('DELETE FROM nav_km WHERE utente=?', [$id]);
+      q('INSERT INTO nav_km(utente,disp,mese,m_mese,m_tot,citta,paesi) VALUES(?,?,?,?,?,?,?)', [$id, $dsp, $mese, (int)numero($r['m_mese'], 0, 1e8), (int)numero($r['m_tot'], 0, 2e9), (int)numero($r['citta'], 0, 9000), (int)numero($r['paesi'], 0, 9000)]); esci(['ok' => true]);
+    case 'classifica': // io e gli amici che partecipano
+      $l = []; $ids = [$id]; foreach (q("SELECT a,b FROM nav_amici WHERE stato='amici' AND (a=? OR b=?)", [$id, $id])->fetchAll() as $a) $ids[] = (int)$a['a'] === $id ? (int)$a['b'] : (int)$a['a'];
+      foreach ($ids as $i) { $u = uno('SELECT * FROM nav_utenti WHERE id=? AND gara=1 AND bloccato=0', [$i]); if (!$u) continue; $x = ['nome' => $u['nome'], 'io' => $i === $id, 'mese' => 0, 'totale' => 0, 'citta' => 0, 'paesi' => 0];
+        foreach (q('SELECT * FROM nav_km WHERE utente=?', [$i])->fetchAll() as $k) { if ($k['mese'] === date('Y-m')) $x['mese'] += (int)$k['m_mese']; $x['totale'] += (int)$k['m_tot']; $x['citta'] = max($x['citta'], (int)$k['citta']); $x['paesi'] = max($x['paesi'], (int)$k['paesi']); } $l[] = $x; }
+      esci(['classifica' => $l, 'partecipo' => (bool)$me['gara']]);
     case 'nome':
       $n = testo(isset($r['nome']) ? $r['nome'] : '', 40); if ($n === '') no('Scrivi un nome.'); q('UPDATE nav_utenti SET nome=? WHERE id=?', [$n, $id]); esci(['ok' => true]);
     case 'invita':

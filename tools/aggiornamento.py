@@ -15,7 +15,7 @@ pezzi = {}
 if conten:
     b = io.BytesIO()
     with zipfile.ZipFile(b, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-        for d in ('stili', 'sprite', 'modelli', 'brouter'):
+        for d in ('stili', 'sprite', 'modelli', 'brouter', 'comuni'):
             for f in sorted((R / d).rglob('*')):
                 if f.is_file(): z.write(f, f.relative_to(R))
     pezzi['contenuti.zip'] = b.getvalue()
@@ -25,5 +25,5 @@ k = pkcs12.load_key_and_certificates(pathlib.Path(p12).read_bytes(), pw.encode()
 firma = k.sign(testo, ec.ECDSA(hashes.SHA256())) if isinstance(k, ec.EllipticCurvePrivateKey) else k.sign(testo, padding.PKCS1v15(), hashes.SHA256())
 with zipfile.ZipFile(out, 'w', zipfile.ZIP_STORED) as z:
     z.writestr('versione.json', testo); z.writestr('firma.txt', base64.b64encode(firma))
-    for n, v in pezzi.items(): z.writestr(n, v)
+    for n, v in pezzi.items(): z.writestr(n, v, zipfile.ZIP_DEFLATED, 9)
 print(out, round(pathlib.Path(out).stat().st_size / 1e6, 1), 'MB', list(pezzi))

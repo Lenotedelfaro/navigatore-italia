@@ -64,9 +64,10 @@ jobs:
           python tools/aggiornamento.py sito/aggiornamento.zip 900000 1.0.900000 prova.p12 provaprova "Prova di aggiornamento" x86_64=sito/nuova.apk --contenuti 900000
           sh tools/prova/sito.sh
       - name: Mappe per la prova senza rete
+        env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           mkdir -p offline && cd offline
-          for n in nord-est.pmtiles nord-est.db; do curl -fsSL --retry 5 -O https://github.com/$GITHUB_REPOSITORY/releases/download/mappe/$n || true; done
+          for n in nord-est.pmtiles nord-est.db; do curl -fsSL --retry 5 -O https://github.com/${GITHUB_REPOSITORY_OWNER}/navigatore-mappe/releases/download/mappe/$n || gh release download mappe -R $GITHUB_REPOSITORY -p $n || true; done
           curl -fsSL --retry 5 --retry-all-errors -O https://brouter.de/brouter/segments4/E10_N40.rd5 || true
           ls -la
       - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm

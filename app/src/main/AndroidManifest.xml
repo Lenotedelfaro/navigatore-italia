@@ -7,6 +7,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
     <uses-feature android:name="android.hardware.location.gps" android:required="false" />
@@ -43,6 +44,7 @@
         </activity>
         <receiver android:name=".EsitoInstallazione" android:exported="false" />
         <receiver android:name=".Riapri" android:exported="false"><intent-filter><action android:name="android.intent.action.MY_PACKAGE_REPLACED" /></intent-filter></receiver>
+        <service android:name=".Periodico" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
         <service android:name=".GuidaService" android:exported="false" android:foregroundServiceType="location" />
     </application>
 </manifest>

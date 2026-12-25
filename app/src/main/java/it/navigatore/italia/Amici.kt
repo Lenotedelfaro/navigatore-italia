@@ -18,7 +18,8 @@ class Viaggio(val meta: String, val percorso: String, val lat: Double, val lon: 
     /** Coordinate in formato GeoJSON. */
     val linea: String by lazy { Geo.decode(percorso, 1e6).joinToString(",", "[", "]") { "[${it[1]},${it[0]}]" } }
 }
-class Amico(val id: Int, val nome: String, val email: String, val mostro: Boolean, val viaggio: Viaggio?)
+class Amico(val id: Int, val nome: String, val email: String, val mostro: Boolean, val viaggio: Viaggio?, val online: Boolean = false)
+class Posto(val nome: String, val io: Boolean, val mese: Double, val totale: Double, val citta: Int, val paesi: Int)
 
 /** Utenza e amicizie, gestite dal sito: l'app chiede solo questi dati, il resto lo fa il telefono. */
 class Amici(c: Context, private val sito: () -> String) {
@@ -30,6 +31,10 @@ class Amici(c: Context, private val sito: () -> String) {
     var arrivate by mutableStateOf<List<Amico>>(emptyList()); private set
     var bloccati by mutableStateOf<List<Amico>>(emptyList()); private set
     var inviate by mutableStateOf(0); private set
+    var gara by mutableStateOf(p.getBoolean("gara", false)); private set
+    var presenza by mutableStateOf(true); private set
+    var classifica by mutableStateOf<List<Posto>>(emptyList()); private set
+    fun leggiClassifica() { val a = chiedi("classifica").getJSONArray("classifica"); classifica = (0 until a.length()).map { val o = a.getJSONObject(it); Posto(o.getString("nome"), o.optBoolean("io"), o.optDouble("mese", 0.0), o.optDouble("totale", 0.0), o.optInt("citta"), o.optInt("paesi")) } }
     private fun tieni(k: String, cod: String = codice) { chiave = k; codice = cod; p.edit().putString("chiave", k).putString("codice", cod).apply() }
 
     /** Lenta: da chiamare fuori dal filo principale. */
@@ -47,11 +52,12 @@ class Amici(c: Context, private val sito: () -> String) {
     fun entra(gettone: String) { val r = chiedi("entra", "gettone" to gettone); tieni(r.getString("chiave"), r.getJSONObject("io").getString("codice")) }
     fun aggiorna() {
         if (!iscritto) return
-        val j = chiedi("elenco"); fun <T> JSONArray.lista(f: (JSONObject) -> T) = (0 until length()).map { f(getJSONObject(it)) }
-        val f = { o: JSONObject -> val v = o.optJSONObject("viaggio"); val q = v?.optJSONObject("posto"); Amico(o.getInt("id"), o.getString("nome"), o.optString("email"), o.optBoolean("mostro"), if (v != null && q != null) Viaggio(v.getString("meta"), v.getString("percorso"), q.getDouble("lat"), q.getDouble("lon"), q.optDouble("secondi", 0.0), q.optDouble("metri", 0.0)) else null) }
-        tieni(chiave, j.getJSONObject("io").getString("codice")); amici = j.getJSONArray("amici").lista(f); arrivate = j.getJSONArray("arrivate").lista(f); bloccati = j.getJSONArray("bloccati").lista(f); inviate = j.optInt("inviate")
+        val j = chiedi("elenco", "presente" to 1); fun <T> JSONArray.lista(f: (JSONObject) -> T) = (0 until length()).map { f(getJSONObject(it)) }
+        val f = { o: JSONObject -> val v = o.optJSONObject("viaggio"); val q = v?.optJSONObject("posto"); Amico(o.getInt("id"), o.getString("nome"), o.optString("email"), o.optBoolean("mostro"), if (v != null && q != null) Viaggio(v.getString("meta"), v.getString("percorso"), q.getDouble("lat"), q.getDouble("lon"), q.optDouble("secondi", 0.0), q.optDouble("metri", 0.0)) else null, o.optBoolean("online")) }
+        val io = j.getJSONObject("io"); gara = io.optBoolean("gara"); presenza = io.optBoolean("presenza", true); p.edit().putBoolean("gara", gara).apply()
+        tieni(chiave, io.getString("codice")); amici = j.getJSONArray("amici").lista(f); arrivate = j.getJSONArray("arrivate").lista(f); bloccati = j.getJSONArray("bloccati").lista(f); inviate = j.optInt("inviate")
     }
-    fun svuota() { tieni("", ""); amici = emptyList(); arrivate = emptyList(); bloccati = emptyList(); inviate = 0; ultimo = 0 }
+    fun svuota() { tieni("", ""); classifica = emptyList(); gara = false; amici = emptyList(); arrivate = emptyList(); bloccati = emptyList(); inviate = 0; ultimo = 0 }
 
     // --- il mio viaggio ---
     private var ultimo = 0L

@@ -3,7 +3,7 @@ import { dist } from './nucleo.js';
 const URL_SITO = window.SITO ?? 'api.php';
 let chiave = ''; try { chiave = localStorage['nav.chiaveSito'] ?? ''; } catch { /* memoria non disponibile */ }
 const tieni = (k) => { chiave = k; try { if (k) localStorage['nav.chiaveSito'] = k; else delete localStorage['nav.chiaveSito']; } catch { /* solo per questa visita */ } };
-export const stato = { io: null, amici: [], arrivate: [], inviate: 0, bloccati: [], admin: false };
+export const stato = { io: null, amici: [], arrivate: [], inviate: 0, classifica: [], bloccati: [], admin: false };
 export const iscritto = () => !!chiave;
 export async function sito(azione, dati = {}) {
   let r; try { r = await fetch(URL_SITO, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ azione, chiave, ...dati }) }); } catch { throw new Error('Il sito non è raggiungibile.'); }
@@ -12,7 +12,7 @@ export async function sito(azione, dati = {}) {
 }
 export async function entra(gettone) { const r = await sito('entra', { gettone }); tieni(r.chiave); stato.io = r.io; }
 export async function esci() { try { await sito('esci'); } catch { /* si esce comunque */ } tieni(''); stato.io = null; stato.amici = []; }
-export async function aggiorna() { if (chiave) Object.assign(stato, await sito('elenco')); return stato; }
+export async function aggiorna() { if (chiave) Object.assign(stato, await sito('elenco', { presente: 1 })); return stato; }
 /** Percorso alleggerito: bastano poche centinaia di punti per mostrarlo a un amico. */
 export function comprimi(pts, max = 300) {
   let p = pts; if (p.length > max) { let len = 0; for (let i = 1; i < p.length; i++) len += dist(p[i - 1], p[i]); const passo = len / (max - 2); let a = passo; p = [pts[0]]; for (let i = 1; i < pts.length - 1; i++) { a += dist(pts[i - 1], pts[i]); if (a >= passo) { p.push(pts[i]); a = 0; } } p.push(pts.at(-1)); }

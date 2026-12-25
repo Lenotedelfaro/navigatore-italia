@@ -28,11 +28,14 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
     private var stile: Style? = null
     private val q = Inquadratura()
     private var caricato = ""
+    private val inviati = HashMap<String, String>()
     private var attiva = false
 
     // posizione mostrata, che insegue quella rilevata
     private var pLat = 0.0; private var pLon = 0.0; private var pDir = 0.0; private var pronta = false; private var ultimo = 0L
     private var zoom = 17.2
+    /** Quanto la persona ha ingrandito o rimpicciolito durante la guida. */
+    private var extra = 0.0
 
     init {
         mappa.onCreate(null)
@@ -65,14 +68,15 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         val json = m.stileMappa()
         if (json == caricato) return
         caricato = json; stile = null
-        x.setStyle(Style.Builder().fromJson(json)) { s -> stile = s; m.mappaPronta = true; dati() }
+        x.setStyle(Style.Builder().fromJson(json)) { s -> stile = s; inviati.clear(); m.mappaPronta = true; dati() }
         veicolo.notte(m.notte)
     }
 
     /** Percorso, alternative e segnalini. */
     fun dati() {
         val s = stile ?: return
-        fun metti(id: String, g: String) = s.getSourceAs<GeoJsonSource>(id)?.setGeoJson(g)
+        // due invii ravvicinati degli stessi dati possono lasciare la linea vuota: si manda solo ciò che cambia
+        fun metti(id: String, g: String) { if (inviati[id] != g) { inviati[id] = g; s.getSourceAs<GeoJsonSource>(id)?.setGeoJson(g) } }
         fun insieme(f: List<String>) = """{"type":"FeatureCollection","features":[${f.joinToString(",")}]}"""
         fun punto(la: Double, lo: Double, i: String) = """{"type":"Feature","properties":{"icona":"$i"},"geometry":{"type":"Point","coordinates":[$lo,$la]}}"""
         val r = m.percorsi.getOrNull(m.scelto)
@@ -105,6 +109,11 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         x.animateCamera(CameraUpdateFactory.newLatLngBounds(b.build(), 0.0, 0.0, (48 * d).toInt(), (140 * d).toInt(), (84 * d).toInt(), (80 * d).toInt()), 900)
     }
 
+    fun zooma(d: Double) { if (m.guida != null && m.segue) extra = (extra + d).coerceIn(-5.0, 3.0) else map?.animateCamera(CameraUpdateFactory.zoomBy(d), 250) }
+    fun zoomNormale() { extra = 0.0 }
+    /** Allarga fino a vedere tutto il percorso. */
+    fun intero() { val r = m.guida?.route ?: m.percorsi.getOrNull(m.scelto) ?: return; inquadra(listOf(r)) }
+
     fun centra(lat: Double, lon: Double, z: Double = when (m.memoria.vista) { "strada" -> 18.6; "alto" -> 17.8; else -> 16.2 }, inclina: Double = if (m.tre) 58.0 else 0.0) {
         map?.animateCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng(lat, lon)).zoom(z).tilt(inclina).padding(0.0, 0.0, 0.0, 0.0).build()), 1100)
     }
@@ -130,7 +139,8 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
             val v = m.velocita * 3.6; val base = when { m.modo == "piedi" -> 18.2; v > 100 -> 15.4; v > 70 -> 16.0; v > 45 -> 16.6; else -> 17.2 }; val vista = m.memoria.vista
             // da strada: molto vicino e con l'auto in basso, così l'orizzonte entra nello schermo
             val z = when (vista) { "strada" -> when { m.modo == "piedi" -> 21.6; v > 80 -> 19.3; v > 45 -> 20.1; else -> 20.9 }; "alto" -> base + 1.1; else -> base }
-            zoom += (z - zoom) * (1 - exp(-dt * if (Math.abs(z - zoom) > 1.5) 2.2 else 0.7))
+            val zz = (z + extra).coerceIn(12.0, 22.0)
+            zoom += (zz - zoom) * (1 - exp(-dt * if (Math.abs(zz - zoom) > 0.6) 2.4 else 0.7))
             val alto = height * when (vista) { "strada" -> 0.56; "alto" -> 0.28; "nord" -> 0.0; else -> if (width < height && m.memoria.stile == "plastico" && !m.notte) 0.12 else 0.32 }; val lato = if (width > height) width * 0.3 else 0.0
             x.moveCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng(pLat, pLon)).zoom(zoom).bearing(if (vista == "nord") 0.0 else pDir).tilt(if (m.tre) 60.0 else 0.0).padding(lato, alto, 0.0, 0.0).build()))
         }
