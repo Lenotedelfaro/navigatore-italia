@@ -61,7 +61,7 @@ jobs:
         run: |
           cp -r schermate "$RUNNER_TEMP/s" || mkdir -p "$RUNNER_TEMP/s"
           git config user.name github-actions; git config user.email github-actions@github.com
-          git checkout --orphan prove && git rm -rfq . && cp "$RUNNER_TEMP"/s/* . && git add -A && git commit -qm "Prova automatica ${GITHUB_RUN_NUMBER}" && git push -fq origin prove
+          git checkout --orphan prove && git rm -rfq . && rm -rf offline uscita schermate && cp "$RUNNER_TEMP"/s/* . && git add -A && git commit -qm "Prova automatica ${GITHUB_RUN_NUMBER}" && git push -fq origin prove
   pubblica:
     needs: prova
     runs-on: ubuntu-latest
