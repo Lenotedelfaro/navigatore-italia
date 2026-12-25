@@ -1,0 +1,77 @@
+package it.navigatore.italia
+
+import android.content.Context
+import android.os.SystemClock
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import it.navigatore.core.Geo
+import it.navigatore.core.Route
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.IOException
+import java.net.HttpURLConnection
+import java.net.URL
+
+/** Un viaggio che un amico ha scelto di mostrare. */
+class Viaggio(val meta: String, val percorso: String, val lat: Double, val lon: Double, val secondi: Double, val metri: Double) {
+    /** Coordinate in formato GeoJSON. */
+    val linea: String by lazy { Geo.decode(percorso, 1e6).joinToString(",", "[", "]") { "[${it[1]},${it[0]}]" } }
+}
+class Amico(val id: Int, val nome: String, val email: String, val mostro: Boolean, val viaggio: Viaggio?)
+
+/** Utenza e amicizie, gestite dal sito: l'app chiede solo questi dati, il resto lo fa il telefono. */
+class Amici(c: Context, private val sito: () -> String) {
+    private val p = c.getSharedPreferences("amici", Context.MODE_PRIVATE)
+    private var chiave by mutableStateOf(p.getString("chiave", "")!!)
+    val iscritto get() = chiave.isNotEmpty()
+    var codice by mutableStateOf(p.getString("codice", "")!!); private set
+    var amici by mutableStateOf<List<Amico>>(emptyList()); private set
+    var arrivate by mutableStateOf<List<Amico>>(emptyList()); private set
+    var bloccati by mutableStateOf<List<Amico>>(emptyList()); private set
+    var inviate by mutableStateOf(0); private set
+    private fun tieni(k: String, cod: String = codice) { chiave = k; codice = cod; p.edit().putString("chiave", k).putString("codice", cod).apply() }
+
+    /** Lenta: da chiamare fuori dal filo principale. */
+    fun chiedi(azione: String, vararg d: Pair<String, Any>): JSONObject {
+        val o = JSONObject().put("azione", azione).put("chiave", chiave); d.forEach { o.put(it.first, it.second) }
+        val h = try { (URL(sito() + "api.php").openConnection() as HttpURLConnection).apply { connectTimeout = 8000; readTimeout = 15000; doOutput = true; setRequestProperty("Content-Type", "application/json"); outputStream.use { it.write(o.toString().toByteArray()) }; responseCode } } catch (e: IOException) { throw IOException("Il sito non è raggiungibile.") }
+        try {
+            val t = (if (h.responseCode < 400) h.inputStream else h.errorStream)?.bufferedReader()?.use { it.readText() } ?: ""
+            val j = try { JSONObject(t) } catch (e: Exception) { throw IOException("Il servizio amicizie non è ancora attivo sul sito.") }
+            if (h.responseCode == 401 && azione != "entra") svuota()
+            if (h.responseCode >= 400) throw IOException(j.optString("errore", "Il sito risponde con un errore."))
+            return j
+        } finally { h.disconnect() }
+    }
+    fun entra(gettone: String) { val r = chiedi("entra", "gettone" to gettone); tieni(r.getString("chiave"), r.getJSONObject("io").getString("codice")) }
+    fun aggiorna() {
+        if (!iscritto) return
+        val j = chiedi("elenco"); fun <T> JSONArray.lista(f: (JSONObject) -> T) = (0 until length()).map { f(getJSONObject(it)) }
+        val f = { o: JSONObject -> val v = o.optJSONObject("viaggio"); val q = v?.optJSONObject("posto"); Amico(o.getInt("id"), o.getString("nome"), o.optString("email"), o.optBoolean("mostro"), if (v != null && q != null) Viaggio(v.getString("meta"), v.getString("percorso"), q.getDouble("lat"), q.getDouble("lon"), q.optDouble("secondi", 0.0), q.optDouble("metri", 0.0)) else null) }
+        tieni(chiave, j.getJSONObject("io").getString("codice")); amici = j.getJSONArray("amici").lista(f); arrivate = j.getJSONArray("arrivate").lista(f); bloccati = j.getJSONArray("bloccati").lista(f); inviate = j.optInt("inviate")
+    }
+    fun svuota() { tieni("", ""); amici = emptyList(); arrivate = emptyList(); bloccati = emptyList(); inviate = 0; ultimo = 0 }
+
+    // --- il mio viaggio ---
+    private var ultimo = 0L
+    val mostrato get() = ultimo != 0L
+    fun daInviare() = SystemClock.elapsedRealtime() - ultimo > 20_000
+    /** Invia percorso e posizione; restituisce quanti amici lo vedono, oppure -1 se era solo un aggiornamento. */
+    fun invia(r: Route?, meta: Luogo, modo: String, lat: Double, lon: Double, dir: Double, secondi: Double, metri: Double): Int {
+        val nuovo = r != null; ultimo = SystemClock.elapsedRealtime(); val q = arrayOf<Pair<String, Any>>("lat" to lat, "lon" to lon, "dir" to dir, "secondi" to secondi, "metri" to metri)
+        if (!nuovo) { chiedi("posizione", *q); return -1 }
+        return chiedi("viaggio", *q, "meta" to meta.nome, "mlat" to meta.lat, "mlon" to meta.lon, "modo" to modo, "percorso" to comprimi(r!!)).optInt("amici")
+    }
+    fun fine() { ultimo = 0; chiedi("fine") }
+
+    companion object {
+        /** Percorso alleggerito: bastano poche centinaia di punti per mostrarlo a un amico. */
+        fun comprimi(r: Route, max: Int = 300): String {
+            val passo = r.meters / (max - 2); var ult = -1e9; val s = StringBuilder(); var la = 0L; var lo = 0L
+            fun w(x: Long) { var v = if (x < 0) (x shl 1).inv() else x shl 1; while (v >= 32) { s.append(((32 or (v and 31).toInt()) + 63).toChar()); v = v shr 5 }; s.append((v.toInt() + 63).toChar()) }
+            for (i in 0 until r.size()) { if (r.cum[i] - ult < passo && i != r.size() - 1) continue; ult = r.cum[i]; val a = Math.round(r.lat[i] * 1e6); val b = Math.round(r.lon[i] * 1e6); w(a - la); w(b - lo); la = a; lo = b }
+            return s.toString()
+        }
+    }
+}

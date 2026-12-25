@@ -20,8 +20,12 @@ apri --es stile giorno --es fase pagina --es pagina stile; sleep 20; foto 6-aspe
 apri --es stile giorno --es fase pagina --es pagina vista; sleep 25; foto 6-vista
 apri --es stile giorno --es fase pagina --es pagina opzioni; sleep 15; adb shell input swipe 360 1300 360 300 300; sleep 3; foto 6-opzioni
 apri --es stile giorno --es fase pagina --es pagina zone; sleep 25; foto 6-mappe
+# amicizie, con il servizio PHP in esecuzione sul computer di prova
+adb reverse tcp:8099 tcp:8099; K=$(cat amico.txt); L="--es sito http://localhost:8099/ --es amici $K"
+apri --es stile giorno --es fase casa $L; sleep 45; foto 6-amici-mappa
+apri --es stile giorno --es fase pagina --es pagina amici $L; sleep 15; foto 6-amici
 # aggiornamento dal sito, installato dall'app stessa
-adb reverse tcp:8099 tcp:8099; adb shell appops set $A REQUEST_INSTALL_PACKAGES allow
+adb shell appops set $A REQUEST_INSTALL_PACKAGES allow
 adb shell dumpsys package $A | grep versionCode > schermate/aggiornamento.txt
 apri --es fase aggiorna --es sito http://localhost:8099/; sleep 35; foto 7-aggiorna; sleep 20; foto 7-aggiorna-conferma
 adb shell uiautomator dump /sdcard/u.xml > /dev/null 2>&1; adb pull /sdcard/u.xml u.xml > /dev/null 2>&1
@@ -40,7 +44,6 @@ adb shell ls -la $D > schermate/file.txt
 adb shell svc wifi disable; adb shell svc data disable; sleep 5
 adb shell ping -c 1 -W 3 1.1.1.1 >> schermate/file.txt 2>&1
 apri --es stile giorno --es fase itinerari --ez lungo true; sleep 75; foto 8-offline-firenze
-apri --es stile giorno --es fase itinerari --ez lungo true --ez caselli true; sleep 60; foto 8-offline-senza-caselli
 apri --es stile giorno --es notte sempre --es fase guida; sleep 80; foto 9-offline-guida
 adb logcat -d | grep -iE "AndroidRuntime|FATAL|filament|Mbgl|navigatore" | tail -300 > schermate/registro.txt
 adb shell dumpsys gfxinfo $A | head -40 > schermate/grafica.txt

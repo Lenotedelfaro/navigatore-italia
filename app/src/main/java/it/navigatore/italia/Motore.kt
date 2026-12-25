@@ -97,6 +97,23 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     // --- aggiornamenti, mappe e account ---
     val aggiornamenti = Aggiornamenti(app)
     val conto = Conto(app)
+    val amici = Amici(app) { aggiornamenti.sito }
+    /** Dopo il permesso di Google: utenza sul sito, amici e preferiti. */
+    fun entrato() { viewModelScope.launch { occupato = true
+        val e = withContext(Dispatchers.IO) { try { memoria.conto = conto.email().ifEmpty { "Account Google" }; amici.entra(conto.gettone); amici.aggiorna(); "" } catch (e: Exception) { e.message ?: "Accesso non riuscito" } }
+        occupato = false; giro++; avviso = e.ifEmpty { "Accesso eseguito" }; sincronizza(true) } }
+    fun esci() { viewModelScope.launch(Dispatchers.IO) { try { amici.chiedi("esci") } catch (e: Exception) { /* si esce comunque */ }; withContext(Dispatchers.Main) { amici.svuota(); conto.esci(); memoria.conto = ""; giro++ } } }
+    /** Esegue un'azione sulle amicizie e rilegge l'elenco. */
+    fun amicizia(azione: String, msg: String, vararg d: Pair<String, Any>) { viewModelScope.launch { occupato = true
+        try { withContext(Dispatchers.IO) { amici.chiedi(azione, *d); if (azione == "cancella") withContext(Dispatchers.Main) { esci() } else amici.aggiorna() }; if (msg.isNotEmpty()) avviso = msg } catch (e: CancellationException) { throw e } catch (e: Exception) { avviso = e.message ?: "Operazione non riuscita" } finally { occupato = false; giro++ } } }
+    suspend fun aggiornaAmici() { if (!amici.iscritto || !online) return; try { withContext(Dispatchers.IO) { amici.aggiorna() }; giro++ } catch (e: CancellationException) { throw e } catch (e: Exception) { /* si riprova al prossimo giro */ } }
+    private var spedizione: Job? = null; private var rinnova = false
+    private fun mostraViaggio(s: NavEngine.State, v: Double) {
+        if (prova || !amici.iscritto || !memoria.attiva("condividi") || !online || spedizione?.isActive == true || amici.mostrato && !rinnova && !amici.daInviare()) return
+        val g = guida ?: return; val a = meta ?: return; val nuovo = !amici.mostrato || rinnova; val primo = !amici.mostrato; rinnova = false
+        spedizione = viewModelScope.launch { try { val n = withContext(Dispatchers.IO) { amici.invia(if (nuovo) g.route else null, a, modo, s.lat, s.lon, s.bearing, s.remainingSeconds, s.remainingMeters) }; if (primo) avviso = if (n == 1) "Un amico può vedere questo viaggio" else "$n amici possono vedere questo viaggio" } catch (e: CancellationException) { throw e } catch (e: Exception) { if (primo) avviso = e.message ?: "Il viaggio non è visibile agli amici" } }
+    }
+    private fun smettiDiMostrare() { if (amici.mostrato) { val prima = spedizione; viewModelScope.launch(Dispatchers.IO) { prima?.join(); try { amici.fine() } catch (e: Exception) { /* scade da solo dopo 15 minuti */ } } } }
     var occupato by mutableStateOf(false); private set
     private fun puo() = memoria.rete == "sempre" || memoria.rete == "wifi" && aggiornamenti.wifi()
     private var controllo: Job? = null
@@ -219,6 +236,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     }
 
     private fun inizia(r: Route) {
+        rinnova = true
         guida = NavEngine(r, richiesta(0.0, 0.0, meta!!).mode); proposta = null; veloxDetti = HashSet(); veloxTra = -1
         if (memoria.attiva("velox") && modo != "piedi") viewModelScope.launch(Dispatchers.Default) {
             val t = ricerca.velox(r.lat.min(), r.lon.min(), r.lat.max(), r.lon.max()); val su = ArrayList<Pair<Double, DoubleArray>>()
@@ -229,7 +247,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     }
 
     fun termina(arrivato: Boolean = false) {
-        finta?.cancel(); rivedi?.cancel(); lavoro?.cancel(); planner.offline?.cancel()
+        smettiDiMostrare(); finta?.cancel(); rivedi?.cancel(); lavoro?.cancel(); planner.offline?.cancel()
         if (arrivato && modo != "piedi" && !prova) posizione?.let { memoria.sosta = Luogo("Dove ho parcheggiato", meta?.nome?.let { n -> "Vicino a $n" } ?: "", it.lat, it.lon) }
         if (!arrivato) voce?.stop()
         guida = null; stato = null; proposta = null; meta = null; percorsi = emptyList(); velox = emptyList(); veloxTra = -1; prova = false; calcola = false; giro++
@@ -271,7 +289,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
         if (g == null) { posizione = Posizione(lat, lon, if (dir >= 0) dir else posizione?.dir ?: 0.0, System.nanoTime()); return }
         val s = g.update(lat, lon, dir, v, acc); stato = s
         posizione = Posizione(s.lat, s.lon, s.bearing, System.nanoTime(), if (s.off < 40) s.along else -1.0)
-        s.say?.let(::parla)
+        s.say?.let(::parla); mostraViaggio(s, v)
         // autovelox fissi
         val k = veloxLungo.indexOfFirst { it > s.along }; val d = if (k >= 0) veloxLungo[k] - s.along else 1e9
         veloxTra = if (d < 800) d.toInt() else -1

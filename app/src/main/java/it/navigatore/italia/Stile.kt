@@ -40,7 +40,7 @@ object Stile {
         val vet = if (locali.isEmpty()) listOf("mappa") else locali.map { it.first } + if (online) listOf("mappa") else emptyList()
         locali.forEach { (id, u) -> src.put(id, obj("type" to "vector", "url" to u)) }
         if (nome == "satellite" && chiave.isNotEmpty()) src.put("satellite", obj("type" to "raster", "tileSize" to 256, "maxzoom" to 19, "tiles" to arr("https://api.tomtom.com/map/1/tile/sat/main/{z}/{x}/{y}.jpg?key=$chiave"), "attribution" to "© TomTom"))
-        for (s in listOf("percorso", "alternative", "segni", "velox")) src.put(s, vuoto())
+        for (s in listOf("percorso", "alternative", "segni", "velox", "amici")) src.put(s, vuoto())
         val conTraffico = traffico && chiave.isNotEmpty() && online
         if (conTraffico) src.put("traffico", obj("type" to "raster", "tileSize" to 256, "tiles" to arr("https://api.tomtom.com/traffic/map/4/tile/flow/${if (famiglia(nome) == "notte") "relative0-dark" else "relative0"}/{z}/{x}/{y}.png?key=$chiave"), "attribution" to "© TomTom"))
 
@@ -50,6 +50,7 @@ object Stile {
             if (conTraffico) add(obj("id" to "traffico", "type" to "raster", "source" to "traffico", "paint" to obj("raster-opacity" to 0.8)))
             add(riga("alt-bordo", "alternative", col.getString("bordoAlternativa"), 1.05)); add(riga("alt", "alternative", col.getString("alternativa"), 0.7))
             add(riga("perc-bordo", "percorso", col.getString("bordo"), 1.4))
+            add(riga("amici-bordo", "amici", "#ffffff", 1.1)); add(riga("amici", "amici", "#c2189b", 0.75))
             add(if (piedi) riga("perc", "percorso", col.getString("percorso"), 0.8, obj("line-dasharray" to arr(0.01, 1.6))) else riga("perc", "percorso", col.getString("percorso"), 1.0))
         }
         val velo = riga("perc-velo", "percorso", col.getString("percorso"), 0.8, obj("line-opacity" to 0.3)).put("minzoom", 14.6)
@@ -70,6 +71,9 @@ object Stile {
             }
         }
         nuovi.put(obj("id" to "velox", "type" to "symbol", "source" to "velox", "minzoom" to 11, "layout" to obj("icon-image" to "autovelox", "icon-allow-overlap" to true)))
+        val punto = arr("==", arr("geometry-type"), "Point")
+        nuovi.put(obj("id" to "amici-punti", "type" to "circle", "source" to "amici", "filter" to punto, "paint" to obj("circle-radius" to 11, "circle-color" to "#c2189b", "circle-stroke-color" to "#ffffff", "circle-stroke-width" to 3)))
+        nuovi.put(obj("id" to "amici-nomi", "type" to "symbol", "source" to "amici", "filter" to punto, "layout" to obj("text-field" to arr("get", "nome"), "text-font" to arr("Overpass Bold"), "text-size" to 14, "text-offset" to arr(0, 1.5), "text-anchor" to "top", "text-allow-overlap" to true), "paint" to obj("text-color" to "#8d0f70", "text-halo-color" to "#ffffff", "text-halo-width" to 2)))
         nuovi.put(obj("id" to "segni", "type" to "symbol", "source" to "segni", "layout" to obj("icon-image" to arr("get", "icona"), "icon-anchor" to "bottom", "icon-allow-overlap" to true)))
         j.put("layers", nuovi)
         return j.toString()

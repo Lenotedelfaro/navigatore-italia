@@ -79,6 +79,7 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         metti("percorso", insieme(listOfNotNull(r?.toGeoJson())))
         metti("alternative", insieme(if (m.guida != null) emptyList() else m.percorsi.filter { it !== r }.map(Route::toGeoJson)))
         metti("segni", insieme(listOfNotNull(m.meta?.let { punto(it.lat, it.lon, "arrivo") }, m.memoria.sosta?.let { punto(it.lat, it.lon, "sosta") })))
+        metti("amici", insieme(m.amici.amici.flatMap { a -> val v = a.viaggio; if (v == null) emptyList() else listOf("""{"type":"Feature","properties":{},"geometry":{"type":"LineString","coordinates":${v.linea}}}""", """{"type":"Feature","properties":{"nome":${JSONObject.quote(a.nome)}},"geometry":{"type":"Point","coordinates":[${v.lon},${v.lat}]}}""") }))
         metti("velox", insieme(m.velox.map { punto(it[0], it[1], "autovelox") }))
     }
 
@@ -95,6 +96,13 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         val d = resources.displayMetrics.density; val largo = width > height
         m.segue = false
         x.animateCamera(CameraUpdateFactory.newLatLngBounds(b.build(), 0.0, 0.0, if (largo) (440 * d).toInt() else (44 * d).toInt(), (100 * d).toInt(), (84 * d).toInt(), if (largo) (40 * d).toInt() else (height * 0.56).toInt()), 900)
+    }
+
+    /** Mostra per intero il viaggio di un amico. */
+    fun guarda(v: Viaggio) {
+        val x = map ?: return; val b = LatLngBounds.Builder(); val g = Geo.decode(v.percorso, 1e6); if (g.size < 2) { centra(v.lat, v.lon); return }
+        g.forEach { b.include(LatLng(it[0], it[1])) }; b.include(LatLng(v.lat, v.lon)); val d = resources.displayMetrics.density; m.segue = false
+        x.animateCamera(CameraUpdateFactory.newLatLngBounds(b.build(), 0.0, 0.0, (48 * d).toInt(), (140 * d).toInt(), (84 * d).toInt(), (80 * d).toInt()), 900)
     }
 
     fun centra(lat: Double, lon: Double, z: Double = when (m.memoria.vista) { "strada" -> 18.6; "alto" -> 17.8; else -> 16.2 }, inclina: Double = if (m.tre) 58.0 else 0.0) {
@@ -120,9 +128,9 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         if (m.guida != null && m.segue && pronta) {
             val v = m.velocita * 3.6; val base = when { m.modo == "piedi" -> 18.2; v > 100 -> 15.4; v > 70 -> 16.0; v > 45 -> 16.6; else -> 17.2 }; val vista = m.memoria.vista
             // da strada: molto vicino e con l'auto in basso, così l'orizzonte entra nello schermo
-            val z = when (vista) { "strada" -> when { m.modo == "piedi" -> 21.4; v > 80 -> 19.0; v > 45 -> 19.8; else -> 20.6 }; "alto" -> base + 1.1; else -> base }
+            val z = when (vista) { "strada" -> when { m.modo == "piedi" -> 21.8; v > 80 -> 19.4; v > 45 -> 20.3; else -> 21.2 }; "alto" -> base + 1.1; else -> base }
             zoom += (z - zoom) * (1 - exp(-dt * if (Math.abs(z - zoom) > 1.5) 2.2 else 0.7))
-            val alto = height * when (vista) { "strada" -> 0.5; "alto" -> 0.28; "nord" -> 0.0; else -> if (width < height && m.memoria.stile == "plastico" && !m.notte) 0.12 else 0.32 }; val lato = if (width > height) width * 0.3 else 0.0
+            val alto = height * when (vista) { "strada" -> 0.6; "alto" -> 0.28; "nord" -> 0.0; else -> if (width < height && m.memoria.stile == "plastico" && !m.notte) 0.12 else 0.32 }; val lato = if (width > height) width * 0.3 else 0.0
             x.moveCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng(pLat, pLon)).zoom(zoom).bearing(if (vista == "nord") 0.0 else pDir).tilt(if (m.tre) 60.0 else 0.0).padding(lato, alto, 0.0, 0.0).build()))
         }
         val c = x.cameraPosition; val pad = c.padding

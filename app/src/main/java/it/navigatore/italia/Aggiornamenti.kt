@@ -144,6 +144,15 @@ class Aggiornamenti(private val c: Context) {
     companion object { var ultimoEsito by mutableStateOf("") }
 }
 
+/** Dopo un aggiornamento l'app è chiusa: un avviso permette di riaprirla con un tocco. */
+class Riapri : BroadcastReceiver() {
+    override fun onReceive(c: Context, i: Intent) {
+        if (i.action != Intent.ACTION_MY_PACKAGE_REPLACED) return
+        val nm = c.getSystemService(android.app.NotificationManager::class.java); nm.createNotificationChannel(android.app.NotificationChannel("app", "Aggiornamenti", android.app.NotificationManager.IMPORTANCE_DEFAULT))
+        try { nm.notify(2, android.app.Notification.Builder(c, "app").setSmallIcon(R.drawable.notifica).setContentTitle("Navigatore aggiornato alla ${BuildConfig.VERSION_NAME}").setContentText("Tocca per riaprirlo").setAutoCancel(true).setColor(0xFF0B4EA2.toInt()).setContentIntent(PendingIntent.getActivity(c, 2, Intent(c, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)).build()) } catch (e: Exception) { /* notifiche disattivate */ }
+    }
+}
+
 /** Riceve da Android l'esito dell'installazione. */
 class EsitoInstallazione : BroadcastReceiver() {
     override fun onReceive(c: Context, i: Intent) {

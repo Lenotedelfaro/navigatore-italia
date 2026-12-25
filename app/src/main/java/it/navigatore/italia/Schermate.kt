@@ -71,6 +71,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.repeatOnLifecycle
 import it.navigatore.core.Geo
 import it.navigatore.core.Maneuver
 import it.navigatore.core.NavEngine
@@ -109,6 +110,7 @@ object Ic {
     const val REGOLA = "M4 7h10M20 7h2M4 13h3M13 13h9M4 19h11M21 19h1M19.500 7a2.500 2.500 0 1 1-5 0a2.500 2.500 0 0 1 5 0M12.500 13a2.500 2.500 0 1 1-5 0a2.500 2.500 0 0 1 5 0M20.500 19a2.500 2.500 0 1 1-5 0a2.500 2.500 0 0 1 5 0"
     const val QUI = "M22 4L3.500 11.500l8 3 3 8z"; const val X = "M6 6l14 14M20 6L6 20"; const val INDIETRO = "M16 5l-8 8 8 8"
     const val VOCE = "M4 10v6h4l6 5V5l-6 5zM18 9.500a5 5 0 0 1 0 7M21 6.500a9.500 9.500 0 0 1 0 13"; const val MUTO = "M4 10v6h4l6 5V5l-6 5zM18 10l6 6M24 10l-6 6"
+    const val AMICI = "M14 9a4 4 0 1 1-8 0a4 4 0 0 1 8 0M3 21c0-4.500 3-6.500 7-6.500s7 2 7 6.500M17.500 5.500a4 4 0 0 1 0 7M19.500 15c2.300 0.800 3.500 2.800 3.500 6"
     const val STELLA = "M10 1.8l2.5 5.3 5.7 0.7-4.2 4 1.1 5.700L10 14.700l-5.100 2.800 1.100-5.700-4.200-4 5.700-0.700z"
     const val GIU = "M13 4v13M7 12l6 6 6-6M5 22h16"
 }
@@ -124,7 +126,7 @@ private const val DRITTO = "M26 48V8M14 20L26 7l12 13"
 
 @Composable fun Bottone(t: String, mod: Modifier = Modifier, pieno: Boolean = true, fai: () -> Unit) { val k = LocalTinte.current
     Box(mod.height(54.dp).clip(RoundedCornerShape(14.dp)).background(if (pieno) k.primo else k.campo).clickable(onClick = fai).padding(horizontal = 18.dp), Alignment.Center) { T(t, Modifier.padding(top = 3.dp), 18.sp, Forte, if (pieno) k.suPrimo else k.testo, 1) } }
-@Composable fun Tondo(nome: String, mod: Modifier = Modifier, lato: Int = 50, fai: () -> Unit, dentro: @Composable () -> Unit) { val k = LocalTinte.current
+@Composable fun Tondo(nome: String, mod: Modifier = Modifier, lato: Int = 50, fai: () -> Unit, dentro: @Composable BoxScope.() -> Unit) { val k = LocalTinte.current
     Box(mod.shadow(4.dp, RoundedCornerShape(12.dp)).size(lato.dp).background(k.su, RoundedCornerShape(12.dp)).clickable(onClickLabel = nome, onClick = fai).semantics { contentDescription = nome }, Alignment.Center) { CompositionLocalProvider(LocalContentColor provides k.testo) { dentro() } } }
 @Composable fun Gettone(t: String, on: Boolean, fai: () -> Unit) { val k = LocalTinte.current; val f = RoundedCornerShape(22.dp)
     Box(Modifier.height(44.dp).clip(f).background(if (on) k.testo else Color.Transparent).border(2.dp, if (on) k.testo else k.tenue, f).clickable(onClick = fai).padding(horizontal = 14.dp), Alignment.Center) { T(t, Modifier.padding(top = 2.dp), 14.sp, Medio, if (on) k.su else k.testo, 1) } }
@@ -164,13 +166,15 @@ private val Verde = c(0x00703C); private val Blu = c(0x0B4EA2); private val Brun
                 Column(Modifier.align(Alignment.TopEnd).safeDrawingPadding().padding(top = if (g != null) 160.dp else 76.dp, end = 12.dp), Arrangement.spacedBy(10.dp)) {
                     Tondo("Aspetto della mappa", fai = { pagina = "stile" }) { Icona(Ic.STRATI) }
                     Tondo("Cambia punto di vista", fai = { pagina = if (pagina == "vista") "" else "vista" }) { T(if (m.tre) "3D" else "2D", Modifier.padding(top = 3.dp), peso = Forte) }
-                    if (g == null && m.meta == null) { Tondo("Garage", fai = { pagina = "garage" }) { Icona(Ic.AUTO) }; Tondo("Impostazioni", fai = { pagina = "opzioni" }) { Icona(Ic.REGOLA) } }
+                    if (g == null && m.meta == null) { Tondo("Garage", fai = { pagina = "garage" }) { Icona(Ic.AUTO) }; Tondo("Amici", fai = { pagina = "amici" }) { Icona(Ic.AMICI); if (m.amici.arrivate.isNotEmpty()) Box(Modifier.align(Alignment.TopEnd).padding(3.dp).size(18.dp).background(c(0xC2189B), CircleShape), Alignment.Center) { T("${m.amici.arrivate.size}", dim = 12.sp, peso = Forte, col = Color.White) } }; Tondo("Impostazioni", fai = { pagina = "opzioni" }) { Icona(Ic.REGOLA) } }
                     if (g == null || !m.segue) Tondo("La mia posizione", fai = { m.segue = true; m.ascolta(); if (g == null) m.posizione?.let { v.centra(it.lat, it.lon) } }) { Icona(Ic.QUI) }
                 }
                 LaunchedEffect(Unit) { m.manutenzione() }
+                val ciclo = androidx.lifecycle.compose.LocalLifecycleOwner.current
+                LaunchedEffect(m.amici.iscritto, m.guida == null) { ciclo.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { while (m.amici.iscritto && m.guida == null) { m.aggiornaAmici(); delay(25_000) } } }
                 AnimatedVisibility(m.avviso.isNotEmpty(), Modifier.align(Alignment.Center)) { Box(Modifier.padding(24.dp).background(c(0x14202B), RoundedCornerShape(12.dp)).padding(18.dp, 13.dp, 18.dp, 10.dp)) { T(m.avviso, col = Color.White, peso = Medio, al = TextAlign.Center) } }
                 LaunchedEffect(m.avviso) { if (m.avviso.isNotEmpty()) { delay(4500); m.avviso = "" } }
-                when (pagina) { "opzioni" -> Opzioni(m, { pagina = "zone" }) { pagina = ""; if (m.meta != null) m.ricalcola() }; "garage" -> Garage(m) { pagina = "" }; "zone" -> Offline(m) { pagina = "" }; "stile" -> Aspetto(m) { pagina = "" }; "vista" -> Vista(m, { if (g == null) m.posizione?.let { v.centra(it.lat, it.lon) } }) { pagina = "" }; "app" -> Novita(m) { pagina = "" } }
+                when (pagina) { "opzioni" -> Opzioni(m, { pagina = "zone" }) { pagina = ""; if (m.meta != null) m.ricalcola() }; "garage" -> Garage(m) { pagina = "" }; "zone" -> Offline(m) { pagina = "" }; "stile" -> Aspetto(m) { pagina = "" }; "vista" -> Vista(m, { if (g == null) m.posizione?.let { v.centra(it.lat, it.lon) } }) { pagina = "" }; "app" -> Novita(m) { pagina = "" }; "amici" -> PaginaAmici(m, { pagina = ""; v.guarda(it) }) { pagina = "" } }
             }
         }
     }
@@ -261,6 +265,7 @@ private val Verde = c(0x00703C); private val Blu = c(0x0B4EA2); private val Brun
         Column { m.percorsi.forEachIndexed { i, r -> Voce(r, i == m.scelto) { m.scegli(i) } } }
         if (m.meteo.isNotEmpty()) Box(Modifier.fillMaxWidth().background(c(0xFFF3C2), RoundedCornerShape(12.dp)).padding(14.dp, 12.dp, 14.dp, 9.dp)) { T(m.meteo, dim = 15.sp, peso = Medio, col = c(0x3A2C00)) }
         if (m.percorsi.isNotEmpty()) {
+            if (m.amici.iscritto) Riga("Mostra il viaggio agli amici", "Percorso e posizione, solo finché sei in viaggio", o.attiva("condividi")) { o.imposta("condividi", it) }
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { Bottone("Parti", Modifier.weight(1f)) { m.parti(false) }; Bottone("Prova", pieno = false) { m.parti(true) } }
             m.meta?.let { l -> FotoStrada("Guarda la foto della strada all'arrivo", l.lat, l.lon) }
             T(when (m.fonte) { "TRAFFICO" -> "Tempi con il traffico in tempo reale."; "OFFLINE" -> "Calcolato sul telefono, senza internet e senza traffico."; else -> "Tempi senza traffico: per averlo aggiungi la chiave nelle impostazioni." }, dim = 13.sp, col = k.tenue)
@@ -327,13 +332,37 @@ private val Verde = c(0x00703C); private val Blu = c(0x0B4EA2); private val Brun
     T("Dati: © collaboratori OpenStreetMap, OpenMapTiles, OpenFreeMap. Percorsi: BRouter e Valhalla (FOSSGIS). Traffico: TomTom. Satellite: Sentinel-2 cloudless © EOX oppure TomTom. Meteo: Open-Meteo. Versione ${BuildConfig.VERSION_NAME}.", Modifier.padding(top = 8.dp), 12.sp, col = k.tenue)
 }
 
-@Composable private fun SezioneConto(m: Motore) { val k = LocalTinte.current; val o = m.memoria; val att = LocalContext.current as android.app.Activity
-    fun esito(e: String?) { if (e != null) m.avviso = e else m.sincronizza() }
+/** Avvia l'accesso con Google; restituisce la funzione da collegare al pulsante. */
+@Composable private fun accesso(m: Motore): () -> Unit { val att = LocalContext.current as android.app.Activity
+    fun esito(e: String?) { if (e != null) m.avviso = e else m.entrato() }
     val schermo = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { esito(m.conto.risposta(it.data)) }
-    fun entra() = m.conto.entra(att, { schermo.launch(androidx.activity.result.IntentSenderRequest.Builder(it.intentSender).build()) }, ::esito)
+    return { if (!m.occupato) m.conto.entra(att, { schermo.launch(androidx.activity.result.IntentSenderRequest.Builder(it.intentSender).build()) }, ::esito) }
+}
+@Composable private fun SezioneConto(m: Motore) { val k = LocalTinte.current; val o = m.memoria; val entra = accesso(m)
     T("Account Google", Modifier.padding(top = 8.dp), 19.sp, Forte)
-    if (o.conto.isEmpty()) { T("Facoltativo: ritrovi preferiti e destinazioni sugli altri dispositivi e nella versione HTML.", dim = 14.sp, col = k.tenue); Bottone(if (m.occupato) "Attendi…" else "Accedi con Google", Modifier.fillMaxWidth()) { if (!m.occupato) entra() } }
-    else { T("Accesso eseguito come ${o.conto}. I tuoi luoghi stanno nel tuo Google Drive, in uno spazio che vede solo questa app.", dim = 14.sp, col = k.tenue); Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { Bottone(if (m.occupato) "Attendi…" else "Sincronizza ora", Modifier.weight(1f), false) { if (!m.occupato) { if (m.conto.attivo) m.sincronizza() else entra() } }; Bottone("Esci", pieno = false) { m.conto.esci(); o.conto = "" } } }
+    if (o.conto.isEmpty()) { T("Facoltativo: ritrovi preferiti e destinazioni sugli altri dispositivi e puoi aggiungere amici.", dim = 14.sp, col = k.tenue); Bottone(if (m.occupato) "Attendi…" else "Accedi con Google", Modifier.fillMaxWidth(), fai = entra) }
+    else { T("Accesso eseguito come ${o.conto}. I tuoi luoghi stanno nel tuo Google Drive, in uno spazio che vede solo questa app.", dim = 14.sp, col = k.tenue); Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { Bottone(if (m.occupato) "Attendi…" else "Sincronizza ora", Modifier.weight(1f), false) { if (!m.occupato) { if (m.conto.attivo) m.sincronizza() else entra() } }; Bottone("Esci", pieno = false) { m.esci() } }
+        if (m.amici.iscritto) { var sicuro by remember { mutableStateOf(false) }; Gettone(if (sicuro) "Conferma: cancella utenza e amicizie" else "Cancella la mia utenza dal sito", sicuro) { if (sicuro) m.amicizia("cancella", "Utenza cancellata") else sicuro = true } } }
+}
+@Composable private fun PaginaAmici(m: Motore, guarda: (Viaggio) -> Unit, chiudi: () -> Unit) = Pagina("Amici", chiudi) { val k = LocalTinte.current; val g = m.amici; val ctx = LocalContext.current; val entra = accesso(m)
+    var elimina by remember { mutableIntStateOf(0) }; var chi by remember { mutableStateOf("") }
+    if (!g.iscritto) { T("Con un accesso puoi vedere sulla mappa i viaggi degli amici che accetti, e loro i tuoi quando decidi di mostrarli."); Bottone(if (m.occupato) "Attendi…" else "Accedi con Google", Modifier.fillMaxWidth(), fai = entra); return@Pagina }
+    @Composable fun Carta(nuovo: Boolean = false, d: @Composable ColumnScope.() -> Unit) = Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(k.campo).border(2.5.dp, if (nuovo) k.primo else Color.Transparent, RoundedCornerShape(14.dp)).padding(14.dp, 12.dp), Arrangement.spacedBy(8.dp), content = d)
+    @Composable fun Azioni(d: @Composable RowScope.() -> Unit) = Row(Modifier.horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp), content = d)
+    g.arrivate.forEach { a -> Carta(true) { T("${a.nome} vuole la tua amicizia", peso = Forte, dim = 17.sp); T("${a.email}. Se accetti, vi vedrete a vicenda i viaggi che scegliete di mostrare.", dim = 14.sp, col = k.tenue)
+        Azioni { Gettone("Accetta", true) { m.amicizia("rispondi", "Ora siete amici", "id" to a.id, "si" to 1) }; Gettone("Rifiuta", false) { m.amicizia("rispondi", "", "id" to a.id, "si" to 0) }; Gettone("Blocca", false) { m.amicizia("blocca", "", "id" to a.id) } } } }
+    g.amici.forEach { a -> Carta { T(a.nome, peso = Forte, dim = 17.sp); val v = a.viaggio
+        T(if (v == null) "Nessun viaggio in corso" else "Verso ${v.meta}, arriva alle ${DateFormat.getTimeFormat(ctx).format(Date(System.currentTimeMillis() + (v.secondi * 1000).toLong()))}, mancano ${NavEngine.shortDistance(v.metri)}", dim = 14.sp, col = k.tenue)
+        Azioni { if (v != null) Gettone("Vedi sulla mappa", true) { guarda(v) }; Gettone(if (a.mostro) "Vede i tuoi viaggi" else "Non vede i tuoi viaggi", false) { m.amicizia("mostra", "", "id" to a.id, "si" to if (a.mostro) 0 else 1) }
+            Gettone(if (elimina == a.id) "Conferma: elimina" else "Elimina", elimina == a.id) { if (elimina == a.id) { elimina = 0; m.amicizia("elimina", "Amicizia eliminata: non vi vedete più", "id" to a.id) } else elimina = a.id } } } }
+    if (g.amici.isEmpty() && g.arrivate.isEmpty()) T("Non hai ancora amici qui. Dai a qualcuno il tuo codice, oppure scrivi il suo.", col = k.tenue)
+    T("Aggiungi un amico", Modifier.padding(top = 8.dp), 19.sp, Forte)
+    Box(Modifier.fillMaxWidth().height(50.dp).border(2.dp, k.tenue, RoundedCornerShape(12.dp)).padding(horizontal = 12.dp), Alignment.CenterStart) { if (chi.isEmpty()) T("Codice amico o email", col = k.tenue); BasicTextField(chi, { chi = it }, Modifier.fillMaxWidth().semantics { contentDescription = "Codice amico o email" }, singleLine = true, textStyle = TextStyle(k.testo, 17.sp, fontFamily = Overpass), cursorBrush = SolidColor(k.primo)) }
+    Bottone("Invia richiesta", Modifier.fillMaxWidth()) { if (chi.isNotBlank()) { m.amicizia("invita", "Richiesta inviata, se la persona è iscritta", "chi" to chi.trim()); chi = "" } }
+    if (g.inviate > 0) T(if (g.inviate == 1) "Una richiesta in attesa di risposta." else "${g.inviate} richieste in attesa di risposta.", dim = 14.sp, col = k.tenue)
+    val cod = g.codice.take(4) + " " + g.codice.drop(4); T("Il tuo codice: $cod", Modifier.padding(top = 8.dp), 19.sp, Forte)
+    Bottone("Condividi il codice", Modifier.fillMaxWidth(), false) { ctx.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT, "Aggiungimi su Navigatore Italia, il mio codice amico è $cod: https://www.lenotedelfaro.it/app/nav/Navigatore-Italia.html"), null)) }
+    if (g.bloccati.isNotEmpty()) { T("Persone bloccate", Modifier.padding(top = 8.dp), 19.sp, Forte); g.bloccati.forEach { a -> Carta { T(a.nome, peso = Medio); Gettone("Sblocca", false) { m.amicizia("elimina", "", "id" to a.id) } } } }
 }
 @Composable private fun SezioneAggiornamenti(m: Motore) { val k = LocalTinte.current; val a = m.aggiornamenti
     T("Aggiornamenti", Modifier.padding(top = 8.dp), 19.sp, Forte)

@@ -19,18 +19,19 @@ import java.net.URLEncoder
 /** Accesso facoltativo con Google: i luoghi salvati stanno nello spazio privato dell'app su Google Drive. */
 class Conto(private val c: Context) {
     private val dati = "https://www.googleapis.com/auth/drive.appdata"
-    private var gettone = ""; private var preso = 0L
+    var gettone = ""; private set
+    private var preso = 0L; private var drive = true
 
     /** Chiede il permesso; se Google deve mostrare una schermata la passa a [mostra]. */
     fun entra(a: Activity, mostra: (PendingIntent) -> Unit, fatto: (String?) -> Unit) {
-        val r = AuthorizationRequest.builder().setRequestedScopes(listOf(Scope("openid"), Scope("email"), Scope(dati))).build()
+        val r = AuthorizationRequest.builder().setRequestedScopes(listOf(Scope("openid"), Scope("email"), Scope("https://www.googleapis.com/auth/userinfo.profile"), Scope(dati))).build()
         Identity.getAuthorizationClient(a).authorize(r).addOnSuccessListener { x -> val p = x.pendingIntent; if (x.hasResolution() && p != null) mostra(p) else fatto(usa(x)) }.addOnFailureListener { fatto(errore(it)) }
     }
     fun risposta(i: Intent?): String? = try { usa(Identity.getAuthorizationClient(c).getAuthorizationResultFromIntent(i)) } catch (e: ApiException) { errore(e) }
     /** Rinnova il permesso senza disturbare; se serve la persona, rinuncia. */
     fun silenzioso(a: Activity, fatto: () -> Unit) = entra(a, {}, { if (it == null) fatto() })
 
-    private fun usa(x: AuthorizationResult): String? { val t = x.accessToken; if (t.isNullOrEmpty() || dati !in x.grantedScopes) return "Per salvare i preferiti serve il permesso richiesto da Google."; gettone = t; preso = System.currentTimeMillis(); return null }
+    private fun usa(x: AuthorizationResult): String? { val t = x.accessToken; if (t.isNullOrEmpty()) return "Accesso Google non riuscito."; drive = dati in x.grantedScopes; gettone = t; preso = System.currentTimeMillis(); return null }
     private fun errore(e: Exception): String = when ((e as? ApiException)?.statusCode) { 16, 12501 -> "Accesso annullato."; 7 -> "Per accedere serve internet."; 10 -> "Google non riconosce questa versione dell'app: installa quella firmata, da lenotedelfaro.it."; else -> "Accesso Google non riuscito." + ((e as? ApiException)?.let { " (${it.statusCode})" } ?: " Servono i Google Play Services.") }
     fun esci() { gettone = "" }
     val attivo get() = gettone.isNotEmpty() && System.currentTimeMillis() - preso < 50 * 60_000L
@@ -50,6 +51,7 @@ class Conto(private val c: Context) {
 
     /** Unisce i luoghi del telefono con quelli già salvati e restituisce l'elenco completo. */
     fun sincronizza(locali: List<Voce>): List<Voce> {
+        if (!drive) throw IOException("Per salvare i preferiti consenti a Google lo spazio dell'app su Drive.")
         val f = JSONObject(chiama("https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&fields=files(id)&q=" + URLEncoder.encode("name='navigatore.json'", "UTF-8"))).optJSONArray("files") ?: JSONArray()
         val id = f.optJSONObject(0)?.optString("id") ?: ""
         val lontani = if (id.isEmpty()) emptyList() else Voce.elenco(try { JSONObject(chiama("https://www.googleapis.com/drive/v3/files/$id?alt=media")).optJSONArray("luoghi") } catch (e: org.json.JSONException) { null })

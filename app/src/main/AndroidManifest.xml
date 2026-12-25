@@ -42,6 +42,7 @@
             </intent-filter>
         </activity>
         <receiver android:name=".EsitoInstallazione" android:exported="false" />
+        <receiver android:name=".Riapri" android:exported="false"><intent-filter><action android:name="android.intent.action.MY_PACKAGE_REPLACED" /></intent-filter></receiver>
         <service android:name=".GuidaService" android:exported="false" android:foregroundServiceType="location" />
     </application>
 </manifest>

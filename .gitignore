@@ -5,3 +5,7 @@ local.properties
 *.apk
 *.jks
 node_modules/
+server/config.php
+server/dati/
+sito/
+finto/

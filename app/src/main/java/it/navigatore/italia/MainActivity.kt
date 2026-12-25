@@ -16,20 +16,27 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
+    /** Le prove automatiche funzionano solo nell'emulatore: su un telefono questi comandi sono ignorati. */
+    private val prova get() = intent.getBooleanExtra("prova", false) && Build.HARDWARE in setOf("ranchu", "goldfish")
+
     private val m: Motore by viewModels()
     private val chiedi = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { m.ascolta(); if (!m.permesso()) m.avviso = "Senza la posizione precisa il navigatore non può guidarti." }
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
+        if (prova) {
+            intent.getStringExtra("amici")?.let { k -> getSharedPreferences("amici", MODE_PRIVATE).edit().putString("chiave", k).commit() }
+            intent.getStringExtra("sito")?.let { m.aggiornamenti.sito = it }
+        }
         enableEdgeToEdge()
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         setContent { Schermate(m) }
-        if (intent.getBooleanExtra("prova", false)) provaAutomatica() else if (!m.permesso()) chiedi.launch(listOfNotNull(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION, if (Build.VERSION.SDK_INT >= 33) Manifest.permission.POST_NOTIFICATIONS else null).toTypedArray())
+        if (prova) provaAutomatica() else if (!m.permesso()) chiedi.launch(listOfNotNull(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION, if (Build.VERSION.SDK_INT >= 33) Manifest.permission.POST_NOTIFICATIONS else null).toTypedArray())
         apri(intent)
-        if (m.memoria.conto.isNotEmpty() && !intent.getBooleanExtra("prova", false)) m.conto.silenzioso(this) { m.sincronizza(true) }
+        if (m.memoria.conto.isNotEmpty() && !prova) m.conto.silenzioso(this) { m.sincronizza(true) }
     }
 
-    override fun onStart() { super.onStart(); m.controllaRete(); m.zone.aggiorna(); m.manutenzione(); if (!intent.getBooleanExtra("prova", false)) m.ascolta() }
+    override fun onStart() { super.onStart(); m.controllaRete(); m.zone.aggiorna(); m.manutenzione(); if (!prova) m.ascolta() }
     override fun onStop() { super.onStop(); m.riposa() }
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); apri(i) }
 
@@ -44,7 +51,7 @@ class MainActivity : ComponentActivity() {
 
     /** Percorso dimostrativo a Bologna, usato da GitHub per controllare l'app dopo ogni modifica. */
     private fun provaAutomatica() {
-        intent.getStringExtra("stile")?.let { m.memoria.stile = it }; intent.getStringExtra("notte")?.let { m.memoria.notte = it }; m.memoria.vista = intent.getStringExtra("vista") ?: "dietro"; intent.getStringExtra("sito")?.takeIf { it.startsWith("http://localhost:") }?.let { m.aggiornamenti.sito = it }; intent.getStringExtra("modo")?.let { m.memoria.modo = it }; intent.getStringExtra("auto")?.let { m.memoria.auto = it }; m.memoria.imposta("caselli", intent.getBooleanExtra("caselli", false))
+        intent.getStringExtra("stile")?.let { m.memoria.stile = it }; intent.getStringExtra("notte")?.let { m.memoria.notte = it }; m.memoria.vista = intent.getStringExtra("vista") ?: "dietro"; intent.getStringExtra("modo")?.let { m.memoria.modo = it }; intent.getStringExtra("auto")?.let { m.memoria.auto = it }; m.memoria.imposta("caselli", intent.getBooleanExtra("caselli", false))
         lifecycleScope.launch {
             delay(3000); m.fissa(44.4938, 11.3387); if (intent.getStringExtra("fase") == "casa") return@launch
             if (intent.getStringExtra("fase") == "aggiorna") { m.memoria.salva(Luogo("Casa di prova", "", 44.5, 11.3), "casa"); m.manutenzione(true); repeat(120) { if (m.aggiornamenti.pronta.isEmpty()) delay(500) }; android.util.Log.i("navigatore", "aggiornamento: ${m.aggiornamenti.pronta} ${m.aggiornamenti.stato}"); m.apri = "app"; delay(6000); m.aggiornamenti.installa(); return@launch }

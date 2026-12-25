@@ -1,7 +1,8 @@
 // Accesso facoltativo con Google: preferiti e recenti finiscono nello spazio privato dell'app su Google Drive.
 import { unisci } from './nucleo.js';
-const AMBITI = 'openid email https://www.googleapis.com/auth/drive.appdata', FILE = 'navigatore.json';
-let gettone = null, scade = 0;
+const AMBITI = 'openid email profile https://www.googleapis.com/auth/drive.appdata', FILE = 'navigatore.json';
+let gettone = null, scade = 0, senzaDrive = false;
+export const pass = () => gettone;
 // codice pubblico del progetto Google; funziona solo dai siti autorizzati nella console
 const ID = '558249912702-tha9hkph79fnsbji913sclqh7fjtvsk2.apps.googleusercontent.com';
 export const possibile = () => /(^|\.)lenotedelfaro\.it$/.test(location.hostname) && location.protocol === 'https:';
@@ -11,13 +12,14 @@ export async function prepara() { if (possibile()) await carica(); }
 export async function entra(email) {
   if (!possibile()) throw new Error('L’accesso Google funziona aprendo il navigatore da lenotedelfaro.it.');
   await carica();
-  await new Promise((si, no) => google.accounts.oauth2.initTokenClient({ client_id: ID, scope: AMBITI, login_hint: email || undefined, callback: (r) => { if (r.error) return no(new Error('Accesso non riuscito.')); if (!google.accounts.oauth2.hasGrantedAllScopes(r, AMBITI.split(' ')[2])) return no(new Error('Per salvare i preferiti serve il permesso richiesto da Google.')); gettone = r.access_token; scade = Date.now() + (r.expires_in - 60) * 1000; si(); }, error_callback: () => no(new Error('Accesso annullato.')) }).requestAccessToken({ prompt: '' }));
+  await new Promise((si, no) => google.accounts.oauth2.initTokenClient({ client_id: ID, scope: AMBITI, login_hint: email || undefined, callback: (r) => { if (r.error) return no(new Error('Accesso non riuscito.')); if (!google.accounts.oauth2.hasGrantedAllScopes(r, AMBITI.split(' ')[3])) senzaDrive = true; gettone = r.access_token; scade = Date.now() + (r.expires_in - 60) * 1000; si(); }, error_callback: () => no(new Error('Accesso annullato.')) }).requestAccessToken({ prompt: '' }));
   return (await (await chiama('https://www.googleapis.com/oauth2/v3/userinfo')).json()).email ?? '';
 }
 export function esci() { gettone = null; }
 async function chiama(u, o = {}) { const r = await fetch(u, { ...o, headers: { ...o.headers, Authorization: 'Bearer ' + gettone } }); if (!r.ok) throw new Error('Google ha risposto con un errore (' + r.status + ').'); return r; }
 /** Unisce i luoghi di questo dispositivo con quelli salvati e restituisce l'elenco completo. */
 export async function sincronizza(locali) {
+  if (senzaDrive) throw new Error('Per salvare i preferiti consenti a Google lo spazio dell’app su Drive.');
   const l = (await (await chiama(`https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&fields=files(id)&q=${encodeURIComponent(`name='${FILE}'`)}`)).json()).files ?? [];
   let lontani = []; if (l[0]) try { lontani = (await (await chiama(`https://www.googleapis.com/drive/v3/files/${l[0].id}?alt=media`)).json()).luoghi ?? []; } catch (e) { if (!(e instanceof SyntaxError)) throw e; }
   const tutti = unisci(locali, lontani), corpo = JSON.stringify({ versione: 1, luoghi: tutti });

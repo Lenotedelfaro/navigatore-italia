@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Utenze del navigatore</title>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;font:500 16px/1.45 "Trebuchet MS",sans-serif;color:#14202b;background:#eef2f4}
+header{background:#0b4ea2;color:#fff;padding:20px 24px}h1{margin:0;font-size:24px}main{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+button,input{font:inherit}button{min-height:44px;border:2px solid #46545f;border-radius:10px;background:#fff;color:#14202b;font-weight:700;padding:0 14px;cursor:pointer}button.pieno{background:#0b4ea2;border-color:#0b4ea2;color:#fff}button:focus-visible,input:focus-visible{outline:3px solid #c28a00;outline-offset:2px}
+input{width:100%;max-width:380px;min-height:46px;border:2px solid #46545f;border-radius:10px;padding:0 12px;margin:0 0 14px}
+ul{list-style:none;margin:0;padding:0}li{background:#fff;border-bottom:1px solid #dde3e7;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}li:first-child{border-radius:12px 12px 0 0}li:last-child{border-radius:0 0 12px 12px}li>div:first-child{flex:1 1 280px;min-width:0;overflow-wrap:anywhere}small{display:block;color:#46545f;font-size:14px}.sospeso b{text-decoration:line-through}
+#m{margin:14px 0;font-weight:700}
+</style></head><body>
+<header><h1>Utenze del navigatore</h1></header>
+<main><p id="m" role="status">Entra con l'account Google indicato in config.php.</p><button id="entra" class="pieno">Accedi con Google</button><section id="s" hidden><label for="f">Cerca per nome o email</label><input id="f" type="search"><ul id="l"></ul></section></main>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script>
+'use strict';
+const $=i=>document.getElementById(i),ID='558249912702-tha9hkph79fnsbji913sclqh7fjtvsk2.apps.googleusercontent.com';let chiave='',utenti=[],io=0;
+try{chiave=localStorage['nav.chiaveSito']||''}catch(e){}
+async function api(azione,d){const r=await fetch('api.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({azione,chiave},d))});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.errore||'Il servizio non risponde.');return j}
+const data=t=>new Date(t*1000).toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'});
+function el(t,p,...c){const e=Object.assign(document.createElement(t),p||{});e.append(...c);return e}
+function mostra(){const f=$('f').value.toLowerCase();$('l').replaceChildren(...utenti.filter(u=>(u.nome+u.email).toLowerCase().includes(f)).map(u=>{
+  const a=el('button',{textContent:u.sospeso?'Riattiva':'Sospendi',onclick:()=>fai('sospendi',{id:u.id,si:u.sospeso?0:1})}),b=el('button',{textContent:'Elimina'});let si=false;b.onclick=()=>{if(!si){si=true;b.textContent='Conferma: elimina tutto';b.className='pieno';return}fai('rimuovi',{id:u.id})};
+  return el('li',{className:u.sospeso?'sospeso':''},el('div',{},el('b',{textContent:u.nome}),el('small',{textContent:u.email}),el('small',{textContent:`Iscritto il ${data(u.creato)}, ultimo accesso ${data(u.visto)}, ${u.amici===1?'1 amico':u.amici+' amici'}`})),...(u.id===io?[el('small',{textContent:'Sei tu'})]:[a,b]))}))}
+async function fai(az,d){try{const r=await api(az,d);utenti=r.utenti;io=r.io;$('m').textContent=utenti.length===1?'1 persona iscritta':utenti.length+' persone iscritte';$('s').hidden=false;$('entra').hidden=true;mostra()}catch(e){$('m').textContent=e.message}}
+$('f').oninput=mostra;
+$('entra').onclick=()=>{if(!window.google){$('m').textContent='Google non è raggiungibile: ricarica la pagina.';return}google.accounts.oauth2.initTokenClient({client_id:ID,scope:'openid email profile',callback:async r=>{if(r.error)return;try{const x=await api('entra',{gettone:r.access_token});chiave=x.chiave;try{localStorage['nav.chiaveSito']=chiave}catch(e){}fai('gestione')}catch(e){$('m').textContent=e.message}}}).requestAccessToken()};
+if(chiave)fai('gestione');
+</script></body></html>

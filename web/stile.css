@@ -71,3 +71,7 @@ body:has(#itinerari:not([hidden])) #vicini,body:has(#esiti:not([hidden])) #vicin
 a.link{display:block}.google{width:100%}
 dialog .tre button{font-size:14px}
 .testa h2{flex:1}
+#b-amici{position:relative}#b-amici[data-n]:not([data-n=""])::after{content:attr(data-n);position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;border-radius:11px;background:#c2189b;color:#fff;font-size:13px;font-weight:800;line-height:24px}
+.in-guida #b-amici,.in-guida #b-garage,.in-guida #b-altro{display:none}
+.amico{padding:12px 14px;margin-top:8px;border-radius:14px;background:var(--cam)}.amico b{display:block;font-size:17px}.amico small{display:block;font-size:14px;color:var(--mut)}.amico.nuovo{border:2.5px solid var(--pri)}
+.azioni{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.mini{height:44px;border:2px solid var(--mut);border-radius:12px;background:none;color:var(--ink);font-weight:700;font-size:14px;padding:3px 14px 0}.mini.pieno{background:var(--pri);border-color:var(--pri);color:var(--sup)}

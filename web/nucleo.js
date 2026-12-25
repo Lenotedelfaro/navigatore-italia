@@ -4,7 +4,7 @@ export const dist = (a, b) => { const x = (b[0] - a[0]) * K * Math.cos((a[1] + b
 export const dir = (a, b) => { const d = (b[0] - a[0]) * K, y = Math.sin(d) * Math.cos(b[1] * K), x = Math.cos(a[1] * K) * Math.sin(b[1] * K) - Math.sin(a[1] * K) * Math.cos(b[1] * K) * Math.cos(d); return (Math.atan2(y, x) / K + 360) % 360; };
 export const ang = (a, b) => { let d = (b - a) % 360; return d > 180 ? d - 360 : d < -180 ? d + 360 : d; };
 const proj = (p, a, b) => { const c = Math.cos(p[1] * K), m = K * R, bx = (b[0] - a[0]) * c * m, by = (b[1] - a[1]) * m, px = (p[0] - a[0]) * c * m, py = (p[1] - a[1]) * m, l = bx * bx + by * by, t = l ? Math.max(0, Math.min(1, (px * bx + py * by) / l)) : 0; return [t, Math.hypot(px - t * bx, py - t * by)]; };
-function decode(s) { const o = []; let i = 0, la = 0, lo = 0; const v = () => { let r = 0, m = 1, b; do { b = s.charCodeAt(i++) - 63; r += (b & 31) * m; m *= 32; } while (b >= 32); return r % 2 ? -(r + 1) / 2 : r / 2; }; while (i < s.length) { la += v(); lo += v(); o.push([lo / 1e6, la / 1e6]); } return o; }
+export function decode(s) { const o = []; let i = 0, la = 0, lo = 0; const v = () => { let r = 0, m = 1, b; do { b = s.charCodeAt(i++) - 63; r += (b & 31) * m; m *= 32; } while (b >= 32); return r % 2 ? -(r + 1) / 2 : r / 2; }; while (i < s.length) { la += v(); lo += v(); o.push([lo / 1e6, la / 1e6]); } return o; }
 const ORD = ['prima', 'seconda', 'terza', 'quarta', 'quinta', 'sesta', 'settima', 'ottava'];
 export const nomeVia = (m) => m.ref && m.via && !m.via.includes(m.ref) ? m.ref + ' ' + m.via : m.via || m.ref || '';
 export function frase(m) {

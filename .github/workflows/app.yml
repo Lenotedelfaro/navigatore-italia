@@ -62,7 +62,7 @@ jobs:
           B=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1); cp $B/lib/apksigner.jar .
           for f in uscita/Navigatore-Italia-emulatore.apk nuova/nuova.apk; do $B/apksigner sign --ks prova.p12 --ks-pass pass:provaprova --out firmata.apk $f && mkdir -p sito && mv firmata.apk sito/$(basename $f); done
           python tools/aggiornamento.py sito/aggiornamento.zip 900000 1.0.900000 prova.p12 provaprova "Prova di aggiornamento" x86_64=sito/nuova.apk --contenuti 900000
-          (cd sito && nohup python3 -m http.server 8099 > ../sito.log 2>&1 &)
+          sh tools/prova/sito.sh
       - name: Mappe per la prova senza rete
         run: |
           mkdir -p offline && cd offline
@@ -77,7 +77,7 @@ jobs:
         run: |
           cp -r schermate "$RUNNER_TEMP/s" || mkdir -p "$RUNNER_TEMP/s"; cp apksigner.jar sito.log "$RUNNER_TEMP/s/" || true
           git config user.name github-actions; git config user.email github-actions@github.com
-          git checkout --orphan prove && git rm -rfq . && rm -rf offline uscita schermate && cp "$RUNNER_TEMP"/s/* . && git add -A && git commit -qm "Prova automatica ${GITHUB_RUN_NUMBER}" && git push -fq origin prove
+          git checkout --orphan prove && git rm -rfq . && rm -rf offline uscita schermate sito nuova firmata* prova.p12 amico.txt finto && cp "$RUNNER_TEMP"/s/* . && git add -A && git commit -qm "Prova automatica ${GITHUB_RUN_NUMBER}" && git push -fq origin prove
   pubblica:
     needs: prova
     runs-on: ubuntu-latest
