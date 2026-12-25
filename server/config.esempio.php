@@ -8,6 +8,6 @@ return [
   // Lascia null per usare un archivio nella cartella dati/ (nessuna configurazione).
   // Con MySQL: ['host' => 'localhost', 'nome' => 'nomedatabase', 'utente' => 'utente', 'password' => 'password']
   'mysql' => null,
-  // Chiave gratuita di developer.tomtom.com: accende il traffico per tutti quelli che usano l'app e la pagina.
+  // Chiave gratuita: registrati su my.tomtom.com e copiala da my.tomtom.com/keys; accende il traffico per tutti quelli che usano l'app e la pagina.
   'tomtom' => '',
 ];

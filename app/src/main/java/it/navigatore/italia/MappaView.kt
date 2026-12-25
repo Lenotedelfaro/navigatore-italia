@@ -144,7 +144,7 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
             zoom += (zz - zoom) * (1 - exp(-dt * if (Math.abs(zz - zoom) > 0.6) 2.4 else 0.7))
             val alto = height * when (vista) { "strada" -> 0.56; "alto" -> 0.28; "nord" -> 0.0; else -> if (width < height && m.memoria.stile == "plastico" && !m.notte) 0.12 else 0.32 }; val lato = if (width > height) width * 0.3 else 0.0
             // l'auto sta a metà fra il margine alto e il fondo: non deve finire sotto il pannello
-            val libero = if (width > height) alto else minOf(alto, 2 * (height - m.pannello - 96 * resources.displayMetrics.density) - height).coerceAtLeast(0.0)
+            val libero = if (width > height) alto else minOf(alto, 2.0 * (height - m.pannello - 96 * resources.displayMetrics.density) - height).coerceAtLeast(0.0)
             margine = if (margine < 0) libero else margine + (libero - margine) * (1 - exp(-dt * 4.0))
             x.moveCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng(pLat, pLon)).zoom(zoom).bearing(if (vista == "nord") 0.0 else pDir).tilt(if (m.tre) 60.0 else 0.0).padding(lato, margine, 0.0, 0.0).build()))
         }
