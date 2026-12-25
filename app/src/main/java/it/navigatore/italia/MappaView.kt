@@ -123,14 +123,15 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
             // si anticipa la posizione in base alla velocità, così il movimento resta continuo fra un segnale e l'altro
             val (tLat, tLon, tDir) = m.prevista(t) ?: Triple(p.lat, p.lon, p.dir)
             val k = 1 - exp(-dt * 5.0); pLat += (tLat - pLat) * k; pLon += (tLon - pLon) * k
-            pDir = (pDir + Geo.angle(pDir, tDir) * (1 - exp(-dt * 4.0)) + 360) % 360
+            if (Geo.dist(pLat, pLon, tLat, tLon) < 0.02) { pLat = tLat; pLon = tLon }
+            if (Math.abs(Geo.angle(pDir, tDir)) < 0.05) pDir = tDir else pDir = (pDir + Geo.angle(pDir, tDir) * (1 - exp(-dt * 4.0)) + 360) % 360
         }
         if (m.guida != null && m.segue && pronta) {
             val v = m.velocita * 3.6; val base = when { m.modo == "piedi" -> 18.2; v > 100 -> 15.4; v > 70 -> 16.0; v > 45 -> 16.6; else -> 17.2 }; val vista = m.memoria.vista
             // da strada: molto vicino e con l'auto in basso, così l'orizzonte entra nello schermo
-            val z = when (vista) { "strada" -> when { m.modo == "piedi" -> 21.8; v > 80 -> 19.4; v > 45 -> 20.3; else -> 21.2 }; "alto" -> base + 1.1; else -> base }
+            val z = when (vista) { "strada" -> when { m.modo == "piedi" -> 21.6; v > 80 -> 19.3; v > 45 -> 20.1; else -> 20.9 }; "alto" -> base + 1.1; else -> base }
             zoom += (z - zoom) * (1 - exp(-dt * if (Math.abs(z - zoom) > 1.5) 2.2 else 0.7))
-            val alto = height * when (vista) { "strada" -> 0.6; "alto" -> 0.28; "nord" -> 0.0; else -> if (width < height && m.memoria.stile == "plastico" && !m.notte) 0.12 else 0.32 }; val lato = if (width > height) width * 0.3 else 0.0
+            val alto = height * when (vista) { "strada" -> 0.56; "alto" -> 0.28; "nord" -> 0.0; else -> if (width < height && m.memoria.stile == "plastico" && !m.notte) 0.12 else 0.32 }; val lato = if (width > height) width * 0.3 else 0.0
             x.moveCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng(pLat, pLon)).zoom(zoom).bearing(if (vista == "nord") 0.0 else pDir).tilt(if (m.tre) 60.0 else 0.0).padding(lato, alto, 0.0, 0.0).build()))
         }
         val c = x.cameraPosition; val pad = c.padding

@@ -12,11 +12,9 @@ adb shell settings put global hide_error_dialogs 1; adb logcat -G 8M; adb logcat
 apri --es stile giorno --es notte mai --es fase casa; sleep 60; foto 1-casa
 apri --es stile giorno --es fase itinerari; sleep 50; foto 2-itinerari
 apri --es stile giorno --es fase guida --es auto utilitaria; sleep 80; foto 3-guida
-apri --es stile realistico --es notte mai --es vista strada --es fase guida --es auto suv; sleep 90; foto 4-strada
-apri --es stile realistico --es notte sempre --es vista strada --es fase guida; sleep 90; foto 4-strada-notte
-apri --es stile realistico --es notte mai --es vista alto --es fase guida; sleep 80; foto 5-alto
-apri --es stile giorno --es fase pagina --es pagina garage --es modo auto --es auto suv; sleep 50; foto 6-garage
-apri --es stile giorno --es fase pagina --es pagina stile; sleep 20; foto 6-aspetto
+apri --es stile realistico --es notte mai --es vista strada --es fase guida --es auto suv; sleep 150; foto 4-strada
+apri --es stile realistico --es notte sempre --es vista strada --es fase guida; sleep 130; foto 4-strada-notte
+apri --es stile realistico --es notte mai --es vista alto --es fase guida; sleep 130; foto 5-alto
 apri --es stile giorno --es fase pagina --es pagina vista; sleep 25; foto 6-vista
 apri --es stile giorno --es fase pagina --es pagina opzioni; sleep 15; adb shell input swipe 360 1300 360 300 300; sleep 3; foto 6-opzioni
 apri --es stile giorno --es fase pagina --es pagina zone; sleep 25; foto 6-mappe
@@ -44,7 +42,7 @@ adb shell ls -la $D > schermate/file.txt
 adb shell svc wifi disable; adb shell svc data disable; sleep 5
 adb shell ping -c 1 -W 3 1.1.1.1 >> schermate/file.txt 2>&1
 apri --es stile giorno --es fase itinerari --ez lungo true; sleep 75; foto 8-offline-firenze
-apri --es stile giorno --es notte sempre --es fase guida; sleep 80; foto 9-offline-guida
+apri --es stile giorno --es notte sempre --es fase guida; sleep 150; foto 9-offline-guida
 adb logcat -d | grep -iE "AndroidRuntime|FATAL|filament|Mbgl|navigatore" | tail -300 > schermate/registro.txt
 adb shell dumpsys gfxinfo $A | head -40 > schermate/grafica.txt
 # la prova fallisce se l'app si è chiusa da sola

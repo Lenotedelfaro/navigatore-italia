@@ -60,6 +60,9 @@ class VeicoloView(ctx: Context) : TextureView(ctx), UiHelper.RendererCallback {
     private var w = 0; private var h = 0
     private var fermo = false
     private var quadri = 0
+    /** Fotogrammi da disegnare comunque; poi, se nulla si muove, la GPU riposa. */
+    private var forza = 6
+    private var ultimaVista = DoubleArray(0)
 
     /** Lunghezza a schermo, in dp. */
     var misura = 76.0
@@ -103,13 +106,13 @@ class VeicoloView(ctx: Context) : TextureView(ctx), UiHelper.RendererCallback {
         return t
     }
 
-    fun notte(v: Boolean) { ambiente.intensity = if (v) 15000f else 42000f; engine.lightManager.apply { setIntensity(getInstance(sole), if (v) 34000f else 105000f) } }
+    fun notte(v: Boolean) { forza = 6; ambiente.intensity = if (v) 15000f else 42000f; engine.lightManager.apply { setIntensity(getInstance(sole), if (v) 34000f else 105000f) } }
 
     /** Carica un modello GLB e lo colora. */
     fun carica(id: String, dati: () -> ByteArray, lunghezza: Float, giro: Int) {
         lungo = lunghezza; girato = giro
         if (id == chiave) return
-        chiave = id
+        chiave = id; forza = 6
         modello?.let { scene.removeEntities(it.entities); lettore.destroyAsset(it) }; modello = null
         val d = dati(); val b = ByteBuffer.allocateDirect(d.size).order(ByteOrder.nativeOrder()).put(d); b.flip()
         val m = lettore.createAsset(b) ?: return
@@ -120,7 +123,7 @@ class VeicoloView(ctx: Context) : TextureView(ctx), UiHelper.RendererCallback {
     }
 
     fun colora(argb: Int) {
-        val m = modello ?: return
+        val m = modello ?: return; forza = 6
         fun c(s: Int) = ((argb shr s) and 255) / 255f
         val l = Colors.toLinear(Colors.RgbType.SRGB, c(16), c(8), c(0))
         m.instance.materialInstances.filter { it.name == "vernice" }.forEach { it.setParameter("baseColorFactor", l[0], l[1], l[2], 1f) }
@@ -128,11 +131,11 @@ class VeicoloView(ctx: Context) : TextureView(ctx), UiHelper.RendererCallback {
 
     override fun onNativeWindowChanged(surface: Surface) {
         catena?.let { engine.destroySwapChain(it) }
-        catena = engine.createSwapChain(surface, aiuto.swapChainFlags)
+        forza = 6; catena = engine.createSwapChain(surface, aiuto.swapChainFlags)
         display?.let { schermo.attach(renderer, it) }
     }
     override fun onDetachedFromSurface() { schermo.detach(); catena?.let { engine.destroySwapChain(it); engine.flushAndWait(); catena = null } }
-    override fun onResized(width: Int, height: Int) { w = width; h = height; view.viewport = Viewport(0, 0, width, height) }
+    override fun onResized(width: Int, height: Int) { forza = 6; w = width; h = height; view.viewport = Viewport(0, 0, width, height) }
 
     private val mat = FloatArray(16)
     private fun metti(x: Double, y: Double, z: Double, rotta: Double, s: Double) {
@@ -145,6 +148,10 @@ class VeicoloView(ctx: Context) : TextureView(ctx), UiHelper.RendererCallback {
     fun disegna(q: Inquadratura, lat: Double, lon: Double, rotta: Double, nanos: Long) {
         if (fermo || w == 0 || h == 0) return
         val s = catena ?: return
+        if (!vetrina) {
+            val ora = doubleArrayOf(q.lat, q.lon, q.zoom, q.rotta, q.inclina, q.sx, q.su, q.dx, q.giu, lat, lon, rotta, misura, if (visibile) 1.0 else 0.0)
+            if (ora.contentEquals(ultimaVista)) { if (forza <= 0) return; forza-- } else { ultimaVista = ora; forza = 3 }
+        }
         if (vetrina) {
             val a = nanos / 1e9 * 0.5; val d = if (lungo < 3) 2.9 else lungo * 1.55
             metti(0.0, 0.0, 0.0, Math.toDegrees(a), scalaModello.toDouble())

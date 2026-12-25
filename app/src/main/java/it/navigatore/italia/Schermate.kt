@@ -348,7 +348,7 @@ private val Verde = c(0x00703C); private val Blu = c(0x0B4EA2); private val Brun
     var elimina by remember { mutableIntStateOf(0) }; var chi by remember { mutableStateOf("") }
     if (!g.iscritto) { T("Con un accesso puoi vedere sulla mappa i viaggi degli amici che accetti, e loro i tuoi quando decidi di mostrarli."); Bottone(if (m.occupato) "Attendi…" else "Accedi con Google", Modifier.fillMaxWidth(), fai = entra); return@Pagina }
     @Composable fun Carta(nuovo: Boolean = false, d: @Composable ColumnScope.() -> Unit) = Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(k.campo).border(2.5.dp, if (nuovo) k.primo else Color.Transparent, RoundedCornerShape(14.dp)).padding(14.dp, 12.dp), Arrangement.spacedBy(8.dp), content = d)
-    @Composable fun Azioni(d: @Composable RowScope.() -> Unit) = Row(Modifier.horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp), content = d)
+    @OptIn(ExperimentalLayoutApi::class) @Composable fun Azioni(d: @Composable FlowRowScope.() -> Unit) = FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp), content = d)
     g.arrivate.forEach { a -> Carta(true) { T("${a.nome} vuole la tua amicizia", peso = Forte, dim = 17.sp); T("${a.email}. Se accetti, vi vedrete a vicenda i viaggi che scegliete di mostrare.", dim = 14.sp, col = k.tenue)
         Azioni { Gettone("Accetta", true) { m.amicizia("rispondi", "Ora siete amici", "id" to a.id, "si" to 1) }; Gettone("Rifiuta", false) { m.amicizia("rispondi", "", "id" to a.id, "si" to 0) }; Gettone("Blocca", false) { m.amicizia("blocca", "", "id" to a.id) } } } }
     g.amici.forEach { a -> Carta { T(a.nome, peso = Forte, dim = 17.sp); val v = a.viaggio
