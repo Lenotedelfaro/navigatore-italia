@@ -161,6 +161,14 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     private val attr = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_NAVIGATION_GUIDANCE).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()
     private val focus = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK).setAudioAttributes(attr).build()
 
+    /** Segue la rete in tempo reale: senza segnale si passa da soli alle mappe salvate, e viceversa. */
+    private val ascoltaRete = object : ConnectivityManager.NetworkCallback() {
+        override fun onCapabilitiesChanged(n: android.net.Network, k: NetworkCapabilities) = cambia(k.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) && k.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED))
+        override fun onLost(n: android.net.Network) = cambia(false)
+        private fun cambia(si: Boolean) { viewModelScope.launch(Dispatchers.Main) { if (online == si) return@launch; online = si
+            avviso = if (si) "Rete tornata" else if (zone.mappe().isNotEmpty()) "Senza rete: uso le mappe salvate" else "Senza rete. Per navigare lo stesso scarica le mappe offline quando torna." } }
+    }
+
     init {
         voce = TextToSpeech(app) { s ->
             vocePronta = s == TextToSpeech.SUCCESS && (voce?.setLanguage(Locale.ITALIAN) ?: -2) >= TextToSpeech.LANG_AVAILABLE
@@ -185,13 +193,6 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     }
 
     fun controllaRete() { online = cm.getNetworkCapabilities(cm.activeNetwork)?.let { it.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) && it.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) } == true }
-    /** Segue la rete in tempo reale: senza segnale si passa da soli alle mappe salvate, e viceversa. */
-    private val ascoltaRete = object : ConnectivityManager.NetworkCallback() {
-        override fun onCapabilitiesChanged(n: android.net.Network, k: NetworkCapabilities) = cambia(k.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) && k.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED))
-        override fun onLost(n: android.net.Network) = cambia(false)
-        private fun cambia(si: Boolean) { viewModelScope.launch(Dispatchers.Main) { if (online == si) return@launch; online = si
-            avviso = if (si) "Rete tornata" else if (zone.mappe().isNotEmpty()) "Senza rete: uso le mappe salvate" else "Senza rete. Per navigare lo stesso scarica le mappe offline quando torna." } }
-    }
 
     fun apriZone() { viewModelScope.launch(Dispatchers.IO) { ricerca.apri(zone.indici()); planner.names = StreetNames(zone.mappe().mapNotNull { try { PmTiles(it) } catch (e: Exception) { null } }) } }
 
