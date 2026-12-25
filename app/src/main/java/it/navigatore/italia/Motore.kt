@@ -145,7 +145,9 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
         calcola = true; errore = ""; meteo = ""; percorsi = emptyList(); giro++
         lavoro = viewModelScope.launch {
             try {
+                val t0 = SystemClock.elapsedRealtime()
                 val r = withContext(Dispatchers.Default) { planner.plan(richiesta(p.lat, p.lon, a), online) }
+                android.util.Log.i("navigatore", "percorso ${r.source}: ${r.routes.joinToString { "${(it.meters / 1000).toInt()} km ${(it.seconds / 60).toInt()} min ${it.via}" }} calcolato in ${SystemClock.elapsedRealtime() - t0} ms")
                 percorsi = r.routes; fonte = r.source; scelto = r.routes.indexOfFirst { it.label == "Più veloce" }.coerceAtLeast(0); meteo = r.warning; giro++
                 if (online && memoria.attiva("meteo")) launch(Dispatchers.IO) { try { Meteo.check(r.routes[0], System.currentTimeMillis()).takeIf { it.isNotEmpty() }?.let { meteo = listOf(meteo, it).filter(String::isNotEmpty).joinToString(" ") } } catch (e: Exception) { /* facoltativo */ } }
             } catch (e: CancellationException) { throw e } catch (e: Throwable) { errore = e.message ?: "Percorso non trovato" } finally { if (lavoro === coroutineContext[Job]) calcola = false }

@@ -119,6 +119,7 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         q.zoom = c.zoom; q.rotta = c.bearing; q.inclina = c.tilt
         if (pad != null && pad.size == 4) { q.sx = pad[0]; q.su = pad[1]; q.dx = pad[2]; q.giu = pad[3] }
         veicolo.visibile = pronta
+        veicolo.misura = 34.0 + 42.0 * ((q.zoom - 12.5) / 3.5).coerceIn(0.0, 1.0) // più piccolo quando si guarda da lontano
         veicolo.disegna(q, pLat, pLon, pDir, t)
     }
 }

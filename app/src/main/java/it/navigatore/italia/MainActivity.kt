@@ -43,10 +43,10 @@ class MainActivity : ComponentActivity() {
 
     /** Percorso dimostrativo a Bologna, usato da GitHub per controllare l'app dopo ogni modifica. */
     private fun provaAutomatica() {
-        intent.getStringExtra("stile")?.let { m.memoria.stile = it }; intent.getStringExtra("modo")?.let { m.memoria.modo = it }; intent.getStringExtra("auto")?.let { m.memoria.auto = it }
+        intent.getStringExtra("stile")?.let { m.memoria.stile = it }; intent.getStringExtra("modo")?.let { m.memoria.modo = it }; intent.getStringExtra("auto")?.let { m.memoria.auto = it }; m.memoria.imposta("caselli", intent.getBooleanExtra("caselli", false))
         lifecycleScope.launch {
             delay(3000); m.fissa(44.4938, 11.3387); if (intent.getStringExtra("fase") == "casa") return@launch
-            delay(1500); m.vaiA(Luogo("Fiera di Bologna", "Viale Aldo Moro, Bologna", 44.5100, 11.3600))
+            delay(1500); m.vaiA(if (intent.getBooleanExtra("lungo", false)) Luogo("Firenze", "Piazza del Duomo", 43.7731, 11.2560) else Luogo("Fiera di Bologna", "Viale Aldo Moro, Bologna", 44.5100, 11.3600))
             if (intent.getStringExtra("fase") == "itinerari") return@launch
             repeat(60) { if (m.percorsi.isEmpty()) delay(500) }
             delay(1500); m.parti(true)

@@ -13,9 +13,9 @@ apri --es stile giorno --es fase casa; sleep 60; foto 1-casa
 apri --es stile giorno --es fase itinerari; sleep 55; foto 2-itinerari
 apri --es stile giorno --es fase guida --es auto utilitaria; sleep 85; foto 3-guida
 apri --es stile notte --es fase guida --es auto crossover; sleep 75; foto 4-notte
-apri --es stile plastico --es fase guida --es modo moto; sleep 75; foto 5-moto
+apri --es stile plastico --es fase guida --es modo moto; sleep 60; foto 5-moto
 apri --es stile giorno --es fase casa --es modo auto --es auto suv; sleep 25
-adb shell input tap 655 475; sleep 15; foto 6-garage
+adb shell input tap 655 475; sleep 35; foto 6-garage
 # senza rete, con le mappe salvate
 D=/sdcard/Android/data/$A/files/mappe
 adb shell mkdir -p $D
@@ -23,7 +23,8 @@ for f in offline/*; do adb push $f $D/ > /dev/null; done
 adb shell ls -la $D > schermate/file.txt
 adb shell svc wifi disable; adb shell svc data disable; sleep 5
 adb shell ping -c 1 -W 3 1.1.1.1 >> schermate/file.txt 2>&1
-apri --es stile giorno --es fase itinerari; sleep 60; foto 7-offline-itinerari
+apri --es stile giorno --es fase itinerari --ez lungo true; sleep 75; foto 7-offline-firenze
+apri --es stile giorno --es fase itinerari --ez lungo true --ez caselli true; sleep 60; foto 7-offline-senza-caselli
 apri --es stile notte --es fase guida; sleep 80; foto 8-offline-guida
 adb logcat -d | grep -iE "AndroidRuntime|FATAL|filament|Mbgl|navigatore" | tail -300 > schermate/registro.txt
 adb shell dumpsys gfxinfo $A | head -40 > schermate/grafica.txt
