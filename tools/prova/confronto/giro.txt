@@ -1,3 +1,3 @@
-giro=1 prova breve
-quanti=12
-tetto=200
+giro=2 completo
+quanti=300
+tetto=1900
