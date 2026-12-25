@@ -69,7 +69,7 @@ class VeicoloView(ctx: Context) : TextureView(ctx), UiHelper.RendererCallback {
         view.scene = scene; view.camera = camera
         view.blendMode = View.BlendMode.TRANSLUCENT
         view.multiSampleAntiAliasingOptions = view.multiSampleAntiAliasingOptions.apply { enabled = true; sampleCount = 4 }
-        view.isShadowingEnabled = false
+        view.setShadowingEnabled(false)
         renderer.clearOptions = renderer.clearOptions.apply { clear = true }
         cubo = cielo(); ambiente = IndirectLight.Builder().reflections(cubo).irradiance(1, floatArrayOf(0.85f, 0.88f, 0.92f)).intensity(26000f).build(engine)
         scene.indirectLight = ambiente
