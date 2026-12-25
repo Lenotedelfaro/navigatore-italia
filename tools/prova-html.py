@@ -24,14 +24,14 @@ with sync_playwright() as p:
             pg.wait_for_selector('.via', timeout=40000); dici('     percorsi:', pg.inner_text('#itinerari').replace('\n', ' | ')[:500])
         def caselli():
             pg.get_by_role('button', name='Evita caselli').click(); pg.wait_for_timeout(1000); pg.wait_for_selector('.via', timeout=40000); pg.wait_for_timeout(3000); dici('     percorsi:', pg.inner_text('#itinerari').replace('\n', ' | ')[:500])
-        def guida(): pg.get_by_role('button', name='Prova').click(); pg.wait_for_selector('#cartello', state='visible', timeout=10000); pg.wait_for_timeout(6000); dici('     cartello:', pg.inner_text('#cartello').replace('\n', ' | '))
+        def guida(): pg.get_by_role('button', name='Simula', exact=True).click(); pg.wait_for_selector('#cartello', state='visible', timeout=10000); pg.wait_for_timeout(6000); dici('     cartello:', pg.inner_text('#cartello').replace('\n', ' | '))
         def satellite(): pg.click('#b-fine'); pg.click('#b-stile'); pg.get_by_role('button', name='Satellite').click()
         passo(pg, nome + '-1-casa', apri); passo(pg, nome + '-2-cerca', cerca); passo(pg, nome + '-3-firenze', firenze)
         passo(pg, nome + '-4-senza-caselli', caselli); passo(pg, nome + '-5-guida', guida)
         def vicini(k):
             pg.get_by_role('button', name=k, exact=True).click(); pg.wait_for_selector('.elenco .luogo', timeout=45000); dici('     ' + k + ':', pg.inner_text('.elenco').replace('\n', ' | ')[:260])
         def strada():
-            pg.keyboard.press('Escape'); pg.evaluate("NAV.S.notte.modo='mai';NAV.S.stile='realistico';NAV.S.vista='strada';NAV.cambiaStile()"); pg.evaluate("NAV.vaiA({nome:'Porta San Mamolo',dove:'',p:[11.3405,44.4853]})"); pg.wait_for_selector('.via', timeout=40000); pg.get_by_role('button', name='Prova').click(); pg.wait_for_timeout(14000)
+            pg.keyboard.press('Escape'); pg.evaluate("NAV.S.notte.modo='mai';NAV.S.stile='realistico';NAV.S.vista='strada';NAV.cambiaStile()"); pg.evaluate("NAV.vaiA({nome:'Porta San Mamolo',dove:'',p:[11.3405,44.4853]})"); pg.wait_for_selector('.via', timeout=40000); pg.get_by_role('button', name='Simula', exact=True).click(); pg.wait_for_timeout(14000)
         def notte(): pg.evaluate("NAV.S.notte.modo='sempre';NAV.cambiaStile()"); pg.wait_for_timeout(8000)
         def alto(): pg.evaluate("NAV.S.notte.modo='mai';NAV.S.vista='alto';NAV.cambiaStile()"); pg.wait_for_timeout(8000)
         pg.click('#b-fine')
