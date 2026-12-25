@@ -1,3 +1,4 @@
-giro=2 completo
+giro=3
+modo=pezzi ore
 quanti=300
-tetto=1900
+tetto=600

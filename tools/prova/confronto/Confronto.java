@@ -1,3 +1,4 @@
+package prova;
 import it.navigatore.core.*;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
@@ -17,7 +18,7 @@ public class Confronto {
     {"Latina",41.4676,12.9037,2.5},{"Monza",45.5845,9.2744,2.5},{"Siracusa",37.0755,15.2866,2.5},{"Bergamo",45.6983,9.6773,2.5},{"Pescara",42.4618,14.2161,2.5},{"Trento",46.0667,11.1217,2.5},{"Vicenza",45.5455,11.5354,2.5},{"Terni",42.5636,12.6427,2.5},{"Novara",45.4469,8.6220,2.5},{"Ancona",43.6158,13.5189,2.5},
     {"Arezzo",43.4633,11.8796,2.5},{"Udine",46.0711,13.2346,2.5},{"Lecce",40.3515,18.1750,2.5},{"Pesaro",43.9098,12.9131,2.5},{"Como",45.8081,9.0852,2.5},{"La Spezia",44.1025,9.8240,2.0},{"Sassari",40.7259,8.5557,2.5},{"Cosenza",39.2983,16.2537,2.0},{"L'Aquila",42.3498,13.3995,2.5},{"Potenza",40.6404,15.8056,2.0},
     {"Campobasso",41.5603,14.6627,2.0},{"Aosta",45.7370,7.3201,1.8},{"Bolzano",46.4983,11.3548,2.0},{"Siena",43.3188,11.3308,2.0},{"Cuneo",44.3845,7.5427,2.0},{"Matera",40.6664,16.6043,2.0},{"Catanzaro",38.9098,16.5877,2.5},{"Viterbo",42.4207,12.1077,2.0},{"Grosseto",42.7635,11.1124,2.0},{"Asti",44.9008,8.2065,2.0}};
-  static String chiave; static Path mem; static int chieste = 0, saltate = 0;
+  public static String chiave; public static Path mem; public static int chieste = 0, saltate = 0;
   static long ultT, ultV, ultO;
   static Map<String, Object> o(Object x) { return Json.obj(x); }
   static double n(Object x) { return Json.num(x, -1); }
@@ -34,12 +35,12 @@ public class Confronto {
     throw e;
   }
   static String pt(double la, double lo) { return String.format(Locale.US, "%.6f,%.6f", la, lo); }
-  static final String PUNTA = "2027-01-12T08:00:00", BASE = "https://api.tomtom.com/routing/1/calculateRoute/", FISSI = "/json?language=it-IT&instructionsType=text&computeTravelTimeFor=all&routeRepresentation=polyline&sectionType=motorway&sectionType=tollRoad&travelMode=car&routeType=fastest&avoid=unpavedRoads";
-  static class Rif { Route r; double libero, storico, vivo, scelto; }
-  static Rif leggi(String j) { Route r = TomTomRouter.parse(j).get(0); Map<String, Object> s = o(o(Json.arr(o(Json.parse(j)).get("routes")).get(0)).get("summary")); Rif x = new Rif(); x.r = r; x.libero = n(s.get("noTrafficTravelTimeInSeconds")); x.storico = n(s.get("historicTrafficTravelTimeInSeconds")); x.vivo = n(s.get("liveTrafficIncidentsTravelTimeInSeconds")); x.scelto = r.seconds; return x; }
-  static Rif tomtom(double[] p, String extra) throws Exception { return leggi(chiedi(0, BASE + pt(p[0], p[1]) + ":" + pt(p[2], p[3]) + FISSI + extra, null, 230)); }
+  public static final String PUNTA = "2027-01-12T08:00:00", BASE = "https://api.tomtom.com/routing/1/calculateRoute/", FISSI = "/json?language=it-IT&instructionsType=text&computeTravelTimeFor=all&routeRepresentation=polyline&sectionType=motorway&sectionType=tollRoad&travelMode=car&routeType=fastest&avoid=unpavedRoads";
+  public static class Rif { public Route r; public double libero, storico, vivo, scelto; }
+  public static Rif leggi(String j) { Route r = TomTomRouter.parse(j).get(0); Map<String, Object> s = o(o(Json.arr(o(Json.parse(j)).get("routes")).get(0)).get("summary")); Rif x = new Rif(); x.r = r; x.libero = n(s.get("noTrafficTravelTimeInSeconds")); x.storico = n(s.get("historicTrafficTravelTimeInSeconds")); x.vivo = n(s.get("liveTrafficIncidentsTravelTimeInSeconds")); x.scelto = r.seconds; return x; }
+  public static Rif tomtom(double[] p, String extra) throws Exception { return leggi(chiedi(0, BASE + pt(p[0], p[1]) + ":" + pt(p[2], p[3]) + FISSI + extra, null, 230)); }
   /** Quanto ci si mette, secondo TomTom, facendo proprio la nostra strada all'ora di punta e a strada libera. */
-  static Rif rifai(Route r) throws Exception {
+  public static Rif rifai(Route r) throws Exception {
     StringBuilder b = new StringBuilder("{\"supportingPoints\":["); int m = 0; double ult = -1e9;
     for (int i = 0; i < r.size(); i++) { if (i > 0 && i < r.size() - 1 && r.cum[i] - ult < 12) continue; ult = r.cum[i]; if (m++ > 0) b.append(','); b.append(String.format(Locale.US, "{\"latitude\":%.6f,\"longitude\":%.6f}", r.lat[i], r.lon[i])); }
     b.append("]}"); int e = r.size() - 1;
@@ -50,7 +51,7 @@ public class Confronto {
   static List<Route> valhalla(RouteRequest q) throws Exception { java.lang.reflect.Method m = ValhallaRouter.class.getDeclaredMethod("request", RouteRequest.class); m.setAccessible(true); return ValhallaRouter.parse(chiedi(1, ValhallaRouter.server + "/route", (String) m.invoke(null, q), 1100), RouteRequest.Mode.AUTO); }
   static double[] sposta(double la, double lo, double km, double ang) { return new double[]{la + km * Math.cos(ang) / 111.32, lo + km * Math.sin(ang) / (111.32 * Math.cos(Math.toRadians(la)))}; }
   static String f(double v) { return Double.isNaN(v) ? "" : String.format(Locale.US, "%.3f", v); }
-  static double lontano(Route r, double[] p) { int e = r.size() - 1; return Math.max(Geo.dist(r.lat[0], r.lon[0], p[0], p[1]), Geo.dist(r.lat[e], r.lon[e], p[2], p[3])); }
+  public static double lontano(Route r, double[] p) { int e = r.size() - 1; return Math.max(Geo.dist(r.lat[0], r.lon[0], p[0], p[1]), Geo.dist(r.lat[e], r.lon[e], p[2], p[3])); }
 
   public static void main(String[] a) throws Exception {
     chiave = System.getenv("CHIAVE"); mem = Paths.get(a[1]); Files.createDirectories(mem); int quanti = Integer.parseInt(a[2]);
