@@ -7,7 +7,7 @@ for p in ACCESS_FINE_LOCATION ACCESS_COARSE_LOCATION POST_NOTIFICATIONS; do adb 
 adb shell settings put system screen_off_timeout 1800000
 apri() { adb shell am force-stop $A; adb shell am start -W -n $A/.MainActivity --ez prova true "$@"; }
 foto() { adb exec-out screencap -p > schermate/$1.png; }
-adb logcat -c
+adb shell settings put global hide_error_dialogs 1; adb logcat -G 8M; adb logcat -c
 apri --es stile giorno --es fase casa; sleep 45; foto 1-casa
 apri --es stile giorno --es fase itinerari; sleep 50; foto 2-itinerari
 apri --es stile giorno --es fase guida --es auto utilitaria; sleep 65; foto 3-guida; sleep 25; foto 4-guida
