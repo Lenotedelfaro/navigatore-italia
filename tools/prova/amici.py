@@ -19,8 +19,10 @@ def codifica(punti):
     return o
 
 
-u = {n: chiedi('entra', gettone=n + '-gettonelunghissimo0123') for n in ('giulia', 'marco', 'sara')}
+u = {n: chiedi('entra', gettone=n + '-gettonelunghissimo0123') for n in ('giulia', 'marco', 'sara', 'teo', 'viola')}
 k = {n: v['chiave'] for n, v in u.items()}
+for n in k:
+    chiedi('preferenze', k[n], accordo=1)
 chiedi('invita', k['marco'], chi='giulia@example.com')
 chiedi('rispondi', k['giulia'], id=u['marco']['io']['id'], si=1)
 chiedi('invita', k['sara'], chi='giulia@example.com')

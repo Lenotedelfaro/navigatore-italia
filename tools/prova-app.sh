@@ -10,12 +10,15 @@ apri() { adb shell am force-stop $A; adb shell am start -W -n $A/.MainActivity -
 foto() { adb exec-out screencap -p > schermate/$1.png; }
 adb shell settings put global hide_error_dialogs 1; adb logcat -G 8M; adb logcat -c
 apri --es stile giorno --es notte mai --es fase casa --ez diario true; sleep 60; foto 1-casa
-for g in menu statistiche simula luoghi voci profilo; do apri --es stile giorno --es notte mai --es fase pagina --es pagina $g; sleep 14; foto 6-$g; done
+for g in menu statistiche simula luoghi voci profilo stile; do apri --es stile giorno --es notte mai --es fase pagina --es pagina $g; sleep 14; foto 6-$g; done
 apri --es stile giorno --es fase itinerari; sleep 50; foto 2-itinerari
 apri --es stile giorno --es fase guida --es auto utilitaria; sleep 80; foto 3-guida
 apri --es stile realistico --es notte mai --es vista strada --es fase guida --es auto suv; sleep 150; foto 4-strada
 apri --es stile realistico --es notte sempre --es vista strada --es fase guida; sleep 130; foto 4-strada-notte
 apri --es stile realistico --es notte mai --es vista alto --es fase guida; sleep 130; foto 5-alto
+apri --es stile realistico --es notte mai --es vista cofano --es fase guida; sleep 130; foto 5-parabrezza
+apri --es stile satellite --es notte sempre --es fase guida; sleep 110; foto 5-satellite-notte
+apri --es stile rilievo --es notte mai --es fase itinerari --ez lungo true; sleep 45; foto 5-rilievo
 apri --es stile giorno --es fase pagina --es pagina vista; sleep 25; foto 6-vista
 apri --es stile giorno --es fase pagina --es pagina opzioni; sleep 15; adb shell input swipe 360 1300 360 300 300; sleep 3; foto 6-opzioni
 apri --es stile giorno --es fase pagina --es pagina zone; sleep 25; foto 6-mappe
@@ -23,7 +26,7 @@ apri --es stile giorno --es fase pagina --es pagina zone; sleep 25; foto 6-mappe
 adb reverse tcp:8099 tcp:8099; K=$(cat amico.txt); L="--es sito http://localhost:8099/ --es amici $K"
 apri --es stile giorno --es fase casa $L; sleep 45; foto 6-amici-mappa
 apri --es stile giorno --es fase pagina --es pagina amici $L; sleep 15; foto 6-amici
-adb shell input swipe 360 1300 360 500 300; sleep 3; foto 6-classifica
+adb shell input swipe 360 1300 360 500 300; sleep 3; foto 6-iscritti; adb shell input swipe 360 1300 360 300 300; sleep 3; foto 6-classifica
 # popup automatico dell'aggiornamento
 apri --es fase casa $L; sleep 45; foto 7-popup
 # aggiornamento dal sito, installato dall'app stessa

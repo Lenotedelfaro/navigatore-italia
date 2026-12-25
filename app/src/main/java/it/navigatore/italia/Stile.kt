@@ -24,7 +24,9 @@ object Stile {
         else -> { val (a, t) = sole(lat, lon, ora); ora < a || ora >= t }
     }
     /** Colori dei pannelli per uno stile della mappa. */
-    fun famiglia(s: String) = when (s) { "realistico" -> "giorno"; "realistico-notte" -> "notte"; else -> s }
+    fun famiglia(s: String) = when (s) { "realistico", "rilievo", "essenziale", "contrasto" -> "giorno"; "realistico-notte" -> "notte"; "satellite-notte", "rilievo-notte" -> "satellite"; "essenziale-notte", "contrasto-notte" -> "nero"; else -> s }
+    /** La notte scurisce lo stile scelto, senza sostituirlo. */
+    fun nome(scelto: String, notte: Boolean) = if (!notte) scelto else if (scelto == "giorno") "notte" else "$scelto-notte"
 
     private fun arr(vararg v: Any) = JSONArray().apply { v.forEach { put(it) } }
     private fun obj(vararg p: Pair<String, Any>) = JSONObject().apply { p.forEach { put(it.first, it.second) } }
@@ -39,15 +41,15 @@ object Stile {
         val locali = mappe.mapIndexed { i, f -> "mappa$i" to "pmtiles://file://${f.absolutePath}" }
         val vet = if (locali.isEmpty()) listOf("mappa") else locali.map { it.first } + if (online) listOf("mappa") else emptyList()
         locali.forEach { (id, u) -> src.put(id, obj("type" to "vector", "url" to u)) }
-        if (nome == "satellite" && chiave.isNotEmpty()) src.put("satellite", obj("type" to "raster", "tileSize" to 256, "maxzoom" to 19, "tiles" to arr("https://api.tomtom.com/map/1/tile/sat/main/{z}/{x}/{y}.jpg?key=$chiave"), "attribution" to "© TomTom"))
+        if (nome.startsWith("satellite") && chiave.isNotEmpty()) src.put("satellite", obj("type" to "raster", "tileSize" to 256, "maxzoom" to 19, "tiles" to arr("https://api.tomtom.com/map/1/tile/sat/main/{z}/{x}/{y}.jpg?key=$chiave"), "attribution" to "© TomTom"))
         for (s in listOf("percorso", "alternative", "segni", "velox", "amici")) src.put(s, vuoto())
         val conTraffico = traffico && chiave.isNotEmpty() && online
-        if (conTraffico) src.put("traffico", obj("type" to "raster", "tileSize" to 256, "tiles" to arr("https://api.tomtom.com/traffic/map/4/tile/flow/${if (famiglia(nome) == "notte") "relative0-dark" else "relative0"}/{z}/{x}/{y}.png?key=$chiave"), "attribution" to "© TomTom"))
+        if (conTraffico) src.put("traffico", obj("type" to "raster", "tileSize" to 256, "tiles" to arr("https://api.tomtom.com/traffic/map/4/tile/flow/relative0/{z}/{x}/{y}.png?key=$chiave"), "attribution" to "© TomTom"))
 
         fun riga(id: String, s: String, colore: String, k: Double, extra: JSONObject = JSONObject(), tondo: Boolean = true) = obj("id" to id, "type" to "line", "source" to s,
             "layout" to obj("line-cap" to if (tondo) "round" else "butt", "line-join" to "round"), "paint" to extra.put("line-color", colore).put("line-width", largo(k)))
         val percorso = buildList {
-            if (conTraffico) add(obj("id" to "traffico", "type" to "raster", "source" to "traffico", "paint" to obj("raster-opacity" to 0.8)))
+            if (conTraffico) add(obj("id" to "traffico", "type" to "raster", "source" to "traffico", "paint" to obj("raster-opacity" to if (col.optBoolean("scuro")) 0.7 else 0.85)))
             add(riga("alt-bordo", "alternative", col.getString("bordoAlternativa"), 1.05)); add(riga("alt", "alternative", col.getString("alternativa"), 0.7))
             add(riga("perc-bordo", "percorso", col.getString("bordo"), 1.4))
             add(riga("amici-bordo", "amici", "#ffffff", 1.1)); add(riga("amici", "amici", "#c2189b", 0.75))
@@ -58,7 +60,7 @@ object Stile {
         for (i in 0 until vecchi.length()) {
             val l = vecchi.getJSONObject(i); val id = l.getString("id")
             if (id == "ancora-percorso") { percorso.forEach { nuovi.put(it) }; continue }
-            if (id == "satellite" && !online) continue
+            if ((id == "satellite" || id == "rilievo") && !online) continue
             if (id == "luoghi-utili") nuovi.put(velo)
             if (id.startsWith("utile-") && !mostra(id)) continue
             if (l.optString("source") != "mappa") { nuovi.put(l); continue }

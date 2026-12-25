@@ -104,6 +104,10 @@ val UTILI = listOf(
     Utile("benzinai", "Benzinai", "Distributore", 6000, "tipo='carburante'", "[\"amenity\"=\"fuel\"]"),
     Utile("pizzerie", "Pizzerie", "Pizzeria", 3000, "tipo='pizzeria' OR (tipo='ristorante' AND nome LIKE '%pizz%')", "[\"amenity\"~\"restaurant|fast_food\"][\"cuisine\"~\"pizza\"]"),
     Utile("commerciali", "Centri commerciali", "Centro commerciale", 20000, "tipo='commerciale' OR (tipo='supermercato' AND peso=26)", "[\"shop\"~\"^(mall|department_store)\$\"]"),
+    Utile("bar", "Bar", "Bar", 2000, "tipo='bar'", "[\"amenity\"~\"^(bar|cafe)\$\"]"),
+    Utile("ristoranti", "Ristoranti", "Ristorante", 2500, "tipo='ristorante'", "[\"amenity\"=\"restaurant\"]"),
     Utile("parcheggi", "Parcheggi", "Parcheggio", 1500, "tipo='parcheggio'", "[\"amenity\"=\"parking\"][\"access\"!~\"private|customers\"]"),
     Utile("ricarica", "Colonnine", "Colonnina di ricarica", 6000, "tipo='ricarica'", "[\"amenity\"=\"charging_station\"]"),
 )
+/** Le categorie che hanno un simbolo sulla mappa. */
+val SULLA_MAPPA = UTILI.filter { it.id in setOf("benzinai", "pizzerie", "commerciali") }

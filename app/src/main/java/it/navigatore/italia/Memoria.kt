@@ -56,7 +56,7 @@ class Memoria(c: Context) {
     var notteDa: Int get() = _da; set(v) { _da = v; put("notteDa", v) }
     var notteA: Int get() = _a; set(v) { _a = v; put("notteA", v) }
     private var _vista by mutableStateOf(p.getString("vista", "dietro")!!)
-    /** dietro, strada, alto oppure nord. */
+    /** dietro, strada, cofano, ampia, alto oppure nord. */
     var vista: String get() = _vista; set(v) { _vista = v; put("vista", v) }
     private var _rete by mutableStateOf(p.getString("rete", "wifi")!!)
     /** Scaricamenti automatici: wifi, sempre oppure mai. */
@@ -90,7 +90,7 @@ class Memoria(c: Context) {
     var giro: Int get() = _giro; set(v) { _giro = v % 4; put("giro", v % 4) }
 
     private var _opz by mutableStateOf(p.getString("opzioni", """{"ztl":true,"limiti":true,"meteo":true,"velox":true,"voce":true}""")!!)
-    fun attiva(k: String): Boolean = JSONObject(_opz).optBoolean(k, k.startsWith("utile-") || k == "traffico")
+    fun attiva(k: String): Boolean = JSONObject(_opz).optBoolean(k, k.startsWith("utile-") || k == "traffico" || k == "condividi-sempre")
     fun imposta(k: String, v: Boolean) { _opz = JSONObject(_opz).put(k, v).toString(); put("opzioni", _opz) }
     private var _sterrate by mutableStateOf(p.getInt("sterrate", 0))
     var sterrate: Int get() = _sterrate; set(v) { _sterrate = v; put("sterrate", v) }

@@ -18,7 +18,7 @@ export class Mezzo {
   }
   notte(n) { this.scene.environmentIntensity = n ? .45 : .9; this.sun.intensity = n ? .7 : 1.9; }
   render(gl, a) {
-    if (!this.pos || !this.m) return;
+    if (!this.pos || !this.m || this.nascosto) return;
     const mpp = 40075016.7 * Math.cos(this.pos[1] * Math.PI / 180) / (512 * 2 ** this.map.getZoom()), L = LUNGO[this.tipo], s = Math.max(1, this.px * (this.tipo === 'piedi' ? .5 : this.tipo === 'moto' ? .72 : 1) * mpp / L);
     const m = new THREE.Matrix4().fromArray(this.map.transform.getMatrixForModel(this.pos, .15)), rot = new THREE.Matrix4().makeRotationY(-this.dir * Math.PI / 180).scale(new THREE.Vector3(s, s, s));
     const P = new THREE.Matrix4().fromArray(a.defaultProjectionData.mainMatrix).multiply(m).multiply(rot);

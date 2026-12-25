@@ -10,7 +10,7 @@ export async function sito(azione, dati = {}) {
   const j = await r.json().catch(() => null); if (r.status === 401 && azione !== 'entra') tieni('');
   if (!r.ok || !j) throw new Error(j?.errore ?? 'Il servizio amicizie non è ancora attivo sul sito.'); return j;
 }
-export async function entra(gettone) { const r = await sito('entra', { gettone }); tieni(r.chiave); stato.io = r.io; }
+export async function entra(gettone, accordo) { const r = await sito('entra', { gettone, accordo: accordo ? 1 : 0 }); tieni(r.chiave); stato.io = r.io; }
 export async function esci() { try { await sito('esci'); } catch { /* si esce comunque */ } tieni(''); stato.io = null; stato.amici = []; }
 export async function aggiorna() { if (chiave) Object.assign(stato, await sito('elenco', { presente: 1 })); return stato; }
 /** Percorso alleggerito: bastano poche centinaia di punti per mostrarlo a un amico. */

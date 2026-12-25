@@ -91,6 +91,8 @@ class Tinte(val su: Color, val testo: Color, val tenue: Color, val riga: Color, 
 private fun c(v: Long) = Color(0xFF000000 or v)
 fun tinte(s: String) = when (s) {
     "notte" -> Tinte(c(0x231D43), c(0xF4F1FF), c(0xBDB4E0), c(0x40376B), c(0x6FD8FF), c(0x15122A), c(0x322A5A), c(0x4FD6A5), c(0xFFB27A), Color(0xE61D1838), c(0xF4F1FF), Color.Transparent, true)
+    "nero" -> Tinte(c(0x121416), Color.White, c(0xB9C1C7), c(0x33393E), c(0x4FB8FF), c(0x001523), c(0x24292D), c(0x3DDC8A), c(0xFFB27A), Color(0xE60B0D0F), Color.White, Color.Transparent, true)
+    "plastico-notte" -> Tinte(c(0x1C2024), Color.White, c(0xB9C1C8), c(0x3A4148), c(0xFF7A4A), c(0x1C1210), c(0x2C3238), c(0x4FD6A5), c(0xE0A060), Color(0xE614171B), Color.White, Color.Transparent, true)
     "satellite" -> Tinte(c(0x1C241F), Color.White, c(0xC3CDC6), c(0x3A453E), c(0x2F7BFF), Color.White, c(0x2C3630), c(0x37B47A), c(0xE0A060), Color(0xD6121814), Color.White, Color.Transparent, true)
     "plastico" -> Tinte(Color.White, c(0x1C2730), c(0x50606C), c(0xDDE3E7), c(0xFF5A26), c(0x1C1210), c(0xEEF2F4), c(0xC23E12), c(0x8A4B14), c(0xFF5A26), c(0x1C1210), Color.Transparent)
     else -> Tinte(Color.White, c(0x14202B), c(0x46545F), c(0xDDE3E7), c(0x0B4EA2), Color.White, c(0xEEF2F4), c(0x00703C), c(0x8A4B14), c(0x0B4EA2), Color.White, Color.White)
@@ -181,9 +183,13 @@ private val Verde = c(0x00703C); private val Blu = c(0x0B4EA2); private val Brun
                     if (g != null && m.segue || g == null && m.percorsi.isNotEmpty()) Tondo("Percorso intero", fai = { v.intero() }) { Icona(Ic.INTERO) }
                 }
                 val qui: @Composable () -> Unit = { if (g == null || !m.segue) Tondo("La mia posizione", fai = { m.segue = true; v.zoomNormale(); m.ascolta(); if (g == null) m.posizione?.let { v.centra(it.lat, it.lon) } }) { Icona(Ic.QUI) } }
+                val menu: @Composable () -> Unit = { Tondo("Menu", fai = { pagina = "menu" }) { Icona(Ic.MENU) } }
+                val basso = LocalConfiguration.current.screenHeightDp < 640
                 val dove = Modifier.align(Alignment.TopEnd).safeDrawingPadding().padding(top = if (g != null) 160.dp else if (scheda) 10.dp else 76.dp, end = 12.dp)
                 if (scheda) Row(dove, Arrangement.spacedBy(10.dp)) { Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { aspetto(); qui() }; Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { zoom() } }
-                else Column(dove, Arrangement.spacedBy(10.dp)) { aspetto(); zoom(); qui() }
+                else if (g != null && basso) Row(dove, Arrangement.spacedBy(10.dp)) { Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { menu(); aspetto() }; Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { zoom(); qui() } }
+                else Column(dove, Arrangement.spacedBy(10.dp)) { if (g != null) menu(); aspetto(); zoom(); qui() }
+                if (scheda) Box(Modifier.align(Alignment.TopStart).safeDrawingPadding().padding(start = 12.dp, top = 10.dp)) { menu() }
                 LaunchedEffect(Unit) { m.manutenzione() }
                 val ciclo = androidx.lifecycle.compose.LocalLifecycleOwner.current
                 LaunchedEffect(m.amici.iscritto, m.guida == null) { ciclo.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { while (m.amici.iscritto && m.guida == null) { m.aggiornaAmici(); delay(25_000) } } }
@@ -217,7 +223,7 @@ private val Verde = c(0x00703C); private val Blu = c(0x0B4EA2); private val Brun
                 BasicTextField(t, { t = it; attivo = true }, Modifier.fillMaxWidth().semantics { contentDescription = "Dove vai?" }.let { md -> md.clickable { attivo = true } }, textStyle = TextStyle(k.testo, 18.sp, Medio, fontFamily = Overpass), singleLine = true, cursorBrush = SolidColor(k.primo),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search), keyboardActions = KeyboardActions(onSearch = { esiti.firstOrNull()?.let(::vai) }), interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }.also { s -> LaunchedEffect(s) { s.interactions.collect { i -> if (i is androidx.compose.foundation.interaction.FocusInteraction.Focus) attivo = true } } })
             }
-            if (cerca) CircularProgressIndicator(Modifier.size(20.dp), k.primo, 2.5.dp) else if (!attivo && m.memoria.conto.isNotEmpty()) Box(Modifier.clickable { apri("profilo") }.semantics { contentDescription = "Il tuo profilo" }) { Volto(m, 38) } else if (attivo) Box(Modifier.size(44.dp).clickable { f.clearFocus(); attivo = false; t = "" }.semantics { contentDescription = "Chiudi" }, Alignment.Center) { Icona(Ic.X, Modifier.size(20.dp)) }
+            if (cerca) CircularProgressIndicator(Modifier.size(20.dp), k.primo, 2.5.dp) else if (!attivo) Box(Modifier.clip(CircleShape).clickable { apri("profilo") }.semantics { contentDescription = if (m.memoria.conto.isEmpty()) "Accedi con Google" else "Il tuo profilo" }) { Volto(m, 38) } else if (attivo) Box(Modifier.size(44.dp).clickable { f.clearFocus(); attivo = false; t = "" }.semantics { contentDescription = "Chiudi" }, Alignment.Center) { Icona(Ic.X, Modifier.size(20.dp)) }
         }
         if (attivo) LazyColumn(Modifier.heightIn(max = 460.dp)) {
             if (t.isBlank()) {
@@ -235,7 +241,7 @@ private val Verde = c(0x00703C); private val Blu = c(0x0B4EA2); private val Brun
         }
     }
     var utile by remember { mutableStateOf<Utile?>(null) }
-    if (!attivo && utile == null) Row(Modifier.align(Alignment.TopStart).safeDrawingPadding().padding(top = 80.dp, end = 72.dp).horizontalScroll(rememberScrollState()).padding(12.dp, 2.dp, 12.dp, 8.dp), Arrangement.spacedBy(8.dp)) { UTILI.forEach { u -> Pillola(u.nome) { utile = u } } }
+    if (!attivo && utile == null) Row(Modifier.align(Alignment.TopStart).safeDrawingPadding().padding(top = 74.dp, end = 72.dp).horizontalScroll(rememberScrollState()).padding(12.dp, 0.dp, 12.dp, 8.dp), Arrangement.spacedBy(6.dp)) { UTILI.sortedBy { ORDINE.indexOf(it.id) }.forEach { u -> Pillolina(u.nome) { utile = u } } }
     utile?.let { Vicini(m, it) { utile = null } }
     if (!attivo && utile == null && (m.memoria.sosta != null || m.zone.mappe().isEmpty() || m.aggiornamenti.pronta.isNotEmpty())) Row(Modifier.align(Alignment.BottomStart).safeDrawingPadding().padding(bottom = 26.dp).horizontalScroll(rememberScrollState()).padding(12.dp, 8.dp), Arrangement.spacedBy(8.dp)) {
         if (m.aggiornamenti.pronta.isNotEmpty()) Pillola("Aggiorna l'app") { apri("app") }
@@ -257,6 +263,9 @@ private val Verde = c(0x00703C); private val Blu = c(0x0B4EA2); private val Brun
             l!!.isEmpty() -> T(if (m.online) "Nessun risultato nei dintorni." else "Senza internet servono le mappe salvate di questa zona.")
             else -> Column { l!!.forEach { x -> Riga1(x, nota = if (p != null) NavEngine.shortDistance(Geo.dist(p.lat, p.lon, x.lat, x.lon)) else "") { chiudi(); m.vaiA(x) } } } }
     } }
+private val ORDINE = listOf("benzinai", "bar", "pizzerie", "ristoranti", "commerciali", "parcheggi", "ricarica")
+/** Piccola da vedere, ma con attorno lo spazio per toccarla comodamente. */
+@Composable private fun Pillolina(t: String, fai: () -> Unit) { val k = LocalTinte.current; val f = RoundedCornerShape(17.dp); Box(Modifier.height(46.dp).clickable(remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, null, onClick = fai), Alignment.Center) { Box(Modifier.shadow(3.dp, f).height(34.dp).background(k.su, f).padding(horizontal = 12.dp), Alignment.Center) { T(t, Modifier.padding(top = 2.dp), 14.sp, Medio, righe = 1) } } }
 @Composable private fun Pillola(t: String, fai: () -> Unit) { val k = LocalTinte.current; val f = RoundedCornerShape(24.dp); Box(Modifier.shadow(4.dp, f).height(48.dp).background(k.su, f).clip(f).clickable(onClick = fai).padding(horizontal = 18.dp), Alignment.Center) { T(t, Modifier.padding(top = 3.dp), peso = Medio) } }
 
 @Composable private fun BoxScope.Foglio(largo: Boolean = LocalConfiguration.current.screenWidthDp > 700, dentro: @Composable ColumnScope.() -> Unit) { val k = LocalTinte.current; val f = RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp)
@@ -283,10 +292,10 @@ private val Verde = c(0x00703C); private val Blu = c(0x0B4EA2); private val Brun
         Column { m.percorsi.forEachIndexed { i, r -> Voce(r, i == m.scelto) { m.scegli(i) } } }
         if (m.meteo.isNotEmpty()) Box(Modifier.fillMaxWidth().background(c(0xFFF3C2), RoundedCornerShape(12.dp)).padding(14.dp, 12.dp, 14.dp, 9.dp)) { T(m.meteo, dim = 15.sp, peso = Medio, col = c(0x3A2C00)) }
         if (m.percorsi.isNotEmpty()) {
-            if (m.amici.iscritto && m.partenza == null) Riga("Mostra il viaggio agli amici", "Percorso e posizione, solo finché sei in viaggio", o.attiva("condividi")) { o.imposta("condividi", it) }
+            if (m.amici.accordo && m.partenza == null && o.attiva("condividi-sempre") && m.amici.amici.any { it.mostro }) T("I tuoi amici vedranno questo viaggio.", dim = 14.sp, col = k.tenue)
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { if (m.partenza == null) { Bottone("Parti", Modifier.weight(1f)) { m.parti(false) }; Bottone("Simula", pieno = false) { m.parti(true) } } else Bottone("Avvia la simulazione", Modifier.weight(1f)) { m.parti(true) } }
             m.meta?.let { l -> FotoStrada("Guarda la foto della strada all'arrivo", l.lat, l.lon) }
-            T(when (m.fonte) { "TRAFFICO" -> "Tempi con il traffico in tempo reale."; "OFFLINE" -> "Calcolato sul telefono, senza internet e senza traffico."; else -> "Tempi calcolati senza traffico." }, dim = 13.sp, col = k.tenue)
+            T(when (m.fonte) { "TRAFFICO" -> "Tempi con il traffico delle ${DateFormat.getTimeFormat(LocalContext.current).format(Date(m.oraTraffico))}, dati TomTom."; "OFFLINE" -> "Calcolato sul telefono, senza internet e senza traffico."; else -> "Tempi calcolati senza traffico." }, dim = 13.sp, col = k.tenue)
         }
     }
 }
@@ -301,7 +310,7 @@ private val Verde = c(0x00703C); private val Blu = c(0x0B4EA2); private val Brun
 
 @Composable private fun BoxScope.Guida(m: Motore) {
     val k = LocalTinte.current; val ctx = LocalContext.current; val s = m.stato; var esci by remember { mutableStateOf(false) }; BackHandler { esci = !esci }
-    val n = s?.next; val basso = m.stile == "plastico" && LocalConfiguration.current.screenWidthDp <= 700
+    val n = s?.next; val basso = m.memoria.stile == "plastico" && LocalConfiguration.current.screenWidthDp <= 700
     val fondo = if (k.bordo == Color.Transparent) k.cartello else if (s?.unpaved == true) Bruno else if (n != null && autostrada(n.ref)) Verde else k.cartello
     if (n != null) Column(Modifier.align(if (basso) Alignment.BottomStart else Alignment.TopStart).then(if (basso) Modifier.navigationBarsPadding().padding(bottom = 92.dp) else Modifier.safeDrawingPadding()).padding(12.dp).widthIn(max = 420.dp)) {
         CompositionLocalProvider(LocalContentColor provides k.suCartello) {
@@ -326,7 +335,7 @@ private val Verde = c(0x00703C); private val Blu = c(0x0B4EA2); private val Brun
         else { if (m.prova) Scelte(listOf(1 to "Velocità reale", 5 to "5 volte", 20 to "20 volte"), m.rapidita) { m.rapidita = it }
         Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
             Box(Modifier.size(52.dp).border(2.dp, k.tenue, RoundedCornerShape(12.dp)).clickable { esci = true }.semantics { contentDescription = "Termina la navigazione" }, Alignment.Center) { Icona(Ic.X, Modifier.size(24.dp), col = if (k.scura) k.testo else c(0xC8171E), spesso = 3f) }
-            Column(horizontalAlignment = Alignment.CenterHorizontally) { T("Arrivo " + DateFormat.getTimeFormat(ctx).format(Date(System.currentTimeMillis() + ((s?.remainingSeconds ?: 0.0) * 1000).toLong())), Modifier.padding(top = 3.dp), 28.sp, Forte, righe = 1); T("${NavEngine.shortTime(s?.remainingSeconds ?: 0.0)}, ${NavEngine.shortDistance(s?.remainingMeters ?: 0.0)}" + if (m.prova) ", simulazione" else "", peso = Medio, col = k.tenue) }
+            Column(horizontalAlignment = Alignment.CenterHorizontally) { T("Arrivo " + DateFormat.getTimeFormat(ctx).format(Date(System.currentTimeMillis() + ((s?.remainingSeconds ?: 0.0) * 1000).toLong())), Modifier.padding(top = 3.dp), 28.sp, Forte, righe = 1); T("${NavEngine.shortTime(s?.remainingSeconds ?: 0.0)}, ${NavEngine.shortDistance(s?.remainingMeters ?: 0.0)}" + if (m.prova) ", simulazione" else if (m.fonte == "TRAFFICO") ", con traffico" else "", peso = Medio, col = k.tenue) }
             val voce = m.memoria.attiva("voce"); Box(Modifier.size(52.dp).border(2.dp, k.tenue, RoundedCornerShape(12.dp)).clickable { m.memoria.imposta("voce", !voce) }.semantics { contentDescription = if (voce) "Disattiva la voce" else "Attiva la voce" }, Alignment.Center) { Icona(if (voce) Ic.VOCE else Ic.MUTO) }
         } }
     }
@@ -345,17 +354,26 @@ private val Verde = c(0x00703C); private val Blu = c(0x0B4EA2); private val Brun
     SezioneConto(m)
     T("Aggiornamenti", Modifier.padding(top = 8.dp), 19.sp, Forte)
     SezioneAggiornamenti(m)
-    T("Traffico in tempo reale", Modifier.padding(top = 8.dp), 19.sp, Forte)
-    val senza = o.chiave.isEmpty() && o.chiaveSito.isEmpty(); var mia by remember { mutableStateOf(o.chiave.isNotEmpty()) }
-    Riga("Traffico attivo", if (senza) "Non ancora disponibile: si accende dal sito" else "Tempi reali e strade alternative durante il viaggio", o.attiva("traffico") && !senza) { o.imposta("traffico", it); if (senza) m.avviso = "Il traffico si accende dal sito, una volta per tutti." }
-    if (!mia) Gettone("Ho una mia chiave TomTom", false) { mia = true } else { var ch by remember { mutableStateOf(o.chiave) }
+    SezioneTraffico(m)
+    val senza = o.chiaveSito.isEmpty(); var mia by remember { mutableStateOf(o.chiave.isNotEmpty()) }
+    if (!senza && !mia) { /* la chiave arriva dal sito: non serve altro */ } else if (!mia) Gettone("Ho una mia chiave TomTom", false) { mia = true } else { var ch by remember { mutableStateOf(o.chiave) }
         Box(Modifier.fillMaxWidth().height(50.dp).border(2.dp, k.tenue, RoundedCornerShape(12.dp)).padding(horizontal = 12.dp), Alignment.CenterStart) { if (ch.isEmpty()) T("Incolla qui la chiave", col = k.tenue); BasicTextField(ch, { ch = it; o.chiave = it }, Modifier.fillMaxWidth().semantics { contentDescription = "Chiave del traffico" }, singleLine = true, textStyle = TextStyle(k.testo, 16.sp, fontFamily = Overpass), cursorBrush = SolidColor(k.primo)) } }
     T("Dati: © collaboratori OpenStreetMap, OpenMapTiles, OpenFreeMap. Percorsi: BRouter e Valhalla (FOSSGIS). Traffico: TomTom. Satellite: Sentinel-2 cloudless © EOX oppure TomTom. Meteo: Open-Meteo. Versione ${BuildConfig.VERSION_NAME}.", Modifier.padding(top = 8.dp), 12.sp, col = k.tenue)
 }
 
+/** Interruttore, prova dal vivo e significato dei colori. */
+@Composable private fun SezioneTraffico(m: Motore) { val k = LocalTinte.current; val o = m.memoria; var esito by remember { mutableStateOf<Pair<Boolean, String>?>(null) }; var giro by remember { mutableIntStateOf(0) }
+    T("Traffico", Modifier.padding(top = 8.dp), 19.sp, Forte)
+    Riga("Traffico in tempo reale", "Colori sulle strade, tempi veri e percorsi più rapidi durante la guida", o.attiva("traffico")) { o.imposta("traffico", it) }
+    LaunchedEffect(o.traffico, giro) { esito = null; esito = m.provaTraffico() }
+    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(k.campo).clickable { giro++ }.padding(14.dp, 12.dp, 14.dp, 9.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) { val e = esito
+        if (e == null) { CircularProgressIndicator(Modifier.size(18.dp), k.primo, 2.5.dp); T("Controllo il traffico…", peso = Medio, dim = 15.sp) } else T(e.second, peso = Medio, dim = 15.sp, col = if (e.first) k.ok else k.terra) }
+    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) { listOf(0x2BAE4BL to "Scorrevole", 0xF2A01DL to "Rallentato", 0xD9201AL to "Coda").forEach { (x, t) -> Row(horizontalArrangement = Arrangement.spacedBy(7.dp), verticalAlignment = Alignment.CenterVertically) { Box(Modifier.size(22.dp, 6.dp).background(c(x), RoundedCornerShape(3.dp))); T(t, dim = 14.sp, col = k.tenue) } } }
+}
+
 /** Avvia l'accesso con Google; restituisce la funzione da collegare al pulsante. */
-@Composable private fun accesso(m: Motore): () -> Unit { val att = LocalContext.current as android.app.Activity
-    fun esito(e: String?) { if (e != null) m.avviso = e else m.entrato() }
+@Composable private fun accesso(m: Motore, accordo: Boolean = false): () -> Unit { val att = LocalContext.current as android.app.Activity
+    fun esito(e: String?) { if (e != null) m.avviso = e else m.entrato(accordo) }
     val schermo = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { esito(m.conto.risposta(it.data)) }
     return { if (!m.occupato) m.conto.entra(att, { schermo.launch(androidx.activity.result.IntentSenderRequest.Builder(it.intentSender).build()) }, ::esito) }
 }
@@ -365,31 +383,47 @@ private val Verde = c(0x00703C); private val Blu = c(0x0B4EA2); private val Brun
     else { T("Accesso eseguito come ${o.conto}. I tuoi luoghi stanno nel tuo Google Drive, in uno spazio che vede solo questa app.", dim = 14.sp, col = k.tenue); Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { Bottone(if (m.occupato) "Attendi…" else "Sincronizza ora", Modifier.weight(1f), false) { if (!m.occupato) { if (m.conto.attivo) m.sincronizza() else entra() } }; Bottone("Esci", pieno = false) { m.esci() } }
         if (m.amici.iscritto) { var sicuro by remember { mutableStateOf(false) }; Gettone(if (sicuro) "Conferma: cancella utenza e amicizie" else "Cancella la mia utenza dal sito", sicuro) { if (sicuro) m.amicizia("cancella", "Utenza cancellata") else sicuro = true } } }
 }
-@Composable private fun PaginaAmici(m: Motore, guarda: (Viaggio) -> Unit, chiudi: () -> Unit) = Pagina("Amici", chiudi) { val k = LocalTinte.current; val g = m.amici; val ctx = LocalContext.current; val entra = accesso(m)
-    var elimina by remember { mutableIntStateOf(0) }; var chi by remember { mutableStateOf("") }
-    if (!g.iscritto) { T("Con un accesso puoi vedere sulla mappa i viaggi degli amici che accetti, e loro i tuoi quando decidi di mostrarli."); Bottone(if (m.occupato) "Attendi…" else "Accedi con Google", Modifier.fillMaxWidth(), fai = entra); return@Pagina }
+private const val PATTO = "accetti che gli iscritti ti trovino nell'elenco e che gli amici vedano destinazione, percorso e posizione dei tuoi viaggi finché dura l'amicizia, e tu i loro."
+@Composable private fun Condizioni(t: String) { val k = LocalTinte.current; val ctx = LocalContext.current
+    T("$t Tocca per leggere le condizioni.", Modifier.clickable { try { ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, Uri.parse("https://www.lenotedelfaro.it/app/nav/privacy.html"))) } catch (e: Exception) { /* nessun browser */ } }.padding(vertical = 4.dp), 12.5.sp, col = k.tenue) }
+@Composable private fun PaginaAmici(m: Motore, guarda: (Viaggio) -> Unit, chiudi: () -> Unit) = Pagina("Amici", chiudi) { val k = LocalTinte.current; val g = m.amici; val ctx = LocalContext.current; val entra = accesso(m, true); val f = LocalFocusManager.current
+    var togli by remember { mutableIntStateOf(0) }; var chi by remember { mutableStateOf("") }
+    if (!g.iscritto) { T("Aggiungi i tuoi amici e vedi sulla mappa i loro viaggi in corso. Loro vedono i tuoi."); Bottone(if (m.occupato) "Attendi…" else "Accedi con Google", Modifier.fillMaxWidth(), fai = entra); Condizioni("Accedendo da qui $PATTO"); return@Pagina }
+    LaunchedEffect(Unit) { m.aggiornaAmici() }
+    if (!g.accordo) { T("Aggiungi i tuoi amici dall'elenco degli iscritti e vedi sulla mappa i loro viaggi in corso. Loro vedono i tuoi."); Bottone(if (m.occupato) "Attendi…" else "Continua", Modifier.fillMaxWidth()) { if (!m.occupato) m.amicizia("preferenze", "", "accordo" to 1) }; Condizioni("Continuando $PATTO"); return@Pagina }
     @Composable fun Carta(nuovo: Boolean = false, d: @Composable ColumnScope.() -> Unit) = Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(k.campo).border(2.5.dp, if (nuovo) k.primo else Color.Transparent, RoundedCornerShape(14.dp)).padding(14.dp, 12.dp), Arrangement.spacedBy(8.dp), content = d)
     @OptIn(ExperimentalLayoutApi::class) @Composable fun Azioni(d: @Composable FlowRowScope.() -> Unit) = FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp), content = d)
-    g.arrivate.forEach { a -> Carta(true) { T("${a.nome} vuole la tua amicizia", peso = Forte, dim = 17.sp); T("${a.email}. Se accetti, vi vedrete a vicenda i viaggi che scegliete di mostrare.", dim = 14.sp, col = k.tenue)
-        Azioni { Gettone("Accetta", true) { m.amicizia("rispondi", "Ora siete amici", "id" to a.id, "si" to 1) }; Gettone("Rifiuta", false) { m.amicizia("rispondi", "", "id" to a.id, "si" to 0) }; Gettone("Blocca", false) { m.amicizia("blocca", "", "id" to a.id) } } } }
+    g.arrivate.forEach { a -> Carta(true) { T("${a.nome} vuole la tua amicizia", peso = Forte, dim = 17.sp); T(a.email, dim = 14.sp, col = k.tenue)
+        Azioni { Gettone("Accetta", true) { m.amicizia("rispondi", "Ora siete amici", "id" to a.id, "si" to 1) }; Gettone("Rifiuta", false) { m.amicizia("rispondi", "", "id" to a.id, "si" to 0) }; Gettone("Blocca", false) { m.amicizia("blocca", "", "id" to a.id) } }
+        Condizioni("Accettando, vedrete a vicenda i percorsi dei vostri viaggi.") } }
     g.amici.sortedByDescending { it.online }.forEach { a -> Carta { Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) { T(a.nome, peso = Forte, dim = 17.sp); if (a.online) { Box(Modifier.size(10.dp).background(k.ok, CircleShape)); T("online", dim = 14.sp, col = k.ok, peso = Medio) } }; val v = a.viaggio
         T(if (v == null) "Nessun viaggio in corso" else "Verso ${v.meta}, arriva alle ${DateFormat.getTimeFormat(ctx).format(Date(System.currentTimeMillis() + (v.secondi * 1000).toLong()))}, mancano ${NavEngine.shortDistance(v.metri)}", dim = 14.sp, col = k.tenue)
-        Azioni { if (v != null) Gettone("Vedi sulla mappa", true) { guarda(v) }; Gettone(if (a.mostro) "Vede i tuoi viaggi" else "Non vede i tuoi viaggi", false) { m.amicizia("mostra", "", "id" to a.id, "si" to if (a.mostro) 0 else 1) }
-            Gettone(if (elimina == a.id) "Conferma: elimina" else "Elimina", elimina == a.id) { if (elimina == a.id) { elimina = 0; m.amicizia("elimina", "Amicizia eliminata: non vi vedete più", "id" to a.id) } else elimina = a.id } } } }
-    if (g.amici.isEmpty() && g.arrivate.isEmpty()) T("Non hai ancora amici qui. Manda un invito a qualcuno.", col = k.tenue)
+        Azioni { if (v != null) Gettone("Vedi sulla mappa", true) { guarda(v) }; Gettone(if (a.mostro) "Nascondi i miei viaggi" else "Mostra i miei viaggi", false) { m.amicizia("mostra", "", "id" to a.id, "si" to if (a.mostro) 0 else 1) }
+            Gettone(if (togli == a.id) "Conferma: togli" else "Togli amico", togli == a.id) { if (togli == a.id) { togli = 0; m.amicizia("elimina", "Amicizia tolta: non vi vedete più", "id" to a.id) } else togli = a.id } } } }
+    if (g.amici.isEmpty() && g.arrivate.isEmpty()) T("Non hai ancora amici qui. Scegline uno dall'elenco.", col = k.tenue)
+    // elenco degli iscritti
+    T("Aggiungi un amico", Modifier.padding(top = 8.dp), 19.sp, Forte)
+    Box(Modifier.fillMaxWidth().height(50.dp).border(2.dp, k.tenue, RoundedCornerShape(12.dp)).padding(horizontal = 12.dp), Alignment.CenterStart) { if (chi.isEmpty()) T("Cerca per nome o email", col = k.tenue); BasicTextField(chi, { chi = it }, Modifier.fillMaxWidth().semantics { contentDescription = "Cerca per nome o email" }, singleLine = true, textStyle = TextStyle(k.testo, 17.sp, fontFamily = Overpass), cursorBrush = SolidColor(k.primo), keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search), keyboardActions = KeyboardActions(onSearch = { f.clearFocus() })) }
+    var trovati by remember { mutableStateOf<List<Iscritto>?>(null) }; var altri by remember { mutableStateOf(false) }; var guasto by remember { mutableStateOf("") }
+    val stati = g.amici.joinToString { "${it.id}" } + "/" + g.arrivate.joinToString { "${it.id}" } + "/" + g.inviate
+    LaunchedEffect(chi, stati) { if (chi.isNotEmpty()) delay(350); try { val (l, a) = withContext(Dispatchers.IO) { g.cerca(chi.trim()) }; trovati = l; altri = a; guasto = "" } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) { guasto = e.message ?: "Ricerca non riuscita" } }
+    val l = trovati; if (guasto.isNotEmpty()) T(guasto, dim = 14.sp, col = k.terra) else if (l == null) T("Carico gli iscritti…", dim = 14.sp, col = k.tenue) else if (l.isEmpty()) T(if (chi.isBlank()) "Per ora non ci sono altri iscritti: manda un invito." else "Nessun iscritto con questo nome o email.", dim = 14.sp, col = k.tenue)
+    else Column { l.forEach { u -> Row(Modifier.fillMaxWidth().padding(vertical = 7.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { Box(Modifier.size(42.dp).background(k.primo, CircleShape), Alignment.Center) { T(u.nome.take(1).uppercase(), Modifier.padding(top = 3.dp), 19.sp, Forte, k.suPrimo) }
+        Column(Modifier.weight(1f)) { T(u.nome, peso = Medio, dim = 17.sp, righe = 1); T(if (u.stato == "inviata") "In attesa di risposta" else u.email, dim = 14.sp, col = k.tenue, righe = 1) }
+        when (u.stato) { "amico" -> T("Già amici", dim = 14.sp, col = k.tenue); "inviata" -> Gettone("Annulla", false) { m.amicizia("elimina", "Richiesta annullata", "id" to u.id) }; "arrivata" -> Gettone("Accetta", true) { m.amicizia("rispondi", "Ora siete amici", "id" to u.id, "si" to 1) }; else -> Gettone("Aggiungi", true) { m.amicizia("invita", "Richiesta inviata a ${u.nome}", "id" to u.id) } } } }
+        if (altri) T("Ce ne sono altri: scrivi il nome per trovarli.", dim = 14.sp, col = k.tenue) }
+    Gettone("Invita chi non è iscritto", false) { ctx.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT, "Diventiamo amici su Navigatore Italia? Apri questo link: https://www.lenotedelfaro.it/app/nav/Navigatore-Italia.html?amico=${g.codice}"), null)) }
+    Condizioni("Con gli amici accettati si condividono in automatico i percorsi dei viaggi, finché dura l'amicizia.")
     T("Classifica dei chilometri", Modifier.padding(top = 8.dp), 19.sp, Forte)
     Riga("Partecipo", "Gli amici vedono i tuoi km e quante città hai visitato, non quali", g.gara) { si -> m.amicizia("preferenze", "", "gara" to if (si) 1 else 0) }
     var totale by remember { mutableStateOf(false) }
     LaunchedEffect(g.gara) { withContext(Dispatchers.IO) { m.inviaKm(); try { g.leggiClassifica() } catch (e: Exception) { /* senza rete resta quella di prima */ } } }
     if (g.classifica.isNotEmpty()) { Scelte(listOf(false to "Questo mese", true to "Da sempre"), totale) { totale = it }
         Carta { g.classifica.sortedByDescending { if (totale) it.totale else it.mese }.forEachIndexed { i, x -> Row(verticalAlignment = Alignment.CenterVertically) { T("${i + 1}", Modifier.width(30.dp), 19.sp, Forte, if (i == 0) k.ok else k.tenue); Column(Modifier.weight(1f)) { T(x.nome + if (x.io) " (tu)" else "", peso = Medio, dim = 17.sp); T(quante(x.citta, x.paesi), dim = 14.sp, col = k.tenue) }; T(km(if (totale) x.totale else x.mese), peso = Forte, dim = 17.sp) } } } }
-    T("Aggiungi un amico", Modifier.padding(top = 8.dp), 19.sp, Forte)
-    Bottone("Manda un invito", Modifier.fillMaxWidth()) { ctx.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT, "Diventiamo amici su Navigatore Italia? Apri questo link: https://www.lenotedelfaro.it/app/nav/Navigatore-Italia.html?amico=${g.codice}"), null)) }
-    T("Oppure, se è già iscritto, scrivi la sua email o incolla il link che ti ha mandato.", dim = 14.sp, col = k.tenue)
-    Box(Modifier.fillMaxWidth().height(50.dp).border(2.dp, k.tenue, RoundedCornerShape(12.dp)).padding(horizontal = 12.dp), Alignment.CenterStart) { if (chi.isEmpty()) T("Email o link di invito", col = k.tenue); BasicTextField(chi, { chi = it }, Modifier.fillMaxWidth().semantics { contentDescription = "Email o link di invito" }, singleLine = true, textStyle = TextStyle(k.testo, 17.sp, fontFamily = Overpass), cursorBrush = SolidColor(k.primo)) }
-    Bottone("Invia richiesta", Modifier.fillMaxWidth(), false) { if (chi.isNotBlank()) { m.amicizia("invita", "Richiesta inviata, se la persona è iscritta", "chi" to chi.trim().substringAfter("amico=").substringBefore("&")); chi = "" } }
-    if (g.inviate > 0) T(if (g.inviate == 1) "Una richiesta in attesa di risposta." else "${g.inviate} richieste in attesa di risposta.", dim = 14.sp, col = k.tenue)
-    Riga("Fatti vedere online", "Gli amici vedono quando hai il navigatore aperto", g.presenza) { si -> m.amicizia("preferenze", "", "presenza" to if (si) 1 else 0) }
+    T("Che cosa vedono di me", Modifier.padding(top = 8.dp), 19.sp, Forte)
+    Riga("I miei viaggi", "Solo gli amici, solo mentre la guida è attiva", m.memoria.attiva("condividi-sempre")) { m.memoria.imposta("condividi-sempre", it); if (!it) m.smettiDiMostrare() }
+    Riga("Quando sono online", "Gli amici vedono se hai il navigatore aperto", g.presenza) { si -> m.amicizia("preferenze", "", "presenza" to if (si) 1 else 0) }
+    Riga("Il mio nome nell'elenco", "Gli altri iscritti ti trovano e possono chiederti l'amicizia", g.trovabile) { si -> m.amicizia("preferenze", "", "trovabile" to if (si) 1 else 0) }
     if (g.bloccati.isNotEmpty()) { T("Persone bloccate", Modifier.padding(top = 8.dp), 19.sp, Forte); g.bloccati.forEach { a -> Carta { T(a.nome, peso = Medio); Gettone("Sblocca", false) { m.amicizia("elimina", "", "id" to a.id) } } } }
 }
 @Composable private fun SezioneAggiornamenti(m: Motore) { val k = LocalTinte.current; val a = m.aggiornamenti
@@ -403,25 +437,32 @@ private val Verde = c(0x00703C); private val Blu = c(0x0B4EA2); private val Brun
 @Composable private fun FotoStrada(t: String, lat: Double, lon: Double) { val ctx = LocalContext.current; val k = LocalTinte.current
     Box(Modifier.heightIn(min = 44.dp).clickable { try { ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, Uri.parse(java.lang.String.format(java.util.Locale.ROOT, "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=%.6f,%.6f", lat, lon)))) } catch (e: Exception) { /* nessun browser */ } }, Alignment.CenterStart) { Text(t, color = k.primo, fontSize = 16.sp, fontFamily = Overpass, fontWeight = Medio, textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline) } }
 
-@Composable private fun Scheda(t: String, n: String, on: Boolean, mod: Modifier, fai: () -> Unit) { val k = LocalTinte.current; Column(mod.heightIn(min = 82.dp).clip(RoundedCornerShape(14.dp)).background(k.campo).border(2.5.dp, if (on) k.primo else Color.Transparent, RoundedCornerShape(14.dp)).clickable(onClick = fai).padding(14.dp, 12.dp, 12.dp, 9.dp)) { T(t, peso = Forte, dim = 17.sp); T(n, dim = 14.sp, col = k.tenue) } }
+@Composable private fun Scheda(t: String, n: String, on: Boolean, mod: Modifier, colori: List<Color> = emptyList(), fai: () -> Unit) { val k = LocalTinte.current; Column(mod.heightIn(min = 82.dp).clip(RoundedCornerShape(14.dp)).background(k.campo).border(2.5.dp, if (on) k.primo else Color.Transparent, RoundedCornerShape(14.dp)).clickable(onClick = fai).padding(14.dp, 12.dp, 12.dp, 9.dp)) { if (colori.isNotEmpty()) Row(Modifier.fillMaxWidth().padding(bottom = 8.dp).height(22.dp).clip(RoundedCornerShape(7.dp)).border(1.dp, Color(0x22000000), RoundedCornerShape(7.dp))) { colori.forEach { Box(Modifier.weight(1f).fillMaxHeight().background(it)) } }; T(t, peso = Forte, dim = 17.sp); T(n, dim = 14.sp, col = k.tenue) } }
 
 @Composable private fun BoxScope.Vista(m: Motore, centra: () -> Unit, chiudi: () -> Unit) { BackHandler(onBack = chiudi)
     Foglio { Testata("Da dove guardi", chiudi = chiudi)
-        listOf(Triple("dietro", "Da dietro", "L'auto davanti a te, in 3D"), Triple("strada", "Da strada", "Bassa, fra i palazzi"), Triple("alto", "Dall'alto", "L'auto vista da sopra"), Triple("nord", "Mappa ferma", "Dall'alto, con il nord in su")).chunked(2).forEach { r -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { r.forEach { (id, t, n) -> Scheda(t, n, m.memoria.vista == id, Modifier.weight(1f)) { m.memoria.vista = id; m.segue = true; centra(); chiudi() } } } }
+        listOf(Triple("dietro", "Da dietro", "L'auto davanti a te, in 3D"), Triple("strada", "Da strada", "Bassa, fra i palazzi"), Triple("alto", "Dall'alto", "L'auto vista da sopra"), Triple("nord", "Mappa ferma", "Dall'alto, con il nord in su"), Triple("ampia", "Panoramica", "Più lontana, vedi le prossime svolte"), Triple("cofano", "Dal parabrezza", "Senza auto, come al volante")).chunked(2).forEach { r -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { r.forEach { (id, t, n) -> Scheda(t, n, m.memoria.vista == id, Modifier.weight(1f)) { m.memoria.vista = id; m.segue = true; centra(); chiudi() } } } }
         m.posizione?.let { FotoStrada("Foto reale della strada in cui ti trovi", it.lat, it.lon) }
     } }
 
+private class Aspettostile(val id: String, val nome: String, val nota: String, vararg c: Long) { val colori = c.map { Color(0xFF000000 or it) } }
+private val STILI = listOf(
+    Aspettostile("giorno", "Cartello", "Colori chiari e cartelli stradali", 0xEEF0E6, 0xCFE3A8, 0x8ECBE8, 0xFFE08A, 0x1F5BFF), Aspettostile("realistico", "Realistica", "Facciate con finestre e asfalto", 0xC9C5B8, 0x93B06A, 0x5F9BB8, 0x64676B, 0xB5674A),
+    Aspettostile("satellite", "Satellite", "Foto dall'alto, serve internet", 0x59633F, 0x3F6068, 0xA5674C, 0xFFE9A8, 0x0A66FF), Aspettostile("rilievo", "Rilievo", "Monti e valli, serve internet", 0xE9EAD2, 0x8FBD72, 0x6FB7DC, 0xFFCF66, 0xB4532A),
+    Aspettostile("plastico", "Plastico", "Città bianca, istruzioni in basso", 0xE6EAEC, 0xFFFFFF, 0xA9DCC3, 0xA9D9EA, 0xFF5A26), Aspettostile("essenziale", "Essenziale", "Solo strade e nomi, poca batteria", 0xF4F4F1, 0xE1E3E4, 0xB7BCC0, 0x7D868D, 0x1F5BFF),
+    Aspettostile("contrasto", "Alto contrasto", "Si legge bene sotto il sole", 0xFFFFFF, 0x000000, 0xFFC400, 0x00854A, 0xD6007A))
 @Composable private fun Aspetto(m: Motore, chiudi: () -> Unit) = Pagina("Aspetto della mappa", chiudi) {
     val k = LocalTinte.current; val o = m.memoria; val ctx = LocalContext.current
-    listOf(Triple("giorno", "Cartello", "Colori chiari e cartelli stradali"), Triple("realistico", "Realistica", "Facciate con finestre e asfalto"), Triple("satellite", "Satellite", "Foto dall'alto, serve internet"), Triple("plastico", "Plastico", "Città bianca, istruzioni in basso")).chunked(2).forEach { r -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { r.forEach { (id, t, n) -> Scheda(t, n, o.stile == id, Modifier.weight(1f)) { o.stile = id } } } }
-    T("Modalità notturna", Modifier.padding(top = 8.dp), 19.sp, Forte)
+    STILI.chunked(2).forEach { r -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { r.forEach { x -> Scheda(x.nome, x.nota, o.stile == x.id, Modifier.weight(1f), x.colori) { o.stile = x.id } }; if (r.size == 1) Spacer(Modifier.weight(1f)) } }
+    T("Modalità notturna", Modifier.padding(top = 8.dp), 19.sp, Forte); T("Scurisce lo stile che hai scelto, anche il satellite.", dim = 14.sp, col = k.tenue)
     Scelte(listOf("tramonto" to "Tramonto", "sempre" to "Sempre", "mai" to "Mai", "orario" to "Orario"), o.notte) { o.notte = it }
     fun ora(x: Int) = "%02d:%02d".format(x / 60, x % 60)
     if (o.notte == "orario") Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { listOf("Dalle" to true, "Alle" to false).forEach { (t, inizio) -> val x = if (inizio) o.notteDa else o.notteA
         Bottone("$t ${ora(x)}", Modifier.weight(1f), false) { android.app.TimePickerDialog(ctx, { _, h, mi -> if (inizio) o.notteDa = h * 60 + mi else o.notteA = h * 60 + mi }, x / 60, x % 60, true).show() } } }
     if (o.notte == "tramonto") { val p = m.posizione; val (a, t) = Stile.sole(p?.lat ?: 42.3, p?.lon ?: 12.5); val f = DateFormat.getTimeFormat(ctx); T("Oggi si scurisce alle ${f.format(Date(t))} e torna chiara alle ${f.format(Date(a))}.", dim = 14.sp, col = k.tenue) }
+    SezioneTraffico(m)
     T("Mostra sulla mappa", Modifier.padding(top = 8.dp), 19.sp, Forte)
-    UTILI.take(3).forEach { u -> Riga(u.nome, listOf("Tocca il simbolo per andarci", "Locali con pizza nel nome", "Centri e grandi magazzini")[UTILI.indexOf(u)], o.attiva("utile-${u.id}")) { o.imposta("utile-${u.id}", it) } }
+    SULLA_MAPPA.forEachIndexed { i, u -> Riga(u.nome, listOf("Tocca il simbolo per andarci", "Locali con pizza nel nome", "Centri e grandi magazzini")[i], o.attiva("utile-${u.id}")) { o.imposta("utile-${u.id}", it) } }
 }
 
 private val COLORI = listOf(0xC92F1F, 0xF1F2F0, 0xB9BEC3, 0x59656C, 0x15181B, 0x2458A8, 0x8FB7BD, 0x8A9A3C, 0x2F6B4A, 0xE5AD2E, 0xB39A78, 0xD9692B)
@@ -503,7 +544,7 @@ private fun quante(c: Int, p: Int) = (if (c == 1) "1 città" else "$c città") +
     Riga2(Ic.GIU, "Mappe offline", if (m.zone.mappe().isEmpty()) "Nessuna mappa salvata" else "${m.zone.mappe().size} di ${ZONE.size} zone salvate") { vai("zone") }
     Riga2(Ic.AUTO, "Garage", m.memoria.nome(m.veicolo)) { vai("garage") }
     Riga2(Ic.VOCE, "Voce della guida", "Scegli, prova e scarica le voci") { vai("voci") }
-    Riga2(Ic.STRATI, "Aspetto della mappa", "Stile, notte e luoghi utili") { vai("stile") }
+    Riga2(Ic.STRATI, "Aspetto della mappa", "Stile, notte, traffico e luoghi") { vai("stile") }
     Riga2(Ic.REGOLA, "Impostazioni", "Percorsi, avvisi, traffico e account") { vai("opzioni") }
     if (a.pronta.isEmpty()) Riga2(Ic.AGGIORNA, "Aggiorna dal sito", "Versione installata: ${BuildConfig.VERSION_NAME}") { m.manutenzione(true); vai("app") }
 }

@@ -135,7 +135,7 @@ export function unisci(...liste) {
 }
 
 // --- luoghi utili intorno a un punto (OpenStreetMap) ---
-export const UTILI = { benzinai: ['Benzinai', '["amenity"="fuel"]', 'Distributore', 6000], pizzerie: ['Pizzerie', '["amenity"~"restaurant|fast_food"]["cuisine"~"pizza"]', 'Pizzeria', 3000], commerciali: ['Centri commerciali', '["shop"~"^(mall|department_store)$"]', 'Centro commerciale', 20000], parcheggi: ['Parcheggi', '["amenity"="parking"]["access"!~"private|customers"]', 'Parcheggio', 1500], ricarica: ['Colonnine', '["amenity"="charging_station"]', 'Colonnina di ricarica', 6000] };
+export const UTILI = { benzinai: ['Benzinai', '["amenity"="fuel"]', 'Distributore', 6000], bar: ['Bar', '["amenity"~"^(bar|cafe)$"]', 'Bar', 2000], pizzerie: ['Pizzerie', '["amenity"~"restaurant|fast_food"]["cuisine"~"pizza"]', 'Pizzeria', 3000], ristoranti: ['Ristoranti', '["amenity"="restaurant"]', 'Ristorante', 2500], commerciali: ['Centri commerciali', '["shop"~"^(mall|department_store)$"]', 'Centro commerciale', 20000], parcheggi: ['Parcheggi', '["amenity"="parking"]["access"!~"private|customers"]', 'Parcheggio', 1500], ricarica: ['Colonnine', '["amenity"="charging_station"]', 'Colonnina di ricarica', 6000] };
 export async function vicini(tipo, p) {
   const [, f, generico, r0] = UTILI[tipo];
   for (const r of [r0, r0 * 4]) {

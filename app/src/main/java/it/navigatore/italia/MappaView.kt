@@ -115,7 +115,7 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
     /** Allarga fino a vedere tutto il percorso. */
     fun intero() { val r = m.guida?.route ?: m.percorsi.getOrNull(m.scelto) ?: return; inquadra(listOf(r)) }
 
-    fun centra(lat: Double, lon: Double, z: Double = when (m.memoria.vista) { "strada" -> 18.6; "alto" -> 17.8; else -> 16.2 }, inclina: Double = if (m.tre) 58.0 else 0.0) {
+    fun centra(lat: Double, lon: Double, z: Double = when (m.memoria.vista) { "strada", "cofano" -> 18.6; "alto" -> 17.8; "ampia" -> 14.6; else -> 16.2 }, inclina: Double = if (!m.tre) 0.0 else if (m.memoria.vista == "ampia") 45.0 else 58.0) {
         map?.animateCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng(lat, lon)).zoom(z).tilt(inclina).padding(0.0, 0.0, 0.0, 0.0).build()), 1100)
     }
 
@@ -139,20 +139,24 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         if (m.guida != null && m.segue && pronta) {
             val v = m.velocita * 3.6; val base = when { m.modo == "piedi" -> 18.2; v > 100 -> 15.4; v > 70 -> 16.0; v > 45 -> 16.6; else -> 17.2 }; val vista = m.memoria.vista
             // da strada: molto vicino e con l'auto in basso, così l'orizzonte entra nello schermo
-            val z = when (vista) { "strada" -> when { m.modo == "piedi" -> 21.6; v > 80 -> 19.3; v > 45 -> 20.1; else -> 20.9 }; "alto" -> base + 1.1; else -> base }
+            val z = when (vista) { "strada" -> when { m.modo == "piedi" -> 21.6; v > 80 -> 19.3; v > 45 -> 20.1; else -> 20.9 }; "alto" -> base + 1.1; "ampia" -> base - 1.5; else -> base }
             val zz = (z + extra).coerceIn(12.0, 22.0)
             zoom += (zz - zoom) * (1 - exp(-dt * if (Math.abs(zz - zoom) > 0.6) 2.4 else 0.7))
-            val alto = height * when (vista) { "strada" -> 0.56; "alto" -> 0.28; "nord" -> 0.0; else -> if (width < height && m.memoria.stile == "plastico" && !m.notte) 0.12 else 0.32 }; val lato = if (width > height) width * 0.3 else 0.0
+            val alto = height * when (vista) { "strada" -> 0.56; "alto" -> 0.28; "nord" -> 0.0; else -> if (width < height && m.memoria.stile == "plastico") 0.12 else 0.32 }; val lato = if (width > height) width * 0.3 else 0.0
             // l'auto sta a metà fra il margine alto e il fondo: non deve finire sotto il pannello
             val libero = if (width > height) alto else minOf(alto, 2.0 * (height - m.pannello - 96 * resources.displayMetrics.density) - height).coerceAtLeast(0.0)
             margine = if (margine < 0) libero else margine + (libero - margine) * (1 - exp(-dt * 4.0))
-            x.moveCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng(pLat, pLon)).zoom(zoom).bearing(if (vista == "nord") 0.0 else pDir).tilt(if (m.tre) 60.0 else 0.0).padding(lato, margine, 0.0, 0.0).build()))
+            if (vista == "cofano") { // come dal posto di guida: l'occhio sta sopra l'auto e il centro cade più avanti sulla strada
+                val quota = (if (m.modo == "piedi") 6.0 else 11.0) * Math.pow(2.0, -extra); val coseno = Math.cos(Math.toRadians(pLat)); val lontano = quota / 0.5; val avanti = lontano * 0.866; val a = Math.toRadians(pDir); val alta = height / resources.displayMetrics.density
+                zoom = minOf(22.0, Math.log(40075016.7 * coseno * 1.5 * alta / (512 * lontano)) / Math.log(2.0))
+                x.moveCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng(pLat + avanti * Math.cos(a) / 111320, pLon + avanti * Math.sin(a) / (111320 * coseno))).zoom(zoom).bearing(pDir).tilt(60.0).padding(lato, height * 0.55, 0.0, 0.0).build()))
+            } else x.moveCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng(pLat, pLon)).zoom(zoom).bearing(if (vista == "nord") 0.0 else pDir).tilt(if (!m.tre) 0.0 else if (vista == "ampia") 48.0 else 60.0).padding(lato, margine, 0.0, 0.0).build()))
         }
         val c = x.cameraPosition; val pad = c.padding
         c.target?.let { q.lat = it.latitude; q.lon = it.longitude }
         q.zoom = c.zoom; q.rotta = c.bearing; q.inclina = c.tilt
         if (pad != null && pad.size == 4) { q.sx = pad[0]; q.su = pad[1]; q.dx = pad[2]; q.giu = pad[3] }
-        veicolo.visibile = pronta
+        veicolo.visibile = pronta && !(m.guida != null && m.segue && m.memoria.vista == "cofano")
         veicolo.misura = (when (m.memoria.vista) { "strada" -> 1.4; "alto" -> 1.3; else -> 1.0 }) * (34.0 + 42.0 * ((q.zoom - 12.5) / 3.5).coerceIn(0.0, 1.0)) // più piccolo quando si guarda da lontano
         veicolo.disegna(q, pLat, pLon, pDir, t)
     }

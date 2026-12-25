@@ -1,4 +1,4 @@
-// Genera i quattro stili della mappa, uguali per l'app Android e per la versione HTML.
+// Genera gli stili della mappa, ognuno con la sua versione notturna, uguali per l'app Android e per la versione HTML.
 // Schema dati: OpenMapTiles (OpenFreeMap online, file PMTiles offline).
 import fs from 'node:fs';
 const out = new URL('../app/src/main/assets/stili/', import.meta.url);
@@ -25,6 +25,26 @@ Object.assign(T, {
   'realistico-notte': { ...T.notte, foto: 'n', bg: '#262536', res: '#282739', ind: '#2a293a', grass: '#22332f', wood: '#1b2b27', park: '#21352f', water: '#142a45', waterLine: '#142a45', road: '#3b3b48', casing: '#4b4a5a', minor: '#3f3f4d', second: '#3b3b48', prim: '#383845', moto: '#353542', motoCase: '#5a596b', trunk: '#373744', trunkCase: '#555466',
     roof: ['#3c2f3f', '#432f3b', '#382b3b', '#40323f'], flat: '#3a3350', sky: '#0f1030', hor: '#3b3355', li: .3, linee: '#b9b8c6' }
 });
+// altre viste e versioni notturne: ogni stile resta riconoscibile anche al buio
+Object.assign(T, {
+  'satellite-notte': { ...T.satellite, bg: '#10160f', raster: { 'raster-brightness-max': .42, 'raster-saturation': -.35, 'raster-contrast': .08 }, road: '#e8ecff', prim: '#ffd98a', moto: '#5fd49a', trunk: '#8db4ff',
+    wall: ['#4a4640', '#45403a', '#504c45', '#443d36', '#4c4a45'], roof: ['#4a332a', '#432e27', '#50392f', '#44403b'], halo: '#0a0f0b', waterText: '#a8cbe0', route: '#6fd8ff', routeCase: '#0a3f7a', alt: '#93a0ab', altCase: '#151c22', light: '#bcc8ff', li: .25, sky: '#070b14', hor: '#1a2430' },
+  'plastico-notte': { ...T.plastico, bg: '#22262b', res: '#262a30', ind: '#292d33', grass: '#24332d', wood: '#22372f', sand: '#33312c', farm: '#262f2b', park: '#24382f', water: '#1b3140', waterLine: '#234052', hosp: '#38292a',
+    road: '#4a515a', casing: '#171a1e', minor: '#414750', second: '#515963', prim: '#59626d', moto: '#73808d', motoCase: '#14171b', trunk: '#66717d', trunkCase: '#14171b', path: '#6d6456', dirt: '#8a7354', rail: '#4d555e',
+    wall: ['#3b4149', '#3f454e', '#373d45', '#434a53', '#394048'], roof: ['#4c545e', '#48505a', '#505963', '#454d56'], flat: '#3a4048', text: '#eef1f3', halo: '#171a1e', place: '#ffffff', waterText: '#8fc1d8', route: '#ff7a4a', routeCase: '#4d1c0a', alt: '#8d99a4', altCase: '#171a1e', light: '#ffffff', li: .3, sky: '#14171b', hor: '#30363d' },
+  rilievo: { ...T.giorno, dem: .55, bg: '#e9ead2', res: '#e6dfcb', grass: '#cfe0a0', wood: '#8fbd72', farm: '#e2e2b8', park: '#a9d18a', water: '#6fb7dc', waterLine: '#5aa9d2', road: '#ffffff', casing: '#a89f8b', second: '#ffe9a0', prim: '#ffcf66', path: '#b4532a', dirt: '#9c5f24', sky: '#8fc4e6', hor: '#e8efe6' },
+  'rilievo-notte': { ...T.notte, dem: .75, demScuro: 1, bg: '#17241f', res: '#1e2a26', ind: '#202b28', grass: '#1c3328', wood: '#153024', sand: '#2f3026', farm: '#1f2f25', park: '#1b3a2a', water: '#10314a', waterLine: '#17415f', hosp: '#3a2a30',
+    road: '#5a6a62', casing: '#0c1411', minor: '#4c5b54', second: '#6d7560', prim: '#8a7a4a', moto: '#3a9a78', motoCase: '#0f3b2d', trunk: '#4f7fb0', trunkCase: '#17304a', path: '#c07a4e', dirt: '#b48a52', rail: '#55635c',
+    wall: ['#33443c', '#374840', '#2f4038', '#3b4d44', '#354640'], roof: ['#43352e', '#3e312b', '#483a32', '#40362f'], flat: '#2c3a34', text: '#eaf3ec', halo: '#0c1411', place: '#ffffff', waterText: '#8fc6e6', route: '#6fe0ff', routeCase: '#0c4560', alt: '#8aa396', altCase: '#0c1411', light: '#d5e6dc', sky: '#0b1412', hor: '#24382f' },
+  essenziale: { ...T.giorno, solo: 1, bg: '#f4f4f1', res: '#f4f4f1', ind: '#f1f1ee', grass: '#edf1e4', wood: '#e5ecda', sand: '#f3efe2', farm: '#f1f2ea', park: '#e8efde', water: '#cfe2ea', waterLine: '#cfe2ea', hosp: '#f1ecea',
+    road: '#d9dcde', casing: '#f4f4f1', minor: '#e1e3e4', second: '#c9cdd0', prim: '#b7bcc0', moto: '#7d868d', motoCase: '#f4f4f1', trunk: '#939ba1', trunkCase: '#f4f4f1', path: '#d6cfc4', dirt: '#cdb999', rail: '#d5d8da', alt: '#9aa7b2', sky: '#dfe6ea', hor: '#f6f6f3' },
+  'essenziale-notte': { ...T.notte, solo: 1, bg: '#000000', res: '#000000', ind: '#050505', grass: '#050805', wood: '#070b07', sand: '#080705', farm: '#040604', park: '#060a06', water: '#07141c', waterLine: '#0a1c27', hosp: '#0b0606',
+    road: '#2b2e31', casing: '#000000', minor: '#232629', second: '#383c40', prim: '#474c51', moto: '#6b7379', motoCase: '#000000', trunk: '#596067', trunkCase: '#000000', path: '#2b2824', dirt: '#4a3d2a', rail: '#22262a', flat: '#0d0e0f', wall: ['#101113', '#121315', '#0f1011', '#131517', '#111214'], text: '#c9ced3', halo: '#000000', place: '#ffffff', waterText: '#4f8096', route: '#3fc4ff', routeCase: '#06324a', alt: '#5d676f', altCase: '#000000', sky: '#000000', hor: '#0c1013' },
+  contrasto: { ...T.giorno, bg: '#ffffff', res: '#ffffff', ind: '#f3f3f3', grass: '#e2f2c9', wood: '#bfe39a', sand: '#fff3cf', farm: '#f8f8e4', park: '#c9ebab', water: '#5fb4ea', waterLine: '#3f9fdc', hosp: '#ffdcd6',
+    road: '#ffffff', casing: '#3a4249', minor: '#ffffff', second: '#ffe35a', prim: '#ffc400', moto: '#00854a', motoCase: '#00331c', trunk: '#1762c4', trunkCase: '#07295a', path: '#8a4b14', dirt: '#8a4b14', rail: '#3a4249', wall: ['#d9dde0', '#cfd4d8', '#e2e5e7', '#c8ced2', '#dce0e3'], roof: ['#b9c0c6', '#aeb6bd', '#c2c8cd', '#a8b1b8'], flat: '#d5dade', text: '#000000', place: '#000000', waterText: '#003a63', route: '#d6007a', routeCase: '#ffffff', alt: '#5a6670', altCase: '#ffffff', sky: '#9fd0f0', hor: '#ffffff' },
+  'contrasto-notte': { ...T.notte, bg: '#000000', res: '#000000', ind: '#0c0c0c', grass: '#0a1f0a', wood: '#0d2a0d', sand: '#201a08', farm: '#0a140a', park: '#0e2c10', water: '#003a66', waterLine: '#0059a0', hosp: '#3a0d0d',
+    road: '#d8dde2', casing: '#000000', minor: '#a9b1b8', second: '#ffe35a', prim: '#ffc400', moto: '#19d27c', motoCase: '#003a20', trunk: '#5aa2ff', trunkCase: '#06224a', path: '#e0a060', dirt: '#e0a060', rail: '#8a949c', wall: ['#24282c', '#292d32', '#202428', '#2d3237', '#262a2f'], roof: ['#3a4046', '#353b41', '#40464d', '#31373c'], flat: '#24282c', text: '#ffffff', halo: '#000000', place: '#ffffff', waterText: '#8fd0ff', route: '#ff4fb0', routeCase: '#ffffff', alt: '#8a96a0', altCase: '#000000', light: '#ffffff', sky: '#000000', hor: '#1a1f24' }
+});
 const z = (...a) => ['interpolate', ['exponential', 1.5], ['zoom'], ...a];
 const cls = (...c) => ['match', ['get', 'class'], c, true, false];
 const NAME = ['coalesce', ['get', 'name:it'], ['get', 'name']];
@@ -37,11 +57,12 @@ const facciate = (l, zz) => pick([0, 1, 2, 3, 4].map((v) => `${l}${v}-${zz}`));
 for (const [id, t] of Object.entries(T)) {
   const L = [], V = (o) => L.push({ source: 'mappa', ...o });
   L.push({ id: 'sfondo', type: 'background', paint: { 'background-color': t.bg } });
-  if (t.sat) L.push({ id: 'satellite', type: 'raster', source: 'satellite', paint: { 'raster-fade-duration': 150 } });
+  if (t.sat) L.push({ id: 'satellite', type: 'raster', source: 'satellite', paint: { 'raster-fade-duration': 150, ...t.raster } });
   else {
     V({ id: 'suolo-uso', type: 'fill', 'source-layer': 'landuse', paint: { 'fill-color': ['match', ['get', 'class'], ['residential', 'suburb', 'neighbourhood'], t.res, ['industrial', 'commercial', 'retail'], t.ind, ['hospital'], t.hosp, ['cemetery', 'pitch', 'playground', 'stadium'], t.park, t.bg], 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 6, .4, 12, 1] } });
     V({ id: 'suolo', type: 'fill', 'source-layer': 'landcover', paint: { 'fill-color': ['match', ['get', 'class'], 'wood', t.wood, 'grass', t.grass, 'farmland', t.farm, 'sand', t.sand, 'ice', '#ffffff', 'wetland', t.grass, 'rock', t.sand, t.bg], 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 5, .5, 11, .9] } });
     V({ id: 'parchi', type: 'fill', 'source-layer': 'park', minzoom: 8, paint: { 'fill-color': t.park, 'fill-opacity': .35 } });
+    if (t.dem) L.push({ id: 'rilievo', type: 'hillshade', source: 'rilievo', maxzoom: 17, paint: { 'hillshade-exaggeration': t.dem, 'hillshade-shadow-color': t.demScuro ? '#000000' : '#4a4a35', 'hillshade-highlight-color': t.demScuro ? '#6f9a86' : '#ffffff', 'hillshade-accent-color': t.demScuro ? '#0a1a14' : '#7d7a55' } });
     V({ id: 'acqua', type: 'fill', 'source-layer': 'water', filter: ['!=', ['get', 'brunnel'], 'tunnel'], paint: { 'fill-color': t.water } });
     V({ id: 'corsi', type: 'line', 'source-layer': 'waterway', minzoom: 8, filter: ['!=', ['get', 'brunnel'], 'tunnel'], paint: { 'line-color': t.waterLine, 'line-width': z(9, .6, 14, 2, 18, 9) } });
     V({ id: 'piste', type: 'line', 'source-layer': 'aeroway', minzoom: 11, filter: cls('runway', 'taxiway'), paint: { 'line-color': t.casing, 'line-width': ['match', ['get', 'class'], 'runway', 8, 2], 'line-opacity': .6 } });
@@ -93,11 +114,11 @@ for (const [id, t] of Object.entries(T)) {
   place('citta', ['city'], 4, 14, z(4, 12, 12, 26));
   const style = {
     version: 8, name: id, center: [12.5, 42.3], zoom: 5.2,
-    metadata: { colori: { percorso: t.route, bordo: t.routeCase, alternativa: t.alt, bordoAlternativa: t.altCase, cielo: t.sky, orizzonte: t.hor } },
+    metadata: { colori: { percorso: t.route, bordo: t.routeCase, alternativa: t.alt, bordoAlternativa: t.altCase, cielo: t.sky, orizzonte: t.hor, scuro: id.includes('notte') } },
     light: { anchor: 'viewport', color: t.light, intensity: t.li, position: [1.3, 210, 35] },
     glyphs: 'asset://glyphs/{fontstack}/{range}.pbf', sprite: 'asset://sprite/' + (t.foto ? 'strada' : 'icone'),
-    sources: { mappa: { type: 'vector', url: 'https://tiles.openfreemap.org/planet' }, ...(t.sat ? { satellite: { type: 'raster', tileSize: 256, maxzoom: 14, tiles: ['https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2020_3857/default/g/{z}/{y}/{x}.jpg'], attribution: 'Sentinel-2 cloudless © EOX' } } : {}) },
-    layers: L
+    sources: { mappa: { type: 'vector', url: 'https://tiles.openfreemap.org/planet' }, ...(t.sat ? { satellite: { type: 'raster', tileSize: 256, maxzoom: 14, tiles: ['https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2020_3857/default/g/{z}/{y}/{x}.jpg'], attribution: 'Sentinel-2 cloudless © EOX' } } : {}), ...(t.dem ? { rilievo: { type: 'raster-dem', encoding: 'terrarium', tileSize: 256, maxzoom: 13, tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'], attribution: 'Rilievi: Mapzen, EU-DEM, SRTM' } } : {}) },
+    layers: t.solo ? L.filter((l) => !['case', 'palazzi', 'tetti', 'civici', 'confini', 'piste'].includes(l.id)) : L
   };
   fs.writeFileSync(new URL(id + '.json', out), JSON.stringify(style));
   console.log(id, L.length, 'livelli');

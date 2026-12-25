@@ -15,6 +15,7 @@ import android.os.SystemClock
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
@@ -69,7 +70,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     /** Altezza in pixel del pannello in basso durante la guida: l'auto deve restarci sopra. */
     var pannello by mutableStateOf(0)
     /** Vista in prospettiva, da dietro o da strada; falsa se si guarda dall'alto. */
-    val tre get() = memoria.vista == "dietro" || memoria.vista == "strada"
+    val tre get() = memoria.vista != "alto" && memoria.vista != "nord"
     var proposta by mutableStateOf<Proposta?>(null); private set
     var prova by mutableStateOf(false); private set
     var mappaPronta by mutableStateOf(false)
@@ -87,8 +88,8 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     // --- aspetto ---
     private var minuto by mutableIntStateOf(0)
     val notte: Boolean get() { minuto; val p = posizione; return Stile.notte(memoria, p?.lat ?: 42.3, p?.lon ?: 12.5) }
-    val stile: String get() = if (notte) (if (memoria.stile == "realistico") "realistico-notte" else "notte") else memoria.stile
-    val mostra: String get() = UTILI.take(3).filter { memoria.attiva("utile-${it.id}") }.joinToString { it.id }
+    val stile: String get() = Stile.nome(memoria.stile, notte)
+    val mostra: String get() = SULLA_MAPPA.filter { memoria.attiva("utile-${it.id}") }.joinToString { it.id }
 
     // --- aggiornamenti, mappe e account ---
     val diario = Diario(app)
@@ -96,8 +97,8 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     val conto = Conto(app)
     val amici = Amici(app) { aggiornamenti.sito }
     /** Dopo il permesso di Google: utenza sul sito, amici e preferiti. */
-    fun entrato() { viewModelScope.launch { occupato = true
-        val e = withContext(Dispatchers.IO) { try { leggiProfilo(); amici.entra(conto.gettone); amici.aggiorna(); "" } catch (e: Exception) { e.message ?: "Accesso non riuscito" } }
+    fun entrato(accordo: Boolean = false) { viewModelScope.launch { occupato = true
+        val e = withContext(Dispatchers.IO) { try { leggiProfilo(); amici.entra(conto.gettone, accordo); amici.aggiorna(); "" } catch (e: Exception) { e.message ?: "Accesso non riuscito" } }
         occupato = false; giro++; avviso = e.ifEmpty { "Accesso eseguito" }; sincronizza(true) } }
     fun fotoProfilo() = File(getApplication<Application>().filesDir, "profilo.jpg")
     private suspend fun leggiProfilo() { val j = try { conto.profilo() } catch (e: Exception) { return }
@@ -111,6 +112,28 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     /** Alla classifica arrivano solo i totali, mai i luoghi. */
     fun inviaKm() { if (!amici.iscritto || !amici.gara) return; val m = diario.somme(true); val t = diario.somme(false); val q = diario.comuni(); try { amici.chiedi("km", "disp" to diario.dispositivo, "mese" to diario.meseOra(), "m_mese" to m.metri, "m_tot" to t.metri, "citta" to q.count { it.citta }, "paesi" to q.count { !it.citta }) } catch (e: Exception) { /* si riprova alla prossima apertura */ } }
 
+    // --- traffico: stato leggibile ---
+    /** Quando è arrivato l'ultimo calcolo con il traffico, oppure zero. */
+    var oraTraffico by mutableLongStateOf(0L); private set
+    /** Chiede la velocità misurata adesso sulla strada più vicina. Restituisce se funziona e una frase da mostrare. */
+    suspend fun provaTraffico(): Pair<Boolean, String> {
+        val k = memoria.traffico; controllaRete()
+        if (k.isEmpty()) return false to if (memoria.attiva("traffico")) "Non è ancora disponibile: si accende dal sito." else "Spento."
+        if (!online) return false to "Senza rete il traffico non si aggiorna."
+        val p = posizione; val la = p?.lat ?: 41.8902; val lo = p?.lon ?: 12.4823; val ora = android.text.format.DateFormat.getTimeFormat(getApplication()).format(java.util.Date())
+        return withContext(Dispatchers.IO) { try {
+            val h = java.net.URL(String.format(java.util.Locale.ROOT, "https://api.tomtom.com/traffic/services/4/flowSegmentData/relative0/12/json?point=%.5f,%.5f&unit=KMPH&key=%s", la, lo, Uri.encode(k))).openConnection() as java.net.HttpURLConnection
+            h.connectTimeout = 8000; h.readTimeout = 10000
+            try { when (val c = h.responseCode) {
+                200 -> { val f = org.json.JSONObject(h.inputStream.bufferedReader().use { it.readText() }).getJSONObject("flowSegmentData"); true to "Funziona. ${if (p != null) "Sulla strada più vicina a te" else "In centro a Roma"} ora si va a ${f.getInt("currentSpeed")} km/h, con strada libera a ${f.getInt("freeFlowSpeed")}. Controllato alle $ora." }
+                400 -> true to "Funziona, ma qui vicino non ci sono strade con dati sul traffico. Controllato alle $ora."
+                401, 403 -> false to "TomTom non accetta la chiave: va controllata sul sito."
+                429 -> false to "Richieste gratuite di oggi finite: il traffico torna domani."
+                else -> false to "TomTom non risponde ($c). Riprova fra poco."
+            } } finally { h.disconnect() }
+        } catch (e: CancellationException) { throw e } catch (e: Exception) { false to "TomTom non è raggiungibile. Riprova fra poco." } }
+    }
+
     // --- simulazione ---
     /** Partenza scelta a mano; se manca si parte da dove ci si trova. */
     var partenza by mutableStateOf<Luogo?>(null)
@@ -119,11 +142,11 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
 
     private var spedizione: Job? = null; private var rinnova = false
     private fun mostraViaggio(s: NavEngine.State, v: Double) {
-        if (prova || !amici.iscritto || !memoria.attiva("condividi") || !online || spedizione?.isActive == true || amici.mostrato && !rinnova && !amici.daInviare()) return
+        if (prova || !amici.iscritto || !amici.accordo || !memoria.attiva("condividi-sempre") || !online || spedizione?.isActive == true || amici.mostrato && !rinnova && !amici.daInviare()) return
         val g = guida ?: return; val a = meta ?: return; val nuovo = !amici.mostrato || rinnova; val primo = !amici.mostrato; rinnova = false
-        spedizione = viewModelScope.launch { try { val n = withContext(Dispatchers.IO) { amici.invia(if (nuovo) g.route else null, a, modo, s.lat, s.lon, s.bearing, s.remainingSeconds, s.remainingMeters) }; if (primo) avviso = if (n == 1) "Un amico può vedere questo viaggio" else "$n amici possono vedere questo viaggio" } catch (e: CancellationException) { throw e } catch (e: Exception) { if (primo) avviso = e.message ?: "Il viaggio non è visibile agli amici" } }
+        spedizione = viewModelScope.launch { try { val n = withContext(Dispatchers.IO) { amici.invia(if (nuovo) g.route else null, a, modo, s.lat, s.lon, s.bearing, s.remainingSeconds, s.remainingMeters) }; if (primo && n > 0) avviso = if (n == 1) "Un amico può vedere questo viaggio" else "$n amici possono vedere questo viaggio" } catch (e: CancellationException) { throw e } catch (e: Exception) { android.util.Log.w("navigatore", "viaggio non condiviso", e) } }
     }
-    private fun smettiDiMostrare() { if (amici.mostrato) { val prima = spedizione; viewModelScope.launch(Dispatchers.IO) { prima?.join(); try { amici.fine() } catch (e: Exception) { /* scade da solo dopo 15 minuti */ } } } }
+    fun smettiDiMostrare() { if (amici.mostrato) { val prima = spedizione; viewModelScope.launch(Dispatchers.IO) { prima?.join(); try { amici.fine() } catch (e: Exception) { /* scade da solo dopo 15 minuti */ } } } }
     var occupato by mutableStateOf(false); private set
     private fun puo() = memoria.rete == "sempre" || memoria.rete == "wifi" && aggiornamenti.wifi()
     private var controllo: Job? = null
@@ -195,7 +218,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     }
 
     fun vaiA(l: Luogo) {
-        if (guida != null) return
+        if (guida != null) { avviso = "Per cambiare destinazione termina prima la guida."; return }
         meta = l; percorsi = emptyList(); errore = ""; meteo = ""; giro++
         if (l.nome != "Punto sulla mappa") { memoria.ricorda(l); luoghiCambiati() }
         ricalcola()
@@ -212,7 +235,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
                 val t0 = SystemClock.elapsedRealtime()
                 val r = withContext(Dispatchers.Default) { planner.plan(richiesta(p.lat, p.lon, a), online) }
                 android.util.Log.i("navigatore", "percorso ${r.source}: ${r.routes.joinToString { "${(it.meters / 1000).toInt()} km ${(it.seconds / 60).toInt()} min ${it.via}" }} calcolato in ${SystemClock.elapsedRealtime() - t0} ms")
-                percorsi = r.routes; fonte = r.source; scelto = r.routes.indexOfFirst { it.label == "Più veloce" }.coerceAtLeast(0); meteo = r.warning; giro++
+                percorsi = r.routes; fonte = r.source; if (r.source == "TRAFFICO") oraTraffico = System.currentTimeMillis(); scelto = r.routes.indexOfFirst { it.label == "Più veloce" }.coerceAtLeast(0); meteo = r.warning; giro++
                 if (online && memoria.attiva("meteo")) launch(Dispatchers.IO) { try { Meteo.check(r.routes[0], System.currentTimeMillis()).takeIf { it.isNotEmpty() }?.let { meteo = listOf(meteo, it).filter(String::isNotEmpty).joinToString(" ") } } catch (e: Exception) { /* facoltativo */ } }
             } catch (e: CancellationException) { throw e } catch (e: Throwable) { errore = e.message ?: "Percorso non trovato" } finally { if (lavoro === coroutineContext[Job]) calcola = false }
         }
@@ -271,6 +294,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
         try {
             val r = withContext(Dispatchers.Default) { planner.plan(richiesta(p.lat, p.lon, a), true) }
             if (r.source != "TRAFFICO" || guida !== g) return
+            oraTraffico = System.currentTimeMillis()
             val uguale = r.routes.maxBy { it.overlap(g.route) }; val meglio = r.routes.minBy { it.seconds }
             if (uguale.overlap(g.route) > 0.85) {
                 if (meglio !== uguale && meglio.seconds + 120 < uguale.seconds) { val m = ((uguale.seconds - meglio.seconds) / 60).toInt(); proposta = Proposta(meglio, m); parla("C'è traffico. Un'altra strada fa risparmiare $m minuti.") }
@@ -289,7 +313,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
             try {
                 val q = richiesta(lat, lon, a).apply { alternatives = 0 }
                 val r = withContext(Dispatchers.Default) { planner.plan(q, online) }
-                if (guida != null) { percorsi = r.routes; scelto = 0; inizia(r.routes[0]) }
+                if (guida != null) { percorsi = r.routes; fonte = r.source; scelto = 0; inizia(r.routes[0]) }
             } catch (e: CancellationException) { throw e } catch (e: Throwable) { avviso = e.message ?: "Ricalcolo non riuscito" } finally { calcola = false }
         }
     }
