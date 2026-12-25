@@ -37,7 +37,8 @@ class Inquadratura(var lat: Double = 0.0, var lon: Double = 0.0, var zoom: Doubl
 /** Il veicolo 3D sopra la mappa, disegnato dalla GPU con Filament. */
 @SuppressLint("ViewConstructor")
 class VeicoloView(ctx: Context) : TextureView(ctx), UiHelper.RendererCallback {
-    private val engine: Engine = Engine.create()
+    // il compilatore OpenGL dell'emulatore non accetta gli shader di Filament: lì si usa Vulkan
+    private val engine: Engine = if (android.os.Build.HARDWARE in setOf("ranchu", "goldfish")) Engine.create(Engine.Backend.VULKAN) else Engine.create()
     private val renderer: Renderer = engine.createRenderer()
     private val scene: Scene = engine.createScene()
     private val view: View = engine.createView()
