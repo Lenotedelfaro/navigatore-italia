@@ -29,7 +29,30 @@ public final class StreetNames {
       Road w = near(p[0], p[1], p[2]);
       if (w != null) { m.street = w.name; m.ref = w.ref; }
     }
+    // indicazioni inutili: si resta sulla stessa strada
+    for (int k = r.maneuvers.size() - 2; k > 0; k--) {
+      Maneuver m = r.maneuvers.get(k), p = r.maneuvers.get(k - 1);
+      boolean soft = m.type == Maneuver.Type.LEGG_DX || m.type == Maneuver.Type.LEGG_SX || m.type == Maneuver.Type.TIENI_DX || m.type == Maneuver.Type.TIENI_SX || m.type == Maneuver.Type.DRITTO;
+      if (soft && !m.streetLabel().isEmpty() && m.streetLabel().equals(p.streetLabel())) r.maneuvers.remove(k);
+    }
     r.summarize();
+    main(r);
+  }
+
+  /** Strada principale del percorso, letta in punti a distanza regolare. */
+  private void main(Route r) {
+    int n = 40;
+    Map<String, Integer> c = new LinkedHashMap<>(); Map<String, String> refs = new HashMap<>();
+    for (int i = 0; i < n; i++) {
+      double[] p = pointAt(r, r.meters * (i + 0.5) / n);
+      Road w = near(p[0], p[1], p[2]);
+      if (w == null) continue;
+      String k = w.ref.isEmpty() ? w.name : w.ref;
+      c.merge(k, 1, Integer::sum);
+      if (!w.ref.isEmpty()) refs.put(k, w.ref);
+    }
+    int best = 0;
+    for (Map.Entry<String, Integer> e : c.entrySet()) if (e.getValue() > best) { best = e.getValue(); r.via = e.getKey(); r.ref = refs.getOrDefault(e.getKey(), ""); }
   }
 
   /** Punto a una certa distanza dall'inizio: {lat, lon, direzione}. */
@@ -149,6 +172,7 @@ public final class StreetNames {
       Road r = new Road();
       r.name = a.getOrDefault("name", ""); r.ref = a.getOrDefault("ref", "");
       int semi = r.ref.indexOf(';'); if (semi > 0) r.ref = r.ref.substring(0, semi);
+      if (!r.ref.isEmpty() && !ValhallaRouter.isRef(r.ref)) r.ref = ""; // sigle di binari e banchine
       r.pts = g;
       if (!r.name.isEmpty() || !r.ref.isEmpty()) out.add(r);
     }

@@ -32,7 +32,8 @@ public class ProvaPercorsi {
         List<Route> rs = o.route(q); long ms = System.currentTimeMillis() - t; for (Route r : rs) nomi.apply(r);
         Route r = rs.get(0); double km = r.meters / 1000; boolean ok = km >= (Double) x[9] && km <= (Double) x[10] && (!q.avoidTolls || !r.toll);
         if (!ok) errori++;
-        System.out.println((ok ? "ok  " : "NO  ") + x[0] + " in " + ms + " ms");
+        int e = r.size() - 1; double gap = Geo.dist(r.lat[e], r.lon[e], q.toLat, q.toLon);
+        System.out.println((ok ? "ok  " : "NO  ") + x[0] + " in " + ms + " ms, ultimo punto a " + Math.round(gap) + " m dalla meta");
         for (Route y : rs) System.out.printf(Locale.ITALY, "      %.1f km, %s, %s, pedaggio %s, sterrato %.1f km, salita %.0f m, %d manovre%n", y.meters / 1000, NavEngine.shortTime(y.seconds), y.via, y.toll, y.unpavedMeters / 1000, y.ascent, y.maneuvers.size());
         if (km < 12) for (Maneuver z : r.maneuvers) System.out.println("        " + NavEngine.shortDistance(z.at) + "  " + z.phrase());
       } catch (Throwable e) { errori++; System.out.println("NO  " + x[0] + ": " + e.getMessage() + " | " + (e.getCause() == null ? "" : e.getCause().getMessage()) + " dopo " + (System.currentTimeMillis() - t) + " ms"); }

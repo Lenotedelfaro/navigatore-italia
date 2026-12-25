@@ -39,6 +39,11 @@ public final class Planner {
       }
       if (end) r.warning = "Partenza o arrivo sono in una ZTL: controlla gli orari.";
     }
+    if (q.mode != RouteRequest.Mode.PIEDI && !r.routes.isEmpty()) {
+      Route x = r.routes.get(0); int e = x.size() - 1;
+      double gap = Geo.dist(x.lat[e], x.lon[e], q.toLat, q.toLon);
+      if (gap > 200) r.warning = (r.warning.isEmpty() ? "" : r.warning + " ") + "Con questo mezzo si arriva a " + NavEngine.shortDistance(gap) + " dalla destinazione: il resto è a piedi.";
+    }
     label(r.routes);
     return r;
   }

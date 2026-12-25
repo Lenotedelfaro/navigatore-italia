@@ -44,15 +44,25 @@ public final class OfflineRouter {
         synchronized (running) { running.add(p); }
         fs.add(ex.submit(p::calcola));
       }
+      long t0 = System.nanoTime(), limit = 0;
       for (int i = 0; i < n; i++) try {
-        Route r = fs.get(i).get();
+        // trovato il percorso migliore, le alternative hanno ancora poco tempo
+        Route r = i == 0 ? fs.get(0).get() : fs.get(i).get(Math.max(1, limit - (System.nanoTime() - t0) / 1000000), java.util.concurrent.TimeUnit.MILLISECONDS);
+        if (i == 0) limit = (System.nanoTime() - t0) / 1000000 * 17 / 10 + 1500;
         boolean dup = false;
         for (Route o : out) if (r.overlap(o) > 0.9 && Math.abs(r.meters - o.meters) < 0.05 * o.meters) dup = true;
+        if (!dup && i > 0 && q.mode != RouteRequest.Mode.PIEDI) { // un'alternativa deve valere la pena
+          double k = out.get(0).toll && !r.toll ? 2.3 : 1.6;
+          if (r.seconds > out.get(0).seconds * k + 240) dup = true;
+        }
         if (!dup) out.add(r);
+      } catch (java.util.concurrent.TimeoutException e) {
+        break;
       } catch (java.util.concurrent.ExecutionException e) {
         if (i == 0) first = new Exception(message(e.getCause()), e.getCause());
       }
     } finally {
+      cancel();
       ex.shutdownNow();
       synchronized (running) { running.clear(); }
     }

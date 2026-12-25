@@ -47,7 +47,7 @@ public class RoutingEngine extends Thread {
   private int linksProcessed = 0;
 
   private int nodeLimit; // used for target island search
-  private int MAXNODES_ISLAND_CHECK = 500;
+  private int MAXNODES_ISLAND_CHECK = 3000; // modifica Navigatore Italia: i centri storici chiusi alle auto sono isole grandi
   private OsmNodePairSet islandNodePairs = new OsmNodePairSet(MAXNODES_ISLAND_CHECK);
   private boolean useNodePoints = false; // use the start/end nodes  instead of crosspoint
 
@@ -2295,7 +2295,7 @@ public class RoutingEngine extends Thread {
       }
     }
 
-    if (nodesVisited < MAXNODES_ISLAND_CHECK && islandNodePairs.getFreezeCount() < 5) {
+    if (nodesVisited < MAXNODES_ISLAND_CHECK && islandNodePairs.getFreezeCount() < 60) {
       throw new RoutingIslandException();
     }
 
