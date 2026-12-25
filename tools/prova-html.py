@@ -38,5 +38,8 @@ with sync_playwright() as p:
         for k in ('Benzinai', 'Bar', 'Centri commerciali'): passo(pg, nome + '-7-' + k.split()[0].lower(), lambda: vicini(k)); pg.keyboard.press('Escape')
         passo(pg, nome + '-8-strada', strada); passo(pg, nome + '-9-strada-notte', notte); passo(pg, nome + '-10-alto', alto)
         if nome == 'pc': passo(pg, 'pc-6-satellite', satellite)
+        def aspetto(st, nt): pg.keyboard.press('Escape'); pg.evaluate(f"NAV.S.notte.modo='{nt}';NAV.S.stile='{st}';NAV.cambiaStile();mappa.jumpTo({{center:[11.12,46.07],zoom:10.5,pitch:40}})"); pg.wait_for_timeout(9000)
+        if nome == 'pc':
+            passo(pg, 'pc-11-rilievo', lambda: aspetto('rilievo', 'mai')); passo(pg, 'pc-12-rilievo-notte', lambda: aspetto('rilievo', 'sempre')); passo(pg, 'pc-13-satellite-notte', lambda: aspetto('satellite', 'sempre'))
         c.close()
     b.close()
