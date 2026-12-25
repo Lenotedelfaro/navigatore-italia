@@ -104,7 +104,7 @@ public final class ValhallaRouter {
         Maneuver.Type mt = type(ty);
         if (mt == null || (mt == Maneuver.Type.ARRIVO && l < legs.size() - 1) || (mt == Maneuver.Type.PARTI && l > 0)) {
           // uscita dalla rotatoria: il nome passa alla manovra di ingresso
-          if (ty == 27 && !ms.isEmpty() && ms.get(ms.size() - 1).type == Maneuver.Type.ROTATORIA) names(ms.get(ms.size() - 1), m);
+          if (ty == 27 && !ms.isEmpty() && ms.get(ms.size() - 1).type == Maneuver.Type.ROTATORIA) names(ms.get(ms.size() - 1), m, alias);
           continue;
         }
         Maneuver mv = new Maneuver(mt, a);
