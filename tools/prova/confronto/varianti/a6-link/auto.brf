@@ -209,10 +209,10 @@ assign maxspeed_explicit =
 assign maxspeed_base = min maxspeed_explicit maxspeed_implicit
 assign maxspeed_vera =
   switch highway=motorway_link|trunk_link   ( min maxspeed_implicit ( max maxspeed_base 62 ) )
-  switch highway=motorway                   ( if ( greater maxspeed_base 115 ) then maxspeed_base else multiply maxspeed_base 1.1 )
-  switch highway=trunk                      ( if ( greater maxspeed_base 105 ) then 112 else ( if ( greater 51 maxspeed_base ) then ( max maxspeed_base 62 ) else multiply maxspeed_base 1.12 ) )
-  switch highway=tertiary|tertiary_link     ( if ( greater maxspeed_base 51 ) then maxspeed_base else multiply maxspeed_base 0.88 )
-  switch highway=unclassified               multiply maxspeed_base 0.85
+  switch highway=motorway                   ( if ( greater maxspeed_base 115 ) then maxspeed_base else multiply maxspeed_base 1 )
+  switch highway=trunk                      ( if ( greater maxspeed_base 105 ) then maxspeed_base else ( if ( greater 51 maxspeed_base ) then ( max maxspeed_base maxspeed_base ) else multiply maxspeed_base 1 ) )
+  switch highway=tertiary|tertiary_link     ( if ( greater maxspeed_base 51 ) then maxspeed_base else multiply maxspeed_base 1 )
+  switch highway=unclassified               multiply maxspeed_base 1
   maxspeed_base
 
 assign maxspeed =
@@ -257,6 +257,7 @@ assign costfactor =
   else if is_avoided_motorway then 10
   else if ( and avoid_ferries route=ferry ) then 10000
   else min 9999
+  add ( switch highway=primary|primary_link 0.2 switch highway=secondary|secondary_link 0.3 switch highway=tertiary|tertiary_link 0.4 switch highway=unclassified|residential|living_street|service 0.6 switch highway=trunk 0 0 )
   add ( if toll=yes then 0.0001 else 0 ) # tiene il dato del pedaggio nel risultato
   add multiply prefer_unpaved ( if isunpaved then 0 else 3 )
   add multiply curvy
@@ -332,7 +333,7 @@ assign caraccess
 assign initialcost =
        switch and avoid_toll barrier=toll_booth 1000000
        switch caraccess
-              ( switch or crossing=traffic_signals highway=traffic_signals 240 0 )
+              0
               1000000
 
 assign maxspeed =

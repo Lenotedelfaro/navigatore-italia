@@ -1,4 +1,4 @@
-giro=6
+giro=7
 modo=varianti
 quanti=300
 tetto=0
