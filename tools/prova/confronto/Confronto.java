@@ -28,7 +28,7 @@ public class Confronto {
   /** Richiesta con memoria su disco; la chiave non entra né nel nome del file né nei messaggi. */
   static String chiedi(int quale, String url, String corpo, long ms) throws Exception {
     Path f = mem.resolve(impronta(url + "|" + corpo) + ".json"); if (Files.exists(f)) return Files.readString(f);
-    if (quale == 0 && chieste >= TETTO) { saltate++; throw new IOException("tetto di richieste raggiunto"); }
+    if (quale == 0 && (chieste >= TETTO || chiave.equals("manca"))) { saltate++; throw new IOException("risposta non in memoria"); }
     Exception e = null;
     for (int i = 0; i < 3; i++) try { piano(quale, ms); if (quale == 0) chieste++; String u = quale == 0 ? url + "&key=" + chiave : url; String r = corpo == null ? Http.get(u, 30000) : Http.post(u, corpo, 30000); Files.writeString(f, r); return r; }
       catch (IOException x) { e = new IOException(String.valueOf(x.getMessage()).replace(chiave, "***")); String m = e.getMessage(); if (m.contains("HTTP 4") && !m.contains("HTTP 429")) break; Thread.sleep(3000L * (i + 1)); }
