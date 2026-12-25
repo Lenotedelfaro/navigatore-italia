@@ -207,7 +207,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
 
     fun apriZone() { viewModelScope.launch(Dispatchers.IO) { ricerca.apri(zone.indici()); planner.names = StreetNames(zone.mappe().mapNotNull { try { PmTiles(it) } catch (e: Exception) { null } }) } }
 
-    fun stileMappa() = Stile.crea(getApplication(), stile, zone.mappe(), online, memoria.traffico, true, modo == "piedi", memoria::attiva)
+    fun stileMappa() = Stile.crea(getApplication(), stile, zone.mappe(), online, memoria.tomtom, memoria.attiva("traffico"), modo == "piedi", memoria::attiva)
 
     // --- itinerari ---
     private fun richiesta(lat: Double, lon: Double, a: Luogo) = RouteRequest().apply {

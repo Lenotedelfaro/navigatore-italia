@@ -159,7 +159,7 @@ private val Verde = c(0x00703C); private val Blu = c(0x0B4EA2); private val Brun
                 LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { v.ferma(); v.mappa.onPause() }
                 LifecycleEventEffect(Lifecycle.Event.ON_STOP) { v.mappa.onStop() }
                 DisposableEffect(Unit) { onDispose { v.ferma(); v.veicolo.chiudi(); v.mappa.onDestroy() } }
-                LaunchedEffect(nome, m.zone.versione, m.memoria.traffico, m.modo == "piedi", m.online, m.mostra, m.aggiornamenti.contenuti) { v.aggiornaStile() }
+                LaunchedEffect(nome, m.zone.versione, m.memoria.traffico, m.memoria.tomtom, m.modo == "piedi", m.online, m.mostra, m.aggiornamenti.contenuti) { v.aggiornaStile() }
                 LaunchedEffect(m.giro) { v.dati() }
                 LaunchedEffect(m.apri) { if (m.apri.isNotEmpty()) { pagina = m.apri; m.apri = "" } }
                 LaunchedEffect(pagina) { if (pagina.isEmpty() || pagina == "vista") v.parti() else v.ferma() } // la mappa coperta non consuma GPU
@@ -356,7 +356,7 @@ private val ORDINE = listOf("benzinai", "bar", "pizzerie", "ristoranti", "commer
     SezioneAggiornamenti(m)
     SezioneTraffico(m)
     val senza = o.chiaveSito.isEmpty(); var mia by remember { mutableStateOf(o.chiave.isNotEmpty()) }
-    if (!senza && !mia) { /* la chiave arriva dal sito: non serve altro */ } else if (!mia) Gettone("Ho una mia chiave TomTom", false) { mia = true } else { var ch by remember { mutableStateOf(o.chiave) }
+    if (!senza) { /* la chiave arriva dal sito: non serve altro */ } else if (!mia) Gettone("Ho una mia chiave TomTom", false) { mia = true } else { var ch by remember { mutableStateOf(o.chiave) }
         Box(Modifier.fillMaxWidth().height(50.dp).border(2.dp, k.tenue, RoundedCornerShape(12.dp)).padding(horizontal = 12.dp), Alignment.CenterStart) { if (ch.isEmpty()) T("Incolla qui la chiave", col = k.tenue); BasicTextField(ch, { ch = it; o.chiave = it }, Modifier.fillMaxWidth().semantics { contentDescription = "Chiave del traffico" }, singleLine = true, textStyle = TextStyle(k.testo, 16.sp, fontFamily = Overpass), cursorBrush = SolidColor(k.primo)) } }
     T("Dati: © collaboratori OpenStreetMap, OpenMapTiles, OpenFreeMap. Percorsi: BRouter e Valhalla (FOSSGIS). Traffico: TomTom. Satellite: Sentinel-2 cloudless © EOX oppure TomTom. Meteo: Open-Meteo. Versione ${BuildConfig.VERSION_NAME}.", Modifier.padding(top = 8.dp), 12.sp, col = k.tenue)
 }

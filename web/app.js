@@ -26,7 +26,7 @@ function parla(t) { if (S.voce) pronuncia(t); }
 const archivio = new pmtiles.Protocol(); maplibregl.addProtocol('pmtiles', archivio.tile);
 let offline = null; // file PMTiles scelto dalla persona
 const base = window.BASE ?? new URL('assets/', location.href).href;
-const chiaveT = () => S.traffico ? S.chiave || S.chiaveSito : '';
+const chiaveT = () => S.traffico ? S.chiaveSito || S.chiave : '';
 function notteOra(d = new Date()) {
   const n = S.notte; if (n.modo === 'sempre' || n.modo === 'mai') return n.modo === 'sempre';
   if (n.modo === 'orario') { const m = (t) => { const [h, k] = t.split(':').map(Number); return h * 60 + k; }, x = d.getHours() * 60 + d.getMinutes(), da = m(n.da), a = m(n.a); return da <= a ? x >= da && x < a : x >= da || x < a; }
@@ -42,7 +42,7 @@ async function stile() {
   for (const l of j.layers) if (l.id.startsWith('utile-')) l.layout.visibility = S.mostra[l.id.slice(6)] ? 'visible' : 'none';
   if (offline) j.sources.mappa = { type: 'vector', url: 'pmtiles://' + offline };
   else if (window.PROVA) j.sources.mappa = window.PROVA;
-  if (n.startsWith('satellite') && (S.chiave || S.chiaveSito)) j.sources.satellite = { type: 'raster', tileSize: 256, maxzoom: 19, tiles: [`https://api.tomtom.com/map/1/tile/sat/main/{z}/{x}/{y}.jpg?key=${S.chiave || S.chiaveSito}`], attribution: '© TomTom' };
+  if (n.startsWith('satellite') && (S.chiave || S.chiaveSito)) j.sources.satellite = { type: 'raster', tileSize: 256, maxzoom: 19, tiles: [`https://api.tomtom.com/map/1/tile/sat/main/{z}/{x}/{y}.jpg?key=${S.chiaveSito || S.chiave}`], attribution: '© TomTom' };
   document.documentElement.dataset.stile = famiglia(n); mostrato = n; return j;
 }
 const mappa = window.mappa = new maplibregl.Map({ container: 'mappa', style: await stile(), center: [12.5, 42.3], zoom: 5.2, maxPitch: 82, attributionControl: { compact: true }, canvasContextAttributes: { antialias: true } });
@@ -362,7 +362,7 @@ $('#b-altro').onclick = () => {
   const k = el('input', { type: 'text', id: 'k', value: S.chiave, placeholder: 'Incolla qui la chiave', autocomplete: 'off' }), f = el('input', { type: 'file', id: 'f', accept: '.pmtiles' });
   k.onchange = () => { S.chiave = k.value.trim(); scrivi('chiave', S.chiave); cambiaStile(); avviso(S.chiave ? 'Traffico attivato' : 'Traffico disattivato'); };
   f.onchange = async () => { const x = f.files[0]; if (!x) return; try { const p = new pmtiles.PMTiles(new pmtiles.FileSource(x)), h = await p.getHeader(); archivio.add(p); offline = p.source.getKey(); await cambiaStile(); mappa.fitBounds([[h.minLon, h.minLat], [h.maxLon, h.maxLat]]); avviso('Mappa offline caricata'); D.close(); } catch { avviso('Questo file non è una mappa valida.'); } };
-  finestra('Impostazioni', el('h3', { textContent: 'Traffico' }), interruttoreTraffico($('#b-altro').onclick), statoTraffico(), legenda(), el('p', { className: 'nota', textContent: 'I colori compaiono sulle strade della mappa, e i tempi dei percorsi ne tengono conto.' }), ...(S.chiaveSito && !S.chiave ? [] : [el('details', { open: !!S.chiave }, el('summary', { textContent: 'Ho una mia chiave TomTom' }), k)]), el('h3', { textContent: 'Mappa offline' }), el('label', { htmlFor: 'f', className: 'nota', textContent: 'Scegli un file .pmtiles salvato sul dispositivo: la mappa funzionerà senza internet. Per calcolare i percorsi serve comunque la rete.' }), f);
+  finestra('Impostazioni', el('h3', { textContent: 'Traffico' }), interruttoreTraffico($('#b-altro').onclick), statoTraffico(), legenda(), el('p', { className: 'nota', textContent: 'I colori compaiono sulle strade della mappa, e i tempi dei percorsi ne tengono conto.' }), ...(S.chiaveSito ? [] : [el('details', { open: !!S.chiave }, el('summary', { textContent: 'Ho una mia chiave TomTom' }), k)]), el('h3', { textContent: 'Mappa offline' }), el('label', { htmlFor: 'f', className: 'nota', textContent: 'Scegli un file .pmtiles salvato sul dispositivo: la mappa funzionerà senza internet. Per calcolare i percorsi serve comunque la rete.' }), f);
 };
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 if (window.top === window && !window.PROVA) gps(); // un navigatore serve subito sapere dove sei
