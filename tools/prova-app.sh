@@ -17,4 +17,6 @@ apri --es stile giorno --es fase casa --es modo auto --es auto suv; sleep 30
 adb shell input tap 1000 590; sleep 14; foto 7-garage
 adb logcat -d | grep -iE "AndroidRuntime|FATAL|filament|Mbgl|navigatore" | tail -300 > schermate/registro.txt
 adb shell dumpsys gfxinfo $A | head -40 > schermate/grafica.txt
+# la prova fallisce se l'app si è chiusa da sola
+if adb logcat -b crash -d | grep -q $A; then adb logcat -b crash -d | tail -60 > schermate/chiusura.txt; echo '::error::L app si chiude da sola'; exit 1; fi
 exit 0

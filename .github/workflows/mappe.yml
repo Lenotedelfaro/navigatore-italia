@@ -8,17 +8,19 @@ jobs:
   zona:
     runs-on: ubuntu-latest
     timeout-minutes: 240
-    strategy: { fail-fast: false, matrix: { zona: [nord-ovest, nord-est, centro, sud, isole] } }
+    strategy: { fail-fast: false, max-parallel: 3, matrix: { zona: [nord-ovest, nord-est, centro, sud, isole] } }
     env: { GH_TOKEN: '${{ github.token }}' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: 21 }
+        with: { distribution: temurin, java-version: 25 }
       - name: Libera spazio
         run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL; df -h /
       - name: Scarica i dati OpenStreetMap
         run: |
-          mkdir -p data && curl -fL --retry 4 -o data/z.osm.pbf https://download.geofabrik.de/europe/italy/${{ matrix.zona }}-latest.osm.pbf && ls -la data
+          mkdir -p data
+          curl -fL --retry 8 --retry-all-errors --retry-delay 20 -o data/z.osm.pbf https://download.geofabrik.de/europe/italy/${{ matrix.zona }}-latest.osm.pbf
+          ls -la data
           curl -fL --retry 4 -o planetiler.jar https://github.com/onthegomap/planetiler/releases/latest/download/planetiler.jar
       - name: Indice di luoghi, vie, autovelox e ZTL
         run: pip install -q osmium shapely && python tools/luoghi.py data/z.osm.pbf ${{ matrix.zona }}.db

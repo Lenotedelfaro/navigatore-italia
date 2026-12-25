@@ -93,7 +93,9 @@ class VeicoloView(ctx: Context) : TextureView(ctx), UiHelper.RendererCallback {
                 b.putFloat(0.32f + s * (0.75f - 0.32f - 0.42f * z)); b.putFloat(0.31f + s * (0.55f - 0.15f * z)); b.putFloat(0.27f + s * (0.65f + 0.05f * z)); b.putFloat(a.coerceIn(1f, 1f))
             }
             b.flip()
-            t.setImage(engine, l, 0, 0, 0, n, n, 6, Texture.PixelBufferDescriptor(b, Texture.Format.RGBA, Texture.Type.FLOAT))
+            // la variante a volume di Filament 1.71 sbaglia la dimensione dei livelli ridotti: si usano gli scostamenti per faccia
+            @Suppress("DEPRECATION")
+            t.setImage(engine, l, Texture.PixelBufferDescriptor(b, Texture.Format.RGBA, Texture.Type.FLOAT), IntArray(6) { it * n * n * 16 })
         }
         return t
     }

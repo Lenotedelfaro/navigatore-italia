@@ -39,12 +39,6 @@ jobs:
           ls -la uscita
       - uses: actions/upload-artifact@v4
         with: { name: uscita, path: uscita, retention-days: 7 }
-      - name: Pubblica
-        env: { GH_TOKEN: '${{ github.token }}' }
-        run: |
-          gh release view app >/dev/null 2>&1 || gh release create app --title "App Navigatore Italia" --notes "Scarica **Navigatore-Italia.apk** sul telefono e aprilo." --latest
-          gh release upload app uscita/* --clobber
-          gh release edit app --latest --notes "Versione 1.0.${GITHUB_RUN_NUMBER}. Scarica **Navigatore-Italia.apk** sul telefono e aprilo."
   prova:
     needs: compila
     runs-on: ubuntu-latest
@@ -62,3 +56,16 @@ jobs:
           cp -r schermate "$RUNNER_TEMP/s" || mkdir -p "$RUNNER_TEMP/s"
           git config user.name github-actions; git config user.email github-actions@github.com
           git checkout --orphan prove && git rm -rfq . && cp "$RUNNER_TEMP"/s/* . && git add -A && git commit -qm "Prova automatica ${GITHUB_RUN_NUMBER}" && git push -fq origin prove
+  pubblica:
+    needs: prova
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: uscita, path: uscita }
+      - name: Pubblica
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release view app >/dev/null 2>&1 || gh release create app --title "App Navigatore Italia" --notes "Scarica **Navigatore-Italia.apk** sul telefono e aprilo." --latest
+          gh release upload app uscita/* --clobber
+          gh release edit app --latest --notes "Versione 1.0.${GITHUB_RUN_NUMBER}. Scarica **Navigatore-Italia.apk** sul telefono e aprilo."
