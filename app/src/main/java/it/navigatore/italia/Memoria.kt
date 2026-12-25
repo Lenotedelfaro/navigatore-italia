@@ -61,6 +61,14 @@ class Memoria(c: Context) {
     private var _rete by mutableStateOf(p.getString("rete", "wifi")!!)
     /** Scaricamenti automatici: wifi, sempre oppure mai. */
     var rete: String get() = _rete; set(v) { _rete = v; put("rete", v) }
+    private var _nomeP by mutableStateOf(p.getString("profiloNome", "")!!)
+    /** Nome della persona, come lo dà Google. */
+    var profilo: String get() = _nomeP; set(v) { _nomeP = v; put("profiloNome", v) }
+    var motoreVoce: String get() = p.getString("motoreVoce", "")!!; set(v) { put("motoreVoce", v) }
+    var voceScelta: String get() = p.getString("voceScelta", "")!!; set(v) { put("voceScelta", v) }
+    private var _ritmo by mutableStateOf(p.getInt("ritmoVoce", 100)); private var _tono by mutableStateOf(p.getInt("tonoVoce", 100))
+    var ritmoVoce: Int get() = _ritmo; set(v) { _ritmo = v; put("ritmoVoce", v) }
+    var tonoVoce: Int get() = _tono; set(v) { _tono = v; put("tonoVoce", v) }
     private var _base by mutableStateOf(p.getString("chiaveSito", "")!!)
     /** Chiave del traffico messa a disposizione dal sito, se la persona non ne ha una sua. */
     var chiaveSito: String get() = _base; set(v) { _base = v; put("chiaveSito", v) }

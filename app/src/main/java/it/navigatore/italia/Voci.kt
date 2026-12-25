@@ -1,0 +1,81 @@
+package it.navigatore.italia
+
+import android.app.Application
+import android.content.Intent
+import android.media.AudioAttributes
+import android.media.AudioFocusRequest
+import android.media.AudioManager
+import android.net.Uri
+import android.os.SystemClock
+import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
+import android.speech.tts.Voice
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import java.util.Locale
+
+/** Una voce italiana disponibile sul telefono. */
+class VoceGuida(val id: String, val nome: String, val nota: String, val pronta: Boolean)
+
+/** La voce della guida: usa qualunque motore vocale installato e ricorda quello preferito. */
+class Voci(private val app: Application, private val m: Memoria) {
+    private var tts: TextToSpeech? = null; private var ok = false
+    private val am = app.getSystemService(AudioManager::class.java)
+    private val attr = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_NAVIGATION_GUIDANCE).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()
+    private val focus = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK).setAudioAttributes(attr).build()
+    var elenco by mutableStateOf<List<VoceGuida>>(emptyList()); private set
+    /** Motori vocali installati: pacchetto e nome. */
+    var motori by mutableStateOf<List<Pair<String, String>>>(emptyList()); private set
+    var motore by mutableStateOf(m.motoreVoce); private set
+    var scelta by mutableStateOf(""); private set
+    var problema by mutableStateOf(""); private set
+
+    init { avvia() }
+
+    fun avvia(quale: String = m.motoreVoce) {
+        ok = false; tts?.shutdown(); val pacchetto = quale.takeIf { p -> p.isNotEmpty() && try { app.packageManager.getPackageInfo(p, 0); true } catch (e: Exception) { false } }
+        tts = TextToSpeech(app, { s -> pronto(s == TextToSpeech.SUCCESS) }, pacchetto)
+    }
+    private fun pronto(si: Boolean) {
+        val t = tts ?: return
+        if (!si || t.setLanguage(Locale.ITALIAN) < TextToSpeech.LANG_AVAILABLE) { problema = "Manca una voce italiana: scaricala da qui sotto."; motori = try { t.engines.map { it.name to it.label } } catch (e: Exception) { emptyList() }; return }
+        ok = true; problema = ""; t.setAudioAttributes(attr); motore = m.motoreVoce.ifEmpty { t.defaultEngine ?: "" }; motori = t.engines.map { it.name to it.label }
+        t.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+            override fun onStart(id: String?) {}
+            override fun onDone(id: String?) { am.abandonAudioFocusRequest(focus) }
+            @Deprecated("Deprecated in Java") override fun onError(id: String?) { am.abandonAudioFocusRequest(focus) }
+        })
+        rileggi()
+        val v = italiane(); (v.find { it.name == m.voceScelta } ?: migliore(v))?.let { t.voice = it; scelta = it.name }
+        passo()
+    }
+    private fun italiane(): List<Voice> = try { tts?.voices?.filter { it.locale.language in setOf("it", "ita") } ?: emptyList() } catch (e: Exception) { emptyList() }
+    private fun manca(v: Voice) = TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED in (v.features ?: emptySet<String>())
+    /** Senza una scelta si prende la più naturale fra quelle che funzionano anche senza rete. */
+    private fun migliore(l: List<Voice>) = l.filter { !manca(it) && !it.isNetworkConnectionRequired }.maxByOrNull { it.quality * 1000 - it.latency } ?: l.firstOrNull { !manca(it) }
+
+    /** Rilegge l'elenco, per esempio dopo aver scaricato una voce. */
+    fun rileggi() {
+        val l = italiane().sortedWith(compareBy<Voice>({ manca(it) }, { it.isNetworkConnectionRequired }, { -it.quality }, { it.name })); val lettere = LinkedHashMap<String, Int>()
+        elenco = l.map { v ->
+            // la stessa voce può esserci in versione locale e in rete: si riconosce dal nome
+            val base = v.name.removeSuffix("-local").removeSuffix("-network"); val n = lettere.getOrPut(base) { lettere.size + 1 }
+            val q = when { v.quality >= Voice.QUALITY_VERY_HIGH -> "Qualità altissima"; v.quality >= Voice.QUALITY_HIGH -> "Qualità alta"; v.quality >= Voice.QUALITY_NORMAL -> "Qualità normale"; else -> "Qualità base" }
+            VoceGuida(v.name, if (v.name.endsWith("-language") || v.name.equals("it-IT", true)) "Voce predefinita" else "Voce $n", listOf(q, if (v.isNetworkConnectionRequired) "serve internet" else "funziona senza rete").joinToString(", "), !manca(v))
+        }
+    }
+    fun scegli(id: String) { val v = italiane().find { it.name == id } ?: return; tts?.voice = v; scelta = id; m.voceScelta = id; m.motoreVoce = motore; prova() }
+    fun cambiaMotore(p: String) { m.motoreVoce = p; m.voceScelta = ""; elenco = emptyList(); avvia(p) }
+    fun passo() { tts?.setSpeechRate(m.ritmoVoce / 100f); tts?.setPitch(m.tonoVoce / 100f) }
+    fun prova() { tts?.stop(); di("Tra trecento metri, svolta a destra in Via Garibaldi.") }
+    fun parla(t: String) { if (m.attiva("voce")) di(t) }
+    private fun di(t: String) { if (!ok) return; am.requestAudioFocus(focus); tts?.speak(t, TextToSpeech.QUEUE_ADD, null, "g${SystemClock.elapsedRealtime()}") }
+    fun zitto() { tts?.stop() }
+    fun chiudi() { tts?.shutdown() }
+
+    /** Apre la pagina del motore vocale da cui si scaricano le altre voci. */
+    fun scarica(): Boolean = apri(Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA).setPackage(motore.ifEmpty { null })) || apri(Intent("com.android.settings.TTS_SETTINGS"))
+    fun vociLibere() = apri(Intent(Intent.ACTION_VIEW, Uri.parse("https://f-droid.org/it/packages/org.woheller69.ttsengine/")))
+    private fun apri(i: Intent) = try { app.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); true } catch (e: Exception) { false }
+}

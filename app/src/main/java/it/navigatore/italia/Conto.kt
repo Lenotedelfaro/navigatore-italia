@@ -47,7 +47,9 @@ class Conto(private val c: Context) {
             return h.inputStream.bufferedReader().use { it.readText() }
         } finally { h.disconnect() }
     }
-    fun email(): String = try { JSONObject(chiama("https://www.googleapis.com/oauth2/v3/userinfo")).optString("email") } catch (e: Exception) { "" }
+    /** Nome, email e indirizzo della foto. */
+    fun profilo(): JSONObject = JSONObject(chiama("https://www.googleapis.com/oauth2/v3/userinfo"))
+    fun foto(u: String): ByteArray { val h = URL(u).openConnection() as HttpURLConnection; try { h.connectTimeout = 8000; h.readTimeout = 10000; return h.inputStream.use { it.readBytes() } } finally { h.disconnect() } }
 
     /** Unisce i luoghi del telefono con quelli già salvati e restituisce l'elenco completo. */
     fun sincronizza(locali: List<Voce>): List<Voce> {

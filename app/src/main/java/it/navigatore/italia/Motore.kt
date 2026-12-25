@@ -7,16 +7,11 @@ import android.content.pm.PackageManager
 import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
-import android.media.AudioAttributes
-import android.media.AudioFocusRequest
-import android.media.AudioManager
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.net.Uri
 import android.os.Build
 import android.os.SystemClock
-import android.speech.tts.TextToSpeech
-import android.speech.tts.UtteranceProgressListener
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -41,7 +36,6 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
-import java.util.Locale
 import kotlin.math.cos
 
 class Posizione(val lat: Double, val lon: Double, val dir: Double, val nanos: Long, val lungo: Double = -1.0)
@@ -72,6 +66,8 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     var velocita by mutableDoubleStateOf(0.0); private set
     var posizione by mutableStateOf<Posizione?>(null); private set
     var segue by mutableStateOf(true)
+    /** Altezza in pixel del pannello in basso durante la guida: l'auto deve restarci sopra. */
+    var pannello by mutableStateOf(0)
     /** Vista in prospettiva, da dietro o da strada; falsa se si guarda dall'alto. */
     val tre get() = memoria.vista == "dietro" || memoria.vista == "strada"
     var proposta by mutableStateOf<Proposta?>(null); private set
@@ -101,9 +97,13 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     val amici = Amici(app) { aggiornamenti.sito }
     /** Dopo il permesso di Google: utenza sul sito, amici e preferiti. */
     fun entrato() { viewModelScope.launch { occupato = true
-        val e = withContext(Dispatchers.IO) { try { memoria.conto = conto.email().ifEmpty { "Account Google" }; amici.entra(conto.gettone); amici.aggiorna(); "" } catch (e: Exception) { e.message ?: "Accesso non riuscito" } }
+        val e = withContext(Dispatchers.IO) { try { leggiProfilo(); amici.entra(conto.gettone); amici.aggiorna(); "" } catch (e: Exception) { e.message ?: "Accesso non riuscito" } }
         occupato = false; giro++; avviso = e.ifEmpty { "Accesso eseguito" }; sincronizza(true) } }
-    fun esci() { viewModelScope.launch(Dispatchers.IO) { try { amici.chiedi("esci") } catch (e: Exception) { /* si esce comunque */ }; withContext(Dispatchers.Main) { amici.svuota(); conto.esci(); memoria.conto = ""; giro++ } } }
+    fun fotoProfilo() = File(getApplication<Application>().filesDir, "profilo.jpg")
+    private suspend fun leggiProfilo() { val j = try { conto.profilo() } catch (e: Exception) { return }
+        val u = j.optString("picture"); if (u.startsWith("https://")) try { fotoProfilo().writeBytes(conto.foto(u.replace(Regex("=s\\d+-c$"), "=s240-c"))) } catch (e: Exception) { /* resta l'iniziale */ }
+        withContext(Dispatchers.Main) { memoria.conto = j.optString("email").ifEmpty { "Account Google" }; memoria.profilo = j.optString("name"); giro++ } }
+    fun esci() { viewModelScope.launch(Dispatchers.IO) { try { amici.chiedi("esci") } catch (e: Exception) { /* si esce comunque */ }; withContext(Dispatchers.Main) { amici.svuota(); conto.esci(); memoria.conto = ""; memoria.profilo = ""; fotoProfilo().delete(); giro++ } } }
     /** Esegue un'azione sulle amicizie e rilegge l'elenco. */
     fun amicizia(azione: String, msg: String, vararg d: Pair<String, Any>) { viewModelScope.launch { occupato = true
         try { withContext(Dispatchers.IO) { amici.chiedi(azione, *d); if (azione == "cancella") withContext(Dispatchers.Main) { esci() } else amici.aggiorna() }; if (msg.isNotEmpty()) avviso = msg } catch (e: CancellationException) { throw e } catch (e: Exception) { avviso = e.message ?: "Operazione non riuscita" } finally { occupato = false; giro++ } } }
@@ -142,7 +142,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     /** Salva o toglie un luogo e, se si è entrati con Google, lo invia. */
     fun luoghiCambiati() { giro++; if (conto.attivo) { invio?.cancel(); invio = viewModelScope.launch { delay(2500); sincronizza(true) } } }
     fun sincronizza(zitto: Boolean = false) { viewModelScope.launch { occupato = true
-        try { val l = withContext(Dispatchers.IO) { if (memoria.conto.isEmpty()) memoria.conto = conto.email().ifEmpty { "Account Google" }; conto.sincronizza(memoria.luoghi) }; memoria.luoghi = memoria.luoghi + l; if (!zitto) avviso = "Preferiti e destinazioni sincronizzati" }
+        try { val l = withContext(Dispatchers.IO) { if (memoria.conto.isEmpty() || memoria.profilo.isEmpty()) leggiProfilo(); conto.sincronizza(memoria.luoghi) }; memoria.luoghi = memoria.luoghi + l; if (!zitto) avviso = "Preferiti e destinazioni sincronizzati" }
         catch (e: CancellationException) { throw e } catch (e: Exception) { if (!zitto) avviso = e.message ?: "Sincronizzazione non riuscita" } finally { occupato = false } } }
     suspend fun vicini(u: Utile): List<Luogo> {
         val p = posizione ?: throw java.io.IOException("Per cercare qui vicino serve la tua posizione."); controllaRete()
@@ -156,10 +156,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     private var ultimoRicalcolo = 0L; private var oltre = 0L
     private val lm = app.getSystemService(LocationManager::class.java)
     private val cm = app.getSystemService(ConnectivityManager::class.java)
-    private val am = app.getSystemService(AudioManager::class.java)
-    private var voce: TextToSpeech? = null; private var vocePronta = false
-    private val attr = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_NAVIGATION_GUIDANCE).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()
-    private val focus = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK).setAudioAttributes(attr).build()
+    val voci = Voci(app, memoria)
 
     /** Segue la rete in tempo reale: senza segnale si passa da soli alle mappe salvate, e viceversa. */
     private val ascoltaRete = object : ConnectivityManager.NetworkCallback() {
@@ -170,15 +167,6 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     }
 
     init {
-        voce = TextToSpeech(app) { s ->
-            vocePronta = s == TextToSpeech.SUCCESS && (voce?.setLanguage(Locale.ITALIAN) ?: -2) >= TextToSpeech.LANG_AVAILABLE
-            voce?.setAudioAttributes(attr)
-            voce?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
-                override fun onStart(id: String?) {}
-                override fun onDone(id: String?) { am.abandonAudioFocusRequest(focus) }
-                @Deprecated("Deprecated in Java") override fun onError(id: String?) { am.abandonAudioFocusRequest(focus) }
-            })
-        }
         viewModelScope.launch(Dispatchers.IO) {
             val d = File(app.filesDir, "brouter").apply { mkdirs() }
             for (n in app.assets.list("brouter") ?: emptyArray()) { val f = File(d, n); val b = Risorse.byte(app, "brouter/$n"); if (!f.exists() || !f.readBytes().contentEquals(b)) f.writeBytes(b) }
@@ -270,7 +258,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     fun termina(arrivato: Boolean = false) {
         smettiDiMostrare(); finta?.cancel(); rivedi?.cancel(); lavoro?.cancel(); planner.offline?.cancel()
         if (arrivato && modo != "piedi" && !prova) posizione?.let { memoria.sosta = Luogo("Dove ho parcheggiato", meta?.nome?.let { n -> "Vicino a $n" } ?: "", it.lat, it.lon) }
-        if (!arrivato) voce?.stop()
+        if (!arrivato) voci.zitto()
         val finta2 = prova; partenza = null; rapidita = 1; viewModelScope.launch(Dispatchers.IO) { diario.salva(); inviaKm() }
         if (finta2) vera?.let { v -> viewModelScope.launch { velocita = 0.0; posizione = Posizione(v.latitude, v.longitude, 0.0, System.nanoTime()) } }
         guida = null; stato = null; proposta = null; meta = null; percorsi = emptyList(); velox = emptyList(); veloxTra = -1; prova = false; calcola = false; giro++
@@ -370,10 +358,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     /** Usata solo per le prove automatiche. */
     fun fissa(lat: Double, lon: Double) { nuovaPosizione(lat, lon, 0.0, 0.0, 5.0) }
 
-    fun parla(t: String) {
-        if (!memoria.attiva("voce") || !vocePronta) return
-        am.requestAudioFocus(focus); voce?.speak(t, TextToSpeech.QUEUE_ADD, null, "g${SystemClock.elapsedRealtime()}")
-    }
+    fun parla(t: String) = voci.parla(t)
 
     fun importa(u: Uri) { viewModelScope.launch(Dispatchers.IO) { avviso = "Copio il file…"; val r = try { zone.importa(u) } catch (e: Exception) { "Importazione non riuscita: ${e.message}" }; avviso = r; apriZone() } }
     fun importaModello(u: Uri) { viewModelScope.launch(Dispatchers.IO) { try {
@@ -384,5 +369,5 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     } catch (e: Exception) { avviso = "Modello non leggibile" } } }
     fun importaFoto(u: Uri) { viewModelScope.launch(Dispatchers.IO) { try { getApplication<Application>().contentResolver.openInputStream(u)!!.use { i -> foto().outputStream().use { i.copyTo(it) } }; giro++ } catch (e: Exception) { avviso = "Foto non leggibile" } } }
 
-    override fun onCleared() { try { cm.unregisterNetworkCallback(ascoltaRete) } catch (e: Exception) { /* mai registrato */ }; diario.salva(); lm.removeUpdates(this); voce?.shutdown(); GuidaService.ferma(getApplication()) }
+    override fun onCleared() { try { cm.unregisterNetworkCallback(ascoltaRete) } catch (e: Exception) { /* mai registrato */ }; diario.salva(); lm.removeUpdates(this); voci.chiudi(); GuidaService.ferma(getApplication()) }
 }

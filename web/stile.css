@@ -85,3 +85,7 @@ dialog .tre button{font-size:14px}
 #volte{position:absolute;left:0;right:0;bottom:96px;margin:0 auto;width:min(400px,calc(100% - 24px));box-shadow:0 3px 12px #0c1e3c40;background:var(--su)}#volte button{font-size:14px}
 @media(min-width:801px){#volte{left:12px;right:auto}}
 #guida:has(#volte:not([hidden])) #velocita{bottom:166px}
+.volto{display:grid;place-items:center;flex:none;border-radius:50%;background:var(--pri);color:var(--sup);font-weight:800;overflow:hidden;line-height:1}.volto img{width:100%;height:100%;object-fit:cover}.volto svg{width:60%;height:60%}
+#b-profilo{position:absolute;right:9px;top:9px;border:0;background:none;padding:0;border-radius:50%;z-index:1}.cerca input:not(:placeholder-shown)~#b-profilo,.cerca:has(#q:focus) #b-profilo{visibility:hidden}
+.io{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:4px 0 14px}.io b{display:block;font-size:20px;font-weight:800;line-height:1.2}.io small{font-size:14px;color:var(--mut)}.io.fermo{padding:4px 0}
+.regola{display:block;font-weight:700;margin-top:14px}.regola input{width:100%;height:36px;accent-color:var(--pri);padding:0}summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;color:var(--pri)}

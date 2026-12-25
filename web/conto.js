@@ -13,7 +13,7 @@ export async function entra(email) {
   if (!possibile()) throw new Error('L’accesso Google funziona aprendo il navigatore da lenotedelfaro.it.');
   await carica();
   await new Promise((si, no) => google.accounts.oauth2.initTokenClient({ client_id: ID, scope: AMBITI, login_hint: email || undefined, callback: (r) => { if (r.error) return no(new Error('Accesso non riuscito.')); if (!google.accounts.oauth2.hasGrantedAllScopes(r, AMBITI.split(' ')[3])) senzaDrive = true; gettone = r.access_token; scade = Date.now() + (r.expires_in - 60) * 1000; si(); }, error_callback: () => no(new Error('Accesso annullato.')) }).requestAccessToken({ prompt: '' }));
-  return (await (await chiama('https://www.googleapis.com/oauth2/v3/userinfo')).json()).email ?? '';
+  const u = await (await chiama('https://www.googleapis.com/oauth2/v3/userinfo')).json(); return { email: u.email ?? '', nome: u.name ?? '', foto: /^https:\/\/[\w.-]+\.googleusercontent\.com\//.test(u.picture ?? '') ? u.picture : '' };
 }
 export function esci() { gettone = null; }
 async function chiama(u, o = {}) { const r = await fetch(u, { ...o, headers: { ...o.headers, Authorization: 'Bearer ' + gettone } }); if (!r.ok) throw new Error('Google ha risposto con un errore (' + r.status + ').'); return r; }
