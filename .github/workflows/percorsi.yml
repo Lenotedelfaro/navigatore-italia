@@ -1,6 +1,6 @@
 name: Prova percorsi offline
 on:
-  push: { branches: [main], paths: ['core/**', 'app/src/main/assets/brouter/**', 'tools/prova/**', '.github/workflows/percorsi.yml'] }
+  push: { branches: [main], paths: ['core/**', 'app/src/main/assets/brouter/**', 'tools/prova/ProvaPercorsi.java', '.github/workflows/percorsi.yml'] }
   workflow_dispatch:
 jobs:
   percorsi:

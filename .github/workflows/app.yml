@@ -1,6 +1,6 @@
 name: App Android
 on:
-  push: { branches: [main], paths-ignore: ['web/**', '**.md', 'tools/luoghi.py', 'tools/prova/**', 'tools/prova-html.py', 'tools/file-unico.py', '.github/workflows/html.yml', '.github/workflows/percorsi.yml', '.github/workflows/mappe.yml', '.github/workflows/pagine.yml'] }
+  push: { branches: [main], paths-ignore: ['web/**', '**.md', 'tools/luoghi.py', 'tools/prova/**', 'tools/prova-html.py', 'tools/file-unico.py', '.github/workflows/html.yml', '.github/workflows/percorsi.yml', '.github/workflows/confronto.yml', '.github/workflows/mappe.yml', '.github/workflows/pagine.yml'] }
   workflow_dispatch:
 permissions: { contents: write }
 concurrency: { group: app, cancel-in-progress: true }
