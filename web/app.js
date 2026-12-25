@@ -28,6 +28,10 @@ async function stile() {
   document.documentElement.dataset.stile = n; return j;
 }
 const mappa = window.mappa = new maplibregl.Map({ container: 'mappa', style: await stile(), center: [12.5, 42.3], zoom: 5.2, maxPitch: 72, attributionControl: { compact: true }, canvasContextAttributes: { antialias: true } });
+// la mappa è arrivata quando si riceve il primo riquadro vero
+let riquadri = false; mappa.on('data', (e) => { if (e.sourceId === 'mappa' && e.tile?.state === 'loaded') { riquadri = true; window.mappaArrivata?.(); } });
+let guasti = 0; mappa.on('error', (e) => { if (!riquadri && e.sourceId === 'mappa' && !guasti++) setTimeout(() => riquadri || window.mappaAssente?.(), 1500); });
+setTimeout(() => riquadri || window.mappaAssente?.(), 15000);
 const mezzo = window.mezzo = new Mezzo();
 const usato = () => S.opz.modo === 'auto' ? S.auto : S.opz.modo, tinta = () => S.colore[usato()] ?? '#c92f1f';
 let percorsi = [], scelto = 0, meta = null, fonte = '', guida = null, demo = null;

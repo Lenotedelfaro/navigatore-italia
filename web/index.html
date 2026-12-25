@@ -13,6 +13,29 @@
 </head>
 <body>
 <div id="mappa"></div>
+<div id="blocco" role="alert" hidden><div><h1></h1><p></p><button type="button" onclick="location.reload()">Riprova</button></div></div>
+<noscript><div id="blocco"><div><h1>Apri il file con Chrome</h1><p>Qui la pagina è mostrata solo come anteprima e il navigatore non può avviarsi. Salva il file e aprilo con Chrome, Edge o Firefox.</p></div></div></noscript>
+<script>
+// Se la mappa non può comparire, la pagina dice perché e cosa fare.
+(function () {
+  var vietato = false, finito = false;
+  window.blocco = function (t, p) { if (finito) return; var b = document.getElementById('blocco'); b.querySelector('h1').textContent = t; b.querySelector('p').textContent = p; b.hidden = false; };
+  window.mappaArrivata = function () { finito = true; document.getElementById('blocco').hidden = true; };
+  window.mappaAssente = function () {
+    if (vietato || window.top !== window) blocco('Questa è solo un\u2019anteprima', 'Qui i collegamenti a internet sono bloccati: mappa, ricerca e percorsi non possono caricarsi. Scarica il file sul computer e aprilo con Chrome, Edge o Firefox.');
+    else if (!navigator.onLine) blocco('Sei senza internet', 'La versione HTML scarica la mappa da internet. Collegati e premi Riprova.');
+    else blocco('La mappa non si carica', 'Il sito delle mappe non risponde. Controlla la connessione, disattiva eventuali blocchi della pubblicità e premi Riprova.');
+  };
+  document.addEventListener('securitypolicyviolation', function (e) { if (/^connect|^default|^worker/.test(e.effectiveDirective)) vietato = true; });
+  window.addEventListener('unhandledrejection', function () { if (!window.mappa || !window.mappa.getCanvas) avvio(); });
+  window.addEventListener('error', function () { if (!window.mappa || !window.mappa.getCanvas) avvio(); });
+  function avvio() {
+    var g = null; try { var c = document.createElement('canvas'); g = c.getContext('webgl2') || c.getContext('webgl'); } catch (e) {}
+    if (!g) blocco('La grafica 3D è spenta', 'Il navigatore usa la scheda grafica. Attiva \u201cAccelerazione hardware\u201d nelle impostazioni del browser, oppure apri la pagina con Chrome o Edge aggiornati.');
+    else blocco('Il navigatore non si è avviato', 'Apri il file con una versione aggiornata di Chrome, Edge o Firefox.');
+  }
+})();
+</script>
 
 <section id="casa" class="strato">
   <div class="cerca">

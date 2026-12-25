@@ -14,7 +14,7 @@ h = h.replace('href="icona.svg"', 'href="data:image/svg+xml;base64,' + b64((W / 
 h = h.replace('<link rel="stylesheet" href="lib/maplibre-gl.css">', '<style>' + (W / 'lib/maplibre-gl.css').read_text() + '</style>').replace('<link rel="stylesheet" href="stile.css">', '<style>' + css + '</style>')
 h = re.sub(r'<script type="importmap">.*?</script>\n', '', h)
 interni = '''const D=JSON.parse(document.getElementById('dati').textContent),F=window.fetch.bind(window);window.BASE='https://interno.invalid/assets/';
-window.fetch=async(r,o)=>{const u=decodeURIComponent(typeof r==='string'?r:r.url??String(r)),i=u.indexOf('assets/'),k=i<0?null:u.slice(i+7).split('?')[0];if(!k||/^https?:/.test(u)&&!u.startsWith(window.BASE))return F(r,o);if(!(k in D))return new Response('',{status:404});
+window.fetch=async(r,o)=>{const u=decodeURIComponent(typeof r==='string'?r:r.url??String(r)),i=u.indexOf('assets/'),k=i<0?null:u.slice(i+7).split('?')[0];if(!k||!(k in D))return u.startsWith(window.BASE)?new Response('',{status:404}):F(r,o);
 const b=Uint8Array.from(atob(D[k]),c=>c.charCodeAt(0));const s=new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'));return new Response(await new Response(s).arrayBuffer(),{headers:{'content-type':k.endsWith('json')?'application/json':k.endsWith('png')?'image/png':'application/octet-stream'}})};'''
 i = h.index('<script src="lib/maplibre-gl.js">'); j = h.index('</body>')
 h = h[:i] + '<script type="application/json" id="dati">' + json.dumps(dati) + '</script>\n<script>' + interni + '</script>\n<script>' + sicuro((W / 'lib/maplibre-gl.js').read_text()) + '</script>\n<script>' + sicuro((W / 'lib/pmtiles.js').read_text()) + '</script>\n<script type="module">' + sicuro(js) + '</script>\n' + h[j:]
