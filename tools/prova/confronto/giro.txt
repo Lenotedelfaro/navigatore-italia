@@ -1,4 +1,4 @@
-giro=5
-modo=pezzi
+giro=6
+modo=varianti
 quanti=300
-tetto=300
+tetto=0
