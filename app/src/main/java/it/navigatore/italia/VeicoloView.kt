@@ -73,9 +73,9 @@ class VeicoloView(ctx: Context) : TextureView(ctx), UiHelper.RendererCallback {
         view.antiAliasing = View.AntiAliasing.NONE; view.dithering = View.Dithering.NONE // i bordi li cura già il MSAA
         view.setShadowingEnabled(false)
         renderer.clearOptions = renderer.clearOptions.apply { clear = true }
-        cubo = cielo(); ambiente = IndirectLight.Builder().reflections(cubo).irradiance(1, floatArrayOf(0.85f, 0.88f, 0.92f)).intensity(26000f).build(engine)
+        cubo = cielo(); ambiente = IndirectLight.Builder().reflections(cubo).irradiance(1, floatArrayOf(0.85f, 0.88f, 0.92f)).intensity(42000f).build(engine)
         scene.indirectLight = ambiente
-        LightManager.Builder(LightManager.Type.DIRECTIONAL).color(1f, 0.96f, 0.9f).intensity(75000f).direction(0.45f, -1f, -0.5f).castShadows(false).build(engine, sole)
+        LightManager.Builder(LightManager.Type.DIRECTIONAL).color(1f, 0.96f, 0.9f).intensity(105000f).direction(0.45f, -1f, -0.5f).castShadows(false).build(engine, sole)
         scene.addEntity(sole)
         aiuto.isOpaque = false; aiuto.renderCallback = this; aiuto.attachTo(this)
     }
@@ -102,7 +102,7 @@ class VeicoloView(ctx: Context) : TextureView(ctx), UiHelper.RendererCallback {
         return t
     }
 
-    fun notte(v: Boolean) { ambiente.intensity = if (v) 9000f else 26000f; engine.lightManager.apply { setIntensity(getInstance(sole), if (v) 22000f else 75000f) } }
+    fun notte(v: Boolean) { ambiente.intensity = if (v) 15000f else 42000f; engine.lightManager.apply { setIntensity(getInstance(sole), if (v) 34000f else 105000f) } }
 
     /** Carica un modello GLB e lo colora. */
     fun carica(id: String, dati: () -> ByteArray, lunghezza: Float, giro: Int) {
@@ -156,7 +156,7 @@ class VeicoloView(ctx: Context) : TextureView(ctx), UiHelper.RendererCallback {
             val est = (lon - q.lon) / 360 * terra * cos(Math.toRadians(q.lat)); val nord = (lat - q.lat) * PI / 180 * 6378137.0
             if (visibile) metti(est, 0.0, -nord, rotta, scalaModello * max(1.0, misura * (if (lungo < 1.5) 0.55 else if (lungo < 3) 0.75 else 1.0) * mpp / lungo)) else metti(0.0, -1e6, 0.0, 0.0, 0.001)
             camera.setProjection(Math.toDegrees(fov), w.toDouble() / h, dist * 0.05, dist * 12, Camera.Fov.VERTICAL)
-            camera.setShift((q.sx - q.dx) / w, -(q.su - q.giu) / h)
+            camera.setShift((q.sx - q.dx) / 2 / w, -(q.su - q.giu) / 2 / h) // in frazioni dello schermo
             camera.lookAt(-dist * sin(t) * sin(b), dist * cos(t), dist * sin(t) * cos(b), 0.0, 0.0, 0.0, sin(b), 0.0, -cos(b))
         }
         if (renderer.beginFrame(s, nanos)) { renderer.render(view); renderer.endFrame() }

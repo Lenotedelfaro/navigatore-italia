@@ -111,7 +111,7 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         if (m.guida != null && m.segue && pronta) {
             val v = m.velocita * 3.6; val z = when { m.modo == "piedi" -> 18.2; v > 100 -> 15.4; v > 70 -> 16.0; v > 45 -> 16.6; else -> 17.2 }
             zoom += (z - zoom) * (1 - exp(-dt * 0.7))
-            val alto = height * 0.36; val lato = if (width > height) width * 0.3 else 0.0
+            val alto = height * (if (width < height && Stile.effettivo(m.memoria.stile) == "plastico") 0.12 else 0.32); val lato = if (width > height) width * 0.3 else 0.0
             x.moveCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng(pLat, pLon)).zoom(zoom).bearing(if (m.tre) pDir else 0.0).tilt(if (m.tre) 60.0 else 0.0).padding(lato, alto, 0.0, 0.0).build()))
         }
         val c = x.cameraPosition; val pad = c.padding
