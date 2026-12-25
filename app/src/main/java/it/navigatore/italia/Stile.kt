@@ -8,19 +8,32 @@ import java.util.Calendar
 
 /** Prepara lo stile della mappa: sorgenti offline, percorso, traffico e segnalini. */
 object Stile {
-    fun notte(ora: Calendar = Calendar.getInstance()): Boolean {
-        val (a, b) = listOf(7 to 17, 7 to 18, 6 to 18, 6 to 20, 5 to 20, 5 to 21, 5 to 21, 6 to 20, 6 to 19, 7 to 18, 7 to 17, 7 to 17)[ora.get(Calendar.MONTH)]
-        return ora.get(Calendar.HOUR_OF_DAY).let { it < a || it >= b }
+    /** Alba e tramonto di oggi, in millisecondi. */
+    fun sole(lat: Double, lon: Double, quando: Long = System.currentTimeMillis()): Pair<Long, Long> {
+        fun sen(g: Double) = Math.sin(Math.toRadians(g))
+        val g = Calendar.getInstance().apply { timeInMillis = quando; set(Calendar.HOUR_OF_DAY, 12); set(Calendar.MINUTE, 0) }
+        val n = Math.round(g.timeInMillis / 864e5 + 2440587.5 - 2451545); val js = n - lon / 360; val m = (357.5291 + 0.98560028 * js) % 360
+        val l = (m + 1.9148 * sen(m) + 0.02 * sen(2 * m) + 0.0003 * sen(3 * m) + 282.9372) % 360; val jt = 2451545 + js + 0.0053 * sen(m) - 0.0069 * sen(2 * l); val d = Math.asin(sen(l) * sen(23.44))
+        val w = Math.toDegrees(Math.acos(((sen(-0.833) - sen(lat) * Math.sin(d)) / (Math.cos(Math.toRadians(lat)) * Math.cos(d))).coerceIn(-1.0, 1.0))) / 360
+        fun data(j: Double) = ((j - 2440587.5) * 864e5).toLong()
+        return data(jt - w) to data(jt + w)
     }
-    fun effettivo(s: String) = if (s == "auto") (if (notte()) "notte" else "giorno") else s
+    fun notte(m: Memoria, lat: Double, lon: Double, ora: Long = System.currentTimeMillis()): Boolean = when (m.notte) {
+        "sempre" -> true; "mai" -> false
+        "orario" -> { val c = Calendar.getInstance().apply { timeInMillis = ora }; val x = c.get(Calendar.HOUR_OF_DAY) * 60 + c.get(Calendar.MINUTE); if (m.notteDa <= m.notteA) x >= m.notteDa && x < m.notteA else x >= m.notteDa || x < m.notteA }
+        else -> { val (a, t) = sole(lat, lon, ora); ora < a || ora >= t }
+    }
+    /** Colori dei pannelli per uno stile della mappa. */
+    fun famiglia(s: String) = when (s) { "realistico" -> "giorno"; "realistico-notte" -> "notte"; else -> s }
 
     private fun arr(vararg v: Any) = JSONArray().apply { v.forEach { put(it) } }
     private fun obj(vararg p: Pair<String, Any>) = JSONObject().apply { p.forEach { put(it.first, it.second) } }
     private fun vuoto() = obj("type" to "geojson", "data" to obj("type" to "FeatureCollection", "features" to JSONArray()))
-    private fun largo(k: Double) = arr("interpolate", arr("exponential", 1.5), arr("zoom"), 6, 3.5 * k, 13, 6 * k, 16, 15 * k, 18, 32 * k, 20, 90 * k)
+    private fun largo(k: Double) = arr("interpolate", arr("exponential", 1.5), arr("zoom"), 6, 3.5 * k, 13, 6 * k, 16, 15 * k, 18, 30 * k, 20, 62 * k, 22, 110 * k)
 
-    fun crea(c: Context, nome: String, mappe: List<File>, online: Boolean, chiave: String, traffico: Boolean, piedi: Boolean): String {
-        val j = JSONObject(c.assets.open("stili/$nome.json").bufferedReader().readText())
+    fun crea(c: Context, nome: String, mappe: List<File>, online: Boolean, chiave: String, traffico: Boolean, piedi: Boolean, mostra: (String) -> Boolean): String {
+        val j = JSONObject(String(Risorse.byte(c, "stili/$nome.json")))
+        val sprite = j.getString("sprite").removePrefix("asset://"); j.put("sprite", Risorse.indirizzo(c, sprite, "$sprite.json"))
         val src = j.getJSONObject("sources"); val col = j.getJSONObject("metadata").getJSONObject("colori")
         // online si usa la mappa in rete, altrimenti quelle salvate; se ci sono entrambe vincono i file locali
         val locali = mappe.mapIndexed { i, f -> "mappa$i" to "pmtiles://file://${f.absolutePath}" }
@@ -29,7 +42,7 @@ object Stile {
         if (nome == "satellite" && chiave.isNotEmpty()) src.put("satellite", obj("type" to "raster", "tileSize" to 256, "maxzoom" to 19, "tiles" to arr("https://api.tomtom.com/map/1/tile/sat/main/{z}/{x}/{y}.jpg?key=$chiave"), "attribution" to "© TomTom"))
         for (s in listOf("percorso", "alternative", "segni", "velox")) src.put(s, vuoto())
         val conTraffico = traffico && chiave.isNotEmpty() && online
-        if (conTraffico) src.put("traffico", obj("type" to "raster", "tileSize" to 256, "tiles" to arr("https://api.tomtom.com/traffic/map/4/tile/flow/${if (nome == "notte") "relative0-dark" else "relative0"}/{z}/{x}/{y}.png?key=$chiave"), "attribution" to "© TomTom"))
+        if (conTraffico) src.put("traffico", obj("type" to "raster", "tileSize" to 256, "tiles" to arr("https://api.tomtom.com/traffic/map/4/tile/flow/${if (famiglia(nome) == "notte") "relative0-dark" else "relative0"}/{z}/{x}/{y}.png?key=$chiave"), "attribution" to "© TomTom"))
 
         fun riga(id: String, s: String, colore: String, k: Double, extra: JSONObject = JSONObject(), tondo: Boolean = true) = obj("id" to id, "type" to "line", "source" to s,
             "layout" to obj("line-cap" to if (tondo) "round" else "butt", "line-join" to "round"), "paint" to extra.put("line-color", colore).put("line-width", largo(k)))
@@ -46,6 +59,7 @@ object Stile {
             if (id == "ancora-percorso") { percorso.forEach { nuovi.put(it) }; continue }
             if (id == "satellite" && !online) continue
             if (id == "luoghi-utili") nuovi.put(velo)
+            if (id.startsWith("utile-") && !mostra(id)) continue
             if (l.optString("source") != "mappa") { nuovi.put(l); continue }
             // fuori dalle zone salvate serve la mappa in rete; dentro, disegnarla due volte rallenta e raddoppia i nomi
             for (s in vet) {

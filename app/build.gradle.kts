@@ -3,7 +3,7 @@ plugins {
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
 }
-val numero = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
+val numero = (System.getenv("NUMERO") ?: System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
 val chiavi = System.getenv("FIRMA_FILE")
 android {
     namespace = "it.navigatore.italia"
@@ -49,5 +49,6 @@ dependencies {
     implementation("androidx.activity:activity-compose:1.11.0")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.9.4")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.9.4")
+    implementation("com.google.android.gms:play-services-auth:21.4.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
 }

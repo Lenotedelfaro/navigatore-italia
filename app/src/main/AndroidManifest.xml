@@ -7,6 +7,8 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
     <uses-feature android:name="android.hardware.location.gps" android:required="false" />
     <uses-feature android:glEsVersion="0x00030000" android:required="true" />
     <queries>
@@ -19,6 +21,7 @@
         android:icon="@mipmap/icona"
         android:label="Navigatore Italia"
         android:largeHeap="true"
+        android:networkSecurityConfig="@xml/rete"
         android:supportsRtl="false"
         android:theme="@style/Tema">
         <activity
@@ -38,6 +41,7 @@
                 <data android:scheme="geo" />
             </intent-filter>
         </activity>
+        <receiver android:name=".EsitoInstallazione" android:exported="false" />
         <service android:name=".GuidaService" android:exported="false" android:foregroundServiceType="location" />
     </application>
 </manifest>

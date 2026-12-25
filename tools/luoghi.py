@@ -13,7 +13,7 @@ POI = {('amenity', 'fuel'): ('carburante', 22, 'Distributore'), ('amenity', 'hos
        ('amenity', 'charging_station'): ('ricarica', 14, 'Colonnina di ricarica'), ('amenity', 'restaurant'): ('ristorante', 14, ''), ('amenity', 'cafe'): ('bar', 10, ''), ('amenity', 'bar'): ('bar', 10, ''), ('amenity', 'school'): ('scuola', 14, ''),
        ('amenity', 'university'): ('scuola', 24, ''), ('amenity', 'townhall'): ('comune', 24, 'Municipio'), ('amenity', 'place_of_worship'): ('chiesa', 14, ''), ('amenity', 'theatre'): ('cultura', 18, ''), ('amenity', 'cinema'): ('cultura', 18, ''), ('amenity', 'post_office'): ('posta', 14, 'Ufficio postale'), ('amenity', 'bank'): ('banca', 12, ''),
        ('tourism', 'hotel'): ('hotel', 16, ''), ('tourism', 'museum'): ('cultura', 24, ''), ('tourism', 'attraction'): ('cultura', 22, ''), ('tourism', 'camp_site'): ('campeggio', 18, ''), ('tourism', 'alpine_hut'): ('rifugio', 24, ''), ('tourism', 'viewpoint'): ('panorama', 12, ''),
-       ('railway', 'station'): ('stazione', 36, ''), ('aeroway', 'aerodrome'): ('aeroporto', 44, ''), ('shop', 'supermarket'): ('supermercato', 16, ''), ('shop', 'mall'): ('supermercato', 26, ''), ('natural', 'peak'): ('monte', 18, ''), ('mountain_pass', 'yes'): ('passo', 26, ''), ('natural', 'beach'): ('spiaggia', 20, ''), ('historic', 'castle'): ('cultura', 22, ''), ('leisure', 'stadium'): ('sport', 22, ''), ('leisure', 'park'): ('parco', 14, '')}
+       ('railway', 'station'): ('stazione', 36, ''), ('aeroway', 'aerodrome'): ('aeroporto', 44, ''), ('shop', 'supermarket'): ('supermercato', 16, ''), ('shop', 'mall'): ('commerciale', 30, 'Centro commerciale'), ('shop', 'department_store'): ('commerciale', 22, 'Grande magazzino'), ('amenity', 'fast_food'): ('ristorante', 12, ''), ('natural', 'peak'): ('monte', 18, ''), ('mountain_pass', 'yes'): ('passo', 26, ''), ('natural', 'beach'): ('spiaggia', 20, ''), ('historic', 'castle'): ('cultura', 22, ''), ('leisure', 'stadium'): ('sport', 22, ''), ('leisure', 'park'): ('parco', 14, '')}
 CHIAVI = ['place', 'amenity', 'tourism', 'railway', 'aeroway', 'shop', 'natural', 'mountain_pass', 'historic', 'leisure']
 STRADE = {'motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'unclassified', 'residential', 'living_street', 'pedestrian', 'service', 'track', 'footway', 'path'}
 
@@ -26,7 +26,9 @@ def tipo(t):
     if t.get('place') in PESO: return 'luogo', PESO[t['place']], ''
     for k in CHIAVI[1:]:
         v = t.get(k)
-        if v and (k, v) in POI: return POI[k, v]
+        if v and (k, v) in POI:
+            if v in ('restaurant', 'fast_food') and ('pizza' in t.get('cuisine', '') or 'pizz' in t.get('name', '').lower()): return 'pizzeria', 16, 'Pizzeria'
+            return POI[k, v]
     return None
 
 class Lettore(osmium.SimpleHandler):

@@ -30,6 +30,9 @@ class Zone(private val c: Context) {
     val cartella: File = (c.getExternalFilesDir("mappe") ?: File(c.filesDir, "mappe")).apply { mkdirs() }
     private val dm = c.getSystemService(DownloadManager::class.java)
     private val p = c.getSharedPreferences("scaricamenti", Context.MODE_PRIVATE)
+    /** Per ogni file, la data della mappa scaricata. */
+    private val date = c.getSharedPreferences("date_mappe", Context.MODE_PRIVATE)
+    var dataCatalogo by mutableStateOf(""); private set
     var stati by mutableStateOf<Map<String, StatoZona>>(emptyMap()); private set
     /** Dimensioni in byte pubblicate con le mappe; vuoto finché non arrivano. */
     var catalogo by mutableStateOf<Map<String, Long>>(emptyMap()); private set
@@ -48,7 +51,7 @@ class Zone(private val c: Context) {
     /** Chiamata lenta: legge dalla rete le dimensioni delle mappe. */
     fun aggiornaCatalogo() {
         try {
-            val o = JSONObject(Http.get(base + "indice.json", 12000)).getJSONObject("file")
+            val j = JSONObject(Http.get(base + "indice.json", 12000)); val o = j.getJSONObject("file"); dataCatalogo = j.optString("data")
             catalogo = o.keys().asSequence().associateWith { o.getLong(it) }
             messaggio = ""
         } catch (e: IOException) {
@@ -58,16 +61,34 @@ class Zone(private val c: Context) {
 
     fun peso(z: Zona): Long = nomi(z).filter { !pronto(it) }.sumOf { catalogo[it] ?: 0L }
 
-    fun scarica(z: Zona) {
-        val e = p.edit()
+    /** Vera se sul sito c'è una mappa più recente di quella salvata. */
+    fun vecchia(z: Zona): Boolean = dataCatalogo.isNotEmpty() && listOf("${z.id}.pmtiles", "${z.id}.db").all(::pronto) && listOf("${z.id}.pmtiles", "${z.id}.db").any { n -> val d = date.getString(n, null); if (d != null) d != dataCatalogo else catalogo[n]?.let { it != File(cartella, n).length() } == true }
+
+    /** Scarica di nuovo la zona: la mappa attuale resta in uso finché la nuova non è completa. */
+    fun rinnova(z: Zona, ancheDati: Boolean) = scarica(z, ancheDati, true)
+
+    /** Controllo periodico: aggiorna le mappe salvate e, se richiesto, scarica la zona in cui ci si trova. */
+    fun daControllare() = System.currentTimeMillis() - date.getLong("controllo", 0) > 12 * 3600_000L
+    fun automatico(ancheDati: Boolean, qui: Pair<Double, Double>?) {
+        if (dataCatalogo.isEmpty()) return
+        date.edit().putLong("controllo", System.currentTimeMillis()).apply()
+        for (z in ZONE) if (vecchia(z) && nomi(z).none { p.contains(it) }) rinnova(z, ancheDati)
+        if (qui != null) { val (la, lo) = qui; fun dentro(z: Zona) = lo > z.bbox[0] && la > z.bbox[1] && lo < z.bbox[2] && la < z.bbox[3]
+            // le zone si sovrappongono ai bordi: basta che una di quelle che contengono il punto sia salvata
+            val t = ZONE.filter(::dentro); if (t.isNotEmpty() && t.none { z -> pronto("${z.id}.pmtiles") || p.contains("${z.id}.pmtiles") }) scarica(t.minBy { z -> Math.hypot(la - (z.bbox[1] + z.bbox[3]) / 2, lo - (z.bbox[0] + z.bbox[2]) / 2) }, ancheDati) }
+    }
+
+    fun scarica(z: Zona, ancheDati: Boolean = true, tutto: Boolean = false) {
+        val e = p.edit(); val d = date.edit()
         for (n in nomi(z)) {
-            if (pronto(n) || p.contains(n)) continue
+            if ((pronto(n) && !tutto) || p.contains(n)) continue
             File(cartella, "$n.parte").delete()
             val r = DownloadManager.Request(Uri.parse(url(n))).setTitle("${z.nome}: $n").setDescription("Navigatore Italia")
                 .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE).setDestinationInExternalFilesDir(c, "mappe", "$n.parte")
+            r.setAllowedOverMetered(ancheDati); d.putString("in:$n", dataCatalogo)
             e.putLong(n, dm.enqueue(r))
         }
-        e.apply(); aggiorna()
+        e.apply(); d.apply(); aggiorna()
     }
 
     fun annulla(z: Zona) {
@@ -78,7 +99,7 @@ class Zone(private val c: Context) {
 
     fun elimina(z: Zona) {
         annulla(z)
-        File(cartella, "${z.id}.pmtiles").delete(); File(cartella, "${z.id}.db").delete()
+        listOf("${z.id}.pmtiles", "${z.id}.db").forEach { File(cartella, it).delete(); date.edit().remove(it).apply() }
         val servono = ZONE.filter { it.id != z.id && File(cartella, "${it.id}.pmtiles").exists() }.flatMap { it.strade }.toSet()
         z.strade.filter { it !in servono }.forEach { File(cartella, "$it.rd5").delete() }
         versione++; aggiorna()
@@ -94,12 +115,17 @@ class Zone(private val c: Context) {
                 val st = q.getInt(q.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS))
                 val f = q.getLong(q.getColumnIndexOrThrow(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR)); val t = q.getLong(q.getColumnIndexOrThrow(DownloadManager.COLUMN_TOTAL_SIZE_BYTES))
                 when (st) {
-                    DownloadManager.STATUS_SUCCESSFUL -> { File(cartella, "$n.parte").renameTo(File(cartella, n)); e.remove(n); if (n.endsWith("pmtiles")) nuovi = true }
+                    DownloadManager.STATUS_SUCCESSFUL -> {
+                        val nuovo = File(cartella, "$n.parte"); e.remove(n)
+                        // un file rovinato non deve prendere il posto di uno buono
+                        val sano = nuovo.length() > 1000 && (!n.endsWith(".pmtiles") || try { PmTiles(nuovo).close(); true } catch (x: Exception) { false })
+                        if (sano) { nuovo.renameTo(File(cartella, n)); date.edit().putString(n, date.getString("in:$n", "")).remove("in:$n").apply(); if (n.endsWith("pmtiles") || n.endsWith(".db")) nuovi = true } else { nuovo.delete(); messaggio = "$n è arrivato incompleto: riprova." }
+                    }
                     DownloadManager.STATUS_FAILED -> {
                         val r = q.getInt(q.getColumnIndexOrThrow(DownloadManager.COLUMN_REASON)); dm.remove(id); e.remove(n)
                         messaggio = if (r == DownloadManager.ERROR_INSUFFICIENT_SPACE) "Spazio insufficiente sul telefono." else "Scaricamento di $n non riuscito (codice $r)."
                     }
-                    else -> m[n] = Triple(f, maxOf(t, catalogo[n] ?: 0), if (st == DownloadManager.STATUS_PAUSED) "In attesa della rete" else "")
+                    else -> m[n] = Triple(f, maxOf(t, catalogo[n] ?: 0), if (st == DownloadManager.STATUS_PAUSED) (if (q.getInt(q.getColumnIndexOrThrow(DownloadManager.COLUMN_REASON)) == DownloadManager.PAUSED_QUEUED_FOR_WIFI) "In attesa del Wi‑Fi" else "In attesa della rete") else "")
                 }
             }
         }

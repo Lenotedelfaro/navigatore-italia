@@ -17,12 +17,22 @@ const T = {
     road: '#ffffff', casing: '#c3cbd0', minor: '#fbfcfc', second: '#ffffff', prim: '#ffffff', moto: '#aab6bf', motoCase: '#82909b', trunk: '#bcc6cd', trunkCase: '#93a0a9', path: '#b3a58f', dirt: '#b99a70', rail: '#c0c8cd',
     wall: ['#ffffff', '#f8f9f9', '#f3f5f6', '#fbfbfb', '#f0f3f4'], roof: ['#ffffff', '#fafbfb', '#fdfdfd', '#f6f8f8'], flat: '#f4f6f7', text: '#2c3942', halo: '#ffffff', place: '#1c2730', waterText: '#3b7f98', route: '#ff5a26', routeCase: '#ffffff', alt: '#93a1ab', altCase: '#ffffff', light: '#ffffff', li: .5, sky: '#e3edf2', hor: '#f7f8f8' }
 };
+// vista da strada: asfalto, facciate con finestre e segnaletica
+Object.assign(T, {
+  realistico: { ...T.giorno, foto: 'f', bg: '#c9c5b8', res: '#c4c0b4', ind: '#bdbab1', grass: '#93b06a', wood: '#5f8a4a', sand: '#dccfa6', farm: '#c6c48e', park: '#86aa62', water: '#5f9bb8', waterLine: '#5f9bb8', hosp: '#cfc2b8',
+    road: '#6f7276', casing: '#d8d5cc', minor: '#777a7d', second: '#696c70', prim: '#64676b', moto: '#5b5e63', motoCase: '#c9ccd0', trunk: '#606368', trunkCase: '#cfd1d3', path: '#b7ab97', dirt: '#a98a5e', rail: '#7d7a76',
+    roof: ['#b5674a', '#a65b41', '#c07a59', '#9d5940'], flat: '#cdbb9d', place: '#16202a', sky: '#6fabe0', hor: '#dfeaf0', li: .45, linee: '#f4f4ef' },
+  'realistico-notte': { ...T.notte, foto: 'n', bg: '#262536', res: '#282739', ind: '#2a293a', grass: '#22332f', wood: '#1b2b27', park: '#21352f', water: '#142a45', waterLine: '#142a45', road: '#3b3b48', casing: '#4b4a5a', minor: '#3f3f4d', second: '#3b3b48', prim: '#383845', moto: '#353542', motoCase: '#5a596b', trunk: '#373744', trunkCase: '#555466',
+    roof: ['#3c2f3f', '#432f3b', '#382b3b', '#40323f'], flat: '#3a3350', sky: '#0f1030', hor: '#3b3355', li: .3, linee: '#b9b8c6' }
+});
 const z = (...a) => ['interpolate', ['exponential', 1.5], ['zoom'], ...a];
 const cls = (...c) => ['match', ['get', 'class'], c, true, false];
 const NAME = ['coalesce', ['get', 'name:it'], ['get', 'name']];
 const B = ['Overpass Bold'], M = ['Overpass Medium'];
 const H = ['max', 4, ['coalesce', ['get', 'render_height'], 7]];
 const pick = (cols) => { const e = ['match', ['%', ['+', ['round', ['*', H, 7]], ['round', ['*', 3, ['coalesce', ['get', 'render_min_height'], 0]]]], cols.length]]; cols.slice(0, -1).forEach((c, i) => e.push(i, c)); e.push(cols.at(-1)); return e; };
+
+const facciate = (l, zz) => pick([0, 1, 2, 3, 4].map((v) => `${l}${v}-${zz}`));
 
 for (const [id, t] of Object.entries(T)) {
   const L = [], V = (o) => L.push({ source: 'mappa', ...o });
@@ -56,19 +66,25 @@ for (const [id, t] of Object.entries(T)) {
     road('strade-secondarie', ['secondary'], w.sec, t.second ?? t.road, t.casing, 8.5), road('strade-primarie', ['primary'], w.prim, t.prim, t.casing, 6.5),
     road('strade-statali', ['trunk'], w.prim, t.trunk, t.trunkCase ?? t.casing, 6), road('autostrade', ['motorway'], w.moto, t.moto, t.motoCase ?? t.casing, 4.5)];
   fills.forEach((f) => f());
+  if (t.linee) V({ id: 'mezzeria', type: 'line', 'source-layer': tr, minzoom: 15.5, filter: ['all', cls('motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'minor'), ['!=', ['get', 'ramp'], 1], ['!=', ['get', 'brunnel'], 'tunnel']], paint: { 'line-color': t.linee, 'line-width': z(15.5, .5, 18, 1.8, 20, 6), 'line-dasharray': [6, 7], 'line-opacity': .85 } });
   // il percorso e il traffico vengono inseriti qui dal programma, prima di "ancora-percorso"
   L.push({ id: 'ancora-percorso', type: 'background', paint: { 'background-opacity': 0 }, layout: { visibility: 'none' } });
   V({ id: 'nomi-vie', type: 'symbol', 'source-layer': 'transportation_name', minzoom: 13.5, filter: ['has', 'name'], layout: { 'symbol-placement': 'line', 'text-field': NAME, 'text-font': M, 'text-size': z(13, 11, 17, 15, 19, 18), 'symbol-spacing': 320, 'text-pitch-alignment': 'map', 'text-max-angle': 35 }, paint: { 'text-color': t.text, 'text-halo-color': t.halo, 'text-halo-width': 1.6 } });
   V({ id: 'case', type: 'fill', 'source-layer': 'building', minzoom: 13, maxzoom: 15, paint: { 'fill-color': t.flat ?? t.wall[0], 'fill-opacity': t.sat ? .25 : ['interpolate', ['linear'], ['zoom'], 13, .3, 14.5, .9] } });
   const show = ['!=', ['get', 'hide_3d'], true];
   const grow = (v) => ['interpolate', ['linear'], ['zoom'], 14.6, 0, 15.3, v];
-  V({ id: 'palazzi', type: 'fill-extrusion', 'source-layer': 'building', minzoom: 14.6, filter: show, paint: { 'fill-extrusion-color': pick(t.wall), 'fill-extrusion-height': grow(H), 'fill-extrusion-base': grow(['coalesce', ['get', 'render_min_height'], 0]), 'fill-extrusion-opacity': t.sat ? .82 : .94, 'fill-extrusion-vertical-gradient': true } });
-  V({ id: 'tetti', type: 'fill-extrusion', 'source-layer': 'building', minzoom: 15.3, filter: show, paint: { 'fill-extrusion-color': ['case', ['>', H, 32], t.wall[2], pick(t.roof)], 'fill-extrusion-height': ['+', H, 0.9], 'fill-extrusion-base': H, 'fill-extrusion-opacity': t.sat ? .82 : .96, 'fill-extrusion-vertical-gradient': false } });
+  V({ id: 'palazzi', type: 'fill-extrusion', 'source-layer': 'building', minzoom: 14.6, filter: show, paint: { ...(t.foto ? { 'fill-extrusion-pattern': ['step', ['zoom'], facciate(t.foto, 0), 17, facciate(t.foto, 17), 18, facciate(t.foto, 18), 19, facciate(t.foto, 19), 20, facciate(t.foto, 20), 21, facciate(t.foto, 21)] } : { 'fill-extrusion-color': pick(t.wall) }), 'fill-extrusion-height': grow(H), 'fill-extrusion-base': grow(['coalesce', ['get', 'render_min_height'], 0]), 'fill-extrusion-opacity': t.sat ? .82 : t.foto ? 1 : .94, 'fill-extrusion-vertical-gradient': true } });
+  V({ id: 'tetti', type: 'fill-extrusion', 'source-layer': 'building', minzoom: 15.3, filter: show, paint: { 'fill-extrusion-color': ['case', ['>', H, 32], t.foto ? t.flat : t.wall[2], pick(t.roof)], 'fill-extrusion-height': ['+', H, 0.9], 'fill-extrusion-base': H, 'fill-extrusion-opacity': t.sat ? .82 : .96, 'fill-extrusion-vertical-gradient': false } });
   const shield = (sid, re, img, min) => V({ id: sid, type: 'symbol', 'source-layer': 'transportation_name', minzoom: min, filter: ['all', ['has', 'ref'], ['<=', ['length', ['get', 'ref']], 7], re], layout: { 'symbol-placement': 'line', 'symbol-spacing': 420, 'text-field': ['get', 'ref'], 'text-font': B, 'text-size': 11.5, 'text-offset': [0, .12], 'icon-image': img, 'icon-text-fit': 'both', 'icon-text-fit-padding': [2, 4, 1, 4], 'text-rotation-alignment': 'viewport', 'icon-rotation-alignment': 'viewport', 'text-pitch-alignment': 'viewport', 'icon-pitch-alignment': 'viewport' }, paint: { 'text-color': '#ffffff' } });
   shield('sigle-strade', cls('primary', 'secondary', 'trunk', 'tertiary'), 'targa-blu', 9);
   shield('sigle-autostrade', cls('motorway'), 'targa-verde', 6.5);
   V({ id: 'civici', type: 'symbol', 'source-layer': 'housenumber', minzoom: 17, layout: { 'text-field': ['get', 'housenumber'], 'text-font': M, 'text-size': 11 }, paint: { 'text-color': t.text, 'text-halo-color': t.halo, 'text-halo-width': 1.2, 'text-opacity': .75 } });
-  V({ id: 'luoghi-utili', type: 'symbol', 'source-layer': 'poi', minzoom: 14, filter: cls('fuel', 'hospital', 'parking', 'railway', 'pharmacy'), layout: { 'icon-image': ['match', ['get', 'class'], 'fuel', 'carburante', 'hospital', 'ospedale', 'railway', 'stazione', 'pharmacy', 'farmacia', 'parcheggio'], 'icon-size': ['interpolate', ['linear'], ['zoom'], 14, .7, 17, 1], 'text-field': ['step', ['zoom'], '', 16, NAME], 'text-font': M, 'text-size': 11.5, 'text-offset': [0, 1.35], 'text-anchor': 'top', 'text-optional': true, 'text-max-width': 8 }, paint: { 'text-color': t.text, 'text-halo-color': t.halo, 'text-halo-width': 1.4 } });
+  V({ id: 'luoghi-utili', type: 'symbol', 'source-layer': 'poi', minzoom: 14, filter: cls('hospital', 'parking', 'railway', 'pharmacy'), layout: { 'icon-image': ['match', ['get', 'class'], 'hospital', 'ospedale', 'railway', 'stazione', 'pharmacy', 'farmacia', 'parcheggio'], 'icon-size': ['interpolate', ['linear'], ['zoom'], 14, .7, 17, 1], 'text-field': ['step', ['zoom'], '', 16, NAME], 'text-font': M, 'text-size': 11.5, 'text-offset': [0, 1.35], 'text-anchor': 'top', 'text-optional': true, 'text-max-width': 8 }, paint: { 'text-color': t.text, 'text-halo-color': t.halo, 'text-halo-width': 1.4 } });
+  // categorie che la persona accende o spegne
+  const utile = (uid, icona, filtro) => V({ id: 'utile-' + uid, type: 'symbol', 'source-layer': 'poi', minzoom: 12, filter: filtro, layout: { 'icon-image': icona, 'icon-size': ['interpolate', ['linear'], ['zoom'], 13, .8, 17, 1.15], 'icon-padding': 1, 'symbol-sort-key': ['coalesce', ['get', 'rank'], 99], 'text-field': ['step', ['zoom'], '', 15, NAME], 'text-font': B, 'text-size': 12, 'text-offset': [0, 1.4], 'text-anchor': 'top', 'text-optional': true, 'text-max-width': 8 }, paint: { 'text-color': t.text, 'text-halo-color': t.halo, 'text-halo-width': 1.5 } });
+  utile('pizzerie', 'pizzeria', ['all', cls('restaurant', 'fast_food'), ['in', 'izz', ['downcase', ['to-string', NAME]]]]);
+  utile('commerciali', 'commerciale', ['match', ['get', 'subclass'], ['mall', 'department_store'], true, false]);
+  utile('benzinai', 'carburante', cls('fuel'));
   V({ id: 'nomi-acqua', type: 'symbol', 'source-layer': 'water_name', filter: ['==', ['geometry-type'], 'Point'], layout: { 'text-field': NAME, 'text-font': M, 'text-size': 13, 'text-max-width': 6 }, paint: { 'text-color': t.waterText, 'text-halo-color': t.halo, 'text-halo-width': t.sat ? 1.2 : 0 } });
   const place = (pid, classes, min, max, size, font = B) => V({ id: pid, type: 'symbol', 'source-layer': 'place', minzoom: min, ...(max ? { maxzoom: max } : {}), filter: cls(...classes), layout: { 'text-field': NAME, 'text-font': font, 'text-size': size, 'text-max-width': 8, 'symbol-sort-key': ['coalesce', ['get', 'rank'], 99] }, paint: { 'text-color': t.place, 'text-halo-color': t.halo, 'text-halo-width': 1.8 } });
   place('quartieri', ['suburb', 'neighbourhood', 'quarter', 'hamlet', 'isolated_dwelling'], 12.5, 17, 13, M);
@@ -79,7 +95,7 @@ for (const [id, t] of Object.entries(T)) {
     version: 8, name: id, center: [12.5, 42.3], zoom: 5.2,
     metadata: { colori: { percorso: t.route, bordo: t.routeCase, alternativa: t.alt, bordoAlternativa: t.altCase, cielo: t.sky, orizzonte: t.hor } },
     light: { anchor: 'viewport', color: t.light, intensity: t.li, position: [1.3, 210, 35] },
-    glyphs: 'asset://glyphs/{fontstack}/{range}.pbf', sprite: 'asset://sprite/icone',
+    glyphs: 'asset://glyphs/{fontstack}/{range}.pbf', sprite: 'asset://sprite/' + (t.foto ? 'strada' : 'icone'),
     sources: { mappa: { type: 'vector', url: 'https://tiles.openfreemap.org/planet' }, ...(t.sat ? { satellite: { type: 'raster', tileSize: 256, maxzoom: 14, tiles: ['https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2020_3857/default/g/{z}/{y}/{x}.jpg'], attribution: 'Sentinel-2 cloudless © EOX' } } : {}) },
     layers: L
   };

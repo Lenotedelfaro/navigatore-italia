@@ -72,7 +72,8 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     var velocita by mutableDoubleStateOf(0.0); private set
     var posizione by mutableStateOf<Posizione?>(null); private set
     var segue by mutableStateOf(true)
-    var tre by mutableStateOf(true)
+    /** Vista in prospettiva, da dietro o da strada; falsa se si guarda dall'alto. */
+    val tre get() = memoria.vista == "dietro" || memoria.vista == "strada"
     var proposta by mutableStateOf<Proposta?>(null); private set
     var prova by mutableStateOf(false); private set
     var mappaPronta by mutableStateOf(false)
@@ -86,6 +87,40 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     val veicolo: Veicolo get() = when (modo) { "moto" -> MOTO; "piedi" -> PIEDI; else -> if (memoria.auto == "mio" && modelloMio().exists()) MIO else AUTO.find { it.id == memoria.auto } ?: AUTO[0] }
     fun modelloMio() = File(getApplication<Application>().filesDir, "mio.glb")
     fun foto() = File(getApplication<Application>().filesDir, "foto.jpg")
+
+    // --- aspetto ---
+    private var minuto by mutableIntStateOf(0)
+    val notte: Boolean get() { minuto; val p = posizione; return Stile.notte(memoria, p?.lat ?: 42.3, p?.lon ?: 12.5) }
+    val stile: String get() = if (notte) (if (memoria.stile == "realistico") "realistico-notte" else "notte") else memoria.stile
+    val mostra: String get() = UTILI.take(3).filter { memoria.attiva("utile-${it.id}") }.joinToString { it.id }
+
+    // --- aggiornamenti, mappe e account ---
+    val aggiornamenti = Aggiornamenti(app)
+    val conto = Conto(app)
+    var occupato by mutableStateOf(false); private set
+    private fun puo() = memoria.rete == "sempre" || memoria.rete == "wifi" && aggiornamenti.wifi()
+    private var controllo: Job? = null
+    /** All'apertura: aggiorna da solo app e mappe, secondo la rete scelta. */
+    fun manutenzione(subito: Boolean = false) {
+        controllaRete(); if (!online || controllo?.isActive == true || guida != null) return
+        controllo = viewModelScope.launch(Dispatchers.IO) {
+            if (!subito) delay(6000)
+            if (memoria.rete != "mai" && zone.daControllare()) { zone.aggiornaCatalogo(); withContext(Dispatchers.Main) { zone.automatico(memoria.rete == "sempre", if (memoria.attiva("autozona")) posizione?.let { it.lat to it.lon } else null) } }
+            if (memoria.rete != "mai" && aggiornamenti.daControllare() || subito) aggiornamenti.controlla(puo(), subito)
+        }
+    }
+    private var invio: Job? = null
+    /** Salva o toglie un luogo e, se si è entrati con Google, lo invia. */
+    fun luoghiCambiati() { giro++; if (conto.attivo) { invio?.cancel(); invio = viewModelScope.launch { delay(2500); sincronizza(true) } } }
+    fun sincronizza(zitto: Boolean = false) { viewModelScope.launch { occupato = true
+        try { val l = withContext(Dispatchers.IO) { if (memoria.conto.isEmpty()) memoria.conto = conto.email().ifEmpty { "Account Google" }; conto.sincronizza(memoria.luoghi) }; memoria.luoghi = memoria.luoghi + l; if (!zitto) avviso = "Preferiti e destinazioni sincronizzati" }
+        catch (e: CancellationException) { throw e } catch (e: Exception) { if (!zitto) avviso = e.message ?: "Sincronizzazione non riuscita" } finally { occupato = false } } }
+    suspend fun vicini(u: Utile): List<Luogo> {
+        val p = posizione ?: throw java.io.IOException("Per cercare qui vicino serve la tua posizione."); controllaRete()
+        val casa = withContext(Dispatchers.IO) { ricerca.vicini(u, p.lat, p.lon) }
+        if (casa.isNotEmpty() || !online) return casa
+        return withContext(Dispatchers.IO) { ricerca.viciniOnline(u, p.lat, p.lon) }
+    }
 
     private var lavoro: Job? = null; private var finta: Job? = null; private var rivedi: Job? = null
     private var veloxLungo: List<Double> = emptyList(); private var veloxDetti = HashSet<Int>()
@@ -109,20 +144,21 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
         }
         viewModelScope.launch(Dispatchers.IO) {
             val d = File(app.filesDir, "brouter").apply { mkdirs() }
-            for (n in app.assets.list("brouter") ?: emptyArray()) { val f = File(d, n); val b = app.assets.open("brouter/$n").readBytes(); if (f.length() != b.size.toLong()) f.writeBytes(b) }
+            for (n in app.assets.list("brouter") ?: emptyArray()) { val f = File(d, n); val b = Risorse.byte(app, "brouter/$n"); if (!f.exists() || !f.readBytes().contentEquals(b)) f.writeBytes(b) }
             val mb = (app.getSystemService(ActivityManager::class.java).largeMemoryClass / 2).coerceIn(96, 320)
             planner.offline = OfflineRouter(zone.cartella, d, mb); planner.ztl = ricerca
             withContext(Dispatchers.Main) { zone.aggiorna() }
             apriZone()
         }
         controllaRete()
+        viewModelScope.launch { while (isActive) { delay(30_000); minuto++ } }
     }
 
     fun controllaRete() { online = cm.getNetworkCapabilities(cm.activeNetwork)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) == true }
 
     fun apriZone() { viewModelScope.launch(Dispatchers.IO) { ricerca.apri(zone.indici()); planner.names = StreetNames(zone.mappe().mapNotNull { try { PmTiles(it) } catch (e: Exception) { null } }) } }
 
-    fun stileMappa() = Stile.crea(getApplication(), Stile.effettivo(memoria.stile), zone.mappe(), online, memoria.chiave, true, modo == "piedi")
+    fun stileMappa() = Stile.crea(getApplication(), stile, zone.mappe(), online, memoria.chiave, true, modo == "piedi", memoria::attiva)
 
     // --- itinerari ---
     private fun richiesta(lat: Double, lon: Double, a: Luogo) = RouteRequest().apply {
@@ -135,7 +171,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     fun vaiA(l: Luogo) {
         if (guida != null) return
         meta = l; percorsi = emptyList(); errore = ""; meteo = ""; giro++
-        if (l.nome != "Punto sulla mappa") memoria.ricorda(l)
+        if (l.nome != "Punto sulla mappa") { memoria.ricorda(l); luoghiCambiati() }
         ricalcola()
     }
 

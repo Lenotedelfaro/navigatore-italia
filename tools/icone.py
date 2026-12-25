@@ -13,6 +13,8 @@ I = {
  'stazione': (26, 26, tondo('#39597a', f'<rect x="8.500" y="6.500" width="9" height="10" rx="2.500" {W}/><path d="M9 12h8M9.500 19.500l1.500-2.500M16.500 19.500L15 17" {W}/>')),
  'farmacia': (26, 26, tondo('#00803f', f'<path d="M13 7.500v11M7.500 13h11" {W}/>')),
  'parcheggio': (26, 26, tondo('#0b4ea2', f'<path d="M10 19V7.500h4a3.200 3.200 0 0 1 0 6.500h-4" {W}/>')),
+ 'pizzeria': (26, 26, tondo('#b3261e', f'<path d="M6.500 9.500c4-3 9-3 13 0L13 20z" {W}/><path d="M11.500 11.500v.1M14.500 11.800v.1M13 15v.1" {W}/>')),
+ 'commerciale': (26, 26, tondo('#7a3fa0', f'<path d="M7.500 10h11l-.8 9H8.300zM10.200 12V9a2.800 2.800 0 0 1 5.600 0v3" {W}/>')),
  'autovelox': (30, 30, f'<circle cx="15" cy="15" r="13.500" fill="#fff" stroke="#c8171e" stroke-width="3"/><path d="M7.500 12.500h9v6h-9zM16.500 14.500l5-2.200v6.400l-5-2.200" fill="#14202b" stroke="#14202b" stroke-width="1.200" stroke-linejoin="round"/>'),
  'coda': (30, 28, '<path d="M15 3l12.500 22h-25z" fill="#fff" stroke="#c8171e" stroke-width="3" stroke-linejoin="round"/><path d="M15 11v6.500M15 21v.2" stroke="#14202b" stroke-width="2.600" stroke-linecap="round"/>'),
  'arrivo': (36, 46, '<path d="M18 44C8 31 3 25 3 17.500a15 15 0 0 1 30 0C33 25 28 31 18 44z" fill="#c8171e" stroke="#fff" stroke-width="2.500"/><circle cx="18" cy="17.500" r="5.500" fill="#fff"/>'),
@@ -29,3 +31,41 @@ for r in (1, 2):
     s = '' if r == 1 else '@2x'
     sheet.save(OUT / f'icone{s}.png'); (OUT / f'icone{s}.json').write_text(json.dumps(meta))
 print(x)
+
+# --- facciate per la vista da strada: un'immagine per ogni livello di zoom, così piani e finestre restano a grandezza reale
+MURI = [('#e6cfa3', '#c9a873'), ('#dba981', '#b98259'), ('#ece2cf', '#cdbf9f'), ('#d9927a', '#b46f58'), ('#cfd3d2', '#a7adad')]
+def facciata(v, notte, px):
+    m, o = MURI[v]; import random; rnd = random.Random(7 * v + 1)
+    if notte: m, o = [('#4d4468', '#393252'), ('#554566', '#3f3350'), ('#524d6e', '#3d3958'), ('#54405f', '#3e2f49'), ('#474a63', '#34374d')][v]
+    g = [f'<rect width="480" height="384" fill="{m}"/>']
+    for r in range(3):
+        y = r * 128; g.append(f'<rect y="{y + 118}" width="480" height="7" fill="{o}"/>')
+        for c in range(4):
+            x = c * 120 + 32; accesa = notte and rnd.random() < .42
+            vetro = rnd.choice(['#ffd98a', '#ffc56b', '#fff0c2']) if accesa else '#231f3a' if notte else rnd.choice(['#51697a', '#5f7888', '#465c6c'])
+            alto = 92 if c == (v + r) % 4 else 72
+            pers = ['#5d7a5a', '#7a5a45', '#8a9a93', '#4f6b72', '#6d7478'][v]; pers = pers if not notte else '#2c2744'
+            g.append(f'<rect x="{x - 5}" y="{y + 20}" width="66" height="{alto + 10}" fill="{o}"/><rect x="{x}" y="{y + 25}" width="56" height="{alto}" fill="{vetro}"/>')
+            if not accesa and not notte: g.append(f'<path d="M{x} {y + 25 + alto}L{x + 56} {y + 25}V{y + 60}L{x + 18} {y + 25 + alto}z" fill="#fff" opacity=".18"/>')
+            g.append(f'<path d="M{x + 28} {y + 25}v{alto}M{x} {y + 52}h56" stroke="{"#f7f2e6" if not notte else "#4a4368"}" stroke-width="4"/>')
+            if v != 4: g.append(f'<rect x="{x - 24}" y="{y + 23}" width="20" height="{alto + 4}" fill="{pers}"/><rect x="{x + 60}" y="{y + 23}" width="20" height="{alto + 4}" fill="{pers}"/>')
+            if alto == 92: g.append(f'<path d="M{x - 12} {y + 88}h80M{x - 12} {y + 88}v30M{x + 68} {y + 88}v30M{x + 4} {y + 88}v30M{x + 20} {y + 88}v30M{x + 36} {y + 88}v30M{x + 52} {y + 88}v30" stroke="{"#3a3f44" if not notte else "#1b1830"}" stroke-width="4" fill="none"/>')
+    svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 384">{"".join(g)}</svg>'
+    return Image.open(io.BytesIO(cairosvg.svg2png(svg.encode(), output_width=960, output_height=768))).convert('RGB')
+grandi = {(v, n): facciata(v, n, 0) for v in range(5) for n in (0, 1)}
+# 12 metri per quattro finestre, tre piani
+passo = {17: (27, 19), 18: (55, 38), 19: (109, 77), 20: (218, 154), 21: (436, 307)}
+for r in (1, 2):
+    s = '' if r == 1 else '@2x'; base = Image.open(OUT / f'icone{s}.png'); meta = json.loads((OUT / f'icone{s}.json').read_text())
+    pezzi = []
+    for (v, n), im in grandi.items():
+        media = im.resize((1, 1), Image.BOX); pezzi.append((f'{"nf"[1 - n]}{v}-0', media.resize((8 * r, 8 * r)), r))
+        for z, (w, h) in passo.items():
+            q = r if z < 20 else 1; pezzi.append((f'{"nf"[1 - n]}{v}-{z}', im.resize((w * q, h * q), Image.LANCZOS), q))
+    pezzi.sort(key=lambda a: -a[1].height); W0 = 2048; x = 0; y = base.height + 2; riga = 0; posti = []
+    for n, im, q in pezzi:
+        if x + im.width > W0: x = 0; y += riga + 2; riga = 0
+        posti.append((n, im, q, x, y)); x += im.width + 2; riga = max(riga, im.height)
+    foglio = Image.new('RGBA', (W0, y + riga)); foglio.paste(base, (0, 0))
+    for n, im, q, x, y in posti: foglio.paste(im, (x, y)); meta[n] = dict(x=x, y=y, width=im.width, height=im.height, pixelRatio=q)
+    foglio.save(OUT / f'strada{s}.png'); (OUT / f'strada{s}.json').write_text(json.dumps(meta)); print(foglio.size, (OUT / f'strada{s}.png').stat().st_size)

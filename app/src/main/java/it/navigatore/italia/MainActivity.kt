@@ -26,9 +26,10 @@ class MainActivity : ComponentActivity() {
         setContent { Schermate(m) }
         if (intent.getBooleanExtra("prova", false)) provaAutomatica() else if (!m.permesso()) chiedi.launch(listOfNotNull(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION, if (Build.VERSION.SDK_INT >= 33) Manifest.permission.POST_NOTIFICATIONS else null).toTypedArray())
         apri(intent)
+        if (m.memoria.conto.isNotEmpty() && !intent.getBooleanExtra("prova", false)) m.conto.silenzioso(this) { m.sincronizza(true) }
     }
 
-    override fun onStart() { super.onStart(); m.controllaRete(); if (!intent.getBooleanExtra("prova", false)) m.ascolta() }
+    override fun onStart() { super.onStart(); m.controllaRete(); m.zone.aggiorna(); m.manutenzione(); if (!intent.getBooleanExtra("prova", false)) m.ascolta() }
     override fun onStop() { super.onStop(); m.riposa() }
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); apri(i) }
 
@@ -43,9 +44,10 @@ class MainActivity : ComponentActivity() {
 
     /** Percorso dimostrativo a Bologna, usato da GitHub per controllare l'app dopo ogni modifica. */
     private fun provaAutomatica() {
-        intent.getStringExtra("stile")?.let { m.memoria.stile = it }; intent.getStringExtra("modo")?.let { m.memoria.modo = it }; intent.getStringExtra("auto")?.let { m.memoria.auto = it }; m.memoria.imposta("caselli", intent.getBooleanExtra("caselli", false))
+        intent.getStringExtra("stile")?.let { m.memoria.stile = it }; intent.getStringExtra("notte")?.let { m.memoria.notte = it }; m.memoria.vista = intent.getStringExtra("vista") ?: "dietro"; intent.getStringExtra("sito")?.takeIf { it.startsWith("http://localhost:") }?.let { m.aggiornamenti.sito = it }; intent.getStringExtra("modo")?.let { m.memoria.modo = it }; intent.getStringExtra("auto")?.let { m.memoria.auto = it }; m.memoria.imposta("caselli", intent.getBooleanExtra("caselli", false))
         lifecycleScope.launch {
             delay(3000); m.fissa(44.4938, 11.3387); if (intent.getStringExtra("fase") == "casa") return@launch
+            if (intent.getStringExtra("fase") == "aggiorna") { m.memoria.salva(Luogo("Casa di prova", "", 44.5, 11.3), "casa"); m.manutenzione(true); repeat(120) { if (m.aggiornamenti.pronta.isEmpty()) delay(500) }; android.util.Log.i("navigatore", "aggiornamento: ${m.aggiornamenti.pronta} ${m.aggiornamenti.stato}"); m.apri = "app"; delay(6000); m.aggiornamenti.installa(); return@launch }
             if (intent.getStringExtra("fase") == "pagina") { m.apri = intent.getStringExtra("pagina") ?: ""; return@launch }
             delay(1500); m.vaiA(if (intent.getBooleanExtra("lungo", false)) Luogo("Firenze", "Piazza del Duomo", 43.7731, 11.2560) else Luogo("Fiera di Bologna", "Viale Aldo Moro, Bologna", 44.5100, 11.3600))
             if (intent.getStringExtra("fase") == "itinerari") return@launch

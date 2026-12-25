@@ -1,11 +1,14 @@
-import { calcola, Guida, frase, nomeVia, metri, tempo, cerca, puntoA, dist } from './nucleo.js';
+import { calcola, Guida, frase, nomeVia, metri, tempo, cerca, puntoA, dist, sole, unisci, vicini, UTILI } from './nucleo.js';
+import * as conto from './conto.js';
 import { Mezzo, THREE, GLTFLoader, ambiente } from './mezzo.js';
 const $ = (s) => document.querySelector(s), el = (t, p = {}, ...c) => { const e = Object.assign(document.createElement(t), p); e.append(...c); return e; };
 const leggi = (k, d) => { try { return JSON.parse(localStorage['nav.' + k]) ?? d; } catch { return d; } }, scrivi = (k, v) => { try { localStorage['nav.' + k] = JSON.stringify(v); } catch { /* memoria non disponibile */ } };
-const S = { stile: leggi('stile', 'auto'), auto: leggi('auto', 'citycar'), colore: leggi('colore', { citycar: '#8fb7bd', moto: '#c92f1f', piedi: '#e2542c' }), opz: leggi('opz', { modo: 'auto', caselli: false, autostrade: false, traghetti: false, panoramiche: false, sterrate: 0 }), chiave: leggi('chiave', ''), voce: leggi('voce', true), tre: true, qui: null, rotta: -1, vel: 0, segui: true };
+const SFONDI = { giorno: ['Cartello', 'Colori chiari e cartelli stradali'], realistico: ['Realistica', 'Facciate con finestre e asfalto'], satellite: ['Satellite', 'Foto dall’alto con palazzi 3D'], plastico: ['Plastico', 'Città bianca'] };
+const VISTE = { dietro: ['Da dietro', 'L’auto davanti a te, in 3D'], strada: ['Da strada', 'Bassa, fra i palazzi'], alto: ['Dall’alto', 'L’auto vista da sopra'], nord: ['Mappa ferma', 'Dall’alto, con il nord in su'] };
+const S = { stile: leggi('stile', 'giorno'), notte: leggi('notte', { modo: 'tramonto', da: '20:00', a: '07:00' }), vista: leggi('vista', 'dietro'), mostra: leggi('mostra', { benzinai: true, pizzerie: true, commerciali: true }), nomi: leggi('nomi', {}), conto: leggi('conto', ''), auto: leggi('auto', 'citycar'), colore: leggi('colore', { citycar: '#8fb7bd', moto: '#c92f1f', piedi: '#e2542c' }), opz: leggi('opz', { modo: 'auto', caselli: false, autostrade: false, traghetti: false, panoramiche: false, sterrate: 0 }), chiave: leggi('chiave', ''), voce: leggi('voce', true), qui: null, rotta: -1, vel: 0, segui: true };
 const AUTO = { citycar: 'Citycar ibrida', crossover: 'Crossover', utilitaria: 'Utilitaria', suv: 'SUV 7 posti', piccola4x4: 'Piccola 4x4', compatta: 'Compatta' };
 const COLORI = ['#c92f1f', '#f1f2f0', '#2458a8', '#8fb7bd', '#8a9a3c', '#e5ad2e', '#59656c', '#b39a78', '#15181b'];
-const STILI = { auto: 'Automatico', giorno: 'Cartello', notte: 'Notte', satellite: 'Satellite', plastico: 'Plastico' };
+if (!SFONDI[S.stile]) { if (S.stile === 'notte') S.notte.modo = 'sempre'; S.stile = 'giorno'; }
 const FRECCE = { dx: 'M14 48V28a8 8 0 0 1 8-8h20M32 9l11 11-11 11', sx: 'M38 48V28a8 8 0 0 0-8-8H10M20 9L9 20l11 11', legg_dx: 'M18 48V32L38 12M24 11h15v15', legg_sx: 'M34 48V32L14 12M28 11H13v15', str_dx: 'M16 48V14l22 22M38 20v17H22', str_sx: 'M36 48V14L14 36M14 20v17h16', tieni_dx: 'M20 48V34c0-8 14-8 14-24M24 18L34 7l10 11M20 30V20', tieni_sx: 'M32 48V34c0-8-14-8-14-24M8 18L18 7l10 11M32 30V20', inversione: 'M36 48V20a10 10 0 0 0-20 0v20M7 31l9 10 9-10', rotatoria: 'M26 48V38M26 38a11 11 0 1 1 10-7M30 22h13V9', arrivo: 'M16 48V8M16 9h22l-6 8 6 8H16', immissione: 'M30 48V8M20 18L30 7l10 11M12 44c0-12 18-10 18-22', dritto: 'M26 48V8M14 20L26 7l12 13' };
 Object.assign(FRECCE, { uscita_dx: FRECCE.legg_dx, uscita_sx: FRECCE.legg_sx, traghetto: FRECCE.dritto, parti: FRECCE.dritto });
 
@@ -17,17 +20,23 @@ function parla(t) { if (!S.voce || !window.speechSynthesis) return; const u = ne
 const archivio = new pmtiles.Protocol(); maplibregl.addProtocol('pmtiles', archivio.tile);
 let offline = null; // file PMTiles scelto dalla persona
 const base = window.BASE ?? new URL('assets/', location.href).href;
-function notteOra() { const h = new Date().getHours(), m = new Date().getMonth(), [a, b] = [[7, 17], [7, 18], [6, 18], [6, 20], [5, 20], [5, 21], [5, 21], [6, 20], [6, 19], [7, 18], [7, 17], [7, 17]][m]; return h < a || h >= b; }
-const stileOra = () => S.stile === 'auto' ? (notteOra() ? 'notte' : 'giorno') : S.stile;
+function notteOra(d = new Date()) {
+  const n = S.notte; if (n.modo === 'sempre' || n.modo === 'mai') return n.modo === 'sempre';
+  if (n.modo === 'orario') { const m = (t) => { const [h, k] = t.split(':').map(Number); return h * 60 + k; }, x = d.getHours() * 60 + d.getMinutes(), da = m(n.da), a = m(n.a); return da <= a ? x >= da && x < a : x >= da || x < a; }
+  const [alba, tramonto] = sole(S.qui ?? [12.5, 42.3], d); return d < alba || d >= tramonto;
+}
+const stileOra = () => notteOra() ? (S.stile === 'realistico' ? 'realistico-notte' : 'notte') : S.stile;
+let mostrato = '';
 async function stile() {
   const n = stileOra(), j = await (await fetch(`assets/stili/${n}.json`)).json();
-  j.glyphs = base + 'glyphs/{fontstack}/{range}.pbf'; j.sprite = base + 'sprite/icone';
+  j.glyphs = base + 'glyphs/{fontstack}/{range}.pbf'; j.sprite = base + j.sprite.replace('asset://', '');
+  for (const l of j.layers) if (l.id.startsWith('utile-')) l.layout.visibility = S.mostra[l.id.slice(6)] ? 'visible' : 'none';
   if (offline) j.sources.mappa = { type: 'vector', url: 'pmtiles://' + offline };
   else if (window.PROVA) j.sources.mappa = window.PROVA;
   if (n === 'satellite' && S.chiave) j.sources.satellite = { type: 'raster', tileSize: 256, maxzoom: 19, tiles: [`https://api.tomtom.com/map/1/tile/sat/main/{z}/{x}/{y}.jpg?key=${S.chiave}`], attribution: '© TomTom' };
-  document.documentElement.dataset.stile = n; return j;
+  document.documentElement.dataset.stile = n === 'realistico' ? 'giorno' : n === 'realistico-notte' ? 'notte' : n; mostrato = n; return j;
 }
-const mappa = window.mappa = new maplibregl.Map({ container: 'mappa', style: await stile(), center: [12.5, 42.3], zoom: 5.2, maxPitch: 72, attributionControl: { compact: true }, canvasContextAttributes: { antialias: true } });
+const mappa = window.mappa = new maplibregl.Map({ container: 'mappa', style: await stile(), center: [12.5, 42.3], zoom: 5.2, maxPitch: 82, attributionControl: { compact: true }, canvasContextAttributes: { antialias: true } });
 // la mappa è arrivata quando si riceve il primo riquadro vero
 let riquadri = false; mappa.on('data', (e) => { if (e.sourceId === 'mappa' && e.tile?.state === 'loaded') { riquadri = true; window.mappaArrivata?.(); } });
 let guasti = 0; mappa.on('error', (e) => { if (!riquadri && e.sourceId === 'mappa' && !guasti++) setTimeout(() => riquadri || window.mappaAssente?.(), 1500); });
@@ -38,7 +47,8 @@ let percorsi = [], scelto = 0, meta = null, fonte = '', guida = null, demo = nul
 const linea = (r) => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: r?.pts ?? [] } });
 function arreda() {
   if (mappa.getSource('percorso')) return;
-  const c = mappa.getStyle().metadata.colori, largo = (k) => ['interpolate', ['exponential', 1.5], ['zoom'], 6, 3.5 * k, 13, 6 * k, 16, 15 * k, 18, 32 * k, 20, 90 * k];
+  const c = mappa.getStyle().metadata.colori, largo = (k) => ['interpolate', ['exponential', 1.5], ['zoom'], 6, 3.5 * k, 13, 6 * k, 16, 15 * k, 18, 30 * k, 20, 62 * k, 22, 110 * k];
+  $('#mappa').style.background = c.orizzonte;
   mappa.setSky({ 'sky-color': c.cielo, 'horizon-color': c.orizzonte, 'fog-color': c.orizzonte, 'sky-horizon-blend': .6, 'horizon-fog-blend': .6, 'fog-ground-blend': .75 });
   mappa.addSource('percorso', { type: 'geojson', data: linea() }); mappa.addSource('alternative', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } }); mappa.addSource('meta', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
   if (S.chiave) { mappa.addSource('traffico', { type: 'raster', tileSize: 256, tiles: [`https://api.tomtom.com/traffic/map/4/tile/flow/${c.cielo === '#1d1838' ? 'relative0-dark' : 'relative0'}/{z}/{x}/{y}.png?key=${S.chiave}`], attribution: '© TomTom' }); mappa.addLayer({ id: 'traffico', type: 'raster', source: 'traffico', paint: { 'raster-opacity': .8 } }, 'ancora-percorso'); }
@@ -54,41 +64,71 @@ function disegna() {
   mappa.getSource('percorso').setData(linea(percorsi[scelto])); mappa.getSource('alternative').setData({ type: 'FeatureCollection', features: guida ? [] : percorsi.filter((_, i) => i !== scelto).map(linea) });
   mappa.getSource('meta').setData({ type: 'FeatureCollection', features: meta ? [{ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: meta.p } }] : [] });
 }
-async function cambiaStile() { mappa.setStyle(await stile(), { diff: false }); mappa.once('style.load', () => { arreda(); mezzo.notte(stileOra() === 'notte'); mezzo.carica(usato(), tinta()); }); }
-mappa.on('load', () => { arreda(); mezzo.notte(stileOra() === 'notte'); mezzo.carica(usato(), tinta()); });
+async function cambiaStile() { mappa.setStyle(await stile(), { diff: false }); mappa.once('style.load', () => { arreda(); mezzo.notte(notteOra()); mezzo.carica(usato(), tinta()); }); }
+mappa.on('load', () => { arreda(); mezzo.notte(notteOra()); mezzo.carica(usato(), tinta()); });
+setInterval(() => { if (stileOra() !== mostrato) cambiaStile(); }, 30000);
 mappa.on('dragstart', () => { S.segui = false; }); mappa.on('error', (e) => console.warn(e.error?.message));
 let sceltaPartenza = false;
-mappa.on('click', (e) => { if (!sceltaPartenza) return; sceltaPartenza = false; mappa.getCanvas().style.cursor = ''; S.manuale = true; S.qui = e.lngLat.toArray(); muovi(S.qui, 0, 1); if (meta) vaiA(meta); });
+mappa.on('click', (e) => { if (!sceltaPartenza) return; sceltaPartenza = false; mappa.getCanvas().style.cursor = ''; S.manuale = true; S.qui = e.lngLat.toArray(); muovi(S.qui, 0, 1); if (meta) vaiA(meta); else mappa.easeTo({ center: S.qui, zoom: Math.max(vicino(), mappa.getZoom()), pitch: inclina(), duration: 1200 }); });
 mappa.on('contextmenu', (e) => vaiA({ nome: 'Punto sulla mappa', dove: '', p: e.lngLat.toArray() }));
+for (const k of ['benzinai', 'pizzerie', 'commerciali']) { mappa.on('click', 'utile-' + k, (e) => { if (guida || sceltaPartenza) return; const f = e.features[0]; vaiA({ nome: f.properties['name:it'] ?? f.properties.name ?? UTILI[k][2], dove: '', p: f.geometry.coordinates.slice() }); }); mappa.on('mouseenter', 'utile-' + k, () => { mappa.getCanvas().style.cursor = 'pointer'; }); mappa.on('mouseleave', 'utile-' + k, () => { mappa.getCanvas().style.cursor = sceltaPartenza ? 'crosshair' : ''; }); }
 mappa.on('click', 'alt', (e) => { const i = percorsi.map((r, k) => [k, k === scelto ? 1e9 : Math.min(...r.pts.map((p) => dist(p, e.lngLat.toArray())))]).sort((a, b) => a[1] - b[1])[0]?.[0]; if (i >= 0) scegli(i); });
 
 // --- posizione ---
 let anim = 0, prima = null;
 function muovi(p, d, ms = 900) { // scorrimento fluido fra due rilevamenti
   const a = prima ?? { p, d }, t0 = performance.now(), giro = ((d - a.d + 540) % 360) - 180; cancelAnimationFrame(anim);
-  const f = (t) => { const k = Math.min(1, (t - t0) / ms), q = { p: [a.p[0] + (p[0] - a.p[0]) * k, a.p[1] + (p[1] - a.p[1]) * k], d: a.d + giro * Math.min(1, k * 1.6) }; prima = q; mezzo.pos = q.p; mezzo.dir = q.d; if (S.segui && guida) mappa.jumpTo({ center: q.p, bearing: S.tre ? q.d : 0, pitch: S.tre ? 62 : 0, zoom: zoomGuida(), padding: { top: innerHeight * .38, bottom: 0, left: innerWidth > 800 ? 200 : 0, right: 0 } }); else mappa.triggerRepaint(); if (k < 1) anim = requestAnimationFrame(f); };
+  const f = (t) => { const k = Math.min(1, (t - t0) / ms), q = { p: [a.p[0] + (p[0] - a.p[0]) * k, a.p[1] + (p[1] - a.p[1]) * k], d: a.d + giro * Math.min(1, k * 1.6) }; prima = q; mezzo.pos = q.p; mezzo.dir = q.d; if (S.segui && guida) mappa.jumpTo({ center: q.p, ...occhio(q.d) }); else mappa.triggerRepaint(); if (k < 1) anim = requestAnimationFrame(f); };
   anim = requestAnimationFrame(f);
 }
-let zg = 17.4; const zoomGuida = () => { const v = S.vel * 3.6, z = S.opz.modo === 'piedi' ? 18.4 : v > 100 ? 15.6 : v > 70 ? 16.2 : v > 45 ? 16.8 : 17.4; zg += (z - zg) * .02; return zg; };
+// inquadratura durante la guida, secondo la vista scelta
+let zg = 17.4;
+function occhio(d) {
+  const v = S.vel * 3.6, lato = innerWidth > 800 ? 200 : 0, base = S.opz.modo === 'piedi' ? 18.4 : v > 100 ? 15.6 : v > 70 ? 16.2 : v > 45 ? 16.8 : 17.4;
+  const [z, pitch, su] = { dietro: [base, 62, .38], strada: [S.opz.modo === 'piedi' ? 21.4 : v > 80 ? 19 : v > 45 ? 19.8 : 20.6, 78, .46], alto: [base + 1.1, 0, .3], nord: [base, 0, 0] }[S.vista];
+  mezzo.px = { dietro: 78, strada: 112, alto: 100, nord: 64 }[S.vista];
+  zg += (z - zg) * (Math.abs(z - zg) > 1.5 ? .06 : .02); return { bearing: S.vista === 'nord' ? 0 : d, pitch, zoom: zg, padding: { top: innerHeight * su, bottom: 0, left: lato, right: 0 } };
+}
+const piano = () => S.vista === 'alto' || S.vista === 'nord', inclina = () => piano() ? 0 : S.vista === 'strada' ? 74 : 58, vicino = () => S.vista === 'strada' ? 18.6 : S.vista === 'alto' ? 18 : 16.4;
 function posizione(c) {
   const p = [c.longitude, c.latitude], v = c.speed ?? 0; if (c.heading != null && !Number.isNaN(c.heading) && v > 1) S.rotta = c.heading; S.vel = v; const primo = !S.qui; S.qui = p;
   if (guida) { segui(p, S.rotta, v, c.accuracy ?? 10); return; }
   if (primo && meta && !percorsi.length) { muovi(p, 0, 1); vaiA(meta); return; }
-  muovi(p, S.rotta >= 0 ? S.rotta : 0); if (primo) mappa.easeTo({ center: p, zoom: 16.4, pitch: S.tre ? 58 : 0, duration: 1600 });
+  muovi(p, S.rotta >= 0 ? S.rotta : 0); if (primo) mappa.easeTo({ center: p, zoom: vicino(), pitch: inclina(), duration: 1600 });
 }
 let ascolto = 0;
-function gps() { if (ascolto || !navigator.geolocation) return; ascolto = navigator.geolocation.watchPosition((g) => demo || (S.manuale && !guida) || posizione(g.coords), (e) => { ascolto = 0; avviso(e.code === 1 ? 'Consenti la posizione per usare il navigatore.' : 'Posizione non disponibile.'); }, { enableHighAccuracy: true, maximumAge: 1000 }); }
+function gps() { if (ascolto || !navigator.geolocation) return; ascolto = navigator.geolocation.watchPosition((g) => demo || (S.manuale && !guida) || posizione(g.coords), (e) => { ascolto = 0; if (S.qui) return; sceltaPartenza = true; mappa.getCanvas().style.cursor = 'crosshair'; avviso('Posizione non disponibile. Tocca la mappa dove ti trovi: metto lì l’auto.'); }, { enableHighAccuracy: true, maximumAge: 1000 }); }
 
 // --- ricerca ---
 let att = null, rit = 0; const box = $('#esiti');
-function mostra(l) { box.replaceChildren(...l.map((r) => el('button', { type: 'button', role: 'option', onclick: () => { box.hidden = true; $('#q').value = r.nome; $('#q').blur(); vaiA(r); } }, el('b', { textContent: r.nome }), el('span', { textContent: r.dove })))); box.hidden = !l.length; }
-$('#q').oninput = (e) => { clearTimeout(rit); const t = e.target.value.trim(); if (t.length < 3) { mostra(t ? [] : leggi('recenti', [])); return; } rit = setTimeout(async () => { att?.abort(); att = new AbortController(); try { mostra(await cerca(t, S.qui ?? mappa.getCenter().toArray(), att.signal)); } catch (x) { if (x.name !== 'AbortError') avviso('Per cercare serve internet.'); } }, 350); };
-$('#q').onfocus = (e) => { if (!e.target.value) mostra(leggi('recenti', [])); }; $('#q').onkeydown = (e) => { if (e.key === 'Enter') box.querySelector('button')?.click(); };
+const luoghi = { tutti: unisci(leggi('luoghi', leggi('recenti', []).map((x, i) => ({ n: x.nome, d: x.dove, a: x.p[1], o: x.p[0], t: 'recente', m: Date.now() - i })))) };
+const vivi = (t) => luoghi.tutti.filter((v) => !v.x && (Array.isArray(t) ? t.includes(v.t) : v.t === t)), daVoce = (v) => ({ nome: v.t === 'casa' ? 'Casa' : v.t === 'lavoro' ? 'Lavoro' : v.n, dove: v.t === 'casa' || v.t === 'lavoro' ? [v.n, v.d].filter(Boolean).join(', ') : v.d, p: [v.o, v.a], voce: v });
+let att2 = 0;
+function salva(...v) { luoghi.tutti = unisci(luoghi.tutti, v); scrivi('luoghi', luoghi.tutti); if (conto.dentro()) { clearTimeout(att2); att2 = setTimeout(() => sincronizza(true), 2500); } }
+const togli = (v) => salva({ ...v, m: Date.now(), x: true });
+async function sincronizza(zitto) { try { luoghi.tutti = await conto.sincronizza(luoghi.tutti); scrivi('luoghi', luoghi.tutti); if (!zitto) avviso('Preferiti e destinazioni sincronizzati'); return true; } catch (e) { if (!zitto) avviso(e.message); return false; } }
+const X = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>';
+function rigaLuogo(r) { const b = el('button', { type: 'button', role: 'option', className: 'luogo', onclick: () => { box.hidden = true; $('#q').value = r.nome; $('#q').blur(); D.close(); vaiA(r); } }, el('b', { textContent: r.nome }), el('span', { textContent: [r.km != null ? metri(r.km) : '', r.dove].filter(Boolean).join(', ') })); if (!r.voce) return b; return el('div', { className: 'salvato' }, b, el('button', { type: 'button', className: 'togli', ariaLabel: 'Elimina ' + r.nome, innerHTML: X, onclick: () => { togli(r.voce); iniziale(); } })); }
+function mostra(l, titolo) { box.replaceChildren(...(titolo ? [el('h3', { textContent: titolo })] : []), ...l.map(rigaLuogo)); box.hidden = !l.length; }
+function iniziale() { // senza testo: casa, lavoro, preferiti e ultime destinazioni
+  const p = vivi(['casa', 'lavoro', 'preferito']).sort((a, b) => (a.t === 'casa' ? 0 : a.t === 'lavoro' ? 1 : 2) - (b.t === 'casa' ? 0 : b.t === 'lavoro' ? 1 : 2)), r = vivi('recente').slice(0, 12);
+  box.replaceChildren(...(p.length ? [el('h3', { textContent: 'Preferiti' }), ...p.map((v) => rigaLuogo(daVoce(v)))] : []), ...(r.length ? [el('h3', { textContent: 'Recenti' }), ...r.map((v) => rigaLuogo(daVoce(v)))] : [])); box.hidden = !box.children.length;
+}
+async function cercaVicini(k) {
+  const p = S.qui ?? (mappa.getZoom() > 9 ? mappa.getCenter().toArray() : null); if (!p) { gps(); avviso('Per cercare qui vicino serve la tua posizione.'); return; }
+  if (k in S.mostra && !S.mostra[k]) { S.mostra[k] = true; scrivi('mostra', S.mostra); accendi(k); }
+  finestra(UTILI[k][0], el('p', { className: 'nota', textContent: 'Cerco intorno a te…' }));
+  try { const l = await vicini(k, p); finestra(UTILI[k][0], el('div', { className: 'elenco' }, ...l.map(rigaLuogo)), ...(l.length ? [] : [el('p', { className: 'nota', textContent: 'Nessun risultato nei dintorni.' })])); } catch (e) { finestra(UTILI[k][0], el('p', { className: 'nota', textContent: e.message })); }
+}
+const accendi = (k) => { if (mappa.getLayer('utile-' + k)) mappa.setLayoutProperty('utile-' + k, 'visibility', S.mostra[k] ? 'visible' : 'none'); };
+$('#vicini').append(...Object.entries(UTILI).map(([k, [t]]) => el('button', { type: 'button', textContent: t, onclick: () => cercaVicini(k) })));
+$('#q').oninput = (e) => { clearTimeout(rit); const t = e.target.value.trim(); if (t.length < 3) { if (t) mostra([]); else iniziale(); return; } rit = setTimeout(async () => { att?.abort(); att = new AbortController(); try { mostra(await cerca(t, S.qui ?? mappa.getCenter().toArray(), att.signal)); } catch (x) { if (x.name !== 'AbortError') avviso('Per cercare serve internet.'); } }, 350); };
+$('#q').onfocus = (e) => { if (!e.target.value) iniziale(); }; $('#q').onkeydown = (e) => { if (e.key === 'Enter') box.querySelector('.luogo')?.click(); };
 document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.cerca')) box.hidden = true; });
 
 // --- itinerari ---
 async function vaiA(l) {
-  meta = l; scrivi('recenti', [l, ...leggi('recenti', []).filter((x) => x.nome !== l.nome)].slice(0, 6)); percorsi = []; scelto = 0;
+  meta = l; if (l.nome !== 'Punto sulla mappa' && !['casa', 'lavoro'].includes(l.voce?.t)) salva({ n: l.nome, d: l.dove ?? '', a: l.p[1], o: l.p[0], t: 'recente', m: Date.now() }); percorsi = []; scelto = 0;
   if (!S.qui) { gps(); mappa.flyTo({ center: l.p, zoom: 13, pitch: 0 }); disegna(); foglio('Attendo la tua posizione. Se il dispositivo non la fornisce, scegli tu la partenza.'); return; }
   foglio('Calcolo il percorso…'); disegna();
   try { const r = await calcola({ ...S.opz, da: S.qui, a: l.p, direzione: S.vel > 2 ? S.rotta : -1 }, S.chiave); if (meta !== l) return; percorsi = r.rs; fonte = r.fonte; scelto = Math.max(0, percorsi.findIndex((x) => x.nome === 'Più veloce')); disegna(); inquadra(); foglio(); }
@@ -97,6 +137,14 @@ async function vaiA(l) {
 function inquadra() { const b = new maplibregl.LngLatBounds(); percorsi.forEach((r) => r.pts.forEach((p) => b.extend(p))); if (!b.isEmpty()) mappa.fitBounds(b, { pitch: 0, bearing: 0, duration: 900, padding: innerWidth > 800 ? { left: 470, top: 60, right: 90, bottom: 60 } : { left: 40, right: 80, top: 90, bottom: Math.min(innerHeight * .55, 430) } }); }
 function scegli(i) { scelto = i; disegna(); foglio(); }
 const sigla = (r) => r.ref ? el('span', { className: 'targa ' + (/^A\d|^A \d|^RA|^E/.test(r.ref) ? 'a' : ''), textContent: r.ref }) : r.sterrati > r.metri * .3 ? el('span', { className: 'targa s', textContent: 'STR' }) : el('span', { className: 'targa x', textContent: 'VIA' });
+const STELLA = 'M10 1.800l2.500 5.300 5.700.7-4.200 4 1.100 5.700L10 14.700l-5.100 2.800 1.100-5.700-4.200-4 5.700-.7z';
+const salvatoQui = () => meta && vivi(['casa', 'lavoro', 'preferito']).find((v) => dist([v.o, v.a], meta.p) < 40);
+function stella() {
+  const gia = salvatoQui(), b = el('button', { type: 'button', ariaLabel: gia ? 'Togli dai preferiti' : 'Salva nei preferiti', innerHTML: `<svg viewBox="0 0 20 20"><path d="${STELLA}" ${gia ? 'fill="currentColor"' : ''}/></svg>` });
+  b.onclick = () => { if (gia) { togli(gia); foglio(); avviso('Tolto dai preferiti'); return; } const l = meta, nome = el('input', { type: 'text', value: l.nome, ariaLabel: 'Nome', maxLength: 60 }), fatto = (t) => { salva({ n: nome.value.trim() || l.nome, d: l.dove ?? '', a: l.p[1], o: l.p[0], t, m: Date.now() }); D.close(); foglio(); avviso('Salvato'); }; finestra('Salva questo posto', nome, el('div', { className: 'griglia' }, ...[['preferito', 'Preferito'], ['casa', 'Casa'], ['lavoro', 'Lavoro']].map(([t, x]) => { const q = el('button', { type: 'button', textContent: x, onclick: () => fatto(t) }); q.style.minHeight = '56px'; return q; }))); };
+  return b;
+}
+const panorama = (p) => `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${p[1].toFixed(6)},${p[0].toFixed(6)}`;
 function foglio(msg) {
   const f = $('#itinerari'), o = S.opz, cambia = (k, v) => { o[k] = v; scrivi('opz', o); if (k === 'modo') cambiaStile(); vaiA(meta); };
   const tre = el('div', { className: 'tre' }, ...Object.entries({ auto: 'Auto', moto: 'Moto', piedi: 'A piedi' }).map(([k, t]) => { const b = el('button', { type: 'button', textContent: t, onclick: () => cambia('modo', k) }); b.ariaPressed = o.modo === k; return b; }));
@@ -104,17 +152,17 @@ function foglio(msg) {
   const g = el('div', { className: 'gettoni' }, ...(o.modo === 'piedi' ? [] : [gt('Evita caselli', o.caselli, () => cambia('caselli', !o.caselli)), gt('Evita autostrade', o.autostrade, () => cambia('autostrade', !o.autostrade)), gt('Panoramiche', o.panoramiche, () => cambia('panoramiche', !o.panoramiche))]), gt(['Sterrate: evita', 'Sterrate: consenti', 'Sterrate: preferisci'][o.sterrate], o.sterrate, () => cambia('sterrate', (o.sterrate + 1) % 3)), gt('Evita traghetti', o.traghetti, () => cambia('traghetti', !o.traghetti)));
   const chiudi = el('button', { type: 'button', ariaLabel: 'Chiudi', innerHTML: '<svg viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16"/></svg>', onclick: () => { f.hidden = true; meta = null; percorsi = []; $('#q').value = ''; disegna(); } });
   const righe = percorsi.map((r, i) => { const b = el('button', { type: 'button', className: 'via', onclick: () => scegli(i) }, sigla(r), el('span', {}, el('b', { textContent: r.nome }), el('small', { textContent: [r.via, r.pedaggio ? 'pedaggio' : '', r.ritardo > 60 ? `traffico +${Math.round(r.ritardo / 60)} min` : r.ritardo >= 0 ? 'scorrevole' : '', r.sterrati > 50 ? metri(r.sterrati) + ' sterrati' : ''].filter(Boolean).join(', ') })), el('span', { className: 'd' }, el('b', { textContent: tempo(r.secondi) }), el('small', { textContent: metri(r.metri) }))); b.ariaPressed = i === scelto; return b; });
-  f.replaceChildren(el('div', { className: 'testa' }, el('h2', { textContent: meta.nome }), chiudi), tre, g, ...(msg ? [el('p', { className: 'nota', textContent: msg })] : righe), ...(msg?.startsWith('Calcolo') ? [] : [el('button', { type: 'button', className: 'link', textContent: 'Scegli la partenza sulla mappa', onclick: () => { sceltaPartenza = true; mappa.getCanvas().style.cursor = 'crosshair'; f.hidden = true; avviso('Tocca la mappa nel punto di partenza'); } })]), ...(percorsi.length ? [el('div', { className: 'riga' }, el('button', { type: 'button', className: 'grande', textContent: 'Parti', onclick: () => parti(false) }), el('button', { type: 'button', className: 'grande', textContent: 'Prova', onclick: () => parti(true) }))] : []), ...(percorsi.length && fonte !== 'traffico' ? [el('p', { className: 'nota', textContent: 'Tempi senza traffico: per averlo in tempo reale aggiungi la chiave nelle impostazioni.' })] : [])); f.hidden = false;
+  f.replaceChildren(el('div', { className: 'testa' }, el('h2', { textContent: meta.nome }), stella(), chiudi), tre, g, ...(msg ? [el('p', { className: 'nota', textContent: msg })] : righe), ...(msg?.startsWith('Calcolo') ? [] : [el('button', { type: 'button', className: 'link', textContent: 'Scegli la partenza sulla mappa', onclick: () => { sceltaPartenza = true; mappa.getCanvas().style.cursor = 'crosshair'; f.hidden = true; avviso('Tocca la mappa nel punto di partenza'); } }), el('a', { className: 'link', href: panorama(meta.p), target: '_blank', rel: 'noopener', textContent: 'Guarda la foto della strada all’arrivo' })]), ...(percorsi.length ? [el('div', { className: 'riga' }, el('button', { type: 'button', className: 'grande', textContent: 'Parti', onclick: () => parti(false) }), el('button', { type: 'button', className: 'grande', textContent: 'Prova', onclick: () => parti(true) }))] : []), ...(percorsi.length && fonte !== 'traffico' ? [el('p', { className: 'nota', textContent: 'Tempi senza traffico: per averlo in tempo reale aggiungi la chiave nelle impostazioni.' })] : [])); f.hidden = false;
 }
 
 // --- navigazione ---
 let blocco = null, ricalcolo = false;
 async function parti(finta) {
-  const r = percorsi[scelto]; guida = new Guida(r, S.opz.modo); S.segui = true; prima = null; zg = 17; $('#itinerari').hidden = true; $('#guida').hidden = false; document.body.classList.add('in-guida'); disegna();
+  const r = percorsi[scelto]; guida = new Guida(r, S.opz.modo); S.segui = true; prima = null; zg = S.vista === 'strada' ? 19.5 : 17; $('#itinerari').hidden = true; $('#guida').hidden = false; document.body.classList.add('in-guida'); disegna();
   try { blocco = await navigator.wakeLock?.request('screen'); } catch { /* non supportato */ }
   if (finta) { let at = 0; demo = setInterval(() => { const lim = S.opz.modo === 'piedi' ? 1.4 : Math.min(33, (r.limit[guida.seg] || 50) / 3.6); at = Math.min(r.metri, at + lim); const q = puntoA(r, at); S.vel = lim; segui(q.p, q.dir, lim, 5); }, 1000); } else { gps(); if (S.qui) segui(S.qui, S.rotta, S.vel, 10); }
 }
-function fine() { clearInterval(demo); demo = null; guida = null; meta = null; percorsi = []; blocco?.release?.(); blocco = null; $('#guida').hidden = true; $('#q').value = ''; document.body.classList.remove('in-guida'); disegna(); mappa.easeTo({ pitch: S.tre ? 50 : 0, padding: { top: 0, bottom: 0, left: 0, right: 0 } }); window.speechSynthesis?.cancel(); }
+function fine() { clearInterval(demo); demo = null; guida = null; meta = null; percorsi = []; blocco?.release?.(); blocco = null; $('#guida').hidden = true; $('#q').value = ''; document.body.classList.remove('in-guida'); disegna(); mappa.easeTo({ pitch: inclina(), zoom: vicino(), padding: { top: 0, bottom: 0, left: 0, right: 0 } }); window.speechSynthesis?.cancel(); }
 async function segui(p, rotta, v, acc) {
   const s = guida.passo(p, rotta, v, acc); muovi(s.p, s.dir);
   if (s.di) parla(s.di);
@@ -129,11 +177,20 @@ async function segui(p, rotta, v, acc) {
 $('#b-fine').onclick = fine; $('#b-voce').onclick = (e) => { S.voce = !S.voce; scrivi('voce', S.voce); e.currentTarget.ariaPressed = S.voce; }; $('#b-voce').ariaPressed = S.voce;
 
 // --- pulsanti laterali ---
-$('#b-3d').onclick = (e) => { S.tre = !S.tre; e.currentTarget.textContent = S.tre ? '3D' : '2D'; if (!guida) mappa.easeTo({ pitch: S.tre ? 58 : 0 }); };
-$('#b-qui').onclick = () => { S.segui = true; S.manuale = false; gps(); if (S.qui) mappa.easeTo({ center: S.qui, zoom: Math.max(16, mappa.getZoom()), pitch: S.tre ? 58 : 0 }); };
+const scritta = () => { $('#b-3d').textContent = piano() ? '2D' : '3D'; }; scritta();
+const scheda = (t, n, on, fai) => { const b = el('button', { type: 'button', className: 'scheda', onclick: fai }, el('b', { textContent: t }), el('small', { textContent: n })); b.ariaPressed = on; return b; };
+$('#b-3d').onclick = () => finestra('Da dove guardi', el('div', { className: 'due' }, ...Object.entries(VISTE).map(([k, [t, n]]) => scheda(t, n, S.vista === k, () => { S.vista = k; scrivi('vista', k); scritta(); D.close(); if (!guida) mappa.easeTo({ pitch: inclina(), ...(S.qui && S.segui ? { center: S.qui, zoom: vicino() } : {}), ...(k === 'nord' ? { bearing: 0 } : {}) }); }))), el('a', { className: 'link', href: panorama(S.qui ?? mappa.getCenter().toArray()), target: '_blank', rel: 'noopener', textContent: 'Foto reale della strada in cui ti trovi' }));
+$('#b-qui').onclick = () => { S.segui = true; S.manuale = false; gps(); if (S.qui) mappa.easeTo({ center: S.qui, zoom: Math.max(vicino(), mappa.getZoom()), pitch: inclina() }); };
 const D = $('#finestra'); D.addEventListener('click', (e) => { if (e.target === D) D.close(); });
 function finestra(titolo, ...c) { D.replaceChildren(el('div', { className: 'testa' }, el('h2', { textContent: titolo }), el('button', { type: 'button', ariaLabel: 'Chiudi', innerHTML: '<svg viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16"/></svg>', onclick: () => D.close() })), ...c); if (!D.open) D.showModal(); }
-$('#b-stile').onclick = () => finestra('Aspetto della mappa', el('div', { className: 'griglia' }, ...Object.entries(STILI).map(([k, t]) => { const b = el('button', { type: 'button', textContent: t, onclick: () => { S.stile = k; scrivi('stile', k); cambiaStile(); D.close(); } }); b.style.minHeight = '60px'; b.ariaPressed = S.stile === k; return b; })), el('p', { className: 'nota', textContent: 'Automatico usa Cartello di giorno e Notte quando fa buio.' }));
+$('#b-stile').onclick = function aspetto() {
+  const N = { tramonto: 'Al tramonto', sempre: 'Sempre', mai: 'Mai', orario: 'A orario' }, cambia = () => { scrivi('stile', S.stile); scrivi('notte', S.notte); if (stileOra() !== mostrato) cambiaStile(); aspetto(); };
+  const ora = (k, t) => { const i = el('input', { type: 'time', value: S.notte[k], ariaLabel: t, onchange: () => { if (i.value) { S.notte[k] = i.value; cambia(); } } }); return el('label', { className: 'ora' }, t, i); }, [alba, tramonto] = sole(S.qui ?? [12.5, 42.3]), h = (d) => d.toLocaleTimeString('it-IT', { hour: 'numeric', minute: '2-digit' });
+  finestra('Aspetto della mappa', el('div', { className: 'due' }, ...Object.entries(SFONDI).map(([k, [t, n]]) => scheda(t, n, S.stile === k, () => { S.stile = k; cambia(); }))),
+    el('h3', { textContent: 'Modalità notturna' }), el('div', { className: 'tre' }, ...Object.entries(N).map(([k, t]) => { const b = el('button', { type: 'button', textContent: t, onclick: () => { S.notte.modo = k; cambia(); } }); b.ariaPressed = S.notte.modo === k; return b; })),
+    ...(S.notte.modo === 'orario' ? [el('div', { className: 'ore' }, ora('da', 'Dalle'), ora('a', 'Alle'))] : S.notte.modo === 'tramonto' ? [el('p', { className: 'nota', textContent: `Oggi si scurisce alle ${h(tramonto)} e torna chiara alle ${h(alba)}.` })] : []),
+    el('h3', { textContent: 'Mostra sulla mappa' }), ...['benzinai', 'pizzerie', 'commerciali'].map((k) => { const i = el('input', { type: 'checkbox', checked: S.mostra[k], onchange: () => { S.mostra[k] = i.checked; scrivi('mostra', S.mostra); accendi(k); } }); return el('label', { className: 'spunta' }, i, UTILI[k][0]); }));
+};
 let vetrina = null;
 async function anteprime(celle) { // un solo disegnatore per tutte le miniature
   vetrina ??= (() => { const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); r.setSize(300, 200); r.toneMapping = THREE.ACESFilmicToneMapping; const s = new THREE.Scene(); s.environment = ambiente(r); const l = new THREE.DirectionalLight('#fff', 1.8); l.position.set(3, 6, 4); s.add(l); return { r, s, c: new THREE.PerspectiveCamera(24, 1.5, .1, 60), l: new GLTFLoader(), m: {} }; })();
@@ -141,17 +198,21 @@ async function anteprime(celle) { // un solo disegnatore per tutte le miniature
 }
 $('#b-garage').onclick = function garage() {
   const att = usato(), celle = [], lista = { ...AUTO, moto: 'Moto', piedi: 'A piedi' };
-  const g = el('div', { className: 'griglia' }, ...Object.entries(lista).map(([k, t]) => { const cv = el('canvas', { width: 300, height: 200 }); celle.push([k, cv]); const b = el('button', { type: 'button', onclick: () => { if (k in AUTO) { S.auto = k; S.opz.modo = 'auto'; scrivi('auto', k); } else S.opz.modo = k; scrivi('opz', S.opz); mezzo.carica(usato(), tinta()); garage(); } }, cv, t); b.ariaPressed = att === k; return b; }));
+  const g = el('div', { className: 'griglia' }, ...Object.entries(lista).map(([k, t]) => { const cv = el('canvas', { width: 300, height: 200 }); celle.push([k, cv]); const b = el('button', { type: 'button', onclick: () => { if (k in AUTO) { S.auto = k; S.opz.modo = 'auto'; scrivi('auto', k); } else S.opz.modo = k; scrivi('opz', S.opz); mezzo.carica(usato(), tinta()); garage(); } }, cv, S.nomi[k] || t); b.ariaPressed = att === k; return b; }));
   const dai = (c) => { S.colore[att] = c; scrivi('colore', S.colore); mezzo.carica(att, c); };
   const libero = el('input', { type: 'color', value: tinta(), ariaLabel: 'Colore libero', oninput: (e) => dai(e.target.value), onchange: garage });
-  finestra('Garage', el('div', { className: 'colori' }, ...COLORI.map((c) => { const b = el('button', { type: 'button', ariaLabel: 'Colore ' + c, onclick: () => { dai(c); garage(); } }); b.style.background = c; b.ariaPressed = tinta() === c; return b; }), libero), g); anteprime(celle);
+  const nome = el('input', { type: 'text', value: S.nomi[att] || lista[att], ariaLabel: 'Nome del veicolo', maxLength: 30, onchange: () => { S.nomi[att] = nome.value.trim(); scrivi('nomi', S.nomi); garage(); } });
+  finestra('Garage', nome, el('div', { className: 'colori' }, ...COLORI.map((c) => { const b = el('button', { type: 'button', ariaLabel: 'Colore ' + c, onclick: () => { dai(c); garage(); } }); b.style.background = c; b.ariaPressed = tinta() === c; return b; }), libero), g); anteprime(celle);
 };
 $('#b-altro').onclick = () => {
   const k = el('input', { type: 'text', id: 'k', value: S.chiave, placeholder: 'Incolla qui la chiave', autocomplete: 'off' }), f = el('input', { type: 'file', id: 'f', accept: '.pmtiles' });
   k.onchange = () => { S.chiave = k.value.trim(); scrivi('chiave', S.chiave); cambiaStile(); avviso(S.chiave ? 'Traffico attivato' : 'Traffico disattivato'); };
   f.onchange = async () => { const x = f.files[0]; if (!x) return; try { const p = new pmtiles.PMTiles(new pmtiles.FileSource(x)), h = await p.getHeader(); archivio.add(p); offline = p.source.getKey(); await cambiaStile(); mappa.fitBounds([[h.minLon, h.minLat], [h.maxLon, h.maxLat]]); avviso('Mappa offline caricata'); D.close(); } catch { avviso('Questo file non è una mappa valida.'); } };
-  finestra('Impostazioni', el('h3', { textContent: 'Traffico in tempo reale' }), el('label', { htmlFor: 'k', className: 'nota', innerHTML: 'Chiave personale gratuita di <a href="https://developer.tomtom.com" target="_blank" rel="noopener">developer.tomtom.com</a>. Attiva traffico, tempi reali e foto satellitari nitide. Resta solo in questo browser.' }), k, el('h3', { textContent: 'Mappa offline' }), el('label', { htmlFor: 'f', className: 'nota', textContent: 'Scegli un file .pmtiles salvato sul dispositivo: la mappa funzionerà senza internet. Per calcolare i percorsi serve comunque la rete.' }), f);
+  conto.prepara().catch(() => {});
+  const chi = conto.dentro() ? [el('p', { className: 'nota', textContent: 'Accesso eseguito come ' + (S.conto || 'utente Google') + '. Preferiti e destinazioni sono salvati nel tuo Google Drive, in uno spazio che vede solo questa app.' }), el('div', { className: 'riga' }, el('button', { type: 'button', className: 'grande', textContent: 'Sincronizza ora', onclick: () => sincronizza() }), el('button', { type: 'button', className: 'grande', textContent: 'Esci', onclick: () => { conto.esci(); S.conto = ''; scrivi('conto', ''); D.close(); avviso('Uscito dall’account Google'); } }))]
+    : [el('p', { className: 'nota', textContent: conto.possibile() ? 'Facoltativo: ritrovi preferiti e destinazioni sul telefono e sugli altri dispositivi.' : 'Funziona quando apri il navigatore da lenotedelfaro.it.' }), ...(conto.possibile() ? [el('button', { type: 'button', className: 'grande google', textContent: S.conto ? 'Riconnetti ' + S.conto : 'Accedi con Google', onclick: async () => { try { S.conto = await conto.entra(S.conto); scrivi('conto', S.conto); D.close(); await sincronizza(); } catch (e) { avviso(e.message); } } })] : [])];
+  finestra('Impostazioni', el('h3', { textContent: 'Account Google' }), ...chi, el('h3', { textContent: 'Traffico in tempo reale' }), el('label', { htmlFor: 'k', className: 'nota', innerHTML: 'Chiave personale gratuita di <a href="https://developer.tomtom.com" target="_blank" rel="noopener">developer.tomtom.com</a>. Attiva traffico, tempi reali e foto satellitari nitide. Resta solo in questo browser.' }), k, el('h3', { textContent: 'Mappa offline' }), el('label', { htmlFor: 'f', className: 'nota', textContent: 'Scegli un file .pmtiles salvato sul dispositivo: la mappa funzionerà senza internet. Per calcolare i percorsi serve comunque la rete.' }), f);
 };
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
-navigator.permissions?.query({ name: 'geolocation' }).then((p) => { if (p.state === 'granted') gps(); }).catch(() => {});
-window.NAV = { S, posizione, vaiA, parti, fine, calcolati: (rs) => { percorsi = rs; fonte = 'online'; scelto = 0; disegna(); inquadra(); foglio(); }, cambiaStile };
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+if (window.top === window && !window.PROVA) gps(); // un navigatore serve subito sapere dove sei
+window.NAV = { S, luoghi, salva, notteOra, stileOra, occhio, posizione, vaiA, parti, fine, calcolati: (rs) => { percorsi = rs; fonte = 'online'; scelto = 0; disegna(); inquadra(); foglio(); }, cambiaStile };

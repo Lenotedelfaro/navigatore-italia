@@ -115,3 +115,34 @@ export async function cerca(t, vicino, segnale) {
   const x = await fetch('https://nominatim.openstreetmap.org/search?' + new URLSearchParams({ q: t, format: 'jsonv2', countrycodes: 'it', limit: '8', 'accept-language': 'it' }), { signal: segnale });
   return unici((await x.json()).map((e) => { const [a, ...b] = e.display_name.split(', '); return { nome: a, dove: b.slice(0, 3).join(', '), p: [+e.lon, +e.lat] }; }));
 }
+
+// --- sole: alba e tramonto per il giorno e il luogo dati ---
+export function sole(p, quando = new Date()) {
+  const rad = Math.PI / 180, sin = (g) => Math.sin(g * rad), g = new Date(quando); g.setHours(12, 0, 0, 0);
+  const n = Math.round(g / 864e5 + 2440587.5 - 2451545), js = n - p[0] / 360, M = (357.5291 + .98560028 * js) % 360, C = 1.9148 * sin(M) + .02 * sin(2 * M) + .0003 * sin(3 * M), L = (M + C + 282.9372) % 360, jt = 2451545 + js + .0053 * sin(M) - .0069 * sin(2 * L), d = Math.asin(sin(L) * sin(23.44));
+  const w = Math.acos(Math.max(-1, Math.min(1, (sin(-.833) - sin(p[1]) * Math.sin(d)) / (Math.cos(p[1] * rad) * Math.cos(d))))) / rad / 360, data = (j) => new Date((j - 2440587.5) * 864e5);
+  return [data(jt - w), data(jt + w)];
+}
+
+// --- luoghi salvati: preferiti e destinazioni recenti, uniti fra più dispositivi ---
+// voce: { n: nome, d: dove, a: latitudine, o: longitudine, t: casa|lavoro|preferito|recente, m: momento, x: eliminata }
+export const chiaveVoce = (v) => v.t === 'casa' || v.t === 'lavoro' ? v.t : v.t + ':' + v.a.toFixed(4) + ',' + v.o.toFixed(4);
+export function unisci(...liste) {
+  const m = new Map(), vecchio = Date.now() - 90 * 864e5;
+  for (const v of liste.flat()) { if (!v || !Number.isFinite(v.a) || !Number.isFinite(v.o)) continue; const k = chiaveVoce(v), p = m.get(k); if (!p || v.m > p.m) m.set(k, v); }
+  const tutte = [...m.values()].filter((v) => !v.x || v.m > vecchio).sort((a, b) => b.m - a.m); let r = 0;
+  return tutte.filter((v) => v.t !== 'recente' || v.x || ++r <= 40);
+}
+
+// --- luoghi utili intorno a un punto (OpenStreetMap) ---
+export const UTILI = { benzinai: ['Benzinai', '["amenity"="fuel"]', 'Distributore', 6000], pizzerie: ['Pizzerie', '["amenity"~"restaurant|fast_food"]["cuisine"~"pizza"]', 'Pizzeria', 3000], commerciali: ['Centri commerciali', '["shop"~"^(mall|department_store)$"]', 'Centro commerciale', 20000], parcheggi: ['Parcheggi', '["amenity"="parking"]["access"!~"private|customers"]', 'Parcheggio', 1500], ricarica: ['Colonnine', '["amenity"="charging_station"]', 'Colonnina di ricarica', 6000] };
+export async function vicini(tipo, p) {
+  const [, f, generico, r0] = UTILI[tipo];
+  for (const r of [r0, r0 * 4]) {
+    const q = `[out:json][timeout:12];nwr${f}(around:${r},${p[1].toFixed(5)},${p[0].toFixed(5)});out center 120;`; let j = null;
+    for (const s of ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter']) try { const x = await fetch(s, { method: 'POST', body: new URLSearchParams({ data: q }), signal: AbortSignal.timeout(13000) }); if (x.ok) { j = await x.json(); break; } } catch { /* si prova l'altro server */ }
+    if (!j) throw new Error('Il servizio dei luoghi non risponde. Riprova fra poco.');
+    const l = j.elements.map((e) => { const t = e.tags ?? {}, c = e.center ?? e; return { nome: t.name ?? t.brand ?? t.operator ?? generico, dove: [[t['addr:street'], t['addr:housenumber']].filter(Boolean).join(' '), t['addr:city']].filter(Boolean).join(', '), p: [c.lon, c.lat], km: dist(p, [c.lon, c.lat]) }; }).sort((a, b) => a.km - b.km);
+    if (l.length || r > r0) return l.slice(0, 15);
+  }
+}

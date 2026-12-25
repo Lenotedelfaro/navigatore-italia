@@ -74,11 +74,36 @@ class Ricerca : Planner.Ztl {
         return out
     }
 
-    @Synchronized fun vicini(tipo: String, lat: Double, lon: Double): List<Luogo> {
-        val out = ArrayList<Luogo>(); val r = 0.25
+    /** Luoghi utili intorno a un punto, dal telefono. */
+    @Synchronized fun vicini(u: Utile, lat: Double, lon: Double): List<Luogo> {
+        val out = ArrayList<Luogo>(); val r = u.raggio * 4 / 111_000.0; val ro = r / Math.cos(Math.toRadians(lat))
         for (d in db) try {
-            d.rawQuery("SELECT nome,dove,lat,lon FROM luoghi WHERE tipo=? AND lat BETWEEN ? AND ? AND lon BETWEEN ? AND ?", arrayOf(tipo, "${lat - r}", "${lat + r}", "${lon - r}", "${lon + r}")).use { c -> while (c.moveToNext()) out += Luogo(c.getString(0), c.getString(1) ?: "", c.getDouble(2), c.getDouble(3), tipo) }
+            d.rawQuery("SELECT nome,dove,lat,lon FROM luoghi WHERE (${u.sql}) AND lat BETWEEN ? AND ? AND lon BETWEEN ? AND ?", arrayOf("${lat - r}", "${lat + r}", "${lon - ro}", "${lon + ro}")).use { c -> while (c.moveToNext()) out += Luogo(c.getString(0), c.getString(1) ?: "", c.getDouble(2), c.getDouble(3)) }
         } catch (x: Exception) { /* indice assente */ }
-        return out.sortedBy { Geo.dist(lat, lon, it.lat, it.lon) }.take(12)
+        return out.sortedBy { Geo.dist(lat, lon, it.lat, it.lon) }.distinctBy { it.nome + "%.4f%.4f".format(it.lat, it.lon) }.take(15)
+    }
+
+    /** Gli stessi luoghi, presi da OpenStreetMap in rete. */
+    fun viciniOnline(u: Utile, lat: Double, lon: Double): List<Luogo> {
+        for (r in listOf(u.raggio, u.raggio * 4)) {
+            val q = "data=" + URLEncoder.encode(java.lang.String.format(java.util.Locale.ROOT, "[out:json][timeout:12];nwr%s(around:%d,%.5f,%.5f);out center 120;", u.filtro, r, lat, lon), "UTF-8")
+            var j: JSONObject? = null
+            for (s in listOf("https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter")) try { j = JSONObject(Http.get("$s?$q", 13000)); break } catch (e: Exception) { /* si prova l'altro server */ }
+            val a = j?.getJSONArray("elements") ?: throw java.io.IOException("Il servizio dei luoghi non risponde. Riprova fra poco.")
+            val l = List(a.length()) { i -> val e = a.getJSONObject(i); val t = e.optJSONObject("tags") ?: JSONObject(); val p = e.optJSONObject("center") ?: e
+                Luogo(t.optString("name").ifEmpty { t.optString("brand").ifEmpty { t.optString("operator").ifEmpty { u.generico } } }, listOf((t.optString("addr:street") + " " + t.optString("addr:housenumber")).trim(), t.optString("addr:city")).filter { it.isNotEmpty() }.joinToString(", "), p.getDouble("lat"), p.getDouble("lon")) }.sortedBy { Geo.dist(lat, lon, it.lat, it.lon) }
+            if (l.isNotEmpty() || r > u.raggio) return l.take(15)
+        }
+        return emptyList()
     }
 }
+
+/** Categorie di luoghi utili: come si trovano nell'indice salvato e in rete. */
+class Utile(val id: String, val nome: String, val generico: String, val raggio: Int, val sql: String, val filtro: String)
+val UTILI = listOf(
+    Utile("benzinai", "Benzinai", "Distributore", 6000, "tipo='carburante'", "[\"amenity\"=\"fuel\"]"),
+    Utile("pizzerie", "Pizzerie", "Pizzeria", 3000, "tipo='pizzeria' OR (tipo='ristorante' AND nome LIKE '%pizz%')", "[\"amenity\"~\"restaurant|fast_food\"][\"cuisine\"~\"pizza\"]"),
+    Utile("commerciali", "Centri commerciali", "Centro commerciale", 20000, "tipo='commerciale' OR (tipo='supermercato' AND peso=26)", "[\"shop\"~\"^(mall|department_store)\$\"]"),
+    Utile("parcheggi", "Parcheggi", "Parcheggio", 1500, "tipo='parcheggio'", "[\"amenity\"=\"parking\"][\"access\"!~\"private|customers\"]"),
+    Utile("ricarica", "Colonnine", "Colonnina di ricarica", 6000, "tipo='ricarica'", "[\"amenity\"=\"charging_station\"]"),
+)

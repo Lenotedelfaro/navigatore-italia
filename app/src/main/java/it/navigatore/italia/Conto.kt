@@ -1,0 +1,61 @@
+package it.navigatore.italia
+
+import android.app.Activity
+import android.app.PendingIntent
+import android.content.Context
+import android.content.Intent
+import com.google.android.gms.auth.api.identity.AuthorizationRequest
+import com.google.android.gms.auth.api.identity.AuthorizationResult
+import com.google.android.gms.auth.api.identity.Identity
+import com.google.android.gms.common.api.ApiException
+import com.google.android.gms.common.api.Scope
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.IOException
+import java.net.HttpURLConnection
+import java.net.URL
+import java.net.URLEncoder
+
+/** Accesso facoltativo con Google: i luoghi salvati stanno nello spazio privato dell'app su Google Drive. */
+class Conto(private val c: Context) {
+    private val dati = "https://www.googleapis.com/auth/drive.appdata"
+    private var gettone = ""; private var preso = 0L
+
+    /** Chiede il permesso; se Google deve mostrare una schermata la passa a [mostra]. */
+    fun entra(a: Activity, mostra: (PendingIntent) -> Unit, fatto: (String?) -> Unit) {
+        val r = AuthorizationRequest.builder().setRequestedScopes(listOf(Scope("openid"), Scope("email"), Scope(dati))).build()
+        Identity.getAuthorizationClient(a).authorize(r).addOnSuccessListener { x -> val p = x.pendingIntent; if (x.hasResolution() && p != null) mostra(p) else fatto(usa(x)) }.addOnFailureListener { fatto(errore(it)) }
+    }
+    fun risposta(i: Intent?): String? = try { usa(Identity.getAuthorizationClient(c).getAuthorizationResultFromIntent(i)) } catch (e: ApiException) { errore(e) }
+    /** Rinnova il permesso senza disturbare; se serve la persona, rinuncia. */
+    fun silenzioso(a: Activity, fatto: () -> Unit) = entra(a, {}, { if (it == null) fatto() })
+
+    private fun usa(x: AuthorizationResult): String? { val t = x.accessToken; if (t.isNullOrEmpty() || dati !in x.grantedScopes) return "Per salvare i preferiti serve il permesso richiesto da Google."; gettone = t; preso = System.currentTimeMillis(); return null }
+    private fun errore(e: Exception): String = when ((e as? ApiException)?.statusCode) { 16, 12501 -> "Accesso annullato."; 7 -> "Per accedere serve internet."; 10 -> "Google non riconosce questa versione dell'app: installa quella firmata, da lenotedelfaro.it."; else -> "Accesso Google non riuscito." + ((e as? ApiException)?.let { " (${it.statusCode})" } ?: " Servono i Google Play Services.") }
+    fun esci() { gettone = "" }
+    val attivo get() = gettone.isNotEmpty() && System.currentTimeMillis() - preso < 50 * 60_000L
+
+    private fun chiama(u: String, metodo: String = "GET", tipo: String = "", corpo: String? = null): String {
+        val h = URL(u).openConnection() as HttpURLConnection
+        try {
+            h.connectTimeout = 8000; h.readTimeout = 15000; h.setRequestProperty("Authorization", "Bearer $gettone")
+            // la libreria di Java non conosce PATCH: Google accetta questo equivalente
+            if (metodo == "PATCH") { h.requestMethod = "POST"; h.setRequestProperty("X-HTTP-Method-Override", "PATCH") } else h.requestMethod = metodo
+            if (corpo != null) { h.doOutput = true; h.setRequestProperty("Content-Type", tipo); h.outputStream.use { it.write(corpo.toByteArray()) } }
+            if (h.responseCode >= 400) throw IOException("Google ha risposto con un errore (${h.responseCode}).")
+            return h.inputStream.bufferedReader().use { it.readText() }
+        } finally { h.disconnect() }
+    }
+    fun email(): String = try { JSONObject(chiama("https://www.googleapis.com/oauth2/v3/userinfo")).optString("email") } catch (e: Exception) { "" }
+
+    /** Unisce i luoghi del telefono con quelli già salvati e restituisce l'elenco completo. */
+    fun sincronizza(locali: List<Voce>): List<Voce> {
+        val f = JSONObject(chiama("https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&fields=files(id)&q=" + URLEncoder.encode("name='navigatore.json'", "UTF-8"))).optJSONArray("files") ?: JSONArray()
+        val id = f.optJSONObject(0)?.optString("id") ?: ""
+        val lontani = if (id.isEmpty()) emptyList() else Voce.elenco(try { JSONObject(chiama("https://www.googleapis.com/drive/v3/files/$id?alt=media")).optJSONArray("luoghi") } catch (e: org.json.JSONException) { null })
+        val tutti = Voce.unisci(locali + lontani); val corpo = JSONObject().put("versione", 1).put("luoghi", Voce.scrivi(tutti)).toString()
+        if (id.isNotEmpty()) chiama("https://www.googleapis.com/upload/drive/v3/files/$id?uploadType=media", "PATCH", "application/json", corpo)
+        else chiama("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart", "POST", "multipart/related; boundary=NAV", "--NAV\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{\"name\":\"navigatore.json\",\"parents\":[\"appDataFolder\"]}\r\n--NAV\r\nContent-Type: application/json\r\n\r\n$corpo\r\n--NAV--")
+        return tutti
+    }
+}

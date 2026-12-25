@@ -45,9 +45,18 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
             x.moveCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng(42.3, 12.5)).zoom(4.8).build()))
             x.addOnCameraMoveStartedListener { r -> if (r == MapLibreMap.OnCameraMoveStartedListener.REASON_API_GESTURE) m.segue = false }
             x.addOnMapLongClickListener { p -> m.vaiA(Luogo("Punto sulla mappa", "", p.latitude, p.longitude)); true }
-            x.addOnMapClickListener { p -> m.toccaMappa(p.latitude, p.longitude); true }
+            x.addOnMapClickListener { p -> if (m.guida != null || !toccaLuogo(x, p)) m.toccaMappa(p.latitude, p.longitude); true }
             aggiornaStile()
         }
+    }
+
+    /** Tocco su un benzinaio, una pizzeria o un centro commerciale: diventa la destinazione. */
+    private fun toccaLuogo(x: MapLibreMap, p: LatLng): Boolean {
+        val ids = stile?.layers?.map { it.id }?.filter { it.startsWith("utile-") } ?: return false; if (ids.isEmpty()) return false
+        val c = x.projection.toScreenLocation(p); val r = 18 * resources.displayMetrics.density
+        val f = x.queryRenderedFeatures(android.graphics.RectF(c.x - r, c.y - r, c.x + r, c.y + r), *ids.toTypedArray()).firstOrNull { it.geometry() is org.maplibre.geojson.Point } ?: return false
+        val g = f.geometry() as org.maplibre.geojson.Point; fun t(k: String) = if (f.hasNonNullValueForProperty(k)) f.getStringProperty(k) else ""
+        m.vaiA(Luogo(t("name:it").ifEmpty { t("name").ifEmpty { "Distributore" } }, "", g.latitude(), g.longitude())); return true
     }
 
     /** Ricarica lo stile se è cambiato qualcosa. */
@@ -57,7 +66,7 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         if (json == caricato) return
         caricato = json; stile = null
         x.setStyle(Style.Builder().fromJson(json)) { s -> stile = s; m.mappaPronta = true; dati() }
-        veicolo.notte(Stile.effettivo(m.memoria.stile) == "notte")
+        veicolo.notte(m.notte)
     }
 
     /** Percorso, alternative e segnalini. */
@@ -75,7 +84,7 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
 
     fun veicoloScelto() {
         val v = m.veicolo; val mio = m.modelloMio()
-        veicolo.carica(if (v === MIO) "mio${mio.lastModified()}" else v.id, { if (v === MIO) mio.readBytes() else context.assets.open("modelli/${v.id}.glb").readBytes() }, v.lungo, if (v === MIO) m.memoria.giro else 0)
+        veicolo.carica(if (v === MIO) "mio${mio.lastModified()}" else v.id + m.aggiornamenti.contenuti, { if (v === MIO) mio.readBytes() else Risorse.byte(context, "modelli/${v.id}.glb") }, v.lungo, if (v === MIO) m.memoria.giro else 0)
         veicolo.colora(m.memoria.colore(v.id))
     }
 
@@ -88,7 +97,7 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         x.animateCamera(CameraUpdateFactory.newLatLngBounds(b.build(), 0.0, 0.0, if (largo) (440 * d).toInt() else (44 * d).toInt(), (100 * d).toInt(), (84 * d).toInt(), if (largo) (40 * d).toInt() else (height * 0.56).toInt()), 900)
     }
 
-    fun centra(lat: Double, lon: Double, z: Double = 16.2, inclina: Double = if (m.tre) 55.0 else 0.0) {
+    fun centra(lat: Double, lon: Double, z: Double = when (m.memoria.vista) { "strada" -> 18.6; "alto" -> 17.8; else -> 16.2 }, inclina: Double = if (m.tre) 58.0 else 0.0) {
         map?.animateCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng(lat, lon)).zoom(z).tilt(inclina).padding(0.0, 0.0, 0.0, 0.0).build()), 1100)
     }
 
@@ -109,17 +118,19 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
             pDir = (pDir + Geo.angle(pDir, tDir) * (1 - exp(-dt * 4.0)) + 360) % 360
         }
         if (m.guida != null && m.segue && pronta) {
-            val v = m.velocita * 3.6; val z = when { m.modo == "piedi" -> 18.2; v > 100 -> 15.4; v > 70 -> 16.0; v > 45 -> 16.6; else -> 17.2 }
-            zoom += (z - zoom) * (1 - exp(-dt * 0.7))
-            val alto = height * (if (width < height && Stile.effettivo(m.memoria.stile) == "plastico") 0.12 else 0.32); val lato = if (width > height) width * 0.3 else 0.0
-            x.moveCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng(pLat, pLon)).zoom(zoom).bearing(if (m.tre) pDir else 0.0).tilt(if (m.tre) 60.0 else 0.0).padding(lato, alto, 0.0, 0.0).build()))
+            val v = m.velocita * 3.6; val base = when { m.modo == "piedi" -> 18.2; v > 100 -> 15.4; v > 70 -> 16.0; v > 45 -> 16.6; else -> 17.2 }; val vista = m.memoria.vista
+            // da strada: molto vicino e con l'auto in basso, così l'orizzonte entra nello schermo
+            val z = when (vista) { "strada" -> when { m.modo == "piedi" -> 21.4; v > 80 -> 19.0; v > 45 -> 19.8; else -> 20.6 }; "alto" -> base + 1.1; else -> base }
+            zoom += (z - zoom) * (1 - exp(-dt * if (Math.abs(z - zoom) > 1.5) 2.2 else 0.7))
+            val alto = height * when (vista) { "strada" -> 0.5; "alto" -> 0.28; "nord" -> 0.0; else -> if (width < height && m.memoria.stile == "plastico" && !m.notte) 0.12 else 0.32 }; val lato = if (width > height) width * 0.3 else 0.0
+            x.moveCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng(pLat, pLon)).zoom(zoom).bearing(if (vista == "nord") 0.0 else pDir).tilt(if (m.tre) 60.0 else 0.0).padding(lato, alto, 0.0, 0.0).build()))
         }
         val c = x.cameraPosition; val pad = c.padding
         c.target?.let { q.lat = it.latitude; q.lon = it.longitude }
         q.zoom = c.zoom; q.rotta = c.bearing; q.inclina = c.tilt
         if (pad != null && pad.size == 4) { q.sx = pad[0]; q.su = pad[1]; q.dx = pad[2]; q.giu = pad[3] }
         veicolo.visibile = pronta
-        veicolo.misura = 34.0 + 42.0 * ((q.zoom - 12.5) / 3.5).coerceIn(0.0, 1.0) // più piccolo quando si guarda da lontano
+        veicolo.misura = (when (m.memoria.vista) { "strada" -> 1.4; "alto" -> 1.3; else -> 1.0 }) * (34.0 + 42.0 * ((q.zoom - 12.5) / 3.5).coerceIn(0.0, 1.0)) // più piccolo quando si guarda da lontano
         veicolo.disegna(q, pLat, pLon, pDir, t)
     }
 }
