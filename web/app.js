@@ -16,7 +16,7 @@ function parla(t) { if (!S.voce || !window.speechSynthesis) return; const u = ne
 // --- mappa ---
 const archivio = new pmtiles.Protocol(); maplibregl.addProtocol('pmtiles', archivio.tile);
 let offline = null; // file PMTiles scelto dalla persona
-const base = new URL('assets/', location.href).href;
+const base = window.BASE ?? new URL('assets/', location.href).href;
 function notteOra() { const h = new Date().getHours(), m = new Date().getMonth(), [a, b] = [[7, 17], [7, 18], [6, 18], [6, 20], [5, 20], [5, 21], [5, 21], [6, 20], [6, 19], [7, 18], [7, 17], [7, 17]][m]; return h < a || h >= b; }
 const stileOra = () => S.stile === 'auto' ? (notteOra() ? 'notte' : 'giorno') : S.stile;
 async function stile() {
@@ -53,6 +53,8 @@ function disegna() {
 async function cambiaStile() { mappa.setStyle(await stile(), { diff: false }); mappa.once('style.load', () => { arreda(); mezzo.notte(stileOra() === 'notte'); mezzo.carica(usato(), tinta()); }); }
 mappa.on('load', () => { arreda(); mezzo.notte(stileOra() === 'notte'); mezzo.carica(usato(), tinta()); });
 mappa.on('dragstart', () => { S.segui = false; }); mappa.on('error', (e) => console.warn(e.error?.message));
+let sceltaPartenza = false;
+mappa.on('click', (e) => { if (!sceltaPartenza) return; sceltaPartenza = false; mappa.getCanvas().style.cursor = ''; S.manuale = true; S.qui = e.lngLat.toArray(); muovi(S.qui, 0, 1); if (meta) vaiA(meta); });
 mappa.on('contextmenu', (e) => vaiA({ nome: 'Punto sulla mappa', dove: '', p: e.lngLat.toArray() }));
 mappa.on('click', 'alt', (e) => { const i = percorsi.map((r, k) => [k, k === scelto ? 1e9 : Math.min(...r.pts.map((p) => dist(p, e.lngLat.toArray())))]).sort((a, b) => a[1] - b[1])[0]?.[0]; if (i >= 0) scegli(i); });
 
@@ -67,10 +69,11 @@ let zg = 17.4; const zoomGuida = () => { const v = S.vel * 3.6, z = S.opz.modo =
 function posizione(c) {
   const p = [c.longitude, c.latitude], v = c.speed ?? 0; if (c.heading != null && !Number.isNaN(c.heading) && v > 1) S.rotta = c.heading; S.vel = v; const primo = !S.qui; S.qui = p;
   if (guida) { segui(p, S.rotta, v, c.accuracy ?? 10); return; }
+  if (primo && meta && !percorsi.length) { muovi(p, 0, 1); vaiA(meta); return; }
   muovi(p, S.rotta >= 0 ? S.rotta : 0); if (primo) mappa.easeTo({ center: p, zoom: 16.4, pitch: S.tre ? 58 : 0, duration: 1600 });
 }
 let ascolto = 0;
-function gps() { if (ascolto || !navigator.geolocation) return; ascolto = navigator.geolocation.watchPosition((g) => demo || posizione(g.coords), (e) => { ascolto = 0; avviso(e.code === 1 ? 'Consenti la posizione per usare il navigatore.' : 'Posizione non disponibile.'); }, { enableHighAccuracy: true, maximumAge: 1000 }); }
+function gps() { if (ascolto || !navigator.geolocation) return; ascolto = navigator.geolocation.watchPosition((g) => demo || (S.manuale && !guida) || posizione(g.coords), (e) => { ascolto = 0; avviso(e.code === 1 ? 'Consenti la posizione per usare il navigatore.' : 'Posizione non disponibile.'); }, { enableHighAccuracy: true, maximumAge: 1000 }); }
 
 // --- ricerca ---
 let att = null, rit = 0; const box = $('#esiti');
@@ -82,7 +85,7 @@ document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.cerca'
 // --- itinerari ---
 async function vaiA(l) {
   meta = l; scrivi('recenti', [l, ...leggi('recenti', []).filter((x) => x.nome !== l.nome)].slice(0, 6)); percorsi = []; scelto = 0;
-  if (!S.qui) { gps(); mappa.flyTo({ center: l.p, zoom: 14 }); disegna(); foglio('Serve la tua posizione per calcolare il percorso.'); return; }
+  if (!S.qui) { gps(); mappa.flyTo({ center: l.p, zoom: 13, pitch: 0 }); disegna(); foglio('Attendo la tua posizione. Se il dispositivo non la fornisce, scegli tu la partenza.'); return; }
   foglio('Calcolo il percorso…'); disegna();
   try { const r = await calcola({ ...S.opz, da: S.qui, a: l.p, direzione: S.vel > 2 ? S.rotta : -1 }, S.chiave); if (meta !== l) return; percorsi = r.rs; fonte = r.fonte; scelto = Math.max(0, percorsi.findIndex((x) => x.nome === 'Più veloce')); disegna(); inquadra(); foglio(); }
   catch (e) { console.warn(e); foglio(navigator.onLine ? 'Con queste opzioni non trovo un percorso. Prova a togliere qualche divieto.' : 'Senza internet la versione HTML non può calcolare percorsi: usa l’app Android.'); }
@@ -97,7 +100,7 @@ function foglio(msg) {
   const g = el('div', { className: 'gettoni' }, ...(o.modo === 'piedi' ? [] : [gt('Evita caselli', o.caselli, () => cambia('caselli', !o.caselli)), gt('Evita autostrade', o.autostrade, () => cambia('autostrade', !o.autostrade)), gt('Panoramiche', o.panoramiche, () => cambia('panoramiche', !o.panoramiche))]), gt(['Sterrate: evita', 'Sterrate: consenti', 'Sterrate: preferisci'][o.sterrate], o.sterrate, () => cambia('sterrate', (o.sterrate + 1) % 3)), gt('Evita traghetti', o.traghetti, () => cambia('traghetti', !o.traghetti)));
   const chiudi = el('button', { type: 'button', ariaLabel: 'Chiudi', innerHTML: '<svg viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16"/></svg>', onclick: () => { f.hidden = true; meta = null; percorsi = []; $('#q').value = ''; disegna(); } });
   const righe = percorsi.map((r, i) => { const b = el('button', { type: 'button', className: 'via', onclick: () => scegli(i) }, sigla(r), el('span', {}, el('b', { textContent: r.nome }), el('small', { textContent: [r.via, r.pedaggio ? 'pedaggio' : '', r.ritardo > 60 ? `traffico +${Math.round(r.ritardo / 60)} min` : r.ritardo >= 0 ? 'scorrevole' : '', r.sterrati > 50 ? metri(r.sterrati) + ' sterrati' : ''].filter(Boolean).join(', ') })), el('span', { className: 'd' }, el('b', { textContent: tempo(r.secondi) }), el('small', { textContent: metri(r.metri) }))); b.ariaPressed = i === scelto; return b; });
-  f.replaceChildren(el('div', { className: 'testa' }, el('h2', { textContent: meta.nome }), chiudi), tre, g, ...(msg ? [el('p', { className: 'nota', textContent: msg })] : righe), ...(percorsi.length ? [el('div', { className: 'riga' }, el('button', { type: 'button', className: 'grande', textContent: 'Parti', onclick: () => parti(false) }), el('button', { type: 'button', className: 'grande', textContent: 'Prova', onclick: () => parti(true) }))] : []), ...(percorsi.length && fonte !== 'traffico' ? [el('p', { className: 'nota', textContent: 'Tempi senza traffico: per averlo in tempo reale aggiungi la chiave nelle impostazioni.' })] : [])); f.hidden = false;
+  f.replaceChildren(el('div', { className: 'testa' }, el('h2', { textContent: meta.nome }), chiudi), tre, g, ...(msg ? [el('p', { className: 'nota', textContent: msg })] : righe), ...(msg?.startsWith('Calcolo') ? [] : [el('button', { type: 'button', className: 'link', textContent: 'Scegli la partenza sulla mappa', onclick: () => { sceltaPartenza = true; mappa.getCanvas().style.cursor = 'crosshair'; f.hidden = true; avviso('Tocca la mappa nel punto di partenza'); } })]), ...(percorsi.length ? [el('div', { className: 'riga' }, el('button', { type: 'button', className: 'grande', textContent: 'Parti', onclick: () => parti(false) }), el('button', { type: 'button', className: 'grande', textContent: 'Prova', onclick: () => parti(true) }))] : []), ...(percorsi.length && fonte !== 'traffico' ? [el('p', { className: 'nota', textContent: 'Tempi senza traffico: per averlo in tempo reale aggiungi la chiave nelle impostazioni.' })] : [])); f.hidden = false;
 }
 
 // --- navigazione ---
@@ -123,7 +126,7 @@ $('#b-fine').onclick = fine; $('#b-voce').onclick = (e) => { S.voce = !S.voce; s
 
 // --- pulsanti laterali ---
 $('#b-3d').onclick = (e) => { S.tre = !S.tre; e.currentTarget.textContent = S.tre ? '3D' : '2D'; if (!guida) mappa.easeTo({ pitch: S.tre ? 58 : 0 }); };
-$('#b-qui').onclick = () => { S.segui = true; gps(); if (S.qui) mappa.easeTo({ center: S.qui, zoom: Math.max(16, mappa.getZoom()), pitch: S.tre ? 58 : 0 }); };
+$('#b-qui').onclick = () => { S.segui = true; S.manuale = false; gps(); if (S.qui) mappa.easeTo({ center: S.qui, zoom: Math.max(16, mappa.getZoom()), pitch: S.tre ? 58 : 0 }); };
 const D = $('#finestra'); D.addEventListener('click', (e) => { if (e.target === D) D.close(); });
 function finestra(titolo, ...c) { D.replaceChildren(el('div', { className: 'testa' }, el('h2', { textContent: titolo }), el('button', { type: 'button', ariaLabel: 'Chiudi', innerHTML: '<svg viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16"/></svg>', onclick: () => D.close() })), ...c); if (!D.open) D.showModal(); }
 $('#b-stile').onclick = () => finestra('Aspetto della mappa', el('div', { className: 'griglia' }, ...Object.entries(STILI).map(([k, t]) => { const b = el('button', { type: 'button', textContent: t, onclick: () => { S.stile = k; scrivi('stile', k); cambiaStile(); D.close(); } }); b.style.minHeight = '60px'; b.ariaPressed = S.stile === k; return b; })), el('p', { className: 'nota', textContent: 'Automatico usa Cartello di giorno e Notte quando fa buio.' }));

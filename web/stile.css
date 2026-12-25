@@ -54,3 +54,4 @@ dialog h3{margin:18px 0 6px;font-size:17px}dialog input[type=text]{width:100%;he
 .maplibregl-ctrl-attrib{font-size:11px}.maplibregl-ctrl-bottom-right{z-index:1}
 @media(max-width:600px){.maplibregl-ctrl-bottom-right{bottom:auto;top:max(74px,calc(env(safe-area-inset-top) + 74px));right:auto;left:12px}.in-guida .maplibregl-ctrl-bottom-right{display:none}}
 .in-guida #b-garage,.in-guida #b-altro,.in-guida #casa{display:none}.in-guida #lato{top:max(170px,calc(env(safe-area-inset-top) + 160px))}
+.link{border:0;background:none;color:var(--pri);font-weight:700;text-decoration:underline;padding:12px 0;min-height:44px}[data-stile=plastico] .link{color:var(--ink)}
