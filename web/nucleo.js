@@ -1,0 +1,113 @@
+// Percorsi e guida: stessa logica dell'app Android, versione JavaScript.
+const K = Math.PI / 180, R = 6371008.8;
+export const dist = (a, b) => { const x = (b[0] - a[0]) * K * Math.cos((a[1] + b[1]) / 2 * K), y = (b[1] - a[1]) * K; return Math.hypot(x, y) * R; };
+export const dir = (a, b) => { const d = (b[0] - a[0]) * K, y = Math.sin(d) * Math.cos(b[1] * K), x = Math.cos(a[1] * K) * Math.sin(b[1] * K) - Math.sin(a[1] * K) * Math.cos(b[1] * K) * Math.cos(d); return (Math.atan2(y, x) / K + 360) % 360; };
+export const ang = (a, b) => { let d = (b - a) % 360; return d > 180 ? d - 360 : d < -180 ? d + 360 : d; };
+const proj = (p, a, b) => { const c = Math.cos(p[1] * K), m = K * R, bx = (b[0] - a[0]) * c * m, by = (b[1] - a[1]) * m, px = (p[0] - a[0]) * c * m, py = (p[1] - a[1]) * m, l = bx * bx + by * by, t = l ? Math.max(0, Math.min(1, (px * bx + py * by) / l)) : 0; return [t, Math.hypot(px - t * bx, py - t * by)]; };
+function decode(s) { const o = []; let i = 0, la = 0, lo = 0; const v = () => { let r = 0, m = 1, b; do { b = s.charCodeAt(i++) - 63; r += (b & 31) * m; m *= 32; } while (b >= 32); return r % 2 ? -(r + 1) / 2 : r / 2; }; while (i < s.length) { la += v(); lo += v(); o.push([lo / 1e6, la / 1e6]); } return o; }
+const ORD = ['prima', 'seconda', 'terza', 'quarta', 'quinta', 'sesta', 'settima', 'ottava'];
+export const nomeVia = (m) => m.ref && m.via && !m.via.includes(m.ref) ? m.ref + ' ' + m.via : m.via || m.ref || '';
+export function frase(m) {
+  const s = nomeVia(m), i = !s ? '' : !m.via ? ' sulla ' + s : ' in ' + s, p = s ? ' per ' + s : '';
+  return ({ parti: s ? 'Parti da ' + s : 'Parti', sx: 'Svolta a sinistra' + i, dx: 'Svolta a destra' + i, legg_sx: 'Svolta leggermente a sinistra' + i, legg_dx: 'Svolta leggermente a destra' + i, str_sx: 'Svolta stretta a sinistra' + i, str_dx: 'Svolta stretta a destra' + i, tieni_sx: 'Mantieni la sinistra' + p, tieni_dx: 'Mantieni la destra' + p, inversione: 'Fai inversione a U', rotatoria: m.exit ? `Alla rotatoria prendi la ${ORD[Math.min(m.exit, 8) - 1]} uscita` + p : 'Entra nella rotatoria', uscita_dx: "Prendi l'uscita a destra" + p, uscita_sx: "Prendi l'uscita a sinistra" + p, immissione: 'Immettiti' + (s ? ' su ' + s : ''), traghetto: 'Prendi il traghetto', arrivo: 'Sei arrivato a destinazione' })[m.tipo] ?? 'Prosegui dritto' + (s ? ' su ' + s : '');
+}
+export const metri = (m) => m >= 1e4 ? Math.round(m / 1000) + ' km' : m >= 950 ? (Math.round(m / 100) / 10).toFixed(1).replace('.', ',') + ' km' : (m > 250 ? Math.round(m / 50) * 50 : Math.round(m / 10) * 10) + ' m';
+const voceMetri = (m) => { if (m >= 950) { const k = Math.round(m / 100) / 10; if (k >= 10 || Number.isInteger(k)) { const v = Math.round(m / 1000); return v === 1 ? 'un chilometro' : v + ' chilometri'; } return String(k).replace('.', ',') + ' chilometri'; } return Math.max(10, m > 300 ? Math.round(m / 100) * 100 : m > 50 ? Math.round(m / 50) * 50 : Math.round(m / 10) * 10) + ' metri'; };
+export const tempo = (s) => { const m = Math.max(1, Math.round(s / 60)); return m < 60 ? m + ' min' : m < 1440 ? Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + String(m % 60).padStart(2, '0') : '') : (Math.round(m / 144) / 10 + '').replace('.', ',') + ' giorni'; };
+const isRef = (s) => /^(A|SS|SP|SR|RA|SC|E|T|NSA|D)\s?\d+/.test(s) && s.length <= 12;
+
+function crea(pts) { const r = { pts, cum: [0], time: new Array(pts.length).fill(0), limit: new Array(pts.length).fill(0), sterrato: new Array(pts.length).fill(false), man: [], ritardo: -1 }; for (let i = 1; i < pts.length; i++) r.cum[i] = r.cum[i - 1] + dist(pts[i - 1], pts[i]); r.metri = r.cum.at(-1); return r; }
+function chiudi(r) { const len = {}; r.man.forEach((m, i) => { m.at = r.cum[Math.min(m.idx, r.cum.length - 1)]; }); r.man.forEach((m, i) => { const k = m.ref || m.via; if (k) { len[k] ??= [0, m.ref]; len[k][0] += (r.man[i + 1]?.at ?? r.metri) - m.at; } }); const b = Object.entries(len).sort((a, c) => c[1][0] - a[1][0])[0]; r.via = b?.[0] ?? ''; r.ref = b?.[1][1] ?? ''; r.sterrati = r.sterrato.reduce((s, v, i) => s + (v && i ? r.cum[i] - r.cum[i - 1] : 0), 0); return r; }
+const riempi = (r, a, b, ta, tb) => { const l = r.cum[b] - r.cum[a]; for (let i = a; i <= b; i++) r.time[i] = ta + (l ? (tb - ta) * (r.cum[i] - r.cum[a]) / l : 0); };
+
+const VT = { 1: 'parti', 2: 'parti', 3: 'parti', 4: 'arrivo', 5: 'arrivo', 6: 'arrivo', 9: 'legg_dx', 10: 'dx', 11: 'str_dx', 12: 'inversione', 13: 'inversione', 14: 'str_sx', 15: 'sx', 16: 'legg_sx', 18: 'uscita_dx', 20: 'uscita_dx', 19: 'uscita_sx', 21: 'uscita_sx', 23: 'tieni_dx', 24: 'tieni_sx', 25: 'immissione', 37: 'immissione', 38: 'immissione', 26: 'rotatoria', 28: 'traghetto' };
+const nomi = (m) => { let via = '', ref = ''; for (const s of m.street_names ?? []) if (isRef(s)) { if (!ref || (ref[0] === 'E' && s[0] !== 'E')) ref = s; } else via ||= s; if (!via && !ref) for (const k of ['exit_branch_elements', 'exit_toward_elements', 'exit_name_elements']) if (m.sign?.[k]?.[0]) { via = m.sign[k][0].text; break; } return { via, ref }; };
+function daValhalla(t) {
+  const l = t.legs[0], r = crea(decode(l.shape)); let tot = 0;
+  for (const m of l.maneuvers) {
+    riempi(r, m.begin_shape_index, m.end_shape_index, tot, tot + m.time); tot += m.time;
+    if (m.type === 27) { const u = r.man.at(-1); if (u?.tipo === 'rotatoria') Object.assign(u, nomi(m)); continue; }
+    if (m.type === 7) continue;
+    const v = { tipo: VT[m.type] ?? 'dritto', idx: m.begin_shape_index, exit: m.roundabout_exit_count ?? 0, ...nomi(m) };
+    if (v.tipo === 'rotatoria') v.via = v.ref = '';
+    r.man.push(v);
+  }
+  r.secondi = t.summary.time; r.pedaggio = t.summary.has_toll; r.autostrada = t.summary.has_highway;
+  return chiudi(r);
+}
+async function valhalla(q) {
+  const c = { auto: 'auto', moto: 'motorcycle', piedi: 'pedestrian' }[q.modo], o = q.modo === 'piedi'
+    ? { use_tracks: [.1, .5, 1][q.sterrate], max_hiking_difficulty: q.sterrate === 2 ? 3 : 1, use_ferry: q.traghetti ? 0 : .5 }
+    : { use_tolls: q.caselli ? 0 : .6, ...(q.caselli ? { toll_booth_penalty: 3600 } : {}), use_highways: q.autostrade ? 0 : q.panoramiche ? .1 : 1, use_ferry: q.traghetti ? 0 : .5, use_tracks: [0, .3, 1][q.sterrate], ...(q.sterrate === 0 ? { exclude_unpaved: true } : {}), ...(q.modo === 'moto' ? { use_trails: q.sterrate === 2 ? .8 : 0 } : {}) };
+  const da = { lon: q.da[0], lat: q.da[1], type: 'break' }; if (q.direzione >= 0 && q.modo !== 'piedi') Object.assign(da, { heading: Math.round(q.direzione) % 360, heading_tolerance: 60 });
+  const S = 'https://valhalla1.openstreetmap.de';
+  const post = async (p, b) => { const x = await fetch(S + p, { method: 'POST', body: JSON.stringify(b) }); if (!x.ok) throw new Error((await x.json().catch(() => ({}))).error ?? 'errore ' + x.status); return x.json(); };
+  const j = await post('/route', { locations: [da, { lon: q.a[0], lat: q.a[1], type: 'break' }], costing: c, costing_options: { [c]: o }, language: 'it-IT', units: 'kilometers', alternates: 2 });
+  const rs = [j.trip, ...(j.alternates ?? []).map((a) => a.trip)].map(daValhalla);
+  await Promise.all(rs.slice(0, 1).map(async (r) => { if (r.metri > 18e4 || r.pts.length > 15000) return; try {
+    const t = await post('/trace_attributes', { shape: r.pts.map((p) => ({ lon: p[0], lat: p[1] })), costing: c, shape_match: 'walk_or_snap', filters: { action: 'include', attributes: ['edge.speed_limit', 'edge.unpaved', 'edge.end_shape_index', 'shape'] } });
+    const sh = decode(t.shape), cu = [0]; for (let i = 1; i < sh.length; i++) cu[i] = cu[i - 1] + dist(sh[i - 1], sh[i]); const k = r.metri / cu.at(-1); let n = 1; if (k < .9 || k > 1.1) return;
+    for (const e of t.edges) { const f = cu[e.end_shape_index] * k + 1; while (n < r.cum.length && r.cum[n] <= f) { if (e.speed_limit > 0 && e.speed_limit <= 130) r.limit[n] = e.speed_limit; r.sterrato[n] = !!e.unpaved; n++; } } chiudi(r);
+  } catch { /* informazioni facoltative */ } }));
+  return rs;
+}
+const TT = { DEPART: 'parti', ARRIVE: 'arrivo', ARRIVE_LEFT: 'arrivo', ARRIVE_RIGHT: 'arrivo', TURN_RIGHT: 'dx', TURN_LEFT: 'sx', BEAR_RIGHT: 'legg_dx', BEAR_LEFT: 'legg_sx', SHARP_RIGHT: 'str_dx', SHARP_LEFT: 'str_sx', KEEP_RIGHT: 'tieni_dx', KEEP_LEFT: 'tieni_sx', MAKE_UTURN: 'inversione', TRY_MAKE_UTURN: 'inversione', TAKE_EXIT: 'uscita_dx', MOTORWAY_EXIT_RIGHT: 'uscita_dx', MOTORWAY_EXIT_LEFT: 'uscita_sx', TAKE_FERRY: 'traghetto', ENTER_MOTORWAY: 'immissione', ENTER_FREEWAY: 'immissione', ENTER_HIGHWAY: 'immissione', ENTRANCE_RAMP: 'immissione' };
+async function tomtom(q, chiave) {
+  const f = (p) => p[1].toFixed(6) + ',' + p[0].toFixed(6), u = new URLSearchParams({ key: chiave, traffic: 'true', instructionsType: 'text', language: 'it-IT', travelMode: { auto: 'car', moto: 'motorcycle', piedi: 'pedestrian' }[q.modo], routeType: q.panoramiche && q.modo !== 'piedi' ? 'thrilling' : 'fastest' });
+  for (const s of ['motorway', 'tollRoad', 'speedLimit']) u.append('sectionType', s);
+  if (q.modo !== 'piedi') { if (q.caselli) u.append('avoid', 'tollRoads'); if (q.autostrade) u.append('avoid', 'motorways'); if (!q.sterrate) u.append('avoid', 'unpavedRoads'); }
+  if (q.traghetti) u.append('avoid', 'ferries'); if (!q.panoramiche) u.append('maxAlternatives', '2');
+  const x = await fetch(`https://api.tomtom.com/routing/1/calculateRoute/${f(q.da)}:${f(q.a)}/json?${u}`); if (!x.ok) throw new Error('traffico ' + x.status);
+  return (await x.json()).routes.map((o) => {
+    const r = crea(o.legs.flatMap((l) => l.points.map((p) => [p.longitude, p.latitude]))); let li = 0, lt = 0;
+    for (const i of o.guidance?.instructions ?? []) { const idx = Math.min(i.pointIndex, r.pts.length - 1); riempi(r, li, idx, lt, i.travelTimeInSeconds); li = idx; lt = i.travelTimeInSeconds; r.man.push({ tipo: i.maneuver.startsWith('ROUNDABOUT') ? 'rotatoria' : TT[i.maneuver] ?? 'dritto', idx, exit: i.roundaboutExitNumber ?? 0, via: i.street ?? '', ref: i.roadNumbers?.[0] ?? '' }); }
+    r.secondi = o.summary.travelTimeInSeconds; r.ritardo = o.summary.trafficDelayInSeconds; riempi(r, li, r.pts.length - 1, lt, r.secondi);
+    for (const s of o.sections ?? []) { if (s.sectionType.startsWith('TOLL')) r.pedaggio = true; if (s.sectionType === 'MOTORWAY') r.autostrada = true; if (s.sectionType === 'SPEED_LIMIT') r.limit.fill(s.maxSpeedLimitInKmh ?? 0, s.startPointIndex + 1, s.endPointIndex + 1); }
+    return chiudi(r);
+  });
+}
+export async function calcola(q, chiave) {
+  let rs, fonte;
+  if (chiave) try { rs = await tomtom(q, chiave); fonte = 'traffico'; } catch (e) { console.warn(e); }
+  if (!rs?.length) { rs = await valhalla(q); fonte = 'online'; }
+  const v = rs.reduce((a, b) => b.secondi < a.secondi ? b : a), c = rs.reduce((a, b) => b.metri < a.metri ? b : a);
+  for (const r of rs) r.nome = r === v ? 'Più veloce' : !r.pedaggio && v.pedaggio ? 'Senza pedaggio' : r === c && r.metri < v.metri * .95 ? 'Più corto' : 'Alternativa';
+  return { rs, fonte };
+}
+export const puntoA = (r, at) => { let i = 1; while (i < r.pts.length - 1 && r.cum[i] < at) i++; const a = r.pts[i - 1], b = r.pts[i], l = r.cum[i] - r.cum[i - 1], t = l ? Math.max(0, Math.min(1, (at - r.cum[i - 1]) / l)) : 0; return { p: [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], dir: dir(a, b) }; };
+
+export class Guida {
+  constructor(r, modo) { Object.assign(this, { r, modo, seg: 1, at: 0, fuori: 0, detta: -1, fase: 0, via: false }); }
+  passo(p, rotta, v, acc) {
+    const r = this.r, n = r.pts.length; let best = 1e9, bi = this.seg, bt = 0, d0 = 0;
+    for (let giro = 0, a = Math.max(1, this.seg - 3); giro < 2; giro++, a = 1) {
+      for (let i = a; i < n; i++) { if (!giro && r.cum[i - 1] > this.at + 600 + v * 10) break; const [t, d] = proj(p, r.pts[i - 1], r.pts[i]); let c = d; if (v > 2.5 && rotta >= 0) { const x = Math.abs(ang(rotta, dir(r.pts[i - 1], r.pts[i]))); if (x > 60) c += (x - 60) / 2; } if (c < best - .01) { best = c; bi = i; bt = t; d0 = d; } }
+      if (best < 60) break;
+    }
+    if (d0 > (this.modo === 'piedi' ? 30 : 40) + Math.min(acc, 40) || (v > 4 && rotta >= 0 && best - d0 > 35)) this.fuori++; else this.fuori = 0;
+    const s = { fuori: this.fuori >= 3 };
+    if (!this.fuori) { this.seg = bi; this.at = r.cum[bi - 1] + (r.cum[bi] - r.cum[bi - 1]) * bt; Object.assign(s, puntoA(r, this.at)); } else { s.p = p; s.dir = rotta >= 0 ? rotta : 0; }
+    s.limite = r.limit[this.seg]; s.sterrato = r.sterrato[this.seg]; s.resta = Math.max(0, r.metri - this.at);
+    const l = r.cum[this.seg] - r.cum[this.seg - 1]; s.secondi = Math.max(0, r.secondi - r.time[this.seg - 1] - (l ? (r.time[this.seg] - r.time[this.seg - 1]) * (this.at - r.cum[this.seg - 1]) / l : 0));
+    let k = r.man.findIndex((m) => m.tipo !== 'parti' && m.at > this.at + 1); if (k < 0) k = r.man.length - 1;
+    s.man = r.man[k]; s.poi = r.man[k + 1]; s.tra = Math.max(0, s.man.at - this.at); s.arrivato = s.resta < (this.modo === 'piedi' ? 12 : 25);
+    if (!this.fuori) s.di = this.parla(k, s, v);
+    return s;
+  }
+  parla(k, s, v) {
+    const lungo = this.modo === 'piedi' ? 60 : v > 25 ? 1500 : v > 15 ? 600 : 250, ora = this.modo === 'piedi' ? 18 : Math.max(35, v * 4.5), min = (t) => t[0].toLowerCase() + t.slice(1);
+    if (!this.via) { this.via = true; if (s.tra > 400) { this.detta = k; this.fase = s.tra > lungo ? 1 : 2; return frase(this.r.man[0]) + '. Prosegui per ' + voceMetri(s.tra) + '.'; } }
+    if (k !== this.detta) { this.detta = k; this.fase = 0; }
+    if (this.fase < 3 && s.tra <= ora) { this.fase = 3; let t = frase(s.man); if (s.poi && s.poi.at - s.man.at < Math.max(60, v * 6)) t += ', poi ' + min(s.poi.tipo === 'arrivo' ? 'sei arrivato' : frase(s.poi)); return t + '.'; }
+    if (this.fase < 2 && s.tra <= lungo) { this.fase = 2; return s.man.tipo === 'arrivo' ? `Tra ${voceMetri(s.tra)} arriverai a destinazione.` : `Tra ${voceMetri(s.tra)}, ${min(frase(s.man))}.`; }
+    if (this.fase < 1) { this.fase = 1; if (s.tra > lungo * 2.5) return `Prosegui per ${voceMetri(s.tra)}.`; }
+  }
+}
+export async function cerca(t, vicino, segnale) {
+  const u = new URLSearchParams({ q: t, limit: '8', bbox: '6.6,35.4,18.6,47.1' }); if (vicino) { u.set('lat', vicino[1]); u.set('lon', vicino[0]); }
+  let f = null;
+  try { const x = await fetch('https://photon.komoot.io/api/?' + u, { signal: segnale }); if (x.ok) f = (await x.json()).features.map((e) => { const p = e.properties, via = [p.street, p.housenumber].filter(Boolean).join(' '); return { nome: p.name ?? via, dove: [p.name && via, p.city ?? p.district, p.county !== p.city && p.county].filter(Boolean).join(', '), p: e.geometry.coordinates }; }); } catch (e) { if (e.name === 'AbortError') throw e; }
+  if (f) return f;
+  const x = await fetch('https://nominatim.openstreetmap.org/search?' + new URLSearchParams({ q: t, format: 'jsonv2', countrycodes: 'it', limit: '8', 'accept-language': 'it' }), { signal: segnale });
+  return (await x.json()).map((e) => { const [a, ...b] = e.display_name.split(', '); return { nome: a, dove: b.slice(0, 3).join(', '), p: [+e.lon, +e.lat] }; });
+}

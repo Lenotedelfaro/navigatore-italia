@@ -1,0 +1,53 @@
+plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+    id("org.jetbrains.kotlin.plugin.compose")
+}
+val numero = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
+val chiavi = System.getenv("FIRMA_FILE")
+android {
+    namespace = "it.navigatore.italia"
+    compileSdk = 36
+    defaultConfig {
+        applicationId = "it.navigatore.italia"
+        minSdk = 26
+        targetSdk = 36
+        versionCode = numero
+        versionName = "1.0.$numero"
+        buildConfigField("String", "DEPOSITO", "\"${System.getenv("GITHUB_REPOSITORY") ?: "Lenotedelfaro/navigatore-italia"}\"")
+    }
+    signingConfigs {
+        if (chiavi != null) create("mia") {
+            storeFile = file(chiavi); storePassword = System.getenv("FIRMA_PASSWORD"); keyAlias = "navigatore"; keyPassword = System.getenv("FIRMA_PASSWORD")
+        }
+    }
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "regole.pro")
+            signingConfig = signingConfigs.findByName("mia") ?: signingConfigs.getByName("debug")
+        }
+    }
+    splits { abi { isEnable = true; reset(); include("arm64-v8a", "armeabi-v7a", "x86_64"); isUniversalApk = false } }
+    compileOptions { sourceCompatibility = JavaVersion.VERSION_11; targetCompatibility = JavaVersion.VERSION_11 }
+    buildFeatures { compose = true; buildConfig = true }
+    androidResources { noCompress += listOf("glb", "pbf") }
+    packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }
+    lint { checkReleaseBuilds = false; abortOnError = false }
+}
+kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11) } }
+dependencies {
+    implementation(project(":core"))
+    implementation("org.maplibre.gl:android-sdk:13.8.1")
+    implementation("com.google.android.filament:filament-android:1.71.5")
+    implementation("com.google.android.filament:gltfio-android:1.71.5")
+    implementation("com.google.android.filament:filament-utils-android:1.71.5")
+    implementation(platform("androidx.compose:compose-bom:2025.10.01"))
+    implementation("androidx.compose.foundation:foundation")
+    implementation("androidx.compose.material3:material3")
+    implementation("androidx.activity:activity-compose:1.11.0")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.9.4")
+    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.9.4")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
+}

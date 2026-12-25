@@ -1,0 +1,21 @@
+# Navigatore Italia
+
+Navigatore 3D per l'Italia: app Android nativa che funziona anche senza internet e versione HTML per tutti gli altri dispositivi.
+
+- **App Android:** scarica `Navigatore-Italia.apk` dalla pagina [Releases](../../releases/tag/app).
+- **Mappe offline:** si scaricano dall'app (Impostazioni, Mappe offline). Le prepara il workflow "Mappe offline", una volta al mese.
+- **Versione HTML:** cartella `web`, pubblicata con GitHub Pages; lo zip pronto è tra i file della release.
+
+## Come è fatto
+| Parte | Tecnologia |
+|---|---|
+| Mappa 3D | MapLibre Native, GPU con Vulkan |
+| Veicolo 3D | Filament, GPU |
+| Percorsi offline | BRouter sul telefono, un'alternativa per ogni core del processore |
+| Percorsi online | Valhalla (FOSSGIS), oppure TomTom con traffico se inserisci la tua chiave |
+| Dati | OpenStreetMap |
+
+Guida e tempi sono indicativi: valgono sempre la segnaletica e le condizioni della strada.
+
+## Licenze
+Codice di BRouter: MIT (`core/LICENZA-BROUTER.txt`). Font Overpass: OFL. MapLibre: BSD. Dati © collaboratori OpenStreetMap, ODbL. Mappe offline in schema OpenMapTiles, CC-BY.

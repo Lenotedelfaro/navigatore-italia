@@ -1,0 +1,4 @@
+-keep class com.google.android.filament.** { *; }
+-keep class org.maplibre.** { *; }
+-dontwarn java.lang.management.**
+-dontwarn javax.**

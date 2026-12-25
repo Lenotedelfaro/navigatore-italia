@@ -1,0 +1,298 @@
+package it.navigatore.italia
+
+import android.annotation.SuppressLint
+import android.app.ActivityManager
+import android.app.Application
+import android.content.pm.PackageManager
+import android.location.Location
+import android.location.LocationListener
+import android.location.LocationManager
+import android.media.AudioAttributes
+import android.media.AudioFocusRequest
+import android.media.AudioManager
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
+import android.net.Uri
+import android.os.Build
+import android.os.SystemClock
+import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableDoubleStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import it.navigatore.core.Geo
+import it.navigatore.core.Meteo
+import it.navigatore.core.NavEngine
+import it.navigatore.core.OfflineRouter
+import it.navigatore.core.Planner
+import it.navigatore.core.PmTiles
+import it.navigatore.core.Route
+import it.navigatore.core.RouteRequest
+import it.navigatore.core.StreetNames
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
+import java.util.Locale
+import kotlin.math.cos
+
+class Posizione(val lat: Double, val lon: Double, val dir: Double, val nanos: Long, val lungo: Double = -1.0)
+
+/** Un percorso più rapido trovato durante il viaggio. */
+class Proposta(val route: Route, val minuti: Int)
+
+class Motore(app: Application) : AndroidViewModel(app), LocationListener {
+    val memoria = Memoria(app)
+    val zone = Zone(app)
+    val ricerca = Ricerca()
+    private val planner = Planner()
+
+    var meta by mutableStateOf<Luogo?>(null); private set
+    var percorsi by mutableStateOf<List<Route>>(emptyList()); private set
+    var scelto by mutableIntStateOf(0); private set
+    var fonte by mutableStateOf(""); private set
+    var calcola by mutableStateOf(false); private set
+    var errore by mutableStateOf(""); private set
+    var avviso by mutableStateOf("")
+    /** Testo da cercare ricevuto da un'altra app. */
+    var cercaTesto by mutableStateOf("")
+    var meteo by mutableStateOf(""); private set
+    var guida by mutableStateOf<NavEngine?>(null); private set
+    var stato by mutableStateOf<NavEngine.State?>(null); private set
+    var velocita by mutableDoubleStateOf(0.0); private set
+    var posizione by mutableStateOf<Posizione?>(null); private set
+    var segue by mutableStateOf(true)
+    var tre by mutableStateOf(true)
+    var proposta by mutableStateOf<Proposta?>(null); private set
+    var prova by mutableStateOf(false); private set
+    var mappaPronta by mutableStateOf(false)
+    var online by mutableStateOf(true); private set
+    var velox by mutableStateOf<List<DoubleArray>>(emptyList()); private set
+    /** Aumenta quando percorso o segnalini vanno ridisegnati. */
+    var giro by mutableIntStateOf(0); private set
+    var veloxTra by mutableIntStateOf(-1); private set
+
+    val modo get() = memoria.modo
+    val veicolo: Veicolo get() = when (modo) { "moto" -> MOTO; "piedi" -> PIEDI; else -> if (memoria.auto == "mio" && modelloMio().exists()) MIO else AUTO.find { it.id == memoria.auto } ?: AUTO[0] }
+    fun modelloMio() = File(getApplication<Application>().filesDir, "mio.glb")
+    fun foto() = File(getApplication<Application>().filesDir, "foto.jpg")
+
+    private var lavoro: Job? = null; private var finta: Job? = null; private var rivedi: Job? = null
+    private var veloxLungo: List<Double> = emptyList(); private var veloxDetti = HashSet<Int>()
+    private var ultimoRicalcolo = 0L; private var oltre = 0L
+    private val lm = app.getSystemService(LocationManager::class.java)
+    private val cm = app.getSystemService(ConnectivityManager::class.java)
+    private val am = app.getSystemService(AudioManager::class.java)
+    private var voce: TextToSpeech? = null; private var vocePronta = false
+    private val attr = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_NAVIGATION_GUIDANCE).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()
+    private val focus = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK).setAudioAttributes(attr).build()
+
+    init {
+        voce = TextToSpeech(app) { s ->
+            vocePronta = s == TextToSpeech.SUCCESS && (voce?.setLanguage(Locale.ITALIAN) ?: -2) >= TextToSpeech.LANG_AVAILABLE
+            voce?.setAudioAttributes(attr)
+            voce?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+                override fun onStart(id: String?) {}
+                override fun onDone(id: String?) { am.abandonAudioFocusRequest(focus) }
+                @Deprecated("Deprecated in Java") override fun onError(id: String?) { am.abandonAudioFocusRequest(focus) }
+            })
+        }
+        viewModelScope.launch(Dispatchers.IO) {
+            val d = File(app.filesDir, "brouter").apply { mkdirs() }
+            for (n in app.assets.list("brouter") ?: emptyArray()) { val f = File(d, n); val b = app.assets.open("brouter/$n").readBytes(); if (f.length() != b.size.toLong()) f.writeBytes(b) }
+            val mb = (app.getSystemService(ActivityManager::class.java).largeMemoryClass / 2).coerceIn(96, 320)
+            planner.offline = OfflineRouter(zone.cartella, d, mb); planner.ztl = ricerca
+            withContext(Dispatchers.Main) { zone.aggiorna() }
+            apriZone()
+        }
+        controllaRete()
+    }
+
+    fun controllaRete() { online = cm.getNetworkCapabilities(cm.activeNetwork)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) == true }
+
+    fun apriZone() { viewModelScope.launch(Dispatchers.IO) { ricerca.apri(zone.indici()); planner.names = StreetNames(zone.mappe().mapNotNull { try { PmTiles(it) } catch (e: Exception) { null } }) } }
+
+    fun stileMappa() = Stile.crea(getApplication(), Stile.effettivo(memoria.stile), zone.mappe(), online, memoria.chiave, true, modo == "piedi")
+
+    // --- itinerari ---
+    private fun richiesta(lat: Double, lon: Double, a: Luogo) = RouteRequest().apply {
+        mode = when (modo) { "moto" -> RouteRequest.Mode.MOTO; "piedi" -> RouteRequest.Mode.PIEDI; else -> RouteRequest.Mode.AUTO }
+        fromLat = lat; fromLon = lon; toLat = a.lat; toLon = a.lon
+        avoidTolls = memoria.attiva("caselli"); avoidMotorways = memoria.attiva("autostrade"); avoidFerries = memoria.attiva("traghetti"); scenic = memoria.attiva("panoramiche"); avoidZtl = memoria.attiva("ztl"); unpaved = memoria.sterrate
+        if (velocita > 2) heading = posizione?.dir ?: -1.0
+    }
+
+    fun vaiA(l: Luogo) {
+        if (guida != null) return
+        meta = l; percorsi = emptyList(); errore = ""; meteo = ""; giro++
+        if (l.nome != "Punto sulla mappa") memoria.ricorda(l)
+        ricalcola()
+    }
+
+    fun ricalcola() {
+        val a = meta ?: return; val p = posizione
+        if (p == null) { errore = "Serve la tua posizione: consenti la localizzazione e attendi il segnale GPS."; return }
+        lavoro?.cancel(); planner.offline?.cancel()
+        controllaRete(); planner.tomtomKey = memoria.chiave; planner.onlyOffline = memoria.attiva("offline")
+        calcola = true; errore = ""; meteo = ""; percorsi = emptyList(); giro++
+        lavoro = viewModelScope.launch {
+            try {
+                val r = withContext(Dispatchers.Default) { planner.plan(richiesta(p.lat, p.lon, a), online) }
+                percorsi = r.routes; fonte = r.source; scelto = r.routes.indexOfFirst { it.label == "Più veloce" }.coerceAtLeast(0); meteo = r.warning; giro++
+                if (online && memoria.attiva("meteo")) launch(Dispatchers.IO) { try { Meteo.check(r.routes[0], System.currentTimeMillis()).takeIf { it.isNotEmpty() }?.let { meteo = listOf(meteo, it).filter(String::isNotEmpty).joinToString(" ") } } catch (e: Exception) { /* facoltativo */ } }
+            } catch (e: CancellationException) { throw e } catch (e: Throwable) { errore = e.message ?: "Percorso non trovato" } finally { if (lavoro === coroutineContext[Job]) calcola = false }
+        }
+    }
+
+    fun scegli(i: Int) { scelto = i; giro++ }
+    fun chiudiItinerari() { lavoro?.cancel(); planner.offline?.cancel(); meta = null; percorsi = emptyList(); calcola = false; errore = ""; giro++ }
+
+    /** Tocco sulla mappa: sceglie l'alternativa più vicina. */
+    fun toccaMappa(lat: Double, lon: Double) {
+        if (guida != null || percorsi.size < 2) return
+        val d = percorsi.mapIndexed { i, r -> i to (1 until r.size()).minOf { Geo.project(lat, lon, r.lat[it - 1], r.lon[it - 1], r.lat[it], r.lon[it])[1] } }.filter { it.first != scelto }.minBy { it.second }
+        if (d.second < percorsi[0].meters / 25) scegli(d.first)
+    }
+
+    // --- navigazione ---
+    fun parti(simulata: Boolean) {
+        val r = percorsi.getOrNull(scelto) ?: return
+        inizia(r); segue = true; prova = simulata; ultimoRicalcolo = SystemClock.elapsedRealtime()
+        if (simulata) finta = viewModelScope.launch {
+            var at = 0.0
+            while (isActive) {
+                val g = guida ?: break; val s = stato; val seg = (1 until g.route.size()).firstOrNull { g.route.cum[it] >= at } ?: break
+                val v = if (modo == "piedi") 1.4 else ((g.route.limit[seg].toInt().takeIf { it > 0 } ?: 50) / 3.6).coerceAtMost(if ((s?.toNext ?: 999.0) < 60) 9.0 else 36.0)
+                at += v; val p = StreetNames.pointAt(g.route, at.coerceAtMost(g.route.meters)); nuovaPosizione(p[0], p[1], p[2], v, 5.0); delay(1000)
+            }
+        } else GuidaService.avvia(getApplication())
+        rivedi = viewModelScope.launch { while (isActive) { delay(240_000); cercaMeglio() } }
+        posizione?.let { if (!simulata) nuovaPosizione(it.lat, it.lon, it.dir, velocita, 10.0) }
+    }
+
+    private fun inizia(r: Route) {
+        guida = NavEngine(r, richiesta(0.0, 0.0, meta!!).mode); proposta = null; veloxDetti = HashSet(); veloxTra = -1
+        if (memoria.attiva("velox") && modo != "piedi") viewModelScope.launch(Dispatchers.Default) {
+            val t = ricerca.velox(r.lat.min(), r.lon.min(), r.lat.max(), r.lon.max()); val su = ArrayList<Pair<Double, DoubleArray>>()
+            for (v in t) for (i in 1 until r.size()) { if (Math.abs(r.lat[i] - v[0]) > 0.02) continue; val d = Geo.project(v[0], v[1], r.lat[i - 1], r.lon[i - 1], r.lat[i], r.lon[i]); if (d[1] < 25) { su += (r.cum[i - 1] + d[0] * (r.cum[i] - r.cum[i - 1])) to v; break } }
+            su.sortBy { it.first }; withContext(Dispatchers.Main) { veloxLungo = su.map { it.first }; velox = su.map { it.second }; giro++ }
+        } else { veloxLungo = emptyList(); velox = emptyList() }
+        giro++
+    }
+
+    fun termina(arrivato: Boolean = false) {
+        finta?.cancel(); rivedi?.cancel(); lavoro?.cancel(); planner.offline?.cancel()
+        if (arrivato && modo != "piedi" && !prova) posizione?.let { memoria.sosta = Luogo("Dove ho parcheggiato", meta?.nome?.let { n -> "Vicino a $n" } ?: "", it.lat, it.lon) }
+        if (!arrivato) voce?.stop()
+        guida = null; stato = null; proposta = null; meta = null; percorsi = emptyList(); velox = emptyList(); veloxTra = -1; prova = false; calcola = false; giro++
+        GuidaService.ferma(getApplication())
+    }
+
+    private suspend fun cercaMeglio() {
+        val g = guida ?: return; val a = meta ?: return; val p = posizione ?: return; val s = stato ?: return
+        controllaRete(); if (!online || memoria.chiave.isEmpty() || s.remainingMeters < 3000) return
+        try {
+            val r = withContext(Dispatchers.Default) { planner.plan(richiesta(p.lat, p.lon, a), true) }
+            if (r.source != "TRAFFICO" || guida !== g) return
+            val uguale = r.routes.maxBy { it.overlap(g.route) }; val meglio = r.routes.minBy { it.seconds }
+            if (uguale.overlap(g.route) > 0.85) {
+                if (meglio !== uguale && meglio.seconds + 120 < uguale.seconds) { val m = ((uguale.seconds - meglio.seconds) / 60).toInt(); proposta = Proposta(meglio, m); parla("C'è traffico. Un'altra strada fa risparmiare $m minuti.") }
+            } else if (meglio.seconds + 120 < s.remainingSeconds) proposta = Proposta(meglio, ((s.remainingSeconds - meglio.seconds) / 60).toInt())
+        } catch (e: Exception) { /* si riprova al prossimo controllo */ }
+    }
+
+    fun rispondi(si: Boolean) { val p = proposta ?: return; proposta = null; if (si) { percorsi = listOf(p.route); scelto = 0; inizia(p.route) } }
+
+    private fun fuoriStrada(lat: Double, lon: Double) {
+        val a = meta ?: return; val ora = SystemClock.elapsedRealtime()
+        if (calcola || ora - ultimoRicalcolo < 6000) return
+        ultimoRicalcolo = ora; calcola = true
+        lavoro = viewModelScope.launch {
+            controllaRete()
+            try {
+                val q = richiesta(lat, lon, a).apply { alternatives = 0 }
+                val r = withContext(Dispatchers.Default) { planner.plan(q, online) }
+                if (guida != null) { percorsi = r.routes; scelto = 0; inizia(r.routes[0]) }
+            } catch (e: CancellationException) { throw e } catch (e: Throwable) { avviso = e.message ?: "Ricalcolo non riuscito" } finally { calcola = false }
+        }
+    }
+
+    private fun nuovaPosizione(lat: Double, lon: Double, dir: Double, v: Double, acc: Double) {
+        velocita = v
+        val g = guida
+        if (g == null) { posizione = Posizione(lat, lon, if (dir >= 0) dir else posizione?.dir ?: 0.0, System.nanoTime()); return }
+        val s = g.update(lat, lon, dir, v, acc); stato = s
+        posizione = Posizione(s.lat, s.lon, s.bearing, System.nanoTime(), if (s.off < 40) s.along else -1.0)
+        s.say?.let(::parla)
+        // autovelox fissi
+        val k = veloxLungo.indexOfFirst { it > s.along }; val d = if (k >= 0) veloxLungo[k] - s.along else 1e9
+        veloxTra = if (d < 800) d.toInt() else -1
+        if (d < maxOf(250.0, v * 18) && veloxDetti.add(k)) parla("Autovelox tra ${NavEngine.distance(d)}.")
+        if (memoria.attiva("limiti") && s.limit > 0 && v * 3.6 > s.limit + 7) { val t = SystemClock.elapsedRealtime(); if (t - oltre > 60_000) { oltre = t; parla("Limite ${s.limit}.") } }
+        if (s.arrived) { avviso = "Sei arrivato a destinazione"; termina(true); return }
+        if (s.offRoute && !prova) fuoriStrada(lat, lon)
+        s.next?.let { n -> if (!prova) GuidaService.scrivi(getApplication(), NavEngine.shortDistance(s.toNext) + ", " + n.phrase(), "Arrivo tra " + NavEngine.shortTime(s.remainingSeconds)) }
+    }
+
+    /** Dove sarà il veicolo in questo istante, prolungando il moto lungo la strada. */
+    fun prevista(nanos: Long): Triple<Double, Double, Double>? {
+        val p = posizione ?: return null; val t = ((nanos - p.nanos) / 1e9).coerceIn(0.0, 1.6); val m = velocita * t
+        val g = guida
+        if (g != null && p.lungo >= 0) { val q = StreetNames.pointAt(g.route, (p.lungo + m).coerceAtMost(g.route.meters)); return Triple(q[0], q[1], q[2]) }
+        if (velocita < 1.5) return Triple(p.lat, p.lon, p.dir)
+        val a = Math.toRadians(p.dir); return Triple(p.lat + m * cos(a) / 111320, p.lon + m * Math.sin(a) / (111320 * cos(Math.toRadians(p.lat))), p.dir)
+    }
+
+    // --- GPS ---
+    private var ascolto = false
+    fun permesso() = getApplication<Application>().checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+    @SuppressLint("MissingPermission")
+    fun ascolta() {
+        if (ascolto || !permesso()) return
+        val tutti = lm.allProviders
+        val scelti = listOfNotNull(if (Build.VERSION.SDK_INT >= 31 && LocationManager.FUSED_PROVIDER in tutti) LocationManager.FUSED_PROVIDER else null, LocationManager.GPS_PROVIDER.takeIf { it in tutti }, LocationManager.NETWORK_PROVIDER.takeIf { it in tutti && posizione == null })
+        for (n in scelti) { try { lm.getLastKnownLocation(n)?.let { if (posizione == null) onLocationChanged(it) }; lm.requestLocationUpdates(n, 1000L, 0f, this) ; ascolto = true } catch (e: Exception) { /* sensore non disponibile */ } }
+    }
+    fun riposa() { if (guida == null) { lm.removeUpdates(this); ascolto = false } }
+
+    private var ultimaPrecisa = 0L
+    override fun onLocationChanged(l: Location) {
+        if (prova) return
+        // la rete dà posizioni grossolane: si scartano se il GPS sta rispondendo
+        val acc = if (l.hasAccuracy()) l.accuracy.toDouble() else 30.0; val ora = SystemClock.elapsedRealtime()
+        if (acc <= 35) ultimaPrecisa = ora else if (ora - ultimaPrecisa < 8000) return
+        val primo = posizione == null
+        nuovaPosizione(l.latitude, l.longitude, if (l.hasBearing() && l.speed > 1) l.bearing.toDouble() else -1.0, if (l.hasSpeed()) l.speed.toDouble() else 0.0, acc)
+        if (primo && meta != null && percorsi.isEmpty()) ricalcola()
+    }
+    override fun onProviderDisabled(p: String) { if (p == LocationManager.GPS_PROVIDER) avviso = "Attiva la posizione del telefono." }
+    override fun onProviderEnabled(p: String) {}
+    @Deprecated("Deprecated in Java") override fun onStatusChanged(p: String?, s: Int, e: android.os.Bundle?) {}
+
+    /** Usata solo per le prove automatiche. */
+    fun fissa(lat: Double, lon: Double) { nuovaPosizione(lat, lon, 0.0, 0.0, 5.0) }
+
+    fun parla(t: String) {
+        if (!memoria.attiva("voce") || !vocePronta) return
+        am.requestAudioFocus(focus); voce?.speak(t, TextToSpeech.QUEUE_ADD, null, "g${SystemClock.elapsedRealtime()}")
+    }
+
+    fun importa(u: Uri) { viewModelScope.launch(Dispatchers.IO) { avviso = "Copio il file…"; val r = try { zone.importa(u) } catch (e: Exception) { "Importazione non riuscita: ${e.message}" }; avviso = r; apriZone() } }
+    fun importaModello(u: Uri) { viewModelScope.launch(Dispatchers.IO) { try {
+        val b = getApplication<Application>().contentResolver.openInputStream(u)!!.use { it.readBytes() }
+        if (b.size < 20 || String(b, 0, 4) != "glTF") { avviso = "Serve un file .glb"; return@launch }
+        if (b.size > 60_000_000) { avviso = "Modello troppo pesante: massimo 60 MB"; return@launch }
+        modelloMio().writeBytes(b); withContext(Dispatchers.Main) { memoria.auto = "mio"; memoria.modo = "auto"; giro++ }
+    } catch (e: Exception) { avviso = "Modello non leggibile" } } }
+    fun importaFoto(u: Uri) { viewModelScope.launch(Dispatchers.IO) { try { getApplication<Application>().contentResolver.openInputStream(u)!!.use { i -> foto().outputStream().use { i.copyTo(it) } }; giro++ } catch (e: Exception) { avviso = "Foto non leggibile" } } }
+
+    override fun onCleared() { lm.removeUpdates(this); voce?.shutdown(); GuidaService.ferma(getApplication()) }
+}

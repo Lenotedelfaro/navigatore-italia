@@ -1,0 +1,7 @@
+dist-web/
+build/
+.gradle/
+local.properties
+*.apk
+*.jks
+node_modules/

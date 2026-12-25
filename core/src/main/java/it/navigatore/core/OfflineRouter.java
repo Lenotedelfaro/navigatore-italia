@@ -1,0 +1,71 @@
+package it.navigatore.core;
+
+import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+
+import btools.router.PercorsoOffline;
+
+/** Calcolo sul telefono: ogni alternativa gira su un core diverso del processore. */
+public final class OfflineRouter {
+  private final File segments, profiles;
+  private final int memoryMb;
+  private final List<PercorsoOffline> running = new ArrayList<>();
+
+  public OfflineRouter(File segments, File profiles, int memoryMb) {
+    this.segments = segments; this.profiles = profiles; this.memoryMb = memoryMb;
+  }
+
+  /** Nome del file stradale che contiene il punto, per esempio E10_N40.rd5. */
+  public static String segment(double lat, double lon) {
+    int x = (int) Math.floor(lon / 5) * 5, y = (int) Math.floor(lat / 5) * 5;
+    return (x < 0 ? "W" + -x : "E" + x) + "_" + (y < 0 ? "S" + -y : "N" + y) + ".rd5";
+  }
+
+  public boolean covers(double lat, double lon) { return new File(segments, segment(lat, lon)).length() > 0; }
+
+  public void cancel() {
+    synchronized (running) { for (PercorsoOffline p : running) p.annulla(); }
+  }
+
+  public List<Route> route(RouteRequest q) throws Exception {
+    int n = Math.max(1, Math.min(3, q.alternatives + 1));
+    int cores = Math.max(1, Math.min(n, Runtime.getRuntime().availableProcessors() - 1));
+    ExecutorService ex = Executors.newFixedThreadPool(cores, r -> new Thread(null, r, "percorso", 1 << 22));
+    List<Route> out = new ArrayList<>();
+    Exception first = null;
+    try {
+      List<Future<Route>> fs = new ArrayList<>();
+      for (int i = 0; i < n; i++) {
+        PercorsoOffline p = new PercorsoOffline(segments, profiles, q, i, Math.max(48, memoryMb / cores));
+        synchronized (running) { running.add(p); }
+        fs.add(ex.submit(p::calcola));
+      }
+      for (int i = 0; i < n; i++) try {
+        Route r = fs.get(i).get();
+        boolean dup = false;
+        for (Route o : out) if (r.overlap(o) > 0.9 && Math.abs(r.meters - o.meters) < 0.05 * o.meters) dup = true;
+        if (!dup) out.add(r);
+      } catch (java.util.concurrent.ExecutionException e) {
+        if (i == 0) first = new Exception(message(e.getCause()), e.getCause());
+      }
+    } finally {
+      ex.shutdownNow();
+      synchronized (running) { running.clear(); }
+    }
+    if (out.isEmpty()) throw first != null ? first : new Exception("Percorso non trovato");
+    return out;
+  }
+
+  static String message(Throwable t) {
+    String m = t == null ? "" : String.valueOf(t.getMessage());
+    if (m.contains("datafile") && m.contains("not found")) return "Per questa zona mancano le strade offline: scaricale da Mappe offline.";
+    if (m.contains("position not mapped")) return "Il punto scelto è lontano da una strada percorribile.";
+    if (m.contains("target island") || m.contains("no track found")) return "Con queste opzioni non esiste un percorso. Prova a togliere qualche divieto.";
+    if (m.contains("terminated") || m.contains("killed")) return "Calcolo annullato";
+    return "Calcolo offline non riuscito: " + m;
+  }
+}

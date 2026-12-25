@@ -1,0 +1,55 @@
+package it.navigatore.italia
+
+import android.Manifest
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.view.WindowManager
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.viewModels
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+
+class MainActivity : ComponentActivity() {
+    private val m: Motore by viewModels()
+    private val chiedi = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { m.ascolta(); if (!m.permesso()) m.avviso = "Senza la posizione precisa il navigatore non può guidarti." }
+
+    override fun onCreate(b: Bundle?) {
+        super.onCreate(b)
+        enableEdgeToEdge()
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        setContent { Schermate(m) }
+        if (intent.getBooleanExtra("prova", false)) provaAutomatica() else if (!m.permesso()) chiedi.launch(listOfNotNull(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION, if (Build.VERSION.SDK_INT >= 33) Manifest.permission.POST_NOTIFICATIONS else null).toTypedArray())
+        apri(intent)
+    }
+
+    override fun onStart() { super.onStart(); m.controllaRete(); if (!intent.getBooleanExtra("prova", false)) m.ascolta() }
+    override fun onStop() { super.onStop(); m.riposa() }
+    override fun onNewIntent(i: Intent) { super.onNewIntent(i); apri(i) }
+
+    /** Indirizzi aperti da altre app: geo:44.49,11.34?q=... */
+    private fun apri(i: Intent) {
+        val u = i.data?.takeIf { it.scheme == "geo" } ?: return; val s = Uri.decode(u.schemeSpecificPart)
+        val t = s.substringAfter("q=", ""); val n = Regex("(-?\\d+\\.?\\d*),(-?\\d+\\.?\\d*)")
+        val p = n.find(if (n.find(t) != null) t else s)
+        val nome = Regex("\\((.+)\\)").find(t)?.groupValues?.get(1)
+        if (p != null && (p.groupValues[1].toDouble() != 0.0 || p.groupValues[2].toDouble() != 0.0)) m.vaiA(Luogo(nome ?: "Posizione ricevuta", "", p.groupValues[1].toDouble(), p.groupValues[2].toDouble())) else if (t.isNotBlank()) m.cercaTesto = t
+    }
+
+    /** Percorso dimostrativo a Bologna, usato da GitHub per controllare l'app dopo ogni modifica. */
+    private fun provaAutomatica() {
+        intent.getStringExtra("stile")?.let { m.memoria.stile = it }; intent.getStringExtra("modo")?.let { m.memoria.modo = it }; intent.getStringExtra("auto")?.let { m.memoria.auto = it }
+        lifecycleScope.launch {
+            delay(3000); m.fissa(44.4938, 11.3387); if (intent.getStringExtra("fase") == "casa") return@launch
+            delay(1500); m.vaiA(Luogo("Fiera di Bologna", "Viale Aldo Moro, Bologna", 44.5100, 11.3600))
+            if (intent.getStringExtra("fase") == "itinerari") return@launch
+            repeat(60) { if (m.percorsi.isEmpty()) delay(500) }
+            delay(1500); m.parti(true)
+        }
+    }
+}
