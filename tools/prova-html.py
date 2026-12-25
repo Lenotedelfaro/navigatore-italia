@@ -25,8 +25,9 @@ with sync_playwright() as p:
         def caselli():
             pg.get_by_role('button', name='Evita caselli').click(); pg.wait_for_timeout(1000); pg.wait_for_selector('.via', timeout=40000); pg.wait_for_timeout(3000); dici('     percorsi:', pg.inner_text('#itinerari').replace('\n', ' | ')[:500])
         def guida(): pg.get_by_role('button', name='Prova').click(); pg.wait_for_selector('#cartello', state='visible', timeout=10000); pg.wait_for_timeout(6000); dici('     cartello:', pg.inner_text('#cartello').replace('\n', ' | '))
+        def satellite(): pg.click('#b-fine'); pg.click('#b-stile'); pg.get_by_role('button', name='Satellite').click()
         passo(pg, nome + '-1-casa', apri); passo(pg, nome + '-2-cerca', cerca); passo(pg, nome + '-3-firenze', firenze)
         passo(pg, nome + '-4-senza-caselli', caselli); passo(pg, nome + '-5-guida', guida)
-        if nome == 'pc': passo(pg, 'pc-6-satellite', lambda: pg.evaluate("NAV.cambiaStile('satellite')"))
+        if nome == 'pc': passo(pg, 'pc-6-satellite', satellite)
         c.close()
     b.close()

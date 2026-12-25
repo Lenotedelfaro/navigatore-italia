@@ -23,7 +23,9 @@ const riempi = (r, a, b, ta, tb) => { const l = r.cum[b] - r.cum[a]; for (let i 
 const VT = { 1: 'parti', 2: 'parti', 3: 'parti', 4: 'arrivo', 5: 'arrivo', 6: 'arrivo', 9: 'legg_dx', 10: 'dx', 11: 'str_dx', 12: 'inversione', 13: 'inversione', 14: 'str_sx', 15: 'sx', 16: 'legg_sx', 18: 'uscita_dx', 20: 'uscita_dx', 19: 'uscita_sx', 21: 'uscita_sx', 23: 'tieni_dx', 24: 'tieni_sx', 25: 'immissione', 37: 'immissione', 38: 'immissione', 26: 'rotatoria', 28: 'traghetto' };
 const nomi = (m) => { let via = '', ref = ''; for (const s of m.street_names ?? []) if (isRef(s)) { if (!ref || (ref[0] === 'E' && s[0] !== 'E')) ref = s; } else via ||= s; if (!via && !ref) for (const k of ['exit_branch_elements', 'exit_toward_elements', 'exit_name_elements']) if (m.sign?.[k]?.[0]) { via = m.sign[k][0].text; break; } return { via, ref }; };
 function daValhalla(t) {
-  const l = t.legs[0], r = crea(decode(l.shape)); let tot = 0;
+  const l = t.legs[0], r = crea(decode(l.shape)), sigle = {}; let tot = 0;
+  // la A1 a tratti è indicata solo come E 35: si usa sempre la sigla italiana
+  for (const m of l.maneuvers) { const a = (m.street_names ?? []).filter(isRef), i = a.find((x) => x[0] !== 'E'); if (i) for (const x of a) if (x[0] === 'E') sigle[x] ??= i; }
   for (const m of l.maneuvers) {
     riempi(r, m.begin_shape_index, m.end_shape_index, tot, tot + m.time); tot += m.time;
     if (m.type === 27) { const u = r.man.at(-1); if (u?.tipo === 'rotatoria') Object.assign(u, nomi(m)); continue; }
@@ -32,6 +34,7 @@ function daValhalla(t) {
     if (v.tipo === 'rotatoria') v.via = v.ref = '';
     r.man.push(v);
   }
+  for (const m of r.man) m.ref = sigle[m.ref] ?? m.ref;
   r.secondi = t.summary.time; r.pedaggio = t.summary.has_toll; r.autostrada = t.summary.has_highway;
   return chiudi(r);
 }
@@ -103,11 +106,12 @@ export class Guida {
     if (this.fase < 1) { this.fase = 1; if (s.tra > lungo * 2.5) return `Prosegui per ${voceMetri(s.tra)}.`; }
   }
 }
+const unici = (l) => l.filter((a, i) => a.nome && !l.slice(0, i).some((b) => b.nome === a.nome && (b.dove === a.dove || !a.dove) && dist(a.p, b.p) < 400));
 export async function cerca(t, vicino, segnale) {
   const u = new URLSearchParams({ q: t, limit: '8', bbox: '6.6,35.4,18.6,47.1' }); if (vicino) { u.set('lat', vicino[1]); u.set('lon', vicino[0]); }
   let f = null;
   try { const x = await fetch('https://photon.komoot.io/api/?' + u, { signal: segnale }); if (x.ok) f = (await x.json()).features.map((e) => { const p = e.properties, via = [p.street, p.housenumber].filter(Boolean).join(' '); return { nome: p.name ?? via, dove: [p.name && via, p.city ?? p.district, p.county !== p.city && p.county].filter(Boolean).join(', '), p: e.geometry.coordinates }; }); } catch (e) { if (e.name === 'AbortError') throw e; }
-  if (f) return f;
+  if (f) return unici(f);
   const x = await fetch('https://nominatim.openstreetmap.org/search?' + new URLSearchParams({ q: t, format: 'jsonv2', countrycodes: 'it', limit: '8', 'accept-language': 'it' }), { signal: segnale });
-  return (await x.json()).map((e) => { const [a, ...b] = e.display_name.split(', '); return { nome: a, dove: b.slice(0, 3).join(', '), p: [+e.lon, +e.lat] }; });
+  return unici((await x.json()).map((e) => { const [a, ...b] = e.display_name.split(', '); return { nome: a, dove: b.slice(0, 3).join(', '), p: [+e.lon, +e.lat] }; }));
 }

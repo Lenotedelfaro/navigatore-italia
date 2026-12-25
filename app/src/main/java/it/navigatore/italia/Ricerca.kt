@@ -49,7 +49,7 @@ class Ricerca : Planner.Ztl {
                 val nome = p.optString("name").ifEmpty { via }
                 val citta = p.optString("city").ifEmpty { p.optString("district") }
                 Luogo(nome, listOf(if (nome == via) "" else via, citta, p.optString("county").takeIf { it != citta } ?: "").filter { it.isNotEmpty() }.joinToString(", "), g.getDouble(1), g.getDouble(0))
-            }.filter { it.nome.isNotEmpty() }
+            }.filter { it.nome.isNotEmpty() }.distinctBy { it.nome to it.dove }
         } catch (e: Exception) { /* si prova con Nominatim */ }
         val a = JSONArray(Http.get("https://nominatim.openstreetmap.org/search?q=$q&format=jsonv2&countrycodes=it&limit=8&accept-language=it", 8000))
         return List(a.length()) { i -> val o = a.getJSONObject(i); val n = o.getString("display_name").split(", "); Luogo(n[0], n.drop(1).take(3).joinToString(", "), o.getDouble("lat"), o.getDouble("lon")) }

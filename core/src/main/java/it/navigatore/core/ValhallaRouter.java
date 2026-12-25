@@ -79,6 +79,7 @@ public final class ValhallaRouter {
   private static Route trip(Map<String, Object> t, RouteRequest.Mode mode) {
     List<double[]> pts = new ArrayList<>();
     List<Maneuver> ms = new ArrayList<>();
+    Map<String, String> alias = new java.util.HashMap<>(); // la A1 a tratti è indicata solo come E 35
     List<double[]> times = new ArrayList<>();
     double total = 0;
     List<Object> legs = Json.arr(t.get("legs"));
@@ -108,7 +109,7 @@ public final class ValhallaRouter {
         }
         Maneuver mv = new Maneuver(mt, a);
         mv.exit = (int) Json.num(m.get("roundabout_exit_count"), 0);
-        names(mv, m);
+        names(mv, m, alias);
         if (mt == Maneuver.Type.ROTATORIA) { mv.street = ""; mv.ref = ""; }
         ms.add(mv);
       }
@@ -122,6 +123,7 @@ public final class ValhallaRouter {
       for (int i = a; i <= b; i++) r.time[i] = s[2] + (len <= 0 ? 0 : (s[3] - s[2]) * (r.cum[i] - r.cum[a]) / len);
     }
     span(r, tollSpans, Route.PEDAGGIO); span(r, hwSpans, Route.AUTOSTRADA); span(r, ferrySpans, Route.TRAGHETTO);
+    for (Maneuver m : ms) m.ref = alias.getOrDefault(m.ref, m.ref);
     r.maneuvers = ms;
     r.toll = toll || Json.bool(sum.get("has_toll"));
     r.motorway = Json.bool(sum.get("has_highway"));
@@ -134,11 +136,15 @@ public final class ValhallaRouter {
     for (int[] s : spans) for (int i = s[0] + 1; i <= s[1] && i < r.size(); i++) r.flags[i] |= flag;
   }
 
-  private static void names(Maneuver mv, Map<String, Object> m) {
+  private static void names(Maneuver mv, Map<String, Object> m, Map<String, String> alias) {
     String name = "", ref = "";
     for (Object n : Json.arr(m.get("street_names"))) {
       String s = Json.str(n, "").trim();
       if (isRef(s)) { if (ref.isEmpty() || (ref.startsWith("E") && !s.startsWith("E"))) ref = s; } else if (name.isEmpty()) name = s;
+    }
+    if (!ref.isEmpty() && !ref.startsWith("E")) for (Object n : Json.arr(m.get("street_names"))) {
+      String s = Json.str(n, "").trim();
+      if (isRef(s) && s.startsWith("E")) alias.putIfAbsent(s, ref);
     }
     Map<String, Object> sign = Json.obj(m.get("sign"));
     if (name.isEmpty() && ref.isEmpty()) for (String k : new String[]{"exit_branch_elements", "exit_toward_elements", "exit_name_elements"}) {
