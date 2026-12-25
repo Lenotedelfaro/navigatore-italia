@@ -59,6 +59,7 @@ class VeicoloView(ctx: Context) : TextureView(ctx), UiHelper.RendererCallback {
     private var girato = 0
     private var w = 0; private var h = 0
     private var fermo = false
+    private var quadri = 0
 
     /** Lunghezza a schermo, in dp. */
     var misura = 76.0
@@ -159,7 +160,7 @@ class VeicoloView(ctx: Context) : TextureView(ctx), UiHelper.RendererCallback {
             camera.setShift((q.sx - q.dx) / 2 / w, -(q.su - q.giu) / 2 / h) // in frazioni dello schermo
             camera.lookAt(-dist * sin(t) * sin(b), dist * cos(t), dist * sin(t) * cos(b), 0.0, 0.0, 0.0, sin(b), 0.0, -cos(b))
         }
-        if (renderer.beginFrame(s, nanos)) { renderer.render(view); renderer.endFrame() }
+        if (renderer.beginFrame(s, nanos)) { renderer.render(view); renderer.endFrame(); if (++quadri == 1 || quadri == 30) android.util.Log.i("navigatore", "veicolo 3D: quadro $quadri, vetrina $vetrina, ${w}x$h, modello ${modello != null}") }
     }
 
     fun chiudi() {

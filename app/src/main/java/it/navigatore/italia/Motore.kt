@@ -64,6 +64,8 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     var avviso by mutableStateOf("")
     /** Testo da cercare ricevuto da un'altra app. */
     var cercaTesto by mutableStateOf("")
+    /** Pagina da aprire, usata dalle prove automatiche. */
+    var apri by mutableStateOf("")
     var meteo by mutableStateOf(""); private set
     var guida by mutableStateOf<NavEngine?>(null); private set
     var stato by mutableStateOf<NavEngine.State?>(null); private set

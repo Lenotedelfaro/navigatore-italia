@@ -143,12 +143,14 @@ private val Verde = c(0x00703C); private val Blu = c(0x0B4EA2); private val Brun
                 val v = remember { MappaView(ctx, m) }
                 AndroidView({ v }, Modifier.fillMaxSize())
                 LifecycleEventEffect(Lifecycle.Event.ON_START) { v.mappa.onStart() }
-                LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { v.mappa.onResume(); v.parti() }
+                LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { v.mappa.onResume(); if (pagina.isEmpty()) v.parti() }
                 LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { v.ferma(); v.mappa.onPause() }
                 LifecycleEventEffect(Lifecycle.Event.ON_STOP) { v.mappa.onStop() }
                 DisposableEffect(Unit) { onDispose { v.ferma(); v.veicolo.chiudi(); v.mappa.onDestroy() } }
                 LaunchedEffect(nome, m.zone.versione, m.memoria.chiave, m.modo == "piedi", m.online) { v.aggiornaStile() }
                 LaunchedEffect(m.giro) { v.dati() }
+                LaunchedEffect(m.apri) { if (m.apri.isNotEmpty()) { pagina = m.apri; m.apri = "" } }
+                LaunchedEffect(pagina) { if (pagina.isEmpty() || pagina == "stile") v.parti() else v.ferma() } // la mappa coperta non consuma GPU
                 LaunchedEffect(m.veicolo.id, m.memoria.colore(m.veicolo.id), m.memoria.giro, m.giro) { v.veicoloScelto() }
                 LaunchedEffect(m.percorsi) { if (m.guida == null && m.percorsi.isNotEmpty()) v.inquadra(m.percorsi) }
                 val vista = m.posizione != null

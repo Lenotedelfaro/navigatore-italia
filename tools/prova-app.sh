@@ -14,8 +14,8 @@ apri --es stile giorno --es fase itinerari; sleep 55; foto 2-itinerari
 apri --es stile giorno --es fase guida --es auto utilitaria; sleep 85; foto 3-guida
 apri --es stile notte --es fase guida --es auto crossover; sleep 75; foto 4-notte
 apri --es stile plastico --es fase guida --es modo moto; sleep 60; foto 5-moto
-apri --es stile giorno --es fase casa --es modo auto --es auto suv; sleep 25
-adb shell input tap 655 475; sleep 35; foto 6-garage
+apri --es stile giorno --es fase pagina --es pagina garage --es modo auto --es auto suv; sleep 60; foto 6-garage
+apri --es stile giorno --es fase pagina --es pagina zone; sleep 25; foto 6-mappe
 # senza rete, con le mappe salvate
 D=/sdcard/Android/data/$A/files/mappe
 adb shell mkdir -p $D
