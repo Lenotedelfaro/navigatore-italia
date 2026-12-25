@@ -249,7 +249,7 @@ assign costfactor =
   else if ( and avoid_ferries route=ferry ) then 10000
   else min 9999
   add ( if toll=yes then 0.0001 else 0 ) # tiene il dato del pedaggio nel risultato
-  add multiply prefer_unpaved ( if isunpaved then 0 else 0.6 )
+  add multiply prefer_unpaved ( if isunpaved then 0 else 3 )
   add multiply curvy
     ( switch highway=motorway|motorway_link|trunk|trunk_link 1.2
       switch highway=primary|primary_link 0.35

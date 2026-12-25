@@ -17,6 +17,7 @@ public class ProvaPercorsi {
       {"Bologna - Firenze senza caselli", 44.4938, 11.3387, 43.7731, 11.2560, "AUTO", 0, true, false, 90.0, 180.0},
       {"Bologna - Firenze moto panoramica", 44.4938, 11.3387, 43.7731, 11.2560, "MOTO", 0, false, true, 90.0, 180.0},
       {"Firenze - Siena sterrate", 43.7731, 11.2560, 43.3188, 11.3308, "AUTO", 2, false, false, 60.0, 140.0},
+      {"Siena - Montalcino moto sterrate", 43.3188, 11.3308, 43.0586, 11.4893, "MOTO", 2, false, false, 35.0, 80.0},
       {"Firenze - Roma", 43.7731, 11.2560, 41.9028, 12.4964, "AUTO", 0, false, false, 250.0, 330.0},
       {"Roma - Napoli", 41.9028, 12.4964, 40.8518, 14.2681, "AUTO", 0, false, false, 200.0, 270.0},
       {"Venezia - Milano", 45.4386, 12.3185, 45.4642, 9.1900, "AUTO", 0, false, false, 250.0, 320.0},
