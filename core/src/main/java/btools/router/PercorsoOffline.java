@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
+import btools.mapaccess.OsmNode;
 import it.navigatore.core.Geo;
 import it.navigatore.core.Maneuver;
 import it.navigatore.core.Route;
@@ -48,7 +49,7 @@ public final class PercorsoOffline {
     rc.keyValues = kv;
     rc.setAlternativeIdx(alternativa);
     rc.turnInstructionMode = 1;
-    if (q.heading >= 0) { rc.startDirection = (int) q.heading; rc.startDirectionValid = true; }
+    if (q.heading >= 0) { rc.startDirection = (int) q.heading; rc.forceUseStartDirection = true; } // senza "force" il motore la ignora e chi ha sbagliato strada si sente dire di tornare indietro
     if (!q.exclude.isEmpty()) {
       List<OsmNodeNamed> nogo = new ArrayList<>();
       for (double[] p : q.exclude) {
@@ -67,6 +68,30 @@ public final class PercorsoOffline {
     wp.add(node("to", q.toLat, q.toLon));
     engine = new RoutingEngine(null, null, segmenti, wp, rc);
     engine.quite = true;
+  }
+
+  /**
+   * Il punto più vicino da cui si può davvero partire, o a cui si può davvero arrivare: {lat, lon}.
+   * Molti punti cadono in piazze, cortili o vie chiuse da cui non si esce: cercare da lì può durare minuti e girare mezza Italia.
+   * Null se attorno è tutto chiuso, per esempio su un'isoletta.
+   */
+  public static double[] collegato(File segmenti, File profili, RouteRequest q, double la, double lo, boolean arrivo, int memoriaMb) {
+    RouteRequest c = q.copy(); c.avoidFerries = true; c.via.clear(); c.heading = -1; // un traghetto non è un'uscita
+    PercorsoOffline p = new PercorsoOffline(segmenti, profili, c, 0, memoriaMb);
+    double[] raggi = {0, 45, 90, 150, 230, 330, 460, 640, 850, 1100, 1450}; double k = Math.cos(Math.toRadians(la));
+    boolean strade = false;
+    for (int giro = 0; giro < 4; giro++) { // prima solo il punto indicato, poi i dintorni, poi più lontano
+      if (giro == 3 && strade) break; // ci sono strade ma non portano da nessuna parte: è un'isoletta, serve il traghetto
+      List<OsmNodeNamed> l = new ArrayList<>(); l.add(node("p0", la, lo));
+      for (int r = giro == 3 ? 8 : giro == 2 ? 5 : 1; giro > 0 && r < (giro == 1 ? 5 : giro == 2 ? 8 : raggi.length); r++) for (int d = 0; d < 8 + r; d++) {
+        double a = 2 * Math.PI * d / (8 + r) + r; l.add(node("p" + r + "_" + d, la + raggi[r] * Math.cos(a) / 111320, lo + raggi[r] * Math.sin(a) / (111320 * k)));
+      }
+      OsmNode n = p.engine.collegato(l, arrivo, 1500);
+      strade |= p.engine.stradeVicine > 0;
+      if (n != null) return new double[]{n.ilat / 1e6 - 90, n.ilon / 1e6 - 180};
+    }
+    if (!strade) throw new IllegalStateException("position not mapped"); // in mezzo al mare o a un bosco: senza questo si finirebbe su un traghetto
+    return null;
   }
 
   private static String b(boolean v) { return v ? "1" : "0"; }
@@ -105,7 +130,9 @@ public final class PercorsoOffline {
     } else for (int i = 1; i < r.size(); i++) r.time[i] = Math.max(r.time[i - 1], t.nodes.get(i).getTime() - t0);
     r.seconds = r.time[r.size() - 1];
 
-    r.maneuvers.add(new Maneuver(Maneuver.Type.PARTI, 0));
+    // il percorso comincia alle spalle: chi guida deve saperlo
+    boolean dietro = q.heading >= 0 && q.mode != RouteRequest.Mode.PIEDI && Math.abs(Geo.angle(q.heading, it.navigatore.core.StreetNames.pointAt(r, Math.min(15, r.meters / 2))[2])) > 130;
+    r.maneuvers.add(new Maneuver(dietro ? Maneuver.Type.INVERSIONE : Maneuver.Type.PARTI, 0));
     if (t.voiceHints != null) for (VoiceHint h : t.voiceHints.list) {
       Maneuver.Type ty = tipo(h.cmd);
       if (ty == null || h.indexInTrack <= 0 || h.indexInTrack >= r.size() - 1) continue;

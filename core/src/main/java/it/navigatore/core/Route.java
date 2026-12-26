@@ -24,6 +24,8 @@ public final class Route {
   public double delay = -1;
   public double ascent;
   public double unpavedMeters;
+  /** I tempi tengono già conto dell'ora. */
+  public boolean adattato;
   /** Quota del percorso su strade di cui si conosce la velocità vera, fra 0 e 1. */
   public double noti;
   public boolean toll, motorway, ferry, offline;
@@ -88,6 +90,12 @@ public final class Route {
       }
     }
     return tot == 0 ? 0 : (double) hit / tot;
+  }
+
+  /** Distanza di un punto dai primi metri del percorso. */
+  public double vicino(double la, double lo, double entro) {
+    double d = 1e9; for (int i = 1; i < size() && cum[i - 1] <= entro; i++) d = Math.min(d, Geo.project(la, lo, lat[i - 1], lon[i - 1], lat[i], lon[i])[1]);
+    return d;
   }
 
   public String toGeoJson() {

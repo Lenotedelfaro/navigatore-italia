@@ -92,12 +92,13 @@ function scarica($u) {
 function raccolta($conf, $n) {
   $c = cartella($conf); $f = "$c/$n"; $eta = is_file($f) ? time() - filemtime($f) : 1e9; $freno = "$c/$n.prova";
   // si rinnova ogni sei ore; se la fonte non risponde si riprova dopo dieci minuti e intanto vale la copia vecchia
-  if ($eta > 21600 && (!is_file($freno) || time() - filemtime($freno) > 600)) {
-    @touch($freno); foreach (isset($conf['raccolte']) ? $conf['raccolte'] : RACCOLTE as $b) { $t = scarica($b . $n); if ($t && strlen($t) > 40 && json_decode($t, true)) { file_put_contents("$f.nuovo", $t); rename("$f.nuovo", $f); break; } }
+  if ($eta > (substr($n, -4) === '.bin' ? 259200 : 21600) && (!is_file($freno) || time() - filemtime($freno) > 600)) {
+    @touch($freno); foreach (isset($conf['raccolte']) ? $conf['raccolte'] : RACCOLTE as $b) { $t = scarica($b . $n); if ($t && strlen($t) > 40 && (substr($n, -4) === '.bin' ? substr($t, 0, 4) === 'VIE1' : json_decode($t, true))) { file_put_contents("$f.nuovo", $t); rename("$f.nuovo", $f); break; } }
   }
   clearstatcache(); if (!is_file($f)) no('Dati non ancora disponibili: riprova fra poco.', 503);
   $e = '"' . filemtime($f) . '-' . filesize($f) . '"'; header('Cache-Control: public, max-age=3600'); header('ETag: ' . $e);
   if (isset($_SERVER['HTTP_IF_NONE_MATCH']) && strpos($_SERVER['HTTP_IF_NONE_MATCH'], trim($e, '"')) !== false) { http_response_code(304); exit; }
+  if (substr($n, -4) === '.bin') header('Content-Type: application/octet-stream');
   $zip = isset($_SERVER['HTTP_ACCEPT_ENCODING']) && strpos($_SERVER['HTTP_ACCEPT_ENCODING'], 'gzip') !== false && function_exists('gzencode') && !ini_get('zlib.output_compression');
   if (!$zip) { readfile($f); exit; }
   if (!is_file("$f.gz") || filemtime("$f.gz") < filemtime($f)) file_put_contents("$f.gz", gzencode(file_get_contents($f), 6));
@@ -143,7 +144,7 @@ function pulizia($ora) {
 
 try {
   if (!$conf) no('Manca il file config.php.', 500);
-  if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['dati']) && in_array($_GET['dati'], ['prezzi.json', 'farmacie.json', 'strada.json', 'turni.json'], true)) raccolta($conf, $_GET['dati']);
+  if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['dati']) && in_array($_GET['dati'], ['prezzi.json', 'farmacie.json', 'strada.json', 'turni.json', 'vietate.bin'], true)) raccolta($conf, $_GET['dati']);
   if ($_SERVER['REQUEST_METHOD'] !== 'POST') no('PartiOra: servizio attivo.', 405);
   $corpo = file_get_contents('php://input', false, null, 0, 60001); if (strlen($corpo) > 60000) no('Richiesta troppo grande.', 413);
   $r = json_decode($corpo, true); if (!is_array($r) || !isset($r['azione']) || !is_string($r['azione'])) no('Richiesta non valida.');

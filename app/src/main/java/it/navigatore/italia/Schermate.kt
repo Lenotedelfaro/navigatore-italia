@@ -115,6 +115,8 @@ val Forte = FontWeight.ExtraBold; val Medio = FontWeight.Bold
 object Ic {
     const val STRATI = "M13 3l10 5.5-10 5.5L3 8.5zM3 13.500L13 19l10-5.500M3 18.200l10 5.500 10-5.500"
     const val AUTO = "M4 17v-3.500l2.500-6A2 2 0 0 1 8.400 6.200h9.200a2 2 0 0 1 1.900 1.300l2.500 6V20h-3v-2H7v2H4zM4.500 13h17M7.500 15.500h2M16.500 15.500h2"
+    const val MOTO = "M9.500 18.500a3.700 3.700 0 1 1-7.400 0a3.700 3.700 0 0 1 7.400 0M23.900 18.500a3.700 3.700 0 1 1-7.400 0a3.700 3.700 0 0 1 7.400 0M5.800 18.500l3.700-6h6.500l-3 6H9.500M20.200 18.500l-4-11h-3.200M9.500 12.500L7.500 10H3.500M16 7.500h2.500"
+    const val OMINO = "M16.300 4.300a2.100 2.100 0 1 1-4.200 0a2.100 2.100 0 0 1 4.200 0M13.500 9l-1.300 7M12.200 16l4 2.800 1 5.200M12.200 16l-1.700 4-3.500 4M13.500 9l-4.300 2.200-1 4.300M13.500 9l2.500 4 3.800 1.300"
     const val REGOLA = "M4 7h10M20 7h2M4 13h3M13 13h9M4 19h11M21 19h1M19.500 7a2.500 2.500 0 1 1-5 0a2.500 2.500 0 0 1 5 0M12.500 13a2.500 2.500 0 1 1-5 0a2.500 2.500 0 0 1 5 0M20.500 19a2.500 2.500 0 1 1-5 0a2.500 2.500 0 0 1 5 0"
     const val QUI = "M22 4L3.500 11.500l8 3 3 8z"; const val X = "M6 6l14 14M20 6L6 20"; const val INDIETRO = "M16 5l-8 8 8 8"
     const val VOCE = "M4 10v6h4l6 5V5l-6 5zM18 9.500a5 5 0 0 1 0 7M21 6.500a9.500 9.500 0 0 1 0 13"; const val MUTO = "M4 10v6h4l6 5V5l-6 5zM18 10l6 6M24 10l-6 6"
@@ -145,6 +147,12 @@ private const val DRITTO = "M26 48V8M14 20L26 7l12 13"
 @Composable fun <X> Scelte(v: List<Pair<X, String>>, ora: X, col: Color = LocalTinte.current.primo, mod: Modifier = Modifier, fai: (X) -> Unit) { val k = LocalTinte.current
     Row(mod.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(k.campo).padding(4.dp), Arrangement.spacedBy(4.dp)) { v.forEach { (id, t) -> val on = id == ora
         Box(Modifier.weight(1f).height(44.dp).clip(RoundedCornerShape(9.dp)).background(if (on) col else Color.Transparent).clickable { fai(id) }, Alignment.Center) { T(t, Modifier.padding(top = 2.dp), 15.sp, Medio, if (on) (if (col == k.primo) k.suPrimo else k.su) else k.testo, 1) } } } }
+/** Auto, moto o a piedi: si vede sempre quale mezzo è in uso e si cambia con un tocco. */
+@Composable fun Mezzi(m: Motore, mod: Modifier = Modifier) { val k = LocalTinte.current; val f = RoundedCornerShape(16.dp)
+    Row(mod.shadow(5.dp, f).background(k.su, f).padding(4.dp), Arrangement.spacedBy(3.dp)) { for ((id, t, i) in MEZZI) { val on = m.modo == id
+        Row(Modifier.height(48.dp).clip(RoundedCornerShape(12.dp)).background(if (on) k.primo else Color.Transparent).clickable(onClickLabel = t) { m.cambiaMezzo(id) }.semantics { contentDescription = t }.padding(horizontal = 11.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+            Icona(i, Modifier.size(26.dp), 26f, 2.2f, if (on) k.suPrimo else k.testo); if (on) T(t, Modifier.padding(top = 3.dp), 15.sp, Forte, k.suPrimo) } } } }
+val MEZZI = listOf(Triple("auto", "Auto", Ic.AUTO), Triple("moto", "Moto", Ic.MOTO), Triple("piedi", "A piedi", Ic.OMINO))
 @Composable fun Targa(r: String, col: Color, mod: Modifier = Modifier.width(54.dp)) = Box(mod.height(30.dp).clip(RoundedCornerShape(6.dp)).background(col), Alignment.Center) { T(r, Modifier.padding(top = 2.dp, start = 3.dp, end = 3.dp), 14.sp, Forte, Color.White, 1) }
 private fun autostrada(r: String) = Regex("^(A|RA|E) ?\\d.*").matches(r)
 private val Verde = c(0x00703C); private val Blu = c(0x0B4EA2); private val Bruno = c(0x8A4B14)
@@ -254,10 +262,14 @@ private val Verde = c(0x00703C); private val Blu = c(0x0B4EA2); private val Brun
     if (!attivo && utile == null) Row(Modifier.align(Alignment.TopStart).safeDrawingPadding().padding(top = 74.dp, end = 72.dp).horizontalScroll(rememberScrollState()).padding(12.dp, 0.dp, 12.dp, 8.dp), Arrangement.spacedBy(6.dp)) { UTILI.sortedBy { ORDINE.indexOf(it.id) }.forEach { u -> Pillolina(u.nome) { utile = u } } }
     utile?.let { Vicini(m, it) { utile = null } }
     DisposableEffect(utile != null) { m.elenco = utile != null; onDispose { m.elenco = false } }
-    if (!attivo && utile == null && (m.memoria.sosta != null || m.zone.mappe().isEmpty() || m.aggiornamenti.pronta.isNotEmpty())) Row(Modifier.align(Alignment.BottomStart).safeDrawingPadding().padding(bottom = 26.dp).horizontalScroll(rememberScrollState()).padding(12.dp, 8.dp), Arrangement.spacedBy(8.dp)) {
+    if (!attivo && utile == null) Column(Modifier.align(Alignment.BottomStart).safeDrawingPadding().padding(bottom = 26.dp), Arrangement.spacedBy(2.dp)) {
+        Row(Modifier.horizontalScroll(rememberScrollState()).padding(12.dp, 8.dp), Arrangement.spacedBy(8.dp)) {
+        m.aPiedi?.let { l -> Pillola("Prosegui a piedi") { m.aPiedi = null; m.cambiaMezzo("piedi"); m.vaiA(l) } }
         if (m.aggiornamenti.pronta.isNotEmpty()) Pillola("Aggiorna l'app") { apri("app") }
-        m.memoria.sosta?.let { s -> Pillola("Torna all'auto") { m.memoria.modo = "piedi"; m.vaiA(s) } }
+        m.memoria.sosta?.let { s -> Pillola("Torna all'auto") { m.cambiaMezzo("piedi"); m.vaiA(s) } }
         if (m.zone.mappe().isEmpty()) Pillola("Scarica le mappe offline") { apri("zone") }
+        }
+        Mezzi(m, Modifier.padding(start = 12.dp))
     }
 }
 @Composable private fun Riga1(r: Luogo, togli: (() -> Unit)? = null, nota: String = "", vai: () -> Unit) { val k = LocalTinte.current
@@ -329,13 +341,13 @@ private val ORDINE = listOf("benzinai", "farmacie", "bar", "pizzerie", "ristoran
         if (salva && meta != null) { T("Salva come", peso = Medio); Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf("preferito" to "Preferito", "casa" to "Casa", "lavoro" to "Lavoro").forEach { (id, t) -> Gettone(t, false) { o.salva(meta.copy(tipo = ""), id); m.luoghiCambiati(); salva = false; m.avviso = "Salvato" } } } }
         if (meta != null) Dettagli(m, meta)
         m.partenza?.let { T("Simulazione da ${it.nome}", dim = 15.sp, col = k.tenue) }
-        Scelte(listOf("auto" to "Auto", "moto" to "Moto", "piedi" to "A piedi"), o.modo) { o.modo = it; m.ricalcola() }
+        Scelte(listOf("auto" to "Auto", "moto" to "Moto", "piedi" to "A piedi"), o.modo) { m.cambiaMezzo(it) }
         Row(Modifier.horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) {
             if (o.modo != "piedi") { Gettone("Evita caselli", o.attiva("caselli")) { gira("caselli") }; Gettone("Evita autostrade", o.attiva("autostrade")) { gira("autostrade") }; Gettone("Panoramiche", o.attiva("panoramiche")) { gira("panoramiche") } }
             Gettone(listOf("Sterrate: evita", "Sterrate: consenti", "Sterrate: preferisci")[o.sterrate], o.sterrate > 0) { o.sterrate = (o.sterrate + 1) % 3; m.ricalcola() }
             Gettone("Altre", false, opzioni)
         }
-        if (m.calcola) Row(Modifier.padding(vertical = 14.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { CircularProgressIndicator(Modifier.size(24.dp), k.primo, 3.dp); T("Calcolo il percorso…", peso = Medio) }
+        if (m.calcola) Row(Modifier.padding(vertical = 14.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { CircularProgressIndicator(Modifier.size(24.dp), k.primo, 3.dp); T(if (m.percorsi.isEmpty()) "Calcolo il percorso…" else "Cerco anche altre strade…", peso = Medio) }
         if (m.errore.isNotEmpty()) { T(m.errore, Modifier.padding(vertical = 8.dp)); Bottone("Riprova", Modifier.fillMaxWidth(), false, m::ricalcola) }
         Column { m.percorsi.forEachIndexed { i, r -> Voce(r, i == m.scelto) { m.scegli(i) } } }
         if (m.meteo.isNotEmpty()) Box(Modifier.fillMaxWidth().background(c(0xFFF3C2), RoundedCornerShape(12.dp)).padding(14.dp, 12.dp, 14.dp, 9.dp)) { T(m.meteo, dim = 15.sp, peso = Medio, col = c(0x3A2C00)) }
@@ -357,7 +369,7 @@ private val ORDINE = listOf("benzinai", "farmacie", "bar", "pizzerie", "ristoran
 }
 
 @Composable private fun BoxScope.Guida(m: Motore) {
-    val k = LocalTinte.current; val ctx = LocalContext.current; val s = m.stato; var esci by remember { mutableStateOf(false) }; var segnala by remember { mutableStateOf(false) }; BackHandler { if (segnala) segnala = false else esci = !esci }
+    val k = LocalTinte.current; val ctx = LocalContext.current; val s = m.stato; var esci by remember { mutableStateOf(false) }; var segnala by remember { mutableStateOf(false) }; var mezzo by remember { mutableStateOf(false) }; BackHandler { if (segnala) segnala = false else if (mezzo) mezzo = false else esci = !esci }
     val n = s?.next; val basso = m.memoria.stile == "plastico" && LocalConfiguration.current.screenWidthDp <= 700
     val fondo = if (k.bordo == Color.Transparent) k.cartello else if (s?.unpaved == true) Bruno else if (n != null && autostrada(n.ref)) Verde else k.cartello
     if (n != null) Column(Modifier.align(if (basso) Alignment.BottomStart else Alignment.TopStart).then(if (basso) Modifier.navigationBarsPadding().padding(bottom = 92.dp) else Modifier.safeDrawingPadding()).padding(12.dp).widthIn(max = 420.dp)) {
@@ -373,8 +385,10 @@ private val ORDINE = listOf("benzinai", "farmacie", "bar", "pizzerie", "ristoran
             Icona(if (a.mobile) CAVALLETTO else CAMERA, Modifier.size(30.dp), 30f, 2.4f, Color.White); Column { T(if (a.mobile) "Autovelox mobile segnalato" else "Autovelox", peso = Forte, dim = 17.sp, col = Color.White); T("tra " + NavEngine.shortDistance(a.tra.toDouble()) + if (a.limite > 0) ", limite ${a.limite}" else "", peso = Medio, dim = 15.sp, col = Color.White) } } }
         m.area?.let { a -> Row(Modifier.padding(top = 8.dp).background(Verde, RoundedCornerShape(8.dp)).padding(10.dp, 6.dp, 12.dp, 4.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) { Icona(POMPA, Modifier.size(18.dp), 26f, 2.6f, Color.White); Column { T(a.nome.let { n -> if (n.startsWith("Area", true)) n else "Area di servizio $n" } + ", " + NavEngine.shortDistance(a.tra.toDouble()), peso = Medio, dim = 14.sp, col = Color.White, righe = 1); if (a.prezzo.isNotEmpty()) T(a.prezzo, dim = 13.sp, col = Color.White) } } }
     }
-    if (m.modo != "piedi") Column(Modifier.align(Alignment.BottomStart).then(if (basso) Modifier.navigationBarsPadding() else Modifier).padding(start = 14.dp, bottom = if (basso) 230.dp else with(androidx.compose.ui.platform.LocalDensity.current) { m.pannello.toDp() } + 10.dp), Arrangement.spacedBy(4.dp), Alignment.CenterHorizontally) {
-        if (!m.prova) { Tondo("Segnala un autovelox mobile", fai = { segnala = true }) { Icona(CAVALLETTO, Modifier.size(28.dp), 30f, 2.6f, c(0xC8171E)) }; Spacer(Modifier.height(6.dp)) }
+    Column(Modifier.align(Alignment.BottomStart).then(if (basso) Modifier.navigationBarsPadding() else Modifier).padding(start = 14.dp, bottom = if (basso) 230.dp else with(androidx.compose.ui.platform.LocalDensity.current) { m.pannello.toDp() } + 10.dp), Arrangement.spacedBy(4.dp), Alignment.CenterHorizontally) {
+        if (!m.prova) { Tondo("Cambia mezzo", fai = { mezzo = !mezzo; segnala = false }) { Icona(MEZZI.first { it.first == m.modo }.third) }; Spacer(Modifier.height(6.dp)) }
+        if (m.modo == "piedi") return@Column
+        if (!m.prova) { Tondo("Segnala un autovelox mobile", fai = { segnala = true; mezzo = false }) { Icona(CAVALLETTO, Modifier.size(28.dp), 30f, 2.6f, c(0xC8171E)) }; Spacer(Modifier.height(6.dp)) }
         val lim = s?.limit ?: 0; val kmh = (m.velocita * 3.6).toInt(); val troppo = lim > 0 && kmh > lim + 5
         if (lim > 0) Box(Modifier.size(58.dp).background(Color.White, CircleShape).border(8.dp, c(0xC8171E), CircleShape), Alignment.Center) { T("$lim", Modifier.padding(top = 3.dp), if (lim > 99) 19.sp else 23.sp, Forte, c(0x14202B)) }
         Box(Modifier.background(if (troppo) c(0xC8171E) else k.testo, RoundedCornerShape(8.dp)).padding(9.dp, 6.dp, 9.dp, 3.dp)) { T("$kmh km/h", peso = Forte, col = if (troppo) Color.White else k.su) }
@@ -383,7 +397,8 @@ private val ORDINE = listOf("benzinai", "farmacie", "bar", "pizzerie", "ristoran
     Column(Modifier.align(Alignment.BottomStart).widthIn(max = 460.dp).fillMaxWidth().onSizeChanged { m.pannello = it.height }.shadow(12.dp, f).background(k.su, f).navigationBarsPadding().padding(16.dp), Arrangement.spacedBy(12.dp)) {
         m.proposta?.let { p -> T("Più rapido per ${p.route.via.ifEmpty { "un'altra strada" }}: ${p.minuti} min in meno", peso = Medio, dim = 17.sp); Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { Bottone("Cambia strada", Modifier.weight(1f)) { m.rispondi(true) }; Bottone("Resta", pieno = false) { m.rispondi(false) } } }
         val ancora = m.ancora
-        if (segnala) { T("Vedi un autovelox mobile qui?", peso = Medio, dim = 17.sp); Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { Bottone("Segnala", Modifier.weight(1f)) { segnala = false; m.segnala() }; Bottone("Annulla", pieno = false) { segnala = false } } }
+        if (mezzo) { T("Come prosegui?", peso = Medio, dim = 17.sp); Scelte(MEZZI.map { it.first to it.second }, m.modo) { mezzo = false; m.cambiaMezzo(it) } }
+        else if (segnala) { T("Vedi un autovelox mobile qui?", peso = Medio, dim = 17.sp); Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { Bottone("Segnala", Modifier.weight(1f)) { segnala = false; m.segnala() }; Bottone("Annulla", pieno = false) { segnala = false } } }
         else if (ancora != null) { T("L'autovelox mobile c'è ancora?", peso = Medio, dim = 17.sp); Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { Bottone("Sì", Modifier.weight(1f)) { m.conferma(ancora, true) }; Bottone("Non c'è più", Modifier.weight(1f), false) { m.conferma(ancora, false) } } }
         if (esci) { T("Terminare la navigazione?", peso = Medio, dim = 17.sp); Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { Bottone("Termina", Modifier.weight(1f)) { m.termina() }; Bottone("Continua", pieno = false) { esci = false } } }
         else { if (m.prova) Scelte(listOf(1 to "Velocità reale", 5 to "5 volte", 20 to "20 volte"), m.rapidita) { m.rapidita = it }

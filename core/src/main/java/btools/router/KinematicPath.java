@@ -37,11 +37,14 @@ final class KinematicPath extends OsmPath {
 
     double cost = 0.;
     double extraTime = 0.;
+    double giro = 0.;
 
     if (isStartpoint) {
       // for forward direction, we start with target speed
       if (!rc.inverseDirection) {
-        extraTime = 0.5 * (1. - cosangle) * 40.; // 40 seconds turn penalty
+        extraTime = 0.5 * (1. - cosangle) * 12.;
+        // PartiOra: girarsi in mezzo alla strada spesso è vietato, conviene solo se l'altra via è molto più lunga (pesa nella scelta, non nei tempi mostrati)
+        if (rc.startDirectionValid) giro = Math.max(0., -cosangle) * 180.;
       }
     } else {
       double turnspeed = 999.; // just high
@@ -136,7 +139,7 @@ final class KinematicPath extends OsmPath {
 
     cost += dist * cf + 0.5f;
 
-    cost += (extraTime * km.pw / km.cost0);
+    cost += ((extraTime + giro) * km.pw / km.cost0);
     totalTime += extraTime;
 
     cost += distanceCost;

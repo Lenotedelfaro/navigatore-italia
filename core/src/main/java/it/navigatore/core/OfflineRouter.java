@@ -32,27 +32,18 @@ public final class OfflineRouter {
   }
 
   public List<Route> route(RouteRequest q) throws Exception {
-    try { return calcola(q); }
-    catch (Exception e) {
-      // partenza o arrivo su una strada isolata, per esempio un centro storico chiuso alle auto: si usa la strada aperta più vicina
-      String m = e.getCause() == null ? "" : String.valueOf(e.getCause().getMessage());
-      boolean partenza = m.contains("no track found") || m.contains("start island");
-      if (q.mode == RouteRequest.Mode.PIEDI || !partenza && !m.contains("island")) throw e;
-      long fine = System.nanoTime() + 12_000_000_000L;
-      // il messaggio non dice con certezza quale dei due capi è isolato: si provano entrambi, allargandosi un po' alla volta
-      for (double r = 70; r <= 700; r *= 1.6) for (int i = 0; i < 16 && System.nanoTime() < fine; i++) {
-        double a = (i / 2) * Math.PI / 4 + r, la = r * Math.cos(a) / 111320, lo = r * Math.sin(a) / (111320 * Math.cos(Math.toRadians(q.toLat)));
-        RouteRequest c = q.copy(); c.alternatives = 0;
-        if (i % 2 == (partenza ? 1 : 0)) { c.toLat = q.toLat + la; c.toLon = q.toLon + lo; } else { c.fromLat = q.fromLat + la; c.fromLon = q.fromLon + lo; }
-        try { calcola(c); } catch (Exception x) {
-          String n = x.getCause() == null ? "" : String.valueOf(x.getCause().getMessage());
-          if (n.contains("terminated") || n.contains("killed")) throw x;
-          continue;
-        }
-        c.alternatives = q.alternatives; return calcola(c);
-      }
-      throw e;
-    }
+    if (q.mode == RouteRequest.Mode.PIEDI || q.suStrada) return calcola(q);
+    // partenza o arrivo in un centro storico chiuso, in un cortile, sul molo di un porto: si usa la strada aperta più vicina
+    RouteRequest c = q.copy(); boolean noto = false; double[] p = null, a = null;
+    try {
+      p = PercorsoOffline.collegato(segments, profiles, q, q.fromLat, q.fromLon, false, Math.min(96, memoryMb));
+      a = PercorsoOffline.collegato(segments, profiles, q, q.toLat, q.toLon, true, Math.min(96, memoryMb));
+      noto = p != null && a != null;
+    } catch (RuntimeException e) { if (String.valueOf(e.getMessage()).contains("position not mapped")) throw new Exception(message(e), e); /* altrimenti si prova con i punti così come sono */ }
+    if (p != null && Geo.dist(p[0], p[1], q.fromLat, q.fromLon) > 25) { c.fromLat = p[0]; c.fromLon = p[1]; if (Geo.dist(p[0], p[1], q.fromLat, q.fromLon) > 60) c.heading = -1; }
+    if (a != null && Geo.dist(a[0], a[1], q.toLat, q.toLon) > 25) { c.toLat = a[0]; c.toLon = a[1]; }
+    try { return calcola(noto ? c : q); }
+    catch (Exception e) { if (!noto || String.valueOf(e.getMessage()).contains("annullato")) throw e; return calcola(q); }
   }
 
   private List<Route> calcola(RouteRequest q) throws Exception {
@@ -61,11 +52,12 @@ public final class OfflineRouter {
     ExecutorService ex = Executors.newFixedThreadPool(cores, r -> new Thread(null, r, "percorso", 1 << 22));
     List<Route> out = new ArrayList<>();
     Exception first = null;
+    List<PercorsoOffline> miei = new ArrayList<>(); // durante la guida possono correre due calcoli insieme: ognuno ferma solo i suoi
     try {
       List<Future<Route>> fs = new ArrayList<>();
       for (int i = 0; i < n; i++) {
         PercorsoOffline p = new PercorsoOffline(segments, profiles, q, i, Math.max(48, memoryMb / cores));
-        synchronized (running) { running.add(p); }
+        miei.add(p); synchronized (running) { running.add(p); }
         fs.add(ex.submit(p::calcola));
       }
       long t0 = System.nanoTime(), limit = 0;
@@ -80,15 +72,16 @@ public final class OfflineRouter {
           if (r.seconds > out.get(0).seconds * k + 240) dup = true;
         }
         if (!dup) out.add(r);
+        if (i == 0 && n > 1 && q.prima != null) q.prima.accept(r); // il migliore si mostra subito, le alternative arrivano dopo
       } catch (java.util.concurrent.TimeoutException e) {
         break;
       } catch (java.util.concurrent.ExecutionException e) {
         if (i == 0) first = new Exception(message(e.getCause()), e.getCause());
       }
     } finally {
-      cancel();
+      for (PercorsoOffline p : miei) p.annulla();
       ex.shutdownNow();
-      synchronized (running) { running.clear(); }
+      synchronized (running) { running.removeAll(miei); }
     }
     if (out.isEmpty()) throw first != null ? first : new Exception("Percorso non trovato");
     return out;

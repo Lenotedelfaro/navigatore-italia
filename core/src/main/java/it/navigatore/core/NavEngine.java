@@ -9,6 +9,8 @@ public final class NavEngine {
     public double toNext;
     public int limit;
     public boolean unpaved, motorway, arrived, offRoute;
+    /** La posizione è agganciata al percorso. */
+    public boolean su;
     /** Da pronunciare adesso, null se niente. */
     public String say;
   }
@@ -20,6 +22,9 @@ public final class NavEngine {
   private boolean started = false;
 
   public NavEngine(Route route, RouteRequest.Mode mode) { this.route = route; this.mode = mode; }
+  /** Percorso rifatto mentre si guida: niente "Parti da", solo le svolte e, se serve, l'invito a girarsi. */
+  public NavEngine ripresa() { ripresa = true; return this; }
+  private boolean ripresa;
 
   public State update(double lat, double lon, double heading, double speed, double accuracy) {
     Route r = route;
@@ -41,13 +46,17 @@ public final class NavEngine {
     }
     State s = new State();
     double[] pr = Geo.project(lat, lon, r.lat[bi - 1], r.lon[bi - 1], r.lat[bi], r.lon[bi]);
-    double tol = (mode == RouteRequest.Mode.PIEDI ? 30 : 40) + Math.min(accuracy, 40);
+    double giro = heading < 0 ? 0 : Math.abs(Geo.angle(heading, Geo.bearing(r.lat[bi - 1], r.lon[bi - 1], r.lat[bi], r.lon[bi])));
+    double tol = (mode == RouteRequest.Mode.PIEDI ? 25 : 28) + Math.min(accuracy, 35);
     s.off = pr[1];
     boolean wrongWay = speed > 4 && heading >= 0 && best - pr[1] > 35;
-    if (pr[1] > tol || wrongWay) offCount++; else offCount = 0;
+    // ha girato in un'altra via: la direzione lo dice prima della distanza
+    boolean devia = speed > 3 && giro > 45 && pr[1] > 14 + Math.min(accuracy, 30) * 0.6;
+    // con un segnale pessimo non si può dire che ha sbagliato strada: si aspetta quello dopo
+    if (accuracy <= 50) { if (pr[1] > tol || wrongWay || devia) offCount += devia && accuracy < 16 ? 2 : 1; else offCount = 0; } else if (pr[1] <= tol) offCount = 0;
     s.offRoute = offCount >= 3;
     if (offCount == 0) { seg = bi; along = r.cum[bi - 1] + (r.cum[bi] - r.cum[bi - 1]) * bt; }
-    s.along = along;
+    s.along = along; s.su = offCount == 0;
     s.lat = offCount > 0 ? lat : r.lat[bi - 1] + (r.lat[bi] - r.lat[bi - 1]) * bt;
     s.lon = offCount > 0 ? lon : r.lon[bi - 1] + (r.lon[bi] - r.lon[bi - 1]) * bt;
     s.bearing = offCount > 0 && heading >= 0 ? heading : Geo.bearing(r.lat[bi - 1], r.lon[bi - 1], r.lat[bi], r.lon[bi]);
@@ -72,7 +81,7 @@ public final class NavEngine {
   private int nextIndex(double at) {
     for (int i = 0; i < route.maneuvers.size(); i++) {
       Maneuver m = route.maneuvers.get(i);
-      if (m.type == Maneuver.Type.PARTI) continue;
+      if (m.type == Maneuver.Type.PARTI || i == 0 && m.type == Maneuver.Type.INVERSIONE) continue;
       if (m.at > at + 1 || i == route.maneuvers.size() - 1) return i;
     }
     return -1;
@@ -81,6 +90,7 @@ public final class NavEngine {
   private String speech(int k, State s, double speed) {
     if (!started) {
       started = true;
+      if (ripresa) { if (route.maneuvers.get(0).type == Maneuver.Type.INVERSIONE) { spoken = k; stage = s.toNext > far(speed) ? 1 : 2; return "Appena puoi fai inversione."; } } else
       if (s.toNext > 400) { spoken = k; stage = s.toNext > far(speed) ? 1 : 2; return route.maneuvers.get(0).phrase() + ". Prosegui per " + distance(s.toNext) + "."; }
     }
     if (k != spoken) { spoken = k; stage = 0; }

@@ -19,6 +19,8 @@ import org.maplibre.android.maps.Style
 import org.maplibre.android.style.sources.GeoJsonSource
 import kotlin.math.exp
 
+private const val VUOTO = """{"type":"FeatureCollection","features":[]}"""
+
 /** Mappa e veicolo, tenuti allineati fotogramma per fotogramma. */
 @SuppressLint("ViewConstructor")
 class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreographer.FrameCallback {
@@ -90,6 +92,34 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         metti("velox", insieme(m.velox.map { punto(it[0], it[1], "autovelox") }))
     }
 
+    /** La strada già percorsa: la parte vecchia cambia di rado, quella vicina al veicolo quasi a ogni fotogramma. */
+    private var disegnata = -1; private var fattaT = 0L; private var fattaLa = 0.0; private var fattaLo = 0.0; private var fattaStile: Style? = null
+    private fun percorsa(t: Long) {
+        val s = stile ?: return; val nuovo = fattaStile !== s; if (!nuovo && t - fattaT < 180_000_000L) return
+        val f = m.fatta; val v = f.versione
+        if (nuovo || v != disegnata) { fattaStile = s; disegnata = v; s.getSourceAs<GeoJsonSource>("fatta")?.setGeoJson(f.chiusa()) } else if (Math.abs(pLat - fattaLa) + Math.abs(pLon - fattaLo) < 8e-6) return
+        fattaT = t; fattaLa = pLat; fattaLo = pLon; s.getSourceAs<GeoJsonSource>("fatta-ora")?.setGeoJson(if (m.guida == null) VUOTO else f.recente(pLat, pLon))
+    }
+
+    // --- aggancio alla strada quando si gira senza percorso ---
+    private var strade: Array<String> = emptyArray(); private var stradeDi: Style? = null; private var agganciata: Posizione? = null
+    private var dLat = 0.0; private var dLon = 0.0; private var dDir = -1.0
+    /** Sposta l'auto sulla carreggiata più vicina che va nella stessa direzione: il GPS sbaglia di qualche metro e la metterebbe sui palazzi. */
+    private fun aggancia(x: MapLibreMap, p: Posizione) {
+        if (p === agganciata) return; agganciata = p
+        if (m.modo == "piedi") { dLat = 0.0; dLon = 0.0; dDir = -1.0; return }
+        if (m.velocita < 1.5) return // da fermi resta dove si è fermata
+        val s = stile ?: return; if (stradeDi !== s) { stradeDi = s; strade = s.layers.filterIsInstance<org.maplibre.android.style.layers.LineLayer>().filter { it.sourceLayer == "transportation" }.map { it.id }.toTypedArray() }
+        val c = x.projection.toScreenLocation(LatLng(p.lat, p.lon)); if (strade.isEmpty() || c.x < 0 || c.y < 0 || c.x > width || c.y > height) { dLat = 0.0; dLon = 0.0; dDir = -1.0; return }
+        val raggio = (22 / x.projection.getMetersPerPixelAtLatitude(p.lat)).toFloat().coerceIn(6f, 400f)
+        var d = 20.0; var la = 0.0; var lo = 0.0; var dir = -1.0
+        fun prova(l: List<org.maplibre.geojson.Point>) { for (i in 1 until l.size) { val a = l[i - 1]; val b = l[i]; val q = Geo.project(p.lat, p.lon, a.latitude(), a.longitude(), b.latitude(), b.longitude()); if (q[1] > d) continue
+            val r = Geo.bearing(a.latitude(), a.longitude(), b.latitude(), b.longitude()); val g = Math.abs(Geo.angle(p.dir, r)); val scarto = minOf(g, 180 - g); if (scarto > 32) continue
+            val costo = q[1] + scarto / 5; if (costo < d) { d = costo; la = a.latitude() + (b.latitude() - a.latitude()) * q[0]; lo = a.longitude() + (b.longitude() - a.longitude()) * q[0]; dir = if (g > 90) (r + 180) % 360 else r } } }
+        try { for (f in x.queryRenderedFeatures(android.graphics.RectF(c.x - raggio, c.y - raggio, c.x + raggio, c.y + raggio), *strade)) when (val g = f.geometry()) { is org.maplibre.geojson.LineString -> prova(g.coordinates()); is org.maplibre.geojson.MultiLineString -> g.coordinates().forEach(::prova); else -> Unit } } catch (e: Exception) { /* mappa in caricamento */ }
+        if (dir >= 0) { dLat = la - p.lat; dLon = lo - p.lon; dDir = dir } else { dLat = 0.0; dLon = 0.0; dDir = -1.0 }
+    }
+
     fun veicoloScelto() {
         val v = m.veicolo; val mio = m.modelloMio()
         veicolo.carica(if (v === MIO) "mio${mio.lastModified()}" else v.id + m.aggiornamenti.contenuti, { if (v === MIO) mio.readBytes() else Risorse.byte(context, "modelli/${v.id}.glb") }, v.lungo, if (v === MIO) m.memoria.giro else 0)
@@ -147,7 +177,8 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         if (p != null) {
             if (!pronta || Geo.dist(pLat, pLon, p.lat, p.lon) > 400) { pLat = p.lat; pLon = p.lon; pDir = p.dir; pronta = true }
             // si anticipa la posizione in base alla velocità, così il movimento resta continuo fra un segnale e l'altro
-            val (tLat, tLon, tDir) = m.prevista(t) ?: Triple(p.lat, p.lon, p.dir)
+            var (tLat, tLon, tDir) = m.prevista(t) ?: Triple(p.lat, p.lon, p.dir)
+            if (m.guida == null && !m.risparmia) { aggancia(x, p); tLat += dLat; tLon += dLon; if (dDir >= 0) tDir = dDir } else { dLat = 0.0; dLon = 0.0; dDir = -1.0 }
             val k = 1 - exp(-vero * 5.0); // tempo vero: su un telefono lento l'auto non deve restare indietro
              pLat += (tLat - pLat) * k; pLon += (tLon - pLon) * k
             if (Geo.dist(pLat, pLon, tLat, tLon) < 0.02) { pLat = tLat; pLon = tLon }
@@ -169,7 +200,7 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
                 x.moveCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng(pLat + avanti * Math.cos(a) / 111320, pLon + avanti * Math.sin(a) / (111320 * coseno))).zoom(zoom).bearing(pDir).tilt(60.0).padding(lato, height * 0.55, 0.0, 0.0).build()))
             } else x.moveCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng(pLat, pLon)).zoom(zoom).bearing(if (vista == "nord") 0.0 else pDir).tilt(if (!m.tre) 0.0 else if (vista == "ampia") 48.0 else 60.0).padding(lato, margine, 0.0, 0.0).build()))
         }
-        intorno(t, x)
+        intorno(t, x); percorsa(t)
         val c = x.cameraPosition; val pad = c.padding
         c.target?.let { q.lat = it.latitude; q.lon = it.longitude }
         q.zoom = c.zoom; q.rotta = c.bearing; q.inclina = c.tilt

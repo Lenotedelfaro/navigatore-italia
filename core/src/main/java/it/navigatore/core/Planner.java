@@ -13,6 +13,8 @@ public final class Planner {
   public StreetNames names;
   public Ztl ztl;
   public Strade strade;
+  /** Scalinate e strade chiuse, null se non ancora scaricate. */
+  public Vietate vietate;
   public String tomtomKey = "";
   /** true per non usare mai la rete. */
   public boolean onlyOffline;
@@ -34,7 +36,7 @@ public final class Planner {
       }
       if (!hit.isEmpty()) {
         RouteRequest c = q.copy(); c.exclude.addAll(hit);
-        Planner sub = new Planner(); sub.offline = offline; sub.names = names; sub.onlyOffline = onlyOffline; // TomTom non accetta aree libere
+        Planner sub = new Planner(); sub.offline = offline; sub.names = names; sub.onlyOffline = onlyOffline; sub.vietate = vietate; // TomTom non accetta aree libere
         try { Result s = sub.once(c, online); s.warning = r.warning; r = s; }
         catch (Exception e) { r.warning = "Attenzione: il percorso attraversa una ZTL."; }
       }
@@ -47,7 +49,7 @@ public final class Planner {
     }
     if (!r.source.equals("TRAFFICO")) {
       java.util.Calendar ora = java.util.Calendar.getInstance();
-      for (Route x : r.routes) { Orario.adatta(x, q.mode, ora); if (strade != null && q.mode == RouteRequest.Mode.AUTO) strade.applica(x, ora); }
+      for (Route x : r.routes) { if (!x.adattato) Orario.adatta(x, q.mode, ora); if (strade != null && q.mode == RouteRequest.Mode.AUTO) strade.applica(x, ora); }
     }
     label(r.routes);
     if (strade != null && q.mode == RouteRequest.Mode.AUTO && r.routes.size() > 1) { // la strada che si fa sempre si riconosce, se non fa perdere troppo tempo
@@ -59,19 +61,38 @@ public final class Planner {
   }
 
   private Result once(RouteRequest q, boolean online) throws Exception {
-    Result r = new Result();
-    Exception err = null;
-    boolean net = online && !onlyOffline;
-    if (net && !tomtomKey.isEmpty() && q.exclude.isEmpty()) try {
-      r.routes = TomTomRouter.route(q, tomtomKey);
-      if (!r.routes.isEmpty()) { r.source = "TRAFFICO"; return r; }
+    boolean net = online && !onlyOffline; String chiave = "";
+    // a piedi il traffico non conta, contano sentieri, scale e passaggi: OpenStreetMap li conosce meglio
+    if (!net || tomtomKey.isEmpty() || !q.exclude.isEmpty() || q.mode == RouteRequest.Mode.PIEDI) return senzaTraffico(q, online, chiave, null);
+    Result r = new Result(); Exception err;
+    try {
+      r.routes = TomTomRouter.route(q, tomtomKey); r.source = "TRAFFICO";
+      if (!r.routes.isEmpty() && (vietate == null || percorribili(q, r))) return r;
+      err = null;
     } catch (Exception e) {
-      err = e;
-      if (String.valueOf(e.getMessage()).contains("HTTP 403")) r.warning = "La chiave del traffico non è valida: controllala nelle impostazioni.";
+      err = e; r.routes = new ArrayList<>();
+      if (String.valueOf(e.getMessage()).contains("HTTP 403")) chiave = "La chiave del traffico non è valida: controllala nelle impostazioni.";
     }
-    // senza traffico il motore del telefono sceglie meglio di quello in rete (verificato su 300 percorsi): si usa quando la zona è salvata
+    if (r.routes.isEmpty()) return senzaTraffico(q, online, chiave, err);
+    // si passa per forza da una strada chiusa: di solito partenza o arrivo sono dentro una zona dove le auto non entrano
+    String cosa = r.warning; r.warning = "Attenzione: il percorso passa per " + cosa + ".";
+    Result s; try { s = senzaTraffico(q, online, "", null); } catch (Exception e) { if (String.valueOf(e.getMessage()).contains("annullato")) throw e; return r; }
+    Route x = s.routes.get(0); int u = x.size() - 1; RouteRequest c = q.copy(); c.fromLat = x.lat[0]; c.fromLon = x.lon[0]; c.toLat = x.lat[u]; c.toLon = x.lon[u];
+    double da = Geo.dist(c.fromLat, c.fromLon, q.fromLat, q.fromLon), a = Geo.dist(c.toLat, c.toLon, q.toLat, q.toLon);
+    if (da > 12 || a > 12) try { // stesso viaggio dalla prima strada aperta, di nuovo con il traffico
+      if (da > 60) c.heading = -1; Result v = new Result(); v.routes = TomTomRouter.route(c, tomtomKey); v.source = "TRAFFICO";
+      if (!v.routes.isEmpty() && percorribili(c, v)) { v.warning = "Ho cambiato strada: la più veloce passava per " + cosa + "."; return v; }
+    } catch (Exception e) { /* resta il percorso senza traffico */ }
+    s.warning = "Il percorso con il traffico passava per " + cosa + ": questo la evita, ma i tempi sono senza traffico."; return s;
+  }
+
+  /** Il telefono se la zona è salvata, altrimenti Valhalla. */
+  private Result senzaTraffico(RouteRequest q, boolean online, String avviso, Exception err) throws Exception {
+    Result r = new Result(); r.warning = avviso;
+    boolean net = online && !onlyOffline, piedi = q.mode == RouteRequest.Mode.PIEDI;
     boolean qui = offline != null && offline.covers(q.fromLat, q.fromLon) && offline.covers(q.toLat, q.toLon);
-    if (net && qui && Geo.dist(q.fromLat, q.fromLon, q.toLat, q.toLon) < 250000) try { return locale(q, r); } catch (Exception e) { if (String.valueOf(e.getMessage()).contains("annullato")) throw e; err = e; }
+    // senza traffico il motore del telefono sceglie meglio di quello in rete (verificato su 300 percorsi): si usa quando la zona è salvata
+    if (net && qui && Geo.dist(q.fromLat, q.fromLon, q.toLat, q.toLon) < (piedi ? 60000 : 250000)) try { return locale(q, r); } catch (Exception e) { if (String.valueOf(e.getMessage()).contains("annullato")) throw e; err = e; }
     if (net) try {
       r.routes = ValhallaRouter.route(q);
       if (!r.routes.isEmpty()) {
@@ -80,13 +101,38 @@ public final class Planner {
         return r;
       }
     } catch (Exception e) { err = e; }
+    if (net && piedi && !tomtomKey.isEmpty() && q.exclude.isEmpty()) try {
+      r.routes = TomTomRouter.route(q, tomtomKey);
+      if (!r.routes.isEmpty()) { r.source = "ONLINE"; return r; }
+    } catch (Exception e) { err = e; }
     if (qui) return locale(q, r);
     if (!online) throw new Exception("Sei senza internet e per questa zona mancano le strade offline: scaricale da Mappe offline.");
     throw new Exception("Nessun percorso trovato con queste opzioni.", err);
   }
 
+  /**
+   * Tiene solo i percorsi su strade che auto e moto possono fare davvero. Se non ce ne sono, li richiede evitando i tratti trovati.
+   * Falso se non c'è riuscito: allora warning dice che cosa si attraversa.
+   */
+  private boolean percorribili(RouteRequest q, Result r) throws Exception {
+    List<Vietate.Tratto> chiusi = new ArrayList<>(); List<Route> prima = r.routes;
+    for (int giro = 0; ; giro++) {
+      List<Route> buoni = new ArrayList<>(); List<Vietate.Tratto> nuovi = new ArrayList<>();
+      for (Route x : r.routes) { List<Vietate.Tratto> t = vietate.lungo(x, q.mode); if (t.isEmpty()) buoni.add(x); else nuovi.addAll(t); }
+      if (!buoni.isEmpty()) { r.routes = buoni; if (giro > 0) r.warning = "Ho cambiato strada: la più veloce passava per " + chiusi.get(0).nome() + "."; return true; }
+      for (Vietate.Tratto t : nuovi) { boolean c = false; for (Vietate.Tratto y : chiusi) if (y.lat == t.lat && y.lon == t.lon) c = true; if (!c) chiusi.add(t); }
+      if (giro == 3 || chiusi.size() > 10) break;
+      RouteRequest c = q.copy(); for (Vietate.Tratto t : chiusi) c.riquadri.add(t.riquadro());
+      try { r.routes = TomTomRouter.route(c, tomtomKey); } catch (Exception e) { break; }
+      if (r.routes.isEmpty()) break;
+    }
+    r.routes = prima; r.warning = chiusi.get(0).nome(); return false;
+  }
+
   private Result locale(RouteRequest q, Result r) throws Exception {
-    r.routes = offline.route(q);
+    RouteRequest c = q.copy();
+    if (q.prima != null) c.prima = x -> { if (names != null) names.apply(x); Orario.adatta(x, q.mode, java.util.Calendar.getInstance()); x.label = "Più veloce"; q.prima.accept(x); };
+    r.routes = offline.route(c);
     r.source = "OFFLINE";
     if (names != null) for (Route x : r.routes) names.apply(x);
     return r;

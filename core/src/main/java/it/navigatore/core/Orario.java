@@ -34,6 +34,7 @@ public final class Orario {
 
   public static void adatta(Route r, RouteRequest.Mode modo, Calendar quando) {
     if (modo == RouteRequest.Mode.PIEDI || r.size() < 2) return;
+    r.adattato = true;
     double w = peso(quando) * (modo == RouteRequest.Mode.MOTO ? 0.5 : 1); // in moto le code pesano meno
     double[][] k = r.offline ? TELEFONO : RETE; double prima = r.time[0], nuovo = prima;
     for (int i = 1; i < r.size(); i++) {

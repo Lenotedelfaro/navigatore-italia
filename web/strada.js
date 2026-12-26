@@ -1,5 +1,5 @@
 // Prezzi dei carburanti, farmacie aperte, autovelox e aree di servizio: gli stessi dati dell'app.
-import { dist, ang, dir, proj, puntoA } from './nucleo.js';
+import { dist, ang, dir, proj, puntoA, Vietate } from './nucleo.js';
 export const CARBURANTI = ['Benzina', 'Diesel', 'GPL', 'Metano'], euro = (x) => (Math.abs(x) / 1000).toLocaleString('it-IT', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
 export const dati = { benzinai: [], farmacie: [], velox: [], aree: [] };
 const RISERVE = ['https://raw.githubusercontent.com/Lenotedelfaro/navigatore-italia/dati/', 'https://cdn.jsdelivr.net/gh/Lenotedelfaro/navigatore-italia@dati/'], pausa = (s) => new Promise((r) => setTimeout(r, s * 1000));
@@ -9,6 +9,13 @@ async function prendi(n) {
   for (const attesa of [0, 15, 60, 300]) { if (attesa) await pausa(attesa); for (const u of fonti) try { const x = await fetch(u); if (x.ok) { const j = await x.json(); if (j.quando) return j; } } catch { /* si prova l'altra copia */ } }
   throw new Error(n + ' non disponibile');
 }
+let chiuse = null;
+/** Elenco delle strade dove auto e moto non passano; si scarica al primo percorso e se manca si va avanti senza. */
+export const vietate = () => chiuse ??= (async () => {
+  const casa = window.SITO ?? 'api.php', fonti = [...(/^https?:/.test(location.protocol) || window.SITO ? [`${casa}?dati=vietate.bin`] : []), ...RISERVE.map((r) => r + 'vietate.bin')];
+  for (const u of fonti) try { const x = await fetch(u, { signal: AbortSignal.timeout(20000) }); if (x.ok) return new Vietate(await x.arrayBuffer()); } catch { /* si prova l'altra copia */ }
+  chiuse = null; return null;
+})();
 /** Scarica tutto e avvisa ogni volta che arriva qualcosa. */
 export function carica(arrivato) {
   const giorno = (g) => new Date(Date.UTC(2026, 0, 1 + g)).toLocaleDateString('it-IT', { day: 'numeric', month: 'numeric', timeZone: 'UTC' });

@@ -1648,6 +1648,45 @@ public class RoutingEngine extends Thread {
   }
 
   // geometric position matching finding the nearest routable way-section
+  /**
+   * PartiOra: fra i punti dati, dal più vicino al più lontano, trova il primo su una strada collegata al resto della rete.
+   * Da lì si deve poter uscire (partenza) oppure ci si deve poter arrivare (arrivo) incontrando almeno {@code nodi} incroci.
+   * Restituisce il punto sulla strada, oppure null se sono tutti chiusi.
+   */
+  int stradeVicine;
+  OsmNode collegato(List<OsmNodeNamed> punti, boolean arrivo, int nodi) {
+    List<MatchedWaypoint> l = new ArrayList<>();
+    try {
+      for (OsmNodeNamed p : punti) {
+        MatchedWaypoint m = new MatchedWaypoint(); m.waypoint = p; m.name = p.name; l.add(m);
+      }
+      resetCache(false);
+      nodesCache.matchWaypointsToNodes(l, 120., islandNodePairs);
+      OsmNodeNamed centro = punti.get(0);
+      List<MatchedWaypoint> validi = new ArrayList<>();
+      java.util.Set<Long> visti = new java.util.HashSet<>();
+      for (MatchedWaypoint m : l) if (m.crosspoint != null && m.node1 != null && m.node2 != null && visti.add(m.node1.getIdFromPos() * 31 + m.node2.getIdFromPos())) validi.add(m);
+      java.util.Collections.sort(validi, (x, y) -> Integer.compare(x.crosspoint.calcDistance(centro), y.crosspoint.calcDistance(centro)));
+      stradeVicine = validi.size();
+      routingContext.inverseDirection = arrivo;
+      airDistanceCostFactor = 0.;
+      for (MatchedWaypoint m : validi) {
+        if (terminated) throw new IllegalArgumentException("operation killed");
+        nodeLimit = nodi;
+        MatchedWaypoint altro = new MatchedWaypoint(); // un arrivo che non si raggiunge mai: interessa solo quanta strada si apre da qui
+        altro.name = "altrove"; altro.waypoint = new OsmNodeNamed(new OsmNode(1, 1)); altro.crosspoint = new OsmNode(1, 1); altro.node1 = new OsmNode(1, 1); altro.node2 = new OsmNode(2, 2);
+        OsmTrack t = null;
+        try { t = findTrack("collegato", m, altro, null, null, false); } catch (RoutingIslandException e) { continue; }
+        if (t != null || nodeLimit == 0) return m.crosspoint;
+      }
+      return null;
+    } finally {
+      routingContext.inverseDirection = false;
+      nodeLimit = 0;
+      if (nodesCache != null) { nodesCache.close(); nodesCache = null; }
+    }
+  }
+
   private void matchWaypointsToNodes(List<MatchedWaypoint> unmatchedWaypoints) {
     resetCache(false);
     boolean useDynamicDistance = routingContext.useDynamicDistance;

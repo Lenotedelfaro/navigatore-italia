@@ -32,7 +32,17 @@ public final class TomTomRouter {
 
   private static String pt(double la, double lo) { return String.format(Locale.US, "%.6f,%.6f", la, lo); }
 
-  public static List<Route> route(RouteRequest q, String key) throws IOException { return parse(Http.get(url(q, key), 15000)); }
+  public static List<Route> route(RouteRequest q, String key) throws IOException {
+    return parse(q.riquadri.isEmpty() ? Http.get(url(q, key), q.attesa) : Http.post(url(q, key), evita(q.riquadri), q.attesa));
+  }
+
+  /** Il corpo della richiesta con le aree da evitare. */
+  static String evita(List<double[]> riquadri) {
+    StringBuilder b = new StringBuilder("{\"avoidAreas\":{\"rectangles\":[");
+    for (int i = 0; i < Math.min(10, riquadri.size()); i++) { double[] r = riquadri.get(i);
+      b.append(i > 0 ? "," : "").append(String.format(Locale.US, "{\"southWestCorner\":{\"latitude\":%.6f,\"longitude\":%.6f},\"northEastCorner\":{\"latitude\":%.6f,\"longitude\":%.6f}}", r[0], r[1], r[2], r[3])); }
+    return b.append("]}}").toString();
+  }
 
   public static List<Route> parse(String json) {
     List<Route> out = new ArrayList<>();

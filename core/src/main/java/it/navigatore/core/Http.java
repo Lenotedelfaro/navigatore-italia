@@ -14,6 +14,16 @@ public final class Http {
   public static String get(String url, int timeoutMs) throws IOException { return call(url, null, timeoutMs); }
   public static String post(String url, String json, int timeoutMs) throws IOException { return call(url, json, timeoutMs); }
 
+  /** Un file intero, per esempio l'elenco delle strade chiuse. */
+  public static byte[] file(String url, int timeoutMs) throws IOException {
+    HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+    try {
+      c.setConnectTimeout(Math.min(timeoutMs, 8000)); c.setReadTimeout(timeoutMs); c.setRequestProperty("User-Agent", userAgent);
+      int code = c.getResponseCode(); if (code != 200) throw new IOException("HTTP " + code);
+      return all(c.getInputStream());
+    } finally { c.disconnect(); }
+  }
+
   private static String call(String url, String body, int timeoutMs) throws IOException {
     HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
     try {

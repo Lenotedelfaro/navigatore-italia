@@ -16,6 +16,9 @@ apri --es stile giorno --es notte mai --es fase casa --es zoom 15.3; sleep 45; f
 for g in benzinai farmacie; do apri --es stile giorno --es notte mai --es fase vicini --es pagina $g; sleep 22; foto 1-vicini-$g; done
 for g in menu statistiche simula luoghi voci profilo stile; do apri --es stile giorno --es notte mai --es fase pagina --es pagina $g; sleep 14; foto 6-$g; done
 apri --es stile giorno --es fase itinerari; sleep 50; foto 2-itinerari
+for g in moto piedi; do apri --es stile giorno --es notte mai --es fase casa --es modo $g; sleep 30; foto 1-casa-$g; done
+apri --es stile giorno --es notte mai --es fase guida --es modo piedi --ez svelto true; sleep 90; foto 3-guida-piedi
+apri --es stile giorno --es notte mai --es fase guida --es modo moto --ez svelto true --es vista alto; sleep 60; foto 3-guida-moto
 apri --es stile giorno --es fase guida --ez autostrada true; sleep 75; foto 3-autostrada
 apri --es stile giorno --es fase guida --ez finto-velox true; sleep 60; foto 3-velox
 apri --es stile giorno --es fase guida --es auto utilitaria; sleep 80; foto 3-guida
@@ -61,6 +64,8 @@ adb shell ls -la $D > schermate/file.txt
 adb shell svc wifi disable; adb shell svc data disable; sleep 5
 adb shell ping -c 1 -W 3 1.1.1.1 >> schermate/file.txt 2>&1
 apri --es stile giorno --es fase itinerari --ez lungo true; sleep 75; foto 8-offline-firenze
+apri --es stile giorno --es notte mai --es fase sbaglia; sleep 60; foto 9-offline-sbaglia
+adb logcat -d | grep "navigatore.*ricalcolo" | tee schermate/ricalcolo.txt; grep -q "di rientro" schermate/ricalcolo.txt || { echo "::error::Senza rete il ricalcolo veloce non parte"; ERRORE=1; }
 apri --es stile giorno --es notte sempre --es fase guida; sleep 150; foto 9-offline-guida
 fi
 adb logcat -d | grep -iE "AndroidRuntime|FATAL|filament|Mbgl|navigatore" | tail -300 > schermate/registro.txt

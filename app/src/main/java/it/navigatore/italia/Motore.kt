@@ -27,6 +27,7 @@ import it.navigatore.core.NavEngine
 import it.navigatore.core.OfflineRouter
 import it.navigatore.core.Planner
 import it.navigatore.core.PmTiles
+import it.navigatore.core.Rientro
 import it.navigatore.core.Route
 import it.navigatore.core.RouteRequest
 import it.navigatore.core.Stabile
@@ -34,6 +35,7 @@ import it.navigatore.core.StreetNames
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -102,6 +104,16 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     var giro by mutableIntStateOf(0); private set
 
     val modo get() = memoria.modo
+    /** Passa ad auto, moto o a piedi: cambiano il disegno sulla mappa e le strade ammesse, anche a viaggio iniziato. */
+    fun cambiaMezzo(x: String) {
+        if (x == modo) return; memoria.modo = x; val p = posizione
+        if (guida != null && !prova && p != null) { ultimoRicalcolo = SystemClock.elapsedRealtime(); lavoro?.cancel(); planner.offline?.cancel(); rifai(p.lat, p.lon, false) } else if (guida == null && meta != null) ricalcola()
+        giro++
+    }
+    /** La strada già percorsa in questo viaggio. */
+    val fatta = it.navigatore.core.Fatta()
+    /** Destinazione da raggiungere a piedi, quando l'auto si è dovuta fermare prima. */
+    var aPiedi by mutableStateOf<Luogo?>(null)
     val veicolo: Veicolo get() = when (modo) { "moto" -> MOTO; "piedi" -> PIEDI; else -> if (memoria.auto == "mio" && modelloMio().exists()) MIO else AUTO.find { it.id == memoria.auto } ?: AUTO[0] }
     fun modelloMio() = File(getApplication<Application>().filesDir, "mio.glb")
     fun foto() = File(getApplication<Application>().filesDir, "foto.jpg")
@@ -189,7 +201,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
             leggiBase(); if (memoria.tomtom.isEmpty()) { delay(20_000); leggiBase() }
             inviaKm()
             try { abitudini.scambia(); posizione?.let { p -> abitudini.zona(listOf(p.lat to p.lon)) } } catch (e: Exception) { /* il sito non risponde: si riprova alla prossima apertura */ }
-            if (memoria.rete != "mai") raccolte.aggiorna()
+            if (memoria.rete != "mai") { raccolte.aggiorna(); planner.vietate = raccolte.vietate }
             if (memoria.rete != "mai" && zone.daControllare()) { zone.aggiornaCatalogo(); withContext(Dispatchers.Main) { zone.automatico(memoria.rete == "sempre", if (memoria.attiva("autozona")) posizione?.let { it.lat to it.lon } else null) } }
             if (memoria.rete != "mai" && aggiornamenti.daControllare() || subito) aggiornamenti.controlla(puo(), subito)
         }
@@ -233,7 +245,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
             for (n in app.assets.list("brouter") ?: emptyArray()) { val f = File(d, n); val b = Risorse.byte(app, "brouter/$n"); if (!f.exists() || !f.readBytes().contentEquals(b)) f.writeBytes(b) }
             val mb = (app.getSystemService(ActivityManager::class.java).largeMemoryClass / 2).coerceIn(96, 320)
             planner.offline = OfflineRouter(zone.cartella, d, mb); planner.ztl = ricerca; planner.strade = abitudini.strade
-            launch { raccolte.apri(); abitudini.apri() }
+            launch { raccolte.apri(); planner.vietate = raccolte.vietate; abitudini.apri() }
             withContext(Dispatchers.Main) { zone.aggiorna() }
             apriZone()
         }
@@ -267,14 +279,18 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
         val a = meta ?: return; val p = partenza?.let { Posizione(it.lat, it.lon, 0.0, System.nanoTime()) } ?: posizione
         if (p == null) { errore = "Serve la tua posizione: consenti la localizzazione e attendi il segnale GPS."; return }
         lavoro?.cancel(); planner.offline?.cancel()
-        controllaRete(); planner.tomtomKey = memoria.traffico; planner.onlyOffline = memoria.attiva("offline")
+        controllaRete(); planner.tomtomKey = memoria.traffico; planner.vietate = raccolte.vietate; planner.onlyOffline = memoria.attiva("offline")
         calcola = true; errore = ""; meteo = ""; percorsi = emptyList(); giro++
         lavoro = viewModelScope.launch {
             try {
                 val t0 = SystemClock.elapsedRealtime()
                 // quello che gli iscritti sanno delle zone da attraversare: se il sito tarda si va avanti senza
                 if (online && modo == "auto") { val z = launch(Dispatchers.IO) { try { abitudini.zona((0..6).map { k -> (p.lat + (a.lat - p.lat) * k / 6) to (p.lon + (a.lon - p.lon) * k / 6) }) } catch (e: Exception) { /* facoltativo */ } }; kotlinx.coroutines.withTimeoutOrNull(2500) { z.join() } }
-                val r = withContext(Dispatchers.Default) { planner.plan(richiesta(p.lat, p.lon, a), online) }
+                val q = richiesta(p.lat, p.lon, a); val questo = coroutineContext[Job]
+                // senza rete il percorso migliore compare appena trovato; le alternative si aggiungono dopo
+                q.prima = java.util.function.Consumer { x -> viewModelScope.launch { if (lavoro === questo && calcola && guida == null && meta === a) { percorsi = listOf(x); fonte = "OFFLINE"; scelto = 0; giro++ } } }
+                val r = withContext(Dispatchers.Default) { planner.plan(q, online) }
+                if (guida != null) return@launch // si è già partiti con il primo percorso
                 android.util.Log.i("navigatore", "percorso ${r.source}: ${r.routes.joinToString { "${(it.meters / 1000).toInt()} km ${(it.seconds / 60).toInt()} min ${it.via}" }} calcolato in ${SystemClock.elapsedRealtime() - t0} ms")
                 percorsi = r.routes; fonte = r.source; if (r.source == "TRAFFICO") oraTraffico = System.currentTimeMillis(); scelto = r.routes.indexOfFirst { it.label == "Più veloce" }.coerceAtLeast(0); meteo = r.warning; giro++
                 if (online && memoria.attiva("meteo")) launch(Dispatchers.IO) { try { Meteo.check(r.routes[0], System.currentTimeMillis()).takeIf { it.isNotEmpty() }?.let { meteo = listOf(meteo, it).filter(String::isNotEmpty).joinToString(" ") } } catch (e: Exception) { /* facoltativo */ } }
@@ -295,7 +311,8 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     // --- navigazione ---
     fun parti(simulata: Boolean) {
         val r = percorsi.getOrNull(scelto) ?: return
-        inizia(r); segue = true; prova = simulata; ultimoRicalcolo = SystemClock.elapsedRealtime()
+        lavoro?.cancel(); planner.offline?.cancel(); calcola = false
+        fatta.azzera(); aPiedi = null; inizia(r); segue = true; prova = simulata; ultimoRicalcolo = SystemClock.elapsedRealtime()
         if (simulata) finta = viewModelScope.launch {
             var at = 0.0
             while (isActive) {
@@ -308,9 +325,10 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
         posizione?.let { if (!simulata) nuovaPosizione(it.lat, it.lon, it.dir, velocita, 10.0) }
     }
 
+    private var giratoAlle = 0L
     private fun inizia(r: Route) {
         rinnova = true
-        guida = NavEngine(r, richiesta(0.0, 0.0, meta!!).mode); proposta = null; veloxDetti = HashSet(); allerta = null; area = null
+        val gia = guida != null; guida = NavEngine(r, richiesta(0.0, 0.0, meta!!).mode).apply { if (gia) ripresa() }; proposta = null; veloxDetti = HashSet(); allerta = null; area = null
         if (memoria.attiva("velox") && modo != "piedi") viewModelScope.launch(Dispatchers.Default) {
             // l'elenco nazionale scaricato dal sito; se manca, quello delle mappe salvate
             val t = raccolte.velox.ifEmpty { ricerca.velox(r.lat.min(), r.lon.min(), r.lat.max(), r.lon.max()).map { doubleArrayOf(it[0], it[1], 0.0) }.toTypedArray() }
@@ -354,7 +372,9 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     }
 
     fun termina(arrivato: Boolean = false) {
-        smettiDiMostrare(); finta?.cancel(); rivedi?.cancel(); lavoro?.cancel(); planner.offline?.cancel()
+        smettiDiMostrare(); finta?.cancel(); rivedi?.cancel(); lavoro?.cancel(); migliora?.cancel(); planner.offline?.cancel()
+        // l'auto non arriva fino alla porta: si propone di finire a piedi
+        val fine = guida?.route; aPiedi = if (arrivato && modo != "piedi" && fine != null) meta?.takeIf { Geo.dist(fine.lat.last(), fine.lon.last(), it.lat, it.lon) > 70 } else null; fatta.azzera()
         if (arrivato && modo != "piedi" && !prova) posizione?.let { memoria.sosta = Luogo("Dove ho parcheggiato", meta?.nome?.let { n -> "Vicino a $n" } ?: "", it.lat, it.lon) }
         if (!arrivato) voci.zitto()
         val finta2 = prova; partenza = null; rapidita = 1; viewModelScope.launch(Dispatchers.IO) { diario.salva(); if (!finta2) abitudini.fine(); inviaKm(); if (!finta2 && online) try { abitudini.scambia() } catch (e: Exception) { /* resta in attesa */ } }
@@ -380,16 +400,37 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     fun rispondi(si: Boolean) { val p = proposta ?: return; proposta = null; if (si) { percorsi = listOf(p.route); scelto = 0; inizia(p.route) } }
 
     private fun fuoriStrada(lat: Double, lon: Double) {
-        val a = meta ?: return; val ora = SystemClock.elapsedRealtime()
-        if (calcola || ora - ultimoRicalcolo < 6000) return
-        ultimoRicalcolo = ora; calcola = true
+        val ora = SystemClock.elapsedRealtime(); if (calcola || ora - ultimoRicalcolo < 4000) return
+        ultimoRicalcolo = ora; rifai(lat, lon, true)
+    }
+
+    private var migliora: Job? = null
+    /**
+     * Nuovo percorso durante la guida. Se si è solo sbagliata strada, il telefono cerca subito come rientrare sul percorso di prima
+     * mentre la rete rifà il calcolo con il traffico: vale quello che arriva in tempo, e se poi l'altro è migliore si cambia.
+     */
+    private fun rifai(lat: Double, lon: Double, rientra: Boolean) {
+        val a = meta ?: return; val vecchia = guida?.route; val fatto = stato?.along ?: 0.0; val t0 = SystemClock.elapsedRealtime()
+        calcola = true; migliora?.cancel(); controllaRete(); planner.tomtomKey = memoria.traffico; planner.vietate = raccolte.vietate; planner.onlyOffline = memoria.attiva("offline")
+        val q = richiesta(lat, lon, a).apply { alternatives = 0; attesa = 6000 }; val motore = planner.offline; val inRete = online && !planner.onlyOffline
+        val casa = if (rientra && vecchia != null && motore != null && motore.covers(lat, lon)) viewModelScope.async(Dispatchers.Default) { runCatching { Rientro.cerca(motore, planner.names, vecchia, fatto, q) } } else null
+        val rete = if (inRete) viewModelScope.async(Dispatchers.Default) { runCatching { planner.plan(q, true) } } else null
+        fun usa(r: Route, da: String, come: String) { percorsi = listOf(r); fonte = da; scelto = 0; inizia(r); android.util.Log.i("navigatore", "ricalcolo $come in ${SystemClock.elapsedRealtime() - t0} ms, ${r.meters.toInt()} m") }
         lavoro = viewModelScope.launch {
-            controllaRete()
             try {
-                val q = richiesta(lat, lon, a).apply { alternatives = 0 }
-                val r = withContext(Dispatchers.Default) { planner.plan(q, online) }
-                if (guida != null) { percorsi = r.routes; fonte = r.source; scelto = 0; inizia(r.routes[0]) }
-            } catch (e: CancellationException) { throw e } catch (e: Throwable) { avviso = e.message ?: "Ricalcolo non riuscito" } finally { calcola = false }
+                val pronto = if (rete == null) null else kotlinx.coroutines.withTimeoutOrNull(if (casa != null) 2000L else 40_000L) { rete.await().getOrNull() }
+                if (guida == null) return@launch
+                if (pronto != null) { usa(pronto.routes[0], pronto.source, "in rete"); return@launch }
+                val corto = casa?.await()?.getOrNull(); if (guida == null) return@launch
+                if (corto != null) { usa(corto, fonte, "di rientro")
+                    // il rientro va bene subito; intanto si guarda se conviene un'altra strada
+                    val prima = stato?.remainingSeconds ?: 0.0
+                    migliora = viewModelScope.launch { val r = (if (rete != null) rete.await().getOrNull() else null) ?: withContext(Dispatchers.Default) { runCatching { planner.plan(q, false) }.getOrNull() }
+                        val n = r?.routes?.firstOrNull() ?: return@launch; val p = posizione ?: return@launch
+                        if (guida?.route === corto && n.seconds + maxOf(45.0, prima * 0.04) < corto.seconds && n.vicino(p.lat, p.lon, 1500.0) < 25) usa(n, r.source, "migliore") }
+                    return@launch }
+                val r = withContext(Dispatchers.Default) { planner.plan(q, false) }; if (guida != null) usa(r.routes[0], r.source, "completo")
+            } catch (e: CancellationException) { throw e } catch (e: Throwable) { avviso = e.message ?: "Ricalcolo non riuscito" } finally { if (lavoro === coroutineContext[Job]) calcola = false }
         }
     }
 
@@ -398,8 +439,10 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
         val g = guida
         if (g == null) { posizione = Posizione(lat, lon, if (dir >= 0) dir else posizione?.dir ?: 0.0, System.nanoTime()); return }
         val s = g.update(lat, lon, dir, v, acc); stato = s
-        posizione = Posizione(s.lat, s.lon, s.bearing, System.nanoTime(), if (s.off < 40) s.along else -1.0)
-        s.say?.let(::parla); mostraViaggio(s, v)
+        posizione = Posizione(s.lat, s.lon, s.bearing, System.nanoTime(), if (s.su) s.along else -1.0)
+        if (s.su) fatta.lungo(g.route, s.along) else fatta.fuori(lat, lon)
+        // chi non può girarsi subito non deve sentirselo ripetere a ogni ricalcolo
+        s.say?.let { t -> val ora = SystemClock.elapsedRealtime(); if (!t.startsWith("Appena puoi")) parla(t) else if (ora - giratoAlle > 30_000) { giratoAlle = ora; parla(t) } }; mostraViaggio(s, v)
         controlli(s.along, v, s.motorway)
         if (memoria.attiva("limiti") && s.limit > 0 && v * 3.6 > s.limit + 7) { val t = SystemClock.elapsedRealtime(); if (t - oltre > 60_000) { oltre = t; parla("Limite ${s.limit}.") } }
         if (s.arrived) { if (!prova) meta?.let { l -> viewModelScope.launch(Dispatchers.IO) { abitudini.visita(l) } }; avviso = "Sei arrivato a destinazione"; termina(true); return }
@@ -457,6 +500,15 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     override fun onProviderDisabled(p: String) { if (p == LocationManager.GPS_PROVIDER) avviso = "Attiva la posizione del telefono." }
     override fun onProviderEnabled(p: String) {}
     @Deprecated("Deprecated in Java") override fun onStatusChanged(p: String?, s: Int, e: android.os.Bundle?) {}
+
+    /** Prova automatica: a una svolta si tira dritto, e il percorso va rifatto. */
+    fun provaSbaglia() { viewModelScope.launch {
+        val r = percorsi.getOrNull(scelto) ?: return@launch; lavoro?.cancel(); calcola = false; fatta.azzera(); inizia(r); segue = true
+        val m = r.maneuvers.firstOrNull { it.at > 250 && it.at < r.meters - 400 } ?: return@launch; var at = m.at - 170
+        while (at < m.at - 12) { val p = StreetNames.pointAt(r, at); nuovaPosizione(p[0], p[1], p[2], 11.0, 5.0); at += 11; delay(1000) }
+        val s = StreetNames.pointAt(r, m.at - 12); val a = Math.toRadians(s[2])
+        for (i in 1..14) { nuovaPosizione(s[0] + 11.0 * i * cos(a) / 111320, s[1] + 11.0 * i * Math.sin(a) / (111320 * cos(Math.toRadians(s[0]))), s[2], 11.0, 5.0); delay(1000) }
+    } }
 
     /** Usata solo per le prove automatiche. */
     fun fissa(lat: Double, lon: Double) { nuovaPosizione(lat, lon, 0.0, 0.0, 5.0) }

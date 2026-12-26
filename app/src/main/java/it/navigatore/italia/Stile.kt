@@ -28,6 +28,9 @@ object Stile {
     /** La notte scurisce lo stile scelto, senza sostituirlo. */
     fun nome(scelto: String, notte: Boolean) = if (!notte) scelto else if (scelto == "giorno") "notte" else "$scelto-notte"
 
+    /** Colore della strada già percorsa: si distingue dal blu del percorso, dal traffico e dal fondo di giorno e di notte. */
+    private const val PERCORSA = "#8b97a4"
+
     private fun arr(vararg v: Any) = JSONArray().apply { v.forEach { put(it) } }
     private fun obj(vararg p: Pair<String, Any>) = JSONObject().apply { p.forEach { put(it.first, it.second) } }
     private fun vuoto() = obj("type" to "geojson", "data" to obj("type" to "FeatureCollection", "features" to JSONArray()))
@@ -42,9 +45,9 @@ object Stile {
         val vet = if (locali.isEmpty()) listOf("mappa") else locali.map { it.first } + if (online) listOf("mappa") else emptyList()
         locali.forEach { (id, u) -> src.put(id, obj("type" to "vector", "url" to u)) }
         if (nome.startsWith("satellite") && chiave.isNotEmpty()) src.put("satellite", obj("type" to "raster", "tileSize" to 256, "maxzoom" to 19, "tiles" to arr("https://api.tomtom.com/map/1/tile/sat/main/{z}/{x}/{y}.jpg?key=$chiave"), "attribution" to "© TomTom"))
-        for (s in listOf("percorso", "alternative", "segni", "velox", "mobili", "prezzi", "farmacie", "amici")) src.put(s, vuoto())
+        for (s in listOf("percorso", "alternative", "fatta", "fatta-ora", "segni", "velox", "mobili", "prezzi", "farmacie", "amici")) src.put(s, vuoto())
         // la linea del percorso si disegna subito, senza mettersi in coda dietro ai pezzi di mappa: altrimenti, senza rete, può mancare per minuti
-        for (s in listOf("percorso", "alternative")) src.getJSONObject(s).put("synchronousUpdate", true).put("maxzoom", 15)
+        for (s in listOf("percorso", "alternative", "fatta", "fatta-ora")) src.getJSONObject(s).put("synchronousUpdate", true).put("maxzoom", 15)
         val conTraffico = traffico && chiave.isNotEmpty() && online
         if (conTraffico) src.put("traffico", obj("type" to "raster", "tileSize" to 256, "tiles" to arr("https://api.tomtom.com/traffic/map/4/tile/flow/relative0/{z}/{x}/{y}.png?key=$chiave"), "attribution" to "© TomTom"))
 
@@ -56,14 +59,17 @@ object Stile {
             add(riga("perc-bordo", "percorso", col.getString("bordo"), 1.4))
             add(riga("amici-bordo", "amici", "#ffffff", 1.1)); add(riga("amici", "amici", "#c2189b", 0.75))
             add(if (piedi) riga("perc", "percorso", col.getString("percorso"), 0.8, obj("line-dasharray" to arr(0.01, 1.6))) else riga("perc", "percorso", col.getString("percorso"), 1.0))
+            // la strada già fatta copre il percorso con un altro colore, bordo compreso
+            for (s in listOf("fatta", "fatta-ora")) { add(riga("$s-bordo", s, col.getString("bordo"), 1.4)); add(riga(s, s, PERCORSA, 1.02)) }
         }
         val velo = riga("perc-velo", "percorso", col.getString("percorso"), 0.8, obj("line-opacity" to 0.3)).put("minzoom", 14.6)
+        val veli = listOf(velo) + listOf("fatta", "fatta-ora").map { riga("$it-velo", it, PERCORSA, 0.8, obj("line-opacity" to 0.7)).put("minzoom", 14.6) }
         val vecchi = j.getJSONArray("layers"); val nuovi = JSONArray()
         for (i in 0 until vecchi.length()) {
             val l = vecchi.getJSONObject(i); val id = l.getString("id")
             if (id == "ancora-percorso") { percorso.forEach { nuovi.put(it) }; continue }
             if ((id == "satellite" || id == "rilievo") && !online) continue
-            if (id == "luoghi-utili") nuovi.put(velo)
+            if (id == "luoghi-utili") veli.forEach { nuovi.put(it) }
             if (leggero && l.optString("type") == "fill-extrusion") continue // i palazzi in 3D sono la parte che consuma di più
             if (id.startsWith("utile-") && !mostra(id)) continue
             // con i dati del sito i distributori hanno i prezzi e le farmacie gli orari: quelli della mappa sarebbero doppioni
@@ -80,8 +86,14 @@ object Stile {
         }
         val scuro = col.optBoolean("scuro") || nome.endsWith("notte") || nome.startsWith("satellite"); val testo = obj("text-color" to if (scuro) "#ffffff" else "#23303a", "text-halo-color" to if (scuro) "#101418" else "#ffffff", "text-halo-width" to 1.6)
         val grande = arr("interpolate", arr("linear"), arr("zoom"), 13, 0.8, 17, 1.15)
-        if (prezzi && mostra("utile-benzinai")) nuovi.put(obj("id" to "utile-benzinai", "type" to "symbol", "source" to "prezzi", "minzoom" to 11.5,
-            "layout" to obj("icon-image" to "carburante", "icon-size" to grande, "icon-padding" to 1, "symbol-sort-key" to arr("get", "ordine"), "text-field" to arr("step", arr("zoom"), arr("get", "breve"), 15, arr("get", "tutti")), "text-font" to arr("Overpass Bold"), "text-size" to arr("interpolate", arr("linear"), arr("zoom"), 12, 11.5, 17, 13.5), "text-offset" to arr(0, 1.3), "text-anchor" to "top", "text-optional" to true, "text-max-width" to 14), "paint" to JSONObject(testo.toString())))
+        if (prezzi && mostra("utile-benzinai")) {
+            // il prezzo sta sopra il simbolo, come un cartello; sotto c'è il nome e, da vicino, anche gli altri carburanti
+            val sotto = arr("step", arr("zoom"), "", 14, arr("get", "name"), 16, arr("concat", arr("get", "name"), "\n", arr("get", "tutti")))
+            nuovi.put(obj("id" to "utile-benzinai-nomi", "type" to "symbol", "source" to "prezzi", "minzoom" to 14, "layout" to obj("symbol-sort-key" to arr("get", "ordine"), "text-field" to sotto, "text-font" to arr("Overpass Medium"), "text-size" to 12, "text-offset" to arr(0, 1.25), "text-anchor" to "top", "text-max-width" to 12), "paint" to JSONObject(testo.toString())))
+            nuovi.put(obj("id" to "utile-benzinai", "type" to "symbol", "source" to "prezzi", "minzoom" to 11.5,
+                "layout" to obj("icon-image" to "carburante", "icon-size" to grande, "icon-padding" to 1, "symbol-sort-key" to arr("get", "ordine"), "text-field" to arr("get", "breve"), "text-font" to arr("Overpass Bold"), "text-size" to arr("interpolate", arr("linear"), arr("zoom"), 12, 13, 16, 17), "text-offset" to arr(0, -0.95), "text-anchor" to "bottom", "text-optional" to true, "text-padding" to 1),
+                "paint" to obj("text-color" to if (scuro) "#ffd23f" else "#a83a00", "text-halo-color" to if (scuro) "#101418" else "#ffffff", "text-halo-width" to 2.2)))
+        }
         if (farmacie && mostra("utile-farmacie")) {
             // croce accesa: un alone verde sotto il simbolo, solo di sera, di notte e nelle feste
             val accesa = arr("==", arr("get", "accesa"), true)

@@ -7,6 +7,7 @@ import androidx.compose.runtime.setValue
 import it.navigatore.core.Aperture
 import it.navigatore.core.Geo
 import it.navigatore.core.Http
+import it.navigatore.core.Vietate
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -46,6 +47,8 @@ class Raccolte(c: Context, private val sito: () -> String) {
     var velox: Array<DoubleArray> = emptyArray(); private set
     var aree: Array<DoubleArray> = emptyArray(); private set
     var nomiAree: List<String> = emptyList(); private set
+    /** Scalinate, vie pedonali e strade chiuse: auto e moto non devono passarci. */
+    var vietate: Vietate? = null; private set
 
     /** Lento. Legge quello che è già sul telefono. */
     @Synchronized fun apri() {
@@ -58,6 +61,7 @@ class Raccolte(c: Context, private val sito: () -> String) {
             // chi è di turno vince sull'orario normale
             val t = (0 until a.length()).map { a.getJSONArray(it) }.filter { it.getLong(5) <= ora && ora < it.getLong(6) }.map { Farmacia(it.getString(2), it.getDouble(0), it.getDouble(1), "", it.optString(3), it.optString(4), true) }
             farmacie = farmacie.filter { f -> t.none { Geo.dist(f.lat, f.lon, it.lat, it.lon) < 80 } } + t }
+        File(dir, "vietate.bin").let { f -> if (f.exists()) try { vietate = Vietate(f.readBytes()) } catch (e: Exception) { f.delete() } }
         versione++
     }
     private fun righe(a: JSONArray, n: Int) = Array(a.length()) { i -> val x = a.getJSONArray(i); DoubleArray(n) { x.getDouble(it) } }
@@ -71,6 +75,10 @@ class Raccolte(c: Context, private val sito: () -> String) {
                 val t = Http.get(u, 25_000); JSONObject(t).getLong("quando"); val x = File(dir, "$n.nuovo"); x.writeText(t); x.renameTo(f); nuovi = true; break
             } catch (e: Exception) { android.util.Log.i("navigatore", "raccolta $n: ${e.message}") }
         }
+        val v = File(dir, "vietate.bin"); if (!v.exists() || System.currentTimeMillis() - v.lastModified() > 168 * 3600_000L)
+            for (u in listOf(sito() + "api.php?dati=vietate.bin", "https://raw.githubusercontent.com/Lenotedelfaro/navigatore-italia/dati/vietate.bin", "https://cdn.jsdelivr.net/gh/Lenotedelfaro/navigatore-italia@dati/vietate.bin")) try {
+                val b = Http.file(u, 40_000); Vietate(b); val x = File(dir, "vietate.bin.nuovo"); x.writeBytes(b); x.renameTo(v); nuovi = true; break
+            } catch (e: Exception) { android.util.Log.i("navigatore", "strade chiuse: ${e.message}") }
         if (nuovi) apri()
     }
 

@@ -18,13 +18,21 @@ public final class RouteRequest {
   public int alternatives = 2;
   /** Aree vietate, poligoni {lon, lat, lon, lat, ...}. */
   public List<double[]> exclude = new ArrayList<>();
+  /** Riquadri da evitare {sud, ovest, nord, est}, per il servizio con il traffico: al massimo dieci. */
+  public List<double[]> riquadri = new ArrayList<>();
+  /** Partenza e arrivo sono già su strade percorse: non serve cercare un punto collegato. */
+  public boolean suStrada;
+  /** Riceve il percorso migliore appena trovato sul telefono, mentre si cercano ancora le alternative. */
+  public java.util.function.Consumer<Route> prima;
+  /** Attesa massima della rete in millisecondi: poca quando si sta guidando. */
+  public int attesa = 15000;
 
   public RouteRequest copy() {
     RouteRequest r = new RouteRequest();
     r.mode = mode; r.fromLat = fromLat; r.fromLon = fromLon; r.toLat = toLat; r.toLon = toLon;
     r.via = new ArrayList<>(via); r.heading = heading; r.avoidTolls = avoidTolls; r.avoidMotorways = avoidMotorways;
     r.avoidFerries = avoidFerries; r.scenic = scenic; r.avoidZtl = avoidZtl; r.unpaved = unpaved;
-    r.alternatives = alternatives; r.exclude = new ArrayList<>(exclude);
+    r.alternatives = alternatives; r.exclude = new ArrayList<>(exclude); r.riquadri = new ArrayList<>(riquadri); r.attesa = attesa; r.suStrada = suStrada; r.prima = prima;
     return r;
   }
 }

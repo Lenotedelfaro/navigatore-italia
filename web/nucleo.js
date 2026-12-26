@@ -55,12 +55,12 @@ async function valhalla(q) {
   return rs;
 }
 const TT = { DEPART: 'parti', ARRIVE: 'arrivo', ARRIVE_LEFT: 'arrivo', ARRIVE_RIGHT: 'arrivo', TURN_RIGHT: 'dx', TURN_LEFT: 'sx', BEAR_RIGHT: 'legg_dx', BEAR_LEFT: 'legg_sx', SHARP_RIGHT: 'str_dx', SHARP_LEFT: 'str_sx', KEEP_RIGHT: 'tieni_dx', KEEP_LEFT: 'tieni_sx', MAKE_UTURN: 'inversione', TRY_MAKE_UTURN: 'inversione', TAKE_EXIT: 'uscita_dx', MOTORWAY_EXIT_RIGHT: 'uscita_dx', MOTORWAY_EXIT_LEFT: 'uscita_sx', TAKE_FERRY: 'traghetto', ENTER_MOTORWAY: 'immissione', ENTER_FREEWAY: 'immissione', ENTER_HIGHWAY: 'immissione', ENTRANCE_RAMP: 'immissione' };
-async function tomtom(q, chiave) {
+async function tomtom(q, chiave, riquadri = []) {
   const f = (p) => p[1].toFixed(6) + ',' + p[0].toFixed(6), u = new URLSearchParams({ key: chiave, traffic: 'true', instructionsType: 'text', language: 'it-IT', travelMode: { auto: 'car', moto: 'motorcycle', piedi: 'pedestrian' }[q.modo], routeType: q.panoramiche && q.modo !== 'piedi' ? 'thrilling' : 'fastest' });
   for (const s of ['motorway', 'tollRoad', 'speedLimit']) u.append('sectionType', s);
   if (q.modo !== 'piedi') { if (q.caselli) u.append('avoid', 'tollRoads'); if (q.autostrade) u.append('avoid', 'motorways'); if (!q.sterrate) u.append('avoid', 'unpavedRoads'); }
   if (q.traghetti) u.append('avoid', 'ferries'); if (!q.panoramiche) u.append('maxAlternatives', '2');
-  const x = await fetch(`https://api.tomtom.com/routing/1/calculateRoute/${f(q.da)}:${f(q.a)}/json?${u}`); if (!x.ok) throw new Error('traffico ' + x.status);
+  const x = await fetch(`https://api.tomtom.com/routing/1/calculateRoute/${f(q.da)}:${f(q.a)}/json?${u}`, riquadri.length ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ avoidAreas: { rectangles: riquadri.slice(0, 10).map(([s, w, n, e]) => ({ southWestCorner: { latitude: s, longitude: w }, northEastCorner: { latitude: n, longitude: e } })) } }) } : undefined); if (!x.ok) throw new Error('traffico ' + x.status);
   return (await x.json()).routes.map((o) => {
     const r = crea(o.legs.flatMap((l) => l.points.map((p) => [p.longitude, p.latitude]))); let li = 0, lt = 0;
     for (const i of o.guidance?.instructions ?? []) { const idx = Math.min(i.pointIndex, r.pts.length - 1); riempi(r, li, idx, lt, i.travelTimeInSeconds); li = idx; lt = i.travelTimeInSeconds; r.man.push({ tipo: i.maneuver.startsWith('ROUNDABOUT') ? 'rotatoria' : TT[i.maneuver] ?? 'dritto', idx, exit: i.roundaboutExitNumber ?? 0, via: i.street ?? '', ref: i.roadNumbers?.[0] ?? '' }); }
@@ -75,13 +75,58 @@ function adattaOrario(r, modo, t = new Date()) {
   if (modo === 'piedi' || r.man.some((m) => m.tipo === 'traghetto')) return; const g = t.getDay(), p = PESO[g === 0 || /^(1-1|1-6|4-25|5-1|6-2|8-15|10-4|11-1|12-8|12-25|12-26)$/.test(`${t.getMonth() + 1}-${t.getDate()}`) ? 'd' : g === 6 ? 's' : 'f'], x = t.getMinutes() / 60, h = t.getHours(), w = (p[h] * (1 - x) + p[(h + 1) % 24] * x) * (modo === 'moto' ? .5 : 1);
   let prima = r.time[0], n = prima; for (let i = 1; i < r.time.length; i++) { const dt = r.time[i] - prima; prima = r.time[i]; const v = r.cum[i] - r.cum[i - 1] > dt * 15; n += dt * (v ? .86 + .045 * w : .69 + .235 * w); r.time[i] = n; } r.secondi = n - r.time[0];
 }
-export async function calcola(q, chiave) {
-  let rs, fonte;
-  if (chiave) try { rs = await tomtom(q, chiave); fonte = 'traffico'; } catch (e) { console.warn(e); }
-  if (!rs?.length) { rs = await valhalla(q); fonte = 'online'; for (const r of rs) adattaOrario(r, q.modo); }
+/** Scalinate, vie pedonali, strade chiuse e vicoli stretti da OpenStreetMap: stesse regole dell'app (Vietate.java). */
+export class Vietate {
+  constructor(dati) {
+    this.v = new DataView(dati); this.n = this.v.getInt32(4); if (this.v.getUint32(0) !== 0x56494531 || dati.byteLength < 12 + this.n * 19) throw new Error('elenco delle strade chiuse non leggibile'); this.g = new Map();
+    for (let i = 0; i < this.n; i++) { const p = this.p(i), k = this.k(Math.floor(p[1] / .002), Math.floor(p[0] / .002)), l = this.g.get(k); if (l) l.push(i); else this.g.set(k, [i]); }
+  }
+  k(y, x) { return y * 1e6 + x; }
+  p(i) { const o = 12 + i * 19; return [this.v.getInt32(o + 4) / 1e5, this.v.getInt32(o) / 1e5]; }
+  lungo(r, modo) {
+    const o = [], visti = new Set(); if (modo === 'piedi') return o;
+    for (let i = 1; i < r.pts.length; i++) { const a = r.pts[i - 1], b = r.pts[i], d = r.cum[i] - r.cum[i - 1]; if (d > 3000) continue; const passi = Math.max(1, Math.ceil(d / 100));
+      for (let k = 0; k <= passi; k++) { const q = [a[0] + (b[0] - a[0]) * k / passi, a[1] + (b[1] - a[1]) * k / passi], y = Math.floor(q[1] / .002), x = Math.floor(q[0] / .002);
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) for (const j of this.g.get(this.k(y + dy, x + dx)) ?? []) if (!visti.has(j) && dist(q, this.p(j)) < 120) { visti.add(j); const t = this.prova(r, i, j, modo); if (t) o.push(t); } } }
+    return o;
+  }
+  prova(r, i, j, modo) {
+    const o = 12 + j * 19, v = this.v, tipo = v.getUint8(o + 18); if (tipo === 4 && modo === 'moto') return null;
+    const p = this.p(j), da = [p[0] + v.getInt16(o + 10) / 1e5, p[1] + v.getInt16(o + 8) / 1e5], a = [p[0] + v.getInt16(o + 14) / 1e5, p[1] + v.getInt16(o + 12) / 1e5], lungo = v.getUint16(o + 16), largo = 260 + lungo, n = r.pts.length;
+    const vicino = (s, z, q) => { let d = 1e9, at = 0, dr = 0; for (let k = Math.max(1, s); k <= z; k++) { const [t, w] = proj(q, r.pts[k - 1], r.pts[k]); if (w < d) { d = w; at = r.cum[k - 1] + (r.cum[k] - r.cum[k - 1]) * t; dr = dir(r.pts[k - 1], r.pts[k]); } } return [at, d, dr]; };
+    let s = i, z = i; while (s > 1 && r.cum[i] - r.cum[s - 1] < largo) s--; while (z < n - 1 && r.cum[z] - r.cum[i] < largo) z++;
+    const m = vicino(s, z, p); if (m[1] > 7) return null; const giro = lungo * 1.3 + 15; let e = z; while (s < z && r.cum[s] < m[0] - giro) s++; while (e > s && r.cum[e - 1] > m[0] + giro) e--;
+    const u = vicino(s, e, da), w = vicino(s, e, a); if (u[1] > 9 || w[1] > 9 || u[1] + w[1] + m[1] > 17) return null;
+    const corda = dist(da, a), fatto = Math.abs(w[0] - u[0]); if (fatto < .6 * corda || fatto > lungo * 1.7 + 8 || (m[0] - u[0]) * (w[0] - m[0]) <= 0) return null;
+    if (corda > 3) { let c = Math.abs(ang(dir(da, a), m[2])); if (c > 90) c = 180 - c; if (c > (lungo < 25 ? 28 : 50)) return null; }
+    if (tipo !== 1 && (m[0] < 150 || r.metri - m[0] < 150)) return null;
+    const h = Math.max(4, Math.min(12, lungo / 4)) / 111320, l = h / Math.cos(p[1] * K); return { p, tipo, lungo, at: m[0], riquadro: [p[1] - h, p[0] - l, p[1] + h, p[0] + l], nome: { 1: 'una scalinata', 2: 'una via pedonale', 3: 'una strada chiusa ai veicoli' }[tipo] ?? 'una strada molto stretta' };
+  }
+}
+/** Percorsi con il traffico solo su strade che auto e moto possono fare; se passano da un tratto chiuso si richiedono evitandolo. */
+async function percorribili(q, chiave, vietate) {
+  let rs = await tomtom(q, chiave), chiusi = []; const primi = rs; if (!vietate) return { rs };
+  for (let giro = 0; ; giro++) {
+    const buoni = [], nuovi = []; for (const r of rs) { const t = vietate.lungo(r, q.modo); if (t.length) nuovi.push(...t); else buoni.push(r); }
+    if (buoni.length) return { rs: buoni, nota: giro ? `Ho cambiato strada: la più veloce passava per ${chiusi[0].nome}.` : '' };
+    for (const t of nuovi) if (!chiusi.some((c) => c.p[0] === t.p[0] && c.p[1] === t.p[1])) chiusi.push(t);
+    if (giro === 3 || chiusi.length > 10) break; try { rs = await tomtom(q, chiave, chiusi.map((t) => t.riquadro)); } catch (e) { console.warn(e); break; } if (!rs.length) break;
+  }
+  return { rs: primi, chiusa: chiusi[0].nome };
+}
+export async function calcola(q, chiave, vietate) {
+  let rs, fonte, nota = '', dubbio = null; const piedi = q.modo === 'piedi'; // a piedi contano sentieri e scale, che OpenStreetMap conosce meglio
+  if (chiave && !piedi) try { const x = await percorribili(q, chiave, vietate); if (x.chiusa) dubbio = x; else { rs = x.rs; fonte = 'traffico'; nota = x.nota ?? ''; } } catch (e) { console.warn(e); }
+  if (!rs?.length) try { rs = await valhalla(q); fonte = 'online'; for (const r of rs) adattaOrario(r, q.modo);
+    if (dubbio) { // partenza o arrivo dove le auto non entrano: stesso viaggio dalla prima strada aperta, di nuovo con il traffico
+      nota = `Il percorso con il traffico passava per ${dubbio.chiusa}: questo la evita, ma i tempi sono senza traffico.`; const da = rs[0].pts[0], a = rs[0].pts.at(-1), lontano = dist(da, q.da);
+      if (lontano > 12 || dist(a, q.a) > 12) try { const x = await percorribili({ ...q, da, a, direzione: lontano > 60 ? -1 : q.direzione }, chiave, vietate); if (!x.chiusa && x.rs.length) { rs = x.rs; fonte = 'traffico'; nota = `Ho cambiato strada: la più veloce passava per ${dubbio.chiusa}.`; } } catch (e) { console.warn(e); }
+    } } catch (e) {
+    if (dubbio) { rs = dubbio.rs; fonte = 'traffico'; nota = `Attenzione: il percorso passa per ${dubbio.chiusa}.`; } else if (piedi && chiave) { rs = await tomtom(q, chiave); fonte = 'online'; } else throw e;
+  }
   const v = rs.reduce((a, b) => b.secondi < a.secondi ? b : a), c = rs.reduce((a, b) => b.metri < a.metri ? b : a);
   for (const r of rs) r.nome = r === v ? 'Più veloce' : !r.pedaggio && v.pedaggio ? 'Senza pedaggio' : r === c && r.metri < v.metri * .95 ? 'Più corto' : 'Alternativa';
-  return { rs, fonte };
+  return { rs, fonte, nota };
 }
 export const puntoA = (r, at) => { let i = 1; while (i < r.pts.length - 1 && r.cum[i] < at) i++; const a = r.pts[i - 1], b = r.pts[i], l = r.cum[i] - r.cum[i - 1], t = l ? Math.max(0, Math.min(1, (at - r.cum[i - 1]) / l)) : 0; return { p: [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], dir: dir(a, b) }; };
 
@@ -93,8 +138,10 @@ export class Guida {
       for (let i = a; i < n; i++) { if (!giro && r.cum[i - 1] > this.at + 600 + v * 10) break; const [t, d] = proj(p, r.pts[i - 1], r.pts[i]); let c = d; if (v > 2.5 && rotta >= 0) { const x = Math.abs(ang(rotta, dir(r.pts[i - 1], r.pts[i]))); if (x > 60) c += (x - 60) / 2; } if (c < best - .01) { best = c; bi = i; bt = t; d0 = d; } }
       if (best < 60) break;
     }
-    if (d0 > (this.modo === 'piedi' ? 30 : 40) + Math.min(acc, 40) || (v > 4 && rotta >= 0 && best - d0 > 35)) this.fuori++; else this.fuori = 0;
-    const s = { fuori: this.fuori >= 3 };
+    const tol = (this.modo === 'piedi' ? 25 : 28) + Math.min(acc, 35), giro = rotta < 0 ? 0 : Math.abs(ang(rotta, dir(r.pts[bi - 1], r.pts[bi])));
+    // ha girato in un'altra via: la direzione lo dice prima della distanza; con un segnale pessimo si aspetta quello dopo
+    if (acc <= 50) { const devia = v > 3 && giro > 45 && d0 > 14 + Math.min(acc, 30) * .6; if (devia || d0 > tol || (v > 4 && rotta >= 0 && best - d0 > 35)) this.fuori += devia && acc < 16 ? 2 : 1; else this.fuori = 0; } else if (d0 <= tol) this.fuori = 0;
+    const s = { fuori: this.fuori >= 3, su: !this.fuori };
     if (!this.fuori) { this.seg = bi; this.at = r.cum[bi - 1] + (r.cum[bi] - r.cum[bi - 1]) * bt; Object.assign(s, puntoA(r, this.at)); } else { s.p = p; s.dir = rotta >= 0 ? rotta : 0; }
     s.limite = r.limit[this.seg]; s.sterrato = r.sterrato[this.seg]; s.resta = Math.max(0, r.metri - this.at);
     const l = r.cum[this.seg] - r.cum[this.seg - 1]; s.secondi = Math.max(0, r.secondi - r.time[this.seg - 1] - (l ? (r.time[this.seg] - r.time[this.seg - 1]) * (this.at - r.cum[this.seg - 1]) / l : 0));

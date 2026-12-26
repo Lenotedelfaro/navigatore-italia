@@ -17,7 +17,7 @@ public final class ValhallaRouter {
   public static boolean isRef(String s) { return REF.matcher(s).matches() && s.length() <= 12; }
 
   public static List<Route> route(RouteRequest q) throws IOException {
-    return parse(Http.post(server + "/route", request(q), 20000), q.mode);
+    return parse(Http.post(server + "/route", request(q), Math.min(20000, q.attesa + 5000)), q.mode);
   }
 
   static String request(RouteRequest q) {

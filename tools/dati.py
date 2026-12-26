@@ -59,6 +59,70 @@ def strada(pbf, d):
     assert len(velox) > 500 and len(aree) > 200 and len(farma) > 8000, 'dati incompleti'
     scrivi(d, 'strada.json', {'quando': ORA, 'velox': velox, 'aree': aree}); scrivi(d, 'farmacie.json', {'quando': ORA, 'farmacie': farma})
 
+# --- dove auto e moto non passano: scalinate, vie pedonali, strade chiuse ai motori, vicoli troppo stretti ---
+APERTE = {'motorway', 'motorway_link', 'trunk', 'trunk_link', 'primary', 'primary_link', 'secondary', 'secondary_link', 'tertiary', 'tertiary_link', 'unclassified', 'residential', 'living_street', 'service'}
+def genere(t):
+    """1 scalinata, 2 via pedonale o sentiero con un nome, 3 strada chiusa ai motori, 4 troppo stretta per un'auto; 0 si passa; -1 non interessa."""
+    h = t.get('highway', ''); apre = {'yes', 'permissive', 'designated', 'destination', 'delivery', 'customers', 'private'}
+    if h == 'steps': return 1
+    m = t.get('motorcar') or t.get('motor_vehicle') or t.get('vehicle')
+    if h in ('pedestrian', 'footway', 'path', 'cycleway', 'bridleway'): return -1 if m in apre or t.get('area') == 'yes' or not t.get('name') else 2
+    if h not in APERTE: return -1
+    if m == 'no': return 3
+    for k in ('maxwidth', 'maxwidth:physical', 'width'):
+        x = re.match(r'\d+([.,]\d+)?', t.get(k, '')); v = float(x[0].replace(',', '.')) if x else 9
+        if .5 < v < (1.7 if k == 'width' else 1.9) and "'" not in t.get(k, ''): return 4
+    return 0
+def vietate(pbf, d):
+    import osmium, struct
+    chiuse = []; kx = math.cos(math.radians(42)); P = 2500 # celle di circa 45 metri
+    class A(osmium.SimpleHandler):
+        def way(self, w):
+            g = genere(w.tags)
+            if g < 1 or len(w.nodes) < 2: return
+            try: p = [(n.lat, n.lon) for n in w.nodes]
+            except osmium.InvalidLocationError: return
+            if not italia(*p[0]) or w.nodes[0].ref == w.nodes[-1].ref: return
+            c = [0.]
+            for a, b in zip(p, p[1:]): c.append(c[-1] + math.hypot((b[0] - a[0]) * 111320, (b[1] - a[1]) * 111320 * math.cos(math.radians(a[0]))))
+            L = c[-1]
+            if L < (5 if g == 1 else 15) or L > 4000: return
+            i = next(i for i, x in enumerate(c) if x >= L / 2); k = (L / 2 - c[i - 1]) / max(.01, c[i] - c[i - 1]); a, b = p[i - 1], p[i]
+            chiuse.append((g, p[0], (a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k), p[-1], L))
+    A().apply_file(pbf, locations=True); print(len(chiuse), 'tratti chiusi:', {g: sum(1 for x in chiuse if x[0] == g) for g in (1, 2, 3, 4)}, flush=True)
+    # accanto a una strada aperta parallela non servono: il navigatore passa sulla strada e sembrerebbe un errore
+    celle = {}
+    for n, (g, a, m, b, L) in enumerate(chiuse): celle.setdefault((int(m[0] * P), int(m[1] * P)), []).append(n)
+    via = set(); s = set()
+    for (x, y) in celle: s.update((x + i, y + j) for i in (-1, 0, 1) for j in (-1, 0, 1))
+    class B(osmium.SimpleHandler):
+        def way(self, w):
+            if genere(w.tags) != 0: return
+            try: p = [(n.lat, n.lon) for n in w.nodes]
+            except osmium.InvalidLocationError: return
+            for a, b in zip(p, p[1:]):
+                L = math.hypot(b[0] - a[0], (b[1] - a[1]) * kx) * 111320; n = max(1, int(L / 30))
+                visti = set()
+                for i in range(n + 1):
+                    q = (int((a[0] + (b[0] - a[0]) * i / n) * P), int((a[1] + (b[1] - a[1]) * i / n) * P))
+                    if q in s: visti.update((q[0] + i2, q[1] + j2) for i2 in (-1, 0, 1) for j2 in (-1, 0, 1))
+                for q in visti:
+                    for c in celle.get(q, ()):
+                        if c in via: continue
+                        _, u, m, v, _ = chiuse[c]; ay, ax = (a[0] - m[0]) * 111320, (a[1] - m[1]) * 111320 * kx; by, bx = (b[0] - m[0]) * 111320, (b[1] - m[1]) * 111320 * kx
+                        dy, dx = by - ay, bx - ax; l2 = dx * dx + dy * dy
+                        if l2 < 1: continue
+                        t = max(0, min(1, -(ax * dx + ay * dy) / l2)); dist = math.hypot(ax + t * dx, ay + t * dy)
+                        if dist > 11: continue
+                        vy, vx = v[0] - u[0], (v[1] - u[1]) * kx; cos = abs(vx * dx + vy * dy) / max(1e-12, math.hypot(vx, vy) * math.sqrt(l2))
+                        if cos > .8: via.add(c)
+    B().apply_file(pbf, locations=True); r = [x for n, x in enumerate(chiuse) if n not in via]; r.sort(key=lambda x: (int(x[2][0] * 50), x[2][1]))
+    print(len(via), 'accanto a strade aperte, tolti; restano', len(r), {g: sum(1 for x in r if x[0] == g) for g in (1, 2, 3, 4)}, flush=True); assert len(r) > 40000, 'dati incompleti'
+    # per ogni tratto: punto di mezzo, poi inizio e fine come differenze, lunghezza e tipo; coordinate in centomillesimi di grado
+    o = bytearray(b'VIE1' + struct.pack('>ii', len(r), ORA)); E = lambda v: max(-32768, min(32767, round(v * 1e5)))
+    for g, a, m, b, L in r: o += struct.pack('>iihhhhHB', round(m[0] * 1e5), round(m[1] * 1e5), E(a[0] - m[0]), E(a[1] - m[1]), E(b[0] - m[0]), E(b[1] - m[1]), round(L), g)
+    os.makedirs(d, exist_ok=True); open(os.path.join(d, 'vietate.bin'), 'wb').write(o); print(f'vietate.bin: {len(o) / 1e6:.2f} MB, compresso {len(gzip.compress(bytes(o))) / 1e6:.2f} MB', flush=True)
+
 # --- prezzi dichiarati al Ministero ---
 def righe(b):
     t = b.decode('utf-8', 'replace').lstrip('\ufeff').splitlines(); quando = re.search(r'\d{4}-\d\d-\d\d', t[0]); sep = '|' if '|' in t[1] else ';'
@@ -147,4 +211,5 @@ def turni(d):
     scrivi(d, 'turni.json', {'quando': ORA, 'fonti': fonti, 'turni': o})
 
 if sys.argv[1] == 'strada': strada(sys.argv[2], sys.argv[3])
+elif sys.argv[1] == 'vietate': vietate(sys.argv[2], sys.argv[3])
 else: prezzi(sys.argv[2]); turni(sys.argv[2])

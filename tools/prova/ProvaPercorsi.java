@@ -21,6 +21,8 @@ public class ProvaPercorsi {
       {"Firenze - Roma", 43.7731, 11.2560, 41.9028, 12.4964, "AUTO", 0, false, false, 250.0, 330.0},
       {"Roma - Napoli", 41.9028, 12.4964, 40.8518, 14.2681, "AUTO", 0, false, false, 200.0, 270.0},
       {"Venezia - Milano", 45.4386, 12.3185, 45.4642, 9.1900, "AUTO", 0, false, false, 250.0, 320.0},
+      {"Napoli centro - porto, senza finire su un traghetto", 40.85044, 14.26142, 40.84323, 14.26158, "AUTO", 0, false, false, 0.5, 5.0},
+      {"Amalfi, meta su una scalinata", 40.63457, 14.59917, 40.63093, 14.60188, "AUTO", 0, false, false, 0.2, 8.0},
       {"Fiesole - Monte Senario a piedi", 43.8063, 11.2944, 43.8993, 11.3316, "PIEDI", 1, false, false, 10.0, 25.0},
       {"Centro di Firenze a piedi", 43.7766, 11.2480, 43.7650, 11.2650, "PIEDI", 0, false, false, 1.0, 4.5},
     };

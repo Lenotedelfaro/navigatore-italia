@@ -25,7 +25,14 @@ with sync_playwright() as p:
         def caselli():
             pg.get_by_role('button', name='Evita caselli').click(); pg.wait_for_timeout(1000); pg.wait_for_selector('.via', timeout=40000); pg.wait_for_timeout(3000); dici('     percorsi:', pg.inner_text('#itinerari').replace('\n', ' | ')[:500])
         def guida(): pg.get_by_role('button', name='Simula', exact=True).click(); pg.wait_for_selector('#cartello', state='visible', timeout=10000); pg.wait_for_timeout(6000); dici('     cartello:', pg.inner_text('#cartello').replace('\n', ' | '))
-        def satellite(): pg.click('#b-fine'); pg.click('#b-stile'); pg.get_by_role('button', name='Satellite').click()
+        def mezzi(): # auto, moto e omino dalla schermata principale; strada già fatta di un altro colore
+            pg.evaluate("NAV.S.stile='giorno';NAV.S.vista='dietro';NAV.cambiaStile()"); pg.wait_for_timeout(5000)
+            pg.locator('#mezzi').get_by_role('button', name='A piedi').click(); pg.wait_for_timeout(6000); pg.screenshot(path=f'{d}/{nome}-14-omino.png'); assert pg.evaluate('NAV.S.opz.modo') == 'piedi'
+            pg.evaluate("NAV.vaiA({nome:'Giardini Margherita',dove:'',p:[11.3530,44.4830]})"); pg.wait_for_selector('.via', timeout=40000); pg.get_by_role('button', name='Simula', exact=True).click(); pg.evaluate('NAV.S.volte=20'); pg.wait_for_timeout(20000)
+            n = pg.evaluate("mappa.getSource('fatta-ora').serialize().data.features[0]?.geometry.coordinates.length ?? 0"); dici('     strada fatta, punti:', n); assert n > 1; pg.screenshot(path=f'{d}/{nome}-15-fatta-piedi.png'); pg.click('#b-fine'); pg.wait_for_timeout(1500)
+            pg.locator('#mezzi').get_by_role('button', name='Moto').click(); pg.wait_for_timeout(5000); pg.screenshot(path=f'{d}/{nome}-16-moto.png'); pg.locator('#mezzi').get_by_role('button', name='Auto').click()
+            pg.evaluate("mappa.jumpTo({center:[11.3695,44.4690],zoom:14.6,pitch:0})"); pg.wait_for_timeout(9000)
+        def satellite(): pg.keyboard.press('Escape'); pg.click('#b-stile'); pg.get_by_role('button', name='Satellite').click()
         passo(pg, nome + '-1-casa', apri); passo(pg, nome + '-2-cerca', cerca); passo(pg, nome + '-3-firenze', firenze)
         passo(pg, nome + '-4-senza-caselli', caselli); passo(pg, nome + '-5-guida', guida)
         def vicini(k):
@@ -38,6 +45,7 @@ with sync_playwright() as p:
         pg.wait_for_function('NAV.strada.dati.farmacie.length&&NAV.strada.dati.benzinai.length&&NAV.strada.dati.aree.length',timeout=120000); dici('     dati:', pg.evaluate("Object.entries(NAV.strada.dati).map(([k,v])=>k+' '+v.length).join(', ')"))
         for k in ('Benzinai', 'Farmacie', 'Bar', 'Centri commerciali'): passo(pg, nome + '-7-' + k.split()[0].lower(), lambda: vicini(k)); pg.keyboard.press('Escape')
         passo(pg, nome + '-8-strada', strada); passo(pg, nome + '-9-strada-notte', notte); passo(pg, nome + '-10-alto', alto)
+        pg.click('#b-fine') if pg.locator('#b-fine').is_visible() else None; passo(pg, nome + '-17-prezzi', mezzi)
         if nome == 'pc': passo(pg, 'pc-6-satellite', satellite)
         def aspetto(st, nt): pg.keyboard.press('Escape'); pg.evaluate(f"NAV.S.notte.modo='{nt}';NAV.S.stile='{st}';NAV.cambiaStile();mappa.jumpTo({{center:[11.12,46.07],zoom:10.5,pitch:40}})"); pg.wait_for_timeout(9000)
         if nome == 'pc':

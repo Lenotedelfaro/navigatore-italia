@@ -18,8 +18,10 @@ jobs:
         run: |
           sudo apt-get install -yq osmium-tool > /dev/null; pip install -q osmium
           curl -fsSL --retry 6 --retry-all-errors --retry-delay 20 -o i.osm.pbf https://download.geofabrik.de/europe/italy-latest.osm.pbf
-          osmium tags-filter -o f.osm.pbf i.osm.pbf n/highway=speed_camera nwr/highway=services nwr/amenity=pharmacy && rm i.osm.pbf
+          osmium tags-filter -o f.osm.pbf i.osm.pbf n/highway=speed_camera nwr/highway=services nwr/amenity=pharmacy
           python tools/dati.py strada f.osm.pbf uscita
+          osmium tags-filter -o v.osm.pbf i.osm.pbf w/highway && rm i.osm.pbf; ls -la *.pbf
+          python tools/dati.py vietate v.osm.pbf uscita || echo '::warning::Elenco delle strade chiuse non rinnovato'
       - name: Prezzi e turni di oggi
         run: python tools/dati.py giorno uscita 2>&1 | tee uscita/registro.txt
       - name: Pubblica
