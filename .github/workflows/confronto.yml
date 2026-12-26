@@ -25,13 +25,14 @@ jobs:
           done; rm -f r.json
           # senza chiave si lavora con le sole risposte già in memoria
           if [ -n "$CHIAVE" ]; then echo "::add-mask::$CHIAVE"; else CHIAVE=manca; fi; export CHIAVE
-          QUANTI=$(sed -n 's/^quanti=//p' tools/prova/confronto/giro.txt); export TETTO=$(sed -n 's/^tetto=//p' tools/prova/confronto/giro.txt)
+          QUANTI=$(sed -n 's/^quanti=//p' tools/prova/confronto/giro.txt); export SEME=$(sed -n 's/^seme=//p' tools/prova/confronto/giro.txt); [ -n "$SEME" ] || unset SEME; export TETTO=$(sed -n 's/^tetto=//p' tools/prova/confronto/giro.txt)
           javac -encoding UTF-8 -nowarn -d classi $(find core/src/main/java -name '*.java') tools/prova/confronto/*.java
           J="java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Xmx6g -cp classi"
           for m in $(sed -n 's/^modo=//p' tools/prova/confronto/giro.txt); do case $m in
             confronto) $J prova.Confronto strade memoria "$QUANTI";;
             pezzi) $J btools.router.Esame strade memoria pezzi;;
             perdite) $J btools.router.Esame strade memoria perdite;;
+            valhalla) $J btools.router.Esame strade memoria valhalla;;
             varianti) $J btools.router.Esame strade memoria;;
             ore) $J prova.Ore memoria;;
           esac; done

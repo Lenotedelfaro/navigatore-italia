@@ -26,7 +26,7 @@ public class Confronto {
   static String impronta(String s) throws Exception { StringBuilder b = new StringBuilder(); for (byte x : java.security.MessageDigest.getInstance("SHA-256").digest(s.getBytes(StandardCharsets.UTF_8))) b.append(String.format("%02x", x)); return b.substring(0, 24); }
   static final int TETTO = Integer.parseInt(System.getenv().getOrDefault("TETTO", "2000"));
   /** Richiesta con memoria su disco; la chiave non entra né nel nome del file né nei messaggi. */
-  static String chiedi(int quale, String url, String corpo, long ms) throws Exception {
+  public static String chiedi(int quale, String url, String corpo, long ms) throws Exception {
     Path f = mem.resolve(impronta(url + "|" + corpo) + ".json"); if (Files.exists(f)) return Files.readString(f);
     if (quale == 0 && (chieste >= TETTO || chiave.equals("manca"))) { saltate++; throw new IOException("risposta non in memoria"); }
     Exception e = null;
@@ -56,7 +56,7 @@ public class Confronto {
   public static void main(String[] a) throws Exception {
     chiave = System.getenv("CHIAVE"); mem = Paths.get(a[1]); Files.createDirectories(mem); int quanti = Integer.parseInt(a[2]);
     OfflineRouter off = new OfflineRouter(new File(a[0]), new File("app/src/main/assets/brouter"), 700);
-    Random z = new Random(20261225); int id = 0, scarti = 0; int[] fatti = new int[3], voglio = {quanti / 2, quanti / 4, quanti - quanti / 2 - quanti / 4};
+    Random z = new Random(Long.parseLong(System.getenv().getOrDefault("SEME", "20261225"))); int id = 0, scarti = 0; int[] fatti = new int[3], voglio = {quanti / 2, quanti / 4, quanti - quanti / 2 - quanti / 4};
     System.out.println("#CSV;id;tipo;citta;p;tt_km;tt_libero;tt_vivo;tt_punta;os_km;os_sec;os_tt;vh_km;vh_sec;vh_tt;vh_libero;vh_punta;of_km;of_sec;of_tt;of_libero;of_punta;vh_of;vh_n;of_n;vh_mbest;of_mbest");
     for (int g = 0; g < 2000 && id < quanti; g++) {
       int tipo = fatti[0] < voglio[0] && (g % 4 < 2 || fatti[1] >= voglio[1] && fatti[2] >= voglio[2]) ? 0 : fatti[1] < voglio[1] && (g % 4 == 2 || fatti[2] >= voglio[2]) ? 1 : 2; Object[] c = CITTA[g % CITTA.length]; double la = (Double) c[1], lo = (Double) c[2], ra = (Double) c[3]; double[] A, B; String nome = (String) c[0];

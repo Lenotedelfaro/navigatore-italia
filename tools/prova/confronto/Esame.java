@@ -27,8 +27,18 @@ public class Esame {
       System.out.printf(Locale.US, "#PEZZO;%s;%d;%.0f;%.0f;%.0f;%d;%s%n", id, z, tagli.get(z)[1] - tagli.get(z - 1)[1], nostro, b - a, ns, o); }
     System.out.printf(Locale.US, "#TOTALE;%s;%.0f;%.0f;%.0f%n", id, t.libero, t.scelto, r.seconds);
   }
+  /** Prova opzioni diverse per il calcolo in rete. */
+  static void valhalla() throws Exception {
+    String[][] v = {{"ora", ""}, {"x1", "\"use_tolls\":1,\"maneuver_penalty\":10,\"service_penalty\":120,\"use_living_streets\":0,"}, {"x2", "\"use_tolls\":1,\"maneuver_penalty\":3,\"gate_penalty\":600,\"destination_only_penalty\":900,\"use_living_streets\":0,"}};
+    java.lang.reflect.Method m = ValhallaRouter.class.getDeclaredMethod("request", RouteRequest.class); m.setAccessible(true);
+    for (String l : Files.readAllLines(Paths.get("tools/prova/confronto/punti.csv"))) { String[] x = l.split(";"); if (Integer.parseInt(x[0]) % 2 == 1) continue; RouteRequest q = q(x); double[] c = {q.fromLat, q.fromLon, q.toLat, q.toLon};
+      try { Route t = Confronto.tomtom(c, "&traffic=false").r, u = Confronto.tomtom(c, "&traffic=true&departAt=" + Confronto.PUNTA).r;
+        for (String[] y : v) { String j = (String) m.invoke(null, q); if (!y[1].isEmpty()) j = j.replace("\"use_tolls\":0.6,", y[1]); List<Route> r = ValhallaRouter.parse(Confronto.chiedi(1, ValhallaRouter.server + "/route", j, 1050), RouteRequest.Mode.AUTO); for (int i = 0; i < r.size(); i++) { double S = 0, F = 0, A = 0; Route z = r.get(i); for (int k = 1; k < z.size(); k++) { double dt = z.time[k] - z.time[k - 1], g = z.cum[k] - z.cum[k - 1]; if ((z.flags[k] & Route.AUTOSTRADA) != 0) A += dt; else if (g > dt * 15) F += dt; else S += dt; } System.out.printf(Locale.US, "#VAL;%s;%s;%s;%d;%.3f;%.3f;%.1f;%.0f;%.0f;%.0f;%.0f%n", y[0], x[0], x[1], i, t.overlap(z), u.overlap(z), z.meters / 1000, z.seconds, S, F, A); } }
+      } catch (Exception e) { System.out.println("#NO " + x[0] + " " + String.valueOf(e.getMessage()).split("\n")[0]); } }
+  }
   public static void main(String[] a) throws Exception {
     Confronto.chiave = System.getenv("CHIAVE"); Confronto.mem = Paths.get(a[1]); File seg = new File(a[0]); boolean misura = a.length > 2 && a[2].equals("pezzi"), perdite = a.length > 2 && a[2].equals("perdite");
+    if (a.length > 2 && a[2].equals("valhalla")) { valhalla(); return; }
     List<String[]> punti = new ArrayList<>(); for (String l : Files.readAllLines(Paths.get("tools/prova/confronto/punti.csv"))) punti.add(l.split(";"));
     File[] var = new File("tools/prova/confronto/varianti").listFiles(File::isDirectory); if (var == null) var = new File[0]; Arrays.sort(var); List<File> prof = new ArrayList<>(); prof.add(new File("app/src/main/assets/brouter")); prof.addAll(Arrays.asList(var));
     int cp = Runtime.getRuntime().availableProcessors(); long t0 = System.currentTimeMillis();
