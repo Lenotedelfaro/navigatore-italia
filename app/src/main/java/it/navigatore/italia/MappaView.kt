@@ -80,7 +80,7 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         fun metti(id: String, g: String) { if (inviati[id] != g) { inviati[id] = g; s.getSourceAs<GeoJsonSource>(id)?.setGeoJson(g) } }
         fun insieme(f: List<String>) = """{"type":"FeatureCollection","features":[${f.joinToString(",")}]}"""
         fun punto(la: Double, lo: Double, i: String) = """{"type":"Feature","properties":{"icona":"$i"},"geometry":{"type":"Point","coordinates":[$lo,$la]}}"""
-        val r = m.percorsi.getOrNull(m.scelto)
+        val r = m.guida?.route ?: m.percorsi.getOrNull(m.scelto)
         metti("percorso", insieme(listOfNotNull(r?.toGeoJson())))
         metti("alternative", insieme(if (m.guida != null) emptyList() else m.percorsi.filter { it !== r }.map(Route::toGeoJson)))
         metti("segni", insieme(listOfNotNull(m.meta?.let { punto(it.lat, it.lon, "arrivo") }, m.memoria.sosta?.let { punto(it.lat, it.lon, "sosta") })))
@@ -119,15 +119,6 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         map?.animateCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng(lat, lon)).zoom(z).tilt(inclina).padding(0.0, 0.0, 0.0, 0.0).build()), 1100)
     }
 
-    // sui telefoni lenti la linea può perdersi mentre la mappa si carica: poco dopo la partenza si rimanda, senza interrogare la mappa (bloccherebbe l'app)
-    private var lineaDi: Any? = null; private var stileDi: Any? = null; private var lineaDal = 0L; private var rimandi = 0
-    private fun ripassaLinea(t: Long) {
-        val g = m.guida?.route; val s = stile; if (g == null || s == null) { lineaDi = null; return }
-        if (lineaDi !== g || stileDi !== s) { lineaDi = g; stileDi = s; lineaDal = t; rimandi = 0; return }
-        if (rimandi > 1 || t - lineaDal < (if (rimandi == 0) 6 else 25) * 1_000_000_000L) return
-        rimandi++; inviati["percorso"]?.let { s.getSourceAs<GeoJsonSource>("percorso")?.setGeoJson(it) }
-    }
-
     fun parti() { if (!attiva) { attiva = true; ultimo = 0; Choreographer.getInstance().postFrameCallback(this) } }
     fun ferma() { attiva = false; Choreographer.getInstance().removeFrameCallback(this) }
 
@@ -162,7 +153,6 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
                 x.moveCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng(pLat + avanti * Math.cos(a) / 111320, pLon + avanti * Math.sin(a) / (111320 * coseno))).zoom(zoom).bearing(pDir).tilt(60.0).padding(lato, height * 0.55, 0.0, 0.0).build()))
             } else x.moveCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng(pLat, pLon)).zoom(zoom).bearing(if (vista == "nord") 0.0 else pDir).tilt(if (!m.tre) 0.0 else if (vista == "ampia") 48.0 else 60.0).padding(lato, margine, 0.0, 0.0).build()))
         }
-        ripassaLinea(t)
         val c = x.cameraPosition; val pad = c.padding
         c.target?.let { q.lat = it.latitude; q.lon = it.longitude }
         q.zoom = c.zoom; q.rotta = c.bearing; q.inclina = c.tilt

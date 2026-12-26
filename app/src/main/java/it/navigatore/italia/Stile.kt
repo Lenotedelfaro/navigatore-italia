@@ -43,6 +43,8 @@ object Stile {
         locali.forEach { (id, u) -> src.put(id, obj("type" to "vector", "url" to u)) }
         if (nome.startsWith("satellite") && chiave.isNotEmpty()) src.put("satellite", obj("type" to "raster", "tileSize" to 256, "maxzoom" to 19, "tiles" to arr("https://api.tomtom.com/map/1/tile/sat/main/{z}/{x}/{y}.jpg?key=$chiave"), "attribution" to "© TomTom"))
         for (s in listOf("percorso", "alternative", "segni", "velox", "amici")) src.put(s, vuoto())
+        // la linea del percorso si disegna subito, senza mettersi in coda dietro ai pezzi di mappa: altrimenti, senza rete, può mancare per minuti
+        for (s in listOf("percorso", "alternative")) src.getJSONObject(s).put("synchronousUpdate", true).put("maxzoom", 15)
         val conTraffico = traffico && chiave.isNotEmpty() && online
         if (conTraffico) src.put("traffico", obj("type" to "raster", "tileSize" to 256, "tiles" to arr("https://api.tomtom.com/traffic/map/4/tile/flow/relative0/{z}/{x}/{y}.png?key=$chiave"), "attribution" to "© TomTom"))
 
