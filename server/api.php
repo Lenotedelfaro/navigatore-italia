@@ -79,7 +79,7 @@ function cancella($id) { q('DELETE FROM nav_km WHERE utente=?', [$id]); q('DELET
 function posto($r) { return json_encode(['lat' => round(numero(isset($r['lat']) ? $r['lat'] : null, -90, 90), 5), 'lon' => round(numero(isset($r['lon']) ? $r['lon'] : null, -180, 180), 5), 'dir' => round(numero(isset($r['dir']) ? $r['dir'] : 0, -360, 720)), 'secondi' => round(numero(isset($r['secondi']) ? $r['secondi'] : 0, 0, 1e6)), 'metri' => round(numero(isset($r['metri']) ? $r['metri'] : 0, 0, 1e7))]); }
 
 /** Prezzi, farmacie, autovelox e aree di servizio: una copia sul sito, rinnovata da sola. */
-const RACCOLTE = ['https://raw.githubusercontent.com/Lenotedelfaro/navigatore-mappe/dati/', 'https://raw.githubusercontent.com/Lenotedelfaro/navigatore-italia/dati/'];
+const RACCOLTE = ['https://raw.githubusercontent.com/Lenotedelfaro/navigatore-mappe/dati/', 'https://raw.githubusercontent.com/Lenotedelfaro/navigatore-italia/dati/', 'https://cdn.jsdelivr.net/gh/Lenotedelfaro/navigatore-italia@dati/'];
 function cartella($conf) { $c = (isset($conf['dati']) ? $conf['dati'] : __DIR__ . '/dati') . '/pubblici'; if (!is_dir($c)) @mkdir($c, 0700, true); return $c; }
 function scarica($u) {
   if (function_exists('curl_init')) { $c = curl_init($u); curl_setopt_array($c, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 20, CURLOPT_CONNECTTIMEOUT => 6, CURLOPT_FOLLOWLOCATION => true, CURLOPT_ENCODING => '']); $r = curl_exec($c); $s = curl_getinfo($c, CURLINFO_HTTP_CODE); curl_close($c); return $s === 200 ? $r : false; }

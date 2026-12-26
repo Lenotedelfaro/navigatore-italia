@@ -35,7 +35,7 @@ with sync_playwright() as p:
         def notte(): pg.evaluate("NAV.S.notte.modo='sempre';NAV.cambiaStile()"); pg.wait_for_timeout(8000)
         def alto(): pg.evaluate("NAV.S.notte.modo='mai';NAV.S.vista='alto';NAV.cambiaStile()"); pg.wait_for_timeout(8000)
         pg.click('#b-fine')
-        dici('     dati:', pg.evaluate("Object.entries(NAV.strada.dati).map(([k,v])=>k+' '+v.length).join(', ')"))
+        pg.wait_for_function('NAV.strada.dati.farmacie.length&&NAV.strada.dati.benzinai.length&&NAV.strada.dati.aree.length',timeout=120000); dici('     dati:', pg.evaluate("Object.entries(NAV.strada.dati).map(([k,v])=>k+' '+v.length).join(', ')"))
         for k in ('Benzinai', 'Farmacie', 'Bar', 'Centri commerciali'): passo(pg, nome + '-7-' + k.split()[0].lower(), lambda: vicini(k)); pg.keyboard.press('Escape')
         passo(pg, nome + '-8-strada', strada); passo(pg, nome + '-9-strada-notte', notte); passo(pg, nome + '-10-alto', alto)
         if nome == 'pc': passo(pg, 'pc-6-satellite', satellite)

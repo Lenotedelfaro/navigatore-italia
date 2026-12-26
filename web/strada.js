@@ -2,10 +2,11 @@
 import { dist, ang, dir, proj, puntoA } from './nucleo.js';
 export const CARBURANTI = ['Benzina', 'Diesel', 'GPL', 'Metano'], euro = (x) => (Math.abs(x) / 1000).toLocaleString('it-IT', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
 export const dati = { benzinai: [], farmacie: [], velox: [], aree: [] };
-const RISERVA = 'https://raw.githubusercontent.com/Lenotedelfaro/navigatore-italia/dati/';
+const RISERVE = ['https://raw.githubusercontent.com/Lenotedelfaro/navigatore-italia/dati/', 'https://cdn.jsdelivr.net/gh/Lenotedelfaro/navigatore-italia@dati/'], pausa = (s) => new Promise((r) => setTimeout(r, s * 1000));
 async function prendi(n) {
-  const casa = window.SITO ?? 'api.php', fonti = [...(/^https?:/.test(location.protocol) || window.SITO ? [`${casa}?dati=${n}.json`] : []), RISERVA + n + '.json'];
-  for (const u of fonti) try { const x = await fetch(u); if (x.ok) { const j = await x.json(); if (j.quando) return j; } } catch { /* si prova l'altra copia */ }
+  const casa = window.SITO ?? 'api.php', fonti = [...(/^https?:/.test(location.protocol) || window.SITO ? [`${casa}?dati=${n}.json`] : []), ...RISERVE.map((r) => r + n + '.json')];
+  // se nessuna copia risponde si riprova più tardi, senza disturbare
+  for (const attesa of [0, 15, 60, 300]) { if (attesa) await pausa(attesa); for (const u of fonti) try { const x = await fetch(u); if (x.ok) { const j = await x.json(); if (j.quando) return j; } } catch { /* si prova l'altra copia */ } }
   throw new Error(n + ' non disponibile');
 }
 /** Scarica tutto e avvisa ogni volta che arriva qualcosa. */
