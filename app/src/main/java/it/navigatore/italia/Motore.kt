@@ -70,6 +70,8 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     /** Pagina da aprire, usata dalle prove automatiche. */
     var apri by mutableStateOf("")
     var apriVicini by mutableStateOf("")
+    /** Aperto l'elenco dei luoghi vicini: i pulsanti laterali lo coprirebbero. */
+    var elenco by mutableStateOf(false)
     var guardaDa = 0.0
     /** Un autovelox mobile finto più avanti, per le prove automatiche. */
     fun provaVelox() { viewModelScope.launch { delay(9000); val g = guida ?: return@launch; val at = (stato?.along ?: 0.0) + 900; val p = StreetNames.pointAt(g.route, at.coerceAtMost(g.route.meters - 60)); val s = Segnale(-1, p[0], p[1], p[2], 60, 2); mobiliLungo = listOf(at.coerceAtMost(g.route.meters - 60) to s); mobili = listOf(s); giro++ } }

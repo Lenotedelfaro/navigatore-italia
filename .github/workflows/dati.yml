@@ -1,7 +1,7 @@
 name: Prezzi, farmacie e autovelox
 on:
   workflow_dispatch:
-  schedule: [{ cron: '12 8 * * *' }, { cron: '42 3 * * 1' }]
+  schedule: [{ cron: '12 8 * * *' }, { cron: '38 23 * * *' }, { cron: '42 3 * * 1' }]
   push: { branches: [main, dati-prova], paths: ['tools/dati.py', '.github/workflows/dati.yml'] }
 permissions: { contents: write }
 concurrency: { group: dati }
@@ -14,7 +14,7 @@ jobs:
       - name: Riprende i dati di ieri
         run: mkdir -p uscita && git fetch -q --depth 1 origin dati && git archive FETCH_HEAD | tar x -C uscita || true
       - name: Autovelox, aree di servizio e farmacie da OpenStreetMap
-        if: github.event_name != 'schedule' || github.event.schedule == '42 3 * * 1'
+        if: github.ref_name == 'main' && (github.event_name != 'schedule' || github.event.schedule == '42 3 * * 1')
         run: |
           sudo apt-get install -yq osmium-tool > /dev/null; pip install -q osmium
           curl -fsSL --retry 6 --retry-all-errors --retry-delay 20 -o i.osm.pbf https://download.geofabrik.de/europe/italy-latest.osm.pbf

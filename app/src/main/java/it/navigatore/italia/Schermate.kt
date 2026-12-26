@@ -190,7 +190,7 @@ private val Verde = c(0x00703C); private val Blu = c(0x0B4EA2); private val Brun
                 val menu: @Composable () -> Unit = { Tondo("Menu", fai = { pagina = "menu" }) { Icona(Ic.MENU) } }
                 val basso = LocalConfiguration.current.screenHeightDp < 640
                 val dove = Modifier.align(Alignment.TopEnd).safeDrawingPadding().padding(top = if (g != null) 160.dp else if (scheda) 10.dp else 76.dp, end = 12.dp)
-                if (scheda) Row(dove, Arrangement.spacedBy(10.dp)) { Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { aspetto(); qui() }; Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { zoom() } }
+                if (m.elenco) Unit else if (scheda) Row(dove, Arrangement.spacedBy(10.dp)) { Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { aspetto(); qui() }; Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { zoom() } }
                 else if (g != null && basso) Row(dove, Arrangement.spacedBy(10.dp)) { Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { menu(); aspetto() }; Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { zoom(); qui() } }
                 else Column(dove, Arrangement.spacedBy(10.dp)) { if (g != null) menu(); aspetto(); zoom(); qui() }
                 if (scheda) Box(Modifier.align(Alignment.TopStart).safeDrawingPadding().padding(start = 12.dp, top = 10.dp)) { menu() }
@@ -248,6 +248,7 @@ private val Verde = c(0x00703C); private val Blu = c(0x0B4EA2); private val Brun
     LaunchedEffect(m.apriVicini) { if (m.apriVicini.isNotEmpty()) { utile = UTILI.find { it.id == m.apriVicini }; m.apriVicini = "" } }
     if (!attivo && utile == null) Row(Modifier.align(Alignment.TopStart).safeDrawingPadding().padding(top = 74.dp, end = 72.dp).horizontalScroll(rememberScrollState()).padding(12.dp, 0.dp, 12.dp, 8.dp), Arrangement.spacedBy(6.dp)) { UTILI.sortedBy { ORDINE.indexOf(it.id) }.forEach { u -> Pillolina(u.nome) { utile = u } } }
     utile?.let { Vicini(m, it) { utile = null } }
+    DisposableEffect(utile != null) { m.elenco = utile != null; onDispose { m.elenco = false } }
     if (!attivo && utile == null && (m.memoria.sosta != null || m.zone.mappe().isEmpty() || m.aggiornamenti.pronta.isNotEmpty())) Row(Modifier.align(Alignment.BottomStart).safeDrawingPadding().padding(bottom = 26.dp).horizontalScroll(rememberScrollState()).padding(12.dp, 8.dp), Arrangement.spacedBy(8.dp)) {
         if (m.aggiornamenti.pronta.isNotEmpty()) Pillola("Aggiorna l'app") { apri("app") }
         m.memoria.sosta?.let { s -> Pillola("Torna all'auto") { m.memoria.modo = "piedi"; m.vaiA(s) } }

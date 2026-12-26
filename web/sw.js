@@ -1,6 +1,6 @@
 // Conserva l'app sul dispositivo e le ultime parti di mappa viste.
-const V = 'navigatore-1', M = 'mappa-1';
-const APP = ['./', 'index.html', 'stile.css', 'app.js', 'nucleo.js', 'mezzo.js', 'icona.svg', 'manifest.webmanifest', 'lib/maplibre-gl.js', 'lib/maplibre-gl.css', 'lib/pmtiles.js', 'lib/three.js', 'lib/three/loaders/GLTFLoader.js', 'lib/three/utils/BufferGeometryUtils.js', 'assets/stili/giorno.json', 'assets/stili/notte.json', 'assets/stili/satellite.json', 'assets/stili/plastico.json', 'assets/sprite/icone.json', 'assets/sprite/icone.png', 'assets/sprite/icone@2x.json', 'assets/sprite/icone@2x.png', 'assets/modelli/citycar.glb'];
+const V = 'navigatore-2', M = 'mappa-1';
+const APP = ['./', 'index.html', 'stile.css', 'app.js', 'nucleo.js', 'mezzo.js', 'strada.js', 'icona.svg', 'manifest.webmanifest', 'lib/maplibre-gl.js', 'lib/maplibre-gl.css', 'lib/pmtiles.js', 'lib/three.js', 'lib/three/loaders/GLTFLoader.js', 'lib/three/utils/BufferGeometryUtils.js', 'assets/stili/giorno.json', 'assets/stili/notte.json', 'assets/stili/satellite.json', 'assets/stili/plastico.json', 'assets/sprite/icone.json', 'assets/sprite/icone.png', 'assets/sprite/icone@2x.json', 'assets/sprite/icone@2x.png', 'assets/modelli/citycar.glb'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(V).then((c) => c.addAll(APP)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== V && x !== M).map((x) => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {
