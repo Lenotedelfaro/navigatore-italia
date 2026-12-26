@@ -1,0 +1,5 @@
+24028 impianti: 75 fuori provincia, 183 con un punto generico, tolti
+23770 impianti, 21199 con prezzi recenti, 440 in autostrada, dati del 2026-12-25
+prezzi.json: 911 KB, compresso 236 KB
+  turni di Firenze: 14 [[43.77145, 11.26615, 'Farmacia S.ambrogio', '', 'Via Pietrapiana 2R', 1798272000, 1798311600], [43.78728, 11.26914, 'Farmacia Della Nave', '', 'Piazza delle Cure 1R', 1798272000, 1798311600]]
+turni.json: 1 KB, compresso 1 KB
