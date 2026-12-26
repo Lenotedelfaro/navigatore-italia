@@ -295,7 +295,7 @@ private val ORDINE = listOf("benzinai", "bar", "pizzerie", "ristoranti", "commer
             if (m.amici.accordo && m.partenza == null && o.attiva("condividi-sempre") && m.amici.amici.any { it.mostro }) T("I tuoi amici vedranno questo viaggio.", dim = 14.sp, col = k.tenue)
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { if (m.partenza == null) { Bottone("Parti", Modifier.weight(1f)) { m.parti(false) }; Bottone("Simula", pieno = false) { m.parti(true) } } else Bottone("Avvia la simulazione", Modifier.weight(1f)) { m.parti(true) } }
             m.meta?.let { l -> FotoStrada("Guarda la foto della strada all'arrivo", l.lat, l.lon) }
-            T(when (m.fonte) { "TRAFFICO" -> "Tempi con il traffico delle ${DateFormat.getTimeFormat(LocalContext.current).format(Date(m.oraTraffico))}, dati TomTom."; "OFFLINE" -> "Calcolato sul telefono, senza internet e senza traffico."; else -> "Tempi calcolati senza traffico." }, dim = 13.sp, col = k.tenue)
+            T(when (m.fonte) { "TRAFFICO" -> "Tempi con il traffico delle ${DateFormat.getTimeFormat(LocalContext.current).format(Date(m.oraTraffico))}, dati TomTom."; "OFFLINE" -> if (m.online) "Calcolato sul telefono. Tempi tipici per quest'ora: il traffico in tempo reale non è disponibile." else "Calcolato sul telefono, senza internet. Tempi tipici per quest'ora."; else -> "Tempi tipici per quest'ora: il traffico in tempo reale non è disponibile." }, dim = 13.sp, col = k.tenue)
         }
     }
 }

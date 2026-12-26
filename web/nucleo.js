@@ -69,10 +69,16 @@ async function tomtom(q, chiave) {
     return chiudi(r);
   });
 }
+// senza traffico vero i tempi seguono l'ora e il giorno: coefficienti ricavati dal confronto di 400 percorsi (come nell'app)
+const PESO = { f: [0, 0, 0, 0, 0, .03, .15, .7, 1, .85, .78, .78, .72, .65, .68, .75, .9, 1.08, 1.1, .8, .4, .15, .08, .03], s: [0, 0, 0, 0, 0, 0, .05, .15, .3, .45, .55, .6, .55, .45, .4, .45, .55, .6, .6, .45, .3, .15, .1, .08], d: [.03, 0, 0, 0, 0, 0, 0, .05, .08, .15, .3, .4, .35, .3, .25, .3, .4, .4, .45, .4, .25, .15, .1, .03] };
+function adattaOrario(r, modo, t = new Date()) {
+  if (modo === 'piedi' || r.man.some((m) => m.tipo === 'traghetto')) return; const g = t.getDay(), p = PESO[g === 0 || /^(1-1|1-6|4-25|5-1|6-2|8-15|10-4|11-1|12-8|12-25|12-26)$/.test(`${t.getMonth() + 1}-${t.getDate()}`) ? 'd' : g === 6 ? 's' : 'f'], x = t.getMinutes() / 60, h = t.getHours(), w = (p[h] * (1 - x) + p[(h + 1) % 24] * x) * (modo === 'moto' ? .5 : 1);
+  let prima = r.time[0], n = prima; for (let i = 1; i < r.time.length; i++) { const dt = r.time[i] - prima; prima = r.time[i]; const v = r.cum[i] - r.cum[i - 1] > dt * 15; n += dt * (v ? .86 + .045 * w : .69 + .235 * w); r.time[i] = n; } r.secondi = n - r.time[0];
+}
 export async function calcola(q, chiave) {
   let rs, fonte;
   if (chiave) try { rs = await tomtom(q, chiave); fonte = 'traffico'; } catch (e) { console.warn(e); }
-  if (!rs?.length) { rs = await valhalla(q); fonte = 'online'; }
+  if (!rs?.length) { rs = await valhalla(q); fonte = 'online'; for (const r of rs) adattaOrario(r, q.modo); }
   const v = rs.reduce((a, b) => b.secondi < a.secondi ? b : a), c = rs.reduce((a, b) => b.metri < a.metri ? b : a);
   for (const r of rs) r.nome = r === v ? 'Più veloce' : !r.pedaggio && v.pedaggio ? 'Senza pedaggio' : r === c && r.metri < v.metri * .95 ? 'Più corto' : 'Alternativa';
   return { rs, fonte };
@@ -136,7 +142,20 @@ export function unisci(...liste) {
 
 // --- luoghi utili intorno a un punto (OpenStreetMap) ---
 export const UTILI = { benzinai: ['Benzinai', '["amenity"="fuel"]', 'Distributore', 6000], bar: ['Bar', '["amenity"~"^(bar|cafe)$"]', 'Bar', 2000], pizzerie: ['Pizzerie', '["amenity"~"restaurant|fast_food"]["cuisine"~"pizza"]', 'Pizzeria', 3000], ristoranti: ['Ristoranti', '["amenity"="restaurant"]', 'Ristorante', 2500], commerciali: ['Centri commerciali', '["shop"~"^(mall|department_store)$"]', 'Centro commerciale', 20000], parcheggi: ['Parcheggi', '["amenity"="parking"]["access"!~"private|customers"]', 'Parcheggio', 1500], ricarica: ['Colonnine', '["amenity"="charging_station"]', 'Colonnina di ricarica', 6000] };
-export async function vicini(tipo, p) {
+const TAG = { benzinai: ['amenity:fuel'], bar: ['amenity:bar', 'amenity:cafe'], ristoranti: ['amenity:restaurant'], commerciali: ['shop:mall', 'shop:department_store'], parcheggi: ['amenity:parking'], ricarica: ['amenity:charging_station'], pizzerie: ['amenity:restaurant', 'amenity:fast_food'] };
+/** Riserva quando i server di OpenStreetMap sono sovraccarichi: lo stesso servizio che cerca gli indirizzi. */
+async function viciniPhoton(tipo, p) {
+  const [, , generico, r] = UTILI[tipo], u = new URLSearchParams({ lat: p[1].toFixed(5), lon: p[0].toFixed(5), limit: 30 }); for (const t of TAG[tipo]) u.append('osm_tag', t);
+  if (tipo === 'pizzerie') u.append('q', 'pizzeria'); else u.append('radius', Math.ceil(r * 4 / 1000));
+  const x = await fetch('https://photon.komoot.io/' + (tipo === 'pizzerie' ? 'api/' : 'reverse') + '?' + u, { signal: AbortSignal.timeout(12000) }); if (!x.ok) throw new Error('photon ' + x.status);
+  const l = (await x.json()).features.map((e) => { const q = e.properties, c = e.geometry.coordinates; return { nome: q.name ?? generico, dove: [[q.street, q.housenumber].filter(Boolean).join(' '), q.city].filter(Boolean).join(', '), p: c, km: dist(p, c) }; }).filter((e) => e.km < r * 4).sort((a, b) => a.km - b.km).slice(0, 15);
+  if (!l.length) throw new Error('nessuno'); return l;
+}
+export async function vicini(tipo, p) { // se il primo servizio tarda più di tre secondi parte anche la riserva: vince chi risponde
+  let fine = false; const primo = viciniOverpass(tipo, p).finally(() => { fine = true; }), riserva = new Promise((si, no) => { const via = () => viciniPhoton(tipo, p).then(si, no); primo.then((l) => { if (!l.length) via(); }, via); setTimeout(() => { if (!fine) via(); }, 3000); });
+  try { return await Promise.any([primo.then((l) => { if (!l.length) throw new Error('nessuno'); return l; }), riserva]); } catch { return primo; }
+}
+async function viciniOverpass(tipo, p) {
   const [, f, generico, r0] = UTILI[tipo];
   for (const r of [r0, r0 * 4]) {
     const q = `[out:json][timeout:12];nwr${f}(around:${r},${p[1].toFixed(5)},${p[0].toFixed(5)});out center 120;`; let j = null;

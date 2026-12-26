@@ -49,7 +49,7 @@ object Stile {
         fun riga(id: String, s: String, colore: String, k: Double, extra: JSONObject = JSONObject(), tondo: Boolean = true) = obj("id" to id, "type" to "line", "source" to s,
             "layout" to obj("line-cap" to if (tondo) "round" else "butt", "line-join" to "round"), "paint" to extra.put("line-color", colore).put("line-width", largo(k)))
         val percorso = buildList {
-            if (conTraffico) add(obj("id" to "traffico", "type" to "raster", "source" to "traffico", "paint" to obj("raster-opacity" to if (col.optBoolean("scuro")) 0.7 else 0.85)))
+            if (conTraffico) add(obj("id" to "traffico", "type" to "raster", "source" to "traffico", "paint" to obj("raster-opacity" to (if (col.optBoolean("scuro")) 0.7 else 0.85).let { arr("interpolate", arr("linear"), arr("zoom"), 15.5, it, 17.3, it * 0.45, 18.6, 0) })))
             add(riga("alt-bordo", "alternative", col.getString("bordoAlternativa"), 1.05)); add(riga("alt", "alternative", col.getString("alternativa"), 0.7))
             add(riga("perc-bordo", "percorso", col.getString("bordo"), 1.4))
             add(riga("amici-bordo", "amici", "#ffffff", 1.1)); add(riga("amici", "amici", "#c2189b", 0.75))

@@ -27,7 +27,7 @@ Object.assign(T, {
 });
 // altre viste e versioni notturne: ogni stile resta riconoscibile anche al buio
 Object.assign(T, {
-  'satellite-notte': { ...T.satellite, bg: '#10160f', raster: { 'raster-brightness-max': .42, 'raster-saturation': -.35, 'raster-contrast': .08 }, road: '#e8ecff', prim: '#ffd98a', moto: '#5fd49a', trunk: '#8db4ff',
+  'satellite-notte': { ...T.satellite, bg: '#10160f', raster: { 'raster-brightness-min': .05, 'raster-brightness-max': .66, 'raster-saturation': -.2, 'raster-contrast': .05 }, road: '#e8ecff', prim: '#ffd98a', moto: '#5fd49a', trunk: '#8db4ff',
     wall: ['#4a4640', '#45403a', '#504c45', '#443d36', '#4c4a45'], roof: ['#4a332a', '#432e27', '#50392f', '#44403b'], halo: '#0a0f0b', waterText: '#a8cbe0', route: '#6fd8ff', routeCase: '#0a3f7a', alt: '#93a0ab', altCase: '#151c22', light: '#bcc8ff', li: .25, sky: '#070b14', hor: '#1a2430' },
   'plastico-notte': { ...T.plastico, bg: '#22262b', res: '#262a30', ind: '#292d33', grass: '#24332d', wood: '#22372f', sand: '#33312c', farm: '#262f2b', park: '#24382f', water: '#1b3140', waterLine: '#234052', hosp: '#38292a',
     road: '#4a515a', casing: '#171a1e', minor: '#414750', second: '#515963', prim: '#59626d', moto: '#73808d', motoCase: '#14171b', trunk: '#66717d', trunkCase: '#14171b', path: '#6d6456', dirt: '#8a7354', rail: '#4d555e',

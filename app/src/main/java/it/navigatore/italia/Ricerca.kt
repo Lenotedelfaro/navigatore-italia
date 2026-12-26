@@ -84,7 +84,15 @@ class Ricerca : Planner.Ztl {
     }
 
     /** Gli stessi luoghi, presi da OpenStreetMap in rete. */
-    fun viciniOnline(u: Utile, lat: Double, lon: Double): List<Luogo> {
+    /** Si parte dal servizio veloce; se non trova nulla o non risponde si passa a quello completo. */
+    fun viciniOnline(u: Utile, lat: Double, lon: Double): List<Luogo> = try { viciniPhoton(u, lat, lon).ifEmpty { viciniOverpass(u, lat, lon) } } catch (e: Exception) { viciniOverpass(u, lat, lon) }
+    private fun viciniPhoton(u: Utile, lat: Double, lon: Double): List<Luogo> {
+        val pizza = u.id == "pizzerie"; val t = u.tag.joinToString("") { "&osm_tag=" + URLEncoder.encode(it, "UTF-8") }
+        val j = JSONObject(Http.get(java.lang.String.format(java.util.Locale.ROOT, "https://photon.komoot.io/%s?lat=%.5f&lon=%.5f&limit=30", if (pizza) "api/" else "reverse", lat, lon) + (if (pizza) "&q=pizzeria" else "&radius=${(u.raggio * 4 + 999) / 1000}") + t, 8000)).getJSONArray("features")
+        return List(j.length()) { i -> val p = j.getJSONObject(i).getJSONObject("properties"); val c = j.getJSONObject(i).getJSONObject("geometry").getJSONArray("coordinates")
+            Luogo(p.optString("name").ifEmpty { u.generico }, listOf((p.optString("street") + " " + p.optString("housenumber")).trim(), p.optString("city")).filter { it.isNotEmpty() }.joinToString(", "), c.getDouble(1), c.getDouble(0)) }.filter { Geo.dist(lat, lon, it.lat, it.lon) < u.raggio * 4 }.sortedBy { Geo.dist(lat, lon, it.lat, it.lon) }.take(15)
+    }
+    private fun viciniOverpass(u: Utile, lat: Double, lon: Double): List<Luogo> {
         for (r in listOf(u.raggio, u.raggio * 4)) {
             val q = "data=" + URLEncoder.encode(java.lang.String.format(java.util.Locale.ROOT, "[out:json][timeout:12];nwr%s(around:%d,%.5f,%.5f);out center 120;", u.filtro, r, lat, lon), "UTF-8")
             var j: JSONObject? = null
@@ -99,15 +107,15 @@ class Ricerca : Planner.Ztl {
 }
 
 /** Categorie di luoghi utili: come si trovano nell'indice salvato e in rete. */
-class Utile(val id: String, val nome: String, val generico: String, val raggio: Int, val sql: String, val filtro: String)
+class Utile(val id: String, val nome: String, val generico: String, val raggio: Int, val sql: String, val filtro: String, vararg val tag: String)
 val UTILI = listOf(
-    Utile("benzinai", "Benzinai", "Distributore", 6000, "tipo='carburante'", "[\"amenity\"=\"fuel\"]"),
-    Utile("pizzerie", "Pizzerie", "Pizzeria", 3000, "tipo='pizzeria' OR (tipo='ristorante' AND nome LIKE '%pizz%')", "[\"amenity\"~\"restaurant|fast_food\"][\"cuisine\"~\"pizza\"]"),
-    Utile("commerciali", "Centri commerciali", "Centro commerciale", 20000, "tipo='commerciale' OR (tipo='supermercato' AND peso=26)", "[\"shop\"~\"^(mall|department_store)\$\"]"),
-    Utile("bar", "Bar", "Bar", 2000, "tipo='bar'", "[\"amenity\"~\"^(bar|cafe)\$\"]"),
-    Utile("ristoranti", "Ristoranti", "Ristorante", 2500, "tipo='ristorante'", "[\"amenity\"=\"restaurant\"]"),
-    Utile("parcheggi", "Parcheggi", "Parcheggio", 1500, "tipo='parcheggio'", "[\"amenity\"=\"parking\"][\"access\"!~\"private|customers\"]"),
-    Utile("ricarica", "Colonnine", "Colonnina di ricarica", 6000, "tipo='ricarica'", "[\"amenity\"=\"charging_station\"]"),
+    Utile("benzinai", "Benzinai", "Distributore", 6000, "tipo='carburante'", "[\"amenity\"=\"fuel\"]", "amenity:fuel"),
+    Utile("pizzerie", "Pizzerie", "Pizzeria", 3000, "tipo='pizzeria' OR (tipo='ristorante' AND nome LIKE '%pizz%')", "[\"amenity\"~\"restaurant|fast_food\"][\"cuisine\"~\"pizza\"]", "amenity:restaurant", "amenity:fast_food"),
+    Utile("commerciali", "Centri commerciali", "Centro commerciale", 20000, "tipo='commerciale' OR (tipo='supermercato' AND peso=26)", "[\"shop\"~\"^(mall|department_store)\$\"]", "shop:mall", "shop:department_store"),
+    Utile("bar", "Bar", "Bar", 2000, "tipo='bar'", "[\"amenity\"~\"^(bar|cafe)\$\"]", "amenity:bar", "amenity:cafe"),
+    Utile("ristoranti", "Ristoranti", "Ristorante", 2500, "tipo='ristorante'", "[\"amenity\"=\"restaurant\"]", "amenity:restaurant"),
+    Utile("parcheggi", "Parcheggi", "Parcheggio", 1500, "tipo='parcheggio'", "[\"amenity\"=\"parking\"][\"access\"!~\"private|customers\"]", "amenity:parking"),
+    Utile("ricarica", "Colonnine", "Colonnina di ricarica", 6000, "tipo='ricarica'", "[\"amenity\"=\"charging_station\"]", "amenity:charging_station"),
 )
 /** Le categorie che hanno un simbolo sulla mappa. */
 val SULLA_MAPPA = UTILI.filter { it.id in setOf("benzinai", "pizzerie", "commerciali") }
