@@ -73,6 +73,7 @@ def genere(t):
         x = re.match(r'\d+([.,]\d+)?', t.get(k, '')); v = float(x[0].replace(',', '.')) if x else 9
         if .5 < v < (1.7 if k == 'width' else 1.9) and "'" not in t.get(k, ''): return 4
     return 0
+CHIUSE = [(1, (41.19470, 15.03214), (41.19442, 15.03242), (41.19416, 15.03267))] # Via Costa dell'Angelo a Montecalvo Irpino: gradoni dal corso a Piazza Porta della Terra
 def vietate(pbf, d):
     import osmium, struct
     chiuse = []; kx = math.cos(math.radians(42)); P = 2500 # celle di circa 45 metri
@@ -118,6 +119,10 @@ def vietate(pbf, d):
                         if cos > .8: via.add(c)
     B().apply_file(pbf, locations=True); r = [x for n, x in enumerate(chiuse) if n not in via]; r.sort(key=lambda x: (int(x[2][0] * 50), x[2][1]))
     print(len(via), 'accanto a strade aperte, tolti; restano', len(r), {g: sum(1 for x in r if x[0] == g) for g in (1, 2, 3, 4)}, flush=True); assert len(r) > 40000, 'dati incompleti'
+    # scalinate e strade chiuse che OpenStreetMap segna ancora come normali: si sommano finché la mappa non viene corretta
+    for g, a, m, b in CHIUSE:
+        if any(abs(x[2][0] - m[0]) < 2e-4 and abs(x[2][1] - m[1]) < 2e-4 for x in r): continue
+        r.append((g | 16, a, m, b, sum(math.hypot((v[0] - u[0]) * 111320, (v[1] - u[1]) * 111320 * math.cos(math.radians(u[0]))) for u, v in ((a, m), (m, b)))))
     # per ogni tratto: punto di mezzo, poi inizio e fine come differenze, lunghezza e tipo; coordinate in centomillesimi di grado
     o = bytearray(b'VIE1' + struct.pack('>ii', len(r), ORA)); E = lambda v: max(-32768, min(32767, round(v * 1e5)))
     for g, a, m, b, L in r: o += struct.pack('>iihhhhHB', round(m[0] * 1e5), round(m[1] * 1e5), E(a[0] - m[0]), E(a[1] - m[1]), E(b[0] - m[0]), E(b[1] - m[1]), round(L), g)

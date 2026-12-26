@@ -3,19 +3,27 @@ import { dist, ang, dir, proj, puntoA, Vietate } from './nucleo.js';
 export const CARBURANTI = ['Benzina', 'Diesel', 'GPL', 'Metano'], euro = (x) => (Math.abs(x) / 1000).toLocaleString('it-IT', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
 export const dati = { benzinai: [], farmacie: [], velox: [], aree: [] };
 const RISERVE = ['https://raw.githubusercontent.com/Lenotedelfaro/navigatore-italia/dati/', 'https://cdn.jsdelivr.net/gh/Lenotedelfaro/navigatore-italia@dati/'], pausa = (s) => new Promise((r) => setTimeout(r, s * 1000));
+const conserva = (n, r) => caches.open('partiora-dati').then((c) => c.put('/dati/' + n, r)).catch(() => {}), copia = async (n) => { try { return await (await caches.open('partiora-dati')).match('/dati/' + n); } catch { return null; } };
 async function prendi(n) {
   const casa = window.SITO ?? 'api.php', fonti = [...(/^https?:/.test(location.protocol) || window.SITO ? [`${casa}?dati=${n}.json`] : []), ...RISERVE.map((r) => r + n + '.json')];
   // se nessuna copia risponde si riprova più tardi, senza disturbare
-  for (const attesa of [0, 15, 60, 300]) { if (attesa) await pausa(attesa); for (const u of fonti) try { const x = await fetch(u); if (x.ok) { const j = await x.json(); if (j.quando) return j; } } catch { /* si prova l'altra copia */ } }
+  for (const attesa of [0, 15, 60, 300]) { if (attesa) await pausa(attesa); for (const u of fonti) try { const x = await fetch(u); if (x.ok) { const y = x.clone(), j = await x.json(); if (j.quando) { conserva(n + '.json', y); return j; } } } catch { /* si prova l'altra copia */ }
+    const c = await copia(n + '.json'); if (c) return c.json(); } // senza rete valgono i dati dell'ultima volta
   throw new Error(n + ' non disponibile');
 }
 let chiuse = null;
 /** Elenco delle strade dove auto e moto non passano; si scarica al primo percorso e se manca si va avanti senza. */
 export const vietate = () => chiuse ??= (async () => {
   const casa = window.SITO ?? 'api.php', fonti = [...(/^https?:/.test(location.protocol) || window.SITO ? [`${casa}?dati=vietate.bin`] : []), ...RISERVE.map((r) => r + 'vietate.bin')];
-  for (const u of fonti) try { const x = await fetch(u, { signal: AbortSignal.timeout(20000) }); if (x.ok) return new Vietate(await x.arrayBuffer()); } catch { /* si prova l'altra copia */ }
+  for (const u of fonti) try { const x = await fetch(u, { signal: AbortSignal.timeout(20000) }); if (x.ok) { const y = x.clone(), v = new Vietate(await x.arrayBuffer()); conserva('vietate.bin', y); return v; } } catch { /* si prova l'altra copia */ }
+  try { const c = await copia('vietate.bin'); if (c) return new Vietate(await c.arrayBuffer()); } catch { /* copia rovinata */ }
   chiuse = null; return null;
 })();
+/** Tratti dove gli iscritti hanno detto che non si passa. */
+let dette = [], quando = 0; export async function segnalate() {
+  if (Date.now() - quando > 6 * 36e5) { try { const x = await fetch(window.SITO ?? 'api.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"azione":"chiuse"}', signal: AbortSignal.timeout(6000) }), y = x.clone(), j = await x.json(); if (j.chiuse) { dette = j.chiuse; quando = Date.now(); conserva('chiuse.json', y); } } catch { /* si usa la copia */ } if (!quando) { quando = Date.now() - 5.8 * 36e5; dette = (await (await copia('chiuse.json'))?.json().catch(() => null))?.chiuse ?? []; } }
+  return dette;
+}
 /** Scarica tutto e avvisa ogni volta che arriva qualcosa. */
 export function carica(arrivato) {
   const giorno = (g) => new Date(Date.UTC(2026, 0, 1 + g)).toLocaleDateString('it-IT', { day: 'numeric', month: 'numeric', timeZone: 'UTC' });

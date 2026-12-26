@@ -1,0 +1,27 @@
+name: Mappe per la pagina web
+on:
+  workflow_dispatch:
+  schedule: [{ cron: '41 3 4 * *' }] # il giorno dopo le mappe per l'app
+permissions: { contents: write }
+concurrency: { group: regioni }
+jobs:
+  prepara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env: { GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scarica mappe, strade e confini
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup; mkdir -p zone uscita
+          for z in nord-ovest nord-est centro sud isole; do gh release download mappe -R $GITHUB_REPOSITORY -p "$z.pmtiles" -p "$z.db" -D zone; done
+          for n in E5_N35 E5_N40 E5_N45 E10_N35 E10_N40 E10_N45 E15_N35 E15_N40; do curl -fsSL --retry 5 --retry-all-errors --retry-delay 15 -o zone/$n.rd5 https://brouter.de/brouter/segments4/$n.rd5; done
+          curl -fsSL --retry 4 -o confini.geojson https://raw.githubusercontent.com/openpolis/geojson-italy/master/geojson/limits_IT_regions.geojson
+          gh release download -R protomaps/go-pmtiles -p '*Linux_x86_64.tar.gz' -O p.tgz && tar xzf p.tgz pmtiles && ls -la zone && df -h .
+      - name: Un pacchetto per regione
+        run: pip install -q shapely && python tools/regioni.py zone uscita confini.geojson ./pmtiles | tee registro.txt
+      - name: Pubblica
+        run: |
+          gh release view mappe-web -R $GITHUB_REPOSITORY >/dev/null 2>&1 || gh release create mappe-web -R $GITHUB_REPOSITORY --latest=false --title "Mappe per la pagina web" --notes "Mappe, luoghi e strade per regione, per usare PartiOra dal browser senza internet. Dati © collaboratori OpenStreetMap (ODbL), schema © OpenMapTiles, strade in formato BRouter."
+          ls uscita/*.pmtiles uscita/*.gz uscita/*.strade | xargs -n 12 gh release upload mappe-web -R $GITHUB_REPOSITORY --clobber
+          gh release upload mappe-web uscita/offline.json registro.txt -R $GITHUB_REPOSITORY --clobber # l'elenco per ultimo: quando cambia, i file ci sono già

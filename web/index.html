@@ -2,7 +2,7 @@
 <html lang="it" data-stile="giorno">
 <head>
 <meta charset="utf-8">
-<meta name="versione" content="40">
+<meta name="versione" content="41">
 <title>PartiOra, il navigatore per l’Italia</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b4ea2">
@@ -83,9 +83,10 @@
 <section id="guida" class="strato" hidden>
   <div id="cartello" aria-live="polite"></div>
   <div id="poi"></div>
+  <div id="stimata" hidden>Senza GPS: posizione stimata</div>
   <div id="allerta" role="alert" hidden><svg viewBox="0 0 30 30"><path d=""/></svg><div><b></b><small></small></div></div>
   <div id="area" hidden><b></b><small></small></div>
-  <div id="velocita"><button id="b-mezzo" aria-label="Cambia mezzo"></button><button id="b-segnala" aria-label="Segnala un autovelox mobile"><svg viewBox="0 0 30 30"><path d="M5 6h12v9H5zM17 8.500l7-3v10l-7-3M9 15l-4 10M13 15l4 10M11 15v7"/></svg></button><div id="limite"></div><div id="kmh"></div></div>
+  <div id="velocita"><button id="b-mezzo" aria-label="Cambia mezzo"></button><button id="b-segnala" aria-label="Segnala"><svg viewBox="0 0 26 26"><path d="M13 4l10 18H3zM13 10.500v5.500M13 18.800v.5"/></svg></button><div id="limite"></div><div id="kmh"></div></div>
   <div id="volte" class="tre" hidden></div>
   <div id="domanda" hidden></div>
   <div id="barra">
@@ -99,6 +100,7 @@
 <button hidden id="b-amici" aria-label="Amici"><svg viewBox="0 0 26 26"><circle cx="10" cy="9" r="4"/><path d="M3 21c0-4.500 3-6.500 7-6.500s7 2 7 6.500M17.500 5.500a4 4 0 0 1 0 7M19.500 15c2.300.8 3.500 2.800 3.500 6"/></svg></button>
 <button hidden id="b-altro" aria-label="Impostazioni"><svg viewBox="0 0 26 26"><path d="M4 7h10M20 7h2M4 13h3M13 13h9M4 19h11M21 19h1"/><circle cx="17" cy="7" r="2.500"/><circle cx="10" cy="13" r="2.500"/><circle cx="18" cy="19" r="2.500"/></svg></button>
 <dialog id="finestra"></dialog>
+<div id="posizione" role="alert" hidden></div>
 <div id="avviso" role="status" hidden></div>
 <script src="lib/maplibre-gl.js"></script>
 <script src="lib/pmtiles.js"></script>

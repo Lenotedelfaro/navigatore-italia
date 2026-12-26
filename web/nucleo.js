@@ -42,10 +42,11 @@ async function valhalla(q) {
   const c = { auto: 'auto', moto: 'motorcycle', piedi: 'pedestrian' }[q.modo], o = q.modo === 'piedi'
     ? { use_tracks: [.1, .5, 1][q.sterrate], max_hiking_difficulty: q.sterrate === 2 ? 3 : 1, use_ferry: q.traghetti ? 0 : .5 }
     : { use_tolls: q.caselli ? 0 : .6, ...(q.caselli ? { toll_booth_penalty: 3600 } : {}), use_highways: q.autostrade ? 0 : q.panoramiche ? .1 : 1, use_ferry: q.traghetti ? 0 : .5, use_tracks: [0, .3, 1][q.sterrate], ...(q.sterrate === 0 ? { exclude_unpaved: true } : {}), ...(q.modo === 'moto' ? { use_trails: q.sterrate === 2 ? .8 : 0 } : {}) };
+  if (q.escludi?.length && q.modo !== 'piedi') q = { ...q, aree: { exclude_polygons: q.escludi } };
   const da = { lon: q.da[0], lat: q.da[1], type: 'break' }; if (q.direzione >= 0 && q.modo !== 'piedi') Object.assign(da, { heading: Math.round(q.direzione) % 360, heading_tolerance: 60 });
   const S = 'https://valhalla1.openstreetmap.de';
-  const post = async (p, b) => { const x = await fetch(S + p, { method: 'POST', body: JSON.stringify(b) }); if (!x.ok) throw new Error((await x.json().catch(() => ({}))).error ?? 'errore ' + x.status); return x.json(); };
-  const j = await post('/route', { locations: [da, { lon: q.a[0], lat: q.a[1], type: 'break' }], costing: c, costing_options: { [c]: o }, language: 'it-IT', units: 'kilometers', alternates: 2 });
+  const post = async (p, b) => { const x = await fetch(S + p, { method: 'POST', body: JSON.stringify(b), signal: AbortSignal.timeout(q.attesa ?? 25000) }); if (!x.ok) throw new Error((await x.json().catch(() => ({}))).error ?? 'errore ' + x.status); return x.json(); };
+  const j = await post('/route', { locations: [da, { lon: q.a[0], lat: q.a[1], type: 'break' }], costing: c, costing_options: { [c]: o }, language: 'it-IT', units: 'kilometers', alternates: 2, ...q.aree });
   const rs = [j.trip, ...(j.alternates ?? []).map((a) => a.trip)].map(daValhalla);
   await Promise.all(rs.slice(0, 1).map(async (r) => { if (r.metri > 18e4 || r.pts.length > 15000) return; try {
     const t = await post('/trace_attributes', { shape: r.pts.map((p) => ({ lon: p[0], lat: p[1] })), costing: c, shape_match: 'walk_or_snap', filters: { action: 'include', attributes: ['edge.speed_limit', 'edge.unpaved', 'edge.end_shape_index', 'shape'] } });
@@ -60,7 +61,7 @@ async function tomtom(q, chiave, riquadri = []) {
   for (const s of ['motorway', 'tollRoad', 'speedLimit']) u.append('sectionType', s);
   if (q.modo !== 'piedi') { if (q.caselli) u.append('avoid', 'tollRoads'); if (q.autostrade) u.append('avoid', 'motorways'); if (!q.sterrate) u.append('avoid', 'unpavedRoads'); }
   if (q.traghetti) u.append('avoid', 'ferries'); if (!q.panoramiche) u.append('maxAlternatives', '2');
-  const x = await fetch(`https://api.tomtom.com/routing/1/calculateRoute/${f(q.da)}:${f(q.a)}/json?${u}`, riquadri.length ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ avoidAreas: { rectangles: riquadri.slice(0, 10).map(([s, w, n, e]) => ({ southWestCorner: { latitude: s, longitude: w }, northEastCorner: { latitude: n, longitude: e } })) } }) } : undefined); if (!x.ok) throw new Error('traffico ' + x.status);
+  const x = await fetch(`https://api.tomtom.com/routing/1/calculateRoute/${f(q.da)}:${f(q.a)}/json?${u}`, riquadri.length ? { signal: AbortSignal.timeout(q.attesa ?? 25000), method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ avoidAreas: { rectangles: riquadri.slice(0, 10).map(([s, w, n, e]) => ({ southWestCorner: { latitude: s, longitude: w }, northEastCorner: { latitude: n, longitude: e } })) } }) } : { signal: AbortSignal.timeout(q.attesa ?? 25000) }); if (!x.ok) throw new Error('traffico ' + x.status);
   return (await x.json()).routes.map((o) => {
     const r = crea(o.legs.flatMap((l) => l.points.map((p) => [p.longitude, p.latitude]))); let li = 0, lt = 0;
     for (const i of o.guidance?.instructions ?? []) { const idx = Math.min(i.pointIndex, r.pts.length - 1); riempi(r, li, idx, lt, i.travelTimeInSeconds); li = idx; lt = i.travelTimeInSeconds; r.man.push({ tipo: i.maneuver.startsWith('ROUNDABOUT') ? 'rotatoria' : TT[i.maneuver] ?? 'dritto', idx, exit: i.roundaboutExitNumber ?? 0, via: i.street ?? '', ref: i.roadNumbers?.[0] ?? '' }); }
@@ -83,6 +84,8 @@ export class Vietate {
   }
   k(y, x) { return y * 1e6 + x; }
   p(i) { const o = 12 + i * 19; return [this.v.getInt32(o + 4) / 1e5, this.v.getInt32(o) / 1e5]; }
+  /** Un elenco fatto dai tratti segnalati: [lat, lon, daLat, daLon, aLat, aLon]. */
+  static di(l) { const v = new DataView(new ArrayBuffer(12 + l.length * 19)); v.setUint32(0, 0x56494531); v.setInt32(4, l.length); l.forEach((t, i) => { const o = 12 + i * 19, d = (k, r) => Math.round((t[k] - t[r]) * 1e5); v.setInt32(o, Math.round(t[0] * 1e5)); v.setInt32(o + 4, Math.round(t[1] * 1e5)); v.setInt16(o + 8, d(2, 0)); v.setInt16(o + 10, d(3, 1)); v.setInt16(o + 12, d(4, 0)); v.setInt16(o + 14, d(5, 1)); v.setUint16(o + 16, Math.round(dist([t[3], t[2]], [t[1], t[0]]) + dist([t[1], t[0]], [t[5], t[4]]))); v.setUint8(o + 18, 21); }); return new Vietate(v.buffer); }
   lungo(r, modo) {
     const o = [], visti = new Set(); if (modo === 'piedi') return o;
     for (let i = 1; i < r.pts.length; i++) { const a = r.pts[i - 1], b = r.pts[i], d = r.cum[i] - r.cum[i - 1]; if (d > 3000) continue; const passi = Math.max(1, Math.ceil(d / 100));
@@ -91,7 +94,7 @@ export class Vietate {
     return o;
   }
   prova(r, i, j, modo) {
-    const o = 12 + j * 19, v = this.v, tipo = v.getUint8(o + 18); if (tipo === 4 && modo === 'moto') return null;
+    const o = 12 + j * 19, v = this.v, tipo = v.getUint8(o + 18) & 15, nuova = v.getUint8(o + 18) > 15; if (tipo === 4 && modo === 'moto') return null;
     const p = this.p(j), da = [p[0] + v.getInt16(o + 10) / 1e5, p[1] + v.getInt16(o + 8) / 1e5], a = [p[0] + v.getInt16(o + 14) / 1e5, p[1] + v.getInt16(o + 12) / 1e5], lungo = v.getUint16(o + 16), largo = 260 + lungo, n = r.pts.length;
     const vicino = (s, z, q) => { let d = 1e9, at = 0, dr = 0; for (let k = Math.max(1, s); k <= z; k++) { const [t, w] = proj(q, r.pts[k - 1], r.pts[k]); if (w < d) { d = w; at = r.cum[k - 1] + (r.cum[k] - r.cum[k - 1]) * t; dr = dir(r.pts[k - 1], r.pts[k]); } } return [at, d, dr]; };
     let s = i, z = i; while (s > 1 && r.cum[i] - r.cum[s - 1] < largo) s--; while (z < n - 1 && r.cum[z] - r.cum[i] < largo) z++;
@@ -99,8 +102,30 @@ export class Vietate {
     const u = vicino(s, e, da), w = vicino(s, e, a); if (u[1] > 9 || w[1] > 9 || u[1] + w[1] + m[1] > 17) return null;
     const corda = dist(da, a), fatto = Math.abs(w[0] - u[0]); if (fatto < .6 * corda || fatto > lungo * 1.7 + 8 || (m[0] - u[0]) * (w[0] - m[0]) <= 0) return null;
     if (corda > 3) { let c = Math.abs(ang(dir(da, a), m[2])); if (c > 90) c = 180 - c; if (c > (lungo < 25 ? 28 : 50)) return null; }
-    if (tipo !== 1 && (m[0] < 150 || r.metri - m[0] < 150)) return null;
-    const h = Math.max(4, Math.min(12, lungo / 4)) / 111320, l = h / Math.cos(p[1] * K); return { p, tipo, lungo, at: m[0], riquadro: [p[1] - h, p[0] - l, p[1] + h, p[0] + l], nome: { 1: 'una scalinata', 2: 'una via pedonale', 3: 'una strada chiusa ai veicoli' }[tipo] ?? 'una strada molto stretta' };
+    if (tipo !== 1 && tipo !== 5 && (m[0] < 150 || r.metri - m[0] < 150)) return null;
+    const h = Math.max(4, Math.min(12, lungo / 4)) / 111320, l = h / Math.cos(p[1] * K); return { p, tipo, nuova, lungo, at: m[0], riquadro: [p[1] - h, p[0] - l, p[1] + h, p[0] + l], nome: { 1: 'una scalinata', 2: 'una via pedonale', 3: 'una strada chiusa ai veicoli', 5: 'una strada segnalata come non percorribile' }[tipo] ?? 'una strada molto stretta' };
+  }
+}
+/** Più elenchi di strade chiuse insieme: quello di OpenStreetMap, quello degli iscritti e il mio. */
+export const divieti = (...v) => { const l = v.filter(Boolean); return l.length ? { lungo: (r, m) => l.flatMap((x) => x.lungo(r, m)) } : null; };
+/** Un percorso calcolato sul dispositivo, dal testo del motore dell'app. */
+export function daMotore(j) {
+  const r = crea(j.pts); r.time = j.t; r.limit = j.lim; r.sterrato = j.flag.map((f) => !!(f & 1)); r.man = j.man.map((m) => ({ tipo: m.tipo.toLowerCase(), idx: m.i, exit: m.uscita, via: m.via, ref: m.ref })); r.secondi = j.sec; r.pedaggio = j.flag.some((f) => f & 2); r.autostrada = j.flag.some((f) => f & 4); chiudi(r); if (j.via) { r.via = j.via; r.ref = j.ref ?? ''; } return r;
+}
+/** Senza traffico: sul dispositivo se la regione è salvata, altrimenti in rete. Le scalinate che la mappa non conosce si evitano rifacendo il conto. */
+async function senzaTraffico(q, vietate, locale) {
+  const qui = !!locale?.copre(q.da) && locale.copre(q.a), rete = navigator.onLine !== false && !q.soloQui, corto = dist(q.da, q.a) < 40000; let c = q, cosa = '';
+  const grezzi = async (c) => {
+    if (qui && (corto || !rete)) try { return ['offline', await locale.calcola(c)]; } catch (e) { if (!rete) throw e; console.warn(e); }
+    if (!rete) throw new Error('Senza internet serve la mappa della regione: scaricala da Mappe offline.');
+    try { return ['online', await valhalla(qui ? { attesa: 9000, ...c } : c)]; } catch (e) { if (qui) return ['offline', await locale.calcola(c)]; throw e; }
+  };
+  for (let giro = 0; ; giro++) {
+    let [fonte, rs] = await grezzi(c); for (const r of rs) adattaOrario(r, q.modo); if (q.modo === 'piedi' || !vietate) return { rs, fonte, nota: '' };
+    const buoni = [], nuovi = []; for (const r of rs) { const t = vietate.lungo(r, q.modo).filter((x) => x.nuova); if (t.length) nuovi.push(...t); else buoni.push(r); }
+    cosa ||= nuovi[0]?.nome ?? ''; if (buoni.length) return { rs: buoni, fonte, nota: giro ? `Ho cambiato strada: la più veloce passava per ${cosa}.` : '' };
+    if (giro === 4) return { rs, fonte, nota: `Attenzione: il percorso passa per ${cosa}.` };
+    c = { ...c, escludi: [...(c.escludi ?? []), ...nuovi.map(({ riquadro: [s, w, n, e] }) => [[w, s], [e, s], [e, n], [w, n], [w, s]])] };
   }
 }
 /** Percorsi con il traffico solo su strade che auto e moto possono fare; se passano da un tratto chiuso si richiedono evitandolo. */
@@ -114,15 +139,15 @@ async function percorribili(q, chiave, vietate) {
   }
   return { rs: primi, chiusa: chiusi[0].nome };
 }
-export async function calcola(q, chiave, vietate) {
+export async function calcola(q, chiave, vietate, locale) {
   let rs, fonte, nota = '', dubbio = null; const piedi = q.modo === 'piedi'; // a piedi contano sentieri e scale, che OpenStreetMap conosce meglio
-  if (chiave && !piedi) try { const x = await percorribili(q, chiave, vietate); if (x.chiusa) dubbio = x; else { rs = x.rs; fonte = 'traffico'; nota = x.nota ?? ''; } } catch (e) { console.warn(e); }
-  if (!rs?.length) try { rs = await valhalla(q); fonte = 'online'; for (const r of rs) adattaOrario(r, q.modo);
+  if (chiave && !piedi && navigator.onLine !== false && !q.soloQui) try { const x = await percorribili(locale?.copre(q.da) && locale.copre(q.a) ? { attesa: 9000, ...q } : q, chiave, vietate); if (x.chiusa) dubbio = x; else { rs = x.rs; fonte = 'traffico'; nota = x.nota ?? ''; } } catch (e) { console.warn(e); }
+  if (!rs?.length) try { ({ rs, fonte, nota } = await senzaTraffico(q, vietate, locale));
     if (dubbio) { // partenza o arrivo dove le auto non entrano: stesso viaggio dalla prima strada aperta, di nuovo con il traffico
       nota = `Il percorso con il traffico passava per ${dubbio.chiusa}: questo la evita, ma i tempi sono senza traffico.`; const da = rs[0].pts[0], a = rs[0].pts.at(-1), lontano = dist(da, q.da);
       if (lontano > 12 || dist(a, q.a) > 12) try { const x = await percorribili({ ...q, da, a, direzione: lontano > 60 ? -1 : q.direzione }, chiave, vietate); if (!x.chiusa && x.rs.length) { rs = x.rs; fonte = 'traffico'; nota = `Ho cambiato strada: la più veloce passava per ${dubbio.chiusa}.`; } } catch (e) { console.warn(e); }
     } } catch (e) {
-    if (dubbio) { rs = dubbio.rs; fonte = 'traffico'; nota = `Attenzione: il percorso passa per ${dubbio.chiusa}.`; } else if (piedi && chiave) { rs = await tomtom(q, chiave); fonte = 'online'; } else throw e;
+    if (dubbio) { rs = dubbio.rs; fonte = 'traffico'; nota = `Attenzione: il percorso passa per ${dubbio.chiusa}.`; } else if (piedi && chiave && navigator.onLine !== false) { rs = await tomtom(q, chiave); fonte = 'online'; } else throw e;
   }
   const v = rs.reduce((a, b) => b.secondi < a.secondi ? b : a), c = rs.reduce((a, b) => b.metri < a.metri ? b : a);
   for (const r of rs) r.nome = r === v ? 'Più veloce' : !r.pedaggio && v.pedaggio ? 'Senza pedaggio' : r === c && r.metri < v.metri * .95 ? 'Più corto' : 'Alternativa';
@@ -132,6 +157,8 @@ export const puntoA = (r, at) => { let i = 1; while (i < r.pts.length - 1 && r.c
 
 export class Guida {
   constructor(r, modo) { Object.assign(this, { r, modo, seg: 1, at: 0, fuori: 0, detta: -1, fase: 0, via: false }); }
+  /** Vero se si è sul percorso. */
+  get su() { return !this.fuori; }
   passo(p, rotta, v, acc) {
     const r = this.r, n = r.pts.length; let best = 1e9, bi = this.seg, bt = 0, d0 = 0;
     for (let giro = 0, a = Math.max(1, this.seg - 3); giro < 2; giro++, a = 1) {
@@ -140,7 +167,7 @@ export class Guida {
     }
     const tol = (this.modo === 'piedi' ? 25 : 28) + Math.min(acc, 35), giro = rotta < 0 ? 0 : Math.abs(ang(rotta, dir(r.pts[bi - 1], r.pts[bi])));
     // ha girato in un'altra via: la direzione lo dice prima della distanza; con un segnale pessimo si aspetta quello dopo
-    if (acc <= 50) { const devia = v > 3 && giro > 45 && d0 > 14 + Math.min(acc, 30) * .6; if (devia || d0 > tol || (v > 4 && rotta >= 0 && best - d0 > 35)) this.fuori += devia && acc < 16 ? 2 : 1; else this.fuori = 0; } else if (d0 <= tol) this.fuori = 0;
+    if (acc <= 50) { const devia = v > 3 && giro > 45 && d0 > 14 + Math.min(acc, 30) * .6, gira = this.preciso && v > 3 && giro > 50 && d0 > 9 + Math.min(acc, 30) * .35; if (devia || gira || d0 > tol || (v > 4 && rotta >= 0 && best - d0 > 35)) this.fuori += devia && acc < 16 ? 2 : 1; else this.fuori = 0; } else if (d0 <= tol) this.fuori = 0;
     const s = { fuori: this.fuori >= 3, su: !this.fuori };
     if (!this.fuori) { this.seg = bi; this.at = r.cum[bi - 1] + (r.cum[bi] - r.cum[bi - 1]) * bt; Object.assign(s, puntoA(r, this.at)); } else { s.p = p; s.dir = rotta >= 0 ? rotta : 0; }
     s.limite = r.limit[this.seg]; s.sterrato = r.sterrato[this.seg]; s.resta = Math.max(0, r.metri - this.at);
@@ -213,9 +240,63 @@ async function viciniOverpass(tipo, p) {
   }
 }
 
+/** GPS e sensori insieme: stesse regole dell'app (Fusione.java). Il giroscopio segue le curve, l'accelerometro dice se si è fermi, la bussola dove si guarda. */
+const norma = (d) => ((d % 360) + 360) % 360;
+export class Fusione {
+  constructor() { this.base = new Stabile(); Object.assign(this, { p: null, velocita: 0, rotta: -1, fermo: false, stimata: false, piedi: false, incerta: true, tGps: -1e9, vGps: 0, tAvanza: -1, passo: 0, deriva: 0, tGiro: -1e9, tMano: -1e9, girato: 0, sbagli: 0, st: new Float64Array(96), sr: new Float64Array(96), si: 0, sc: -1, tSc: -1e9, quietoDa: -1, inMarcia: -1, inSosta: -1 }); }
+  gira(t) { return t - this.tGiro < .5; }
+  giro(g, altro, t) {
+    const dt = t - this.tGiro; this.tGiro = t; if (dt <= 0 || dt > .5) return; this.girato = Math.max(Math.abs(g - this.deriva), Math.abs(altro));
+    if (this.fermo && this.quieto(t) && Math.abs(g) < 4) { this.deriva += (g - this.deriva) * Math.min(1, dt * .5); return; }
+    if (!this.piedi && (Math.abs(altro) > 45 || Math.abs(g) > 80)) this.tMano = t; if (this.rotta < 0 || (!this.piedi && (t - this.tMano < .8 || (this.fermo && this.velocita < .3)))) return;
+    this.rotta = norma(this.rotta + (g - this.deriva) * dt); if (t - this.st[(this.si + 95) % 96] >= .045) { this.st[this.si] = t; this.sr[this.si] = this.rotta; this.si = (this.si + 1) % 96; }
+  }
+  scossa(a, t) {
+    const dt = Math.max(.005, Math.min(.5, t - this.tSc)), k = Math.min(1, dt / .6), k2 = Math.min(1, dt / 12); this.tSc = t; this.sc = this.sc < 0 ? a * a : this.sc + (a * a - this.sc) * k; const r = Math.sqrt(this.sc);
+    if (t - this.tGps < 1.5) { if (this.vGps > 4) this.inMarcia = this.inMarcia < 0 ? r : this.inMarcia + (r - this.inMarcia) * k2; else if (this.vGps >= 0 && this.vGps < .25) this.inSosta = this.inSosta < 0 ? r : this.inSosta + (r - this.inSosta) * k2; }
+    const soglia = this.inMarcia > 0 && this.inSosta > 0 && this.inMarcia > this.inSosta * 1.6 ? Math.max(.05, Math.min(.45, Math.sqrt(this.inMarcia * this.inSosta))) : .12;
+    if (r < soglia && this.girato < 1.5) { if (this.quietoDa < 0) this.quietoDa = t; } else this.quietoDa = -1;
+  }
+  quieto(t) { return this.quietoDa >= 0 && t - this.tSc < 1 && t - this.quietoDa > 1.2; }
+  bussola(d, errore) {
+    if (errore > 35) return; if (this.piedi) { this.rotta = this.rotta < 0 || this.incerta ? d : norma(this.rotta + ang(this.rotta, d) * .12); this.incerta = false; }
+    else if (this.incerta && this.velocita < 1.5) this.rotta = this.rotta < 0 ? d : norma(this.rotta + ang(this.rotta, d) * .1);
+  }
+  gps(q, acc, v, d, t, piedi) {
+    if (piedi !== this.piedi) { this.piedi = piedi; this.incerta = true; } const b = this.base; this.stimata = false; this.tAvanza = -1; this.passo = 0; this.vGps = v; this.tGps = t;
+    if (this.quieto(t) && v < 1.6 && this.p) { b.segnale(q, acc, 0, -1, t, piedi); b.ferma(acc); } else b.segnale(q, acc, v, d, t, piedi);
+    this.p = b.p.slice(); this.velocita = b.velocita; this.fermo = b.fermo; if (this.fermo || d < 0 || v < (piedi ? .9 : 1.8) || (piedi && !this.incerta && t - this.tGiro < 1)) return this;
+    if (this.rotta < 0 || this.incerta || !this.gira(t) || t - this.tMano < 1.5) { this.corregge(d); this.incerta = false; this.sbagli = 0; return this; }
+    const e = ang(this.allora(t - .5), d); if (Math.abs(e) > 45) { if (++this.sbagli >= 2) { this.corregge(d); this.sbagli = 0; } } else { this.sbagli = 0; const k = Math.max(.06, .3 * v / (v + 5)); this.rotta = norma(this.rotta + e * k); for (let i = 0; i < 96; i++) this.sr[i] = norma(this.sr[i] + e * k); } return this;
+  }
+  corregge(d) { this.rotta = norma(d); this.sr.fill(this.rotta); }
+  allora(t) { let d = 1e9, r = this.rotta; for (let i = 0; i < 96; i++) if (Math.abs(this.st[i] - t) < d) { d = Math.abs(this.st[i] - t); r = this.sr[i]; } return d < .3 ? r : this.rotta; }
+  /** Metri fatti dall'ultima chiamata mentre il GPS tace, per esempio in galleria. */
+  avanza(t) {
+    const muto = t - this.tGps; if (muto < 2.5 || muto > 900 || !this.p) { if (muto > 900) this.stimata = false; return 0; } if (this.tAvanza < 0) { if (this.fermo || this.vGps < 3) return 0; this.tAvanza = this.tGps; this.passo = this.vGps; }
+    const dt = Math.min(5, t - this.tAvanza); this.tAvanza = t; this.stimata = true; if (this.sc >= 0 && this.quieto(t)) this.passo = 0; else if (this.passo < this.vGps) this.passo = Math.min(this.vGps, this.passo + 1.2 * dt); this.velocita = this.passo; return this.passo * dt;
+  }
+}
+/** Tiene la traccia del viaggio in corso: stesse regole dell'app (Registro.java). */
+export class Registro {
+  ora = null;
+  scaduto(t) { return !!this.ora && t - this.ora.f > (this.ora.m === 'piedi' ? 600 : 300); }
+  passo(q, metri, secondi, v, t, m) {
+    let prima = null; if (this.ora && (this.scaduto(t) || this.ora.m !== m)) prima = this.chiudi(); const o = this.ora ??= { m, i: t - Math.round(secondi), f: t, k: 0, s: 0, x: 0, l: [] };
+    o.f = t; o.k += metri; o.s += secondi; if (v > o.x && (secondi <= 0 || v < metri / secondi * 1.25 + 3)) o.x = v; if (!o.l.length || dist(o.l.at(-1), q) > 12) o.l.push(q); if (o.l.length > 6000) o.l = semplifica(o.l, 2000); return prima;
+  }
+  chiudi() { const o = this.ora; this.ora = null; return o && o.k >= 1000 && o.l.length > 1 ? o : null; }
+}
+export function semplifica(p, max) { for (let e = 4; ; e *= 1.6) { const o = dritti(p, e); if (o.length <= max) return o; } }
+function dritti(p, e) { const n = p.length; if (n < 3) return p; const si = new Uint8Array(n), pila = [[0, n - 1]]; si[0] = si[n - 1] = 1; while (pila.length) { const [a, b] = pila.pop(); let m = e, k = -1; for (let i = a + 1; i < b; i++) { const d = proj(p[i], p[a], p[b])[1]; if (d > m) { m = d; k = i; } } if (k > 0) { si[k] = 1; pila.push([a, k], [k, b]); } } return p.filter((_, i) => si[i]); }
+export function comprimi5(p) { let o = '', la = 0, lo = 0; const w = (v) => { v = v < 0 ? ~(v << 1) : v << 1; while (v >= 32) { o += String.fromCharCode((32 | (v & 31)) + 63); v >>= 5; } o += String.fromCharCode(v + 63); }; for (const [x, y] of p) { const a = Math.round(y * 1e5), b = Math.round(x * 1e5); w(a - la); w(b - lo); la = a; lo = b; } return o; }
+export const decode5 = (s) => decode(s).map(([x, y]) => [x * 10, y * 10]);
+
 /** Toglie il tremolio del GPS: stesse regole dell'app (Stabile.java). */
 export class Stabile {
   constructor() { this.pronto = false; this.rotta = -1; this.fermo = false; this.via = this.lontano = this.quieto = 0; }
+  /** I sensori dicono che il dispositivo è immobile: ci si ferma subito. */
+  ferma(acc) { this.velocita = 0; if (!this.pronto) return; this.peso = Math.max(this.peso ?? 0, 30 / Math.max(3, acc) ** 2); if (this.fermo) return; this.fermo = true; this.via = this.lontano = 0; }
   segnale(q, acc, v, d0, t, piedi) {
     acc = Math.max(3, acc); const dt = Math.max(.05, Math.min(30, t - this.tempo));
     if (!this.pronto || (t - this.tempo > 60 && !(this.fermo && dist(this.p, q) < 40))) { Object.assign(this, { pronto: true, p: q.slice(), varianza: acc * acc, tempo: t, velocita: Math.max(0, v), fermo: false, via: 0, lontano: 0, quieto: 0, peso: 0 }); if (d0 >= 0) this.rotta = d0; return this; }

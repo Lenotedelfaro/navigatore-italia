@@ -3,6 +3,7 @@ package it.navigatore.italia
 import android.content.Context
 import android.os.SystemClock
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import it.navigatore.core.Geo
@@ -18,10 +19,10 @@ class Viaggio(val meta: String, val percorso: String, val lat: Double, val lon: 
     /** Coordinate in formato GeoJSON. */
     val linea: String by lazy { Geo.decode(percorso, 1e6).joinToString(",", "[", "]") { "[${it[1]},${it[0]}]" } }
 }
-class Amico(val id: Int, val nome: String, val email: String, val mostro: Boolean, val viaggio: Viaggio?, val online: Boolean = false)
+class Amico(val id: Int, val nome: String, val email: String, val mostro: Boolean, val viaggio: Viaggio?, val online: Boolean = false, val storico: Boolean = false, val foto: String = "")
 /** Una persona iscritta al sito, trovata nell'elenco. stato: vuoto, amico, inviata o arrivata. */
-class Iscritto(val id: Int, val nome: String, val email: String, val stato: String)
-class Posto(val nome: String, val io: Boolean, val mese: Double, val totale: Double, val citta: Int, val paesi: Int)
+class Iscritto(val id: Int, val nome: String, val email: String, val stato: String, val foto: String = "")
+class Posto(val nome: String, val io: Boolean, val mese: Double, val totale: Double, val citta: Int, val paesi: Int, val foto: String = "")
 
 /** Utenza e amicizie, gestite dal sito: l'app chiede solo questi dati, il resto lo fa il telefono. */
 class Amici(c: Context, private val sito: () -> String) {
@@ -38,11 +39,18 @@ class Amici(c: Context, private val sito: () -> String) {
     /** Vero se la persona ha accettato elenco degli iscritti e viaggi condivisi. */
     var accordo by mutableStateOf(p.getBoolean("accordo", false)); private set
     var trovabile by mutableStateOf(true); private set
+    /** Dove stanno i viaggi conclusi: 0 solo qui, 1 anche nel profilo, 2 li vedono anche gli amici. */
+    var storico by mutableIntStateOf(p.getInt("storico", 0)); private set
+    fun scegliStorico(x: Int) { chiedi("preferenze", "storico" to x); storico = x; p.edit().putInt("storico", x).apply() }
+    /** La mia foto accanto al nome: 1 sì, 0 no, -1 ancora da chiedere. */
+    var mostrafoto by mutableIntStateOf(0); private set
     var letto by mutableStateOf(false); private set
+    /** Quanti iscritti ha trovato l'ultima ricerca, -1 se il sito non lo dice. */
+    var totale by mutableIntStateOf(-1); private set
     /** Lenta. Restituisce gli iscritti e se ce ne sono altri oltre a questi. */
-    fun cerca(testo: String): Pair<List<Iscritto>, Boolean> { val j = chiedi("cerca", "testo" to testo); val a = j.getJSONArray("iscritti"); return (0 until a.length()).map { val o = a.getJSONObject(it); Iscritto(o.getInt("id"), o.getString("nome"), o.optString("email"), o.optString("stato")) } to j.optBoolean("altri") }
+    fun cerca(testo: String, da: Int = 0): Pair<List<Iscritto>, Boolean> { val j = chiedi("cerca", "testo" to testo, "da" to da); totale = j.optInt("totale", -1); val a = j.getJSONArray("iscritti"); return (0 until a.length()).map { val o = a.getJSONObject(it); Iscritto(o.getInt("id"), o.getString("nome"), o.optString("email"), o.optString("stato"), o.optString("foto")) } to j.optBoolean("altri") }
     var classifica by mutableStateOf<List<Posto>>(emptyList()); private set
-    fun leggiClassifica() { val a = chiedi("classifica").getJSONArray("classifica"); classifica = (0 until a.length()).map { val o = a.getJSONObject(it); Posto(o.getString("nome"), o.optBoolean("io"), o.optDouble("mese", 0.0), o.optDouble("totale", 0.0), o.optInt("citta"), o.optInt("paesi")) } }
+    fun leggiClassifica() { val a = chiedi("classifica").getJSONArray("classifica"); classifica = (0 until a.length()).map { val o = a.getJSONObject(it); Posto(o.getString("nome"), o.optBoolean("io"), o.optDouble("mese", 0.0), o.optDouble("totale", 0.0), o.optInt("citta"), o.optInt("paesi"), o.optString("foto")) } }
     private fun tieni(k: String, cod: String = codice) { chiave = k; codice = cod; p.edit().putString("chiave", k).putString("codice", cod).apply() }
 
     /** Lenta: da chiamare fuori dal filo principale. */
@@ -57,15 +65,15 @@ class Amici(c: Context, private val sito: () -> String) {
             return j
         } finally { h.disconnect() }
     }
-    fun entra(gettone: String, accordo: Boolean = false) { val r = chiedi("entra", "gettone" to gettone, "accordo" to if (accordo) 1 else 0); tieni(r.getString("chiave"), r.getJSONObject("io").getString("codice")) }
+    fun entra(gettone: String, accordo: Boolean = false) { val r = chiedi("entra", "gettone" to gettone, "accordo" to if (accordo) 1 else 0, "foto" to if (accordo) 1 else 0); tieni(r.getString("chiave"), r.getJSONObject("io").getString("codice")) }
     fun aggiorna() {
         if (!iscritto) return
         val j = chiedi("elenco", "presente" to 1); fun <T> JSONArray.lista(f: (JSONObject) -> T) = (0 until length()).map { f(getJSONObject(it)) }
-        val f = { o: JSONObject -> val v = o.optJSONObject("viaggio"); val q = v?.optJSONObject("posto"); Amico(o.getInt("id"), o.getString("nome"), o.optString("email"), o.optBoolean("mostro"), if (v != null && q != null) Viaggio(v.getString("meta"), v.getString("percorso"), q.getDouble("lat"), q.getDouble("lon"), q.optDouble("secondi", 0.0), q.optDouble("metri", 0.0)) else null, o.optBoolean("online")) }
-        val io = j.getJSONObject("io"); gara = io.optBoolean("gara"); presenza = io.optBoolean("presenza", true); accordo = io.optBoolean("accordo"); trovabile = io.optBoolean("trovabile", true); letto = true; p.edit().putBoolean("gara", gara).putBoolean("accordo", accordo).apply()
+        val f = { o: JSONObject -> val v = o.optJSONObject("viaggio"); val q = v?.optJSONObject("posto"); Amico(o.getInt("id"), o.getString("nome"), o.optString("email"), o.optBoolean("mostro"), if (v != null && q != null) Viaggio(v.getString("meta"), v.getString("percorso"), q.getDouble("lat"), q.getDouble("lon"), q.optDouble("secondi", 0.0), q.optDouble("metri", 0.0)) else null, o.optBoolean("online"), o.optBoolean("storico"), o.optString("foto")) }
+        val io = j.getJSONObject("io"); gara = io.optBoolean("gara"); presenza = io.optBoolean("presenza", true); accordo = io.optBoolean("accordo"); trovabile = io.optBoolean("trovabile", true); storico = io.optInt("storico"); mostrafoto = io.optInt("mostrafoto", 0); letto = true; p.edit().putBoolean("gara", gara).putBoolean("accordo", accordo).putInt("storico", storico).apply()
         tieni(chiave, io.getString("codice")); amici = j.getJSONArray("amici").lista(f); arrivate = j.getJSONArray("arrivate").lista(f); bloccati = j.getJSONArray("bloccati").lista(f); inviate = j.optInt("inviate")
     }
-    fun svuota() { tieni("", ""); classifica = emptyList(); gara = false; accordo = false; letto = false; p.edit().remove("accordo").remove("gara").apply(); amici = emptyList(); arrivate = emptyList(); bloccati = emptyList(); inviate = 0; ultimo = 0 }
+    fun svuota() { tieni("", ""); classifica = emptyList(); gara = false; accordo = false; letto = false; storico = 0; p.edit().remove("storico").remove("accordo").remove("gara").apply(); amici = emptyList(); arrivate = emptyList(); bloccati = emptyList(); inviate = 0; ultimo = 0 }
 
     // --- il mio viaggio ---
     private var ultimo = 0L

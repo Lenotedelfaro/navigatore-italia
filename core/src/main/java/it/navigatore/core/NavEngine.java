@@ -25,6 +25,8 @@ public final class NavEngine {
   /** Percorso rifatto mentre si guida: niente "Parti da", solo le svolte e, se serve, l'invito a girarsi. */
   public NavEngine ripresa() { ripresa = true; return this; }
   private boolean ripresa;
+  /** La direzione viene anche dal giroscopio: una svolta sbagliata si riconosce prima. */
+  public boolean preciso;
 
   public State update(double lat, double lon, double heading, double speed, double accuracy) {
     Route r = route;
@@ -52,8 +54,9 @@ public final class NavEngine {
     boolean wrongWay = speed > 4 && heading >= 0 && best - pr[1] > 35;
     // ha girato in un'altra via: la direzione lo dice prima della distanza
     boolean devia = speed > 3 && giro > 45 && pr[1] > 14 + Math.min(accuracy, 30) * 0.6;
+    boolean gira = preciso && speed > 3 && giro > 50 && pr[1] > 9 + Math.min(accuracy, 30) * 0.35;
     // con un segnale pessimo non si può dire che ha sbagliato strada: si aspetta quello dopo
-    if (accuracy <= 50) { if (pr[1] > tol || wrongWay || devia) offCount += devia && accuracy < 16 ? 2 : 1; else offCount = 0; } else if (pr[1] <= tol) offCount = 0;
+    if (accuracy <= 50) { if (pr[1] > tol || wrongWay || devia || gira) offCount += devia && accuracy < 16 ? 2 : 1; else offCount = 0; } else if (pr[1] <= tol) offCount = 0;
     s.offRoute = offCount >= 3;
     if (offCount == 0) { seg = bi; along = r.cum[bi - 1] + (r.cum[bi] - r.cum[bi - 1]) * bt; }
     s.along = along; s.su = offCount == 0;

@@ -6,7 +6,7 @@ import java.util.*;
 public class ProvaRicalcolo {
   public static void main(String[] a) throws Exception {
     File seg = new File(a[0]), prof = new File(a[1]); int quanti = Integer.parseInt(a[2]); boolean lunghi = a.length > 3;
-    OfflineRouter o = new OfflineRouter(seg, prof, 256); Random z = new Random(7);
+    OfflineRouter o = new OfflineRouter(seg, prof, 256); Planner piano = new Planner(); piano.offline = o; Random z = new Random(7);
     double[][] citta = {{41.90, 12.49}, {44.49, 11.34}, {43.77, 11.25}, {40.85, 14.26}, {42.35, 13.40}, {41.13, 14.78}, {43.11, 12.39}};
     List<Double> tv = new ArrayList<>(), tn = new ArrayList<>(), extra = new ArrayList<>(); int indietroV = 0, indietroN = 0, fatti = 0, falliti = 0;
     for (int k = 0; k < quanti * 6 && fatti < quanti; k++) {
@@ -22,7 +22,7 @@ public class ProvaRicalcolo {
       double[] io = StreetNames.pointAt(t, at);
       RouteRequest n = q.copy(); n.fromLat = io[0]; n.fromLon = io[1];
       Route v; long t0 = System.nanoTime(); try { v = o.route(n).get(0); } catch (Exception e) { continue; } double msV = (System.nanoTime() - t0) / 1e6;
-      n.heading = io[2]; Route nn; t0 = System.nanoTime(); try { nn = Rientro.cerca(o, null, r, m.at, n); } catch (Exception e) { falliti++; System.out.println("rientro non riuscito: " + e.getMessage()); continue; } double msN = (System.nanoTime() - t0) / 1e6;
+      n.heading = io[2]; Route nn; t0 = System.nanoTime(); try { nn = Rientro.cerca(piano, r, m.at, n); } catch (Exception e) { falliti++; System.out.println("rientro non riuscito: " + e.getMessage()); continue; } double msN = (System.nanoTime() - t0) / 1e6;
       Route pieno = o.route(n).get(0); fatti++; tv.add(msV); tn.add(msN); extra.add(nn.seconds - pieno.seconds);
       if (indietro(v, io[2])) indietroV++; if (indietro(nn, io[2])) indietroN++;
       if (a.length > 4) System.out.printf("%.0f km: completo %.0f ms, rientro %.0f ms, tempo in più %.0f s%n", r.meters / 1000, msV, msN, nn.seconds - pieno.seconds);

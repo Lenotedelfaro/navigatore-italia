@@ -39,6 +39,8 @@ class Ricerca : Planner.Ztl {
         return out.sortedByDescending { it.first }.map { it.second }.distinctBy { it.nome + it.dove }.take(12)
     }
 
+    /** Lento, serve la rete: la via in cui cade un punto, vuota se non si trova. */
+    fun via(lat: Double, lon: Double): String { val f = JSONObject(Http.get(java.lang.String.format(java.util.Locale.ROOT, "https://photon.komoot.io/reverse?lat=%.5f&lon=%.5f&limit=1", lat, lon), 6000)).getJSONArray("features"); if (f.length() == 0) return ""; val p = f.getJSONObject(0).getJSONObject("properties"); return p.optString("street").ifEmpty { if (p.optString("osm_key") == "highway") p.optString("name") else "" } }
     fun online(t: String, lat: Double, lon: Double): List<Luogo> {
         val q = URLEncoder.encode(t, "UTF-8")
         try {

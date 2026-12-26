@@ -98,8 +98,12 @@ class Memoria(c: Context) {
     var giro: Int get() = _giro; set(v) { _giro = v % 4; put("giro", v % 4) }
 
     private var _opz by mutableStateOf(p.getString("opzioni", """{"ztl":true,"limiti":true,"meteo":true,"velox":true,"voce":true}""")!!)
-    fun attiva(k: String): Boolean = JSONObject(_opz).optBoolean(k, k.startsWith("utile-") || k == "suono-velox" || k == "avviso-versioni" || k == "avviso-amici" || k == "traffico" || k == "condividi-sempre")
+    fun attiva(k: String): Boolean = JSONObject(_opz).optBoolean(k, k.startsWith("utile-") || k == "suono-velox" || k == "avviso-versioni" || k == "avviso-amici" || k == "traffico" || k == "condividi-sempre" || k == "sensori")
     fun imposta(k: String, v: Boolean) { _opz = JSONObject(_opz).put(k, v).toString(); put("opzioni", _opz) }
+    private var _chiuse by mutableStateOf(p.getString("chiuse", "[]")!!)
+    /** Tratti dove la persona ha detto che non si passa: nome e sei coordinate, mezzo, inizio e fine. */
+    var chiuse: List<Pair<String, DoubleArray>> get() = JSONArray(_chiuse).let { a -> List(a.length()) { i -> val o = a.getJSONObject(i); val c = o.getJSONArray("c"); o.optString("n") to DoubleArray(6) { c.getDouble(it) } } }
+        set(v) { _chiuse = JSONArray(v.takeLast(200).map { (n, c) -> JSONObject().put("n", n).put("c", JSONArray(c.toList())) }).toString(); put("chiuse", _chiuse) }
     private var _sterrate by mutableStateOf(p.getInt("sterrate", 0))
     var sterrate: Int get() = _sterrate; set(v) { _sterrate = v; put("sterrate", v) }
     private var _chiave by mutableStateOf(p.getString("chiave", "")!!)

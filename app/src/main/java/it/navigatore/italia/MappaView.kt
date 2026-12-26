@@ -84,9 +84,10 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         fun insieme(f: List<String>) = """{"type":"FeatureCollection","features":[${f.joinToString(",")}]}"""
         fun punto(la: Double, lo: Double, i: String) = """{"type":"Feature","properties":{"icona":"$i"},"geometry":{"type":"Point","coordinates":[$lo,$la]}}"""
         val r = m.guida?.route ?: m.percorsi.getOrNull(m.scelto)
-        metti("percorso", insieme(listOfNotNull(r?.toGeoJson())))
+        val visto = m.visto.takeIf { r == null }; val lv = visto?.punti?.takeIf { it.size > 1 }
+        metti("percorso", insieme(listOfNotNull(r?.toGeoJson() ?: lv?.joinToString(",", """{"type":"Feature","properties":{},"geometry":{"type":"LineString","coordinates":[""", "]}}") { "[${it[1]},${it[0]}]" })))
         metti("alternative", insieme(if (m.guida != null) emptyList() else m.percorsi.filter { it !== r }.map(Route::toGeoJson)))
-        metti("segni", insieme(listOfNotNull(m.meta?.let { punto(it.lat, it.lon, "arrivo") }, m.memoria.sosta?.let { punto(it.lat, it.lon, "sosta") })))
+        metti("segni", insieme(listOfNotNull(m.meta?.let { punto(it.lat, it.lon, "arrivo") } ?: lv?.last()?.let { punto(it[0], it[1], "arrivo") }, m.memoria.sosta?.let { punto(it.lat, it.lon, "sosta") })))
         metti("amici", insieme(m.amici.amici.flatMap { a -> val v = a.viaggio; if (v == null) emptyList() else listOf("""{"type":"Feature","properties":{},"geometry":{"type":"LineString","coordinates":${v.linea}}}""", """{"type":"Feature","properties":{"nome":${JSONObject.quote(a.nome)}},"geometry":{"type":"Point","coordinates":[${v.lon},${v.lat}]}}""") }))
         metti("mobili", insieme(m.mobili.map { punto(it.lat, it.lon, "velox-mobile") }))
         metti("velox", insieme(m.velox.map { punto(it[0], it[1], "autovelox") }))
@@ -139,6 +140,9 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         x.animateCamera(CameraUpdateFactory.newLatLngBounds(b.build(), 0.0, 0.0, if (largo) (440 * d).toInt() else (44 * d).toInt(), (100 * d).toInt(), (84 * d).toInt(), if (largo) (40 * d).toInt() else (height * 0.56).toInt()), 900)
     }
 
+    /** Mostra un viaggio passato. */
+    fun guarda(f: Fatto) { val x = map ?: return; if (f.punti.size < 2) return; val b = LatLngBounds.Builder(); f.punti.forEach { b.include(LatLng(it[0], it[1])) }; val d = resources.displayMetrics.density; m.segue = false
+        x.animateCamera(CameraUpdateFactory.newLatLngBounds(b.build(), 0.0, 0.0, (48 * d).toInt(), (110 * d).toInt(), (84 * d).toInt(), (300 * d).toInt()), 900) }
     /** Mostra per intero il viaggio di un amico. */
     fun guarda(v: Viaggio) {
         val x = map ?: return; val b = LatLngBounds.Builder(); val g = Geo.decode(v.percorso, 1e6); if (g.size < 2) { centra(v.lat, v.lon); return }

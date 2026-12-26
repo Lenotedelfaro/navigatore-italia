@@ -13,6 +13,9 @@ public final class Stabile {
 
   public void azzera() { pronto = false; fermo = false; rotta = -1; via = lontano = quieto = 0; }
 
+  /** I sensori dicono che il telefono è immobile: ci si ferma subito, senza aspettare altri segnali. */
+  public void ferma(double acc) { velocita = 0; if (!pronto) return; peso = Math.max(peso, 30 / Math.pow(Math.max(3, acc), 2)); if (fermo) return; fermo = true; via = lontano = 0; }
+
   /** @param v velocità misurata in metri al secondo, negativa se manca; @param dir direzione, negativa se manca; @param t secondi */
   public void segnale(double la, double lo, double acc, double v, double dir, double t, boolean piedi) {
     acc = Math.max(3, acc); double dt = Math.max(0.05, Math.min(30, t - tempo));

@@ -16,6 +16,7 @@ jobs:
           for n in centro nord-est; do curl -fsSL --retry 5 -o dati/$n.pmtiles https://github.com/$GITHUB_REPOSITORY/releases/download/mappe/$n.pmtiles || true; done
           javac -encoding UTF-8 -nowarn -d classi $(find core/src/main/java -name '*.java') tools/prova/*.java
           J="java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Xmx512m -cp classi"; B=app/src/main/assets/brouter
+          $J ProvaFusione
           $J ProvaPercorsi dati
           $J ProvaRicalcolo dati $B 60
           curl -fsSL --retry 5 -o vietate.bin https://raw.githubusercontent.com/$GITHUB_REPOSITORY/dati/vietate.bin && $J ProvaVietate dati $B vietate.bin 150 || echo '::warning::Elenco delle strade chiuse non ancora pubblicato'

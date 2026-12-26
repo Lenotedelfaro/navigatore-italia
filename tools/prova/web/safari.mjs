@@ -1,0 +1,24 @@
+// Prova la pagina con il motore di Safari: scarica una regione, poi mappa, ricerca e percorsi senza rete.
+import http from 'http'; import fs from 'fs'; import { webkit, chromium, devices } from 'playwright';
+const [, , html, dir, motore = 'webkit'] = process.argv, REL = 'https://github.com/Lenotedelfaro/navigatore-italia/releases/download/mappe-web/'; let log = ''; const dici = (...a) => { const r = a.map((x) => typeof x === 'string' ? x : JSON.stringify(x)).join(' '); console.log(r); log += r + '\n'; fs.writeFileSync(dir + '/safari.txt', log); };
+let vivo = true; http.createServer(async (q, r) => {
+  const u = new URL(q.url, 'http://x'); if (!vivo) { q.destroy(); return; }
+  if (u.pathname === '/partiora.html') { r.writeHead(200, { 'content-type': 'text/html' }); fs.createReadStream(html).pipe(r); return; } if (u.pathname === '/partiora-sw.js') { r.writeHead(200, { 'content-type': 'text/javascript' }); fs.createReadStream('web/partiora-sw.js').pipe(r); return; }
+  const n = u.searchParams.get('pezzo'); if (!n) { r.writeHead(405, { 'content-type': 'application/json' }); r.end('{"errore":"prova"}'); return; } const da = +(u.searchParams.get('da') ?? 0), l = +(u.searchParams.get('n') ?? 6291456);
+  try { const x = await fetch(REL + n, { headers: { Range: `bytes=${da}-${da + l - 1}` } }), b = Buffer.from(await x.arrayBuffer()); r.writeHead(200, { 'content-type': 'application/octet-stream', 'X-Totale': x.headers.get('content-range').split('/')[1] }); r.end(b); } catch (e) { r.writeHead(502); r.end('{}'); }
+}).listen(8111);
+const T = { webkit, chromium }[motore], c = await T.launchPersistentContext(dir + '/profilo-' + motore, { ...devices['iPhone 14'], locale: 'it-IT', geolocation: { latitude: 41.5603, longitude: 14.6627 }, permissions: ['geolocation'] }), pg = c.pages()[0] ?? await c.newPage();
+pg.on('pageerror', (e) => dici('ERRORE', e.message.slice(0, 300))); pg.on('console', (m) => { if (m.type() === 'error' || /partiora|offline|OPFS|Error/i.test(m.text())) dici('  >', m.text().slice(0, 240)); });
+await c.addInitScript('window.PROVA_SW=true');
+try {
+  dici('motore', motore, c.browser()?.version() ?? ''); await pg.goto('http://localhost:8111/partiora.html'); await pg.waitForFunction('window.NAV', null, { timeout: 90000 }); dici('possibile:', await pg.evaluate("NAV.regioni.possibile()"), await pg.evaluate("[typeof navigator.storage?.getDirectory, typeof DecompressionStream, typeof AbortSignal.timeout].join()"));
+  await pg.evaluate('NAV.paginaMappe()'); await pg.waitForSelector('#reg-molise', { timeout: 30000 }); await pg.screenshot({ path: dir + '/safari-1.png' }); const t = Date.now(); await pg.evaluate("[...document.querySelectorAll('#reg-molise button')].at(-1).click()");
+  await pg.waitForFunction("NAV.regioni.pronte().length || (!NAV.regioni.inCorso && document.querySelector('#avviso').textContent)", null, { timeout: 240000 }); await pg.waitForTimeout(1500); dici('scaricata:', await pg.evaluate("[NAV.regioni.pronte().length, document.querySelector('#avviso').textContent, document.querySelector('#reg-molise').innerText]"), (Date.now() - t) / 1000 + ' s');
+  await pg.evaluate("document.querySelector('dialog').close()"); vivo = false; await c.setOffline(true); await pg.evaluate("mappa.jumpTo({center:[14.6627,41.5603],zoom:15,pitch:0})"); await pg.waitForTimeout(7000); await pg.screenshot({ path: dir + '/safari-2.png' });
+  dici('ricerca:', await pg.evaluate("NAV.regioni.cerca('isernia',[14.66,41.56]).then(l=>l.slice(0,3).map(x=>x.nome+' / '+x.dove),e=>String(e))"));
+  for (const [n, p] of [['vicino', [14.6700, 41.5700]], ['Termoli', [14.9880, 42.0000]], ['Isernia', [14.2330, 41.5960]]]) { const t = Date.now(); dici(n + ':', await pg.evaluate("p=>NAV.regioni.calcola({da:[14.6627,41.5603],a:p,modo:'auto',sterrate:0,alternative:0}).then(l=>[l[0].metri|0,l[0].secondi|0,l[0].via],e=>String(e))", p), Date.now() - t + ' ms'); }
+  await pg.evaluate("NAV.vaiA({nome:'Isernia',dove:'',p:[14.2330,41.5960]})"); await pg.waitForSelector('.via', { timeout: 60000 }); await pg.waitForTimeout(3000); await pg.screenshot({ path: dir + '/safari-3.png' });
+  vivo = true; await c.setOffline(false); await pg.reload(); await pg.waitForFunction('window.NAV', null, { timeout: 90000 }); await pg.waitForTimeout(4000); dici('dopo aver riaperto:', await pg.evaluate('[NAV.regioni.pronte().length, NAV.regioni.attiva()]')); vivo = false;
+  try { await pg.reload({ timeout: 60000 }); await pg.waitForFunction('window.NAV', null, { timeout: 60000 }); await pg.waitForTimeout(3000); dici('riaperta senza rete:', await pg.evaluate('[NAV.regioni.pronte().length, NAV.regioni.attiva()]')); } catch (e) { dici('riapertura senza rete:', e.message.slice(0, 160)); }
+} catch (e) { dici('FERMO', e.message.slice(0, 400)); await pg.screenshot({ path: dir + '/safari-errore.png' }).catch(() => {}); }
+await c.close().catch(() => {}); process.exit(0);

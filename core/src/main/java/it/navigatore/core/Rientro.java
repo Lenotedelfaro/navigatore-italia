@@ -12,7 +12,8 @@ public final class Rientro {
   private static final double[] AVANTI = {250, 700, 1600, 3500, 8000, 16000};
 
   /** @param metri a che punto del vecchio percorso si era arrivati */
-  public static Route cerca(OfflineRouter motore, StreetNames nomi, Route vecchio, double metri, RouteRequest q) throws Exception {
+  public static Route cerca(Planner piano, Route vecchio, double metri, RouteRequest q) throws Exception {
+    OfflineRouter motore = piano.offline; StreetNames nomi = piano.names;
     Route meglio = null; Exception errore = null; int peggio = 0;
     for (double d : AVANTI) {
       double at = metri + d; boolean fine = at > vecchio.meters - 120;
@@ -29,7 +30,7 @@ public final class Rientro {
         else try { c.suStrada = true; p = motore.route(c).get(0); } catch (Exception e) { if (String.valueOf(e.getMessage()).contains("annullato")) throw e; c.suStrada = false; p = motore.route(c).get(0); }
         if (!p.adattato) Orario.adatta(p, q.mode, java.util.Calendar.getInstance());
         Route t = fine ? p : unisci(p, vecchio, at, nomi);
-        if (t == null) continue; // ci si arriverebbe contromano
+        if (t == null || !piano.passabile(t, q.mode)) continue; // ci si arriverebbe contromano, o da una strada chiusa
         if (fine && nomi != null) nomi.apply(p);
         if (meglio == null || t.seconds < meglio.seconds - 5) { meglio = t; peggio = 0; } else if (++peggio == 2) break;
         if (fine) break;

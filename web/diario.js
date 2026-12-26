@@ -15,6 +15,8 @@ export function comune(lat, lon) {
   if (!griglia) return 0; const r = Math.floor((lat - 35.4) / .005), c = Math.floor((lon - 6.6) / .006); if (r < 0 || c < 0 || r >= righe.length || c >= 2000) return 0;
   let p = righe[r], k = 0; const vi = () => { let x = 0, s = 0; for (;;) { const y = griglia[p++]; x |= (y & 127) << s; if (y < 128) return x; s += 7; } }; for (;;) { const id = vi(); k += vi(); if (c < k) return id; }
 }
+/** Nome del comune in cui cade un punto [lon, lat], vuoto se fuori dall'Italia. */
+export const nomeComune = ([lon, lat]) => { const i = comune(lat, lon); return i ? nomi[i - 1]?.[0] ?? '' : ''; };
 export const mese = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
 export function passo({ lat, lon, metri, secondi, velocita, autostrada, limite, piedi }) {
   const m = dati.mesi[mese()] ??= {}, piu = (o, k, x) => { o[k] = Math.round(((o[k] ?? 0) + x) * 10) / 10; };

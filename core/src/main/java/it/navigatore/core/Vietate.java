@@ -13,13 +13,15 @@ import java.util.Set;
  * I percorsi con il traffico usano un'altra mappa, che a volte segna come strada una scalinata: qui si controlla.
  */
 public final class Vietate {
-  public static final int SCALE = 1, PEDONALE = 2, CHIUSA = 3, STRETTA = 4;
+  public static final int SCALE = 1, PEDONALE = 2, CHIUSA = 3, STRETTA = 4, SEGNALATA = 5;
+  /** Si somma al tipo quando OpenStreetMap non lo sa: allora nessun motore la evita da solo. */
+  public static final int NUOVA = 16;
   private static final double CELLA = 0.002;
 
   /** Un tratto che il percorso attraversa e non dovrebbe. */
   public static final class Tratto {
-    public double lat, lon, daLat, daLon, aLat, aLon, metri, lungo; public int tipo;
-    public String nome() { return tipo == SCALE ? "una scalinata" : tipo == PEDONALE ? "una via pedonale" : tipo == CHIUSA ? "una strada chiusa ai veicoli" : "una strada molto stretta"; }
+    public double lat, lon, daLat, daLon, aLat, aLon, metri, lungo; public int tipo; public boolean nuova;
+    public String nome() { return tipo == SCALE ? "una scalinata" : tipo == PEDONALE ? "una via pedonale" : tipo == CHIUSA ? "una strada chiusa ai veicoli" : tipo == SEGNALATA ? "una strada segnalata come non percorribile" : "una strada molto stretta"; }
     /** Riquadro da evitare, attorno al centro: {sud, ovest, nord, est}. */
     public double[] riquadro() {
       double m = Math.max(4, Math.min(12, metri / 4)), a = m / 111320, o = a / Math.cos(Math.toRadians(lat));
@@ -41,6 +43,16 @@ public final class Vietate {
     Map<Long, Integer> quanti = new HashMap<>();
     for (int i = 0; i < n; i++) quanti.merge(cella(la(i), lo(i)), 1, Integer::sum);
     for (int i = 0; i < n; i++) { long k = cella(la(i), lo(i)); int[] v = griglia.get(k); if (v == null) { v = new int[quanti.get(k) + 1]; griglia.put(k, v); } v[++v[0]] = i; }
+  }
+
+  /** Un elenco fatto dai tratti dati, per esempio quelli segnalati da chi guida: {lat, lon, daLat, daLon, aLat, aLon}. */
+  public static Vietate di(List<double[]> tratti) {
+    ByteBuffer o = ByteBuffer.allocate(12 + tratti.size() * 19); o.put(new byte[]{'V', 'I', 'E', '1'}).putInt(tratti.size()).putInt((int) (System.currentTimeMillis() / 1000));
+    for (double[] t : tratti) {
+      o.putInt((int) Math.round(t[0] * 1e5)).putInt((int) Math.round(t[1] * 1e5)); for (int i = 2; i < 6; i++) o.putShort((short) Math.round((t[i] - t[i % 2]) * 1e5));
+      o.putShort((short) Math.round(Geo.dist(t[2], t[3], t[0], t[1]) + Geo.dist(t[0], t[1], t[4], t[5]))).put((byte) (SEGNALATA | NUOVA));
+    }
+    return new Vietate(o.array());
   }
 
   public int quante() { return n; }
@@ -70,7 +82,7 @@ public final class Vietate {
   }
 
   private Tratto prova(Route r, int i, int q, RouteRequest.Mode modo) {
-    int p = 12 + q * 19; Tratto t = new Tratto(); t.tipo = b.get(p + 18);
+    int p = 12 + q * 19; Tratto t = new Tratto(); t.tipo = b.get(p + 18) & 15; t.nuova = (b.get(p + 18) & NUOVA) != 0;
     if (t.tipo == STRETTA && modo == RouteRequest.Mode.MOTO) return null;
     t.lat = la(q); t.lon = lo(q); t.metri = b.getShort(p + 16) & 0xffff;
     t.daLat = t.lat + b.getShort(p + 8) / 1e5; t.daLon = t.lon + b.getShort(p + 10) / 1e5; t.aLat = t.lat + b.getShort(p + 12) / 1e5; t.aLon = t.lon + b.getShort(p + 14) / 1e5;
@@ -92,7 +104,7 @@ public final class Vietate {
     }
     t.lungo = m[0];
     // partenza o arrivo dentro una zona pedonale: lì il percorso deve per forza finire
-    if (t.tipo != SCALE && (m[0] < 150 || r.meters - m[0] < 150)) return null;
+    if (t.tipo != SCALE && t.tipo != SEGNALATA && (m[0] < 150 || r.meters - m[0] < 150)) return null;
     return t;
   }
 

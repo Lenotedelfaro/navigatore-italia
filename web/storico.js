@@ -1,0 +1,37 @@
+// I viaggi di almeno un chilometro. Restano in questo browser; sul sito vanno solo se la persona lo sceglie.
+import { Registro, semplifica, comprimi5, decode5, dist } from './nucleo.js';
+import * as gente from './amici.js';
+import * as diario from './diario.js';
+const leggi = (k, d) => { try { return JSON.parse(localStorage['nav.' + k]) ?? d; } catch { return d; } }, scrivi = (k, v) => { try { localStorage['nav.' + k] = JSON.stringify(v); return true; } catch { return false; } };
+export let viaggi = leggi('storico', []); let tolti = leggi('storicoTolti', []);
+const salva = () => { let n = 500; while (!scrivi('storico', viaggi = viaggi.slice(0, n)) && n > 20) n = Math.floor(n * .7); scrivi('storicoTolti', tolti); };
+const registro = new Registro(), adesso = () => Math.round(Date.now() / 1000); registro.ora = leggi('viaggio', null); let salvato = 0;
+const metti = () => { salvato = Date.now(); if (registro.ora) scrivi('viaggio', { ...registro.ora, l: semplifica(registro.ora.l, 800) }); else try { delete localStorage['nav.viaggio']; } catch { /* pazienza */ } };
+addEventListener('pagehide', metti); document.addEventListener('visibilitychange', () => { if (document.hidden) metti(); });
+export const punti = (v) => decode5(v.p ?? '');
+let luoghi = () => []; export const conosci = (f) => { luoghi = f; }; // casa, lavoro e preferiti
+export function passo(q, metri, secondi, v, modo) { const prima = registro.passo(q, metri, secondi, v, adesso(), modo); if (prima) aggiungi(prima, null); if (Date.now() - salvato > 20000) metti(); }
+export function arrivato(meta) { const t = registro.chiudi(); metti(); if (t) return aggiungi(t, meta); }
+export const controlla = () => { if (registro.scaduto(adesso())) arrivato(null); };
+async function aggiungi(t, meta) {
+  await diario.pronto().catch(() => {}); const l = semplifica(t.l, 200), a = l[0], b = l.at(-1), ca = diario.nomeComune(a), cb = diario.nomeComune(b);
+  // prima si salva, con i nomi che si sanno già; la via arriva dopo, se c'è rete
+  const v = { id: [...crypto.getRandomValues(new Uint8Array(6))].map((x) => x.toString(16).padStart(2, '0')).join(''), i: t.i, f: t.f, m: t.m, k: Math.round(t.k), s: Math.round(t.s), x: Math.round(t.x * 3.6), da: noto(a, null) || ca || IGNOTO, a: noto(b, meta) || cb || IGNOTO, ca, cb, p: comprimi5(l), u: 0 }; viaggi.unshift(v); viaggi.sort((x, y) => y.i - x.i); salva();
+  const [x, y] = await Promise.all([noto(a, null) ? '' : via(a), noto(b, meta) ? '' : via(b)]); if (x) v.da = [x, ca].filter(Boolean).join(', '); if (y) v.a = [y, cb].filter(Boolean).join(', '); salva(); sincronizza().catch(() => {});
+}
+const IGNOTO = 'Punto sulla mappa';
+/** Casa, un preferito o la destinazione scelta. */
+const noto = (p, meta) => luoghi().find((v) => dist(v.p, p) < 150)?.nome ?? (meta && meta.nome !== IGNOTO && dist(meta.p, p) < 400 ? meta.nome : '');
+async function via(p) { try { const x = await fetch(`https://photon.komoot.io/reverse?lat=${p[1].toFixed(5)}&lon=${p[0].toFixed(5)}&limit=1`, { signal: AbortSignal.timeout(6000) }), q = (await x.json()).features[0]?.properties ?? {}; return q.street ?? (q.osm_key === 'highway' ? q.name : '') ?? ''; } catch { return ''; } }
+export function togli(id) { const v = viaggi.find((x) => x.id === id); viaggi = viaggi.filter((x) => x.id !== id); if (v?.u) tolti.push(id); salva(); sincronizza().catch(() => {}); }
+export function svuota() { tolti.push(...viaggi.filter((v) => v.u).map((v) => v.id)); viaggi = []; salva(); sincronizza().catch(() => {}); }
+export const dove = () => gente.stato.io?.storico ?? 0;
+/** 0 solo qui, 1 anche nel mio profilo, 2 li vedono anche gli amici. */
+export async function scegli(x) { await gente.sito('preferenze', { storico: x }); if (gente.stato.io) gente.stato.io.storico = x; if (x) await sincronizza(); else { for (const v of viaggi) v.u = 0; tolti = []; salva(); } }
+export async function sincronizza() {
+  if (!gente.iscritto() || dove() < 1) return; if (tolti.length) { const l = [...tolti]; for (let i = 0; i < l.length; i += 200) await gente.sito('storico_togli', { ids: l.slice(i, i + 200) }); tolti = tolti.filter((x) => !l.includes(x)); }
+  const nuovi = viaggi.filter((v) => !v.u); let r; for (let i = 0; i === 0 || i < nuovi.length; i += 20) r = await gente.sito('storico_manda', { viaggi: nuovi.slice(i, i + 20) }); for (const v of nuovi) v.u = 1;
+  const ids = new Set(r.ids), vecchi = adesso() - 390 * 86400; viaggi = viaggi.filter((v) => !v.u || ids.has(v.id) || v.i <= r.dal || v.i < vecchi); const ho = new Set(viaggi.map((v) => v.id));
+  if (r.ids.some((x) => !ho.has(x))) { let prima; for (let k = 0; k < 15; k++) { const j = await pagina(0, prima); viaggi.push(...j.viaggi.filter((v) => !ho.has(v.id) && !tolti.includes(v.id)).map((v) => ({ ...v, u: 1 }))); if (!j.altri || !j.viaggi.length) break; prima = j.viaggi.at(-1).i; } viaggi.sort((a, b) => b.i - a.i); } salva();
+}
+export const pagina = (di, prima) => gente.sito('storico', { di, ...(prima ? { prima } : {}) });

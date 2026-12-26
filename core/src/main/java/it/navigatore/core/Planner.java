@@ -15,6 +15,8 @@ public final class Planner {
   public Strade strade;
   /** Scalinate e strade chiuse, null se non ancora scaricate. */
   public Vietate vietate;
+  /** Tratti dove chi guida ha detto che non si passa, null se non ce ne sono. */
+  public Vietate segnalate;
   public String tomtomKey = "";
   /** true per non usare mai la rete. */
   public boolean onlyOffline;
@@ -36,7 +38,7 @@ public final class Planner {
       }
       if (!hit.isEmpty()) {
         RouteRequest c = q.copy(); c.exclude.addAll(hit);
-        Planner sub = new Planner(); sub.offline = offline; sub.names = names; sub.onlyOffline = onlyOffline; sub.vietate = vietate; // TomTom non accetta aree libere
+        Planner sub = new Planner(); sub.offline = offline; sub.names = names; sub.onlyOffline = onlyOffline; sub.vietate = vietate; sub.segnalate = segnalate; // TomTom non accetta aree libere
         try { Result s = sub.once(c, online); s.warning = r.warning; r = s; }
         catch (Exception e) { r.warning = "Attenzione: il percorso attraversa una ZTL."; }
       }
@@ -67,7 +69,7 @@ public final class Planner {
     Result r = new Result(); Exception err;
     try {
       r.routes = TomTomRouter.route(q, tomtomKey); r.source = "TRAFFICO";
-      if (!r.routes.isEmpty() && (vietate == null || percorribili(q, r))) return r;
+      if (!r.routes.isEmpty() && (vietate == null && segnalate == null || percorribili(q, r))) return r;
       err = null;
     } catch (Exception e) {
       err = e; r.routes = new ArrayList<>();
@@ -86,8 +88,34 @@ public final class Planner {
     s.warning = "Il percorso con il traffico passava per " + cosa + ": questo la evita, ma i tempi sono senza traffico."; return s;
   }
 
-  /** Il telefono se la zona è salvata, altrimenti Valhalla. */
+  /** Tratti chiusi lungo il percorso. Con soloNuovi si guardano quelli che OpenStreetMap non conosce: gli altri il motore li evita già. */
+  private List<Vietate.Tratto> chiusi(Route x, RouteRequest.Mode modo, boolean soloNuovi) {
+    List<Vietate.Tratto> l = new ArrayList<>();
+    if (vietate != null) for (Vietate.Tratto t : vietate.lungo(x, modo)) if (!soloNuovi || t.nuova) l.add(t);
+    if (segnalate != null) l.addAll(segnalate.lungo(x, modo));
+    return l;
+  }
+  /** Vero se il percorso non passa per un tratto che la mappa crede aperto e invece non lo è. */
+  public boolean passabile(Route x, RouteRequest.Mode modo) { return modo == RouteRequest.Mode.PIEDI || chiusi(x, modo, true).isEmpty(); }
+
+  /** Senza traffico, togliendo i percorsi che finiscono su una scalinata o una strada chiusa sconosciuta alla mappa. */
   private Result senzaTraffico(RouteRequest q, boolean online, String avviso, Exception err) throws Exception {
+    Result r = cerca(q, online, avviso, err); if (q.mode == RouteRequest.Mode.PIEDI) return r;
+    RouteRequest c = q; String cosa = null;
+    for (int giro = 0; ; giro++) {
+      List<Route> buoni = new ArrayList<>(); List<Vietate.Tratto> nuovi = new ArrayList<>();
+      for (Route x : r.routes) { List<Vietate.Tratto> t = chiusi(x, q.mode, true); if (t.isEmpty()) buoni.add(x); else nuovi.addAll(t); }
+      if (cosa == null && !nuovi.isEmpty()) cosa = nuovi.get(0).nome();
+      if (!buoni.isEmpty()) { r.routes = buoni; if (giro > 0) r.warning = (r.warning.isEmpty() ? "" : r.warning + " ") + "Ho cambiato strada: la più veloce passava per " + cosa + "."; return r; }
+      Result s = null;
+      if (giro < 4) { c = c.copy(); for (Vietate.Tratto t : nuovi) c.exclude.add(t.poligono()); try { s = cerca(c, online, avviso, err); } catch (Exception e) { if (String.valueOf(e.getMessage()).contains("annullato")) throw e; } }
+      if (s == null || s.routes.isEmpty()) { r.warning = "Attenzione: il percorso passa per " + cosa + "."; return r; }
+      r = s;
+    }
+  }
+
+  /** Il telefono se la zona è salvata, altrimenti Valhalla. */
+  private Result cerca(RouteRequest q, boolean online, String avviso, Exception err) throws Exception {
     Result r = new Result(); r.warning = avviso;
     boolean net = online && !onlyOffline, piedi = q.mode == RouteRequest.Mode.PIEDI;
     boolean qui = offline != null && offline.covers(q.fromLat, q.fromLon) && offline.covers(q.toLat, q.toLon);
@@ -118,7 +146,7 @@ public final class Planner {
     List<Vietate.Tratto> chiusi = new ArrayList<>(); List<Route> prima = r.routes;
     for (int giro = 0; ; giro++) {
       List<Route> buoni = new ArrayList<>(); List<Vietate.Tratto> nuovi = new ArrayList<>();
-      for (Route x : r.routes) { List<Vietate.Tratto> t = vietate.lungo(x, q.mode); if (t.isEmpty()) buoni.add(x); else nuovi.addAll(t); }
+      for (Route x : r.routes) { List<Vietate.Tratto> t = chiusi(x, q.mode, false); if (t.isEmpty()) buoni.add(x); else nuovi.addAll(t); }
       if (!buoni.isEmpty()) { r.routes = buoni; if (giro > 0) r.warning = "Ho cambiato strada: la più veloce passava per " + chiusi.get(0).nome() + "."; return true; }
       for (Vietate.Tratto t : nuovi) { boolean c = false; for (Vietate.Tratto y : chiusi) if (y.lat == t.lat && y.lon == t.lon) c = true; if (!c) chiusi.add(t); }
       if (giro == 3 || chiusi.size() > 10) break;
@@ -131,7 +159,7 @@ public final class Planner {
 
   private Result locale(RouteRequest q, Result r) throws Exception {
     RouteRequest c = q.copy();
-    if (q.prima != null) c.prima = x -> { if (names != null) names.apply(x); Orario.adatta(x, q.mode, java.util.Calendar.getInstance()); x.label = "Più veloce"; q.prima.accept(x); };
+    if (q.prima != null) c.prima = x -> { if (!passabile(x, q.mode)) return; if (names != null) names.apply(x); Orario.adatta(x, q.mode, java.util.Calendar.getInstance()); x.label = "Più veloce"; q.prima.accept(x); };
     r.routes = offline.route(c);
     r.source = "OFFLINE";
     if (names != null) for (Route x : r.routes) names.apply(x);

@@ -49,6 +49,8 @@ class Raccolte(c: Context, private val sito: () -> String) {
     var nomiAree: List<String> = emptyList(); private set
     /** Scalinate, vie pedonali e strade chiuse: auto e moto non devono passarci. */
     var vietate: Vietate? = null; private set
+    /** Tratti segnalati dagli iscritti: sei coordinate ognuno. */
+    var chiuse: List<DoubleArray> = emptyList(); private set
 
     /** Lento. Legge quello che è già sul telefono. */
     @Synchronized fun apri() {
@@ -62,6 +64,7 @@ class Raccolte(c: Context, private val sito: () -> String) {
             val t = (0 until a.length()).map { a.getJSONArray(it) }.filter { it.getLong(5) <= ora && ora < it.getLong(6) }.map { Farmacia(it.getString(2), it.getDouble(0), it.getDouble(1), "", it.optString(3), it.optString(4), true) }
             farmacie = farmacie.filter { f -> t.none { Geo.dist(f.lat, f.lon, it.lat, it.lon) < 80 } } + t }
         File(dir, "vietate.bin").let { f -> if (f.exists()) try { vietate = Vietate(f.readBytes()) } catch (e: Exception) { f.delete() } }
+        leggi("chiuse.json") { j -> val a = j.getJSONArray("chiuse"); chiuse = righe(a, 6).toList() }
         versione++
     }
     private fun righe(a: JSONArray, n: Int) = Array(a.length()) { i -> val x = a.getJSONArray(i); DoubleArray(n) { x.getDouble(it) } }
@@ -79,6 +82,7 @@ class Raccolte(c: Context, private val sito: () -> String) {
             for (u in listOf(sito() + "api.php?dati=vietate.bin", "https://raw.githubusercontent.com/Lenotedelfaro/navigatore-italia/dati/vietate.bin", "https://cdn.jsdelivr.net/gh/Lenotedelfaro/navigatore-italia@dati/vietate.bin")) try {
                 val b = Http.file(u, 40_000); Vietate(b); val x = File(dir, "vietate.bin.nuovo"); x.writeBytes(b); x.renameTo(v); nuovi = true; break
             } catch (e: Exception) { android.util.Log.i("navigatore", "strade chiuse: ${e.message}") }
+        val ch = File(dir, "chiuse.json"); if (!ch.exists() || System.currentTimeMillis() - ch.lastModified() > 12 * 3600_000L) try { val t = Http.post(sito() + "api.php", "{\"azione\":\"chiuse\"}", 15_000); JSONObject(t).getJSONArray("chiuse"); ch.writeText(t); nuovi = true } catch (e: Exception) { /* il sito non risponde: si riprova alla prossima apertura */ }
         if (nuovi) apri()
     }
 
