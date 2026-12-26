@@ -33,6 +33,7 @@ jobs:
             pezzi) $J btools.router.Esame strade memoria pezzi;;
             perdite) $J btools.router.Esame strade memoria perdite;;
             valhalla) $J btools.router.Esame strade memoria valhalla;;
+            isole) $J btools.router.Isole strade;;
             varianti) $J btools.router.Esame strade memoria;;
             ore) $J prova.Ore memoria;;
           esac; done

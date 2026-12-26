@@ -44,6 +44,7 @@ public final class Planner {
       double gap = Geo.dist(x.lat[e], x.lon[e], q.toLat, q.toLon);
       if (gap > 200) r.warning = (r.warning.isEmpty() ? "" : r.warning + " ") + "Con questo mezzo si arriva a " + NavEngine.shortDistance(gap) + " dalla destinazione: il resto è a piedi.";
     }
+    if (!r.source.equals("TRAFFICO")) for (Route x : r.routes) Orario.adatta(x, q.mode, java.util.Calendar.getInstance());
     label(r.routes);
     return r;
   }

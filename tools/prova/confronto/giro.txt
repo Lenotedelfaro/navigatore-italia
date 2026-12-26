@@ -1,6 +1,4 @@
-giro=21
-modo=perdite confronto
-seme=777
-quanti=120
-tetto=900
-# 1798245109
+giro=30
+modo=isole
+quanti=300
+tetto=0
