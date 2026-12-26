@@ -1,0 +1,19 @@
+Threads: 1897 total,   5 running, 1892 sleeping,   0 stopped,   0 zombie
+  Mem:  6074336K total,  5432084K used,   642252K free,    57072K buffers
+ Swap:  4555748K total,   114176K used,  4441572K free,  3818500K cached
+400%cpu   2%user   0%nice 100%sys 192%idle   0%iow   0%irq   2%sirq 104%host
+  TID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ THREAD          PROCESS
+ 7213 u0_a192      16  -4  14G 401M 101M R 43.3   6.7   0:24.78 JNISurfaceTextu it.navigatore.italia
+ 7209 u0_a192      20   0  14G 401M 101M R 37.7   6.7   0:24.59 RenderThread 61 it.navigatore.italia
+ 7278 shell        20   0  10G 6.6M 4.4M R 15.0   0.1   0:00.12 top             top
+  416 system       -3 -10  10G  29M  15M S  5.6   0.4   0:44.33 binder:401_1    android.hardware.graphics.composer3-service.ranchu
+ 6773 root         20   0    0    0    0 I  1.8   0.0   0:02.20 kworker/1:1-virtio_vsock [kworker/1:1-virtio_vsock]
+  972 u0_a167      16  -4  13G 262M 159M R  1.8   4.4   0:45.32 RenderThread    com.android.systemui
+  915 u0_a167      20   0  13G 262M 159M S  1.8   4.4   0:04.44 ndroid.systemui com.android.systemui
+  479 system       20   0  10G  29M  15M S  1.8   0.4   0:04.40 binder:401_2    android.hardware.graphics.composer3-service.ranchu
+  426 system       -3  -8  11G  41M  25M S  1.8   0.6   0:04.05 surfaceflinger  surfaceflinger
+  406 system       20   0  10G 6.7M 5.8M S  1.8   0.1   0:06.45 android.hardwar android.hardware.sensors-service.multihal
+ 7279 shell        20   0  10G  10M 5.6M S  0.0   0.1   0:00.00 shell svc 7278  adbd
+ 7271 u0_a192      20   0  14G 401M 101M S  0.0   6.7   0:00.00 binder:7163_B   it.navigatore.italia
+ 7268 u0_a192      20   0  14G 401M 101M S  0.0   6.7   0:00.00 binder:7163_A   it.navigatore.italia
+ 7264 u0_a128      20   0  13G 231M 157M S  0.0   3.9   0:00.00 grpc-default-ex com.google.android.gms.persistent

@@ -1,0 +1,19 @@
+Threads: 2709 total,   3 running, 2706 sleeping,   0 stopped,   0 zombie
+  Mem:  6074336K total,  5619296K used,   455040K free,    55368K buffers
+ Swap:  4555748K total,   256000K used,  4299748K free,  3823740K cached
+400%cpu  11%user   0%nice 152%sys  52%idle   0%iow   0%irq   0%sirq 184%host
+  TID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ THREAD          PROCESS
+ 6439 u0_a192      16  -4  15G 412M  99M R 56.8   6.9   0:23.65 JNISurfaceTextu it.navigatore.italia
+ 6435 u0_a192      20   0  15G 412M  99M R 54.5   6.9   0:25.13 RenderThread 65 it.navigatore.italia
+ 6502 shell        20   0  10G 7.2M 4.2M R 27.2   0.1   0:00.14 top             top
+ 6388 u0_a192      16  -4  15G 412M  99M S 15.9   6.9   0:13.74 vigatore.italia it.navigatore.italia
+  972 u0_a167      16  -4  13G 261M 157M S  4.5   4.3   0:29.44 RenderThread    com.android.systemui
+ 6417 u0_a192      10 -10  15G 412M  99M S  2.2   6.9   0:03.60 RenderThread    it.navigatore.italia
+ 6395 u0_a192      29   9  15G 412M  99M S  2.2   6.9   0:01.95 Jit thread pool it.navigatore.italia
+ 6264 root         20   0    0    0    0 I  2.2   0.0   0:00.02 kworker/u8:0-events_unbound [kworker/u8:0-events_unbound]
+  479 system       20   0  10G  29M  15M S  2.2   0.4   0:02.75 binder:401_2    android.hardware.graphics.composer3-service.ranchu
+  452 system       -3  -8  11G  41M  25M S  2.2   0.6   0:21.76 RenderEngine    surfaceflinger
+ 6503 shell        20   0  10G  10M 5.6M S  0.0   0.1   0:00.00 shell svc 6502  adbd
+ 6496 u0_a192      20   0  15G 412M  99M S  0.0   6.9   0:00.00 binder:6388_A   it.navigatore.italia
+ 6493 u0_a84       20   0  13G 113M  67M S  0.0   1.9   0:00.00 Worker-2        android.process.acore
+ 6492 u0_a84       20   0  13G 113M  67M S  0.0   1.9   0:00.00 binder:1634_D   android.process.acore

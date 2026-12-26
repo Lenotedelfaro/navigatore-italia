@@ -1,0 +1,19 @@
+Threads: 2799 total,   5 running, 2794 sleeping,   0 stopped,   0 zombie
+  Mem:  6074336K total,  5641344K used,   432992K free,    52480K buffers
+ Swap:  4555748K total,   198144K used,  4357604K free,  3781304K cached
+400%cpu  14%user   2%nice 114%sys 109%idle   0%iow   0%irq   0%sirq 161%host
+  TID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ THREAD          PROCESS
+ 5077 u0_a192      16  -4  14G 378M 100M R 44.6   6.3   0:21.60 JNISurfaceTextu it.navigatore.italia
+ 5073 u0_a192      20   0  14G 378M 100M R 44.6   6.3   0:21.52 RenderThread 61 it.navigatore.italia
+ 5493 shell        20   0  10G 7.4M 4.3M R 23.2   0.1   0:00.18 top             top
+  972 u0_a167      16  -4  13G 267M 157M S  5.3   4.5   0:05.04 RenderThread    com.android.systemui
+ 5054 u0_a192      10 -10  14G 378M 100M S  3.5   6.3   0:03.34 RenderThread    it.navigatore.italia
+  543 root         20   0    0    0    0 I  1.7   0.0   0:00.17 kworker/u8:3-events_unbound [kworker/u8:3-events_unbound]
+  522 audioserver   1 -19  11G  28M  23M S  1.7   0.4   0:00.13 AudioOut_D      audioserver
+  446 system       20   0  11G  40M  25M R  1.7   0.6   0:00.02 surfaceflinger  surfaceflinger
+  416 system       -3 -10  10G  29M  15M S  1.7   0.4   0:08.56 binder:401_1    android.hardware.graphics.composer3-service.ranchu
+  406 system       20   0  10G 6.7M 5.8M S  1.7   0.1   0:00.53 android.hardwar android.hardware.sensors-service.multihal
+   50 root         20   0    0    0    0 I  1.7   0.0   0:01.48 kworker/1:1-virtio_vsock [kworker/1:1-virtio_vsock]
+ 5494 shell        20   0  10G  10M 5.6M S  0.0   0.1   0:00.00 shell svc 5493  adbd
+ 5487 u0_a192      20   0  14G 378M 100M S  0.0   6.3   0:00.00 binder:5022_A   it.navigatore.italia
+ 5486 audioserver   4 -16  10G  15M  13M S  0.0   0.2   0:00.02 binder:364_2    android.hardware.audio.service

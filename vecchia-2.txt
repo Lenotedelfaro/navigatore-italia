@@ -1,0 +1,19 @@
+Threads: 2727 total,   4 running, 2723 sleeping,   0 stopped,   0 zombie
+  Mem:  6074336K total,  5595348K used,   478988K free,    54188K buffers
+ Swap:  4555748K total,   272896K used,  4282852K free,  3823952K cached
+400%cpu  15%user   0%nice 159%sys  59%idle   0%iow   0%irq   2%sirq 283%host
+  TID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ THREAD          PROCESS
+ 5926 u0_a192      20   0  14G 365M 101M R 43.9   6.1   0:24.00 RenderThread 67 it.navigatore.italia
+ 5930 u0_a192      16  -4  14G 365M 101M R 41.4   6.1   0:23.09 JNISurfaceTextu it.navigatore.italia
+ 5876 u0_a192      16  -4  14G 365M 101M S 31.7   6.1   0:15.56 vigatore.italia it.navigatore.italia
+ 6007 shell        20   0  10G 7.2M 4.2M R 29.2   0.1   0:00.14 top             top
+  416 system       -3 -10  10G  29M  15M S  7.3   0.4   0:26.05 binder:401_1    android.hardware.graphics.composer3-service.ranchu
+ 5998 root         20   0    0    0    0 I  2.4   0.0   0:00.06 kworker/1:0-events [kworker/1:0-events]
+ 5913 u0_a150       1 -19  13G 236M 117M S  2.4   3.9   0:00.84 SynthThread     com.google.android.tts
+ 5905 u0_a192      10 -10  14G 365M 101M S  2.4   6.1   0:04.05 RenderThread    it.navigatore.italia
+ 1767 audioserver   4 -16  10G  15M  13M S  2.4   0.2   0:00.39 binder:364_2    android.hardware.audio.service
+  972 u0_a167      16  -4  13G 260M 157M S  2.4   4.3   0:16.71 RenderThread    com.android.systemui
+  522 audioserver   1 -19  11G  28M  23M S  2.4   0.4   0:00.60 AudioOut_D      audioserver
+  479 system       20   0  10G  29M  15M S  2.4   0.4   0:01.55 binder:401_2    android.hardware.graphics.composer3-service.ranchu
+ 6008 shell        20   0  10G  10M 5.6M S  0.0   0.1   0:00.00 shell svc 6007  adbd
+ 6002 audioserver   4 -16  10G  15M  13M R  0.0   0.2   0:00.00 binder:364_2    android.hardware.audio.service

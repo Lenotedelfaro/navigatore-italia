@@ -1,0 +1,19 @@
+Threads: 2723 total,   7 running, 2716 sleeping,   0 stopped,   0 zombie
+  Mem:  6074336K total,  5577320K used,   497016K free,    53296K buffers
+ Swap:  4555748K total,   277504K used,  4278244K free,  3780724K cached
+400%cpu   9%user   0%nice 160%sys  25%idle   0%iow   0%irq   0%sirq 205%host
+  TID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ THREAD          PROCESS
+ 5675 u0_a192      16  -4  14G 412M 101M R 56.3   6.9   0:23.22 JNISurfaceTextu it.navigatore.italia
+ 5671 u0_a192      20   0  14G 412M 101M R 49.0   6.9   0:23.60 RenderThread 66 it.navigatore.italia
+ 5740 shell        20   0  10G 7.1M 4.1M R 29.0   0.1   0:00.16 top             top
+ 5623 u0_a192      16  -4  14G 412M 101M S 21.8   6.9   0:15.75 vigatore.italia it.navigatore.italia
+ 5652 u0_a192      10 -10  14G 412M 101M S  5.4   6.9   0:03.53 RenderThread    it.navigatore.italia
+  972 u0_a167      16  -4  13G 263M 157M S  3.6   4.4   0:10.49 RenderThread    com.android.systemui
+  915 u0_a167      20   0  13G 263M 157M S  1.8   4.4   0:02.25 ndroid.systemui com.android.systemui
+  437 system       20   0  11G  40M  25M S  1.8   0.6   0:00.25 binder:426_1    surfaceflinger
+  416 system       -3 -10  10G  29M  15M S  1.8   0.4   0:17.58 binder:401_1    android.hardware.graphics.composer3-service.ranchu
+  406 system       20   0  10G 6.7M 5.8M S  1.8   0.1   0:01.34 android.hardwar android.hardware.sensors-service.multihal
+   67 root         20   0    0    0    0 I  1.8   0.0   0:01.82 kworker/u8:2-events_unbound [kworker/u8:2-events_unbound]
+   50 root         20   0    0    0    0 I  1.8   0.0   0:02.52 kworker/1:1-virtio_vsock [kworker/1:1-virtio_vsock]
+ 5743 u0_a130      31  11  13G 144M  88M S  0.0   2.4   0:00.00 Blocking Thread com.google.android.dialer
+ 5742 u0_a130      31  11  13G 144M  88M S  0.0   2.4   0:00.00 Blocking Thread com.google.android.dialer

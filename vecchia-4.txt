@@ -1,0 +1,19 @@
+Threads: 1936 total,   6 running, 1930 sleeping,   0 stopped,   0 zombie
+  Mem:  6074336K total,  5432940K used,   641396K free,    56460K buffers
+ Swap:  4555748K total,   127232K used,  4428516K free,  3818260K cached
+400%cpu  16%user   0%nice 160%sys  95%idle   0%iow   0%irq   2%sirq 316%host
+  TID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ THREAD          PROCESS
+ 6971 u0_a192      20   0  15G 395M 101M R 53.4   6.6   0:25.28 RenderThread 65 it.navigatore.italia
+ 6975 u0_a192      16  -4  15G 395M 101M R 48.8   6.6   0:22.29 JNISurfaceTextu it.navigatore.italia
+ 6924 u0_a192      16  -4  15G 395M 101M R 46.5   6.6   0:15.02 vigatore.italia it.navigatore.italia
+ 7035 shell        20   0  10G 6.5M 4.4M R 30.2   0.1   0:00.10 top             top
+ 6953 u0_a192      10 -10  15G 395M 101M R  4.6   6.6   0:03.42 RenderThread    it.navigatore.italia
+  452 system       -3  -8  11G  41M  25M S  4.6   0.6   0:26.26 RenderEngine    surfaceflinger
+  416 system       -3 -10  10G  29M  15M S  4.6   0.4   0:35.08 binder:401_1    android.hardware.graphics.composer3-service.ranchu
+ 6961 u0_a150       1 -19  13G 237M 117M S  2.3   3.9   0:00.85 SynthThread     com.google.android.tts
+ 6773 root         20   0    0    0    0 I  2.3   0.0   0:01.21 kworker/1:1-virtio_vsock [kworker/1:1-virtio_vsock]
+ 6264 root         20   0    0    0    0 I  2.3   0.0   0:02.83 kworker/u8:0-events_unbound [kworker/u8:0-events_unbound]
+ 1767 audioserver   4 -16  10G  15M  13M S  2.3   0.2   0:01.14 binder:364_2    android.hardware.audio.service
+  972 u0_a167      16  -4  13G 261M 158M S  2.3   4.3   0:39.76 RenderThread    com.android.systemui
+  406 system       20   0  10G 6.7M 5.8M S  2.3   0.1   0:05.56 android.hardwar android.hardware.sensors-service.multihal
+ 7036 shell        20   0  10G  10M 5.6M S  0.0   0.1   0:00.00 shell svc 7035  adbd
