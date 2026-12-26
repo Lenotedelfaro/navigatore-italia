@@ -1,0 +1,52 @@
+OK   pc-1-casa
+     esiti: Piazza Maggiore | Bologna | Piazza di Porta Maggiore | Bologna
+OK   pc-2-cerca
+     esiti: Piazzale Michelangelo | Firenze | Piazzale Michelangelo | Piazzale Michelangiolo, Firenze | Piazzale Michelangiolo | Firenze | L'importuno di Michelangelo | Piazzale degli Uffizi, Firenze | Area Attesa Piazzale Michelangiolo | Piazzale Michelangiolo, Firenze | Piazzale Michelangiolo | Piazzale Miche
+     percorsi: Piazzale Michelangelo | Auto | Moto | A piedi | Evita caselli | Evita autostrade | Panoramiche | Sterrate: evita | Evita traghetti | A1 | Più veloce | A1, pedaggio | 1 h 15 | 115 km | Scegli la partenza sulla mappa | Guarda la foto della strada all’arrivo | Parti | Simula |  | Tempi tipici per quest’ora: il traffico in tempo reale non è disponibile.
+OK   pc-3-firenze
+     percorsi: Piazzale Michelangelo | Auto | Moto | A piedi | Evita caselli | Evita autostrade | Panoramiche | Sterrate: evita | Evita traghetti | SS65 | Più veloce | SS65 | 2 h 02 | 112 km | SP325 | Alternativa | SP325 | 2 h 17 | 130 km | SS64 | Alternativa | SS64 | 2 h 25 | 139 km | Scegli la partenza sulla mappa | Guarda la foto della strada all’arrivo | Parti | Simula |  | Tempi tipici per quest’ora: il traffico in tempo reale non è disponibile.
+OK   pc-4-senza-caselli
+     cartello: 1,3 km | Viale Giosuè Carducci
+OK   pc-5-guida
+     dati: benzinai 21199, farmacie 16884, velox 5101, aree 2223
+     Benzinai: Api-Ip | 2,7 km, Diesel 2,079 | 1,789 | del 24/12 | Q8 | 3,4 km, Diesel 2,079 | 1,789 | del 22/12 | Esso | 2,9 km, Diesel 2,099 | 1,799 | del 24/12 | Api-Ip | 3,5 km, Diesel 2,089 | 1,789 | del 24/12 | Api-Ip | 3,6 km, Diesel 2,079 | 1,789 | del 24/12 | Q8 | 3
+OK   pc-7-benzinai
+     Farmacie: Farmacia della Stazione Centrale | Aperta fino alle 22:00 | 1,2 km, Viale Pietro Pietramellara 20/2b | Chiama | Carracci | Aperta 24 ore | 1,6 km, Via de' Carracci 2/10b | Chiama | Parafarmacia Esselunga | Aperta fino alle 20:00 | 5,9 km, Piazza degli Etruschi
+OK   pc-7-farmacie
+     Bar: Caffè Nettuno | 60 m, Via Francesco Rizzoli 1, Bologna | Altroverso | 60 m, Piazza del Nettuno 3, Bologna | La Linea | 90 m, Piazza Re Enzo 1/4, Bologna | Vittorio Emmanuele | 90 m | La Torinese | 100 m, Piazza Re Enzo 1c, Bologna | Bidibo | 150 m, Piazza Magg
+OK   pc-7-bar
+     Centri commerciali: Muji | 200 m, Via Ugo Bassi | Coin | 250 m | Coin | 250 m, Via Francesco Rizzoli 7e, Bologna | Centro Viale Repubblica | 1,9 km | Minganti | 2,0 km, Bologna | Centro Andrea Costa | 2,4 km | Centro Lame | 2,4 km | Centro commerciale Marco Polo | 2,9 km | Ca' Bi
+OK   pc-7-centri
+OK   pc-8-strada
+OK   pc-9-strada-notte
+OK   pc-10-alto
+     strada fatta, punti: 54
+OK   pc-17-prezzi
+OK   pc-6-satellite
+OK   pc-11-rilievo
+OK   pc-12-rilievo-notte
+OK   pc-13-satellite-notte
+OK   telefono-1-casa
+     esiti: Piazza Maggiore | Bologna | Piazza di Porta Maggiore | Bologna
+OK   telefono-2-cerca
+     esiti: Piazzale Michelangelo | Firenze | Piazzale Michelangelo | Piazzale Michelangiolo, Firenze | Piazzale Michelangiolo | Firenze | L'importuno di Michelangelo | Piazzale degli Uffizi, Firenze | Area Attesa Piazzale Michelangiolo | Piazzale Michelangiolo, Firenze | Piazzale Michelangiolo | Piazzale Miche
+     percorsi: Piazzale Michelangelo | Auto | Moto | A piedi | Evita caselli | Evita autostrade | Panoramiche | Sterrate: evita | Evita traghetti | A1 | Più veloce | A1, pedaggio | 1 h 15 | 115 km | Scegli la partenza sulla mappa | Guarda la foto della strada all’arrivo | Parti | Simula |  | Tempi tipici per quest’ora: il traffico in tempo reale non è disponibile.
+OK   telefono-3-firenze
+     percorsi: Piazzale Michelangelo | Auto | Moto | A piedi | Evita caselli | Evita autostrade | Panoramiche | Sterrate: evita | Evita traghetti | SS65 | Più veloce | SS65 | 2 h 02 | 112 km | SP325 | Alternativa | SP325 | 2 h 17 | 130 km | SS64 | Alternativa | SS64 | 2 h 25 | 139 km | Scegli la partenza sulla mappa | Guarda la foto della strada all’arrivo | Parti | Simula |  | Tempi tipici per quest’ora: il traffico in tempo reale non è disponibile.
+OK   telefono-4-senza-caselli
+     cartello: 1,3 km | Viale Giosuè Carducci
+OK   telefono-5-guida
+     dati: benzinai 21199, farmacie 16884, velox 5101, aree 2223
+     Benzinai: Api-Ip | 2,7 km, Diesel 2,079 | 1,789 | del 24/12 | Q8 | 3,4 km, Diesel 2,079 | 1,789 | del 22/12 | Esso | 2,9 km, Diesel 2,099 | 1,799 | del 24/12 | Api-Ip | 3,5 km, Diesel 2,089 | 1,789 | del 24/12 | Api-Ip | 3,6 km, Diesel 2,079 | 1,789 | del 24/12 | Q8 | 3
+OK   telefono-7-benzinai
+     Farmacie: Farmacia della Stazione Centrale | Aperta fino alle 22:00 | 1,2 km, Viale Pietro Pietramellara 20/2b | Chiama | Carracci | Aperta 24 ore | 1,6 km, Via de' Carracci 2/10b | Chiama | Parafarmacia Esselunga | Aperta fino alle 20:00 | 5,9 km, Piazza degli Etruschi
+OK   telefono-7-farmacie
+     Bar: Caffè Nettuno | 60 m, Via Francesco Rizzoli 1, Bologna | Altroverso | 60 m, Piazza del Nettuno 3, Bologna | La Linea | 90 m, Piazza Re Enzo 1/4, Bologna | Vittorio Emmanuele | 90 m | La Torinese | 100 m, Piazza Re Enzo 1c, Bologna | Bidibo | 150 m, Piazza Magg
+OK   telefono-7-bar
+     Centri commerciali: Muji | 200 m, Via Ugo Bassi | Coin | 250 m | Coin | 250 m, Via Francesco Rizzoli 7e, Bologna | Centro Viale Repubblica | 1,9 km | Minganti | 2,0 km, Bologna | Centro Andrea Costa | 2,4 km | Centro Lame | 2,4 km | Centro commerciale Marco Polo | 2,9 km | Ca' Bi
+OK   telefono-7-centri
+OK   telefono-8-strada
+OK   telefono-9-strada-notte
+OK   telefono-10-alto
+     strada fatta, punti: 57
+OK   telefono-17-prezzi
