@@ -454,7 +454,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
             try {
                 val pronto = if (rete == null) null else kotlinx.coroutines.withTimeoutOrNull(if (casa != null) 2000L else 40_000L) { rete.await().getOrNull() }
                 if (guida == null) return@launch
-                if (pronto != null) { usa(pronto.routes[0], pronto.source, "in rete"); return@launch }
+                if (pronto != null) { usa(pronto.routes[0], pronto.source, "in rete"); if (pronto.warning.startsWith("Attenzione: il percorso passa")) avviso = pronto.warning; return@launch }
                 val corto = casa?.await()?.getOrNull(); if (guida == null) return@launch
                 if (corto != null) { usa(corto, fonte, "di rientro")
                     // il rientro va bene subito; intanto si guarda se conviene un'altra strada

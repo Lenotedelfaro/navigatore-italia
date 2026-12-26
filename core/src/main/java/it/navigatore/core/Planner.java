@@ -108,7 +108,9 @@ public final class Planner {
       if (cosa == null && !nuovi.isEmpty()) cosa = nuovi.get(0).nome();
       if (!buoni.isEmpty()) { r.routes = buoni; if (giro > 0) r.warning = (r.warning.isEmpty() ? "" : r.warning + " ") + "Ho cambiato strada: la più veloce passava per " + cosa + "."; return r; }
       Result s = null;
-      if (giro < 4) { c = c.copy(); for (Vietate.Tratto t : nuovi) c.exclude.add(t.poligono()); try { s = cerca(c, online, avviso, err); } catch (Exception e) { if (String.valueOf(e.getMessage()).contains("annullato")) throw e; } }
+      if (giro < 4) { c = c.copy(); for (Vietate.Tratto t : nuovi) c.exclude.add(t.poligono(giro));
+        // se andando avanti non c'è altra via, si può tornare indietro
+        for (int k = 0; k < 2 && s == null; k++) try { if (k == 1) { if (c.heading < 0) break; c.heading = -1; } s = cerca(c, online, avviso, err); } catch (Exception e) { if (String.valueOf(e.getMessage()).contains("annullato")) throw e; } }
       if (s == null || s.routes.isEmpty()) { r.warning = "Attenzione: il percorso passa per " + cosa + "."; return r; }
       r = s;
     }
@@ -150,7 +152,7 @@ public final class Planner {
       if (!buoni.isEmpty()) { r.routes = buoni; if (giro > 0) r.warning = "Ho cambiato strada: la più veloce passava per " + chiusi.get(0).nome() + "."; return true; }
       for (Vietate.Tratto t : nuovi) { boolean c = false; for (Vietate.Tratto y : chiusi) if (y.lat == t.lat && y.lon == t.lon) c = true; if (!c) chiusi.add(t); }
       if (giro == 3 || chiusi.size() > 10) break;
-      RouteRequest c = q.copy(); for (Vietate.Tratto t : chiusi) c.riquadri.add(t.riquadro());
+      RouteRequest c = q.copy(); for (Vietate.Tratto t : chiusi) c.riquadri.add(t.riquadro(giro));
       try { r.routes = TomTomRouter.route(c, tomtomKey); } catch (Exception e) { break; }
       if (r.routes.isEmpty()) break;
     }

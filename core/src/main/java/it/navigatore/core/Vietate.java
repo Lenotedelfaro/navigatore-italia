@@ -24,11 +24,13 @@ public final class Vietate {
     public String nome() { return tipo == SCALE ? "una scalinata" : tipo == PEDONALE ? "una via pedonale" : tipo == CHIUSA ? "una strada chiusa ai veicoli" : tipo == SEGNALATA ? "una strada segnalata come non percorribile" : "una strada molto stretta"; }
     /** Riquadro da evitare, attorno al centro: {sud, ovest, nord, est}. */
     public double[] riquadro() {
-      double m = Math.max(4, Math.min(12, metri / 4)), a = m / 111320, o = a / Math.cos(Math.toRadians(lat));
-      return new double[]{lat - a, lon - o, lat + a, lon + o};
+      return quadrato(Math.max(4, Math.min(12, metri / 4)));
     }
+    /** Per i tratti segnalati si comincia da un'area piccola, che non copra l'incrocio lì accanto, e si allarga solo se non basta. */
+    public double[] riquadro(int giro) { return nuova ? quadrato(new double[]{5, 8, 12, 16}[Math.min(3, giro)]) : riquadro(); }
+    private double[] quadrato(double m) { double a = m / 111320, o = a / Math.cos(Math.toRadians(lat)); return new double[]{lat - a, lon - o, lat + a, lon + o}; }
     /** Lo stesso riquadro come poligono {lon, lat, ...}. */
-    public double[] poligono() { double[] r = riquadro(); return new double[]{r[1], r[0], r[3], r[0], r[3], r[2], r[1], r[2], r[1], r[0]}; }
+    public double[] poligono(int giro) { double[] r = riquadro(giro); return new double[]{r[1], r[0], r[3], r[0], r[3], r[2], r[1], r[2], r[1], r[0]}; }
   }
 
   private final ByteBuffer b; private final int n;

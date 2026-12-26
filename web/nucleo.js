@@ -103,7 +103,7 @@ export class Vietate {
     const corda = dist(da, a), fatto = Math.abs(w[0] - u[0]); if (fatto < .6 * corda || fatto > lungo * 1.7 + 8 || (m[0] - u[0]) * (w[0] - m[0]) <= 0) return null;
     if (corda > 3) { let c = Math.abs(ang(dir(da, a), m[2])); if (c > 90) c = 180 - c; if (c > (lungo < 25 ? 28 : 50)) return null; }
     if (tipo !== 1 && tipo !== 5 && (m[0] < 150 || r.metri - m[0] < 150)) return null;
-    const h = Math.max(4, Math.min(12, lungo / 4)) / 111320, l = h / Math.cos(p[1] * K); return { p, tipo, nuova, lungo, at: m[0], riquadro: [p[1] - h, p[0] - l, p[1] + h, p[0] + l], nome: { 1: 'una scalinata', 2: 'una via pedonale', 3: 'una strada chiusa ai veicoli', 5: 'una strada segnalata come non percorribile' }[tipo] ?? 'una strada molto stretta' };
+    const h = Math.max(4, Math.min(12, lungo / 4)) / 111320, l = h / Math.cos(p[1] * K); return { p, tipo, nuova, lungo, at: m[0], riquadro: [p[1] - h, p[0] - l, p[1] + h, p[0] + l], area: (giro) => { if (!nuova) return [p[1] - h, p[0] - l, p[1] + h, p[0] + l]; const a = [5, 8, 12, 16][Math.min(3, giro)] / 111320, b = a / Math.cos(p[1] * K); return [p[1] - a, p[0] - b, p[1] + a, p[0] + b]; }, nome: { 1: 'una scalinata', 2: 'una via pedonale', 3: 'una strada chiusa ai veicoli', 5: 'una strada segnalata come non percorribile' }[tipo] ?? 'una strada molto stretta' };
   }
 }
 /** Più elenchi di strade chiuse insieme: quello di OpenStreetMap, quello degli iscritti e il mio. */
@@ -120,12 +120,14 @@ async function senzaTraffico(q, vietate, locale) {
     if (!rete) throw new Error('Senza internet serve la mappa della regione: scaricala da Mappe offline.');
     try { return ['online', await valhalla(qui ? { attesa: 9000, ...c } : c)]; } catch (e) { if (qui) return ['offline', await locale.calcola(c)]; throw e; }
   };
+  let prima = null;
   for (let giro = 0; ; giro++) {
-    let [fonte, rs] = await grezzi(c); for (const r of rs) adattaOrario(r, q.modo); if (q.modo === 'piedi' || !vietate) return { rs, fonte, nota: '' };
+    let g; try { g = await grezzi(c); } catch (e) { if (!prima) throw e; if (c.direzione >= 0) try { g = await grezzi({ ...c, direzione: -1 }); } catch { /* nemmeno tornando indietro */ } if (!g) return { rs: prima.rs, fonte: prima.fonte, nota: `Attenzione: il percorso passa per ${cosa}.` }; }
+    const [fonte, rs] = g; prima = { fonte, rs }; for (const r of rs) adattaOrario(r, q.modo); if (q.modo === 'piedi' || !vietate) return { rs, fonte, nota: '' };
     const buoni = [], nuovi = []; for (const r of rs) { const t = vietate.lungo(r, q.modo).filter((x) => x.nuova); if (t.length) nuovi.push(...t); else buoni.push(r); }
     cosa ||= nuovi[0]?.nome ?? ''; if (buoni.length) return { rs: buoni, fonte, nota: giro ? `Ho cambiato strada: la più veloce passava per ${cosa}.` : '' };
     if (giro === 4) return { rs, fonte, nota: `Attenzione: il percorso passa per ${cosa}.` };
-    c = { ...c, escludi: [...(c.escludi ?? []), ...nuovi.map(({ riquadro: [s, w, n, e] }) => [[w, s], [e, s], [e, n], [w, n], [w, s]])] };
+    c = { ...c, escludi: [...(c.escludi ?? []), ...nuovi.map((t) => { const [s, w, n, e] = t.area(giro); return [[w, s], [e, s], [e, n], [w, n], [w, s]]; })] };
   }
 }
 /** Percorsi con il traffico solo su strade che auto e moto possono fare; se passano da un tratto chiuso si richiedono evitandolo. */
@@ -135,7 +137,7 @@ async function percorribili(q, chiave, vietate) {
     const buoni = [], nuovi = []; for (const r of rs) { const t = vietate.lungo(r, q.modo); if (t.length) nuovi.push(...t); else buoni.push(r); }
     if (buoni.length) return { rs: buoni, nota: giro ? `Ho cambiato strada: la più veloce passava per ${chiusi[0].nome}.` : '' };
     for (const t of nuovi) if (!chiusi.some((c) => c.p[0] === t.p[0] && c.p[1] === t.p[1])) chiusi.push(t);
-    if (giro === 3 || chiusi.length > 10) break; try { rs = await tomtom(q, chiave, chiusi.map((t) => t.riquadro)); } catch (e) { console.warn(e); break; } if (!rs.length) break;
+    if (giro === 3 || chiusi.length > 10) break; try { rs = await tomtom(q, chiave, chiusi.map((t) => t.area(giro))); } catch (e) { console.warn(e); break; } if (!rs.length) break;
   }
   return { rs: primi, chiusa: chiusi[0].nome };
 }
