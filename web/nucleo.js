@@ -188,6 +188,23 @@ export class Guida {
     if (this.fase < 1) { this.fase = 1; if (s.tra > lungo * 2.5) return `Prosegui per ${voceMetri(s.tra)}.`; }
   }
 }
+/** Punto del percorso più vicino, fra due distanze: [metri, distanza, direzione]. */
+const tratto = (r, da, a, p) => { let d = 1e9, at = 0, g = 0; for (let i = 1; i < r.pts.length; i++) { if (r.cum[i] < da) continue; if (r.cum[i - 1] > a) break; const [t, x] = proj(p, r.pts[i - 1], r.pts[i]); if (x < d - .01) { d = x; at = r.cum[i - 1] + (r.cum[i] - r.cum[i - 1]) * t; g = dir(r.pts[i - 1], r.pts[i]); } } return [at, d, g]; };
+/** Quanto passa vicino a un punto nei primi metri. */
+export const passaDa = (r, p, entro = 700) => tratto(r, 0, entro, p)[1];
+/** Rientri preparati prima dell'errore: a ogni segnale decide se si è entrati in una strada sbagliata già prevista. Stesse regole dell'app (Anticipo.java). */
+export class Anticipo {
+  constructor(r) { Object.assign(this, { r, pronti: [], dubbio: null, conferme: 0 }); }
+  sbagliata(p, rotta, v, acc, metri, preciso) {
+    const no = () => { this.dubbio = null; this.conferme = 0; return null; }; if (!this.pronti.length || !(rotta >= 0) || acc > 30 || v < .8) return no();
+    const mio = tratto(this.r, metri - 60, metri + 120 + v * 3, p), giro = Math.abs(ang(rotta, mio[2])), limite = Math.max(8, Math.min(14, acc * .9)); let b = null, suo = null;
+    for (const x of this.pronti) { if (x.at > metri + 70 + v * 2 || x.at < metri - 120) continue; const d = this.verso(x.r, 260, p, rotta); if (!d || d[0] < 6 || d[1] > limite) continue; if (!suo || d[1] < suo[1]) { suo = d; b = x; } }
+    // la strada giusta spiega la posizione altrettanto bene: nessun errore
+    const certo = b && mio[1] > 10 && mio[1] > suo[1] + 5 && giro > 32, probabile = b && mio[1] > suo[1] + 8; if (!certo && !probabile) return no();
+    this.conferme = b === this.dubbio ? this.conferme + 1 : 1; this.dubbio = b; return this.conferme >= (certo ? preciso ? 1 : 2 : 3) ? b.r : null;
+  }
+  verso(r, a, p, rotta) { let m = null; for (let i = 1; i < r.pts.length && r.cum[i - 1] <= a; i++) { const g = dir(r.pts[i - 1], r.pts[i]); if (r.cum[i] - r.cum[i - 1] < .5 || Math.abs(ang(rotta, g)) > 32) continue; const [t, d] = proj(p, r.pts[i - 1], r.pts[i]); if (!m || d < m[1]) m = [r.cum[i - 1] + (r.cum[i] - r.cum[i - 1]) * t, d]; } return m; }
+}
 const unici = (l) => l.filter((a, i) => a.nome && !l.slice(0, i).some((b) => b.nome === a.nome && (b.dove === a.dove || !a.dove) && dist(a.p, b.p) < 400));
 export async function cerca(t, vicino, segnale) {
   const u = new URLSearchParams({ q: t, limit: '8', bbox: '6.6,35.4,18.6,47.1' }); if (vicino) { u.set('lat', vicino[1]); u.set('lon', vicino[0]); }

@@ -10,7 +10,7 @@ import java.util.concurrent.Future;
 import btools.router.PercorsoOffline;
 
 /** Calcolo sul telefono: ogni alternativa gira su un core diverso del processore. */
-public final class OfflineRouter {
+public final class OfflineRouter implements Anticipo.Motore {
   private final File segments, profiles;
   private final int memoryMb;
   private final List<PercorsoOffline> running = new ArrayList<>();
@@ -31,19 +31,17 @@ public final class OfflineRouter {
     synchronized (running) { for (PercorsoOffline p : running) p.annulla(); }
   }
 
+  @Override public Route uno(RouteRequest q) throws Exception { return route(q).get(0); }
+  @Override public Anticipo.Tratto tratto(RouteRequest q) throws Exception {
+    PercorsoOffline p = new PercorsoOffline(segments, profiles, q, 0, Math.min(48, memoryMb)); synchronized (running) { running.add(p); }
+    try { Anticipo.Tratto t = new Anticipo.Tratto(); t.route = p.calcola(); t.bivi = p.bivi(t.route); return t; } catch (RuntimeException e) { throw new Exception(message(e), e); } finally { synchronized (running) { running.remove(p); } }
+  }
+
   public List<Route> route(RouteRequest q) throws Exception {
     if (q.mode == RouteRequest.Mode.PIEDI || q.suStrada) return calcola(q);
-    // partenza o arrivo in un centro storico chiuso, in un cortile, sul molo di un porto: si usa la strada aperta più vicina
-    RouteRequest c = q.copy(); boolean noto = false; double[] p = null, a = null;
-    try {
-      p = PercorsoOffline.collegato(segments, profiles, q, q.fromLat, q.fromLon, false, Math.min(96, memoryMb));
-      a = PercorsoOffline.collegato(segments, profiles, q, q.toLat, q.toLon, true, Math.min(96, memoryMb));
-      noto = p != null && a != null;
-    } catch (RuntimeException e) { if (String.valueOf(e.getMessage()).contains("position not mapped")) throw new Exception(message(e), e); /* altrimenti si prova con i punti così come sono */ }
-    if (p != null && Geo.dist(p[0], p[1], q.fromLat, q.fromLon) > 25) { c.fromLat = p[0]; c.fromLon = p[1]; if (Geo.dist(p[0], p[1], q.fromLat, q.fromLon) > 60) c.heading = -1; }
-    if (a != null && Geo.dist(a[0], a[1], q.toLat, q.toLon) > 25) { c.toLat = a[0]; c.toLon = a[1]; }
-    try { return calcola(noto ? c : q); }
-    catch (Exception e) { if (!noto || String.valueOf(e.getMessage()).contains("annullato")) throw e; return calcola(q); }
+    RouteRequest c; try { c = PercorsoOffline.aperta(segments, profiles, q, Math.min(96, memoryMb)); } catch (RuntimeException e) { throw new Exception(message(e), e); }
+    try { return calcola(c); }
+    catch (Exception e) { if (c == q || String.valueOf(e.getMessage()).contains("annullato")) throw e; return calcola(q); }
   }
 
   private List<Route> calcola(RouteRequest q) throws Exception {

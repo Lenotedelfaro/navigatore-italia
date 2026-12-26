@@ -4,7 +4,7 @@ import * as gente from './amici.js';
 import * as diario from './diario.js';
 import { decode } from './nucleo.js';
 import * as strada from './strada.js';
-import { Vietate, divieti } from './nucleo.js';
+import { Vietate, divieti, Anticipo, passaDa } from './nucleo.js';
 import * as regioni from './offline.js';
 import * as sensori from './sensori.js';
 import * as storico from './storico.js';
@@ -557,20 +557,54 @@ async function parti(finta) {
   if (!finta && S.sensori) sensori.accendi().then((si) => { if (guida) guida.preciso = si; }).catch(() => {}); if (!finta) regioni.scalda();
   const r = percorsi[scelto]; guida = new Guida(r, S.opz.modo); azzeraFatta(); aPiedi = null; mezzi(); S.segui = true; prima = null; zg = S.vista === 'strada' ? 19.5 : 17; $('#itinerari').hidden = true; $('#guida').hidden = false; document.body.classList.add('in-guida'); disegna();
   try { blocco = await navigator.wakeLock?.request('screen'); } catch { /* non supportato */ }
-  strada.sveglia(); $('#b-segnala').hidden = finta || S.opz.modo === 'piedi'; $('#volte').hidden = !finta; $('#b-mezzo').hidden = finta; S.extra = 0; if (!finta) diario.viaggio();
+  if (!finta) preparaRientri(); strada.sveglia(); $('#b-segnala').hidden = finta || S.opz.modo === 'piedi'; $('#volte').hidden = !finta; $('#b-mezzo').hidden = finta; S.extra = 0; if (!finta) diario.viaggio();
   if (finta) { let at = 0; demo = setInterval(() => { const lim = S.opz.modo === 'piedi' ? 1.4 : Math.min(33, (r.limit[guida.seg] || 50) / 3.6); at = Math.min(r.metri, at + lim * S.volte); const q = puntoA(r, at); S.vel = lim; segui(q.p, q.dir, lim, 5); }, 1000); } else { gps(); if (S.qui) segui(S.qui, S.rotta, S.vel, 10); }
 }
 function fine() { C.r = null; C.velox = []; C.mobili = []; C.segnali = []; $('#allerta').hidden = $('#area').hidden = $('#domanda').hidden = true; setTimeout(disegnaControlli); mezzo.nascosto = false; smettiDiMostrare(); diario.salva(); inviaKm(); S.partenza = null; S.volte = 1; document.body.classList.remove('con-percorso'); $('#volte').hidden = true; volte(); clearInterval(demo); demo = null; guida = null; azzeraFatta(); meta = null; percorsi = []; blocco?.release?.(); blocco = null; $('#guida').hidden = true; $('#q').value = ''; document.body.classList.remove('in-guida'); disegna(); mappa.easeTo({ pitch: inclina(), zoom: vicino(), padding: { top: 0, bottom: 0, left: 0, right: 0 } }); window.speechSynthesis?.cancel(); }
-async function rifai(p, rotta) { // nuovo percorso a viaggio iniziato: strada sbagliata oppure mezzo cambiato
-  ricalcolo = true; avviso('Ricalcolo il percorso…');
-  try { const n = await calcola({ ...S.opz, da: p, a: meta.p, direzione: S.vel > 2 ? rotta : -1, alternative: 0, attesa: 7000 }, chiaveT(), await chiuse(), regioni.attiva() ? regioni : null); if (guida) { percorsi = n.rs; scelto = 0; fonte = n.fonte; if (/^Attenzione: il percorso passa/.test(n.nota)) avviso(n.nota); guida = new Guida(percorsi[0], S.opz.modo); guida.via = true; guida.preciso = S.sensori && sensori.attivi(); disegna(); if (condiviso) condiviso = -1; } } catch (e) { if (e.message !== 'annullato') avviso(regioni.attiva() ? 'Non riesco a ricalcolare da qui: riprovo fra poco.' : 'Non riesco a ricalcolare: serve internet, oppure la regione salvata.'); }
-  setTimeout(() => { ricalcolo = false; }, 4000);
+// --- rientri preparati in anticipo: a ogni incrocio il dispositivo sa già che cosa fare se si sbaglia ---
+let anticipo = null, sospetto = null, giroPrepara = 0, turno = 0, quieto = 0, rientrando = false; const mai = new Promise(() => {}), pausa = (ms, x = null) => new Promise((r) => setTimeout(r, ms, x));
+const buono = async (r) => { if (S.opz.modo === 'piedi') return true; const v = await chiuse(); return !v?.lungo(r, S.opz.modo).some((x) => x.nuova); };
+async function preparaRientri() {
+  const io = ++giroPrepara; anticipo = sospetto = null; await pausa(1200);
+  while (guida && io === giroPrepara) {
+    let altro = false; const r = guida.r, p = S.qui;
+    if (!demo && !ricalcolo && guida.su && p && meta && regioni.attiva()) try {
+      if (anticipo?.r !== r) anticipo = new Anticipo(r); const mio = anticipo, x = await regioni.anticipa(r, { ...S.opz, a: meta.p }, p, guida.at, S.vel);
+      if (x) { altro = x.altro; for (const b of x.pronti) if (await buono(b.r)) mio.pronti = [...mio.pronti.filter((v) => v.id !== b.id && v.at > (guida?.at ?? 0) - 200), b]; }
+    } catch (e) { if (e.message !== 'annullato') console.warn(e); }
+    await pausa(altro ? 30 : 700);
+  }
+}
+function cambia(r, f) { percorsi = [r]; scelto = 0; if (f) fonte = f; guida = new Guida(r, S.opz.modo); guida.via = true; guida.preciso = S.sensori && sensori.attivi(); sospetto = null; quieto = Date.now() + 3000; disegna(); if (condiviso) condiviso = -1; }
+const altrove = async (p, rotta, locale) => calcola({ ...S.opz, da: p, a: meta.p, direzione: S.vel > 2 ? rotta : -1, alternative: 0, attesa: 7000 }, chiaveT(), await chiuse(), locale);
+/** Il rientro va bene subito; intanto, se fa perdere tempo, si guarda se conviene un'altra strada. */
+function confronta(r, restava, n, io) { n?.then((x) => { const b = x.rs[0]; if (io === turno && guida?.r === r && b.secondi + Math.max(45, restava * .04) < r.secondi && S.qui && passaDa(b, S.qui, 1500) < 25) cambia(b, x.fonte); }, () => {}); }
+/** Si è entrati in una strada sbagliata già prevista: la via per riprendere il percorso c'è già. */
+function riprendi(r, p, rotta, restava) { const io = ++turno, tutte = regioni.attiva() ? regioni : null; ricalcolo = false; r.pedaggio ||= guida.r.pedaggio; cambia(r); if (r.secondi > restava + 60) confronta(r, restava, altrove(p, rotta, navigator.onLine === false ? tutte : null), io); }
+/** Nuovo percorso a viaggio iniziato. Se si è solo sbagliata strada ({@code restava} secondi) il dispositivo cerca come riprendere quello di prima, mentre la rete lo rifà con il traffico. */
+async function rifai(p, rotta, restava = null) {
+  const io = ++turno, vivo = () => guida && meta && io === turno, vecchio = guida.r, at = guida.at, tutte = regioni.attiva() ? regioni : null, rete = navigator.onLine !== false, qui = restava !== null && !!tutte?.copre(p), presto = qui ? sospetto : null;
+  ricalcolo = true; rientrando = qui; sospetto = null; const dillo = setTimeout(() => { if (vivo()) avviso('Ricalcolo il percorso…'); }, qui ? 900 : 0);
+  try {
+    const c = qui ? (async () => { let r = await presto; if (!r || passaDa(r, p) > 20) r = await regioni.rientro(vecchio, { ...S.opz, a: meta.p }, p, S.vel > 2 ? rotta : -1, at); return await buono(r) ? r : null; })().catch(() => null) : null; let nr = null, ne = null;
+    const n = !c || rete ? altrove(p, rotta, c ? null : tutte) : null; n?.then((x) => { nr = x; }, (e) => { ne = e; });
+    // vale il primo che arriva: il rientro se riporta quasi subito sul percorso di prima, altrimenti il calcolo nuovo con il traffico
+    const subito = c && await Promise.race([c.then((x) => x && x.secondi < restava + 60 ? x : mai), n ? n.then(() => null, () => mai) : mai, Promise.all([c, n?.catch(() => null)]).then(() => null), pausa(3500)]);
+    if (!vivo()) return; const r = subito || (nr ? null : await c); if (!vivo()) return;
+    if (r) { r.pedaggio ||= vecchio.pedaggio; cambia(r); if (!subito) confronta(r, restava, n && !ne ? n : r.secondi > restava + 90 ? altrove(p, rotta, tutte) : null, io); }
+    else { const x = nr ?? await (n && !ne ? n : altrove(p, rotta, tutte)); if (!vivo()) return; if (/^Attenzione: il percorso passa/.test(x.nota)) avviso(x.nota); cambia(x.rs[0], x.fonte); }
+  } catch (e) { if (vivo() && e.message !== 'annullato') avviso(tutte ? 'Non riesco a ricalcolare da qui: riprovo fra poco.' : 'Non riesco a ricalcolare: serve internet, oppure la regione salvata.'); quieto = Date.now() + 4000; }
+  finally { clearTimeout(dillo); if (io === turno) ricalcolo = rientrando = false; }
 }
 async function segui(p, rotta, v, acc) {
-  const s = guida.passo(p, rotta, v, acc); fattaFin(percorsi[scelto], s, p); muovi(s.p, s.dir);
+  const s = guida.passo(p, rotta, v, acc);
+  if (!demo && anticipo?.r === guida.r && (!ricalcolo || rientrando)) { const x = anticipo.sbagliata(p, rotta, v, acc, guida.at, guida.preciso); if (x) { riprendi(x, p, rotta, s.secondi); return segui(p, rotta, v, acc); } }
+  fattaFin(percorsi[scelto], s, p); muovi(s.p, s.dir);
   if (s.di) parla(s.di); mostraViaggio(s, s.p); if (s.resta > 0) controlli(guida.at, v, [...percorsi[scelto].man].reverse().find((m) => m.at <= guida.at)?.ref);
   if (s.arrivato) { const m = meta, ultimo = percorsi[scelto].pts.at(-1); if (!demo) storico.arrivato(m); avviso('Sei arrivato a destinazione'); const resta = !demo && S.opz.modo !== 'piedi' && dist(ultimo, m.p) > 70; fine(); if (resta) { aPiedi = m; mezzi(); } return; }
-  if (s.fuori && !ricalcolo && meta) { rifai(p, rotta); return; }
+  if (s.fuori && !ricalcolo && meta && Date.now() > quieto) { rifai(p, rotta, s.secondi); return; }
+  // al primo dubbio si comincia già a cercare come rientrare
+  if (s.su) { if (!ricalcolo) sospetto = null; } else if (!demo && !ricalcolo && !sospetto && meta && v > 3 && rotta >= 0 && regioni.attiva() && regioni.copre(p)) sospetto = regioni.rientro(guida.r, { ...S.opz, a: meta.p }, p, rotta, guida.at).catch(() => null);
   const m = s.man, c = $('#cartello'); c.className = s.sterrato ? 's' : /^(A|RA)\s?\d/.test(m.ref ?? '') ? 'a' : '';
   c.innerHTML = `<div><svg viewBox="0 0 52 52" aria-hidden="true"><path d="${FRECCE[m.tipo] ?? FRECCE.dritto}"/></svg><p style="margin:0"><b></b><span></span></p></div>`; c.querySelector('b').textContent = metri(s.tra); c.querySelector('span').textContent = nomeVia(m) || (m.exit ? `Rotatoria, uscita ${m.exit}` : frase(m));
   $('#poi').textContent = s.poi && s.poi.at - m.at < 400 && s.tra < 600 ? 'poi ' + (nomeVia(s.poi) || frase(s.poi).toLowerCase()) : '';
@@ -627,4 +661,4 @@ $('#b-altro').onclick = () => {
 };
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || window.PROVA_SW)) navigator.serviceWorker.register(window.BASE?.includes('interno.invalid') || window.PROVA_SW ? 'partiora-sw.js' : 'sw.js').catch(() => {});
 if (window.top === window && !window.PROVA) gps(); // un navigatore serve subito sapere dove sei
-window.NAV = { regioni, storico, sensori, paginaMappe, paginaStorico, guardaViaggio, quiNonSiPassa, get guida() { return guida; }, get percorsi() { return percorsi; }, get fonte() { return fonte; }, parsimonia, notificheUI, accendiPush, strada, C, intorno, diario, paginaStat, paginaSimula, annota, gente, disegnaAmici, S, luoghi, salva, notteOra, stileOra, occhio, posizione, vaiA, parti, fine, calcolati: (rs) => { percorsi = rs; fonte = 'online'; scelto = 0; disegna(); inquadra(); foglio(); }, cambiaStile };
+window.NAV = { rientri: () => ({ pronti: anticipo?.pronti.map((b) => Math.round(b.at)), ricalcolo, dubbio: !!sospetto, fuori: guida?.fuori, at: Math.round(guida?.at) }), regioni, storico, sensori, paginaMappe, paginaStorico, guardaViaggio, quiNonSiPassa, get guida() { return guida; }, get percorsi() { return percorsi; }, get fonte() { return fonte; }, parsimonia, notificheUI, accendiPush, strada, C, intorno, diario, paginaStat, paginaSimula, annota, gente, disegnaAmici, S, luoghi, salva, notteOra, stileOra, occhio, posizione, vaiA, parti, fine, calcolati: (rs) => { percorsi = rs; fonte = 'online'; scelto = 0; disegna(); inquadra(); foglio(); }, cambiaStile };

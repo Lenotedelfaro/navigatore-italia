@@ -12,8 +12,9 @@ public final class Rientro {
   private static final double[] AVANTI = {250, 700, 1600, 3500, 8000, 16000};
 
   /** @param metri a che punto del vecchio percorso si era arrivati */
-  public static Route cerca(Planner piano, Route vecchio, double metri, RouteRequest q) throws Exception {
-    OfflineRouter motore = piano.offline; StreetNames nomi = piano.names;
+  public static Route cerca(Planner piano, Route vecchio, double metri, RouteRequest q) throws Exception { return cerca(piano.offline, piano.names, x -> piano.passabile(x, q.mode), vecchio, metri, q, false); }
+  /** @param svelto si accetta anche un rientro che comincia girandosi, senza cercare di meglio */
+  public static Route cerca(Anticipo.Motore motore, StreetNames nomi, java.util.function.Predicate<Route> ammesso, Route vecchio, double metri, RouteRequest q, boolean svelto) throws Exception {
     Route meglio = null; Exception errore = null; int peggio = 0;
     for (double d : AVANTI) {
       double at = metri + d; boolean fine = at > vecchio.meters - 120;
@@ -26,11 +27,11 @@ public final class Rientro {
       if (x != null) { c.toLat = x[0]; c.toLon = x[1]; }
       try {
         Route p;
-        if (x == null) p = motore.route(c).get(0);
-        else try { c.suStrada = true; p = motore.route(c).get(0); } catch (Exception e) { if (String.valueOf(e.getMessage()).contains("annullato")) throw e; c.suStrada = false; p = motore.route(c).get(0); }
+        if (x == null) p = avanti(motore, c, svelto);
+        else try { c.suStrada = true; p = avanti(motore, c, svelto); } catch (Exception e) { if (String.valueOf(e.getMessage()).contains("annullato")) throw e; c.suStrada = false; p = avanti(motore, c, svelto); }
         if (!p.adattato) Orario.adatta(p, q.mode, java.util.Calendar.getInstance());
         Route t = fine ? p : unisci(p, vecchio, at, nomi);
-        if (t == null || !piano.passabile(t, q.mode)) continue; // ci si arriverebbe contromano, o da una strada chiusa
+        if (t == null || !ammesso.test(t)) continue; // ci si arriverebbe contromano, o da una strada chiusa
         if (fine && nomi != null) nomi.apply(p);
         if (meglio == null || t.seconds < meglio.seconds - 5) { meglio = t; peggio = 0; } else if (++peggio == 2) break;
         if (fine) break;
@@ -38,6 +39,20 @@ public final class Rientro {
     }
     if (meglio == null) throw errore != null ? errore : new Exception("Rientro non trovato");
     return meglio;
+  }
+
+  /** Secondi in più che si accettano pur di non far girare l'auto in mezzo alla strada. */
+  static final double INVERSIONE = 100;
+  /** Il percorso migliore; se comincia con un'inversione si guarda se proseguendo ci si mette quasi lo stesso tempo. */
+  static Route avanti(Anticipo.Motore motore, RouteRequest q, boolean svelto) throws Exception {
+    Route p = motore.uno(q); if (svelto || q.mode == RouteRequest.Mode.PIEDI || q.heading < 0 || p.maneuvers.isEmpty() || p.maneuvers.get(0).type != Maneuver.Type.INVERSIONE) return p;
+    // si chiude la strada pochi metri alle spalle
+    double g = Math.toRadians(q.heading), kx = 111320 * Math.cos(Math.toRadians(q.fromLat)), ky = 111320; RouteRequest c = q.copy(); double[] box = new double[8]; double[][] v = {{-7, -8}, {-7, 8}, {-12, 8}, {-12, -8}};
+    for (int i = 0; i < 4; i++) { double lungo = v[i][0], lato = v[i][1]; box[2 * i] = q.fromLon + (lungo * Math.sin(g) + lato * Math.cos(g)) / kx; box[2 * i + 1] = q.fromLat + (lungo * Math.cos(g) - lato * Math.sin(g)) / ky; }
+    c.exclude.add(box);
+    try { Route a = motore.uno(c); if (!a.maneuvers.isEmpty() && a.maneuvers.get(0).type != Maneuver.Type.INVERSIONE && a.seconds < p.seconds + INVERSIONE) return a; }
+    catch (Exception e) { if (String.valueOf(e.getMessage()).contains("annullato")) throw e; /* davanti la strada è chiusa: ci si deve girare */ }
+    return p;
   }
 
   /** Sposta il punto di rientro a metà fra due manovre, dove la direzione è certa. */

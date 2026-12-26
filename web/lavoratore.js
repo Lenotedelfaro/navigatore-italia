@@ -69,6 +69,10 @@ function calcola({ da, a, direzione = -1, modo, scelte, sterrate, alternative = 
   for (let k = 1; k <= alternative && vicino(p, q) < 120000; k++) { const t = uno(k); if (t.errore) continue; const g = giro(t); if (rs.some((o) => { const h = giro(o); let n = 0; for (const x of g) if (h.has(x)) n++; return n / g.size > .85; }) || t.sec > r.sec * 1.6 + 240) continue; rs.push(t); }
   return rs;
 }
+// --- durante la guida: come riprendere il percorso, anche prima di sbagliare ---
+function segui({ punti, tempi, limiti, flag, manovre, sec, a, modo, scelte, sterrate }) { const e = M.segui(punti, tempi, limiti, flag, manovre, sec, a[1], a[0], modo, scelte, sterrate); if (e) throw new Error(e); }
+function anticipa({ at, v, p, ms }) { const t0 = performance.now(); let altro = true; while (altro && performance.now() - t0 < ms) altro = M.lavora(at, v, p[1], p[0]); return { altro, pronti: JSON.parse(M.pronti()) }; }
+function rientro({ p, rotta, at }) { const r = JSON.parse(M.rientro(p[1], p[0], rotta, at)); if (r.errore) throw new Error(messaggio(r.errore)); return r; }
 const messaggio = (m) => /not found/.test(m) ? 'Per questa zona mancano le strade: scarica la regione da Mappe offline.' : /not mapped/.test(m) ? 'Il punto scelto è lontano da una strada percorribile.' : /target island|no track/.test(m) ? 'Con queste opzioni non esiste un percorso. Prova a togliere qualche divieto.' : 'Calcolo non riuscito: ' + m;
 
 // --- ricerca di luoghi e vie ---
@@ -84,6 +88,6 @@ async function cerca({ q, vicino, file }) {
   return o.sort((a, b) => b[0] - a[0]).slice(0, 10).map((x) => x[1]);
 }
 
-const AZIONI = { scarica, elenco, togli, prepara, calcola, cerca, ferma: () => { fermo = true; }, libera: () => { for (const n of [...aperti.keys()]) chiudi(n); quadri.clear(); mappe.clear(); strade.clear(); }, via: ([lat, lon, dir]) => M?.via(lat, lon, dir) ?? '' };
+const AZIONI = { scarica, elenco, togli, prepara, calcola, segui, anticipa, rientro, cerca, ferma: () => { fermo = true; }, libera: () => { for (const n of [...aperti.keys()]) chiudi(n); quadri.clear(); mappe.clear(); strade.clear(); }, via: ([lat, lon, dir]) => M?.via(lat, lon, dir) ?? '' };
 let fila = Promise.resolve();
 self.onmessage = ({ data: { n, az, x } }) => { const fai = async () => { try { postMessage({ n, esito: await AZIONI[az](x, (p) => postMessage({ n, passo: p })) }); } catch (e) { postMessage({ n, errore: e.message || String(e) }); } }; if (az === 'ferma') fai(); else fila = fila.then(fai); };

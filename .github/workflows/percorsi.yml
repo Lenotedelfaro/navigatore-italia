@@ -19,4 +19,5 @@ jobs:
           $J ProvaFusione
           $J ProvaPercorsi dati
           $J ProvaRicalcolo dati $B 60
+          $J ProvaAnticipo dati $B 30 4
           curl -fsSL --retry 5 -o vietate.bin https://raw.githubusercontent.com/$GITHUB_REPOSITORY/dati/vietate.bin && $J ProvaVietate dati $B vietate.bin 150 || echo '::warning::Elenco delle strade chiuse non ancora pubblicato'

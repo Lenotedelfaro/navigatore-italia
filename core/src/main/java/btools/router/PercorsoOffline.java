@@ -71,6 +71,20 @@ public final class PercorsoOffline {
   }
 
   /**
+   * La stessa richiesta con partenza e arrivo sulla strada aperta più vicina, se cadono in un centro storico chiuso, in un cortile o sul molo di un porto.
+   * La stessa richiesta, non una copia, se non si è trovato di meglio.
+   */
+  public static RouteRequest aperta(File segmenti, File profili, RouteRequest q, int memoriaMb) {
+    RouteRequest c = q.copy(); double[] p, a;
+    try { p = collegato(segmenti, profili, q, q.fromLat, q.fromLon, false, memoriaMb); a = collegato(segmenti, profili, q, q.toLat, q.toLon, true, memoriaMb); }
+    catch (RuntimeException e) { if (String.valueOf(e.getMessage()).contains("position not mapped")) throw e; return q; /* si prova con i punti così come sono */ }
+    if (p == null || a == null) return q;
+    double d = it.navigatore.core.Geo.dist(p[0], p[1], q.fromLat, q.fromLon); if (d > 25) { c.fromLat = p[0]; c.fromLon = p[1]; if (d > 60) c.heading = -1; }
+    if (it.navigatore.core.Geo.dist(a[0], a[1], q.toLat, q.toLon) > 25) { c.toLat = a[0]; c.toLon = a[1]; }
+    return c;
+  }
+
+  /**
    * Il punto più vicino da cui si può davvero partire, o a cui si può davvero arrivare: {lat, lon}.
    * Molti punti cadono in piazze, cortili o vie chiuse da cui non si esce: cercare da lì può durare minuti e girare mezza Italia.
    * Null se attorno è tutto chiuso, per esempio su un'isoletta.
@@ -106,9 +120,30 @@ public final class PercorsoOffline {
 
   public void annulla() { engine.terminate(); }
 
+  /**
+   * Le strade che lasciano il percorso appena calcolato, incrocio per incrocio: ci si può finire per sbaglio.
+   * Ognuna è fatta dai metri a cui si trova l'incrocio e dai punti {lat, lon} fino all'incrocio dopo.
+   */
+  public List<it.navigatore.core.Anticipo.Bivio> bivi(Route r) {
+    List<it.navigatore.core.Anticipo.Bivio> out = new ArrayList<>(); OsmTrack t = engine.getFoundTrack(); if (t == null) return out;
+    for (int i = 1; i < t.nodes.size() - 1 && i < r.size(); i++) {
+      OsmPathElement n = t.nodes.get(i);
+      for (OsmTrack.OsmPathElementHolder h = t.getFromDetourMap(n.getIdFromPos()); h != null; h = h.nextHolder) {
+        List<double[]> p = new ArrayList<>(); MessageData m = null; int giri = 0;
+        for (OsmPathElement e = h.node; e != null && giri++ < 5000; e = e.origin) {
+          p.add(0, new double[]{e.getILat() / 1e6 - 90, e.getILon() / 1e6 - 180}); if (e.getILat() == n.getILat() && e.getILon() == n.getILon()) break; m = e.message;
+        }
+        // contromano o vietata: chi sbaglia non ci finisce
+        if (p.size() < 2 || m == null || m.isBadOneway() || m.costfactor >= 9999) continue;
+        out.add(new it.navigatore.core.Anticipo.Bivio(r.cum[i], p));
+      }
+    }
+    return out;
+  }
+
   /** Calcola il percorso; lancia un'eccezione con il motivo se non ci riesce. */
   public Route calcola() {
-    engine.doRun(0);
+    engine.doRun(q.massimo);
     if (engine.getErrorMessage() != null) throw new IllegalStateException(engine.getErrorMessage());
     OsmTrack t = engine.getFoundTrack();
     if (t == null || t.nodes.size() < 2) throw new IllegalStateException("percorso non trovato");

@@ -79,8 +79,19 @@ export async function calcola(q) {
   if (conti) { motore?.ferma(); motore = pronto = null; conti = 0; } // vale solo l'ultima richiesta
   await prepara(); const m = motore; conti++;
   try {
-    const l = await m.chiedi('calcola', { da: q.da, a: q.a, direzione: q.direzione ?? -1, modo: q.modo, sterrate: q.sterrate, alternative: q.alternative ?? 1, scelte: (q.modo === 'piedi' ? '' : (q.caselli ? 'c' : '') + (q.autostrade ? 'a' : '') + (q.panoramiche ? 'p' : '')) + (q.traghetti ? 't' : ''), evita: (q.escludi ?? []).map((r) => r.flat().map((v) => v.toFixed(6)).join()).join(';') }, (p) => q.primo?.(daMotore(p.primo)));
+    const l = await m.chiedi('calcola', { da: q.da, a: q.a, direzione: q.direzione ?? -1, modo: q.modo, sterrate: q.sterrate, alternative: q.alternative ?? 1, scelte: scelte(q), evita: (q.escludi ?? []).map((r) => r.flat().map((v) => v.toFixed(6)).join()).join(';') }, (p) => q.primo?.(daMotore(p.primo)));
     return l.map(daMotore);
   } finally { if (m === motore) conti = 0; }
 }
+const scelte = (q) => (q.modo === 'piedi' ? '' : (q.caselli ? 'c' : '') + (q.autostrade ? 'a' : '') + (q.panoramiche ? 'p' : '')) + (q.traghetti ? 't' : '');
+let seguito = null; // il percorso che il motore conosce già
+async function conosce(r, q) {
+  await prepara(); const m = motore; if (seguito?.m === m && seguito.r === r) return m;
+  await m.chiedi('segui', { punti: Float64Array.from(r.pts.flatMap((p) => [p[1], p[0]])), tempi: Float64Array.from(r.time), limiti: Int32Array.from(r.limit), flag: Int32Array.from(r.sterrato, (s) => s ? 1 : 0), sec: r.secondi, a: q.a, modo: q.modo, scelte: scelte(q), sterrate: q.sterrate,
+    manovre: r.man.map((x) => [x.tipo.toUpperCase(), x.idx, x.exit || 0, x.via ?? '', x.ref ?? ''].map((c) => String(c).replace(/[\t\n]/g, ' ')).join('\t')).join('\n') }); seguito = { m, r }; return m;
+}
+/** Lavora qualche decimo di secondo sui prossimi incroci: { altro, pronti: [{ at, r }] }; null se non si può. */
+export async function anticipa(r, q, p, at, v) { if (conti || !copre(p)) return null; const m = await conosce(r, q); if (conti) return null; const x = await m.chiedi('anticipa', { at, v, p, ms: 250 }); return { altro: x.altro, pronti: x.pronti.map((b) => ({ id: b.id, at: b.at, r: daMotore(b.r) })) }; }
+/** Come riprendere il percorso da qui senza rifarlo tutto. */
+export async function rientro(r, q, p, rotta, at) { if (conti) { motore?.ferma(); motore = pronto = null; conti = 0; } const m = await conosce(r, q); return daMotore(await m.chiedi('rientro', { p, rotta, at })); }
 export const cerca = (q, vicino) => { const file = pronte().map((v) => v.luoghi); if (!file.length) return Promise.resolve([]); const l = inCorso ? (motore ??= new Lavoro()) : deposito(); return l.chiedi('cerca', { q, vicino, file }); };
