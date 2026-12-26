@@ -1,0 +1,1 @@
+12-26 13:45:45.943  6388  6388 I navigatore: doppio controllo: prima [] dopo [9.9] 

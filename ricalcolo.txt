@@ -1,0 +1,1 @@
+12-26 13:51:31.723  7718  7718 I navigatore: ricalcolo di rientro in 2353 ms, 3855 m
