@@ -5,7 +5,6 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
-import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -28,16 +27,17 @@ class MainActivity : ComponentActivity() {
             intent.getStringExtra("amici")?.let { k -> getSharedPreferences("amici", MODE_PRIVATE).edit().putString("chiave", k).commit() }
             intent.getStringExtra("sito")?.let { m.aggiornamenti.sito = it }
             if (intent.getBooleanExtra("diario", false)) m.diario.esempio()
+            m.memoria.batteria = intent.getStringExtra("batteria") ?: "mai"
             m.memoria.imposta("chiesto-impara2", !intent.getBooleanExtra("impara", false))
         }
         enableEdgeToEdge()
-        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         setContent { Schermate(m) }
         if (prova) provaAutomatica() else if (!m.permesso()) chiedi.launch(listOfNotNull(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION, if (Build.VERSION.SDK_INT >= 33) Manifest.permission.POST_NOTIFICATIONS else null).toTypedArray())
         apri(intent)
         if (m.memoria.conto.isNotEmpty() && !prova) m.conto.silenzioso(this) { m.sincronizza(true) }
     }
 
+    override fun onUserInteraction() { super.onUserInteraction(); if (m.risparmia) m.toccato++ }
     override fun onStart() { super.onStart(); m.controllaRete(); m.zone.aggiorna(); m.manutenzione(); if (!prova) m.ascolta() }
     override fun onStop() { super.onStop(); m.riposa() }
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); apri(i) }

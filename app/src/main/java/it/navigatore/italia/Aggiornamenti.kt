@@ -45,7 +45,7 @@ object Risorse {
  * Contiene l'elenco firmato, i contenuti e l'app nativa. Si accetta solo ciò che è firmato con la stessa chiave dell'app installata.
  */
 class Aggiornamenti(private val c: Context) {
-    var sito = "https://www.lenotedelfaro.it/app/nav/"
+    var sito = SITO
     private val p = c.getSharedPreferences("aggiornamenti", Context.MODE_PRIVATE)
     private val apk = File(c.filesDir, "nuova.apk")
     var stato by mutableStateOf(""); private set
@@ -147,7 +147,7 @@ class Aggiornamenti(private val c: Context) {
 
     fun wifi(): Boolean = !c.getSystemService(ConnectivityManager::class.java).isActiveNetworkMetered
 
-    companion object { var ultimoEsito by mutableStateOf("") }
+    companion object { const val SITO = "https://www.lenotedelfaro.it/app/nav/"; var ultimoEsito by mutableStateOf("") }
 }
 
 /** Dopo un aggiornamento l'app è chiusa: un avviso permette di riaprirla con un tocco. */

@@ -139,6 +139,8 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
     override fun doFrame(t: Long) {
         if (!attiva) return
         Choreographer.getInstance().postFrameCallback(this)
+        // mai più di 60 fotogrammi al secondo, anche sugli schermi più veloci; 20 quando si risparmia
+        if (ultimo != 0L && t - ultimo < (if (m.risparmia) 46_000_000L else 13_000_000L)) return
         val x = map ?: return
         val vero = if (ultimo == 0L) 0.016 else ((t - ultimo) / 1e9).coerceIn(0.0, 2.0); val dt = vero.coerceAtMost(0.1); ultimo = t
         val p = m.posizione

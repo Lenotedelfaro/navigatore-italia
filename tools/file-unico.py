@@ -14,7 +14,8 @@ h = h.replace('href="manifest.webmanifest"', 'href="partiora.webmanifest"')
 h = h.replace('href="marchio/favicon.ico" sizes="48x48"', 'type="image/png" sizes="64x64" href="data:image/png;base64,' + b64((W / 'marchio/favicon.png').read_bytes()) + '"').replace('href="marchio/', 'href="')
 h = h.replace('<link rel="stylesheet" href="lib/maplibre-gl.css">', '<style>' + (W / 'lib/maplibre-gl.css').read_text() + '</style>').replace('<link rel="stylesheet" href="stile.css">', '<style>' + css + '</style>')
 h = re.sub(r'<script type="importmap">.*?</script>\n', '', h)
-interni = '''const D=JSON.parse(document.getElementById('dati').textContent),F=window.fetch.bind(window);window.BASE='https://interno.invalid/assets/';
+ante = json.dumps({f.stem: 'data:image/webp;base64,' + b64(f.read_bytes()) for f in sorted((W / 'anteprime').glob('*.webp'))})
+interni = 'window.ANTEPRIME=' + ante + ';' + '''const D=JSON.parse(document.getElementById('dati').textContent),F=window.fetch.bind(window);window.BASE='https://interno.invalid/assets/';
 window.fetch=async(r,o)=>{const u=decodeURIComponent(typeof r==='string'?r:r.url??String(r)),i=u.indexOf('assets/'),k=i<0?null:u.slice(i+7).split('?')[0];if(!k||!(k in D))return u.startsWith(window.BASE)?new Response('',{status:404}):F(r,o);
 const b=Uint8Array.from(atob(D[k]),c=>c.charCodeAt(0));const s=new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'));return new Response(await new Response(s).arrayBuffer(),{headers:{'content-type':k.endsWith('json')?'application/json':k.endsWith('png')?'image/png':'application/octet-stream'}})};'''
 i = h.index('<script src="lib/maplibre-gl.js">'); j = h.index('</body>')

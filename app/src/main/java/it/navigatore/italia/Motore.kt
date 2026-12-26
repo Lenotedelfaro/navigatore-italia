@@ -73,6 +73,8 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     /** Aperto l'elenco dei luoghi vicini: i pulsanti laterali lo coprirebbero. */
     var elenco by mutableStateOf(false)
     var guardaDa = 0.0
+    /** Cresce a ogni tocco: lo schermo abbassato torna luminoso. */
+    var toccato by mutableIntStateOf(0)
     /** Un autovelox mobile finto più avanti, per le prove automatiche. */
     fun provaVelox() { viewModelScope.launch { delay(9000); val g = guida ?: return@launch; val at = (stato?.along ?: 0.0) + 900; val p = StreetNames.pointAt(g.route, at.coerceAtMost(g.route.meters - 60)); val s = Segnale(-1, p[0], p[1], p[2], 60, 2); mobiliLungo = listOf(at.coerceAtMost(g.route.meters - 60) to s); mobili = listOf(s); giro++ } }
     var meteo by mutableStateOf(""); private set
@@ -113,6 +115,11 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     val diario = Diario(app)
     val aggiornamenti = Aggiornamenti(app)
     val conto = Conto(app)
+    /** Carica e risparmio energetico del telefono, riletti ogni mezzo minuto. */
+    private var scarica by mutableStateOf(false)
+    val risparmia: Boolean get() = memoria.batteria == "sempre" || memoria.batteria == "auto" && scarica
+    fun leggiBatteria() { val c = getApplication<Application>(); try { val i = c.registerReceiver(null, android.content.IntentFilter(android.content.Intent.ACTION_BATTERY_CHANGED)); val l = (i?.getIntExtra("level", 100) ?: 100) * 100 / (i?.getIntExtra("scale", 100) ?: 100).coerceAtLeast(1)
+        scarica = (i?.getIntExtra("plugged", 0) ?: 0) == 0 && l <= 25 || c.getSystemService(android.os.PowerManager::class.java).isPowerSaveMode } catch (e: Exception) { scarica = false } }
     val amici = Amici(app) { aggiornamenti.sito }
     val raccolte = Raccolte(app) { aggiornamenti.sito }
     val abitudini = Abitudini(app, memoria, amici)
@@ -231,14 +238,14 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
         }
         controllaRete(); try { cm.registerDefaultNetworkCallback(ascoltaRete) } catch (e: Exception) { /* resta il controllo a richiesta */ }
         Periodico.programma(app)
-        viewModelScope.launch { while (isActive) { delay(30_000); minuto++ } }
+        viewModelScope.launch { leggiBatteria(); while (isActive) { delay(30_000); minuto++; leggiBatteria() } }
     }
 
     fun controllaRete() { online = cm.getNetworkCapabilities(cm.activeNetwork)?.let { it.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) && it.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) } == true }
 
     fun apriZone() { viewModelScope.launch(Dispatchers.IO) { ricerca.apri(zone.indici()); planner.names = StreetNames(zone.mappe().mapNotNull { try { PmTiles(it) } catch (e: Exception) { null } }) } }
 
-    fun stileMappa() = Stile.crea(getApplication(), stile, zone.mappe(), online, memoria.tomtom, memoria.attiva("traffico"), modo == "piedi", raccolte.benzinai.isNotEmpty(), raccolte.farmacie.isNotEmpty(), memoria::attiva)
+    fun stileMappa() = Stile.crea(getApplication(), stile, zone.mappe(), online, memoria.tomtom, memoria.attiva("traffico"), modo == "piedi", raccolte.benzinai.isNotEmpty(), raccolte.farmacie.isNotEmpty(), risparmia, memoria::attiva)
 
     // --- itinerari ---
     private fun richiesta(lat: Double, lon: Double, a: Luogo) = RouteRequest().apply {
@@ -295,7 +302,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
                 val v = if (modo == "piedi") 1.4 else ((g.route.limit[seg].toInt().takeIf { it > 0 } ?: 50) / 3.6).coerceAtMost(if ((s?.toNext ?: 999.0) < 60) 9.0 else 36.0)
                 at += v * rapidita; val p = StreetNames.pointAt(g.route, at.coerceAtMost(g.route.meters)); nuovaPosizione(p[0], p[1], p[2], v, 5.0); delay(1000)
             }
-        } else { GuidaService.avvia(getApplication()); diario.viaggio() }
+        } else { GuidaService.avvia(getApplication()); diario.viaggio(); ascolta(true) }
         rivedi = viewModelScope.launch { while (isActive) { delay(240_000); cercaMeglio() } }
         posizione?.let { if (!simulata) nuovaPosizione(it.lat, it.lon, it.dir, velocita, 10.0) }
     }
@@ -352,7 +359,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
         val finta2 = prova; partenza = null; rapidita = 1; viewModelScope.launch(Dispatchers.IO) { diario.salva(); if (!finta2) abitudini.fine(); inviaKm(); if (!finta2 && online) try { abitudini.scambia() } catch (e: Exception) { /* resta in attesa */ } }
         if (finta2) vera?.let { v -> viewModelScope.launch { velocita = 0.0; posizione = Posizione(v.latitude, v.longitude, 0.0, System.nanoTime()) } }
         guida = null; stato = null; proposta = null; meta = null; percorsi = emptyList(); velox = emptyList(); mobili = emptyList(); allerta = null; area = null; ancora = null; prova = false; calcola = false; giro++
-        GuidaService.ferma(getApplication())
+        GuidaService.ferma(getApplication()); if (ascolto) ascolta(true)
     }
 
     private suspend fun cercaMeglio() {
@@ -412,11 +419,13 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     private var ascolto = false
     fun permesso() = getApplication<Application>().checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
     @SuppressLint("MissingPermission")
-    fun ascolta() {
-        if (ascolto || !permesso()) return
+    fun ascolta(daCapo: Boolean = false) {
+        if (ascolto && !daCapo || !permesso()) return; if (ascolto) { lm.removeUpdates(this); ascolto = false }
+        // in guida serve un segnale al secondo; a mappa ferma basta molto meno, e il GPS consuma
+        val ogni = if (guida != null) 1000L else if (risparmia) 5000L else 2500L; val metri = if (guida != null) 0f else 2f
         val tutti = lm.allProviders
         val scelti = listOfNotNull(if (Build.VERSION.SDK_INT >= 31 && LocationManager.FUSED_PROVIDER in tutti) LocationManager.FUSED_PROVIDER else null, LocationManager.GPS_PROVIDER.takeIf { it in tutti }, LocationManager.NETWORK_PROVIDER.takeIf { it in tutti && posizione == null })
-        for (n in scelti) { try { lm.getLastKnownLocation(n)?.let { if (posizione == null) onLocationChanged(it) }; lm.requestLocationUpdates(n, 1000L, 0f, this) ; ascolto = true } catch (e: Exception) { /* sensore non disponibile */ } }
+        for (n in scelti) { try { lm.getLastKnownLocation(n)?.let { if (posizione == null) onLocationChanged(it) }; lm.requestLocationUpdates(n, ogni, metri, this) ; ascolto = true } catch (e: Exception) { /* sensore non disponibile */ } }
     }
     fun riposa() { if (guida == null) { lm.removeUpdates(this); ascolto = false } }
 

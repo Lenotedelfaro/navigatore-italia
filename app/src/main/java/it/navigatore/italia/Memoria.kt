@@ -80,6 +80,9 @@ class Memoria(c: Context) {
     private var _carb by mutableStateOf(p.getInt("carburante", 0))
     /** Il carburante dell'auto: 0 benzina, 1 diesel, 2 GPL, 3 metano. */
     var carburante: Int get() = _carb; set(v) { _carb = v; put("carburante", v) }
+    private var _batt by mutableStateOf(p.getString("batteria", "auto")!!)
+    /** Risparmio di batteria: auto, sempre oppure mai. */
+    var batteria: String get() = _batt; set(v) { _batt = v; put("batteria", v) }
     private var _modo by mutableStateOf(p.getString("modo", "auto")!!)
     var modo: String get() = _modo; set(v) { _modo = v; put("modo", v) }
     private var _auto by mutableStateOf(p.getString("auto", "citycar")!!)
@@ -95,7 +98,7 @@ class Memoria(c: Context) {
     var giro: Int get() = _giro; set(v) { _giro = v % 4; put("giro", v % 4) }
 
     private var _opz by mutableStateOf(p.getString("opzioni", """{"ztl":true,"limiti":true,"meteo":true,"velox":true,"voce":true}""")!!)
-    fun attiva(k: String): Boolean = JSONObject(_opz).optBoolean(k, k.startsWith("utile-") || k == "suono-velox" || k == "traffico" || k == "condividi-sempre")
+    fun attiva(k: String): Boolean = JSONObject(_opz).optBoolean(k, k.startsWith("utile-") || k == "suono-velox" || k == "avviso-versioni" || k == "avviso-amici" || k == "traffico" || k == "condividi-sempre")
     fun imposta(k: String, v: Boolean) { _opz = JSONObject(_opz).put(k, v).toString(); put("opzioni", _opz) }
     private var _sterrate by mutableStateOf(p.getInt("sterrate", 0))
     var sterrate: Int get() = _sterrate; set(v) { _sterrate = v; put("sterrate", v) }

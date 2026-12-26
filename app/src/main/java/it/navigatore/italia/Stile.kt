@@ -33,7 +33,7 @@ object Stile {
     private fun vuoto() = obj("type" to "geojson", "data" to obj("type" to "FeatureCollection", "features" to JSONArray()))
     private fun largo(k: Double) = arr("interpolate", arr("exponential", 1.5), arr("zoom"), 6, 3.5 * k, 13, 6 * k, 16, 15 * k, 18, 30 * k, 20, 62 * k, 22, 110 * k)
 
-    fun crea(c: Context, nome: String, mappe: List<File>, online: Boolean, chiave: String, traffico: Boolean, piedi: Boolean, prezzi: Boolean, farmacie: Boolean, mostra: (String) -> Boolean): String {
+    fun crea(c: Context, nome: String, mappe: List<File>, online: Boolean, chiave: String, traffico: Boolean, piedi: Boolean, prezzi: Boolean, farmacie: Boolean, leggero: Boolean, mostra: (String) -> Boolean): String {
         val j = JSONObject(String(Risorse.byte(c, "stili/$nome.json")))
         val sprite = j.getString("sprite").removePrefix("asset://"); j.put("sprite", Risorse.indirizzo(c, sprite, "$sprite.json"))
         val src = j.getJSONObject("sources"); val col = j.getJSONObject("metadata").getJSONObject("colori")
@@ -64,6 +64,7 @@ object Stile {
             if (id == "ancora-percorso") { percorso.forEach { nuovi.put(it) }; continue }
             if ((id == "satellite" || id == "rilievo") && !online) continue
             if (id == "luoghi-utili") nuovi.put(velo)
+            if (leggero && l.optString("type") == "fill-extrusion") continue // i palazzi in 3D sono la parte che consuma di più
             if (id.startsWith("utile-") && !mostra(id)) continue
             // con i dati del sito i distributori hanno i prezzi e le farmacie gli orari: quelli della mappa sarebbero doppioni
             if (id == "utile-benzinai" && prezzi) continue

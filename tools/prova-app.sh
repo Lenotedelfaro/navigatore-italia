@@ -23,6 +23,7 @@ apri --es stile realistico --es notte sempre --es vista strada --es fase guida; 
 apri --es stile realistico --es notte mai --es vista alto --es fase guida; sleep 130; foto 5-alto
 apri --es stile realistico --es notte mai --es vista cofano --es fase guida; sleep 130; foto 5-parabrezza
 apri --es stile satellite --es notte sempre --es fase guida; sleep 110; foto 5-satellite-notte
+apri --es stile giorno --es notte mai --es batteria sempre --es fase guida; sleep 80; foto 5-risparmio
 apri --es stile rilievo --es notte mai --es fase itinerari --ez lungo true; sleep 45; foto 5-rilievo
 apri --es stile giorno --es fase pagina --es pagina vista; sleep 25; foto 6-vista
 apri --es stile giorno --es fase pagina --es pagina opzioni; sleep 15; adb shell input swipe 360 1300 360 300 300; sleep 3; foto 6-opzioni

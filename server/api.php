@@ -36,7 +36,7 @@ function archivio($conf) {
   $d->exec("CREATE TABLE IF NOT EXISTS nav_posti(chiave VARCHAR(40) NOT NULL PRIMARY KEY, zona INT NOT NULL, tipo VARCHAR(12) NOT NULL, lat DOUBLE NOT NULL, lon DOUBLE NOT NULL, n INT NOT NULL, persone INT NOT NULL, agg INT NOT NULL)$coda");
   foreach (['nav_tratti', 'nav_posti'] as $t) try { $d->exec("CREATE INDEX i_$t ON $t(zona, persone)"); } catch (PDOException $e) { /* c'è già */ }
   $d->exec("CREATE TABLE IF NOT EXISTS nav_passati(impronta CHAR(20) NOT NULL PRIMARY KEY, quando INT NOT NULL)$coda");
-  $d->exec("CREATE TABLE IF NOT EXISTS nav_push(id CHAR(40) NOT NULL PRIMARY KEY, utente INT NOT NULL, indirizzo TEXT NOT NULL, segreto CHAR(64) NOT NULL, creato INT NOT NULL)$coda");
+  $d->exec("CREATE TABLE IF NOT EXISTS nav_push(id CHAR(40) NOT NULL PRIMARY KEY, utente INT NOT NULL, indirizzo TEXT NOT NULL, segreto CHAR(64) NOT NULL, tipi INT NOT NULL DEFAULT 3, creato INT NOT NULL)$coda");
   $d->exec("CREATE TABLE IF NOT EXISTS nav_avvisi(id $auto, utente INT NOT NULL, titolo VARCHAR(120) NOT NULL, testo VARCHAR(200) NOT NULL, quando INT NOT NULL)$coda");
   $d->exec("CREATE TABLE IF NOT EXISTS nav_memo(k VARCHAR(20) NOT NULL PRIMARY KEY, v VARCHAR(255) NOT NULL)$coda");
   // colonne arrivate con la versione 26: "accordo" è quando la persona ha accettato elenco e viaggi condivisi
@@ -119,9 +119,10 @@ function chiaviPush() {
 /** Solo i servizi di notifica veri: il sito non deve chiamare indirizzi scelti da altri. */
 function servizioPush($conf, $u) { $h = parse_url($u); return isset($h['scheme'], $h['host']) && ($h['scheme'] === 'https' && preg_match('/(^|\.)(push\.apple\.com|fcm\.googleapis\.com|push\.services\.mozilla\.com|notify\.windows\.com)$/', $h['host']) || isset($conf['push_prova']) && strpos($u, $conf['push_prova']) === 0); }
 /** Scrive l'avviso e sveglia i dispositivi della persona; il testo lo vengono a prendere loro. Un errore qui non deve fermare il resto. */
-function avvisa($conf, $utente, $titolo, $testo) {
+const AMICIZIE = 1; const VIAGGI = 2; // quali notifiche ha scelto ogni dispositivo
+function avvisa($conf, $utente, $tipo, $titolo, $testo) {
   try {
-    $d = q('SELECT * FROM nav_push WHERE utente=? ORDER BY creato DESC LIMIT 6', [$utente])->fetchAll(); if (!$d || !function_exists('curl_init') || !function_exists('openssl_sign')) return; $ora = time();
+    $d = array_values(array_filter(q('SELECT * FROM nav_push WHERE utente=? ORDER BY creato DESC LIMIT 6', [$utente])->fetchAll(), function ($x) use ($tipo) { return ((int)$x['tipi'] & $tipo) > 0; })); if (!$d || !function_exists('curl_init') || !function_exists('openssl_sign')) return; $ora = time();
     q('DELETE FROM nav_avvisi WHERE quando<?', [$ora - 86400]); q('INSERT INTO nav_avvisi(utente,titolo,testo,quando) VALUES(?,?,?,?)', [$utente, testo($titolo, 110), testo($testo, 180), $ora]); list($pem, $pub) = chiaviPush();
     foreach ($d as $x) { if (!servizioPush($conf, $x['indirizzo'])) continue; $h = parse_url($x['indirizzo']);
       $t = b64u('{"typ":"JWT","alg":"ES256"}') . '.' . b64u(json_encode(['aud' => $h['scheme'] . '://' . $h['host'] . (isset($h['port']) ? ':' . $h['port'] : ''), 'exp' => $ora + 43200, 'sub' => 'https://www.lenotedelfaro.it/app/nav/privacy.html'], JSON_UNESCAPED_SLASHES)); if (!openssl_sign($t, $f, $pem, OPENSSL_ALGO_SHA256)) return;
@@ -216,8 +217,9 @@ try {
       if (!empty($r['spegni'])) { q('DELETE FROM nav_push WHERE utente=? AND id=?', [$id, sha1(isset($r['indirizzo']) && is_string($r['indirizzo']) ? $r['indirizzo'] : '')]); esci(['ok' => true]); }
       if (empty($r['indirizzo'])) { list(, $pub) = chiaviPush(); esci(['chiave' => $pub]); }
       if (!is_string($r['indirizzo']) || strlen($r['indirizzo']) > 1500 || !servizioPush($conf, $r['indirizzo'])) no('Questo browser non può ricevere notifiche.'); freno("push:$id", 30, 86400);
-      $i = sha1($r['indirizzo']); if (!empty($r['prova'])) { if (uno('SELECT id FROM nav_push WHERE id=? AND utente=?', [$i, $id])) avvisa($conf, $id, 'Notifiche attive', 'Ti avviso per amicizie e viaggi degli amici.'); esci(['ok' => true]); }
-      $k = caso(24); q('DELETE FROM nav_push WHERE id=?', [$i]); q('INSERT INTO nav_push(id,utente,indirizzo,segreto,creato) VALUES(?,?,?,?,?)', [$i, $id, $r['indirizzo'], hash('sha256', $k), $ora]);
+      $i = sha1($r['indirizzo']); if (!empty($r['prova'])) { if (uno('SELECT id FROM nav_push WHERE id=? AND utente=?', [$i, $id])) avvisa($conf, $id, 3, 'Notifiche attive', 'Ti avviso per amicizie e viaggi degli amici.'); esci(['ok' => true]); }
+      $tipi = isset($r['tipi']) ? (int)$r['tipi'] & 3 : 3; if (!empty($r['cambia'])) { q('UPDATE nav_push SET tipi=? WHERE id=? AND utente=?', [$tipi, $i, $id]); esci(['ok' => true]); }
+      $k = caso(24); q('DELETE FROM nav_push WHERE id=?', [$i]); q('INSERT INTO nav_push(id,utente,indirizzo,segreto,tipi,creato) VALUES(?,?,?,?,?,?)', [$i, $id, $r['indirizzo'], hash('sha256', $k), $tipi, $ora]);
       esci(['segreto' => $k]);
     case 'nome':
       $n = testo(isset($r['nome']) ? $r['nome'] : '', 40); if ($n === '') no('Scrivi un nome.'); q('UPDATE nav_utenti SET nome=? WHERE id=?', [$n, $id]); esci(['ok' => true]);
@@ -241,11 +243,11 @@ try {
       $u = strpos($c, '@') ? uno('SELECT * FROM nav_utenti WHERE email=?', [strtolower($c)]) : uno('SELECT * FROM nav_utenti WHERE codice=?', [strtoupper(preg_replace('/[^A-Za-z0-9]/', '', $c))]);
       if ($u && (int)$u['id'] === $id) no('Questo invito è il tuo: mandalo a un amico.');
       // la risposta è sempre la stessa: non si può scoprire chi è iscritto
-      if ($u) { $l = legame($id, $u['id']); if (!$l) { q('INSERT INTO nav_amici(a,b,stato,creato) VALUES(?,?,?,?)', [$id, $u['id'], 'attesa', $ora]); avvisa($conf, (int)$u['id'], 'Richiesta di amicizia', $me['nome'] . ' vuole la tua amicizia su PartiOra.'); } elseif ($l['stato'] === 'attesa' && (int)$l['b'] === $id) q("UPDATE nav_amici SET stato='amici' WHERE a=? AND b=?", [$l['a'], $l['b']]); }
+      if ($u) { $l = legame($id, $u['id']); if (!$l) { q('INSERT INTO nav_amici(a,b,stato,creato) VALUES(?,?,?,?)', [$id, $u['id'], 'attesa', $ora]); avvisa($conf, (int)$u['id'], AMICIZIE, 'Richiesta di amicizia', $me['nome'] . ' vuole la tua amicizia su PartiOra.'); } elseif ($l['stato'] === 'attesa' && (int)$l['b'] === $id) q("UPDATE nav_amici SET stato='amici' WHERE a=? AND b=?", [$l['a'], $l['b']]); }
       esci(['ok' => true]);
     case 'rispondi':
       $l = uno("SELECT * FROM nav_amici WHERE a=? AND b=? AND stato='attesa'", [$altro, $id]); if (!$l) no('Questa richiesta non c\'è più.', 404);
-      if (!empty($r['si'])) { q("UPDATE nav_amici SET stato='amici' WHERE a=? AND b=?", [$altro, $id]); avvisa($conf, $altro, 'Amicizia accettata', 'Ora tu e ' . $me['nome'] . ' vedete i viaggi l\'uno dell\'altro.'); } else q('DELETE FROM nav_amici WHERE a=? AND b=?', [$altro, $id]); esci(['ok' => true]);
+      if (!empty($r['si'])) { q("UPDATE nav_amici SET stato='amici' WHERE a=? AND b=?", [$altro, $id]); avvisa($conf, $altro, AMICIZIE, 'Amicizia accettata', 'Ora tu e ' . $me['nome'] . ' vedete i viaggi l\'uno dell\'altro.'); } else q('DELETE FROM nav_amici WHERE a=? AND b=?', [$altro, $id]); esci(['ok' => true]);
     case 'elimina': // vale per entrambi: da subito nessuno dei due vede più l'altro
       q("DELETE FROM nav_amici WHERE ((a=? AND b=?) OR (a=? AND b=?)) AND NOT (stato='blocco' AND a<>?)", [$id, $altro, $altro, $id, $id]); esci(['ok' => true]);
     case 'blocca':
@@ -260,7 +262,7 @@ try {
       $prima = uno('SELECT inizio FROM nav_viaggi WHERE utente=? AND agg>?', [$id, $ora - 1800]);
       q('DELETE FROM nav_viaggi WHERE utente=?', [$id]); q('INSERT INTO nav_viaggi(utente,meta,dati,posto,inizio,agg) VALUES(?,?,?,?,?,?)', [$id, testo(isset($r['meta']) ? $r['meta'] : '', 100), $d, posto($r), $ora, $ora]);
       if (!$prima && (int)memo("via:$id") < $ora - 1800) { memo("via:$id", $ora); // un avviso solo a partenza, non a ogni ricalcolo
-        foreach (q("SELECT a,b FROM nav_amici WHERE stato='amici' AND ((a=? AND a_mostra=1) OR (b=? AND b_mostra=1)) LIMIT 30", [$id, $id])->fetchAll() as $x) avvisa($conf, (int)$x['a'] === $id ? (int)$x['b'] : (int)$x['a'], $me['nome'] . ' è in viaggio', 'Verso ' . testo(isset($r['meta']) ? $r['meta'] : '', 80) . '. Tocca per seguirlo sulla mappa.'); }
+        foreach (q("SELECT a,b FROM nav_amici WHERE stato='amici' AND ((a=? AND a_mostra=1) OR (b=? AND b_mostra=1)) LIMIT 30", [$id, $id])->fetchAll() as $x) avvisa($conf, (int)$x['a'] === $id ? (int)$x['b'] : (int)$x['a'], VIAGGI, $me['nome'] . ' è in viaggio', 'Verso ' . testo(isset($r['meta']) ? $r['meta'] : '', 80) . '. Tocca per seguirlo sulla mappa.'); }
       $n = uno("SELECT COUNT(*) n FROM nav_amici WHERE stato='amici' AND ((a=? AND a_mostra=1) OR (b=? AND b_mostra=1))", [$id, $id]); esci(['ok' => true, 'amici' => (int)$n['n']]);
     case 'segnala': // autovelox mobile visto adesso
       freno("segnala:$id", 12, 3600); $la = round(numero(isset($r['lat']) ? $r['lat'] : null, 35, 48), 5); $lo = round(numero(isset($r['lon']) ? $r['lon'] : null, 6, 19), 5); $dir = ((int)round(numero(isset($r['dir']) ? $r['dir'] : 0, -360, 720)) % 360 + 360) % 360;

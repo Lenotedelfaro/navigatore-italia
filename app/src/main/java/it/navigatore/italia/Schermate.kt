@@ -163,7 +163,7 @@ private val Verde = c(0x00703C); private val Blu = c(0x0B4EA2); private val Brun
                 LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { v.ferma(); v.mappa.onPause() }
                 LifecycleEventEffect(Lifecycle.Event.ON_STOP) { v.mappa.onStop() }
                 DisposableEffect(Unit) { onDispose { v.ferma(); v.veicolo.chiudi(); v.mappa.onDestroy() } }
-                LaunchedEffect(nome, m.zone.versione, m.memoria.traffico, m.memoria.tomtom, m.modo == "piedi", m.online, m.mostra, m.raccolte.versione, m.aggiornamenti.contenuti) { v.aggiornaStile() }
+                LaunchedEffect(nome, m.zone.versione, m.memoria.traffico, m.memoria.tomtom, m.modo == "piedi", m.online, m.mostra, m.raccolte.versione, m.risparmia, m.aggiornamenti.contenuti) { v.aggiornaStile() }
                 LaunchedEffect(m.giro) { v.dati() }
                 LaunchedEffect(m.apri) { if (m.apri.isNotEmpty()) { pagina = m.apri; m.apri = "" } }
                 LaunchedEffect(pagina) { if (pagina.isEmpty() || pagina == "vista") v.parti() else v.ferma() } // la mappa coperta non consuma GPU
@@ -195,8 +195,12 @@ private val Verde = c(0x00703C); private val Blu = c(0x0B4EA2); private val Brun
                 else Column(dove, Arrangement.spacedBy(10.dp)) { if (g != null) menu(); aspetto(); zoom(); qui() }
                 if (scheda) Box(Modifier.align(Alignment.TopStart).safeDrawingPadding().padding(start = 12.dp, top = 10.dp)) { menu() }
                 LaunchedEffect(Unit) { m.manutenzione() }
+                // lo schermo resta acceso solo durante la guida; se si risparmia, nei tratti lunghi senza novità si abbassa da solo
+                val finestra = (ctx as? android.app.Activity)?.window; val calmo = m.risparmia && g != null && m.allerta == null && m.ancora == null && m.proposta == null && !m.calcola && (m.stato?.toNext ?: 0.0) > 1200
+                DisposableEffect(g != null) { if (g != null) finestra?.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) else finestra?.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); onDispose { } }
+                LaunchedEffect(calmo, m.toccato) { fun luce(x: Float) { finestra?.let { w -> w.attributes = w.attributes.apply { screenBrightness = x } } }; luce(-1f); if (calmo) { delay(20_000); luce(0.12f) } }
                 val ciclo = androidx.lifecycle.compose.LocalLifecycleOwner.current
-                LaunchedEffect(m.amici.iscritto, m.guida == null) { ciclo.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { while (m.amici.iscritto && m.guida == null) { m.aggiornaAmici(); delay(25_000) } } }
+                LaunchedEffect(m.amici.iscritto, m.guida == null) { ciclo.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { while (m.amici.iscritto && m.guida == null) { m.aggiornaAmici(); delay(if (m.amici.amici.any { it.viaggio != null }) 25_000 else if (m.risparmia) 120_000 else 60_000) } } }
                 Popup(m, g == null && pagina.isEmpty() && m.meta == null)
                 Impara(m, g == null && pagina.isEmpty() && m.meta == null && m.aggiornamenti.pronta.isEmpty() && m.aggiornamenti.disponibile.isEmpty())
                 AnimatedVisibility(m.avviso.isNotEmpty(), Modifier.align(Alignment.Center)) { Box(Modifier.padding(24.dp).background(c(0x14202B), RoundedCornerShape(12.dp)).padding(18.dp, 13.dp, 18.dp, 10.dp)) { T(m.avviso, col = Color.White, peso = Medio, al = TextAlign.Center) } }
@@ -402,6 +406,12 @@ private val ORDINE = listOf("benzinai", "farmacie", "bar", "pizzerie", "ristoran
     for ((id, t, n) in listOf(Triple("caselli", "Evita caselli", "Solo strade senza pedaggio"), Triple("autostrade", "Evita autostrade", "Statali e provinciali"), Triple("ztl", "Evita ZTL", "Per le zone salvate offline, dove OpenStreetMap le riporta"), Triple("panoramiche", "Strade panoramiche", "Passi, colline e curve"), Triple("traghetti", "Evita traghetti", "Resta sulla terraferma"), Triple("limiti", "Avvisa se supero il limite", "Voce e tachimetro rosso"), Triple("velox", "Autovelox", "Fissi e mobili segnalati: avviso rosso e a voce"), Triple("suono-velox", "Suono degli autovelox", "Due note prima dell'avviso a voce"), Triple("meteo", "Neve e ghiaccio", "Avviso prima di partire, quando sei online"), Triple("offline", "Usa solo le mappe salvate", "Non consuma dati, ma senza traffico"))) Riga(t, n, o.attiva(id)) { o.imposta(id, it) }
     val ctx = LocalContext.current; Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { Gettone("Ascolta il suono", false) { Suoni.autovelox() }; Gettone("Controlli della Polizia", false) { try { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.poliziadistato.it/articolo/autovelox-e-tutor-dove-sono"))) } catch (e: Exception) { m.avviso = "Non trovo un browser" } } }
     T("Il tuo carburante", Modifier.padding(top = 6.dp), peso = Medio); Scelte(CARBURANTI.mapIndexed { i, t -> i to t }, o.carburante) { o.carburante = it }
+    T("Batteria", Modifier.padding(top = 8.dp), 19.sp, Forte)
+    Scelte(listOf("auto" to "Automatico", "sempre" to "Risparmia", "mai" to "Normale"), o.batteria) { o.batteria = it }
+    T("Il risparmio toglie i palazzi in 3D, rende la mappa meno fluida e abbassa lo schermo nei tratti lunghi senza svolte; un tocco lo riaccende. Guida, voce e avvisi restano uguali. In automatico parte sotto il 25% o con il risparmio energetico del telefono." + if (m.risparmia) " Adesso è attivo." else "", dim = 14.sp, col = k.tenue)
+    T("Notifiche", Modifier.padding(top = 8.dp), 19.sp, Forte)
+    Riga("Nuove versioni", "Quando c'è un aggiornamento da installare", o.attiva("avviso-versioni")) { o.imposta("avviso-versioni", it) }
+    Riga("Richieste di amicizia", if (m.amici.iscritto) "Controllate ogni tre ore, per non consumare batteria" else "Serve l'accesso con Google", o.attiva("avviso-amici") && m.amici.iscritto) { if (m.amici.iscritto) o.imposta("avviso-amici", it) else m.avviso = "Prima accedi con Google" }
     T("Quello che l'app impara", Modifier.padding(top = 8.dp), 19.sp, Forte)
     T(m.abitudini.let { a -> (if (a.miei == 0) "Guidando in tutta Italia l'app impara a che velocità si va davvero, ora per ora, e corregge tempi e percorsi." else "Dai tuoi viaggi conosco ${a.miei} tratti di strada.") + if (a.comuni > 0) " Dagli altri iscritti ne arrivano ${a.comuni}." else "" }, dim = 14.sp, col = k.tenue)
     Riga("Insegna anche agli altri", if (m.amici.iscritto) "Velocità dei tratti e locali scelti, senza nome né percorso" else "Serve l'accesso con Google", o.attiva("impara") && m.amici.iscritto) { if (m.amici.iscritto) { o.imposta("impara", it); o.imposta("chiesto-impara2", true) } else m.avviso = "Prima accedi con Google" }
@@ -493,7 +503,10 @@ private const val PATTO = "accetti che gli iscritti ti trovino nell'elenco e che
 @Composable private fun FotoStrada(t: String, lat: Double, lon: Double) { val ctx = LocalContext.current; val k = LocalTinte.current
     Box(Modifier.heightIn(min = 44.dp).clickable { try { ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, Uri.parse(java.lang.String.format(java.util.Locale.ROOT, "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=%.6f,%.6f", lat, lon)))) } catch (e: Exception) { /* nessun browser */ } }, Alignment.CenterStart) { Text(t, color = k.primo, fontSize = 16.sp, fontFamily = Overpass, fontWeight = Medio, textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline) } }
 
-@Composable private fun Scheda(t: String, n: String, on: Boolean, mod: Modifier, colori: List<Color> = emptyList(), fai: () -> Unit) { val k = LocalTinte.current; Column(mod.heightIn(min = 82.dp).clip(RoundedCornerShape(14.dp)).background(k.campo).border(2.5.dp, if (on) k.primo else Color.Transparent, RoundedCornerShape(14.dp)).clickable(onClick = fai).padding(14.dp, 12.dp, 12.dp, 9.dp)) { if (colori.isNotEmpty()) Row(Modifier.fillMaxWidth().padding(bottom = 8.dp).height(22.dp).clip(RoundedCornerShape(7.dp)).border(1.dp, Color(0x22000000), RoundedCornerShape(7.dp))) { colori.forEach { Box(Modifier.weight(1f).fillMaxHeight().background(it)) } }; T(t, peso = Forte, dim = 17.sp); T(n, dim = 14.sp, col = k.tenue) } }
+@Composable private fun Scheda(t: String, n: String, on: Boolean, mod: Modifier, figura: Int = 0, fai: () -> Unit) { val k = LocalTinte.current; val f = RoundedCornerShape(14.dp)
+    Column(mod.heightIn(min = 82.dp).clip(f).background(k.campo).border(3.dp, if (on) k.primo else Color.Transparent, f).clickable(onClick = fai)) {
+        if (figura != 0) Image(androidx.compose.ui.res.painterResource(figura), null, Modifier.fillMaxWidth().padding(3.dp).aspectRatio(240f / 130f).clip(RoundedCornerShape(topStart = 11.dp, topEnd = 11.dp, bottomStart = 4.dp, bottomEnd = 4.dp)), contentScale = ContentScale.Crop)
+        Column(Modifier.padding(14.dp, if (figura != 0) 7.dp else 12.dp, 12.dp, 10.dp)) { T(t, peso = Forte, dim = 17.sp); T(n, dim = 14.sp, col = k.tenue) } } }
 
 @Composable private fun BoxScope.Vista(m: Motore, centra: () -> Unit, chiudi: () -> Unit) { BackHandler(onBack = chiudi)
     Foglio { Testata("Da dove guardi", chiudi = chiudi)
@@ -501,15 +514,15 @@ private const val PATTO = "accetti che gli iscritti ti trovino nell'elenco e che
         m.posizione?.let { FotoStrada("Foto reale della strada in cui ti trovi", it.lat, it.lon) }
     } }
 
-private class Aspettostile(val id: String, val nome: String, val nota: String, vararg c: Long) { val colori = c.map { Color(0xFF000000 or it) } }
+private class Aspettostile(val id: String, val nome: String, val nota: String, val figura: Int)
 private val STILI = listOf(
-    Aspettostile("giorno", "Cartello", "Colori chiari e cartelli stradali", 0xEEF0E6, 0xCFE3A8, 0x8ECBE8, 0xFFE08A, 0x1F5BFF), Aspettostile("realistico", "Realistica", "Facciate con finestre e asfalto", 0xC9C5B8, 0x93B06A, 0x5F9BB8, 0x64676B, 0xB5674A),
-    Aspettostile("satellite", "Satellite", "Foto dall'alto, serve internet", 0x59633F, 0x3F6068, 0xA5674C, 0xFFE9A8, 0x0A66FF), Aspettostile("rilievo", "Rilievo", "Monti e valli, serve internet", 0xE9EAD2, 0x8FBD72, 0x6FB7DC, 0xFFCF66, 0xB4532A),
-    Aspettostile("plastico", "Plastico", "Città bianca, istruzioni in basso", 0xE6EAEC, 0xFFFFFF, 0xA9DCC3, 0xA9D9EA, 0xFF5A26), Aspettostile("essenziale", "Essenziale", "Solo strade e nomi, poca batteria", 0xF4F4F1, 0xE1E3E4, 0xB7BCC0, 0x7D868D, 0x1F5BFF),
-    Aspettostile("contrasto", "Alto contrasto", "Si legge bene sotto il sole", 0xFFFFFF, 0x000000, 0xFFC400, 0x00854A, 0xD6007A))
+    Aspettostile("giorno", "Cartello", "Colori chiari e cartelli stradali", R.drawable.stile_giorno), Aspettostile("realistico", "Realistica", "Facciate con finestre e asfalto", R.drawable.stile_realistico),
+    Aspettostile("satellite", "Satellite", "Foto dall'alto, serve internet", R.drawable.stile_satellite), Aspettostile("rilievo", "Rilievo", "Monti e valli, serve internet", R.drawable.stile_rilievo),
+    Aspettostile("plastico", "Plastico", "Città bianca, istruzioni in basso", R.drawable.stile_plastico), Aspettostile("essenziale", "Essenziale", "Solo strade e nomi, poca batteria", R.drawable.stile_essenziale),
+    Aspettostile("contrasto", "Alto contrasto", "Si legge bene sotto il sole", R.drawable.stile_contrasto))
 @Composable private fun Aspetto(m: Motore, chiudi: () -> Unit) = Pagina("Aspetto della mappa", chiudi) {
     val k = LocalTinte.current; val o = m.memoria; val ctx = LocalContext.current
-    STILI.chunked(2).forEach { r -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { r.forEach { x -> Scheda(x.nome, x.nota, o.stile == x.id, Modifier.weight(1f), x.colori) { o.stile = x.id } }; if (r.size == 1) Spacer(Modifier.weight(1f)) } }
+    STILI.chunked(2).forEach { r -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { r.forEach { x -> Scheda(x.nome, x.nota, o.stile == x.id, Modifier.weight(1f), x.figura) { o.stile = x.id } }; if (r.size == 1) Spacer(Modifier.weight(1f)) } }
     T("Modalità notturna", Modifier.padding(top = 8.dp), 19.sp, Forte); T("Scurisce lo stile che hai scelto, anche il satellite.", dim = 14.sp, col = k.tenue)
     Scelte(listOf("tramonto" to "Tramonto", "sempre" to "Sempre", "mai" to "Mai", "orario" to "Orario"), o.notte) { o.notte = it }
     fun ora(x: Int) = "%02d:%02d".format(x / 60, x % 60)
