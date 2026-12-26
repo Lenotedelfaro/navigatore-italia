@@ -1,0 +1,7 @@
+222804 tratti chiusi: {1: 102752, 2: 111912, 3: 6932, 4: 1208}
+45041 accanto a strade aperte, tolti; restano 177763 {1: 73243, 2: 97466, 3: 5976, 4: 1078}
+vietate.bin: 3.38 MB, compresso 2.09 MB
+
+real	2m43.569s
+user	2m57.782s
+sys	0m3.473s
