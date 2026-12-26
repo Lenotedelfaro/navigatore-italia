@@ -36,6 +36,8 @@ export async function scarica(r, cat, dillo) {
     salvate[r.id] = { ...v, fatto: true }; scrivi(); if (vecchia && vecchia.data !== v.data) await pulisci(); await riapri();
   } finally { inCorso = null; sveglio?.release?.(); }
 }
+/** Vero se il dispositivo ha promesso di non cancellare le mappe da solo. */
+export async function protette() { try { return await navigator.storage.persisted() || await navigator.storage.persist(); } catch { return false; } }
 export function ferma() { if (inCorso) magazzino?.chiedi('ferma'); }
 /** Cancella dal dispositivo i file che nessuna regione usa più. */
 async function pulisci() { const usati = new Set(Object.values(salvate).flatMap((v) => [v.mappa, v.luoghi, ...Object.values(v.quadrati)])), l = Object.keys(await deposito().chiedi('elenco')).filter((n) => !usati.has(n)); motore?.ferma(); motore = pronto = null; if (l.length) await deposito().chiedi('togli', l); }
