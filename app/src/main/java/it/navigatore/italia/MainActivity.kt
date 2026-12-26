@@ -28,6 +28,7 @@ class MainActivity : ComponentActivity() {
             intent.getStringExtra("amici")?.let { k -> getSharedPreferences("amici", MODE_PRIVATE).edit().putString("chiave", k).commit() }
             intent.getStringExtra("sito")?.let { m.aggiornamenti.sito = it }
             if (intent.getBooleanExtra("diario", false)) m.diario.esempio()
+            m.memoria.imposta("chiesto-impara2", !intent.getBooleanExtra("impara", false))
         }
         enableEdgeToEdge()
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
@@ -60,8 +61,9 @@ class MainActivity : ComponentActivity() {
             if (intent.getStringExtra("fase") == "vicini") { m.apriVicini = intent.getStringExtra("pagina") ?: ""; return@launch }
             if (intent.getStringExtra("fase") == "casa") return@launch
             if (intent.getStringExtra("fase") == "doppio") { // un altro controllo scarica l'aggiornamento mentre l'app è aperta: deve comparire lo stesso
-                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { Aggiornamenti(applicationContext).also { it.sito = m.aggiornamenti.sito }.controlla(true) }
-                val prima = m.aggiornamenti.pronta; m.manutenzione(true); delay(6000); android.util.Log.i("navigatore", "doppio controllo: prima '$prima', dopo '${m.aggiornamenti.pronta}' ${m.aggiornamenti.stato}"); return@launch }
+                m.manutenzione(true); repeat(90) { if (m.aggiornamenti.pronta.isEmpty()) delay(500) }; delay(1500)
+                m.aggiornamenti.dimenticaPronta(); delay(300); val prima = m.aggiornamenti.pronta; m.manutenzione(true); delay(5000)
+                android.util.Log.i("navigatore", "doppio controllo: prima [$prima] dopo [${m.aggiornamenti.pronta}] ${m.aggiornamenti.stato}"); return@launch }
             if (intent.getStringExtra("fase") == "aggiorna") { m.memoria.salva(Luogo("Casa di prova", "", 44.5, 11.3), "casa"); m.manutenzione(true); repeat(120) { if (m.aggiornamenti.pronta.isEmpty()) delay(500) }; android.util.Log.i("navigatore", "aggiornamento: ${m.aggiornamenti.pronta} ${m.aggiornamenti.stato}"); m.apri = "app"; delay(6000); m.aggiornamenti.installa(); return@launch }
             if (intent.getStringExtra("fase") == "pagina") { m.apri = intent.getStringExtra("pagina") ?: ""; return@launch }
             delay(1500); m.vaiA(if (intent.getBooleanExtra("lungo", false) || intent.getBooleanExtra("autostrada", false)) Luogo("Firenze", "Piazza del Duomo", 43.7731, 11.2560) else Luogo("Fiera di Bologna", "Viale Aldo Moro, Bologna", 44.5100, 11.3600))

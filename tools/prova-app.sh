@@ -29,12 +29,13 @@ apri --es stile giorno --es fase pagina --es pagina opzioni; sleep 15; adb shell
 apri --es stile giorno --es fase pagina --es pagina zone; sleep 25; foto 6-mappe
 # amicizie, con il servizio PHP in esecuzione sul computer di prova
 adb reverse tcp:8099 tcp:8099; K=$(cat amico.txt); L="--es sito http://localhost:8099/ --es amici $K"
+apri --es stile giorno --es fase casa --ez impara true $L; sleep 25; foto 6-impara
 apri --es stile giorno --es fase casa $L; sleep 45; foto 6-amici-mappa
 apri --es stile giorno --es fase pagina --es pagina amici $L; sleep 15; foto 6-amici
 adb shell input swipe 360 1300 360 500 300; sleep 3; foto 6-iscritti; adb shell input swipe 360 1300 360 300 300; sleep 3; foto 6-classifica
 # popup automatico dell'aggiornamento
 apri --es fase doppio $L; sleep 50; foto 7-doppio
-adb logcat -d | grep "doppio controllo" | tail -1 | grep -q "prima '', dopo '.\+'" || { echo "::error::L aggiornamento scaricato in sottofondo non compare"; ERRORE=1; }
+adb logcat -d | grep "doppio controllo" | tail -1 | tee schermate/doppio.txt; grep -qF "prima [] dopo [9.9]" schermate/doppio.txt || { echo "::error::L aggiornamento scaricato in sottofondo non compare"; ERRORE=1; }
 apri --es fase casa $L; sleep 45; foto 7-popup
 # aggiornamento dal sito, installato dall'app stessa
 adb shell appops set $A REQUEST_INSTALL_PACKAGES allow

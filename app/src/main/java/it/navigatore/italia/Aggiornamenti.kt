@@ -59,6 +59,8 @@ class Aggiornamenti(private val c: Context) {
 
     init { if (pronta.isEmpty()) apk.delete() }
     /** Il controllo periodico può averla già scaricata mentre l'app era aperta: qui ce ne si accorge. */
+    /** Solo per le prove: rimette la schermata com'era prima dello scaricamento fatto da altri. */
+    fun dimenticaPronta() { pronta = "" }
     fun rileggi() { if (pronta.isEmpty() && p.getInt("codice", 0) > BuildConfig.VERSION_CODE && apk.exists()) { novita = p.getString("novita", "")!!; disponibile = ""; pronta = p.getString("nome", "")!! } }
 
     fun daControllare() = System.currentTimeMillis() - p.getLong("quando", 0) > 10 * 60_000L
