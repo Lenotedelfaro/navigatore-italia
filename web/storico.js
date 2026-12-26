@@ -29,7 +29,9 @@ export const dove = () => gente.stato.io?.storico ?? 0;
 /** 0 solo qui, 1 anche nel mio profilo, 2 li vedono anche gli amici. */
 export async function scegli(x) { await gente.sito('preferenze', { storico: x }); if (gente.stato.io) gente.stato.io.storico = x; if (x) await sincronizza(); else { for (const v of viaggi) v.u = 0; tolti = []; salva(); } }
 export async function sincronizza() {
-  if (!gente.iscritto() || dove() < 1) return; if (tolti.length) { const l = [...tolti]; for (let i = 0; i < l.length; i += 200) await gente.sito('storico_togli', { ids: l.slice(i, i + 200) }); tolti = tolti.filter((x) => !l.includes(x)); }
+  if (!gente.iscritto() || !gente.stato.io) return;
+  if (dove() < 1) { if (viaggi.some((v) => v.u)) { for (const v of viaggi) v.u = 0; tolti = []; salva(); } return; } // spento da un altro telefono: qui i viaggi restano, e se si riaccende si rimandano
+  if (tolti.length) { const l = [...tolti]; for (let i = 0; i < l.length; i += 200) await gente.sito('storico_togli', { ids: l.slice(i, i + 200) }); tolti = tolti.filter((x) => !l.includes(x)); }
   const nuovi = viaggi.filter((v) => !v.u); let r; for (let i = 0; i === 0 || i < nuovi.length; i += 20) r = await gente.sito('storico_manda', { viaggi: nuovi.slice(i, i + 20) }); for (const v of nuovi) v.u = 1;
   const ids = new Set(r.ids), vecchi = adesso() - 390 * 86400; viaggi = viaggi.filter((v) => !v.u || ids.has(v.id) || v.i <= r.dal || v.i < vecchi); const ho = new Set(viaggi.map((v) => v.id));
   if (r.ids.some((x) => !ho.has(x))) { let prima; for (let k = 0; k < 15; k++) { const j = await pagina(0, prima); viaggi.push(...j.viaggi.filter((v) => !ho.has(v.id) && !tolti.includes(v.id)).map((v) => ({ ...v, u: 1 }))); if (!j.altri || !j.viaggi.length) break; prima = j.viaggi.at(-1).i; } viaggi.sort((a, b) => b.i - a.i); } salva();

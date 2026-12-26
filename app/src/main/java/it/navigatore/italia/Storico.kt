@@ -63,7 +63,8 @@ class Storico(c: Context, private val memoria: Memoria, private val diario: Diar
     // --- sito ---
     /** Lento: manda i viaggi nuovi, toglie quelli cancellati e prende quelli fatti con altri dispositivi. */
     fun sincronizza() {
-        if (!amici.iscritto || amici.storico < 1) return
+        if (!amici.iscritto) return
+        if (amici.storico < 1) { if (amici.letto && viaggi.any { it.inviato }) soloQui(); return } // spento da un altro telefono: qui i viaggi restano, e se si riaccende si rimandano
         if (daTogliere.isNotEmpty()) { val l = daTogliere.toList(); l.chunked(200).forEach { amici.chiedi("storico_togli", "ids" to JSONArray(it)) }; synchronized(this) { daTogliere.removeAll(l.toSet()); salva() } }
         val nuovi = viaggi.filter { !it.inviato }.take(600); var r: JSONObject? = null
         nuovi.chunked(20).ifEmpty { listOf(emptyList()) }.forEach { g -> r = amici.chiedi("storico_manda", "viaggi" to JSONArray(g.map { it.json() })) }
