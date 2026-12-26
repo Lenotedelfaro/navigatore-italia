@@ -29,6 +29,7 @@ import it.navigatore.core.Planner
 import it.navigatore.core.PmTiles
 import it.navigatore.core.Route
 import it.navigatore.core.RouteRequest
+import it.navigatore.core.Stabile
 import it.navigatore.core.StreetNames
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -422,22 +423,25 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     fun ascolta(daCapo: Boolean = false) {
         if (ascolto && !daCapo || !permesso()) return; if (ascolto) { lm.removeUpdates(this); ascolto = false }
         // in guida serve un segnale al secondo; a mappa ferma basta molto meno, e il GPS consuma
-        val ogni = if (guida != null) 1000L else if (risparmia) 5000L else 2500L; val metri = if (guida != null) 0f else 2f
+        val ogni = if (guida != null) 1000L else if (risparmia) 5000L else 2500L
         val tutti = lm.allProviders
         val scelti = listOfNotNull(if (Build.VERSION.SDK_INT >= 31 && LocationManager.FUSED_PROVIDER in tutti) LocationManager.FUSED_PROVIDER else null, LocationManager.GPS_PROVIDER.takeIf { it in tutti }, LocationManager.NETWORK_PROVIDER.takeIf { it in tutti && posizione == null })
-        for (n in scelti) { try { lm.getLastKnownLocation(n)?.let { if (posizione == null) onLocationChanged(it) }; lm.requestLocationUpdates(n, ogni, metri, this) ; ascolto = true } catch (e: Exception) { /* sensore non disponibile */ } }
+        for (n in scelti) { try { lm.getLastKnownLocation(n)?.let { if (posizione == null) onLocationChanged(it) }; lm.requestLocationUpdates(n, ogni, 0f, this) ; ascolto = true } catch (e: Exception) { /* sensore non disponibile */ } }
     }
     fun riposa() { if (guida == null) { lm.removeUpdates(this); ascolto = false } }
 
     private var vera: Location? = null; private var contata: Location? = null
-    private var ultimaPrecisa = 0L
+    private var ultimaPrecisa = 0L; private var ultimoGps = 0L; private val stabile = Stabile()
     override fun onLocationChanged(l: Location) {
+        // un solo sensore per volta: GPS e posizione di rete danno punti diversi e farebbero saltare l'auto avanti e indietro
+        val adesso = SystemClock.elapsedRealtime(); if (l.provider == LocationManager.GPS_PROVIDER) { if (!l.hasAccuracy() || l.accuracy <= 40) ultimoGps = adesso } else if (adesso - ultimoGps < 6000) return
         vera = l; if (prova) return
         // la rete dà posizioni grossolane: si scartano se il GPS sta rispondendo
         val acc = if (l.hasAccuracy()) l.accuracy.toDouble() else 30.0; val ora = SystemClock.elapsedRealtime()
         if (acc <= 35) ultimaPrecisa = ora else if (ora - ultimaPrecisa < 8000) return
         annota(l, acc); val primo = posizione == null
-        nuovaPosizione(l.latitude, l.longitude, if (l.hasBearing() && l.speed > 1) l.bearing.toDouble() else -1.0, if (l.hasSpeed()) l.speed.toDouble() else 0.0, acc)
+        stabile.segnale(l.latitude, l.longitude, acc, if (l.hasSpeed()) l.speed.toDouble() else -1.0, if (l.hasBearing()) l.bearing.toDouble() else -1.0, l.elapsedRealtimeNanos / 1e9, modo == "piedi")
+        nuovaPosizione(stabile.lat, stabile.lon, if (stabile.fermo) -1.0 else stabile.rotta, stabile.velocita, acc)
         if (primo && meta != null && percorsi.isEmpty()) ricalcola()
     }
     /** Aggiunge al diario il tratto fatto dall'ultimo segnale buono. */

@@ -165,3 +165,22 @@ async function viciniOverpass(tipo, p) {
     if (l.length || r > r0) return l.slice(0, 15);
   }
 }
+
+/** Toglie il tremolio del GPS: stesse regole dell'app (Stabile.java). */
+export class Stabile {
+  constructor() { this.pronto = false; this.rotta = -1; this.fermo = false; this.via = this.lontano = this.quieto = 0; }
+  segnale(q, acc, v, d0, t, piedi) {
+    acc = Math.max(3, acc); const dt = Math.max(.05, Math.min(30, t - this.tempo));
+    if (!this.pronto || (t - this.tempo > 60 && !(this.fermo && dist(this.p, q) < 40))) { Object.assign(this, { pronto: true, p: q.slice(), varianza: acc * acc, tempo: t, velocita: Math.max(0, v), fermo: false, via: 0, lontano: 0, quieto: 0, peso: 0 }); if (d0 >= 0) this.rotta = d0; return this; }
+    const d = dist(this.p, q), parte = piedi ? .55 : 1.4, sosta = piedi ? .3 : .8, u = v >= 0 ? v : d > acc ? d / dt : 0, verso = (k) => { this.p = [this.p[0] + (q[0] - this.p[0]) * k, this.p[1] + (q[1] - this.p[1]) * k]; }; this.tempo = t;
+    if (this.fermo) {
+      const soglia = Math.max(piedi ? 10 : 14, Math.min(60, acc * 1.4)); this.via = u > parte ? this.via + 1 : 0; this.lontano = d > soglia ? this.lontano + 1 : 0;
+      if (this.lontano >= 4 && v >= 0 && !this.via) { verso(Math.min(1, .7 * dt / d)); this.velocita = 0; return this; }
+      if (this.via >= 2 || u > parte * 3 || this.lontano >= 4) { this.fermo = false; this.via = this.lontano = this.quieto = 0; this.varianza = acc * acc * 4; }
+      else { this.velocita = 0; if (d <= soglia) { const p = 1 / (acc * acc); this.peso = Math.min(this.peso + p, 60 * p); verso(p / this.peso * .5); } return this; }
+    }
+    this.varianza += dt * Math.max(piedi ? 1.2 : 2.5, u * 1.3) ** 2; const k = this.varianza / (this.varianza + acc * acc); verso(k); this.varianza *= 1 - k;
+    this.velocita = u; if (d0 >= 0 && u > (piedi ? .7 : 1.5)) this.rotta = d0; this.quieto = u < sosta ? this.quieto + 1 : 0;
+    if (this.quieto >= 3) { this.fermo = true; this.peso = 4 / (acc * acc); this.velocita = 0; this.via = this.lontano = 0; } return this;
+  }
+}

@@ -1,4 +1,4 @@
-import { calcola, Guida, frase, nomeVia, metri, tempo, cerca, puntoA, dist, sole, unisci, chiaveVoce, vicini, UTILI, voceMetri } from './nucleo.js';
+import { calcola, Guida, frase, nomeVia, metri, tempo, cerca, puntoA, dist, sole, unisci, chiaveVoce, vicini, UTILI, voceMetri, Stabile } from './nucleo.js';
 import * as conto from './conto.js';
 import * as gente from './amici.js';
 import * as diario from './diario.js';
@@ -176,8 +176,11 @@ function annota(c, t) { // aggiunge al diario il tratto fatto dall'ultimo segnal
   const r = guida ? percorsi[scelto] : null, man = r ? [...r.man].reverse().find((m) => m.at <= (guida.at ?? r.cum[guida.seg] ?? 0)) : null;
   diario.passo({ lat: q[1], lon: q[0], metri: d, secondi: s, velocita: v, autostrada: /^(A|RA)\s?\d/.test(man?.ref ?? ''), limite: r?.limit[guida.seg] ?? 0, piedi });
 }
+const stabile = new Stabile();
 function posizione(c) {
-  const p = [c.longitude, c.latitude], v = c.speed ?? 0; if (c.heading != null && !Number.isNaN(c.heading) && v > 1) S.rotta = c.heading; S.vel = v; const primo = !S.qui; S.qui = p;
+  // da fermi l'auto resta ferma: il segnale che balla di qualche metro non la muove
+  stabile.segnale([c.longitude, c.latitude], c.accuracy ?? 30, Number.isFinite(c.speed) ? c.speed : -1, Number.isFinite(c.heading) ? c.heading : -1, performance.now() / 1000, S.opz.modo === 'piedi');
+  const p = stabile.p.slice(), v = stabile.velocita; if (stabile.rotta >= 0) S.rotta = stabile.rotta; S.vel = v; const primo = !S.qui; S.qui = p;
   if (guida) { segui(p, S.rotta, v, c.accuracy ?? 10); return; }
   if (primo && meta && !percorsi.length) { muovi(p, 0, 1); vaiA(meta); return; }
   muovi(p, S.rotta >= 0 ? S.rotta : 0); if (primo) mappa.easeTo({ center: p, zoom: vicino(), pitch: inclina(), duration: 1600 });
