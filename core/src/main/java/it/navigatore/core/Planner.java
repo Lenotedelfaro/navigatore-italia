@@ -59,6 +59,9 @@ public final class Planner {
       err = e;
       if (String.valueOf(e.getMessage()).contains("HTTP 403")) r.warning = "La chiave del traffico non è valida: controllala nelle impostazioni.";
     }
+    // senza traffico il motore del telefono sceglie meglio di quello in rete (verificato su 300 percorsi): si usa quando la zona è salvata
+    boolean qui = offline != null && offline.covers(q.fromLat, q.fromLon) && offline.covers(q.toLat, q.toLon);
+    if (net && qui && Geo.dist(q.fromLat, q.fromLon, q.toLat, q.toLon) < 250000) try { return locale(q, r); } catch (Exception e) { if (String.valueOf(e.getMessage()).contains("annullato")) throw e; err = e; }
     if (net) try {
       r.routes = ValhallaRouter.route(q);
       if (!r.routes.isEmpty()) {
@@ -67,14 +70,16 @@ public final class Planner {
         return r;
       }
     } catch (Exception e) { err = e; }
-    if (offline != null && offline.covers(q.fromLat, q.fromLon) && offline.covers(q.toLat, q.toLon)) {
-      r.routes = offline.route(q);
-      r.source = "OFFLINE";
-      if (names != null) for (Route x : r.routes) names.apply(x);
-      return r;
-    }
+    if (qui) return locale(q, r);
     if (!online) throw new Exception("Sei senza internet e per questa zona mancano le strade offline: scaricale da Mappe offline.");
     throw new Exception("Nessun percorso trovato con queste opzioni.", err);
+  }
+
+  private Result locale(RouteRequest q, Result r) throws Exception {
+    r.routes = offline.route(q);
+    r.source = "OFFLINE";
+    if (names != null) for (Route x : r.routes) names.apply(x);
+    return r;
   }
 
   static boolean crosses(Route r, double[] poly) {

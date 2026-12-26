@@ -1,5 +1,5 @@
-giro=20
-modo=valhalla confronto
+giro=21
+modo=perdite confronto
 seme=777
 quanti=120
-tetto=650
+tetto=900

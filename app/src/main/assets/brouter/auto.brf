@@ -257,7 +257,8 @@ assign costfactor =
   else if is_avoided_motorway then 10
   else if ( and avoid_ferries route=ferry ) then 10000
   else min 9999
-  add ( switch highway=primary|primary_link 0.35 switch highway=secondary|secondary_link 0.5 switch highway=tertiary|tertiary_link 0.65 switch highway=unclassified|residential|living_street|service 0.9 switch highway=trunk 0 0 )
+  add multiply ( if or curvy prefer_unpaved then 0 else 1 )   # peso del traffico tipico: le strade fra i paesi si intasano, le autostrade molto meno
+      ( switch highway=primary|primary_link 0.35 switch highway=secondary|secondary_link 0.5 switch highway=tertiary|tertiary_link 0.65 switch highway=unclassified|residential|living_street|service 0.9 0 )
   add ( if toll=yes then 0.0001 else 0 ) # tiene il dato del pedaggio nel risultato
   add multiply prefer_unpaved ( if isunpaved then 0 else 3 )
   add multiply curvy

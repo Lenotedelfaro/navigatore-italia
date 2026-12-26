@@ -37,15 +37,14 @@ public final class OfflineRouter {
       // partenza o arrivo su una strada isolata, per esempio un centro storico chiuso alle auto: si usa la strada aperta più vicina
       String m = e.getCause() == null ? "" : String.valueOf(e.getCause().getMessage());
       if (q.mode == RouteRequest.Mode.PIEDI || !m.contains("island")) throw e;
-      boolean arrivo = m.contains("target");
-      RouteRequest c = q.copy(); c.alternatives = 0;
-      for (double r = 70; r <= 700; r *= 1.6) for (int i = 0; i < 8; i++) {
-        double a = i * Math.PI / 4 + r, la = r * Math.cos(a) / 111320, lo = r * Math.sin(a) / (111320 * Math.cos(Math.toRadians(q.toLat)));
-        if (arrivo) { c.toLat = q.toLat + la; c.toLon = q.toLon + lo; } else { c.fromLat = q.fromLat + la; c.fromLon = q.fromLon + lo; }
+      // il messaggio non dice con certezza quale dei due capi è isolato: si provano entrambi, allargandosi un po' alla volta
+      for (double r = 70; r <= 700; r *= 1.6) for (int i = 0; i < 16; i++) {
+        double a = (i / 2) * Math.PI / 4 + r, la = r * Math.cos(a) / 111320, lo = r * Math.sin(a) / (111320 * Math.cos(Math.toRadians(q.toLat)));
+        RouteRequest c = q.copy(); c.alternatives = 0;
+        if (i % 2 == 0) { c.toLat = q.toLat + la; c.toLon = q.toLon + lo; } else { c.fromLat = q.fromLat + la; c.fromLon = q.fromLon + lo; }
         try { calcola(c); } catch (Exception x) {
           String n = x.getCause() == null ? "" : String.valueOf(x.getCause().getMessage());
           if (n.contains("terminated") || n.contains("killed")) throw x;
-          if (n.contains("island") && n.contains("target") != arrivo) return route(c); // ora è l'altro capo a essere isolato
           continue;
         }
         c.alternatives = q.alternatives; return calcola(c);
