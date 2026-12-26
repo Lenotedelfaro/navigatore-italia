@@ -9,6 +9,7 @@ adb shell wm size 720x1600; adb shell wm density 280
 apri() { adb shell am force-stop $A; adb shell am start -W -n $A/.MainActivity --ez prova true "$@"; }
 foto() { if adb shell dumpsys window | grep -q "Application Not Responding"; then adb shell input tap 360 930; sleep 3; fi; adb exec-out screencap -p > schermate/$1.png; }
 adb shell settings put global hide_error_dialogs 1; adb logcat -G 8M; adb logcat -c
+if [ "$PARTE" != 2 ]; then # prima metà: mappa, guida e pagine
 apri --es stile giorno --es notte mai --es fase casa --ez diario true; sleep 60; foto 1-casa
 apri --es stile giorno --es notte sempre --es fase casa --ez raccolte true --es zoom 15.3; sleep 70; foto 1-notte-farmacie
 apri --es stile giorno --es notte mai --es fase casa --es zoom 15.3; sleep 45; foto 1-benzinai
@@ -28,6 +29,8 @@ apri --es stile rilievo --es notte mai --es fase itinerari --ez lungo true; slee
 apri --es stile giorno --es fase pagina --es pagina vista; sleep 25; foto 6-vista
 apri --es stile giorno --es fase pagina --es pagina opzioni; sleep 15; adb shell input swipe 360 1300 360 300 300; sleep 3; foto 6-opzioni
 apri --es stile giorno --es fase pagina --es pagina zone; sleep 25; foto 6-mappe
+fi
+if [ "$PARTE" != 1 ]; then # seconda metà: amici, aggiornamento e uso senza rete
 # amicizie, con il servizio PHP in esecuzione sul computer di prova
 adb reverse tcp:8099 tcp:8099; K=$(cat amico.txt); L="--es sito http://localhost:8099/ --es amici $K"
 apri --es stile giorno --es fase casa --ez impara true $L; sleep 25; foto 6-impara
@@ -59,6 +62,7 @@ adb shell svc wifi disable; adb shell svc data disable; sleep 5
 adb shell ping -c 1 -W 3 1.1.1.1 >> schermate/file.txt 2>&1
 apri --es stile giorno --es fase itinerari --ez lungo true; sleep 75; foto 8-offline-firenze
 apri --es stile giorno --es notte sempre --es fase guida; sleep 150; foto 9-offline-guida
+fi
 adb logcat -d | grep -iE "AndroidRuntime|FATAL|filament|Mbgl|navigatore" | tail -300 > schermate/registro.txt
 adb shell dumpsys gfxinfo $A | head -40 > schermate/grafica.txt
 [ -n "$ERRORE" ] && exit 1
