@@ -24,6 +24,8 @@ public final class Route {
   public double delay = -1;
   public double ascent;
   public double unpavedMeters;
+  /** Quota del percorso su strade di cui si conosce la velocità vera, fra 0 e 1. */
+  public double noti;
   public boolean toll, motorway, ferry, offline;
   /** Strada principale, per esempio A1 oppure Via Emilia. */
   public String via = "", ref = "";

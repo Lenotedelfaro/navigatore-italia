@@ -39,6 +39,8 @@ class Diario(private val c: Context) {
         while (true) { val id = v(); k += v(); if (col < k) return id }
     }
 
+    /** Nome del comune in cui cade un punto, vuoto se fuori dall'Italia. */
+    fun nomeComune(lat: Double, lon: Double): String = try { val i = comune(lat, lon); if (i > 0) nomi.getJSONArray(i - 1).getString(0) else "" } catch (e: Exception) { "" }
     private fun mese(t: Long = System.currentTimeMillis()): String { val g = Calendar.getInstance().apply { timeInMillis = t }; return String.format(java.util.Locale.ROOT, "%04d-%02d", g.get(Calendar.YEAR), g.get(Calendar.MONTH) + 1) }
     private fun figlio(o: JSONObject, k: String) = o.optJSONObject(k) ?: JSONObject().also { o.put(k, it) }
     private fun piu(o: JSONObject, k: String, x: Double) { o.put(k, Math.round((o.optDouble(k, 0.0) + x) * 10) / 10.0) }

@@ -12,6 +12,7 @@ public final class Planner {
   public OfflineRouter offline;
   public StreetNames names;
   public Ztl ztl;
+  public Strade strade;
   public String tomtomKey = "";
   /** true per non usare mai la rete. */
   public boolean onlyOffline;
@@ -44,7 +45,10 @@ public final class Planner {
       double gap = Geo.dist(x.lat[e], x.lon[e], q.toLat, q.toLon);
       if (gap > 200) r.warning = (r.warning.isEmpty() ? "" : r.warning + " ") + "Con questo mezzo si arriva a " + NavEngine.shortDistance(gap) + " dalla destinazione: il resto è a piedi.";
     }
-    if (!r.source.equals("TRAFFICO")) for (Route x : r.routes) Orario.adatta(x, q.mode, java.util.Calendar.getInstance());
+    if (!r.source.equals("TRAFFICO")) {
+      java.util.Calendar ora = java.util.Calendar.getInstance();
+      for (Route x : r.routes) { Orario.adatta(x, q.mode, ora); if (strade != null && q.mode == RouteRequest.Mode.AUTO) strade.applica(x, ora); }
+    }
     label(r.routes);
     return r;
   }

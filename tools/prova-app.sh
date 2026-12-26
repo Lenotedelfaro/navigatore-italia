@@ -10,8 +10,13 @@ apri() { adb shell am force-stop $A; adb shell am start -W -n $A/.MainActivity -
 foto() { if adb shell dumpsys window | grep -q "Application Not Responding"; then adb shell input tap 360 930; sleep 3; fi; adb exec-out screencap -p > schermate/$1.png; }
 adb shell settings put global hide_error_dialogs 1; adb logcat -G 8M; adb logcat -c
 apri --es stile giorno --es notte mai --es fase casa --ez diario true; sleep 60; foto 1-casa
+apri --es stile giorno --es notte sempre --es fase casa --ez raccolte true --es zoom 15.3; sleep 70; foto 1-notte-farmacie
+apri --es stile giorno --es notte mai --es fase casa --es zoom 15.3; sleep 45; foto 1-benzinai
+for g in benzinai farmacie; do apri --es stile giorno --es notte mai --es fase vicini --es pagina $g; sleep 22; foto 1-vicini-$g; done
 for g in menu statistiche simula luoghi voci profilo stile; do apri --es stile giorno --es notte mai --es fase pagina --es pagina $g; sleep 14; foto 6-$g; done
 apri --es stile giorno --es fase itinerari; sleep 50; foto 2-itinerari
+apri --es stile giorno --es fase guida --ez autostrada true; sleep 75; foto 3-autostrada
+apri --es stile giorno --es fase guida --ez finto-velox true; sleep 60; foto 3-velox
 apri --es stile giorno --es fase guida --es auto utilitaria; sleep 80; foto 3-guida
 apri --es stile realistico --es notte mai --es vista strada --es fase guida --es auto suv; sleep 150; foto 4-strada
 apri --es stile realistico --es notte sempre --es vista strada --es fase guida; sleep 130; foto 4-strada-notte

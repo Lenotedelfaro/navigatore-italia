@@ -54,13 +54,17 @@ class MainActivity : ComponentActivity() {
     private fun provaAutomatica() {
         intent.getStringExtra("stile")?.let { m.memoria.stile = it }; intent.getStringExtra("notte")?.let { m.memoria.notte = it }; m.memoria.vista = intent.getStringExtra("vista") ?: "dietro"; intent.getStringExtra("modo")?.let { m.memoria.modo = it }; intent.getStringExtra("auto")?.let { m.memoria.auto = it }; m.memoria.imposta("caselli", intent.getBooleanExtra("caselli", false))
         lifecycleScope.launch {
-            delay(3000); m.fissa(44.4938, 11.3387); if (intent.getStringExtra("fase") == "casa") return@launch
+            delay(3000); if (intent.getBooleanExtra("autostrada", false)) m.fissa(44.4075, 11.2575) else m.fissa(44.4938, 11.3387)
+            if (intent.getBooleanExtra("raccolte", false)) launch(kotlinx.coroutines.Dispatchers.IO) { m.raccolte.aggiorna(); android.util.Log.i("navigatore", "raccolte: ${m.raccolte.benzinai.size} benzinai, ${m.raccolte.farmacie.size} farmacie, ${m.raccolte.velox.size} autovelox, ${m.raccolte.aree.size} aree") }
+            intent.getStringExtra("zoom")?.toDoubleOrNull()?.let { m.guardaDa = it }
+            if (intent.getStringExtra("fase") == "vicini") { m.apriVicini = intent.getStringExtra("pagina") ?: ""; return@launch }
+            if (intent.getStringExtra("fase") == "casa") return@launch
             if (intent.getStringExtra("fase") == "aggiorna") { m.memoria.salva(Luogo("Casa di prova", "", 44.5, 11.3), "casa"); m.manutenzione(true); repeat(120) { if (m.aggiornamenti.pronta.isEmpty()) delay(500) }; android.util.Log.i("navigatore", "aggiornamento: ${m.aggiornamenti.pronta} ${m.aggiornamenti.stato}"); m.apri = "app"; delay(6000); m.aggiornamenti.installa(); return@launch }
             if (intent.getStringExtra("fase") == "pagina") { m.apri = intent.getStringExtra("pagina") ?: ""; return@launch }
-            delay(1500); m.vaiA(if (intent.getBooleanExtra("lungo", false)) Luogo("Firenze", "Piazza del Duomo", 43.7731, 11.2560) else Luogo("Fiera di Bologna", "Viale Aldo Moro, Bologna", 44.5100, 11.3600))
+            delay(1500); m.vaiA(if (intent.getBooleanExtra("lungo", false) || intent.getBooleanExtra("autostrada", false)) Luogo("Firenze", "Piazza del Duomo", 43.7731, 11.2560) else Luogo("Fiera di Bologna", "Viale Aldo Moro, Bologna", 44.5100, 11.3600))
             if (intent.getStringExtra("fase") == "itinerari") return@launch
             repeat(60) { if (m.percorsi.isEmpty()) delay(500) }
-            delay(1500); m.parti(true)
+            delay(1500); m.parti(true); if (intent.getBooleanExtra("autostrada", false)) m.rapidita = 20; if (intent.getBooleanExtra("finto-velox", false)) m.provaVelox()
         }
     }
 }

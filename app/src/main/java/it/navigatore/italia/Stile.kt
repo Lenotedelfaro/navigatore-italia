@@ -33,7 +33,7 @@ object Stile {
     private fun vuoto() = obj("type" to "geojson", "data" to obj("type" to "FeatureCollection", "features" to JSONArray()))
     private fun largo(k: Double) = arr("interpolate", arr("exponential", 1.5), arr("zoom"), 6, 3.5 * k, 13, 6 * k, 16, 15 * k, 18, 30 * k, 20, 62 * k, 22, 110 * k)
 
-    fun crea(c: Context, nome: String, mappe: List<File>, online: Boolean, chiave: String, traffico: Boolean, piedi: Boolean, mostra: (String) -> Boolean): String {
+    fun crea(c: Context, nome: String, mappe: List<File>, online: Boolean, chiave: String, traffico: Boolean, piedi: Boolean, prezzi: Boolean, farmacie: Boolean, mostra: (String) -> Boolean): String {
         val j = JSONObject(String(Risorse.byte(c, "stili/$nome.json")))
         val sprite = j.getString("sprite").removePrefix("asset://"); j.put("sprite", Risorse.indirizzo(c, sprite, "$sprite.json"))
         val src = j.getJSONObject("sources"); val col = j.getJSONObject("metadata").getJSONObject("colori")
@@ -42,7 +42,9 @@ object Stile {
         val vet = if (locali.isEmpty()) listOf("mappa") else locali.map { it.first } + if (online) listOf("mappa") else emptyList()
         locali.forEach { (id, u) -> src.put(id, obj("type" to "vector", "url" to u)) }
         if (nome.startsWith("satellite") && chiave.isNotEmpty()) src.put("satellite", obj("type" to "raster", "tileSize" to 256, "maxzoom" to 19, "tiles" to arr("https://api.tomtom.com/map/1/tile/sat/main/{z}/{x}/{y}.jpg?key=$chiave"), "attribution" to "© TomTom"))
-        for (s in listOf("percorso", "alternative", "segni", "velox", "amici")) src.put(s, vuoto())
+        for (s in listOf("percorso", "alternative", "segni", "velox", "mobili", "prezzi", "farmacie", "amici")) src.put(s, vuoto())
+        // la linea del percorso si disegna subito, senza mettersi in coda dietro ai pezzi di mappa: altrimenti, senza rete, può mancare per minuti
+        for (s in listOf("percorso", "alternative")) src.getJSONObject(s).put("synchronousUpdate", true).put("maxzoom", 15)
         val conTraffico = traffico && chiave.isNotEmpty() && online
         if (conTraffico) src.put("traffico", obj("type" to "raster", "tileSize" to 256, "tiles" to arr("https://api.tomtom.com/traffic/map/4/tile/flow/relative0/{z}/{x}/{y}.png?key=$chiave"), "attribution" to "© TomTom"))
 
@@ -63,6 +65,9 @@ object Stile {
             if ((id == "satellite" || id == "rilievo") && !online) continue
             if (id == "luoghi-utili") nuovi.put(velo)
             if (id.startsWith("utile-") && !mostra(id)) continue
+            // con i dati del sito i distributori hanno i prezzi e le farmacie gli orari: quelli della mappa sarebbero doppioni
+            if (id == "utile-benzinai" && prezzi) continue
+            if (id == "luoghi-utili" && (farmacie || !mostra("utile-farmacie"))) { val c = l.getJSONArray("filter").getJSONArray(2); val n = JSONArray(); for (q in 0 until c.length()) if (c.getString(q) != "pharmacy") n.put(c.getString(q)); l.getJSONArray("filter").put(2, n) }
             if (l.optString("source") != "mappa") { nuovi.put(l); continue }
             // fuori dalle zone salvate serve la mappa in rete; dentro, disegnarla due volte rallenta e raddoppia i nomi
             for (s in vet) {
@@ -72,6 +77,21 @@ object Stile {
                 nuovi.put(n)
             }
         }
+        val scuro = col.optBoolean("scuro") || nome.endsWith("notte") || nome.startsWith("satellite"); val testo = obj("text-color" to if (scuro) "#ffffff" else "#23303a", "text-halo-color" to if (scuro) "#101418" else "#ffffff", "text-halo-width" to 1.6)
+        val grande = arr("interpolate", arr("linear"), arr("zoom"), 13, 0.8, 17, 1.15)
+        if (prezzi && mostra("utile-benzinai")) nuovi.put(obj("id" to "utile-benzinai", "type" to "symbol", "source" to "prezzi", "minzoom" to 11.5,
+            "layout" to obj("icon-image" to "carburante", "icon-size" to grande, "icon-padding" to 1, "symbol-sort-key" to arr("get", "ordine"), "text-field" to arr("step", arr("zoom"), arr("get", "breve"), 15, arr("get", "tutti")), "text-font" to arr("Overpass Bold"), "text-size" to arr("interpolate", arr("linear"), arr("zoom"), 12, 11.5, 17, 13.5), "text-offset" to arr(0, 1.3), "text-anchor" to "top", "text-optional" to true, "text-max-width" to 14), "paint" to JSONObject(testo.toString())))
+        if (farmacie && mostra("utile-farmacie")) {
+            // croce accesa: un alone verde sotto il simbolo, solo di sera, di notte e nelle feste
+            val accesa = arr("==", arr("get", "accesa"), true)
+            nuovi.put(obj("id" to "alone-largo", "type" to "circle", "source" to "farmacie", "minzoom" to 10, "filter" to accesa, "paint" to obj("circle-color" to "#1dff7a", "circle-radius" to arr("interpolate", arr("linear"), arr("zoom"), 10, 12, 16, 44), "circle-blur" to 1, "circle-opacity" to if (scuro) 0.75 else 0.6)))
+            nuovi.put(obj("id" to "alone", "type" to "circle", "source" to "farmacie", "minzoom" to 10, "filter" to accesa, "paint" to obj("circle-color" to "#5cffa2", "circle-radius" to arr("interpolate", arr("linear"), arr("zoom"), 10, 7, 16, 24), "circle-blur" to 0.6, "circle-opacity" to 0.85)))
+            nuovi.put(obj("id" to "utile-farmacie", "type" to "symbol", "source" to "farmacie", "minzoom" to 13, "filter" to arr("!=", arr("get", "accesa"), true),
+                "layout" to obj("icon-image" to "farmacia", "icon-size" to arr("interpolate", arr("linear"), arr("zoom"), 13, 0.7, 17, 1), "text-field" to arr("step", arr("zoom"), "", 16, arr("get", "name")), "text-font" to arr("Overpass Medium"), "text-size" to 11.5, "text-offset" to arr(0, 1.35), "text-anchor" to "top", "text-optional" to true, "text-max-width" to 8), "paint" to JSONObject(testo.toString()).put("icon-opacity", arr("case", arr("==", arr("get", "spenta"), true), 0.55, 1))))
+            nuovi.put(obj("id" to "utile-farmacie-aperte", "type" to "symbol", "source" to "farmacie", "minzoom" to 10, "filter" to accesa,
+                "layout" to obj("icon-image" to "farmacia-accesa", "icon-size" to grande, "icon-allow-overlap" to true, "text-field" to arr("step", arr("zoom"), "", 13, arr("get", "nota"), 15.5, arr("concat", arr("get", "name"), "\n", arr("get", "nota"))), "text-font" to arr("Overpass Bold"), "text-size" to 12.5, "text-offset" to arr(0, 1.7), "text-anchor" to "top", "text-optional" to true, "text-max-width" to 10), "paint" to obj("text-color" to if (scuro) "#8dffbc" else "#006b34", "text-halo-color" to if (scuro) "#08150d" else "#ffffff", "text-halo-width" to 1.8)))
+        }
+        nuovi.put(obj("id" to "mobili", "type" to "symbol", "source" to "mobili", "minzoom" to 10, "layout" to obj("icon-image" to "velox-mobile", "icon-allow-overlap" to true)))
         nuovi.put(obj("id" to "velox", "type" to "symbol", "source" to "velox", "minzoom" to 11, "layout" to obj("icon-image" to "autovelox", "icon-allow-overlap" to true)))
         val punto = arr("==", arr("geometry-type"), "Point")
         nuovi.put(obj("id" to "amici-punti", "type" to "circle", "source" to "amici", "filter" to punto, "paint" to obj("circle-radius" to 11, "circle-color" to "#c2189b", "circle-stroke-color" to "#ffffff", "circle-stroke-width" to 3)))

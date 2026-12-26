@@ -60,7 +60,8 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         val c = x.projection.toScreenLocation(p); val r = 18 * resources.displayMetrics.density
         val f = x.queryRenderedFeatures(android.graphics.RectF(c.x - r, c.y - r, c.x + r, c.y + r), *ids.toTypedArray()).firstOrNull { it.geometry() is org.maplibre.geojson.Point } ?: return false
         val g = f.geometry() as org.maplibre.geojson.Point; fun t(k: String) = if (f.hasNonNullValueForProperty(k)) f.getStringProperty(k) else ""
-        m.vaiA(Luogo(t("name:it").ifEmpty { t("name").ifEmpty { "Distributore" } }, "", g.latitude(), g.longitude())); return true
+        val tipo = f.getStringProperty("icona")?.let { "farmacia" } ?: if (f.hasProperty("tutti")) "benzinaio" else ""
+        m.vaiA(Luogo(t("name:it").ifEmpty { t("name").ifEmpty { "Distributore" } }, "", g.latitude(), g.longitude(), tipo)); return true
     }
 
     /** Ricarica lo stile se è cambiato qualcosa. */
@@ -80,11 +81,12 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         fun metti(id: String, g: String) { if (inviati[id] != g) { inviati[id] = g; s.getSourceAs<GeoJsonSource>(id)?.setGeoJson(g) } }
         fun insieme(f: List<String>) = """{"type":"FeatureCollection","features":[${f.joinToString(",")}]}"""
         fun punto(la: Double, lo: Double, i: String) = """{"type":"Feature","properties":{"icona":"$i"},"geometry":{"type":"Point","coordinates":[$lo,$la]}}"""
-        val r = m.percorsi.getOrNull(m.scelto)
+        val r = m.guida?.route ?: m.percorsi.getOrNull(m.scelto)
         metti("percorso", insieme(listOfNotNull(r?.toGeoJson())))
         metti("alternative", insieme(if (m.guida != null) emptyList() else m.percorsi.filter { it !== r }.map(Route::toGeoJson)))
         metti("segni", insieme(listOfNotNull(m.meta?.let { punto(it.lat, it.lon, "arrivo") }, m.memoria.sosta?.let { punto(it.lat, it.lon, "sosta") })))
         metti("amici", insieme(m.amici.amici.flatMap { a -> val v = a.viaggio; if (v == null) emptyList() else listOf("""{"type":"Feature","properties":{},"geometry":{"type":"LineString","coordinates":${v.linea}}}""", """{"type":"Feature","properties":{"nome":${JSONObject.quote(a.nome)}},"geometry":{"type":"Point","coordinates":[${v.lon},${v.lat}]}}""") }))
+        metti("mobili", insieme(m.mobili.map { punto(it.lat, it.lon, "velox-mobile") }))
         metti("velox", insieme(m.velox.map { punto(it[0], it[1], "autovelox") }))
     }
 
@@ -115,17 +117,20 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
     /** Allarga fino a vedere tutto il percorso. */
     fun intero() { val r = m.guida?.route ?: m.percorsi.getOrNull(m.scelto) ?: return; inquadra(listOf(r)) }
 
-    fun centra(lat: Double, lon: Double, z: Double = when (m.memoria.vista) { "strada", "cofano" -> 18.6; "alto" -> 17.8; "ampia" -> 14.6; else -> 16.2 }, inclina: Double = if (!m.tre) 0.0 else if (m.memoria.vista == "ampia") 45.0 else 58.0) {
+    fun centra(lat: Double, lon: Double, z: Double = when (m.memoria.vista) { "strada", "cofano" -> 18.6; "alto" -> 17.8; "ampia" -> 14.6; else -> if (m.guardaDa > 0) m.guardaDa else 16.2 }, inclina: Double = if (!m.tre) 0.0 else if (m.memoria.vista == "ampia") 45.0 else 58.0) {
         map?.animateCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng(lat, lon)).zoom(z).tilt(inclina).padding(0.0, 0.0, 0.0, 0.0).build()), 1100)
     }
 
-    // sui telefoni lenti la linea può perdersi mentre la mappa si carica: poco dopo la partenza si rimanda, senza interrogare la mappa (bloccherebbe l'app)
-    private var lineaDi: Any? = null; private var stileDi: Any? = null; private var lineaDal = 0L; private var rimandi = 0
-    private fun ripassaLinea(t: Long) {
-        val g = m.guida?.route; val s = stile; if (g == null || s == null) { lineaDi = null; return }
-        if (lineaDi !== g || stileDi !== s) { lineaDi = g; stileDi = s; lineaDal = t; rimandi = 0; return }
-        if (rimandi > 1 || t - lineaDal < (if (rimandi == 0) 6 else 25) * 1_000_000_000L) return
-        rimandi++; inviati["percorso"]?.let { s.getSourceAs<GeoJsonSource>("percorso")?.setGeoJson(it) }
+    // distributori e farmacie intorno a quello che si guarda: si rifanno quando la mappa si sposta, non a ogni fotogramma
+    private var visti = ""; private var guardati = 0L; private val fuori = java.util.concurrent.Executors.newSingleThreadExecutor(); private var alLavoro = false
+    private fun intorno(t: Long, x: MapLibreMap) {
+        if (alLavoro || t - guardati < 700_000_000L) return; guardati = t; val s = stile ?: return; val c = x.cameraPosition; val p = c.target ?: return; val z = c.zoom; val r = m.raccolte
+        val b = m.memoria.attiva("utile-benzinai") && r.benzinai.isNotEmpty() && z > 11.2; val f = m.memoria.attiva("utile-farmacie") && r.farmacie.isNotEmpty() && z > 9.8
+        val raggio = (width.coerceAtLeast(height) / resources.displayMetrics.density * 40075016.7 / 512 / Math.pow(2.0, z) * Math.cos(Math.toRadians(p.latitude)) * 1.1).coerceIn(900.0, 40_000.0); val q = raggio / 111_000 * 0.3
+        val chi = "${Math.round(p.latitude / q)} ${Math.round(p.longitude / q)} ${Math.round(Math.log(raggio) * 3)} $b $f ${m.memoria.carburante} ${r.versione} ${System.currentTimeMillis() / 300_000} ${System.identityHashCode(s)}"
+        if (chi == visti) return; visti = chi; alLavoro = true; val la = p.latitude; val lo = p.longitude; val k = m.memoria.carburante
+        fuori.execute { val vuoto = """{"type":"FeatureCollection","features":[]}"""; val a = if (b) r.disegnaBenzinai(la, lo, raggio, k) else vuoto; val d = if (f) r.disegnaFarmacie(la, lo, raggio) else vuoto
+            post { alLavoro = false; if (stile === s) { for ((id, g) in listOf("prezzi" to a, "farmacie" to d)) if (inviati[id] != g) { inviati[id] = g; s.getSourceAs<GeoJsonSource>(id)?.setGeoJson(g) } } } }
     }
 
     fun parti() { if (!attiva) { attiva = true; ultimo = 0; Choreographer.getInstance().postFrameCallback(this) } }
@@ -162,7 +167,7 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
                 x.moveCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng(pLat + avanti * Math.cos(a) / 111320, pLon + avanti * Math.sin(a) / (111320 * coseno))).zoom(zoom).bearing(pDir).tilt(60.0).padding(lato, height * 0.55, 0.0, 0.0).build()))
             } else x.moveCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng(pLat, pLon)).zoom(zoom).bearing(if (vista == "nord") 0.0 else pDir).tilt(if (!m.tre) 0.0 else if (vista == "ampia") 48.0 else 60.0).padding(lato, margine, 0.0, 0.0).build()))
         }
-        ripassaLinea(t)
+        intorno(t, x)
         val c = x.cameraPosition; val pad = c.padding
         c.target?.let { q.lat = it.latitude; q.lon = it.longitude }
         q.zoom = c.zoom; q.rotta = c.bearing; q.inclina = c.tilt

@@ -110,6 +110,7 @@ class Ricerca : Planner.Ztl {
 class Utile(val id: String, val nome: String, val generico: String, val raggio: Int, val sql: String, val filtro: String, vararg val tag: String)
 val UTILI = listOf(
     Utile("benzinai", "Benzinai", "Distributore", 6000, "tipo='carburante'", "[\"amenity\"=\"fuel\"]", "amenity:fuel"),
+    Utile("farmacie", "Farmacie", "Farmacia", 3000, "tipo='farmacia'", "[\"amenity\"=\"pharmacy\"]", "amenity:pharmacy"),
     Utile("pizzerie", "Pizzerie", "Pizzeria", 3000, "tipo='pizzeria' OR (tipo='ristorante' AND nome LIKE '%pizz%')", "[\"amenity\"~\"restaurant|fast_food\"][\"cuisine\"~\"pizza\"]", "amenity:restaurant", "amenity:fast_food"),
     Utile("commerciali", "Centri commerciali", "Centro commerciale", 20000, "tipo='commerciale' OR (tipo='supermercato' AND peso=26)", "[\"shop\"~\"^(mall|department_store)\$\"]", "shop:mall", "shop:department_store"),
     Utile("bar", "Bar", "Bar", 2000, "tipo='bar'", "[\"amenity\"~\"^(bar|cafe)\$\"]", "amenity:bar", "amenity:cafe"),
@@ -118,4 +119,4 @@ val UTILI = listOf(
     Utile("ricarica", "Colonnine", "Colonnina di ricarica", 6000, "tipo='ricarica'", "[\"amenity\"=\"charging_station\"]", "amenity:charging_station"),
 )
 /** Le categorie che hanno un simbolo sulla mappa. */
-val SULLA_MAPPA = UTILI.filter { it.id in setOf("benzinai", "pizzerie", "commerciali") }
+val SULLA_MAPPA = UTILI.filter { it.id in setOf("benzinai", "farmacie", "pizzerie", "commerciali") }

@@ -1,0 +1,28 @@
+name: Prezzi, farmacie e autovelox
+on:
+  workflow_dispatch:
+  schedule: [{ cron: '12 8 * * *' }, { cron: '42 3 * * 1' }]
+  push: { branches: [main, dati-prova], paths: ['tools/dati.py', '.github/workflows/dati.yml'] }
+permissions: { contents: write }
+concurrency: { group: dati }
+jobs:
+  prepara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Riprende i dati di ieri
+        run: mkdir -p uscita && git fetch -q --depth 1 origin dati && git archive FETCH_HEAD | tar x -C uscita || true
+      - name: Autovelox, aree di servizio e farmacie da OpenStreetMap
+        if: github.event_name != 'schedule' || github.event.schedule == '42 3 * * 1'
+        run: |
+          sudo apt-get install -yq osmium-tool > /dev/null; pip install -q osmium
+          curl -fsSL --retry 6 --retry-all-errors --retry-delay 20 -o i.osm.pbf https://download.geofabrik.de/europe/italy-latest.osm.pbf
+          osmium tags-filter -o f.osm.pbf i.osm.pbf n/highway=speed_camera nwr/highway=services nwr/amenity=pharmacy && rm i.osm.pbf
+          python tools/dati.py strada f.osm.pbf uscita
+      - name: Prezzi e turni di oggi
+        run: python tools/dati.py giorno uscita 2>&1 | tee uscita/registro.txt
+      - name: Pubblica
+        run: |
+          cd uscita && ls -la && rm -rf .git && git init -q -b dati && git add -A && git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Dati del $(date +%F)"
+          git push -fq https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY dati

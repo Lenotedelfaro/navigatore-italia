@@ -21,6 +21,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import it.navigatore.core.Geo
+import it.navigatore.core.Lungo
 import it.navigatore.core.Meteo
 import it.navigatore.core.NavEngine
 import it.navigatore.core.OfflineRouter
@@ -40,6 +41,13 @@ import java.io.File
 import kotlin.math.cos
 
 class Posizione(val lat: Double, val lon: Double, val dir: Double, val nanos: Long, val lungo: Double = -1.0)
+
+/** Un controllo di velocità più avanti. [tra] in metri; [limite] vale 0 se non si conosce. */
+data class Allerta(val mobile: Boolean, val tra: Int, val limite: Int)
+/** Un autovelox mobile segnalato da chi usa l'app. */
+class Segnale(val id: Int, val lat: Double, val lon: Double, val dir: Double, val fa: Int, val si: Int)
+/** La prossima area di servizio in autostrada. */
+data class Area(val nome: String, val tra: Int, val prezzo: String)
 
 /** Un percorso più rapido trovato durante il viaggio. */
 class Proposta(val route: Route, val minuti: Int)
@@ -61,6 +69,10 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     var cercaTesto by mutableStateOf("")
     /** Pagina da aprire, usata dalle prove automatiche. */
     var apri by mutableStateOf("")
+    var apriVicini by mutableStateOf("")
+    var guardaDa = 0.0
+    /** Un autovelox mobile finto più avanti, per le prove automatiche. */
+    fun provaVelox() { viewModelScope.launch { delay(9000); val g = guida ?: return@launch; val at = (stato?.along ?: 0.0) + 900; val p = StreetNames.pointAt(g.route, at.coerceAtMost(g.route.meters - 60)); val s = Segnale(-1, p[0], p[1], p[2], 60, 2); mobiliLungo = listOf(at.coerceAtMost(g.route.meters - 60) to s); mobili = listOf(s); giro++ } }
     var meteo by mutableStateOf(""); private set
     var guida by mutableStateOf<NavEngine?>(null); private set
     var stato by mutableStateOf<NavEngine.State?>(null); private set
@@ -76,9 +88,13 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     var mappaPronta by mutableStateOf(false)
     var online by mutableStateOf(true); private set
     var velox by mutableStateOf<List<DoubleArray>>(emptyList()); private set
+    var mobili by mutableStateOf<List<Segnale>>(emptyList()); private set
+    var allerta by mutableStateOf<Allerta?>(null); private set
+    var area by mutableStateOf<Area?>(null); private set
+    /** Autovelox mobile appena superato: si chiede se c'è ancora. */
+    var ancora by mutableStateOf<Segnale?>(null)
     /** Aumenta quando percorso o segnalini vanno ridisegnati. */
     var giro by mutableIntStateOf(0); private set
-    var veloxTra by mutableIntStateOf(-1); private set
 
     val modo get() = memoria.modo
     val veicolo: Veicolo get() = when (modo) { "moto" -> MOTO; "piedi" -> PIEDI; else -> if (memoria.auto == "mio" && modelloMio().exists()) MIO else AUTO.find { it.id == memoria.auto } ?: AUTO[0] }
@@ -96,6 +112,8 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     val aggiornamenti = Aggiornamenti(app)
     val conto = Conto(app)
     val amici = Amici(app) { aggiornamenti.sito }
+    val raccolte = Raccolte(app) { aggiornamenti.sito }
+    val abitudini = Abitudini(app, memoria, amici)
     /** Dopo il permesso di Google: utenza sul sito, amici e preferiti. */
     fun entrato(accordo: Boolean = false) { viewModelScope.launch { occupato = true
         val e = withContext(Dispatchers.IO) { try { leggiProfilo(); amici.entra(conto.gettone, accordo); amici.aggiorna(); "" } catch (e: Exception) { e.message ?: "Accesso non riuscito" } }
@@ -159,6 +177,8 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
             if (!subito) delay(6000)
             leggiBase(); if (memoria.tomtom.isEmpty()) { delay(20_000); leggiBase() }
             inviaKm()
+            try { abitudini.scambia() } catch (e: Exception) { /* il sito non risponde: si riprova alla prossima apertura */ }
+            if (memoria.rete != "mai") raccolte.aggiorna()
             if (memoria.rete != "mai" && zone.daControllare()) { zone.aggiornaCatalogo(); withContext(Dispatchers.Main) { zone.automatico(memoria.rete == "sempre", if (memoria.attiva("autozona")) posizione?.let { it.lat to it.lon } else null) } }
             if (memoria.rete != "mai" && aggiornamenti.daControllare() || subito) aggiornamenti.controlla(puo(), subito)
         }
@@ -171,13 +191,17 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
         catch (e: CancellationException) { throw e } catch (e: Exception) { if (!zitto) avviso = e.message ?: "Sincronizzazione non riuscita" } finally { occupato = false } } }
     suspend fun vicini(u: Utile): List<Luogo> {
         val p = posizione ?: throw java.io.IOException("Per cercare qui vicino serve la tua posizione."); controllaRete()
+        if (u.id == "benzinai" && raccolte.benzinai.isNotEmpty()) return raccolte.benzinaiVicini(p.lat, p.lon, 15_000.0, 60).map { it.luogo() }
+        if (u.id == "farmacie" && raccolte.farmacie.isNotEmpty()) return raccolte.farmacieVicine(p.lat, p.lon, 15_000.0, 60).map { it.luogo() }
         val casa = withContext(Dispatchers.IO) { ricerca.vicini(u, p.lat, p.lon) }
         if (casa.isNotEmpty() || !online) return casa
         return withContext(Dispatchers.IO) { ricerca.viciniOnline(u, p.lat, p.lon) }
     }
 
     private var lavoro: Job? = null; private var finta: Job? = null; private var rivedi: Job? = null
-    private var veloxLungo: List<Double> = emptyList(); private var veloxDetti = HashSet<Int>()
+    private var veloxLungo: List<Double> = emptyList(); private var veloxLimiti: List<Int> = emptyList(); private var veloxDetti = HashSet<Int>()
+    private var mobiliLungo: List<Pair<Double, Segnale>> = emptyList(); private var mobiliDetti = HashSet<Int>(); private var mobiliChiesti = HashSet<Int>()
+    private var areeLungo: List<Triple<Double, String, Benzinaio?>> = emptyList()
     private var ultimoRicalcolo = 0L; private var oltre = 0L
     private val lm = app.getSystemService(LocationManager::class.java)
     private val cm = app.getSystemService(ConnectivityManager::class.java)
@@ -196,7 +220,8 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
             val d = File(app.filesDir, "brouter").apply { mkdirs() }
             for (n in app.assets.list("brouter") ?: emptyArray()) { val f = File(d, n); val b = Risorse.byte(app, "brouter/$n"); if (!f.exists() || !f.readBytes().contentEquals(b)) f.writeBytes(b) }
             val mb = (app.getSystemService(ActivityManager::class.java).largeMemoryClass / 2).coerceIn(96, 320)
-            planner.offline = OfflineRouter(zone.cartella, d, mb); planner.ztl = ricerca
+            planner.offline = OfflineRouter(zone.cartella, d, mb); planner.ztl = ricerca; planner.strade = abitudini.strade
+            launch { raccolte.apri(); abitudini.apri() }
             withContext(Dispatchers.Main) { zone.aggiorna() }
             apriZone()
         }
@@ -209,7 +234,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
 
     fun apriZone() { viewModelScope.launch(Dispatchers.IO) { ricerca.apri(zone.indici()); planner.names = StreetNames(zone.mappe().mapNotNull { try { PmTiles(it) } catch (e: Exception) { null } }) } }
 
-    fun stileMappa() = Stile.crea(getApplication(), stile, zone.mappe(), online, memoria.tomtom, memoria.attiva("traffico"), modo == "piedi", memoria::attiva)
+    fun stileMappa() = Stile.crea(getApplication(), stile, zone.mappe(), online, memoria.tomtom, memoria.attiva("traffico"), modo == "piedi", raccolte.benzinai.isNotEmpty(), raccolte.farmacie.isNotEmpty(), memoria::attiva)
 
     // --- itinerari ---
     private fun richiesta(lat: Double, lon: Double, a: Luogo) = RouteRequest().apply {
@@ -271,22 +296,56 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
 
     private fun inizia(r: Route) {
         rinnova = true
-        guida = NavEngine(r, richiesta(0.0, 0.0, meta!!).mode); proposta = null; veloxDetti = HashSet(); veloxTra = -1
+        guida = NavEngine(r, richiesta(0.0, 0.0, meta!!).mode); proposta = null; veloxDetti = HashSet(); allerta = null; area = null
         if (memoria.attiva("velox") && modo != "piedi") viewModelScope.launch(Dispatchers.Default) {
-            val t = ricerca.velox(r.lat.min(), r.lon.min(), r.lat.max(), r.lon.max()); val su = ArrayList<Pair<Double, DoubleArray>>()
-            for (v in t) for (i in 1 until r.size()) { if (Math.abs(r.lat[i] - v[0]) > 0.02) continue; val d = Geo.project(v[0], v[1], r.lat[i - 1], r.lon[i - 1], r.lat[i], r.lon[i]); if (d[1] < 25) { su += (r.cum[i - 1] + d[0] * (r.cum[i] - r.cum[i - 1])) to v; break } }
-            su.sortBy { it.first }; withContext(Dispatchers.Main) { veloxLungo = su.map { it.first }; velox = su.map { it.second }; giro++ }
+            // l'elenco nazionale scaricato dal sito; se manca, quello delle mappe salvate
+            val t = raccolte.velox.ifEmpty { ricerca.velox(r.lat.min(), r.lon.min(), r.lat.max(), r.lon.max()).map { doubleArrayOf(it[0], it[1], 0.0) }.toTypedArray() }
+            val su = Lungo.cerca(r, t, 25.0, false, false).map { it.at to t[it.indice] }
+            withContext(Dispatchers.Main) { veloxLungo = su.map { it.first }; veloxLimiti = su.map { it.second[2].toInt() }; velox = su.map { it.second }; giro++ }
         } else { veloxLungo = emptyList(); velox = emptyList() }
+        areeLungo = emptyList(); if (modo != "piedi" && r.motorway) viewModelScope.launch(Dispatchers.Default) {
+            val l = Lungo.cerca(r, raccolte.aree, 300.0, true, true).map { x -> val a = raccolte.aree[x.indice]; Triple(x.at, raccolte.nomiAree[x.indice], raccolte.benzinaiVicini(a[0], a[1], 700.0, 6).firstOrNull { it.autostrada }) }
+            withContext(Dispatchers.Main) { areeLungo = l }
+        }
+        mobiliLungo = emptyList(); mobiliDetti = HashSet(); if (modo != "piedi") cercaMobili()
         giro++
+    }
+
+    private var ultimiMobili = 0L; private var chiamata: Job? = null
+    /** Chiede al sito gli autovelox mobili segnalati lungo il percorso. */
+    private fun cercaMobili() {
+        if (!memoria.attiva("velox") || !online || chiamata?.isActive == true) return; val r = guida?.route ?: return; ultimiMobili = SystemClock.elapsedRealtime()
+        chiamata = viewModelScope.launch { try { val (l, su) = withContext(Dispatchers.IO) {
+            val a = amici.chiedi("segnali", "s" to r.lat.min() - 0.01, "w" to r.lon.min() - 0.01, "n" to r.lat.max() + 0.01, "e" to r.lon.max() + 0.01).getJSONArray("segnali")
+            val l = List(a.length()) { val o = a.getJSONObject(it); Segnale(o.getInt("id"), o.getDouble("lat"), o.getDouble("lon"), o.getDouble("dir"), o.getInt("fa"), o.getInt("si")) }
+            l to Lungo.cerca(r, l.map { doubleArrayOf(it.lat, it.lon) }.toTypedArray(), 70.0, false, false).mapNotNull { x -> val s = l[x.indice]; val p = StreetNames.pointAt(r, x.at); if (Math.abs(Geo.angle(p[2], s.dir)) < 70) x.at to s else null } }
+            if (guida?.route === r) { mobiliLungo = su; mobili = l; giro++ } } catch (e: CancellationException) { throw e } catch (e: Exception) { /* facoltativo */ } }
+    }
+    /** Autovelox mobile visto adesso. */
+    fun segnala() { val p = posizione ?: return
+        if (prova) { avviso = "In simulazione non si segnala."; return }; if (!amici.iscritto) { avviso = "Per segnalare accedi con Google, dal menu Amici."; return }
+        viewModelScope.launch { try { withContext(Dispatchers.IO) { amici.chiedi("segnala", "lat" to p.lat, "lon" to p.lon, "dir" to p.dir) }; avviso = "Segnalato, grazie"; cercaMobili() } catch (e: CancellationException) { throw e } catch (e: Exception) { avviso = e.message ?: "Segnalazione non riuscita" } } }
+    fun conferma(s: Segnale, si: Boolean) { ancora = null; viewModelScope.launch(Dispatchers.IO) { try { amici.chiedi("conferma", "id" to s.id, "si" to if (si) 1 else 0) } catch (e: Exception) { /* pazienza */ } } }
+    /** Suono, scritta rossa e voce. */
+    private fun allarma(t: String) { if (memoria.attiva("suono-velox")) { Suoni.autovelox(); viewModelScope.launch { delay(900); parla(t) } } else parla(t) }
+    private fun controlli(lungo: Double, v: Double, autostrada: Boolean) {
+        val k = veloxLungo.indexOfFirst { it > lungo }; val d = if (k >= 0) veloxLungo[k] - lungo else 1e9
+        val b = mobiliLungo.firstOrNull { it.first > lungo }; val db = if (b != null) b.first - lungo else 1e9; val vede = maxOf(800.0, v * 30); val dice = maxOf(300.0, v * 20)
+        allerta = if (minOf(d, db) >= vede) null else if (db < d) Allerta(true, db.toInt(), 0) else Allerta(false, d.toInt(), veloxLimiti.getOrElse(k) { 0 })
+        if (d < dice && veloxDetti.add(k)) allarma("Autovelox tra ${NavEngine.distance(d)}." + if (veloxLimiti[k] > 0) " Limite ${veloxLimiti[k]}." else "")
+        if (b != null && db < dice && mobiliDetti.add(b.second.id)) allarma("Autovelox mobile segnalato tra ${NavEngine.distance(db)}.")
+        mobiliLungo.lastOrNull { it.first < lungo - 40 && it.first > lungo - 600 }?.let { (_, s) -> if (!prova && amici.iscritto && s.id in mobiliDetti && mobiliChiesti.add(s.id)) { ancora = s; viewModelScope.launch { delay(15_000); if (ancora === s) ancora = null } } }
+        area = if (!autostrada) null else areeLungo.firstOrNull { it.first > lungo + 100 }?.let { (at, n, b2) -> val c = memoria.carburante; Area(n, (at - lungo).toInt(), if (b2 != null && b2.prezzi[c] > 0) CARBURANTI[c] + " " + euro(b2.prezzi[c]) else "") }
+        if (!prova && SystemClock.elapsedRealtime() - ultimiMobili > 150_000) cercaMobili()
     }
 
     fun termina(arrivato: Boolean = false) {
         smettiDiMostrare(); finta?.cancel(); rivedi?.cancel(); lavoro?.cancel(); planner.offline?.cancel()
         if (arrivato && modo != "piedi" && !prova) posizione?.let { memoria.sosta = Luogo("Dove ho parcheggiato", meta?.nome?.let { n -> "Vicino a $n" } ?: "", it.lat, it.lon) }
         if (!arrivato) voci.zitto()
-        val finta2 = prova; partenza = null; rapidita = 1; viewModelScope.launch(Dispatchers.IO) { diario.salva(); inviaKm() }
+        val finta2 = prova; partenza = null; rapidita = 1; viewModelScope.launch(Dispatchers.IO) { diario.salva(); if (!finta2) abitudini.fine(); inviaKm(); if (!finta2 && online) try { abitudini.scambia() } catch (e: Exception) { /* resta in attesa */ } }
         if (finta2) vera?.let { v -> viewModelScope.launch { velocita = 0.0; posizione = Posizione(v.latitude, v.longitude, 0.0, System.nanoTime()) } }
-        guida = null; stato = null; proposta = null; meta = null; percorsi = emptyList(); velox = emptyList(); veloxTra = -1; prova = false; calcola = false; giro++
+        guida = null; stato = null; proposta = null; meta = null; percorsi = emptyList(); velox = emptyList(); mobili = emptyList(); allerta = null; area = null; ancora = null; prova = false; calcola = false; giro++
         GuidaService.ferma(getApplication())
     }
 
@@ -327,10 +386,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
         val s = g.update(lat, lon, dir, v, acc); stato = s
         posizione = Posizione(s.lat, s.lon, s.bearing, System.nanoTime(), if (s.off < 40) s.along else -1.0)
         s.say?.let(::parla); mostraViaggio(s, v)
-        // autovelox fissi
-        val k = veloxLungo.indexOfFirst { it > s.along }; val d = if (k >= 0) veloxLungo[k] - s.along else 1e9
-        veloxTra = if (d < 800) d.toInt() else -1
-        if (d < maxOf(250.0, v * 18) && veloxDetti.add(k)) parla("Autovelox tra ${NavEngine.distance(d)}.")
+        controlli(s.along, v, s.motorway)
         if (memoria.attiva("limiti") && s.limit > 0 && v * 3.6 > s.limit + 7) { val t = SystemClock.elapsedRealtime(); if (t - oltre > 60_000) { oltre = t; parla("Limite ${s.limit}.") } }
         if (s.arrived) { avviso = "Sei arrivato a destinazione"; termina(true); return }
         if (s.offRoute && !prova) fuoriStrada(lat, lon)
@@ -374,6 +430,8 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
         if (acc > 35) return; val p = contata; contata = l; if (p == null) return
         val dt = (l.elapsedRealtimeNanos - p.elapsedRealtimeNanos) / 1e9; val d = Geo.dist(p.latitude, p.longitude, l.latitude, l.longitude); val v = if (l.hasSpeed()) l.speed.toDouble() else if (dt > 0) d / dt else 0.0
         if (dt < 0.5) { contata = p; return }
+        // anche fermi in coda: è proprio il tempo che interessa
+        if (guida != null && modo == "auto" && dt <= 15 && d <= 80 * dt) abitudini.passo(l.latitude, l.longitude, stato?.bearing ?: l.bearing.toDouble(), d, dt)
         if (dt > 15 || d > 80 * dt || v < if (modo == "piedi") 0.5 else 1.5) return
         val s = stato; diario.passo(l.latitude, l.longitude, d, dt, v, s?.motorway == true, if (guida != null) s?.limit ?: 0 else 0, modo == "piedi")
     }
