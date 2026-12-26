@@ -69,11 +69,11 @@ public final class Fatta {
     l.add(c); return geo(l);
   }
 
-  /** La parte recente fino al punto in cui è disegnato il veicolo, in GeoJSON. */
-  public synchronized String recente(double la, double lo) {
+  /** La parte recente fino al punto in cui è disegnato il veicolo, più qualche metro che farà prima del prossimo disegno, in GeoJSON. */
+  public synchronized String recente(double la, double lo, double avanti) {
     List<List<double[]>> l = new ArrayList<>();
     if (libera && !chiusi.isEmpty()) { double[] u = chiusi.get(chiusi.size() - 1); List<double[]> c = new ArrayList<>(); c.add(u); c.add(new double[]{la, lo}); l.add(c); }
-    else if (r != null) l.add(tratto(r, prima, Math.max(prima, fino(la, lo))));
+    else if (r != null) l.add(tratto(r, prima, Math.max(prima, Math.min(r.meters, fino(la, lo) + avanti))));
     return geo(l);
   }
 

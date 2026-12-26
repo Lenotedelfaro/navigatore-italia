@@ -411,7 +411,8 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
      */
     private fun rifai(lat: Double, lon: Double, rientra: Boolean) {
         val a = meta ?: return; val vecchia = guida?.route; val fatto = stato?.along ?: 0.0; val t0 = SystemClock.elapsedRealtime()
-        calcola = true; migliora?.cancel(); controllaRete(); planner.tomtomKey = memoria.traffico; planner.vietate = raccolte.vietate; planner.onlyOffline = memoria.attiva("offline")
+        calcola = true; migliora?.cancel(); planner.offline?.cancel(); controllaRete(); val restava = stato?.remainingSeconds ?: 0.0
+        planner.tomtomKey = memoria.traffico; planner.vietate = raccolte.vietate; planner.onlyOffline = memoria.attiva("offline")
         val q = richiesta(lat, lon, a).apply { alternatives = 0; attesa = 6000 }; val motore = planner.offline; val inRete = online && !planner.onlyOffline
         val casa = if (rientra && vecchia != null && motore != null && motore.covers(lat, lon)) viewModelScope.async(Dispatchers.Default) { runCatching { Rientro.cerca(motore, planner.names, vecchia, fatto, q) } } else null
         val rete = if (inRete) viewModelScope.async(Dispatchers.Default) { runCatching { planner.plan(q, true) } } else null
@@ -424,7 +425,8 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
                 val corto = casa?.await()?.getOrNull(); if (guida == null) return@launch
                 if (corto != null) { usa(corto, fonte, "di rientro")
                     // il rientro va bene subito; intanto si guarda se conviene un'altra strada
-                    val prima = stato?.remainingSeconds ?: 0.0
+                    if (rete == null && corto.seconds < restava + 90) return@launch // si è rientrati quasi senza perdere tempo: inutile consumare batteria
+                    val prima = restava
                     migliora = viewModelScope.launch { val r = (if (rete != null) rete.await().getOrNull() else null) ?: withContext(Dispatchers.Default) { runCatching { planner.plan(q, false) }.getOrNull() }
                         val n = r?.routes?.firstOrNull() ?: return@launch; val p = posizione ?: return@launch
                         if (guida?.route === corto && n.seconds + maxOf(45.0, prima * 0.04) < corto.seconds && n.vicino(p.lat, p.lon, 1500.0) < 25) usa(n, r.source, "migliore") }

@@ -45,7 +45,7 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         addView(mappa, LayoutParams(-1, -1)); addView(veicolo, LayoutParams(-1, -1))
         veicolo.isClickable = false
         mappa.getMapAsync { x ->
-            map = x
+            map = x; mappa.addOnDidFinishRenderingFrameListener { _, _, _ -> disegnati++ }
             x.setMaxPitchPreference(60.0)
             x.uiSettings.apply { isCompassEnabled = false; isLogoEnabled = false; attributionGravity = Gravity.BOTTOM or Gravity.START; setAttributionMargins(12, 0, 0, 12) }
             x.moveCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng(42.3, 12.5)).zoom(4.8).build()))
@@ -92,13 +92,17 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         metti("velox", insieme(m.velox.map { punto(it[0], it[1], "autovelox") }))
     }
 
-    /** La strada già percorsa: la parte vecchia cambia di rado, quella vicina al veicolo quasi a ogni fotogramma. */
-    private var disegnata = -1; private var fattaT = 0L; private var fattaLa = 0.0; private var fattaLo = 0.0; private var fattaStile: Style? = null
+    /**
+     * La strada già percorsa. Ogni aggiornamento fa ridisegnare i pezzi di mappa della linea: farlo a ogni fotogramma su un telefono lento
+     * bloccherebbe tutto il resto. Basta una volta al secondo, e solo dopo che la mappa ha disegnato almeno venti fotogrammi: il punto in cui cambia colore resta nascosto sotto il veicolo.
+     */
+    private var disegnata = -1; private var fattaT = 0L; private var fattaLa = 0.0; private var fattaLo = 0.0; private var fattaStile: Style? = null; @Volatile private var disegnati = 0; private var allora = 0
     private fun percorsa(t: Long) {
-        val s = stile ?: return; val nuovo = fattaStile !== s; if (!nuovo && t - fattaT < 180_000_000L) return
-        val f = m.fatta; val v = f.versione
-        if (nuovo || v != disegnata) { fattaStile = s; disegnata = v; s.getSourceAs<GeoJsonSource>("fatta")?.setGeoJson(f.chiusa()) } else if (Math.abs(pLat - fattaLa) + Math.abs(pLon - fattaLo) < 8e-6) return
-        fattaT = t; fattaLa = pLat; fattaLo = pLon; s.getSourceAs<GeoJsonSource>("fatta-ora")?.setGeoJson(if (m.guida == null) VUOTO else f.recente(pLat, pLon))
+        val s = stile ?: return; val nuovo = fattaStile !== s; val ogni = if (m.risparmia) 2.5 else 1.0; if (!nuovo && (t - fattaT < ogni * 1e9 || disegnati - allora < 20)) return
+        val f = m.fatta; val v = f.versione; val fermo = Math.abs(pLat - fattaLa) + Math.abs(pLon - fattaLo) < 3e-5
+        if (!nuovo && v == disegnata && fermo) return
+        if (nuovo || v != disegnata) { fattaStile = s; disegnata = v; s.getSourceAs<GeoJsonSource>("fatta")?.setGeoJson(f.chiusa()) }
+        fattaT = t; allora = disegnati; fattaLa = pLat; fattaLo = pLon; s.getSourceAs<GeoJsonSource>("fatta-ora")?.setGeoJson(if (m.guida == null) VUOTO else f.recente(pLat, pLon, minOf(m.velocita * ogni / 2, 30.0)))
     }
 
     // --- aggancio alla strada quando si gira senza percorso ---

@@ -86,14 +86,6 @@ object Stile {
         }
         val scuro = col.optBoolean("scuro") || nome.endsWith("notte") || nome.startsWith("satellite"); val testo = obj("text-color" to if (scuro) "#ffffff" else "#23303a", "text-halo-color" to if (scuro) "#101418" else "#ffffff", "text-halo-width" to 1.6)
         val grande = arr("interpolate", arr("linear"), arr("zoom"), 13, 0.8, 17, 1.15)
-        if (prezzi && mostra("utile-benzinai")) {
-            // il prezzo sta sopra il simbolo, come un cartello; sotto c'è il nome e, da vicino, anche gli altri carburanti
-            val sotto = arr("step", arr("zoom"), "", 14, arr("get", "name"), 16, arr("concat", arr("get", "name"), "\n", arr("get", "tutti")))
-            nuovi.put(obj("id" to "utile-benzinai-nomi", "type" to "symbol", "source" to "prezzi", "minzoom" to 14, "layout" to obj("symbol-sort-key" to arr("get", "ordine"), "text-field" to sotto, "text-font" to arr("Overpass Medium"), "text-size" to 12, "text-offset" to arr(0, 1.25), "text-anchor" to "top", "text-max-width" to 12), "paint" to JSONObject(testo.toString())))
-            nuovi.put(obj("id" to "utile-benzinai", "type" to "symbol", "source" to "prezzi", "minzoom" to 11.5,
-                "layout" to obj("icon-image" to "carburante", "icon-size" to grande, "icon-padding" to 1, "symbol-sort-key" to arr("get", "ordine"), "text-field" to arr("get", "breve"), "text-font" to arr("Overpass Bold"), "text-size" to arr("interpolate", arr("linear"), arr("zoom"), 12, 13, 16, 17), "text-offset" to arr(0, -0.95), "text-anchor" to "bottom", "text-optional" to true, "text-padding" to 1),
-                "paint" to obj("text-color" to if (scuro) "#ffd23f" else "#a83a00", "text-halo-color" to if (scuro) "#101418" else "#ffffff", "text-halo-width" to 2.2)))
-        }
         if (farmacie && mostra("utile-farmacie")) {
             // croce accesa: un alone verde sotto il simbolo, solo di sera, di notte e nelle feste
             val accesa = arr("==", arr("get", "accesa"), true)
@@ -103,6 +95,15 @@ object Stile {
                 "layout" to obj("icon-image" to "farmacia", "icon-size" to arr("interpolate", arr("linear"), arr("zoom"), 13, 0.7, 17, 1), "text-field" to arr("step", arr("zoom"), "", 16, arr("get", "name")), "text-font" to arr("Overpass Medium"), "text-size" to 11.5, "text-offset" to arr(0, 1.35), "text-anchor" to "top", "text-optional" to true, "text-max-width" to 8), "paint" to JSONObject(testo.toString()).put("icon-opacity", arr("case", arr("==", arr("get", "spenta"), true), 0.55, 1))))
             nuovi.put(obj("id" to "utile-farmacie-aperte", "type" to "symbol", "source" to "farmacie", "minzoom" to 10, "filter" to accesa,
                 "layout" to obj("icon-image" to "farmacia-accesa", "icon-size" to grande, "icon-allow-overlap" to true, "text-field" to arr("step", arr("zoom"), "", 13, arr("get", "nota"), 15.5, arr("concat", arr("get", "name"), "\n", arr("get", "nota"))), "text-font" to arr("Overpass Bold"), "text-size" to 12.5, "text-offset" to arr(0, 1.7), "text-anchor" to "top", "text-optional" to true, "text-max-width" to 10), "paint" to obj("text-color" to if (scuro) "#8dffbc" else "#006b34", "text-halo-color" to if (scuro) "#08150d" else "#ffffff", "text-halo-width" to 1.8)))
+        }
+        if (prezzi && mostra("utile-benzinai")) {
+            // dopo le farmacie, così i prezzi hanno la precedenza quando lo spazio è poco
+            // il prezzo sta sopra il simbolo, come un cartello; sotto c'è il nome e, da vicino, anche gli altri carburanti
+            val sotto = arr("step", arr("zoom"), "", 14, arr("get", "name"), 16, arr("concat", arr("get", "name"), "\n", arr("get", "tutti")))
+            nuovi.put(obj("id" to "utile-benzinai-nomi", "type" to "symbol", "source" to "prezzi", "minzoom" to 14, "layout" to obj("symbol-sort-key" to arr("get", "ordine"), "text-field" to sotto, "text-font" to arr("Overpass Medium"), "text-size" to 12, "text-offset" to arr(0, 1.5), "text-anchor" to "top", "text-max-width" to 12), "paint" to JSONObject(testo.toString())))
+            nuovi.put(obj("id" to "utile-benzinai", "type" to "symbol", "source" to "prezzi", "minzoom" to 11.5,
+                "layout" to obj("icon-image" to "carburante", "icon-size" to grande, "icon-padding" to 1, "symbol-sort-key" to arr("get", "ordine"), "text-field" to arr("get", "breve"), "text-font" to arr("Overpass Bold"), "text-size" to arr("interpolate", arr("linear"), arr("zoom"), 12, 13, 16, 17), "text-variable-anchor" to arr("bottom", "right", "left", "top"), "text-radial-offset" to 0.95, "text-optional" to true, "text-padding" to 0),
+                "paint" to obj("text-color" to if (scuro) "#ffd23f" else "#a83a00", "text-halo-color" to if (scuro) "#101418" else "#ffffff", "text-halo-width" to 2.2)))
         }
         nuovi.put(obj("id" to "mobili", "type" to "symbol", "source" to "mobili", "minzoom" to 10, "layout" to obj("icon-image" to "velox-mobile", "icon-allow-overlap" to true)))
         nuovi.put(obj("id" to "velox", "type" to "symbol", "source" to "velox", "minzoom" to 11, "layout" to obj("icon-image" to "autovelox", "icon-allow-overlap" to true)))

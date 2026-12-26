@@ -78,22 +78,22 @@ function arreda() {
   mappa.addLayer({ id: 'meta', type: 'symbol', source: 'meta', layout: { 'icon-image': 'arrivo', 'icon-anchor': 'bottom', 'icon-allow-overlap': true } });
   mappa.addLayer({ id: 'amici-punti', type: 'circle', source: 'amici', filter: ['==', ['geometry-type'], 'Point'], paint: { 'circle-radius': 11, 'circle-color': '#c2189b', 'circle-stroke-color': '#fff', 'circle-stroke-width': 3 } });
   mappa.addLayer({ id: 'amici-nomi', type: 'symbol', source: 'amici', filter: ['==', ['geometry-type'], 'Point'], layout: { 'text-field': ['get', 'nome'], 'text-font': ['Overpass Bold'], 'text-size': 14, 'text-offset': [0, 1.5], 'text-anchor': 'top', 'text-allow-overlap': true }, paint: { 'text-color': '#8d0f70', 'text-halo-color': '#fff', 'text-halo-width': 2 } });
-  mappa.addLayer(mezzo); disegna(); disegnaAmici(); F.t = 0; F.nuova = true; percorsa();
+  mappa.addLayer(mezzo); disegna(); disegnaAmici(); F.nuovoStile = F.nuova = true; percorsa();
 }
 // --- prezzi, farmacie e autovelox sulla mappa ---
 const vuoto = () => ({ type: 'FeatureCollection', features: [] }), punto = (p, properties = {}) => ({ type: 'Feature', properties, geometry: { type: 'Point', coordinates: p } });
 function arredaStrada() {
   for (const s of ['prezzi', 'farmacie', 'velox', 'mobili']) mappa.addSource(s, { type: 'geojson', data: vuoto() });
   const n = stileOra(), scuro = n.endsWith('notte') || n.startsWith('satellite'), testo = { 'text-color': scuro ? '#fff' : '#23303a', 'text-halo-color': scuro ? '#101418' : '#fff', 'text-halo-width': 1.6 }, grande = ['interpolate', ['linear'], ['zoom'], 13, .8, 17, 1.15], accesa = ['==', ['get', 'accesa'], true], vis = (k) => S.mostra[k] !== false ? 'visible' : 'none';
-  if (strada.dati.benzinai.length) { // il prezzo sta sopra il simbolo, come un cartello; sotto c'è il nome e, da vicino, anche gli altri carburanti
-    mappa.addLayer({ id: 'utile-benzinai-nomi', type: 'symbol', source: 'prezzi', minzoom: 14, layout: { visibility: vis('benzinai'), 'symbol-sort-key': ['get', 'ordine'], 'text-field': ['step', ['zoom'], '', 14, ['get', 'name'], 16, ['concat', ['get', 'name'], '\n', ['get', 'tutti']]], 'text-font': ['Overpass Medium'], 'text-size': 12, 'text-offset': [0, 1.25], 'text-anchor': 'top', 'text-max-width': 12 }, paint: testo });
-    mappa.addLayer({ id: 'utile-benzinai', type: 'symbol', source: 'prezzi', minzoom: 11.5, layout: { visibility: vis('benzinai'), 'icon-image': 'carburante', 'icon-size': grande, 'icon-padding': 1, 'symbol-sort-key': ['get', 'ordine'], 'text-field': ['get', 'breve'], 'text-font': ['Overpass Bold'], 'text-size': ['interpolate', ['linear'], ['zoom'], 12, 13, 16, 17], 'text-offset': [0, -.95], 'text-anchor': 'bottom', 'text-optional': true, 'text-padding': 1 }, paint: { 'text-color': scuro ? '#ffd23f' : '#a83a00', 'text-halo-color': scuro ? '#101418' : '#fff', 'text-halo-width': 2.2 } });
-  }
   if (strada.dati.farmacie.length) {
     mappa.addLayer({ id: 'alone-largo', type: 'circle', source: 'farmacie', minzoom: 10, filter: accesa, layout: { visibility: vis('farmacie') }, paint: { 'circle-color': '#1dff7a', 'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 12, 16, 44], 'circle-blur': 1, 'circle-opacity': scuro ? .75 : .6 } });
     mappa.addLayer({ id: 'alone', type: 'circle', source: 'farmacie', minzoom: 10, filter: accesa, layout: { visibility: vis('farmacie') }, paint: { 'circle-color': '#5cffa2', 'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 7, 16, 24], 'circle-blur': .6, 'circle-opacity': .85 } });
     mappa.addLayer({ id: 'utile-farmacie', type: 'symbol', source: 'farmacie', minzoom: 13, filter: ['!=', ['get', 'accesa'], true], layout: { visibility: vis('farmacie'), 'icon-image': 'farmacia', 'icon-size': ['interpolate', ['linear'], ['zoom'], 13, .7, 17, 1], 'text-field': ['step', ['zoom'], '', 16, ['get', 'name']], 'text-font': ['Overpass Medium'], 'text-size': 11.5, 'text-offset': [0, 1.35], 'text-anchor': 'top', 'text-optional': true, 'text-max-width': 8 }, paint: { ...testo, 'icon-opacity': ['case', ['==', ['get', 'spenta'], true], .55, 1] } });
     mappa.addLayer({ id: 'utile-farmacie-aperte', type: 'symbol', source: 'farmacie', minzoom: 10, filter: accesa, layout: { visibility: vis('farmacie'), 'icon-image': 'farmacia-accesa', 'icon-size': grande, 'icon-allow-overlap': true, 'text-field': ['step', ['zoom'], '', 13, ['get', 'nota'], 15.5, ['concat', ['get', 'name'], '\n', ['get', 'nota']]], 'text-font': ['Overpass Bold'], 'text-size': 12.5, 'text-offset': [0, 1.7], 'text-anchor': 'top', 'text-optional': true, 'text-max-width': 10 }, paint: { 'text-color': scuro ? '#8dffbc' : '#006b34', 'text-halo-color': scuro ? '#08150d' : '#fff', 'text-halo-width': 1.8 } });
+  }
+  if (strada.dati.benzinai.length) { // il prezzo sta sopra il simbolo, come un cartello; sotto c'è il nome e, da vicino, anche gli altri carburanti
+    mappa.addLayer({ id: 'utile-benzinai-nomi', type: 'symbol', source: 'prezzi', minzoom: 14, layout: { visibility: vis('benzinai'), 'symbol-sort-key': ['get', 'ordine'], 'text-field': ['step', ['zoom'], '', 14, ['get', 'name'], 16, ['concat', ['get', 'name'], '\n', ['get', 'tutti']]], 'text-font': ['Overpass Medium'], 'text-size': 12, 'text-offset': [0, 1.5], 'text-anchor': 'top', 'text-max-width': 12 }, paint: testo });
+    mappa.addLayer({ id: 'utile-benzinai', type: 'symbol', source: 'prezzi', minzoom: 11.5, layout: { visibility: vis('benzinai'), 'icon-image': 'carburante', 'icon-size': grande, 'icon-padding': 1, 'symbol-sort-key': ['get', 'ordine'], 'text-field': ['get', 'breve'], 'text-font': ['Overpass Bold'], 'text-size': ['interpolate', ['linear'], ['zoom'], 12, 13, 16, 17], 'text-variable-anchor': ['bottom', 'right', 'left', 'top'], 'text-radial-offset': .95, 'text-optional': true, 'text-padding': 0 }, paint: { 'text-color': scuro ? '#ffd23f' : '#a83a00', 'text-halo-color': scuro ? '#101418' : '#fff', 'text-halo-width': 2.2 } });
   }
   mappa.addLayer({ id: 'mobili', type: 'symbol', source: 'mobili', minzoom: 10, layout: { 'icon-image': 'velox-mobile', 'icon-allow-overlap': true } });
   mappa.addLayer({ id: 'velox', type: 'symbol', source: 'velox', minzoom: 11, layout: { 'icon-image': 'autovelox', 'icon-allow-overlap': true } });
@@ -166,12 +166,13 @@ function fattaFin(r, s, p) { // ogni segnale allunga la parte fatta: lungo il pe
   F.ultimo = Math.max(F.ultimo, at); if (F.ultimo - F.da > 800) { const f = F.ultimo - 60; chiudiPezzo(f); F.prima = F.da; F.da = f; }
 }
 function percorsa(t = performance.now()) {
-  if (t - F.t < 180 || !mappa.getSource('fatta')) return; F.t = t; const linee = (l) => ({ type: 'FeatureCollection', features: l.filter((x) => x.length > 1).map((x) => linea({ pts: x })) });
+  const ogni = parco ? 2500 : 1000; if (!F.nuovoStile && t - F.t < ogni || !mappa.getSource('fatta')) return; F.nuovoStile = false; F.t = t; // il punto in cui cambia colore resta nascosto sotto il veicolo
+  const linee = (l) => ({ type: 'FeatureCollection', features: l.filter((x) => x.length > 1).map((x) => linea({ pts: x })) });
   if (F.nuova) { F.nuova = false; mappa.getSource('fatta').setData(linee(F.chiusi)); }
-  let l = []; const p = mezzo.pos; if (guida && p) { if (!F.r) { const u = F.chiusi.at(-1); if (u.length) l = [u.at(-1), p]; } else { let d = 1e9, at = F.ultimo; const r = F.r; for (let i = 1; i < r.pts.length && r.cum[i - 1] < F.ultimo + 90; i++) if (r.cum[i] > F.ultimo - 90) { const [k, w] = proj(p, r.pts[i - 1], r.pts[i]); if (w < d - .01) { d = w; at = r.cum[i - 1] + (r.cum[i] - r.cum[i - 1]) * k; } } l = pezzo(r, F.prima, d < 40 ? at : F.ultimo); } }
+  let l = []; const p = mezzo.pos; if (guida && p) { if (!F.r) { const u = F.chiusi.at(-1); if (u.length) l = [u.at(-1), p]; } else { let d = 1e9, at = F.ultimo; const r = F.r; for (let i = 1; i < r.pts.length && r.cum[i - 1] < F.ultimo + 90; i++) if (r.cum[i] > F.ultimo - 90) { const [k, w] = proj(p, r.pts[i - 1], r.pts[i]); if (w < d - .01) { d = w; at = r.cum[i - 1] + (r.cum[i] - r.cum[i - 1]) * k; } } l = pezzo(r, F.prima, Math.min(r.metri, (d < 40 ? at : F.ultimo) + Math.min(30, S.vel * ogni / 2000))); } }
   mappa.getSource('fatta-ora').setData(linee([l]));
 }
-const azzeraFatta = () => { Object.assign(F, { chiusi: [[]], r: null, da: 0, prima: 0, ultimo: 0, nuova: true, t: 0 }); percorsa(); };
+const azzeraFatta = () => { Object.assign(F, { chiusi: [[]], r: null, da: 0, prima: 0, ultimo: 0, nuova: true, nuovoStile: true }); percorsa(); };
 /** Senza percorso l'auto si appoggia sulla carreggiata più vicina che va nella stessa direzione: il GPS sbaglia di qualche metro. */
 function aggancia(p, d) {
   if (S.opz.modo === 'piedi' || S.vel < 1.5) return S.opz.modo !== 'piedi' && F.scarto ? [[p[0] + F.scarto[0], p[1] + F.scarto[1]], F.verso] : [p, d]; F.scarto = null;

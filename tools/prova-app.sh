@@ -67,6 +67,8 @@ apri --es stile giorno --es fase itinerari --ez lungo true; sleep 75; foto 8-off
 apri --es stile giorno --es notte mai --es fase sbaglia; sleep 60; foto 9-offline-sbaglia
 adb logcat -d | grep "navigatore.*ricalcolo" | tee schermate/ricalcolo.txt; grep -q "di rientro" schermate/ricalcolo.txt || { echo "::error::Senza rete il ricalcolo veloce non parte"; ERRORE=1; }
 apri --es stile giorno --es notte sempre --es fase guida; sleep 150; foto 9-offline-guida
+# senza palazzi 3D l'emulatore tiene il passo: qui la linea del percorso si deve vedere
+for i in 1 2 3; do apri --es stile giorno --es notte sempre --es batteria sempre --es fase guida; sleep 100; foto 9-offline-linea-$i; done
 fi
 adb logcat -d | grep -iE "AndroidRuntime|FATAL|filament|Mbgl|navigatore" | tail -300 > schermate/registro.txt
 adb shell dumpsys gfxinfo $A | head -40 > schermate/grafica.txt
