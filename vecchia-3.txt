@@ -1,0 +1,19 @@
+Threads: 2664 total,   4 running, 2660 sleeping,   0 stopped,   0 zombie
+  Mem:  6074336K total,  5482484K used,   591852K free,    55068K buffers
+ Swap:  4555748K total,   250368K used,  4305380K free,  3674328K cached
+400%cpu  11%user   0%nice 192%sys  70%idle   0%iow   0%irq   0%sirq 127%host
+  TID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ THREAD          PROCESS
+ 6892 u0_a192      20   0  14G 379M 102M R 72.9   6.3   0:32.04 RenderThread 65 it.navigatore.italia
+ 6896 u0_a192      16  -4  14G 379M 102M R 64.8   6.3   0:30.07 JNISurfaceTextu it.navigatore.italia
+ 6845 u0_a192      16  -4  14G 379M 102M R 29.7   6.3   0:16.63 vigatore.italia it.navigatore.italia
+ 6949 shell        20   0  10G 7.2M 4.2M R 27.0   0.1   0:00.11 top             top
+ 4560 root         20   0    0    0    0 I  5.4   0.0   0:04.12 kworker/u8:4-events_unbound [kworker/u8:4-events_unbound]
+ 6903 u0_a192      16  -4  14G 379M 102M S  2.7   6.3   0:00.38 Filament Choreo it.navigatore.italia
+   23 root         20   0    0    0    0 S  2.7   0.0   0:00.03 ksoftirqd/1     [ksoftirqd/1]
+ 6950 shell        20   0  10G  10M 5.7M S  0.0   0.1   0:00.00 shell svc 6949  adbd
+ 6941 u0_a192      20   0  14G 379M 102M S  0.0   6.3   0:00.00 binder:6845_8   it.navigatore.italia
+ 6940 u0_a192      20   0  14G 379M 102M S  0.0   6.3   0:00.00 binder:6845_7   it.navigatore.italia
+ 6936 u0_a192      20   0  14G 379M 102M S  0.0   6.3   0:00.00 binder:6845_6   it.navigatore.italia
+ 6933 u0_a192      20   0  14G 379M 102M S  0.0   6.3   0:00.00 binder:6845_5   it.navigatore.italia
+ 6932 u0_a150       1 -19  13G 236M 117M S  0.0   3.9   0:00.03 SynthThread     com.google.android.tts
+ 6923 u0_a132      20   0  14G 169M 121M S  0.0   2.8   0:00.00 binder:4501_5   com.google.android.googlequicksearchbox

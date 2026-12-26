@@ -1,0 +1,19 @@
+Threads: 2005 total,   5 running, 2000 sleeping,   0 stopped,   0 zombie
+  Mem:  6074336K total,  5261832K used,   812504K free,    56020K buffers
+ Swap:  4555748K total,   145408K used,  4410340K free,  3674188K cached
+400%cpu   8%user   0%nice 200%sys   8%idle   0%iow   0%irq   0%sirq 200%host
+  TID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ THREAD          PROCESS
+ 7404 u0_a192      20   0  14G 372M 101M R 68.4   6.2   0:26.79 RenderThread 65 it.navigatore.italia
+ 7357 u0_a192      16  -4  14G 372M 101M R 52.6   6.2   0:20.03 vigatore.italia it.navigatore.italia
+ 7408 u0_a192      16  -4  14G 372M 101M R 50.0   6.2   0:25.79 JNISurfaceTextu it.navigatore.italia
+ 7462 shell        20   0  10G 6.7M 4.3M R 21.0   0.1   0:00.09 top             top
+ 6955 root         20   0    0    0    0 I  5.2   0.0   0:02.92 kworker/u8:0-events_unbound [kworker/u8:0-events_unbound]
+ 7396 u0_a150       1 -19  13G 237M 117M S  2.6   3.9   0:00.71 SynthThread     com.google.android.tts
+ 5736 u0_a128      20   0  14G 244M 163M S  2.6   4.1   0:00.05 binder:5579_6   com.google.android.gms.persistent
+  518 audioserver   1 -19  11G  29M  23M S  2.6   0.4   0:01.70 AudioOut_D      audioserver
+  474 system       -3  -8  11G  40M  24M S  2.6   0.6   0:05.32 TimerDispatch   surfaceflinger
+  475 system       -3  -8  11G  40M  24M R  2.6   0.6   0:02.98 app             surfaceflinger
+  402 system       20   0  10G 6.8M 5.8M S  2.6   0.1   0:02.18 android.hardwar android.hardware.sensors-service.multihal
+ 7463 shell        20   0  10G  10M 5.7M S  0.0   0.1   0:00.00 shell svc 7462  adbd
+ 7457 audioserver   4 -16  11G  15M  13M S  0.0   0.2   0:00.00 binder:362_2    android.hardware.audio.service
+ 7456 u0_a192      20   0  14G 372M 101M S  0.0   6.2   0:00.00 binder:7357_9   it.navigatore.italia

@@ -1,0 +1,19 @@
+Threads: 2664 total,   4 running, 2660 sleeping,   0 stopped,   0 zombie
+  Mem:  6074336K total,  5494180K used,   580156K free,    53256K buffers
+ Swap:  4555748K total,   265728K used,  4290020K free,  3673892K cached
+400%cpu   7%user   0%nice 150%sys  29%idle   0%iow   0%irq   0%sirq 214%host
+  TID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ THREAD          PROCESS
+ 6108 u0_a192      20   0  14G 413M 102M R 52.3   6.9   0:31.02 RenderThread 65 it.navigatore.italia
+ 6112 u0_a192      16  -4  14G 413M 102M R 47.6   6.9   0:30.59 JNISurfaceTextu it.navigatore.italia
+ 6061 u0_a192      16  -4  14G 413M 102M S 42.8   6.9   0:18.01 vigatore.italia it.navigatore.italia
+ 6192 shell        20   0  10G 7.2M 4.2M R 26.1   0.1   0:00.12 top             top
+ 6119 u0_a192      16  -4  14G 413M 102M S  2.3   6.9   0:00.41 Filament Choreo it.navigatore.italia
+ 6089 u0_a192      10 -10  14G 413M 102M S  2.3   6.9   0:03.17 RenderThread    it.navigatore.italia
+  399 system       -3 -10  11G  29M  15M S  2.3   0.4   0:09.65 binder:399_2    android.hardware.graphics.composer3-service.ranchu
+ 6193 shell        20   0  10G  10M 5.7M S  0.0   0.1   0:00.00 shell svc 6192  adbd
+ 6187 u0_a130      31  11  13G 145M  88M S  0.0   2.4   0:00.00 Blocking Thread com.google.android.dialer
+ 6184 u0_a192      20   0  14G 413M 102M S  0.0   6.9   0:00.00 binder:6061_B   it.navigatore.italia
+ 6181 u0_a192      20   0  14G 413M 102M S  0.0   6.9   0:00.00 binder:6061_A   it.navigatore.italia
+ 6178 u0_a192      20   0  14G 413M 102M S  0.0   6.9   0:00.00 binder:6061_9   it.navigatore.italia
+ 6174 u0_a192      20   0  14G 413M 102M S  0.0   6.9   0:00.00 binder:6061_8   it.navigatore.italia
+ 6172 u0_a192      20   0  14G 413M 102M S  0.0   6.9   0:00.00 binder:6061_7   it.navigatore.italia

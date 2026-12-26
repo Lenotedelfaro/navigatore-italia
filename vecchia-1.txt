@@ -1,0 +1,19 @@
+Threads: 2786 total,   5 running, 2781 sleeping,   0 stopped,   0 zombie
+  Mem:  6074336K total,  5473888K used,   600448K free,    52248K buffers
+ Swap:  4555748K total,   225536K used,  4330212K free,  3630480K cached
+400%cpu   6%user   0%nice  98%sys 138%idle   0%iow   0%irq   0%sirq 158%host
+  TID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ THREAD          PROCESS
+ 5449 u0_a192      16  -4  14G 372M 101M R 32.0   6.2   0:26.44 JNISurfaceTextu it.navigatore.italia
+ 5445 u0_a192      20   0  14G 372M 101M R 32.0   6.2   0:29.87 RenderThread 60 it.navigatore.italia
+ 5397 u0_a192      16  -4  14G 372M 101M R 30.1   6.2   0:16.25 vigatore.italia it.navigatore.italia
+ 5934 shell        20   0  10G 7.2M 4.2M R 20.7   0.1   0:00.12 top             top
+ 4560 root         20   0    0    0    0 I  1.8   0.0   0:01.29 kworker/u8:4-events_unbound [kworker/u8:4-events_unbound]
+   14 root         -2   0    0    0    0 R  1.8   0.0   0:00.35 rcu_preempt     [rcu_preempt]
+   13 root         20   0    0    0    0 S  1.8   0.0   0:00.01 ksoftirqd/0     [ksoftirqd/0]
+ 5935 shell        20   0  10G  10M 5.7M S  0.0   0.1   0:00.00 shell svc 5934  adbd
+ 5929 system       20   0  10G 5.6M 4.7M S  0.0   0.0   0:00.00 binder:176_5    android.system.suspend-service
+ 5927 u0_a192      20   0  14G 372M 101M S  0.0   6.2   0:00.00 binder:5397_A   it.navigatore.italia
+ 5925 u0_a192      20   0  14G 372M 101M S  0.0   6.2   0:00.00 binder:5397_9   it.navigatore.italia
+ 5923 u0_a122      20   0  13G 104M  55M S  0.0   1.7   0:00.00 binder:2458_4   com.google.android.as.oss
+ 5924 u0_a122      18  -2  13G 104M  55M S  0.0   1.7   0:00.00 queued-work-loo com.google.android.as.oss
+ 5921 u0_a128      20   0  13G 197M 131M S  0.0   3.3   0:00.00 binder:5579_D   com.google.android.gms.persistent

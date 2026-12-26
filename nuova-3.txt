@@ -1,0 +1,19 @@
+Threads: 2003 total,   4 running, 1999 sleeping,   0 stopped,   0 zombie
+  Mem:  6074336K total,  5305352K used,   768984K free,    55592K buffers
+ Swap:  4555748K total,   145920K used,  4409828K free,  3674120K cached
+400%cpu   5%user   0%nice 100%sys  66%idle   0%iow   0%irq   0%sirq 229%host
+  TID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ THREAD          PROCESS
+ 7167 u0_a192      16  -4  15G 395M 102M R 39.0   6.6   0:30.33 JNISurfaceTextu it.navigatore.italia
+ 7163 u0_a192      20   0  15G 395M 102M R 36.5   6.6   0:24.17 RenderThread 62 it.navigatore.italia
+ 7116 u0_a192      16  -4  15G 395M 102M R 36.5   6.6   0:18.25 vigatore.italia it.navigatore.italia
+ 7231 shell        20   0  10G 6.6M 4.3M R 17.0   0.1   0:00.07 top             top
+ 6955 root         20   0    0    0    0 I  2.4   0.0   0:00.85 kworker/u8:0-events_unbound [kworker/u8:0-events_unbound]
+  466 logd         30  10  10G 3.9M 3.1M S  2.4   0.0   0:05.38 logcat          logcat
+ 7232 shell        20   0  10G  10M 5.7M S  0.0   0.1   0:00.00 shell svc 7231  adbd
+ 7230 root         20   0    0    0    0 I  0.0   0.0   0:00.00 kworker/1:1-virtio_vsock [kworker/1:1-virtio_vsock]
+ 7224 u0_a192      20   0  15G 395M 102M S  0.0   6.6   0:00.00 binder:7116_B   it.navigatore.italia
+ 7221 u0_a192      20   0  15G 395M 102M S  0.0   6.6   0:00.00 binder:7116_A   it.navigatore.italia
+ 7215 u0_a192      20   0  15G 395M 102M S  0.0   6.6   0:00.00 binder:7116_9   it.navigatore.italia
+ 7213 u0_a192      20   0  15G 395M 102M S  0.0   6.6   0:00.00 binder:7116_8   it.navigatore.italia
+ 7207 u0_a192      20   0  15G 395M 102M S  0.0   6.6   0:00.00 binder:7116_7   it.navigatore.italia
+ 7206 u0_a192      20   0  15G 395M 102M S  0.0   6.6   0:00.00 binder:7116_6   it.navigatore.italia
