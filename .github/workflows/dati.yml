@@ -17,7 +17,8 @@ jobs:
         if: github.ref_name == 'main' && (github.event_name != 'schedule' || github.event.schedule == '42 3 * * 1')
         run: |
           sudo apt-get install -yq osmium-tool > /dev/null; pip install -q osmium
-          curl -fsSL --retry 6 --retry-all-errors --retry-delay 20 -o i.osm.pbf https://download.geofabrik.de/europe/italy-latest.osm.pbf
+          # se nessuna delle due copie risponde restano i dati della volta prima: non è un errore
+          curl -fsSL --retry 3 --retry-all-errors --retry-delay 20 -o i.osm.pbf https://download.geofabrik.de/europe/italy-latest.osm.pbf || curl -fsSL --retry 2 --retry-all-errors --retry-delay 20 -o i.osm.pbf https://download.openstreetmap.fr/extracts/europe/italy-latest.osm.pbf || { echo '::warning::Mappa di OpenStreetMap non raggiungibile: restano i dati di prima'; exit 0; }
           osmium tags-filter -o f.osm.pbf i.osm.pbf n/highway=speed_camera nwr/highway=services nwr/amenity=pharmacy
           python tools/dati.py strada f.osm.pbf uscita
           osmium tags-filter -o v.osm.pbf i.osm.pbf w/highway && rm i.osm.pbf; ls -la *.pbf
