@@ -185,7 +185,7 @@ function foglio(msg) {
 // --- traffico: stato leggibile ---
 const oraBreve = (t = Date.now()) => new Date(t).toLocaleTimeString('it-IT', { hour: 'numeric', minute: '2-digit' });
 async function provaTraffico() { // chiede la velocità misurata adesso sulla strada più vicina
-  const k = chiaveT(); if (!k) return S.traffico ? { ok: false, testo: 'Non è ancora disponibile: si accende dal sito.' } : { ok: false, testo: 'Spento.' };
+  const k = chiaveT(); if (!k) return S.traffico ? { ok: false, testo: 'Il sito non risponde: riprova fra poco.' } : { ok: false, testo: 'Spento.' };
   const p = S.qui ?? [12.4823, 41.8902]; let x, j = null;
   try { x = await fetch(`https://api.tomtom.com/traffic/services/4/flowSegmentData/relative0/12/json?point=${p[1].toFixed(5)},${p[0].toFixed(5)}&unit=KMPH&key=${encodeURIComponent(k)}`); j = await x.json().catch(() => null); } catch { return { ok: false, testo: 'Senza rete il traffico non si aggiorna.' }; }
   const f = j?.flowSegmentData, h = `Controllato alle ${oraBreve()}.`;

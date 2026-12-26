@@ -117,8 +117,8 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     var oraTraffico by mutableLongStateOf(0L); private set
     /** Chiede la velocità misurata adesso sulla strada più vicina. Restituisce se funziona e una frase da mostrare. */
     suspend fun provaTraffico(): Pair<Boolean, String> {
-        val k = memoria.traffico; controllaRete()
-        if (k.isEmpty()) return false to if (memoria.attiva("traffico")) "Non è ancora disponibile: si accende dal sito." else "Spento."
+        controllaRete(); if (online && memoria.tomtom.isEmpty()) leggiBase(); val k = memoria.traffico
+        if (k.isEmpty()) return false to if (memoria.attiva("traffico")) "Il sito non risponde: riprovo da solo fra poco." else "Spento."
         if (!online) return false to "Senza rete il traffico non si aggiorna."
         val p = posizione; val la = p?.lat ?: 41.8902; val lo = p?.lon ?: 12.4823; val ora = android.text.format.DateFormat.getTimeFormat(getApplication()).format(java.util.Date())
         return withContext(Dispatchers.IO) { try {
@@ -149,13 +149,15 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     fun smettiDiMostrare() { if (amici.mostrato) { val prima = spedizione; viewModelScope.launch(Dispatchers.IO) { prima?.join(); try { amici.fine() } catch (e: Exception) { /* scade da solo dopo 15 minuti */ } } } }
     var occupato by mutableStateOf(false); private set
     private fun puo() = memoria.rete == "sempre" || memoria.rete == "wifi" && aggiornamenti.wifi()
+    /** Impostazioni comuni, uguali per tutti: la chiave del traffico arriva da qui. */
+    private suspend fun leggiBase() = withContext(Dispatchers.IO) { try { val k = amici.chiedi("base").optString("tomtom"); if (k != memoria.chiaveSito) withContext(Dispatchers.Main) { memoria.chiaveSito = k } } catch (e: CancellationException) { throw e } catch (e: Exception) { /* servizio facoltativo */ } }
     private var controllo: Job? = null
     /** All'apertura: aggiorna da solo app e mappe, secondo la rete scelta. */
     fun manutenzione(subito: Boolean = false) {
         controllaRete(); if (!online || controllo?.isActive == true || guida != null) return
         controllo = viewModelScope.launch(Dispatchers.IO) {
             if (!subito) delay(6000)
-            try { val k = amici.chiedi("base").optString("tomtom"); if (k != memoria.chiaveSito) withContext(Dispatchers.Main) { memoria.chiaveSito = k } } catch (e: Exception) { /* servizio facoltativo */ }
+            leggiBase(); if (memoria.tomtom.isEmpty()) { delay(20_000); leggiBase() }
             inviaKm()
             if (memoria.rete != "mai" && zone.daControllare()) { zone.aggiornaCatalogo(); withContext(Dispatchers.Main) { zone.automatico(memoria.rete == "sempre", if (memoria.attiva("autozona")) posizione?.let { it.lat to it.lon } else null) } }
             if (memoria.rete != "mai" && aggiornamenti.daControllare() || subito) aggiornamenti.controlla(puo(), subito)

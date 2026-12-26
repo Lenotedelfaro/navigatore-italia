@@ -126,15 +126,16 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         if (!attiva) return
         Choreographer.getInstance().postFrameCallback(this)
         val x = map ?: return
-        val dt = if (ultimo == 0L) 0.016 else ((t - ultimo) / 1e9).coerceIn(0.0, 0.1); ultimo = t
+        val vero = if (ultimo == 0L) 0.016 else ((t - ultimo) / 1e9).coerceIn(0.0, 2.0); val dt = vero.coerceAtMost(0.1); ultimo = t
         val p = m.posizione
         if (p != null) {
             if (!pronta || Geo.dist(pLat, pLon, p.lat, p.lon) > 400) { pLat = p.lat; pLon = p.lon; pDir = p.dir; pronta = true }
             // si anticipa la posizione in base alla velocità, così il movimento resta continuo fra un segnale e l'altro
             val (tLat, tLon, tDir) = m.prevista(t) ?: Triple(p.lat, p.lon, p.dir)
-            val k = 1 - exp(-dt * 5.0); pLat += (tLat - pLat) * k; pLon += (tLon - pLon) * k
+            val k = 1 - exp(-vero * 5.0); // tempo vero: su un telefono lento l'auto non deve restare indietro
+             pLat += (tLat - pLat) * k; pLon += (tLon - pLon) * k
             if (Geo.dist(pLat, pLon, tLat, tLon) < 0.02) { pLat = tLat; pLon = tLon }
-            if (Math.abs(Geo.angle(pDir, tDir)) < 0.05) pDir = tDir else pDir = (pDir + Geo.angle(pDir, tDir) * (1 - exp(-dt * 4.0)) + 360) % 360
+            if (Math.abs(Geo.angle(pDir, tDir)) < 0.05) pDir = tDir else pDir = (pDir + Geo.angle(pDir, tDir) * (1 - exp(-vero * 4.0)) + 360) % 360
         }
         if (m.guida != null && m.segue && pronta) {
             val v = m.velocita * 3.6; val base = when { m.modo == "piedi" -> 18.2; v > 100 -> 15.4; v > 70 -> 16.0; v > 45 -> 16.6; else -> 17.2 }; val vista = m.memoria.vista
