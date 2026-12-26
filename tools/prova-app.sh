@@ -7,7 +7,7 @@ for p in ACCESS_FINE_LOCATION ACCESS_COARSE_LOCATION POST_NOTIFICATIONS; do adb 
 adb shell settings put system screen_off_timeout 1800000
 adb shell wm size 720x1600; adb shell wm density 280
 apri() { adb shell am force-stop $A; adb shell am start -W -n $A/.MainActivity --ez prova true "$@"; }
-foto() { adb exec-out screencap -p > schermate/$1.png; }
+foto() { if adb shell dumpsys window | grep -q "Application Not Responding"; then adb shell input tap 360 930; sleep 3; fi; adb exec-out screencap -p > schermate/$1.png; }
 adb shell settings put global hide_error_dialogs 1; adb logcat -G 8M; adb logcat -c
 apri --es stile giorno --es notte mai --es fase casa --ez diario true; sleep 60; foto 1-casa
 for g in menu statistiche simula luoghi voci profilo stile; do apri --es stile giorno --es notte mai --es fase pagina --es pagina $g; sleep 14; foto 6-$g; done

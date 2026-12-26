@@ -119,6 +119,19 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         map?.animateCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng(lat, lon)).zoom(z).tilt(inclina).padding(0.0, 0.0, 0.0, 0.0).build()), 1100)
     }
 
+    // la linea del percorso deve sempre vedersi: se dopo un po' non è disegnata si rimanda alla mappa
+    private var lineaDi: Any? = null; private var lineaDal = 0L; private var rimandi = 0
+    private fun controllaLinea(x: MapLibreMap, t: Long) {
+        val g = m.guida; val s = stile; if (g == null || s == null || !m.segue) { lineaDi = null; return }
+        val chi = g.route to s; if (lineaDi != chi) { lineaDi = chi; lineaDal = t; rimandi = 0; return }
+        if (rimandi > 3 || t - lineaDal < longArrayOf(5, 15, 40, 90)[rimandi] * 1_000_000_000L) return
+        rimandi++
+        val c = x.projection.toScreenLocation(LatLng(pLat, pLon)); val r = 60 * resources.displayMetrics.density
+        if (x.queryRenderedFeatures(android.graphics.RectF(c.x - r, c.y - 2 * r, c.x + r, c.y + r), "perc").isNotEmpty()) return
+        android.util.Log.i("navigatore", "linea del percorso non disegnata: la rimando ($rimandi)")
+        s.getSourceAs<GeoJsonSource>("percorso")?.setGeoJson(inviati["percorso"] ?: return)
+    }
+
     fun parti() { if (!attiva) { attiva = true; ultimo = 0; Choreographer.getInstance().postFrameCallback(this) } }
     fun ferma() { attiva = false; Choreographer.getInstance().removeFrameCallback(this) }
 
@@ -153,6 +166,7 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
                 x.moveCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng(pLat + avanti * Math.cos(a) / 111320, pLon + avanti * Math.sin(a) / (111320 * coseno))).zoom(zoom).bearing(pDir).tilt(60.0).padding(lato, height * 0.55, 0.0, 0.0).build()))
             } else x.moveCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng(pLat, pLon)).zoom(zoom).bearing(if (vista == "nord") 0.0 else pDir).tilt(if (!m.tre) 0.0 else if (vista == "ampia") 48.0 else 60.0).padding(lato, margine, 0.0, 0.0).build()))
         }
+        controllaLinea(x, t)
         val c = x.cameraPosition; val pad = c.padding
         c.target?.let { q.lat = it.latitude; q.lon = it.longitude }
         q.zoom = c.zoom; q.rotta = c.bearing; q.inclina = c.tilt
