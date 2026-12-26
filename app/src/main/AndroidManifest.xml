@@ -20,7 +20,7 @@
         android:allowBackup="true"
         android:hardwareAccelerated="true"
         android:icon="@mipmap/icona"
-        android:label="Navigatore Italia"
+        android:label="PartiOra"
         android:largeHeap="true"
         android:networkSecurityConfig="@xml/rete"
         android:supportsRtl="false"

@@ -85,7 +85,7 @@ class Zone(private val c: Context) {
         for (n in nomi(z)) {
             if ((pronto(n) && !tutto) || p.contains(n)) continue
             File(cartella, "$n.parte").delete()
-            val r = DownloadManager.Request(Uri.parse(url(n))).setTitle("${z.nome}: $n").setDescription("Navigatore Italia")
+            val r = DownloadManager.Request(Uri.parse(url(n))).setTitle("${z.nome}: $n").setDescription("PartiOra")
                 .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE).setDestinationInExternalFilesDir(c, "mappe", "$n.parte")
             r.setAllowedOverMetered(ancheDati); d.putString("in:$n", dataCatalogo)
             e.putLong(n, dm.enqueue(r))

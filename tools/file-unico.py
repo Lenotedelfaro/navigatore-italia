@@ -9,8 +9,9 @@ css = (W / 'stile.css').read_text()
 css = re.sub(r'url\(assets/font/([\w.]+)\)', lambda m: 'url(data:font/ttf;base64,' + b64((R / 'app/src/main/res/font' / m[1]).read_bytes()) + ')', css)
 sicuro = lambda s: s.replace('</script', '<\\/script').replace('<!--', '<\\!--')
 h = (W / 'index.html').read_text()
-h = re.sub(r'<link rel="manifest"[^>]*>\n', '', h)
-h = h.replace('href="icona.svg"', 'href="data:image/svg+xml;base64,' + b64((W / 'icona.svg').read_bytes()) + '"')
+h = h.replace('href="manifest.webmanifest"', 'href="partiora.webmanifest"')
+# sul sito le icone stanno accanto alla pagina; la favicon è anche dentro, così c'è pure aprendo il file dal computer
+h = h.replace('href="marchio/favicon.ico" sizes="48x48"', 'type="image/png" sizes="64x64" href="data:image/png;base64,' + b64((W / 'marchio/favicon.png').read_bytes()) + '"').replace('href="marchio/', 'href="')
 h = h.replace('<link rel="stylesheet" href="lib/maplibre-gl.css">', '<style>' + (W / 'lib/maplibre-gl.css').read_text() + '</style>').replace('<link rel="stylesheet" href="stile.css">', '<style>' + css + '</style>')
 h = re.sub(r'<script type="importmap">.*?</script>\n', '', h)
 interni = '''const D=JSON.parse(document.getElementById('dati').textContent),F=window.fetch.bind(window);window.BASE='https://interno.invalid/assets/';

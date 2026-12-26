@@ -73,7 +73,7 @@ function scheda($u) { return ['id' => (int)$u['id'], 'nome' => $u['nome'], 'emai
 /** Email abbreviata: basta a riconoscere un amico, non a scrivergli. */
 function velata($e) { $p = explode('@', $e, 2); $n = $p[0]; return substr($n, 0, 2) . '•••' . (strlen($n) > 5 ? substr($n, -1) : '') . '@' . (isset($p[1]) ? $p[1] : ''); }
 /** Versione della pagina web presente sul sito: serve ad accorgersi di una copia vecchia. */
-function pagina() { $f = @file_get_contents(__DIR__ . '/Navigatore-Italia.html', false, null, 0, 1500); return $f && preg_match('/name="versione" content="(\d+)"/', $f, $m) ? (int)$m[1] : 0; }
+function pagina() { $f = @file_get_contents(__DIR__ . (is_file(__DIR__ . '/partiora.html') ? '/partiora.html' : '/Navigatore-Italia.html'), false, null, 0, 3000); return $f && preg_match('/name="versione" content="(\d+)"/', $f, $m) ? (int)$m[1] : 0; }
 function legame($x, $y) { return uno('SELECT * FROM nav_amici WHERE (a=? AND b=?) OR (a=? AND b=?)', [$x, $y, $y, $x]); }
 function cancella($id) { q('DELETE FROM nav_km WHERE utente=?', [$id]); q('DELETE FROM nav_viaggi WHERE utente=?', [$id]); q('DELETE FROM nav_amici WHERE a=? OR b=?', [$id, $id]); q('DELETE FROM nav_chiavi WHERE utente=?', [$id]); q('DELETE FROM nav_utenti WHERE id=?', [$id]); }
 function posto($r) { return json_encode(['lat' => round(numero(isset($r['lat']) ? $r['lat'] : null, -90, 90), 5), 'lon' => round(numero(isset($r['lon']) ? $r['lon'] : null, -180, 180), 5), 'dir' => round(numero(isset($r['dir']) ? $r['dir'] : 0, -360, 720)), 'secondi' => round(numero(isset($r['secondi']) ? $r['secondi'] : 0, 0, 1e6)), 'metri' => round(numero(isset($r['metri']) ? $r['metri'] : 0, 0, 1e7))]); }
@@ -112,7 +112,7 @@ function pulizia($ora) {
 try {
   if (!$conf) no('Manca il file config.php.', 500);
   if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['dati']) && in_array($_GET['dati'], ['prezzi.json', 'farmacie.json', 'strada.json', 'turni.json'], true)) raccolta($conf, $_GET['dati']);
-  if ($_SERVER['REQUEST_METHOD'] !== 'POST') no('Navigatore Italia: servizio attivo.', 405);
+  if ($_SERVER['REQUEST_METHOD'] !== 'POST') no('PartiOra: servizio attivo.', 405);
   $corpo = file_get_contents('php://input', false, null, 0, 60001); if (strlen($corpo) > 60000) no('Richiesta troppo grande.', 413);
   $r = json_decode($corpo, true); if (!is_array($r) || !isset($r['azione']) || !is_string($r['azione'])) no('Richiesta non valida.');
   $ora = time(); $az = $r['azione'];
