@@ -143,6 +143,21 @@ function avvisa($conf, $utente, $tipo, $titolo, $testo) {
 }
 // --- mappe per usare la pagina senza internet ---
 /** I file stanno su GitHub, che non li dà alle pagine web: il sito li passa a pezzi, solo quelli in elenco. */
+/** L'app Android presa da aggiornamento.zip: chi non riceve l'avviso, o un amico che non ce l'ha ancora, la scarica con il browser. */
+function scarica_app($abi) {
+  $z = __DIR__ . '/aggiornamento.zip'; $h = @fopen($z, 'rb'); if (!$h) no('Sul sito non c’è ancora l’app: carica aggiornamento.zip.', 404); $lungo = filesize($z);
+  fseek($h, max(0, $lungo - 66000)); $coda = stream_get_contents($h); $p = strrpos($coda, "PK\x05\x06"); if ($p === false) no('L’aggiornamento sul sito è incompleto: ricaricalo.', 500);
+  $f = unpack('vn/Vbyte/Vda', substr($coda, $p + 10, 10)); fseek($h, $f['da']); $ind = fread($h, max(1, $f['byte'])); $q = 0; $pezzi = [];
+  for ($i = 0; $i < $f['n'] && substr($ind, $q, 4) === "PK\x01\x02"; $i++) { $v = unpack('vmetodo/x8/Vcomp/Vintero/vnome/vextra/vnota/x8/Vda', substr($ind, $q + 10, 36)); $pezzi[substr($ind, $q + 46, $v['nome'])] = $v; $q += 46 + $v['nome'] + $v['extra'] + $v['nota']; }
+  $apri = function ($n) use ($h, $pezzi) { fseek($h, $pezzi[$n]['da'] + 26); $l = unpack('vnome/vextra', fread($h, 4)); fseek($h, $l['nome'] + $l['extra'], SEEK_CUR); };
+  $n = 'app-' . ($abi === 'v7' ? 'armeabi-v7a' : 'arm64-v8a') . '.apk'; if (!isset($pezzi[$n]) || !in_array($pezzi[$n]['metodo'], [0, 8], true)) no('L’app non è nell’aggiornamento caricato sul sito.', 404);
+  $nome = ''; if (isset($pezzi['versione.json']) && $pezzi['versione.json']['metodo'] === 0) { $apri('versione.json'); $j = json_decode(fread($h, max(1, min(65536, $pezzi['versione.json']['comp']))), true); if (isset($j['nome']) && preg_match('/^[\d.]{1,12}$/', (string)$j['nome'])) $nome = '-' . $j['nome']; }
+  @set_time_limit(600); @ini_set('zlib.output_compression', '0'); while (ob_get_level()) ob_end_clean(); if (function_exists('apache_setenv')) @apache_setenv('no-gzip', '1');
+  header('Content-Type: application/vnd.android.package-archive'); header('Content-Disposition: attachment; filename="PartiOra' . $nome . '.apk"'); header('Content-Length: ' . $pezzi[$n]['intero']); header('Cache-Control: no-store'); if ($_SERVER['REQUEST_METHOD'] === 'HEAD') exit;
+  $apri($n); $resta = $pezzi[$n]['comp']; $x = $pezzi[$n]['metodo'] === 8 ? inflate_init(ZLIB_ENCODING_RAW) : null;
+  while ($resta > 0 && !connection_aborted()) { $d = fread($h, min(262144, $resta)); if ($d === false || $d === '') break; $resta -= strlen($d); echo $x ? inflate_add($x, $d, $resta > 0 ? ZLIB_SYNC_FLUSH : ZLIB_FINISH) : $d; flush(); }
+  exit;
+}
 const PACCHETTI = ['https://github.com/Lenotedelfaro/navigatore-mappe/releases/download/mappe-web/', 'https://github.com/Lenotedelfaro/navigatore-italia/releases/download/mappe-web/'];
 const PEZZO = 6291456;
 function pezzo($conf, $n) {
@@ -183,6 +198,7 @@ try {
   if (!$conf) no('Manca il file config.php.', 500);
   if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['dati']) && in_array($_GET['dati'], ['prezzi.json', 'farmacie.json', 'strada.json', 'turni.json', 'vietate.bin'], true)) raccolta($conf, $_GET['dati']);
   if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['pezzo'])) pezzo($conf, $_GET['pezzo']);
+  if (in_array($_SERVER['REQUEST_METHOD'], ['GET', 'HEAD'], true) && isset($_GET['app'])) scarica_app($_GET['app']);
   if ($_SERVER['REQUEST_METHOD'] !== 'POST') no('PartiOra: servizio attivo.', 405);
   $corpo = file_get_contents('php://input', false, null, 0, 60001); if (strlen($corpo) > 60000) no('Richiesta troppo grande.', 413);
   $r = json_decode($corpo, true); if (!is_array($r) || !isset($r['azione']) || !is_string($r['azione'])) no('Richiesta non valida.');

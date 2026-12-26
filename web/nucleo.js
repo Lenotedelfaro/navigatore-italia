@@ -199,9 +199,9 @@ export class Anticipo {
     const no = () => { this.dubbio = null; this.conferme = 0; return null; }; if (!this.pronti.length || !(rotta >= 0) || acc > 30 || v < .8) return no();
     const mio = tratto(this.r, metri - 60, metri + 120 + v * 3, p), giro = Math.abs(ang(rotta, mio[2])), limite = Math.max(8, Math.min(14, acc * .9)); let b = null, suo = null;
     for (const x of this.pronti) { if (x.at > metri + 70 + v * 2 || x.at < metri - 120) continue; const d = this.verso(x.r, 260, p, rotta); if (!d || d[0] < 6 || d[1] > limite) continue; if (!suo || d[1] < suo[1]) { suo = d; b = x; } }
-    // la strada giusta spiega la posizione altrettanto bene: nessun errore
-    const certo = b && mio[1] > 10 && mio[1] > suo[1] + 5 && giro > 32, probabile = b && mio[1] > suo[1] + 8; if (!certo && !probabile) return no();
-    this.conferme = b === this.dubbio ? this.conferme + 1 : 1; this.dubbio = b; return this.conferme >= (certo ? preciso ? 1 : 2 : 3) ? b.r : null;
+    // la strada giusta spiega la posizione altrettanto bene: nessun errore; con un segnale scarso servono più prove
+    const scarso = acc > 13, certo = b && mio[1] > Math.max(10, acc * .9) && mio[1] > suo[1] + Math.max(5, acc * .5) && giro > 32, probabile = b && mio[1] > suo[1] + Math.max(8, acc) && mio[1] > acc * 1.3; if (!certo && !probabile) return no();
+    this.conferme = b === this.dubbio ? this.conferme + 1 : 1; this.dubbio = b; return this.conferme >= (certo ? preciso && !scarso ? 1 : 2 : scarso ? 4 : 3) ? b.r : null;
   }
   verso(r, a, p, rotta) { let m = null; for (let i = 1; i < r.pts.length && r.cum[i - 1] <= a; i++) { const g = dir(r.pts[i - 1], r.pts[i]); if (r.cum[i] - r.cum[i - 1] < .5 || Math.abs(ang(rotta, g)) > 32) continue; const [t, d] = proj(p, r.pts[i - 1], r.pts[i]); if (!m || d < m[1]) m = [r.cum[i - 1] + (r.cum[i] - r.cum[i - 1]) * t, d]; } return m; }
 }

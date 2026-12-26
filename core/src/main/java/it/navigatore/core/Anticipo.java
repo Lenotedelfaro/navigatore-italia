@@ -111,11 +111,11 @@ public final class Anticipo {
     double[] mio = tratto(r, metri - 60, metri + 120 + v * 3, lat, lon); double giroMio = Math.abs(Geo.angle(dir, mio[2])), limite = Math.max(8, Math.min(14, acc * 0.9)); Bivio b = null; double[] suo = null;
     for (Bivio x : bivi) { if (x.pronta == null || x.at > metri + 70 + v * 2 || x.at < metri - 120) continue; double[] d = verso(x.pronta, 260, lat, lon, dir); if (d == null || d[0] < 6 || d[1] > limite) continue; if (suo == null || d[1] < suo[1]) { suo = d; b = x; } }
     if (spia != null) { StringBuilder s = new StringBuilder(String.format(java.util.Locale.ROOT, "m %.0f v %.0f dir %.0f acc %.0f mio %.0f a %.0f giro %.0f", metri, v, dir, acc, mio[1], mio[0], giroMio)); for (Bivio x : bivi) if (Math.abs(x.at - metri) < 130) { double[] d = x.pronta == null ? null : verso(x.pronta, 260, lat, lon, dir); s.append(String.format(java.util.Locale.ROOT, " [%.0f %s]", x.at, d == null ? "-" : Math.round(d[0]) + "/" + Math.round(d[1]))); } spia.add(s.toString()); }
-    // la strada giusta spiega la posizione altrettanto bene: nessun errore
-    boolean certo = b != null && mio[1] > 10 && mio[1] > suo[1] + 5 && giroMio > 32, probabile = b != null && mio[1] > suo[1] + 8;
+    // la strada giusta spiega la posizione altrettanto bene: nessun errore; con un segnale scarso servono più prove
+    boolean scarso = acc > 13, certo = b != null && mio[1] > Math.max(10, acc * 0.9) && mio[1] > suo[1] + Math.max(5, acc * 0.5) && giroMio > 32, probabile = b != null && mio[1] > suo[1] + Math.max(8, acc) && mio[1] > acc * 1.3;
     if (!certo && !probabile) { dubbio = null; conferme = 0; return null; }
     conferme = b == dubbio ? conferme + 1 : 1; dubbio = b;
-    return conferme >= (certo ? preciso ? 1 : 2 : 3) ? b.pronta : null;
+    return conferme >= (certo ? preciso && !scarso ? 1 : 2 : scarso ? 4 : 3) ? b.pronta : null;
   }
 
   /** Punto più vicino fra due distanze del percorso: {metri, distanza, direzione}. */

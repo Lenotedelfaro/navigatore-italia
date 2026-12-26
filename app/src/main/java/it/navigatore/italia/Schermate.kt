@@ -423,8 +423,10 @@ private val ORDINE = listOf("benzinai", "farmacie", "bar", "pizzerie", "ristoran
 @Composable private fun Riga(t: String, nota: String, on: Boolean, fai: (Boolean) -> Unit) { val k = LocalTinte.current
     Row(Modifier.fillMaxWidth().clickable { fai(!on) }.padding(vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) { Column(Modifier.weight(1f).padding(end = 12.dp)) { T(t, peso = Medio, dim = 17.sp); T(nota, dim = 14.sp, col = k.tenue) }; Switch(on, fai, colors = SwitchDefaults.colors(checkedTrackColor = k.ok, checkedThumbColor = Color.White, uncheckedTrackColor = k.campo)) } }
 
-@Composable private fun Opzioni(m: Motore, zone: () -> Unit, chiudi: () -> Unit) = Pagina("Come vuoi viaggiare", chiudi) {
+@Composable private fun Opzioni(m: Motore, zone: () -> Unit, chiudi: () -> Unit) = Pagina(if (m.meta == null) "Impostazioni" else "Come vuoi viaggiare", chiudi) {
     val o = m.memoria; val k = LocalTinte.current
+    // dal menu si aprono per l'app, da un percorso per scegliere le strade
+    if (m.meta == null) { SezioneAggiornamenti(m); T("Come vuoi viaggiare", Modifier.padding(top = 8.dp), 19.sp, Forte) }
     T("Strade sterrate", peso = Medio); Scelte(listOf(0 to "Evita", 1 to "Consenti", 2 to "Preferisci"), o.sterrate, k.terra) { o.sterrate = it }
     for ((id, t, n) in listOf(Triple("caselli", "Evita caselli", "Solo strade senza pedaggio"), Triple("autostrade", "Evita autostrade", "Statali e provinciali"), Triple("ztl", "Evita ZTL", "Per le zone salvate offline, dove OpenStreetMap le riporta"), Triple("panoramiche", "Strade panoramiche", "Passi, colline e curve"), Triple("traghetti", "Evita traghetti", "Resta sulla terraferma"), Triple("limiti", "Avvisa se supero il limite", "Voce e tachimetro rosso"), Triple("velox", "Autovelox", "Fissi e mobili segnalati: avviso rosso e a voce"), Triple("suono-velox", "Suono degli autovelox", "Due note prima dell'avviso a voce"), Triple("meteo", "Neve e ghiaccio", "Avviso prima di partire, quando sei online"), Triple("offline", "Usa solo le mappe salvate", "Non consuma dati, ma senza traffico"))) Riga(t, n, o.attiva(id)) { o.imposta(id, it) }
     val ctx = LocalContext.current; Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { Gettone("Ascolta il suono", false) { Suoni.autovelox() }; Gettone("Controlli della Polizia", false) { try { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.poliziadistato.it/articolo/autovelox-e-tutor-dove-sono"))) } catch (e: Exception) { m.avviso = "Non trovo un browser" } } }
@@ -445,8 +447,6 @@ private val ORDINE = listOf("benzinai", "farmacie", "bar", "pizzerie", "ristoran
     if (m.abitudini.miei > 0) { var ora by remember { mutableStateOf(false) }; Gettone(if (ora) "Tocca di nuovo per cancellarle" else "Cancella le strade imparate", false) { if (ora) { m.abitudini.dimentica(); m.avviso = "Strade imparate cancellate" }; ora = !ora } }
     Bottone("Mappe offline", Modifier.fillMaxWidth(), false, zone)
     SezioneConto(m)
-    T("Aggiornamenti", Modifier.padding(top = 8.dp), 19.sp, Forte)
-    SezioneAggiornamenti(m)
     SezioneTraffico(m)
     val senza = o.chiaveSito.isEmpty(); var mia by remember { mutableStateOf(o.chiave.isNotEmpty()) }
     if (!senza) { /* la chiave arriva dal sito: non serve altro */ } else if (!mia) Gettone("Ho una mia chiave TomTom", false) { mia = true } else { var ch by remember { mutableStateOf(o.chiave) }
@@ -522,13 +522,19 @@ private const val PATTO = "accetti che gli iscritti ti trovino nell'elenco, con 
     Riga("La mia foto", "Quella del profilo Google, accanto al nome", g.mostrafoto == 1) { m.miaFoto(it) }
     if (g.bloccati.isNotEmpty()) { T("Persone bloccate", Modifier.padding(top = 8.dp), 19.sp, Forte); g.bloccati.forEach { a -> Carta { T(a.nome, peso = Medio); Gettone("Sblocca", false) { m.amicizia("elimina", "", "id" to a.id) } } } }
 }
-@Composable private fun SezioneAggiornamenti(m: Motore) { val k = LocalTinte.current; val a = m.aggiornamenti
+@Composable private fun SezioneAggiornamenti(m: Motore) { val k = LocalTinte.current; val a = m.aggiornamenti; val ctx = LocalContext.current; val nuova = a.pronta.ifEmpty { a.disponibile }
+    Column(Modifier.fillMaxWidth().border(2.dp, k.riga, RoundedCornerShape(16.dp)).padding(14.dp), Arrangement.spacedBy(10.dp)) {
+        Column { T("Versione installata", dim = 14.sp, col = k.tenue); T(BuildConfig.VERSION_NAME, dim = 26.sp, peso = Forte) }
+        if (nuova.isNotEmpty()) T("È uscita la versione $nuova", dim = 17.sp, peso = Forte); if (nuova.isNotEmpty() && a.novita.isNotEmpty()) T(a.novita, dim = 15.sp)
+        if (a.stato.isNotEmpty()) T(a.stato, dim = 14.sp, col = k.tenue); if (Aggiornamenti.ultimoEsito.isNotEmpty()) T(Aggiornamenti.ultimoEsito, dim = 14.sp, col = k.terra)
+        if (a.pronta.isNotEmpty()) Bottone("Installa la versione ${a.pronta}", Modifier.fillMaxWidth()) { a.installa() }
+        else Bottone(if (a.lavora) "Attendi…" else if (a.disponibile.isNotEmpty()) "Scarica la versione ${a.disponibile}" else "Cerca aggiornamenti", Modifier.fillMaxWidth()) { if (!a.lavora) m.manutenzione(true) }
+        Bottone("Scarica dal sito con il browser", Modifier.fillMaxWidth(), false) { try { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(a.sito + "api.php?app" + if (android.os.Build.SUPPORTED_ABIS.firstOrNull() == "armeabi-v7a") "=v7" else ""))) } catch (e: Exception) { m.avviso = "Non trovo un browser" } }
+        T("Usa il browser se l'aggiornamento qui sopra non parte: scarica l'app e aprila per installarla. Preferiti e mappe restano al loro posto.", dim = 13.sp, col = k.tenue)
+    }
     T("Scarica da sola app e mappe", peso = Medio, dim = 15.sp); Scelte(listOf("wifi" to "Con Wi‑Fi", "sempre" to "Sempre", "mai" to "Mai"), m.memoria.rete) { m.memoria.rete = it }
-    if (a.stato.isNotEmpty()) T(a.stato, dim = 14.sp, col = k.tenue); if (Aggiornamenti.ultimoEsito.isNotEmpty()) T(Aggiornamenti.ultimoEsito, dim = 14.sp, col = k.terra)
-    if (a.pronta.isNotEmpty()) { if (a.novita.isNotEmpty()) T(a.novita, dim = 15.sp); Bottone("Installa la versione ${a.pronta}", Modifier.fillMaxWidth()) { a.installa() } } else Bottone(if (a.lavora) "Attendi…" else if (a.disponibile.isNotEmpty()) "Scarica la versione ${a.disponibile}" else "Aggiorna dal sito", Modifier.fillMaxWidth(), a.disponibile.isNotEmpty()) { m.manutenzione(true) }
-    T("Versione installata: ${BuildConfig.VERSION_NAME}", dim = 13.sp, col = k.tenue)
 }
-@Composable private fun Novita(m: Motore, chiudi: () -> Unit) = Pagina("Aggiornamenti", chiudi) { SezioneAggiornamenti(m); T("Preferiti, impostazioni e mappe salvate restano al loro posto.", dim = 14.sp, col = LocalTinte.current.tenue) }
+@Composable private fun Novita(m: Motore, chiudi: () -> Unit) = Pagina("Aggiornamenti", chiudi) { SezioneAggiornamenti(m) }
 
 @Composable private fun FotoStrada(t: String, lat: Double, lon: Double) { val ctx = LocalContext.current; val k = LocalTinte.current
     Box(Modifier.heightIn(min = 44.dp).clickable { try { ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, Uri.parse(java.lang.String.format(java.util.Locale.ROOT, "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=%.6f,%.6f", lat, lon)))) } catch (e: Exception) { /* nessun browser */ } }, Alignment.CenterStart) { Text(t, color = k.primo, fontSize = 16.sp, fontFamily = Overpass, fontWeight = Medio, textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline) } }
