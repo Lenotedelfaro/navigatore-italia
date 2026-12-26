@@ -51,4 +51,21 @@ with sync_playwright() as p:
         if nome == 'pc':
             passo(pg, 'pc-11-rilievo', lambda: aspetto('rilievo', 'mai')); passo(pg, 'pc-12-rilievo-notte', lambda: aspetto('rilievo', 'sempre')); passo(pg, 'pc-13-satellite-notte', lambda: aspetto('satellite', 'sempre'))
         c.close()
+    # l'accesso deve restare dopo aver chiuso e riaperto la pagina, anche quando il sito manda la chiave del traffico
+    K = 'ab' * 32; c = b.new_context(viewport={'width': 390, 'height': 800}, locale='it-IT'); c.add_init_script("window.SITO='https://sito.prova/api.php'"); pg = c.new_page()
+    def finto(r):
+        import json as j
+        try: d = j.loads(r.request.post_data or '{}')
+        except Exception: d = {}
+        si = d.get('chiave') == K; az = d.get('azione'); H = {'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*', 'Content-Type': 'application/json'}
+        if r.request.method == 'OPTIONS': return r.fulfill(status=204, headers=H)
+        if az == 'base': return r.fulfill(status=200, headers=H, body='{"tomtom":"CHIAVEDIPROVA","pagina":0}')
+        r.fulfill(status=200 if si else 401, headers=H, body=j.dumps({'io': {'id': 1, 'nome': 'Prova', 'email': 'p@p.it', 'codice': 'ABCDEFGH', 'presenza': True, 'gara': False, 'accordo': True, 'trovabile': True, 'mostrafoto': 0, 'storico': 0}, 'amici': [], 'arrivate': [], 'inviate': 0, 'classifica': [], 'bloccati': [], 'viaggi': []} if si else {'errore': 'Accesso scaduto: entra di nuovo.'}))
+    c.route('https://sito.prova/**', finto)
+    def accesso():
+        pg.goto('file://' + f); pg.wait_for_function('window.NAV', timeout=90000); pg.wait_for_timeout(2500); pg.evaluate("k=>{localStorage['nav.accesso']=k}", K)
+        for n in range(4):
+            pg.goto('file://' + f); pg.wait_for_function('window.NAV', timeout=90000); pg.wait_for_timeout(2500)
+            if not pg.evaluate("NAV.gente.iscritto() && NAV.gente.stato.io?.nome === 'Prova'"): raise Exception(f'accesso perso alla riapertura {n + 1}')
+    passo(pg, 'accesso-resta', accesso); c.close()
     b.close()

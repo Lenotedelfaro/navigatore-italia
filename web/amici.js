@@ -1,8 +1,12 @@
 // Utenze e amicizie, gestite dal sito. Mappa e percorsi restano su questo dispositivo.
 import { dist } from './nucleo.js';
 const URL_SITO = window.SITO ?? 'api.php';
-let chiave = ''; try { chiave = localStorage['nav.chiaveSito'] ?? ''; } catch { /* memoria non disponibile */ }
-const tieni = (k) => { chiave = k; try { if (k) localStorage['nav.chiaveSito'] = k; else delete localStorage['nav.chiaveSito']; } catch { /* solo per questa visita */ } };
+let chiave = '';
+try { // fino alla 1.8 l'accesso stava in nav.chiaveSito, dove finiva anche la chiave del traffico: se quello vero c'è ancora si salva
+  const v = localStorage['nav.chiaveSito']; if (/^[0-9a-f]{64}$/.test(v ?? '') && !localStorage['nav.accesso']) localStorage['nav.accesso'] = v; delete localStorage['nav.chiaveSito']; chiave = localStorage['nav.accesso'] ?? '';
+} catch { /* memoria non disponibile */ }
+const tieni = (k) => { chiave = k; try { if (k) localStorage['nav.accesso'] = k; else delete localStorage['nav.accesso']; } catch { /* solo per questa visita */ } };
+export const chiaveOra = () => chiave;
 export const stato = { io: null, amici: [], arrivate: [], inviate: 0, classifica: [], bloccati: [], admin: false };
 export const iscritto = () => !!chiave;
 export async function sito(azione, dati = {}) {
