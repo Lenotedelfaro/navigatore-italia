@@ -53,5 +53,6 @@ apri --es stile giorno --es notte sempre --es fase guida; sleep 150; foto 9-offl
 adb logcat -d | grep -iE "AndroidRuntime|FATAL|filament|Mbgl|navigatore" | tail -300 > schermate/registro.txt
 adb shell dumpsys gfxinfo $A | head -40 > schermate/grafica.txt
 # la prova fallisce se l'app si è chiusa da sola
+if adb logcat -d | grep -q "ANR in $A"; then adb logcat -d | grep -A12 "ANR in $A" > schermate/blocco.txt; echo '::error::L app si blocca'; exit 1; fi
 if adb logcat -b crash -d | grep -q $A; then adb logcat -b crash -d | tail -60 > schermate/chiusura.txt; echo '::error::L app si chiude da sola'; exit 1; fi
 exit 0
