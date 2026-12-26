@@ -1,0 +1,29 @@
+motore webkit 27.2
+  > Failed to load resource: the server responded with a status of 405 (Method Not Allowed)
+  > Failed to load resource: the server responded with a status of 405 (Method Not Allowed)
+  > Failed to load resource: the server responded with a status of 405 (Method Not Allowed)
+  > Failed to load resource: the server responded with a status of 405 (Method Not Allowed)
+  > Failed to load resource: the server responded with a status of 405 (Method Not Allowed)
+possibile: true function,function,function
+scaricata: [1,"Molise salvata: funziona anche senza internet","Molise\nSalvata, 36 MB\nElimina"] 8.19 s
+ricerca: ["Isernia / ","Isernia / ","Isernia centro / Isernia"]
+vicino:  6 ms
+Termoli:  6 ms
+Isernia:  4 ms
+rientri: ["13 pronti in 5990 ms","rientro 772 ms, 53076 m, arrivo a 14.233062,41.595954"]
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: the server responded with a status of 405 (Method Not Allowed)
+  > Failed to load resource: the server responded with a status of 405 (Method Not Allowed)
+  > Failed to load resource: the server responded with a status of 405 (Method Not Allowed)
+  > Failed to load resource: the server responded with a status of 405 (Method Not Allowed)
+  > Failed to load resource: the server responded with a status of 405 (Method Not Allowed)
+dopo aver riaperto: [1,true]
+  > Failed to load resource: Connection terminated unexpectedly
+  > Failed to load resource: Connection terminated unexpectedly
+  > Failed to load resource: Connection terminated unexpectedly
+  > Failed to load resource: Connection terminated unexpectedly
+  > Failed to load resource: Connection terminated unexpectedly
+riaperta senza rete: [1,true]
