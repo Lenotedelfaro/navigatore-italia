@@ -30,7 +30,7 @@ strada = [(44.4975, 11.3560), (44.4960, 11.3480), (44.4945, 11.3400), (44.4950, 
 chiedi('viaggio', k['marco'], meta='Stadio', percorso=codifica(strada), lat=44.4945, lon=11.3400, mlat=44.4922, mlon=11.31, secondi=780, metri=2900, dir=270)
 chiedi('elenco', k['marco'], presente=1)
 for n, m in (('giulia', 512300), ('marco', 804000)):
-    chiedi('preferenze', k[n], gara=1)
+    chiedi('preferenze', k[n], gara=2)
     chiedi('km', k[n], disp=('0123456789abcde' + n[0]).replace('g', 'a').replace('m', 'b'), m_mese=m, m_tot=m * 7, citta=9, paesi=31)
 open('amico.txt', 'w').write(k['giulia'])
 e = chiedi('elenco', k['giulia'])

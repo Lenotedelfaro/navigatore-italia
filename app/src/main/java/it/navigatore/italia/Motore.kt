@@ -147,7 +147,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     var visto by mutableStateOf<Fatto?>(null)
     /** Dopo il permesso di Google: utenza sul sito, amici e preferiti. */
     fun entrato(accordo: Boolean = false) { viewModelScope.launch { occupato = true
-        val e = withContext(Dispatchers.IO) { try { leggiProfilo(); amici.entra(conto.gettone, accordo); amici.aggiorna(); "" } catch (e: Exception) { e.message ?: "Accesso non riuscito" } }
+        val e = withContext(Dispatchers.IO) { try { leggiProfilo(); amici.entra(conto.gettone, accordo); amici.aggiorna(); inviaKm(); "" } catch (e: Exception) { e.message ?: "Accesso non riuscito" } }
         occupato = false; giro++; avviso = e.ifEmpty { "Accesso eseguito" }; sincronizza(true) } }
     fun fotoProfilo() = File(getApplication<Application>().filesDir, "profilo.jpg")
     private suspend fun leggiProfilo() { val j = try { conto.profilo() } catch (e: Exception) { return }
@@ -156,7 +156,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     fun esci() { viewModelScope.launch(Dispatchers.IO) { try { amici.chiedi("esci") } catch (e: Exception) { /* si esce comunque */ }; withContext(Dispatchers.Main) { amici.svuota(); conto.esci(); memoria.conto = ""; memoria.profilo = ""; fotoProfilo().delete(); giro++ } } }
     /** Esegue un'azione sulle amicizie e rilegge l'elenco. */
     fun amicizia(azione: String, msg: String, vararg d: Pair<String, Any>) { viewModelScope.launch { occupato = true
-        try { withContext(Dispatchers.IO) { amici.chiedi(azione, *d); if (azione == "cancella") withContext(Dispatchers.Main) { esci() } else amici.aggiorna() }; if (msg.isNotEmpty()) avviso = msg } catch (e: CancellationException) { throw e } catch (e: Exception) { avviso = e.message ?: "Operazione non riuscita" } finally { occupato = false; giro++ } } }
+        try { withContext(Dispatchers.IO) { amici.chiedi(azione, *d); if (azione == "cancella") withContext(Dispatchers.Main) { esci() } else amici.aggiorna(); if (d.any { it.first == "gara" }) inviaKm() }; if (msg.isNotEmpty()) avviso = msg } catch (e: CancellationException) { throw e } catch (e: Exception) { avviso = e.message ?: "Operazione non riuscita" } finally { occupato = false; giro++ } } }
     suspend fun aggiornaAmici() { if (!amici.iscritto || !online) return; try { withContext(Dispatchers.IO) { amici.aggiorna() }; giro++ } catch (e: CancellationException) { throw e } catch (e: Exception) { /* si riprova al prossimo giro */ } }
     /** Alla classifica arrivano solo i totali, mai i luoghi. */
     fun inviaKm() { if (!amici.iscritto || !amici.gara) return; val m = diario.somme(true); val t = diario.somme(false); val q = diario.comuni(); try { amici.chiedi("km", "disp" to diario.dispositivo, "mese" to diario.meseOra(), "m_mese" to m.metri, "m_tot" to t.metri, "citta" to q.count { it.citta }, "paesi" to q.count { !it.citta }) } catch (e: Exception) { /* si riprova alla prossima apertura */ } }
