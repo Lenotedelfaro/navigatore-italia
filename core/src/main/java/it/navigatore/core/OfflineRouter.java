@@ -32,6 +32,30 @@ public final class OfflineRouter {
   }
 
   public List<Route> route(RouteRequest q) throws Exception {
+    try { return calcola(q); }
+    catch (Exception e) {
+      // partenza o arrivo su una strada isolata, per esempio un centro storico chiuso alle auto: si usa la strada aperta più vicina
+      String m = e.getCause() == null ? "" : String.valueOf(e.getCause().getMessage());
+      boolean partenza = m.contains("no track found") || m.contains("start island");
+      if (q.mode == RouteRequest.Mode.PIEDI || !partenza && !m.contains("island")) throw e;
+      long fine = System.nanoTime() + 12_000_000_000L;
+      // il messaggio non dice con certezza quale dei due capi è isolato: si provano entrambi, allargandosi un po' alla volta
+      for (double r = 70; r <= 700; r *= 1.6) for (int i = 0; i < 16 && System.nanoTime() < fine; i++) {
+        double a = (i / 2) * Math.PI / 4 + r, la = r * Math.cos(a) / 111320, lo = r * Math.sin(a) / (111320 * Math.cos(Math.toRadians(q.toLat)));
+        RouteRequest c = q.copy(); c.alternatives = 0;
+        if (i % 2 == (partenza ? 1 : 0)) { c.toLat = q.toLat + la; c.toLon = q.toLon + lo; } else { c.fromLat = q.fromLat + la; c.fromLon = q.fromLon + lo; }
+        try { calcola(c); } catch (Exception x) {
+          String n = x.getCause() == null ? "" : String.valueOf(x.getCause().getMessage());
+          if (n.contains("terminated") || n.contains("killed")) throw x;
+          continue;
+        }
+        c.alternatives = q.alternatives; return calcola(c);
+      }
+      throw e;
+    }
+  }
+
+  private List<Route> calcola(RouteRequest q) throws Exception {
     int n = Math.max(1, Math.min(3, q.alternatives + 1));
     int cores = Math.max(1, Math.min(n, Runtime.getRuntime().availableProcessors() - 1));
     ExecutorService ex = Executors.newFixedThreadPool(cores, r -> new Thread(null, r, "percorso", 1 << 22));

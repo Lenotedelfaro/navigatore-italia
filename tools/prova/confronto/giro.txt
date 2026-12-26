@@ -1,0 +1,4 @@
+giro=31
+modo=isole
+quanti=300
+tetto=0
