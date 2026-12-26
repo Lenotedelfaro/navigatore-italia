@@ -1,0 +1,19 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>it.navigatore</groupId><artifactId>motore-web</artifactId><version>1</version><packaging>jar</packaging>
+  <properties><teavm.version>0.12.3</teavm.version><maven.compiler.source>17</maven.compiler.source><maven.compiler.target>17</maven.compiler.target><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding></properties>
+  <dependencies>
+    <dependency><groupId>org.teavm</groupId><artifactId>teavm-classlib</artifactId><version>${teavm.version}</version><scope>provided</scope></dependency>
+    <dependency><groupId>org.teavm</groupId><artifactId>teavm-jso</artifactId><version>${teavm.version}</version><scope>provided</scope></dependency>
+    <dependency><groupId>org.teavm</groupId><artifactId>teavm-jso-apis</artifactId><version>${teavm.version}</version><scope>provided</scope></dependency>
+  </dependencies>
+  <build><sourceDirectory>lavoro</sourceDirectory><plugins>
+    <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.13.0</version></plugin>
+    <plugin><groupId>org.teavm</groupId><artifactId>teavm-maven-plugin</artifactId><version>${teavm.version}</version><executions>
+      <execution><id>js</id><phase>process-classes</phase><goals><goal>compile</goal></goals><configuration>
+        <targetDirectory>${project.build.directory}/js</targetDirectory><mainClass>it.navigatore.web.MotoreWeb</mainClass><targetType>JAVASCRIPT</targetType><jsModuleType>ES2015</jsModuleType><targetFileName>motore.js</targetFileName><minifying>true</minifying><optimizationLevel>ADVANCED</optimizationLevel></configuration></execution>
+      <execution><id>wasm</id><phase>process-classes</phase><goals><goal>compile</goal></goals><configuration>
+        <targetDirectory>${project.build.directory}/wasm</targetDirectory><mainClass>it.navigatore.web.MotoreWeb</mainClass><targetType>WEBASSEMBLY_GC</targetType><targetFileName>motore.wasm</targetFileName><minifying>true</minifying><optimizationLevel>FULL</optimizationLevel></configuration></execution>
+    </executions></plugin>
+  </plugins></build>
+</project>
