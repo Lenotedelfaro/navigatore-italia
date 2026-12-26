@@ -11,9 +11,9 @@ import java.util.Map;
  * di ogni passaggio restano solo metri e secondi, mai la traccia.
  */
 public final class Strade {
-  /** Lazio e dintorni. */
-  public static final double SUD = 40.7, NORD = 42.9, OVEST = 11.4, EST = 14.1;
-  private static final double PLA = 0.002, PLO = 0.0027; private static final int COL = 1000;
+  /** Tutta Italia. */
+  public static final double SUD = 35.3, NORD = 47.3, OVEST = 6.4, EST = 18.8;
+  private static final double PLA = 0.002, PLO = 0.0027; private static final int COL = 4600;
 
   /** Una media: passaggi, metri e secondi. */
   public static final class Media { public int n; public double metri, secondi; public Media(int n, double m, double s) { this.n = n; metri = m; secondi = s; } }
@@ -27,6 +27,8 @@ public final class Strade {
     int h = c.get(Calendar.HOUR_OF_DAY), w = c.get(Calendar.DAY_OF_WEEK);
     return (h < 6 ? 0 : h < 10 ? 1 : h < 16 ? 2 : h < 20 ? 3 : 4) + (w == Calendar.SATURDAY || w == Calendar.SUNDAY || Aperture.festa(c) ? 5 : 0);
   }
+  /** Quadretto della prima versione, che copriva solo il Lazio, nella numerazione di oggi. */
+  public static int daVecchia(int c) { int q = c / 8; return cella(40.7 + (q / 1000 + 0.5) * 0.002, 11.4 + (q % 1000 + 0.5) * 0.0027, c % 8 * 45); }
   public static long chiave(int cella, int fascia) { return cella * 16L + fascia; }
 
   // --- raccolta ---
@@ -62,6 +64,16 @@ public final class Strade {
       if (n > 0) return new double[]{n * 0.35, me / s}; // altro orario: vale meno
     }
     return null;
+  }
+  /** Quota di metri su strade che si fanno spesso: proprie, oppure percorse da molti iscritti. */
+  public double abituale(Route r) {
+    Map<Long, Media> a = mie, b = comuni; if (a.isEmpty() && b.isEmpty() || r.size() < 2 || r.meters <= 0) return 0; double si = 0, tot = 0;
+    for (double x = 60; x < r.meters; x += Math.max(150, r.meters / 400)) {
+      double[] p = StreetNames.pointAt(r, x); int k = cella(p[0], p[1], p[2]); tot++; if (k < 0) continue; int base = k / 8 * 8, v = k % 8, mio = 0, loro = 0;
+      for (int d : new int[]{0, 1, 7}) for (int f = 0; f < 10; f++) { long c = chiave(base + (v + d) % 8, f); Media y = a.get(c), z = b.get(c); if (y != null) mio += y.n; if (z != null) loro += z.n; }
+      if (mio >= 3 || loro >= 12) si++;
+    }
+    return tot == 0 ? 0 : si / tot;
   }
   /** Corregge i tempi del percorso dove le strade sono conosciute. Restituisce la quota di metri conosciuti. */
   public double applica(Route r, Calendar c) {

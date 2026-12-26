@@ -50,6 +50,11 @@ public final class Planner {
       for (Route x : r.routes) { Orario.adatta(x, q.mode, ora); if (strade != null && q.mode == RouteRequest.Mode.AUTO) strade.applica(x, ora); }
     }
     label(r.routes);
+    if (strade != null && q.mode == RouteRequest.Mode.AUTO && r.routes.size() > 1) { // la strada che si fa sempre si riconosce, se non fa perdere troppo tempo
+      Route solita = null; double m = 0.6, min = Double.MAX_VALUE; for (Route x : r.routes) min = Math.min(min, x.seconds);
+      for (Route x : r.routes) { double a = strade.abituale(x); if (a > m && x.seconds < min * 1.12 + 60) { m = a; solita = x; } }
+      if (solita != null && solita.label.equals("Alternativa")) solita.label = "Strada abituale";
+    }
     return r;
   }
 

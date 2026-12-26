@@ -32,7 +32,9 @@ function archivio($conf) {
   $d->exec("CREATE TABLE IF NOT EXISTS nav_freno(chi VARCHAR(80) NOT NULL, quando INT NOT NULL)$coda");
   // segnalazioni sulla strada e velocità medie dei tratti: qui non c'è mai scritto chi è passato
   $d->exec("CREATE TABLE IF NOT EXISTS nav_segnali(id $auto, tipo VARCHAR(12) NOT NULL, lat DOUBLE NOT NULL, lon DOUBLE NOT NULL, dir INT NOT NULL, utente INT NOT NULL, creato INT NOT NULL, agg INT NOT NULL, si INT NOT NULL DEFAULT 1, nono INT NOT NULL DEFAULT 0)$coda");
-  $d->exec("CREATE TABLE IF NOT EXISTS nav_strade(cella INT NOT NULL, fascia INT NOT NULL, n INT NOT NULL, metri INT NOT NULL, secondi INT NOT NULL, persone INT NOT NULL, agg INT NOT NULL, PRIMARY KEY(cella,fascia))$coda");
+  $d->exec("CREATE TABLE IF NOT EXISTS nav_tratti(cella INT NOT NULL, fascia INT NOT NULL, zona INT NOT NULL, n INT NOT NULL, metri INT NOT NULL, secondi INT NOT NULL, persone INT NOT NULL, agg INT NOT NULL, PRIMARY KEY(cella,fascia))$coda");
+  $d->exec("CREATE TABLE IF NOT EXISTS nav_posti(chiave VARCHAR(40) NOT NULL PRIMARY KEY, zona INT NOT NULL, tipo VARCHAR(12) NOT NULL, lat DOUBLE NOT NULL, lon DOUBLE NOT NULL, n INT NOT NULL, persone INT NOT NULL, agg INT NOT NULL)$coda");
+  foreach (['nav_tratti', 'nav_posti'] as $t) try { $d->exec("CREATE INDEX i_$t ON $t(zona, persone)"); } catch (PDOException $e) { /* c'è già */ }
   $d->exec("CREATE TABLE IF NOT EXISTS nav_passati(impronta CHAR(20) NOT NULL PRIMARY KEY, quando INT NOT NULL)$coda");
   $d->exec("CREATE TABLE IF NOT EXISTS nav_memo(k VARCHAR(20) NOT NULL PRIMARY KEY, v VARCHAR(80) NOT NULL)$coda");
   // colonne arrivate con la versione 26: "accordo" è quando la persona ha accettato elenco e viaggi condivisi
@@ -104,9 +106,9 @@ function memo($k, $v = null) { $r = uno('SELECT v FROM nav_memo WHERE k=?', [$k]
 /** Una volta al giorno toglie ciò che è vecchio, così l'archivio non cresce senza fine. */
 function pulizia($ora) {
   if ((int)memo('pulizia') > $ora - 86400) return; memo('pulizia', $ora);
-  q('DELETE FROM nav_strade WHERE agg<?', [$ora - 120 * 86400]); q('DELETE FROM nav_passati WHERE quando<?', [$ora - 60 * 86400]);
-  $n = uno('SELECT COUNT(*) n FROM nav_strade'); // limite di sicurezza: circa 30 MB
-  if ($n['n'] > 400000) { $t = uno('SELECT agg FROM nav_strade ORDER BY agg LIMIT 1 OFFSET 100000'); q('DELETE FROM nav_strade WHERE agg<=?', [$t['agg']]); }
+  q('DELETE FROM nav_tratti WHERE agg<?', [$ora - 120 * 86400]); q('DELETE FROM nav_posti WHERE agg<?', [$ora - 365 * 86400]); q('DELETE FROM nav_passati WHERE quando<?', [$ora - 60 * 86400]);
+  $n = uno('SELECT COUNT(*) n FROM nav_tratti'); // limite di sicurezza: meno di 100 MB per tutta Italia
+  if ($n['n'] > 900000) { $t = uno('SELECT agg FROM nav_tratti ORDER BY agg LIMIT 1 OFFSET 200000'); q('DELETE FROM nav_tratti WHERE agg<=?', [$t['agg']]); }
 }
 
 try {
@@ -123,9 +125,12 @@ try {
     foreach (q('SELECT * FROM nav_segnali WHERE agg>? AND lat>=? AND lat<=? AND lon>=? AND lon<=? ORDER BY agg DESC LIMIT 300', [$ora - 10800, $s, $n, $w, $e])->fetchAll() as $x) $l[] = ['id' => (int)$x['id'], 'lat' => (float)$x['lat'], 'lon' => (float)$x['lon'], 'dir' => (int)$x['dir'], 'fa' => $ora - (int)$x['agg'], 'si' => (int)$x['si']];
     esci(['segnali' => $l]);
   }
-  if ($az === 'strade') { // solo tratti su cui sono passate almeno tre persone diverse: nessuno si riconosce
-    $l = []; foreach (q('SELECT cella,fascia,n,metri,secondi FROM nav_strade WHERE persone>=3 AND agg>? ORDER BY n DESC LIMIT 40000', [$ora - 120 * 86400])->fetchAll(PDO::FETCH_NUM) as $x) $l[] = array_map('intval', $x);
-    $t = uno('SELECT COUNT(*) n, COALESCE(SUM(metri),0) m FROM nav_strade'); esci(['strade' => $l, 'tratti' => (int)$t['n'], 'km' => (int)round($t['m'] / 1000)]);
+  if ($az === 'strade') { // solo tratti e luoghi di almeno tre persone diverse: nessuno si riconosce. Ogni zona è un grado di latitudine e longitudine
+    $o = []; foreach (array_slice(isset($r['zone']) && is_array($r['zone']) ? $r['zone'] : [], 0, 8) as $z) { $z = (int)$z; $l = []; $p = [];
+      foreach (q('SELECT cella,fascia,n,metri,secondi FROM nav_tratti WHERE zona=? AND persone>=3 AND agg>? ORDER BY n DESC LIMIT 15000', [$z, $ora - 120 * 86400])->fetchAll(PDO::FETCH_NUM) as $x) $l[] = array_map('intval', $x);
+      foreach (q('SELECT tipo,lat,lon,persone,n FROM nav_posti WHERE zona=? AND persone>=3 AND agg>? ORDER BY persone DESC LIMIT 3000', [$z, $ora - 365 * 86400])->fetchAll(PDO::FETCH_NUM) as $x) $p[] = [$x[0], (float)$x[1], (float)$x[2], (int)$x[3], (int)$x[4]];
+      $o[(string)$z] = ['strade' => $l, 'posti' => $p]; }
+    esci(['zone' => (object)$o]);
   }
 
   if ($az === 'entra') {
@@ -227,20 +232,32 @@ try {
       else q('UPDATE nav_segnali SET nono=nono+1 WHERE id=?', [$altro]);
       esci(['ok' => true]);
     case 'impara': // metri e secondi per quadretto di strada, mandati a viaggio finito
-      freno("impara:$id", 40, 86400); $t = isset($r['tratti']) && is_array($r['tratti']) ? $r['tratti'] : []; if (count($t) > 1500) no('Troppi dati.');
+      if (empty($r['griglia']) || (int)$r['griglia'] !== 2) esci(['ok' => true, 'tratti' => 0]); // la 1.2 copriva solo il Lazio, con un'altra numerazione
+      freno("impara:$id", 60, 86400); $t = isset($r['tratti']) && is_array($r['tratti']) ? $r['tratti'] : []; if (count($t) > 1500) no('Troppi dati.');
       $sale = memo('sale'); if (!$sale) $sale = memo('sale', caso(16)); $db->beginTransaction(); $n = 0;
       foreach ($t as $x) {
         if (!is_array($x) || count($x) < 4) continue; list($c, $f, $me, $se) = array_map('intval', array_values($x)); $v = $se > 0 ? $me / $se : 0;
-        if ($c < 0 || $c >= 8800000 || $f < 0 || $f > 9 || $me < 90 || $me > 2000 || $se < 2 || $se > 420 || $v > 55) continue;
+        if ($c < 0 || $c >= 220800000 || $f < 0 || $f > 9 || $me < 90 || $me > 2000 || $se < 2 || $se > 420 || $v > 55) continue;
+        // la zona si ricava dal quadretto: 4600 colonne da 0,0027 gradi, partendo da 35,3 nord e 6,4 est
+        $k8 = intdiv($c, 8); $zona = (int)floor(35.3 + (intdiv($k8, 4600) + 0.5) * 0.002) * 100 + (int)floor(6.4 + ($k8 % 4600 + 0.5) * 0.0027);
         // per contare persone diverse basta un'impronta che cambia a ogni tratto: non si può ricostruire un viaggio
         $h = substr(hash_hmac('sha256', "$c:$f:$id", $sale), 0, 20); $nuova = !uno('SELECT quando FROM nav_passati WHERE impronta=?', [$h]); if ($nuova) q('INSERT INTO nav_passati(impronta,quando) VALUES(?,?)', [$h, $ora]);
-        $p = uno('SELECT * FROM nav_strade WHERE cella=? AND fascia=?', [$c, $f]);
-        if (!$p) q('INSERT INTO nav_strade(cella,fascia,n,metri,secondi,persone,agg) VALUES(?,?,1,?,?,1,?)', [$c, $f, $me, $se, $ora]);
+        $p = uno('SELECT * FROM nav_tratti WHERE cella=? AND fascia=?', [$c, $f]);
+        if (!$p) q('INSERT INTO nav_tratti(cella,fascia,zona,n,metri,secondi,persone,agg) VALUES(?,?,?,1,?,?,1,?)', [$c, $f, $zona, $me, $se, $ora]);
         else { $k = (int)$p['n'] >= 40 ? 2 : 1; // le misure nuove contano più di quelle vecchie
-          q('UPDATE nav_strade SET n=?, metri=?, secondi=?, persone=?, agg=? WHERE cella=? AND fascia=?', [intdiv((int)$p['n'], $k) + 1, intdiv((int)$p['metri'], $k) + $me, intdiv((int)$p['secondi'], $k) + $se, min(99, (int)$p['persone'] + ($nuova ? 1 : 0)), $ora, $c, $f]); }
+          q('UPDATE nav_tratti SET n=?, metri=?, secondi=?, persone=?, agg=? WHERE cella=? AND fascia=?', [intdiv((int)$p['n'], $k) + 1, intdiv((int)$p['metri'], $k) + $me, intdiv((int)$p['secondi'], $k) + $se, min(99, (int)$p['persone'] + ($nuova ? 1 : 0)), $ora, $c, $f]); }
         $n++;
       }
       pulizia($ora); $db->commit(); esci(['ok' => true, 'tratti' => $n]);
+    case 'visita': // locali e distributori in cui si è arrivati: conta solo il luogo, mai chi
+      freno("visita:$id", 40, 86400); $sale = memo('sale'); if (!$sale) $sale = memo('sale', caso(16)); $db->beginTransaction();
+      foreach (array_slice(isset($r['luoghi']) && is_array($r['luoghi']) ? $r['luoghi'] : [], 0, 60) as $x) {
+        if (!is_array($x) || count($x) < 3) continue; list($t, $la, $lo) = array_values($x); if (!in_array($t, ['benzinaio', 'pizzerie', 'bar', 'ristoranti', 'commerciali', 'parcheggi', 'ricarica'], true) || !is_numeric($la) || !is_numeric($lo) || $la < 35.3 || $la > 47.3 || $lo < 6.4 || $lo > 18.8) continue;
+        $la = round((float)$la, 4); $lo = round((float)$lo, 4); $k = sprintf('%s:%.4F:%.4F', $t, $la, $lo); $zona = (int)floor($la) * 100 + (int)floor($lo);
+        $h = substr(hash_hmac('sha256', "$k:$id", $sale), 0, 20); $nuova = !uno('SELECT quando FROM nav_passati WHERE impronta=?', [$h]); if ($nuova) q('INSERT INTO nav_passati(impronta,quando) VALUES(?,?)', [$h, $ora]);
+        if (uno('SELECT n FROM nav_posti WHERE chiave=?', [$k])) q('UPDATE nav_posti SET n=n+1, persone=persone+?, agg=? WHERE chiave=?', [$nuova ? 1 : 0, $ora, $k]); else q('INSERT INTO nav_posti(chiave,zona,tipo,lat,lon,n,persone,agg) VALUES(?,?,?,?,?,1,1,?)', [$k, $zona, $t, $la, $lo, $ora]);
+      }
+      $db->commit(); esci(['ok' => true]);
     case 'posizione': $x = q('UPDATE nav_viaggi SET posto=?, agg=? WHERE utente=?', [posto($r), $ora, $id]); esci(['ok' => (bool)uno('SELECT utente FROM nav_viaggi WHERE utente=?', [$id])]);
     case 'fine': q('DELETE FROM nav_viaggi WHERE utente=?', [$id]); esci(['ok' => true]);
     case 'esci': q('DELETE FROM nav_viaggi WHERE utente=?', [$id]); q('DELETE FROM nav_chiavi WHERE impronta=?', [$me['impronta']]); esci(['ok' => true]);
@@ -252,7 +269,7 @@ try {
       if ($az === 'sospendi') { q('UPDATE nav_utenti SET bloccato=? WHERE id=?', [empty($r['si']) ? 0 : 1, $altro]); q('DELETE FROM nav_viaggi WHERE utente=?', [$altro]); }
       if ($az === 'rimuovi') cancella($altro);
       $l = []; foreach (q("SELECT u.id,u.nome,u.email,u.creato,u.visto,u.bloccato,(SELECT COUNT(*) FROM nav_amici m WHERE m.stato='amici' AND (m.a=u.id OR m.b=u.id)) amici FROM nav_utenti u ORDER BY u.visto DESC LIMIT 1000")->fetchAll() as $u) $l[] = ['id' => (int)$u['id'], 'nome' => $u['nome'], 'email' => $u['email'], 'creato' => (int)$u['creato'], 'visto' => (int)$u['visto'], 'sospeso' => (bool)$u['bloccato'], 'amici' => (int)$u['amici']];
-      $t = uno('SELECT COUNT(*) n, COALESCE(SUM(metri),0) m FROM nav_strade'); $c = isset($conf['dati']) ? $conf['dati'] : __DIR__ . '/dati'; $f = empty($conf['mysql']) ? glob("$c/archivio-*.sqlite") : [];
+      $t = uno('SELECT COUNT(*) n, COALESCE(SUM(metri),0) m FROM nav_tratti'); $c = isset($conf['dati']) ? $conf['dati'] : __DIR__ . '/dati'; $f = empty($conf['mysql']) ? glob("$c/archivio-*.sqlite") : [];
       esci(['utenti' => $l, 'io' => $id, 'tratti' => (int)$t['n'], 'km' => (int)round($t['m'] / 1000), 'peso' => $f ? filesize($f[0]) : 0]);
   }
   no('Richiesta non valida.');

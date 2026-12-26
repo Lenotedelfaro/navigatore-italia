@@ -60,7 +60,7 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         val c = x.projection.toScreenLocation(p); val r = 18 * resources.displayMetrics.density
         val f = x.queryRenderedFeatures(android.graphics.RectF(c.x - r, c.y - r, c.x + r, c.y + r), *ids.toTypedArray()).firstOrNull { it.geometry() is org.maplibre.geojson.Point } ?: return false
         val g = f.geometry() as org.maplibre.geojson.Point; fun t(k: String) = if (f.hasNonNullValueForProperty(k)) f.getStringProperty(k) else ""
-        val tipo = f.getStringProperty("icona")?.let { "farmacia" } ?: if (f.hasProperty("tutti")) "benzinaio" else ""
+        val tipo = f.getStringProperty("icona")?.let { "farmacia" } ?: if (f.hasProperty("tutti") || t("class") == "fuel") "benzinaio" else if (t("subclass") in setOf("mall", "department_store")) "commerciali" else "pizzerie"
         m.vaiA(Luogo(t("name:it").ifEmpty { t("name").ifEmpty { "Distributore" } }, "", g.latitude(), g.longitude(), tipo)); return true
     }
 

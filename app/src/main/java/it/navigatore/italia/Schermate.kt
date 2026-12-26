@@ -198,6 +198,7 @@ private val Verde = c(0x00703C); private val Blu = c(0x0B4EA2); private val Brun
                 val ciclo = androidx.lifecycle.compose.LocalLifecycleOwner.current
                 LaunchedEffect(m.amici.iscritto, m.guida == null) { ciclo.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { while (m.amici.iscritto && m.guida == null) { m.aggiornaAmici(); delay(25_000) } } }
                 Popup(m, g == null && pagina.isEmpty() && m.meta == null)
+                Impara(m, g == null && pagina.isEmpty() && m.meta == null && m.aggiornamenti.pronta.isEmpty() && m.aggiornamenti.disponibile.isEmpty())
                 AnimatedVisibility(m.avviso.isNotEmpty(), Modifier.align(Alignment.Center)) { Box(Modifier.padding(24.dp).background(c(0x14202B), RoundedCornerShape(12.dp)).padding(18.dp, 13.dp, 18.dp, 10.dp)) { T(m.avviso, col = Color.White, peso = Medio, al = TextAlign.Center) } }
                 LaunchedEffect(m.avviso) { if (m.avviso.isNotEmpty()) { delay(4500); m.avviso = "" } }
                 when (pagina) { "opzioni" -> Opzioni(m, { pagina = "zone" }) { pagina = ""; if (m.meta != null) m.ricalcola() }; "garage" -> Garage(m) { pagina = "" }; "zone" -> Offline(m) { pagina = "" }; "stile" -> Aspetto(m) { pagina = "" }; "vista" -> Vista(m, { if (g == null) m.posizione?.let { v.centra(it.lat, it.lon) } }) { pagina = "" }; "app" -> Novita(m) { pagina = "" }; "menu" -> Menu(m, { pagina = it }) { pagina = "" }; "luoghi" -> Luoghi(m, { pagina = "" }) { pagina = "menu" }; "statistiche" -> Statistiche(m) { pagina = "menu" }; "voci" -> PaginaVoci(m) { pagina = "menu" }; "profilo" -> Profilo(m, { pagina = it }) { pagina = "menu" }; "simula" -> Simula(m, { pagina = "" }) { pagina = "menu" }; "amici" -> PaginaAmici(m, { pagina = ""; v.guarda(it) }) { pagina = "" } }
@@ -269,16 +270,20 @@ private val Verde = c(0x00703C); private val Blu = c(0x0B4EA2); private val Brun
             l!!.isEmpty() -> T(if (m.online) "Nessun risultato nei dintorni." else "Senza internet servono le mappe salvate di questa zona.")
             u.id == "benzinai" && m.raccolte.benzinai.isNotEmpty() && p != null -> ListaBenzinai(m, p) { chiudi(); m.vaiA(it) }
             u.id == "farmacie" && m.raccolte.farmacie.isNotEmpty() && p != null -> ListaFarmacie(m, p) { chiudi(); m.vaiA(it) }
-            else -> Column { l!!.forEach { x -> Riga1(x, nota = if (p != null) NavEngine.shortDistance(Geo.dist(p.lat, p.lon, x.lat, x.lon)) else "") { chiudi(); m.vaiA(x) } } } }
+            else -> Column { l!!.forEach { x -> Riga1(x, nota = listOf(if (p != null) NavEngine.shortDistance(Geo.dist(p.lat, p.lon, x.lat, x.lon)) else "", noto(m, x)).filter { it.isNotEmpty() }.joinToString(", ")) { chiudi(); m.vaiA(x) } } } }
     } }
-@Composable private fun ListaBenzinai(m: Motore, p: Posizione, vai: (Luogo) -> Unit) { val k = LocalTinte.current; val o = m.memoria; val q = o.carburante; var economici by rememberSaveable { mutableStateOf(false) }
-    Scelte(CARBURANTI.mapIndexed { i, t -> i to t }, q) { o.carburante = it }; Scelte(listOf(false to "Più vicini", true to "Più economici"), economici) { economici = it }
-    val l = remember(q, economici, m.raccolte.versione) { m.raccolte.benzinaiVicini(p.lat, p.lon, if (economici) 10_000.0 else 25_000.0, 400).filter { it.prezzi[q] > 0 }.let { x -> if (economici) x.sortedBy { it.prezzi[q] } else x }.take(20) }
+/** Che cosa si sa di un luogo dalle abitudini, in poche parole. */
+private fun noto(m: Motore, l: Luogo): String { val mie = m.abitudini.mieVisite(l); val p = m.abitudini.persone(l); return if (mie >= 3) "ci vai spesso" else if (p >= 3) "scelto da $p iscritti" else "" }
+@Composable private fun ListaBenzinai(m: Motore, p: Posizione, vai: (Luogo) -> Unit) { val k = LocalTinte.current; val o = m.memoria; val q = o.carburante; var ordine by rememberSaveable { mutableIntStateOf(0) }
+    Scelte(CARBURANTI.mapIndexed { i, t -> i to t }, q) { o.carburante = it }; Scelte(listOf(0 to "Consigliati", 1 to "Vicini", 2 to "Economici"), ordine) { ordine = it }
+    // il consigliato è quello che fa spendere meno per un pieno, contando la strada per arrivarci; chi è scelto dagli iscritti ha un piccolo vantaggio
+    fun spesa(b: Benzinaio): Double { val km = Geo.dist(p.lat, p.lon, b.lat, b.lon) * 1.3 / 1000; return b.prezzi[q] * (35 + km * 2 * 0.07) + km * 0.25 - 0.3 * minOf(m.abitudini.persone(b.luogo()), 8) - 0.5 * minOf(maxOf(m.abitudini.mieVisite(b.luogo()) - 1, 0), 3) }
+    val l = remember(q, ordine, m.raccolte.versione) { m.raccolte.benzinaiVicini(p.lat, p.lon, if (ordine == 1) 25_000.0 else 10_000.0, 400).filter { it.prezzi[q] > 0 && (ordine != 0 || !it.autostrada) }.let { x -> when (ordine) { 0 -> x.sortedBy(::spesa); 2 -> x.sortedBy { it.prezzi[q] }; else -> x } }.take(20) }
     if (l.isEmpty()) T("Nessun distributore qui vicino ha comunicato il prezzo del ${CARBURANTI[q].lowercase()}.")
     Column { l.forEach { b -> Row(Modifier.fillMaxWidth().clickable { vai(b.luogo()) }.padding(vertical = 9.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
-        Column(Modifier.weight(1f)) { T(b.nome, peso = Medio, dim = 17.sp, righe = 1); T(listOf(NavEngine.shortDistance(Geo.dist(p.lat, p.lon, b.lat, b.lon)), if (b.autostrada) "in autostrada" else "", (0..3).filter { it != q }.map(b::scritta).filter { it.isNotEmpty() }.joinToString(", ")).filter { it.isNotEmpty() }.joinToString(", "), dim = 14.sp, col = k.tenue, righe = 2) }
+        Column(Modifier.weight(1f)) { T(b.nome, peso = Medio, dim = 17.sp, righe = 1); T(listOf(NavEngine.shortDistance(Geo.dist(p.lat, p.lon, b.lat, b.lon)), if (b.autostrada) "in autostrada" else "", noto(m, b.luogo()), (0..3).filter { it != q }.map(b::scritta).filter { it.isNotEmpty() }.joinToString(", ")).filter { it.isNotEmpty() }.joinToString(", "), dim = 14.sp, col = k.tenue, righe = 2) }
         Column(horizontalAlignment = Alignment.End) { T(euro(b.prezzi[q]), peso = Forte, dim = 21.sp); T(if (b.servito shr q and 1 == 1) "servito" else "del ${b.data}", dim = 13.sp, col = k.tenue) } } } }
-    T("Prezzi comunicati dai gestori al Ministero delle Imprese, self service dove c'è. Di solito sono quelli di ieri mattina.", dim = 13.sp, col = k.tenue)
+    T((if (ordine == 0) "In alto chi fa spendere meno per un pieno, contando la strada per arrivarci. " else "") + "Prezzi comunicati dai gestori al Ministero delle Imprese, self service dove c'è. Di solito sono quelli di ieri mattina.", dim = 13.sp, col = k.tenue)
 }
 @Composable private fun ListaFarmacie(m: Motore, p: Posizione, vai: (Luogo) -> Unit) { val k = LocalTinte.current; val ctx = LocalContext.current; val c = remember { java.util.Calendar.getInstance(Farmacia.ROMA) }; val sera = Aperture.fuoriOrario(c); var solo by rememberSaveable { mutableStateOf(sera) }
     Scelte(listOf(true to "Aperte adesso", false to "Tutte"), solo) { solo = it }
@@ -330,9 +335,6 @@ private val ORDINE = listOf("benzinai", "farmacie", "bar", "pizzerie", "ristoran
         Column { m.percorsi.forEachIndexed { i, r -> Voce(r, i == m.scelto) { m.scegli(i) } } }
         if (m.meteo.isNotEmpty()) Box(Modifier.fillMaxWidth().background(c(0xFFF3C2), RoundedCornerShape(12.dp)).padding(14.dp, 12.dp, 14.dp, 9.dp)) { T(m.meteo, dim = 15.sp, peso = Medio, col = c(0x3A2C00)) }
         if (m.percorsi.isNotEmpty()) {
-            val q = m.posizione; if (m.amici.iscritto && o.modo == "auto" && !o.attiva("chiesto-impara") && q != null && Strade.dentro(q.lat, q.lon)) Column(Modifier.fillMaxWidth().background(k.campo, RoundedCornerShape(12.dp)).padding(14.dp, 12.dp), Arrangement.spacedBy(10.dp)) {
-                T("Aiuti a migliorare i percorsi nel Lazio?", peso = Forte, dim = 17.sp); T("A viaggio finito l'app manda la velocità media dei tratti di strada fatti. Non manda il percorso, l'orario preciso, né da dove parti e dove arrivi.", dim = 14.sp, col = k.tenue)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { Gettone("Sì, partecipo", true) { o.imposta("impara", true); o.imposta("chiesto-impara", true) }; Gettone("No", false) { o.imposta("chiesto-impara", true) } } }
             if (m.amici.accordo && m.partenza == null && o.attiva("condividi-sempre") && m.amici.amici.any { it.mostro }) T("I tuoi amici vedranno questo viaggio.", dim = 14.sp, col = k.tenue)
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { if (m.partenza == null) { Bottone("Parti", Modifier.weight(1f)) { m.parti(false) }; Bottone("Simula", pieno = false) { m.parti(true) } } else Bottone("Avvia la simulazione", Modifier.weight(1f)) { m.parti(true) } }
             m.meta?.let { l -> FotoStrada("Guarda la foto della strada all'arrivo", l.lat, l.lon) }
@@ -399,9 +401,9 @@ private val ORDINE = listOf("benzinai", "farmacie", "bar", "pizzerie", "ristoran
     for ((id, t, n) in listOf(Triple("caselli", "Evita caselli", "Solo strade senza pedaggio"), Triple("autostrade", "Evita autostrade", "Statali e provinciali"), Triple("ztl", "Evita ZTL", "Per le zone salvate offline, dove OpenStreetMap le riporta"), Triple("panoramiche", "Strade panoramiche", "Passi, colline e curve"), Triple("traghetti", "Evita traghetti", "Resta sulla terraferma"), Triple("limiti", "Avvisa se supero il limite", "Voce e tachimetro rosso"), Triple("velox", "Autovelox", "Fissi e mobili segnalati: avviso rosso e a voce"), Triple("suono-velox", "Suono degli autovelox", "Due note prima dell'avviso a voce"), Triple("meteo", "Neve e ghiaccio", "Avviso prima di partire, quando sei online"), Triple("offline", "Usa solo le mappe salvate", "Non consuma dati, ma senza traffico"))) Riga(t, n, o.attiva(id)) { o.imposta(id, it) }
     val ctx = LocalContext.current; Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { Gettone("Ascolta il suono", false) { Suoni.autovelox() }; Gettone("Controlli della Polizia", false) { try { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.poliziadistato.it/articolo/autovelox-e-tutor-dove-sono"))) } catch (e: Exception) { m.avviso = "Non trovo un browser" } } }
     T("Il tuo carburante", Modifier.padding(top = 6.dp), peso = Medio); Scelte(CARBURANTI.mapIndexed { i, t -> i to t }, o.carburante) { o.carburante = it }
-    T("Strade imparate", Modifier.padding(top = 8.dp), 19.sp, Forte)
-    T(m.abitudini.let { a -> (if (a.miei == 0) "Guidando nel Lazio l'app impara a che velocità si va davvero, ora per ora, e corregge tempi e percorsi." else "Dai tuoi viaggi conosco ${a.miei} tratti di strada.") + if (a.comuni > 0) " Dagli altri iscritti ne arrivano ${a.comuni}." else "" }, dim = 14.sp, col = k.tenue)
-    Riga("Condividi le velocità nel Lazio", if (m.amici.iscritto) "A viaggio finito, senza percorso, orario preciso né luoghi" else "Serve l'accesso con Google", o.attiva("impara") && m.amici.iscritto) { if (m.amici.iscritto) { o.imposta("impara", it); o.imposta("chiesto-impara", true) } else m.avviso = "Prima accedi con Google" }
+    T("Quello che l'app impara", Modifier.padding(top = 8.dp), 19.sp, Forte)
+    T(m.abitudini.let { a -> (if (a.miei == 0) "Guidando in tutta Italia l'app impara a che velocità si va davvero, ora per ora, e corregge tempi e percorsi." else "Dai tuoi viaggi conosco ${a.miei} tratti di strada.") + if (a.comuni > 0) " Dagli altri iscritti ne arrivano ${a.comuni}." else "" }, dim = 14.sp, col = k.tenue)
+    Riga("Insegna anche agli altri", if (m.amici.iscritto) "Velocità dei tratti e locali scelti, senza nome né percorso" else "Serve l'accesso con Google", o.attiva("impara") && m.amici.iscritto) { if (m.amici.iscritto) { o.imposta("impara", it); o.imposta("chiesto-impara2", true) } else m.avviso = "Prima accedi con Google" }
     if (m.abitudini.miei > 0) { var ora by remember { mutableStateOf(false) }; Gettone(if (ora) "Tocca di nuovo per cancellarle" else "Cancella le strade imparate", false) { if (ora) { m.abitudini.dimentica(); m.avviso = "Strade imparate cancellate" }; ora = !ora } }
     Bottone("Mappe offline", Modifier.fillMaxWidth(), false, zone)
     SezioneConto(m)
@@ -655,6 +657,17 @@ private fun quante(c: Int, p: Int) = (if (c == 1) "1 città" else "$c città") +
         Bottone(if (a.lavora) "Attendi…" else if (a.pronta.isNotEmpty()) "Aggiorna adesso" else "Scarica l'aggiornamento", Modifier.fillMaxWidth()) { if (!a.lavora) { if (a.pronta.isNotEmpty()) a.installa() else m.manutenzione(true) } }
         Bottone("Più tardi", Modifier.fillMaxWidth(), false) { rimandata = v }
     } }
+}
+
+/** Una volta sola, a chi è iscritto: che cosa impara l'app e come non partecipare. */
+@Composable private fun BoxScope.Impara(m: Motore, libero: Boolean) { val k = LocalTinte.current; val o = m.memoria; val ctx = LocalContext.current
+    if (!libero || !m.amici.iscritto || o.attiva("chiesto-impara2")) return
+    fun fatto(si: Boolean) { o.imposta("impara", si); o.imposta("chiesto-impara2", true) }
+    Box(Modifier.fillMaxSize().background(Color(0x8C0C1E3C)).clickable(enabled = false) {}, Alignment.Center) { Column(Modifier.padding(20.dp).widthIn(max = 420.dp).shadow(16.dp, RoundedCornerShape(22.dp)).background(k.su, RoundedCornerShape(22.dp)).padding(20.dp), Arrangement.spacedBy(12.dp)) {
+        T("PartiOra impara dai viaggi", dim = 23.sp, peso = Forte); T("Le velocità vere e i posti scelti dagli iscritti servono a consigliare a tutti strade, benzinai e locali migliori.", dim = 16.sp)
+        T("A viaggio finito l'app manda le velocità medie dei tratti e, se sei andato da un benzinaio o in un locale, quale. Non manda il tuo nome, il percorso, l'ora, né da dove parti. Farmacie, case e altri indirizzi non si contano mai. Puoi smettere dalle Impostazioni.", dim = 14.sp, col = k.tenue)
+        Bottone("Va bene", Modifier.fillMaxWidth()) { fatto(true) }; Bottone("Non partecipo", Modifier.fillMaxWidth(), false) { fatto(false) }
+        T("Leggi le condizioni", Modifier.clickable { try { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(m.aggiornamenti.sito + "privacy.html"))) } catch (e: Exception) { m.avviso = "Non trovo un browser" } }.padding(vertical = 6.dp), 14.sp, Medio, k.primo) } }
 }
 
 /** La foto del profilo Google, oppure l'iniziale. */

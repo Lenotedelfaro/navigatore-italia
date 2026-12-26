@@ -180,7 +180,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
             if (!subito) delay(6000)
             leggiBase(); if (memoria.tomtom.isEmpty()) { delay(20_000); leggiBase() }
             inviaKm()
-            try { abitudini.scambia() } catch (e: Exception) { /* il sito non risponde: si riprova alla prossima apertura */ }
+            try { abitudini.scambia(); posizione?.let { p -> abitudini.zona(listOf(p.lat to p.lon)) } } catch (e: Exception) { /* il sito non risponde: si riprova alla prossima apertura */ }
             if (memoria.rete != "mai") raccolte.aggiorna()
             if (memoria.rete != "mai" && zone.daControllare()) { zone.aggiornaCatalogo(); withContext(Dispatchers.Main) { zone.automatico(memoria.rete == "sempre", if (memoria.attiva("autozona")) posizione?.let { it.lat to it.lon } else null) } }
             if (memoria.rete != "mai" && aggiornamenti.daControllare() || subito) aggiornamenti.controlla(puo(), subito)
@@ -197,8 +197,9 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
         if (u.id == "benzinai" && raccolte.benzinai.isNotEmpty()) return raccolte.benzinaiVicini(p.lat, p.lon, 15_000.0, 60).map { it.luogo() }
         if (u.id == "farmacie" && raccolte.farmacie.isNotEmpty()) return raccolte.farmacieVicine(p.lat, p.lon, 15_000.0, 60).map { it.luogo() }
         val casa = withContext(Dispatchers.IO) { ricerca.vicini(u, p.lat, p.lon) }
-        if (casa.isNotEmpty() || !online) return casa
-        return withContext(Dispatchers.IO) { ricerca.viciniOnline(u, p.lat, p.lon) }
+        val l = if (casa.isNotEmpty() || !online) casa else withContext(Dispatchers.IO) { ricerca.viciniOnline(u, p.lat, p.lon) }
+        // prima i più vicini, ma chi è scelto dagli iscritti o da me vale come se fosse più vicino
+        return l.map { it.copy(tipo = u.id) }.sortedBy { x -> Geo.dist(p.lat, p.lon, x.lat, x.lon) / (1 + 0.25 * minOf(abitudini.persone(x), 8) + 0.4 * minOf(maxOf(abitudini.mieVisite(x) - 1, 0), 3)) }
     }
 
     private var lavoro: Job? = null; private var finta: Job? = null; private var rivedi: Job? = null
@@ -263,6 +264,8 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
         lavoro = viewModelScope.launch {
             try {
                 val t0 = SystemClock.elapsedRealtime()
+                // quello che gli iscritti sanno delle zone da attraversare: se il sito tarda si va avanti senza
+                if (online && modo == "auto") { val z = launch(Dispatchers.IO) { try { abitudini.zona((0..6).map { k -> (p.lat + (a.lat - p.lat) * k / 6) to (p.lon + (a.lon - p.lon) * k / 6) }) } catch (e: Exception) { /* facoltativo */ } }; kotlinx.coroutines.withTimeoutOrNull(2500) { z.join() } }
                 val r = withContext(Dispatchers.Default) { planner.plan(richiesta(p.lat, p.lon, a), online) }
                 android.util.Log.i("navigatore", "percorso ${r.source}: ${r.routes.joinToString { "${(it.meters / 1000).toInt()} km ${(it.seconds / 60).toInt()} min ${it.via}" }} calcolato in ${SystemClock.elapsedRealtime() - t0} ms")
                 percorsi = r.routes; fonte = r.source; if (r.source == "TRAFFICO") oraTraffico = System.currentTimeMillis(); scelto = r.routes.indexOfFirst { it.label == "Più veloce" }.coerceAtLeast(0); meteo = r.warning; giro++
@@ -391,7 +394,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
         s.say?.let(::parla); mostraViaggio(s, v)
         controlli(s.along, v, s.motorway)
         if (memoria.attiva("limiti") && s.limit > 0 && v * 3.6 > s.limit + 7) { val t = SystemClock.elapsedRealtime(); if (t - oltre > 60_000) { oltre = t; parla("Limite ${s.limit}.") } }
-        if (s.arrived) { avviso = "Sei arrivato a destinazione"; termina(true); return }
+        if (s.arrived) { if (!prova) meta?.let { l -> viewModelScope.launch(Dispatchers.IO) { abitudini.visita(l) } }; avviso = "Sei arrivato a destinazione"; termina(true); return }
         if (s.offRoute && !prova) fuoriStrada(lat, lon)
         s.next?.let { n -> if (!prova) GuidaService.scrivi(getApplication(), NavEngine.shortDistance(s.toNext) + ", " + n.phrase(), "Arrivo tra " + NavEngine.shortTime(s.remainingSeconds)) }
     }
