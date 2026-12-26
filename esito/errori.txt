@@ -1,0 +1,8 @@
+w: file:///home/runner/work/navigatore-italia/navigatore-italia/app/src/main/java/it/navigatore/italia/Amici.kt:78:139 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Route'.
+w: file:///home/runner/work/navigatore-italia/navigatore-italia/app/src/main/java/it/navigatore/italia/MainActivity.kt:24:27 The corresponding parameter in the supertype 'ComponentActivity' is named 'savedInstanceState'. This may cause problems when calling this function with named arguments.
+w: file:///home/runner/work/navigatore-italia/navigatore-italia/app/src/main/java/it/navigatore/italia/MainActivity.kt:43:30 The corresponding parameter in the supertype 'ComponentActivity' is named 'intent'. This may cause problems when calling this function with named arguments.
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798287500070.json
+
+--
+BUILD SUCCESSFUL in 53s
+19 actionable tasks: 11 executed, 8 from cache
