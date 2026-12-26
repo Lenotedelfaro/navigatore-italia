@@ -1,0 +1,19 @@
+TeaVM 0.17.1
+[ERROR] Parameter 3 of method it.navigatore.web.Accesso.leggi(Ljava/lang/String;D[BII)I is marked with @JSByRef, which is not supported in Wasm GC
+    at it.navigatore.web.Accesso.readFully(Accesso.java:23)
+    at it.navigatore.web.Accesso.readFully(Accesso.java:20)
+    at it.navigatore.core.PmTiles.read(PmTiles.java:41)
+    at it.navigatore.core.PmTiles.<init>(PmTiles.java:25)
+    at it.navigatore.web.MotoreWeb.dati(MotoreWeb.java:35)
+    at it.navigatore.web.MotoreWeb.dati$exported$1
+[ERROR] Failed to execute goal org.teavm:teavm-maven-plugin:0.17.1:compile (wasm) on project motore-web: Unexpected error occurred: Build error -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
+
+real	0m19.451s
+user	0m40.056s
+sys	0m1.128s
