@@ -31,6 +31,7 @@ jobs:
           for m in $(sed -n 's/^modo=//p' tools/prova/confronto/giro.txt); do case $m in
             confronto) $J prova.Confronto strade memoria "$QUANTI";;
             pezzi) $J btools.router.Esame strade memoria pezzi;;
+            perdite) $J btools.router.Esame strade memoria perdite;;
             varianti) $J btools.router.Esame strade memoria;;
             ore) $J prova.Ore memoria;;
           esac; done

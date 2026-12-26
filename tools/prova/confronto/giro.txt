@@ -1,4 +1,4 @@
-giro=7
-modo=varianti
+giro=8
+modo=perdite
 quanti=300
-tetto=0
+tetto=800

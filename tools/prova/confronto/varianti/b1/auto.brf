@@ -257,7 +257,7 @@ assign costfactor =
   else if is_avoided_motorway then 10
   else if ( and avoid_ferries route=ferry ) then 10000
   else min 9999
-  add ( switch highway=primary|primary_link 0.2 switch highway=secondary|secondary_link 0.3 switch highway=tertiary|tertiary_link 0.4 switch highway=unclassified|residential|living_street|service 0.6 switch highway=trunk 0 0 )
+  add ( switch highway=primary|primary_link 0.3 switch highway=secondary|secondary_link 0.45 switch highway=tertiary|tertiary_link 0.55 switch highway=unclassified|residential|living_street|service 0.7 switch highway=trunk 0.1 0 )
   add ( if toll=yes then 0.0001 else 0 ) # tiene il dato del pedaggio nel risultato
   add multiply prefer_unpaved ( if isunpaved then 0 else 3 )
   add multiply curvy
@@ -333,7 +333,7 @@ assign caraccess
 assign initialcost =
        switch and avoid_toll barrier=toll_booth 1000000
        switch caraccess
-              ( switch or crossing=traffic_signals highway=traffic_signals 120 0 )
+              ( switch or crossing=traffic_signals highway=traffic_signals 60 0 )
               1000000
 
 assign maxspeed =
