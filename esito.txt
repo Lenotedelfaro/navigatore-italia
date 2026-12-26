@@ -1,0 +1,9 @@
+TeaVM 
+total 756
+drwxr-xr-x 2 runner runner   4096 Dec 26 20:00 .
+drwxr-xr-x 6 runner runner   4096 Dec 26 20:00 ..
+-rw-r--r-- 1 runner runner 764181 Dec 26 20:00 motore.js
+
+real	0m9.355s
+user	0m24.364s
+sys	0m0.810s
