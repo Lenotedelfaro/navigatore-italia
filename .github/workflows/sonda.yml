@@ -1,7 +1,5 @@
 name: Mappe per la pagina web
-on:
-  workflow_dispatch:
-  schedule: [{ cron: '41 3 4 * *' }] # il giorno dopo le mappe per l'app
+on: { push: { branches: [sonda] } }
 permissions: { contents: write }
 concurrency: { group: regioni }
 jobs:
