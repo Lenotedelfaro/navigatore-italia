@@ -1,0 +1,42 @@
+12-26 13:19:34.191  3160  3160 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
+12-26 13:19:40.216  3160  3373 I navigatore: strade chiuse: HTTP 405
+12-26 13:19:44.958  3160  3160 I navigatore: mappa variante 1: 35 fotogrammi, 0 completi in 11 s
+12-26 13:19:59.083  4911  4911 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
+12-26 13:20:24.154  4911  4911 I navigatore: veicolo 3D: quadro 30, vetrina false, 720x1600, modello true
+12-26 13:21:17.580  5612  5612 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
+12-26 13:21:28.735  5612  5612 I navigatore: mappa variante 1: 23 fotogrammi, 2 completi in 11 s
+12-26 13:21:37.666  5612  5612 I navigatore: veicolo 3D: quadro 30, vetrina false, 720x1600, modello true
+12-26 13:22:20.900  5612  5612 I navigatore: mappa variante 1: 1 fotogrammi, 0 completi in 52 s
+12-26 13:22:36.011  5778  5778 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
+12-26 13:22:50.350  5778  5778 I navigatore: mappa variante 2: 18 fotogrammi, 0 completi in 14 s
+12-26 13:22:59.222  5778  5778 I navigatore: veicolo 3D: quadro 30, vetrina false, 720x1600, modello true
+12-26 13:23:45.603  5778  5778 I navigatore: mappa variante 2: 1 fotogrammi, 0 completi in 55 s
+12-26 13:23:54.110  5933  5933 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
+12-26 13:24:04.053  5933  5933 I navigatore: mappa variante 3: 14 fotogrammi, 4 completi in 10 s
+12-26 13:24:18.212  5933  5933 I navigatore: veicolo 3D: quadro 30, vetrina false, 720x1600, modello true
+12-26 13:24:23.487  5933  5933 I navigatore: mappa variante 3: 6 fotogrammi, 0 completi in 19 s
+12-26 13:24:50.873  5933  5933 I navigatore: mappa variante 3: 2 fotogrammi, 0 completi in 27 s
+12-26 13:25:12.382  6093  6093 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
+12-26 13:25:24.502  6093  6093 I navigatore: mappa variante 0: 27 fotogrammi, 1 completi in 12 s
+12-26 13:25:35.212  6093  6093 I navigatore: veicolo 3D: quadro 30, vetrina false, 720x1600, modello true
+12-26 13:26:30.765  6251  6251 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
+12-26 13:26:49.155  6251  6251 I navigatore: veicolo 3D: quadro 30, vetrina false, 720x1600, modello true
+12-26 13:27:49.518  6422  6422 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
+12-26 13:28:11.656  6422  6422 I navigatore: veicolo 3D: quadro 30, vetrina false, 720x1600, modello true
+12-26 13:29:07.763  6574  6574 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
+12-26 13:29:19.295  6574  6574 I navigatore: mappa variante 3: 19 fotogrammi, 1 completi in 11 s
+12-26 13:29:31.638  6574  6574 I navigatore: veicolo 3D: quadro 30, vetrina false, 720x1600, modello true
+12-26 13:30:20.997  6574  6574 I navigatore: mappa variante 3: 1 fotogrammi, 0 completi in 61 s
+12-26 13:30:26.667  6734  6734 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
+12-26 13:30:40.946  6734  6734 I navigatore: mappa variante 0: 27 fotogrammi, 5 completi in 14 s
+12-26 13:30:49.945  6734  6734 I navigatore: veicolo 3D: quadro 30, vetrina false, 720x1600, modello true
+12-26 13:31:24.341  6734  6734 I navigatore: mappa variante 0: 1 fotogrammi, 0 completi in 43 s
+12-26 13:31:45.544  6884  6884 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
+12-26 13:32:04.915  6884  6884 I navigatore: veicolo 3D: quadro 30, vetrina false, 720x1600, modello true
+12-26 13:33:04.043  7033  7033 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
+12-26 13:33:19.655  7033  7033 I navigatore: mappa variante 2: 23 fotogrammi, 0 completi in 15 s
+12-26 13:33:29.125  7033  7033 I navigatore: veicolo 3D: quadro 30, vetrina false, 720x1600, modello true
+12-26 13:33:57.219  7033  7033 I navigatore: mappa variante 2: 1 fotogrammi, 0 completi in 37 s
+12-26 13:34:19.553  7033  7033 I navigatore: mappa variante 2: 1 fotogrammi, 0 completi in 22 s
+12-26 13:34:24.073  7183  7183 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
+12-26 13:34:47.673  7183  7183 I navigatore: veicolo 3D: quadro 30, vetrina false, 720x1600, modello true
