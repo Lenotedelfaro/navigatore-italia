@@ -33,6 +33,8 @@ apri --es stile giorno --es fase casa $L; sleep 45; foto 6-amici-mappa
 apri --es stile giorno --es fase pagina --es pagina amici $L; sleep 15; foto 6-amici
 adb shell input swipe 360 1300 360 500 300; sleep 3; foto 6-iscritti; adb shell input swipe 360 1300 360 300 300; sleep 3; foto 6-classifica
 # popup automatico dell'aggiornamento
+apri --es fase doppio $L; sleep 50; foto 7-doppio
+adb logcat -d | grep "doppio controllo" | tail -1 | grep -q "prima '', dopo '.\+'" || { echo "::error::L aggiornamento scaricato in sottofondo non compare"; ERRORE=1; }
 apri --es fase casa $L; sleep 45; foto 7-popup
 # aggiornamento dal sito, installato dall'app stessa
 adb shell appops set $A REQUEST_INSTALL_PACKAGES allow
@@ -57,6 +59,7 @@ apri --es stile giorno --es fase itinerari --ez lungo true; sleep 75; foto 8-off
 apri --es stile giorno --es notte sempre --es fase guida; sleep 150; foto 9-offline-guida
 adb logcat -d | grep -iE "AndroidRuntime|FATAL|filament|Mbgl|navigatore" | tail -300 > schermate/registro.txt
 adb shell dumpsys gfxinfo $A | head -40 > schermate/grafica.txt
+[ -n "$ERRORE" ] && exit 1
 # la prova fallisce se l'app si è chiusa da sola
 if adb logcat -d | grep -q "ANR in $A"; then adb logcat -d | grep -A12 "ANR in $A" > schermate/blocco.txt; echo '::error::L app si blocca'; exit 1; fi
 if adb logcat -b crash -d | grep -q $A; then adb logcat -b crash -d | tail -60 > schermate/chiusura.txt; echo '::error::L app si chiude da sola'; exit 1; fi

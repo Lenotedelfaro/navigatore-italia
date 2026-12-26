@@ -58,6 +58,8 @@ class Aggiornamenti(private val c: Context) {
     var lavora by mutableStateOf(false); private set
 
     init { if (pronta.isEmpty()) apk.delete() }
+    /** Il controllo periodico può averla già scaricata mentre l'app era aperta: qui ce ne si accorge. */
+    fun rileggi() { if (pronta.isEmpty() && p.getInt("codice", 0) > BuildConfig.VERSION_CODE && apk.exists()) { novita = p.getString("novita", "")!!; disponibile = ""; pronta = p.getString("nome", "")!! } }
 
     fun daControllare() = System.currentTimeMillis() - p.getLong("quando", 0) > 10 * 60_000L
 
@@ -80,7 +82,7 @@ class Aggiornamenti(private val c: Context) {
     /** Lettura lenta, fuori dal filo principale. Scarica solo ciò che serve a questo telefono. */
     fun controlla(scarica: Boolean, sempre: Boolean = false) {
         if (lavora) return
-        lavora = true; stato = "Controllo gli aggiornamenti…"
+        lavora = true; stato = "Controllo gli aggiornamenti…"; rileggi()
         try {
             leggi { z ->
                 // i primi due file sono l'elenco e la sua firma: se non tornano, si ignora tutto
@@ -92,7 +94,7 @@ class Aggiornamenti(private val c: Context) {
                 val abi = Build.SUPPORTED_ABIS.firstOrNull { file.has("app-$it.apk") }
                 val voglioApp = codice > BuildConfig.VERSION_CODE && abi != null && !(apk.exists() && p.getInt("codice", 0) == codice)
                 val voglioContenuti = conten > maxOf(BuildConfig.VERSION_CODE, Risorse.versione(c)) && codice <= BuildConfig.VERSION_CODE
-                if (!voglioApp && !voglioContenuti) { stato = if (pronta.isNotEmpty()) "" else "Hai già la versione più recente."; return@leggi }
+                if (!voglioApp && !voglioContenuti) { rileggi(); stato = if (pronta.isNotEmpty()) "" else "Hai già la versione più recente."; return@leggi }
                 if (!scarica && !sempre) { disponibile = o.getString("nome"); novita = o.optString("novita"); stato = "C'è un aggiornamento: $disponibile"; return@leggi }
                 var e: ZipEntry? = z.nextEntry
                 while (e != null) {
@@ -150,7 +152,7 @@ class Aggiornamenti(private val c: Context) {
 class Riapri : BroadcastReceiver() {
     override fun onReceive(c: Context, i: Intent) {
         if (i.action != Intent.ACTION_MY_PACKAGE_REPLACED) return
-        Periodico.avvisa(c, "Navigatore aggiornato alla ${BuildConfig.VERSION_NAME}", "Tocca per riaprirlo")
+        Periodico.avvisa(c, "PartiOra aggiornato alla ${BuildConfig.VERSION_NAME}", "Tocca per riaprirlo")
     }
 }
 

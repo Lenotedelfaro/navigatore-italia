@@ -13,7 +13,7 @@ android {
         minSdk = 26
         targetSdk = 36
         versionCode = numero
-        versionName = "1.0.$numero"
+        versionName = "1.2" // quello che si legge; Android confronta versionCode
         buildConfigField("String", "DEPOSITO", "\"${System.getenv("GITHUB_REPOSITORY") ?: "Lenotedelfaro/navigatore-italia"}\"")
     }
     signingConfigs {

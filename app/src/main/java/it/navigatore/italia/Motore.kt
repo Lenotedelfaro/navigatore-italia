@@ -174,6 +174,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     private var controllo: Job? = null
     /** All'apertura: aggiorna da solo app e mappe, secondo la rete scelta. */
     fun manutenzione(subito: Boolean = false) {
+        aggiornamenti.rileggi()
         controllaRete(); if (!online || controllo?.isActive == true || guida != null) return
         controllo = viewModelScope.launch(Dispatchers.IO) {
             if (!subito) delay(6000)
