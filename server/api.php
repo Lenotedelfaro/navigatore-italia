@@ -152,7 +152,7 @@ function pezzo($conf, $n) {
   // un freno leggero, senza archivio: tremila pezzi all'ora per indirizzo bastano per tutta Italia
   $c = cartella($conf); $f = $c . '/freno-' . substr(hash('sha256', (isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '') . date('YmdH') . 'mappe'), 0, 20); @file_put_contents($f, '.', FILE_APPEND); clearstatcache(); if (@filesize($f) > 3000) no('Troppi scaricamenti: riprova fra un’ora.', 429);
   if (mt_rand(0, 200) === 0) foreach (glob("$c/freno-*") as $x) if (filemtime($x) < time() - 7200) @unlink($x);
-  @set_time_limit(120); while (ob_get_level()) ob_end_clean(); if (function_exists('apache_setenv')) @apache_setenv('no-gzip', '1');
+  @set_time_limit(120); @ini_set('zlib.output_compression', '0'); while (ob_get_level()) ob_end_clean(); if (function_exists('apache_setenv')) @apache_setenv('no-gzip', '1');
   foreach (isset($conf['pacchetti']) ? $conf['pacchetti'] : PACCHETTI as $b) { $ok = false; $tot = 0; $dati = '';
     $h = curl_init($b . $n); curl_setopt_array($h, [CURLOPT_FOLLOWLOCATION => true, CURLOPT_TIMEOUT => 110, CURLOPT_CONNECTTIMEOUT => 8, CURLOPT_FAILONERROR => true, CURLOPT_HTTPHEADER => ["Range: bytes=$da-" . ($da + $l - 1)],
       CURLOPT_HEADERFUNCTION => function ($h, $r) use (&$tot) { if (preg_match('~^content-range:\s*bytes \d+-\d+/(\d+)~i', $r, $m)) $tot = (int)$m[1]; return strlen($r); },
