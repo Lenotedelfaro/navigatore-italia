@@ -8,8 +8,8 @@
 [data-stile=plastico-notte]{--su:#1c2024;--ink:#fff;--mut:#b9c1c8;--lin:#3a4148;--pri:#ff7a4a;--sup:#1c1210;--cam:#2c3238;--ok:#4fd6a5;--ter:#e0a060;--giu:#1c2024;--giui:#fff}
 [data-stile=plastico]{--su:#fff;--ink:#1c2730;--mut:#50606c;--pri:#ff5a26;--sup:#1c1210;--ok:#ff5a26;--giu:#ff5a26;--giui:#1c1210}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;overflow:hidden;font:500 16px/1.35 Overpass,"Trebuchet MS",sans-serif;color:var(--ink);background:#dfe9ea}
-#mappa{position:fixed;inset:0}
+html,body{margin:0;height:100%;overflow:hidden;font:500 16px/1.35 Overpass,"Trebuchet MS",sans-serif;color:var(--ink);background:var(--cielo,#dfe9ea)}
+#mappa{position:fixed;inset:0}#sfuma{position:fixed;top:0;left:0;right:0;height:max(12px,env(safe-area-inset-top));background-color:var(--fascia,transparent);pointer-events:none;display:none}#sfuma::after{content:'';position:absolute;top:100%;left:0;right:0;height:38px;background-image:linear-gradient(var(--cielo,transparent),color-mix(in srgb,var(--cielo,transparent) 55%,transparent) 45%,transparent)}@media(pointer:coarse){#sfuma{display:block}}
 button,input,select,textarea{font:inherit;color:inherit}input:not([type=range]):not([type=checkbox]):not([type=color]),select,textarea{font-size:max(17px,1em)}button{cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:none}.tasti button:focus-visible,.tasti a:focus-visible,.tasti input:focus-visible{outline:3px solid #ffd21f;outline-offset:2px}input:focus-visible{outline:2px solid var(--pri);outline-offset:1px}
 svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.300;stroke-linecap:round;stroke-linejoin:round}

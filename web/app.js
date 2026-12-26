@@ -52,8 +52,15 @@ async function stile() {
   else if (regioni.attiva()) j.sources.mappa = regioni.sorgente(j.sources.mappa);
   else if (window.PROVA) j.sources.mappa = window.PROVA;
   if (n.startsWith('satellite') && (S.chiave || S.chiaveSito)) j.sources.satellite = { type: 'raster', tileSize: 256, maxzoom: 19, tiles: [`https://api.tomtom.com/map/1/tile/sat/main/{z}/{x}/{y}.jpg?key=${S.chiaveSito || S.chiave}`], attribution: '© TomTom' };
-  document.documentElement.dataset.stile = famiglia(n); mostrato = n; return j;
+  document.documentElement.dataset.stile = famiglia(n); mostrato = n; cielo = n.startsWith('satellite') ? '#141b14' : j.layers.find((l) => l.type === 'background')?.paint['background-color'] ?? cielo; scrivi('cielo', cielo); colora(); return j;
 }
+// La fascia con orologio, segnale e batteria prende il colore della mappa: iPhone la copia dallo sfondo della pagina e sceglie da solo il testo chiaro o scuro.
+let cielo = '#dfe9ea';
+function colora() {
+  const h = document.documentElement, mix = (a, b, k) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - k) + parseInt(b.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join(''), c = $('#finestra').open ? mix(cielo, '#0c1e3c', .5) : cielo; // con una finestra aperta la mappa è velata: la fascia anche
+  h.style.setProperty('--cielo', cielo); h.style.setProperty('--fascia', c === cielo ? cielo : 'transparent'); h.style.backgroundColor = document.body.style.backgroundColor = $('meta[name=theme-color]').content = c;
+}
+new MutationObserver(colora).observe($('#finestra'), { attributes: true, attributeFilter: ['open'] });
 const mappa = window.mappa = new maplibregl.Map({ container: 'mappa', style: await stile(), center: [12.5, 42.3], zoom: 5.2, maxPitch: 82, attributionControl: { compact: true }, canvasContextAttributes: { antialias: true } });
 // la mappa è arrivata quando si riceve il primo riquadro vero
 let riquadri = false; mappa.on('data', (e) => { if (e.sourceId === 'mappa' && e.tile?.state === 'loaded') { riquadri = true; window.mappaArrivata?.(); } });

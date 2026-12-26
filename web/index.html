@@ -2,10 +2,10 @@
 <html lang="it" data-stile="giorno">
 <head>
 <meta charset="utf-8">
-<meta name="versione" content="47"><meta name="nome-versione" content="1.9">
+<meta name="versione" content="48"><meta name="nome-versione" content="1.9.1">
 <title>PartiOra, il navigatore per l’Italia</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b4ea2">
+<meta name="theme-color" content="#dfe9ea">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="marchio/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="marchio/partiora-192.png">
@@ -31,7 +31,9 @@
 <script type="importmap">{"imports":{"three":"./lib/three.js","three/addons/":"./lib/three/"}}</script>
 </head>
 <body>
+<script>/* subito il colore dell'ultima mappa, prima ancora che arrivi */try{var c=JSON.parse(localStorage['nav.cielo']);if(/^#[0-9a-f]{6}$/.test(c)){document.documentElement.style.backgroundColor=document.body.style.backgroundColor=c;document.documentElement.style.setProperty('--cielo',c);document.documentElement.style.setProperty('--fascia',c);document.querySelector('meta[name=theme-color]').content=c}}catch(e){}</script>
 <div id="mappa"></div>
+<div id="sfuma" aria-hidden="true"></div>
 <div id="blocco" role="alert" hidden><div><h1></h1><p></p><button type="button" onclick="location.reload()">Riprova</button><button type="button" class="piano" onclick="document.getElementById('blocco').hidden=true">Chiudi</button></div></div>
 <noscript><div id="blocco"><div><h1>Apri il file con Chrome</h1><p>Qui la pagina è mostrata solo come anteprima e il navigatore non può avviarsi. Salva il file e aprilo con Chrome, Edge o Firefox.</p></div></div></noscript>
 <script>

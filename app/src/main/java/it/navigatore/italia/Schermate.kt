@@ -46,6 +46,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.graphics.Brush
+import androidx.core.view.WindowCompat
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.SolidColor
@@ -161,12 +162,17 @@ private val Verde = c(0x00703C); private val Blu = c(0x0B4EA2); private val Brun
 @Composable fun Schermate(m: Motore) {
     val nome = m.stile; val k = remember(nome) { tinte(Stile.famiglia(nome)) }
     var pagina by remember { mutableStateOf("") }; var storicoDi by remember { mutableIntStateOf(0) }
-    val ctx = LocalContext.current
+    val ctx = LocalContext.current; val radice = androidx.compose.ui.platform.LocalView.current
+    // orologio, segnale e batteria: chiari di notte e sul satellite, scuri di giorno
+    androidx.compose.runtime.SideEffect { (ctx as? android.app.Activity)?.window?.let { w -> WindowCompat.getInsetsController(w, radice).apply { isAppearanceLightStatusBars = !k.scura; isAppearanceLightNavigationBars = !k.scura } } }
     MaterialTheme(if (k.scura) darkColorScheme(primary = k.primo, surface = k.su) else lightColorScheme(primary = k.primo, surface = k.su)) {
         CompositionLocalProvider(LocalTinte provides k, LocalContentColor provides k.testo, LocalTextStyle provides TextStyle(fontFamily = Overpass)) {
             Box(Modifier.fillMaxSize()) {
                 val v = remember { MappaView(ctx, m) }
                 AndroidView({ v }, Modifier.fillMaxSize())
+                // la mappa sfuma sotto l'orologio, che così si legge su qualsiasi sfondo
+                val velo = if (k.scura) c(0x0B0E12) else Color.White
+                Box(Modifier.align(Alignment.TopCenter).fillMaxWidth().height(WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + 22.dp).background(Brush.verticalGradient(listOf(velo.copy(alpha = 0.72f), velo.copy(alpha = 0.55f), velo.copy(alpha = 0f)))))
                 LifecycleEventEffect(Lifecycle.Event.ON_START) { v.mappa.onStart() }
                 LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { v.mappa.onResume(); if (pagina.isEmpty()) v.parti() }
                 LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { v.ferma(); v.mappa.onPause() }
