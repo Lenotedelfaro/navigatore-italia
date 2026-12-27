@@ -235,8 +235,9 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         val chi = "${Math.round(p.latitude / q)} ${Math.round(p.longitude / q)} ${Math.round(Math.log(raggio) * 3)} $b $f $quali ${m.memoria.carburante} ${r.versione} ${System.currentTimeMillis() / 300_000} ${System.identityHashCode(s)}"
         if (chi == visti) return; visti = chi; alLavoro = true; val la = p.latitude; val lo = p.longitude; val k = m.memoria.carburante
         fuori.execute { val vuoto = """{"type":"FeatureCollection","features":[]}"""; val a = if (b) r.disegnaBenzinai(la, lo, raggio, k) else vuoto; val d = if (f) r.disegnaFarmacie(la, lo, raggio) else vuoto
-            val v = m.ricerca.attivita; val n = if (quali.isEmpty()) vuoto else { try { v.attorno(la, lo, raggio, m.online) } catch (e: Exception) { /* si mostrano quelle che ci sono */ }
+            val v = m.ricerca.attivita; val t0 = System.currentTimeMillis(); val n = if (quali.isEmpty()) vuoto else { try { v.attorno(la, lo, raggio, m.online) } catch (e: Exception) { /* si mostrano quelle che ci sono */ }
                 v.sullaMappa(la, lo, raggio.coerceAtMost(2500.0), quali).withIndex().joinToString(",", "{\"type\":\"FeatureCollection\",\"features\":[", "]}") { (i, y) -> "{\"type\":\"Feature\",\"properties\":{\"name\":${JSONObject.quote(y.nome)},\"tipo\":\"${y.tipo}\",\"ordine\":$i},\"geometry\":{\"type\":\"Point\",\"coordinates\":[${y.lon},${y.lat}]}}" } }
+            if (quali.isNotEmpty()) android.util.Log.i("navigatore", "simboli: ${n.split("Feature\"").size - 1} attività entro ${raggio.toInt()} m in ${System.currentTimeMillis() - t0} ms")
             post { alLavoro = false; if (stile === s) { for ((id, g) in listOf("prezzi" to a, "farmacie" to d, "attivita" to n)) if (inviati[id] != g) { inviati[id] = g; s.getSourceAs<GeoJsonSource>(id)?.setGeoJson(g) } } } }
     }
 
