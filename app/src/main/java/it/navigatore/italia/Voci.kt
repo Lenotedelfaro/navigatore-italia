@@ -23,7 +23,12 @@ class Voci(private val app: Application, private val m: Memoria) {
     private var tts: TextToSpeech? = null; private var ok = false
     private val am = app.getSystemService(AudioManager::class.java)
     private val attr = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_NAVIGATION_GUIDANCE).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()
-    private val focus = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK).setAudioAttributes(attr).build()
+    private fun richiesta(tipo: Int) = AudioFocusRequest.Builder(tipo).setAudioAttributes(attr).build()
+    private val abbassa = richiesta(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK); private val pausa = richiesta(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT); private var presa: AudioFocusRequest? = null
+    /** La musica si abbassa, va in pausa o resta com'è, secondo la scelta fatta nelle impostazioni. */
+    private fun prendi() { val f = when (m.musica) { "uguale" -> null; "pausa" -> pausa; else -> abbassa }; if (f != presa) molla(); presa = f; f?.let { am.requestAudioFocus(it) } }
+    private fun molla() { presa?.let { am.abandonAudioFocusRequest(it) }; presa = null }
+    val pacchetti = Pacchetti(app, attr)
     var elenco by mutableStateOf<List<VoceGuida>>(emptyList()); private set
     /** Motori vocali installati: pacchetto e nome. */
     var motori by mutableStateOf<List<Pair<String, String>>>(emptyList()); private set
@@ -43,8 +48,8 @@ class Voci(private val app: Application, private val m: Memoria) {
         ok = true; problema = ""; t.setAudioAttributes(attr); motore = m.motoreVoce.ifEmpty { t.defaultEngine ?: "" }; motori = t.engines.map { it.name to it.label }
         t.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
             override fun onStart(id: String?) {}
-            override fun onDone(id: String?) { am.abandonAudioFocusRequest(focus) }
-            @Deprecated("Deprecated in Java") override fun onError(id: String?) { am.abandonAudioFocusRequest(focus) }
+            override fun onDone(id: String?) { molla() }
+            @Deprecated("Deprecated in Java") override fun onError(id: String?) { molla() }
         })
         rileggi()
         val v = italiane(); (v.find { it.name == m.voceScelta } ?: migliore(v))?.let { t.voice = it; scelta = it.name }
@@ -65,13 +70,14 @@ class Voci(private val app: Application, private val m: Memoria) {
             VoceGuida(v.name, if (v.name.endsWith("-language") || v.name.equals("it-IT", true)) "Voce predefinita" else "Voce $n", listOf(q, if (v.isNetworkConnectionRequired) "serve internet" else "funziona senza rete").joinToString(", "), !manca(v))
         }
     }
-    fun scegli(id: String) { val v = italiane().find { it.name == id } ?: return; tts?.voice = v; scelta = id; m.voceScelta = id; m.motoreVoce = motore; prova() }
+    fun scegli(id: String) { val v = italiane().find { it.name == id } ?: return; tts?.voice = v; scelta = id; m.pacchetto = ""; m.voceScelta = id; m.motoreVoce = motore; prova() }
     fun cambiaMotore(p: String) { m.motoreVoce = p; m.voceScelta = ""; elenco = emptyList(); avvia(p) }
     fun passo() { tts?.setSpeechRate(m.ritmoVoce / 100f); tts?.setPitch(m.tonoVoce / 100f) }
-    fun prova() { tts?.stop(); di("Tra trecento metri, svolta a destra in Via Garibaldi.") }
+    fun prova() { zitto(); di("Tra trecento metri, svolta a destra in Via Garibaldi.") }
     fun parla(t: String) { if (m.attiva("voce")) di(t) }
-    private fun di(t: String) { if (!ok) return; am.requestAudioFocus(focus); tts?.speak(t, TextToSpeech.QUEUE_ADD, null, "g${SystemClock.elapsedRealtime()}") }
-    fun zitto() { tts?.stop() }
+    private fun di(t: String) { if (m.pacchetto.isNotEmpty()) { prendi(); if (pacchetti.di(m.pacchetto, t) { molla() }) return }; if (!ok) return; prendi(); tts?.speak(t, TextToSpeech.QUEUE_ADD, null, "g${SystemClock.elapsedRealtime()}") }
+    fun zitto() { tts?.stop(); pacchetti.zitto(); molla() }
+    fun usa(id: String) { m.pacchetto = id; prova() }
     fun chiudi() { tts?.shutdown() }
 
     /** Apre la pagina del motore vocale da cui si scaricano le altre voci. */

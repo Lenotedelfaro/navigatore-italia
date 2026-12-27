@@ -17,6 +17,8 @@ import java.net.URLEncoder
 
 /** Cerca luoghi negli indici sul telefono e, se c'è rete, su OpenStreetMap. */
 class Ricerca(val attivita: Attivita) : Planner.Ztl {
+    /** I luoghi aggiunti dagli iscritti che corrispondono al testo. */
+    var iscritti: (String, Double, Double) -> List<Luogo> = { _, _, _ -> emptyList() }
     private var db: List<SQLiteDatabase> = emptyList()
 
     @Synchronized fun apri(file: List<File>) {
@@ -63,7 +65,7 @@ class Ricerca(val attivita: Attivita) : Planner.Ztl {
     private fun intreccia(t: String, a: List<Luogo>, b: List<Luogo>): List<Luogo> { val o = (0 until maxOf(a.size, b.size)).flatMap { listOfNotNull(a.getOrNull(it), b.getOrNull(it)) }; val (si, no) = o.partition { it.tipo == "luogo" || Attivita.somiglia(t, it.nome + " " + it.dove) }; return si + no }
     /** Suggerimenti mentre si scrive: subito i propri luoghi e quello che è sul telefono, poi la rete. Lo usano la ricerca e la simulazione. */
     suspend fun suggerisci(testo: String, lat: Double, lon: Double, voci: List<Voce>, chiave: String, rete: () -> Boolean, lavora: (Boolean) -> Unit, mostra: (List<Luogo>) -> Unit) {
-        val t = testo.trim(); val miei = miei(t, voci); mostra(miei); if (t.length < 2) return
+        val t = testo.trim(); val miei = miei(t, voci) + if (t.length < 2) emptyList() else iscritti(t, lat, lon); mostra(miei); if (t.length < 2) return
         delay(120); val casa = withContext(Dispatchers.IO) { offline(t, lat, lon) }; var att = withContext(Dispatchers.Default) { attivita.cerca(t, lat, lon) }; var tt = emptyList<Luogo>(); var osm = emptyList<Luogo>()
         fun dai() { val sue = if (tt.isEmpty() && osm.isEmpty()) casa else casa.take(4); mostra(unisci(miei, intreccia(t, tt, att), sue, osm)) }
         dai(); if (t.length < 3) return

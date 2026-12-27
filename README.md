@@ -18,4 +18,4 @@ Navigatore 3D per l'Italia: app Android nativa che funziona anche senza internet
 Guida e tempi sono indicativi: valgono sempre la segnaletica e le condizioni della strada.
 
 ## Licenze
-Codice di BRouter: MIT (`core/LICENZA-BROUTER.txt`). Font Overpass: OFL. MapLibre: BSD. Dati © collaboratori OpenStreetMap, ODbL. Mappe offline in schema OpenMapTiles, CC-BY.
+Codice di BRouter: MIT (`core/LICENZA-BROUTER.txt`). Font Overpass: OFL. MapLibre: BSD. Dati © collaboratori OpenStreetMap, ODbL. Mappe offline in schema OpenMapTiles, CC-BY. Negozi e attività: Overture Maps Foundation (licenze nel ramo `attivita`). Voci della guida: Kokoro-82M, Apache 2.0, e Piper, MIT (dettagli nel ramo `voci`).

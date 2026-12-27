@@ -62,6 +62,7 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         val c = x.projection.toScreenLocation(p); val r = 18 * resources.displayMetrics.density
         val f = x.queryRenderedFeatures(android.graphics.RectF(c.x - r, c.y - r, c.x + r, c.y + r), *ids.toTypedArray()).firstOrNull { it.geometry() is org.maplibre.geojson.Point } ?: return false
         val g = f.geometry() as org.maplibre.geojson.Point; fun t(k: String) = if (f.hasNonNullValueForProperty(k)) f.getStringProperty(k) else ""
+        if (f.hasNonNullValueForProperty("iscritto")) { val id = f.getNumberProperty("iscritto").toInt(); m.vaiA((m.iscritti.tutti.firstOrNull { it.id == id } ?: return false).luogo()); return true }
         val tipo = f.getStringProperty("icona")?.let { "farmacia" } ?: if (f.hasProperty("tutti") || t("class") == "fuel") "benzinaio" else if (t("subclass") in setOf("mall", "department_store")) "commerciali" else "pizzerie"
         m.vaiA(Luogo(t("name:it").ifEmpty { t("name").ifEmpty { "Distributore" } }, "", g.latitude(), g.longitude(), tipo)); return true
     }
@@ -165,9 +166,17 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
     }
 
     // distributori e farmacie intorno a quello che si guarda: si rifanno quando la mappa si sposta, non a ogni fotogramma
+    private var portati = ""; private var comuni = -1; private var comuniDi: Style? = null
+    /** I luoghi aggiunti dagli iscritti: si chiedono al sito quando si guarda una zona nuova, e ogni dieci minuti. */
+    private fun iscritti(x: MapLibreMap, s: Style, z: Double) {
+        if (!m.memoria.attiva("utile-iscritti")) return; val v = m.iscritti.versione
+        if (v != comuni || comuniDi !== s) { comuni = v; comuniDi = s; s.getSourceAs<GeoJsonSource>("iscritti")?.setGeoJson(m.iscritti.tutti.joinToString(",", "{\"type\":\"FeatureCollection\",\"features\":[", "]}") { "{\"type\":\"Feature\",\"properties\":{\"iscritto\":${it.id},\"name\":${JSONObject.quote(it.nome)}},\"geometry\":{\"type\":\"Point\",\"coordinates\":[${it.lon},${it.lat}]}}" }) }
+        if (z < 8) return; val b = x.projection.visibleRegion.latLngBounds; val sud = b.latitudeSouth; val ov = b.longitudeWest; val no = minOf(b.latitudeNorth, sud + 3); val es = minOf(b.longitudeEast, ov + 3)
+        val chi = "${Math.floor(sud)} ${Math.floor(ov)} ${Math.floor(no)} ${Math.floor(es)} ${System.currentTimeMillis() / 300_000}"; if (chi == portati) return; portati = chi; m.portaIscritti(sud, ov, no, es)
+    }
     private var visti = ""; private var guardati = 0L; private val fuori = java.util.concurrent.Executors.newSingleThreadExecutor(); private var alLavoro = false
     private fun intorno(t: Long, x: MapLibreMap) {
-        if (alLavoro || t - guardati < 700_000_000L) return; guardati = t; val s = stile ?: return; val c = x.cameraPosition; val p = c.target ?: return; val z = c.zoom; val r = m.raccolte
+        if (alLavoro || t - guardati < 700_000_000L) return; guardati = t; val s = stile ?: return; val c = x.cameraPosition; val p = c.target ?: return; val z = c.zoom; val r = m.raccolte; iscritti(x, s, z)
         val b = m.memoria.attiva("utile-benzinai") && r.benzinai.isNotEmpty() && z > 11.2; val f = m.memoria.attiva("utile-farmacie") && r.farmacie.isNotEmpty() && z > 9.8
         val raggio = (width.coerceAtLeast(height) / resources.displayMetrics.density * 40075016.7 / 512 / Math.pow(2.0, z) * Math.cos(Math.toRadians(p.latitude)) * 1.1).coerceIn(900.0, 40_000.0); val q = raggio / 111_000 * 0.3
         val chi = "${Math.round(p.latitude / q)} ${Math.round(p.longitude / q)} ${Math.round(Math.log(raggio) * 3)} $b $f ${m.memoria.carburante} ${r.versione} ${System.currentTimeMillis() / 300_000} ${System.identityHashCode(s)}"

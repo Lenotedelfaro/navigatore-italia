@@ -52,9 +52,29 @@ class MainActivity : ComponentActivity() {
         if (p != null && (p.groupValues[1].toDouble() != 0.0 || p.groupValues[2].toDouble() != 0.0)) m.vaiA(Luogo(nome ?: "Posizione ricevuta", "", p.groupValues[1].toDouble(), p.groupValues[2].toDouble())) else if (t.isNotBlank()) m.cercaTesto = t
     }
 
+    /** Classifica, luoghi condivisi e pacchetti vocali, provati davvero con il sito di prova. */
+    private suspend fun condivisi() { val o = ArrayList<String>(); fun v(n: String, si: Boolean) { o += (if (si) "OK " else "NO ") + n }
+        var luogo: LuogoIscritto? = null
+        try { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { val a = m.amici; val d = m.diario; fun mio(): Double { a.leggiClassifica(); return a.classifica.firstOrNull { it.io }?.totale ?: -1.0 }
+            a.chiedi("preferenze", "gara" to 1); a.aggiorna(); fun corsa(n: Int) = repeat(n) { d.passo(41.15 + it * 0.001, 15.09, 111.0, 8.0, 14.0, false, 0, false) }
+            corsa(40); m.inviaKm(); var t = d.somme(false).metri.toDouble(); var c = mio(); v("chilometri in classifica: $c su $t", t > 4000 && Math.abs(c - t) < 3)
+            corsa(20); m.inviaKm(); t = d.somme(false).metri.toDouble(); c = mio(); v("dopo altra strada: $c su $t", Math.abs(c - t) < 3)
+            a.chiedi("preferenze", "gara" to 0); a.aggiorna(); v("fuori dalla classifica", mio() < 0)
+            val x = m.iscritti.aggiungi("Fontana di prova ${System.currentTimeMillis() % 100000}", "fontana", d.nomeComune(44.4945, 11.3390), 44.4945, 11.3390); luogo = x
+            m.iscritti.porta(44.45, 11.30, 44.52, 11.38, true); v("luogo ricevuto dal sito", m.iscritti.tutti.any { it.id == x.id && it.nome == x.nome }); v("luogo nella ricerca", m.iscritti.cerca("fontana prova", 44.49, 11.33).any { it.nome == x.nome }); m.iscritti.leggiMiei(); v("luogo fra i miei", m.iscritti.miei!!.any { it.id == x.id && it.visto }) }
+            m.amicizia("preferenze", "", "gara" to 2); delay(4000); val c = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { m.amici.leggiClassifica(); m.amici.classifica.firstOrNull { it.io }?.totale ?: -1.0 }; v("rientrato in classifica con i chilometri: $c", c > 4000)
+            val p = m.voci.pacchetti
+            fun k(t: String, vararg a: String) { val r = p.chiavi(t); v("[$t] = $r", r == a.toList().ifEmpty { null }) }
+            k("Tra 200 metri, svolta a destra in Via Garibaldi.", "tra", "d200", "dx"); k("Alla rotatoria prendi la seconda uscita, poi svolta a sinistra.", "rot2", "poi", "sx"); k("Prosegui per 5 chilometri.", "per", "d5000"); k("Una frase che non c'è.")
+            val f = 24000; val s = ShortArray(f * 2) { i -> if (i in f / 2 until f) (Math.sin(i * 0.05) * 6000).toInt().toShort() else (Math.sin(i * 0.9) * 12).toInt().toShort() }; val w = Pacchetti.pulisci(s, s.size, f); v("silenzio tolto dalla registrazione: ${w?.size} byte", w != null && w.size in 24_000..30_000); v("silenzio rifiutato", Pacchetti.pulisci(ShortArray(f * 2), f * 2, f) == null)
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { p.leggiCatalogo(); p.scarica(p.catalogo!!.first()) }; val id = p.catalogo!!.first().id; v("voce scaricata: ${p.miei.find { it.id == id }?.frasi} frasi", p.miei.find { it.id == id }?.frasi == p.frasi.size)
+            var finita = false; val t0 = System.currentTimeMillis(); val si = p.di(id, "Tra 300 metri, svolta a destra.") { finita = true }; repeat(100) { if (!finita) delay(100) }; val ms = System.currentTimeMillis() - t0; v("frase detta con le registrazioni in $ms ms", si && finita && ms in 1500..8000); m.memoria.pacchetto = id
+        } catch (e: Exception) { v("interrotta: $e", false) }
+        o.forEach { android.util.Log.i("navigatore", "condivisi: $it") }; android.util.Log.i("navigatore", "condivisi: fine"); m.memoria.schermo = "sempre"; luogo?.let { m.vaiA(it.luogo()) } }
+
     /** Percorso dimostrativo a Bologna, usato da GitHub per controllare l'app dopo ogni modifica. */
     private fun provaAutomatica() {
-        intent.getStringExtra("stile")?.let { m.memoria.stile = it }; intent.getStringExtra("notte")?.let { m.memoria.notte = it }; m.memoria.vista = intent.getStringExtra("vista") ?: "dietro"; m.memoria.modo = intent.getStringExtra("modo") ?: "auto"; intent.getStringExtra("auto")?.let { m.memoria.auto = it }; m.memoria.imposta("caselli", intent.getBooleanExtra("caselli", false))
+        m.memoria.schermo = intent.getStringExtra("schermo") ?: "guida"; intent.getStringExtra("stile")?.let { m.memoria.stile = it }; intent.getStringExtra("notte")?.let { m.memoria.notte = it }; m.memoria.vista = intent.getStringExtra("vista") ?: "dietro"; m.memoria.modo = intent.getStringExtra("modo") ?: "auto"; intent.getStringExtra("auto")?.let { m.memoria.auto = it }; m.memoria.imposta("caselli", intent.getBooleanExtra("caselli", false))
         lifecycleScope.launch {
             delay(3000); if (intent.getBooleanExtra("autostrada", false)) m.fissa(44.4075, 11.2575) else m.fissa(44.4938, 11.3387)
             if (intent.getBooleanExtra("raccolte", false)) launch(kotlinx.coroutines.Dispatchers.IO) { m.raccolte.aggiorna(); android.util.Log.i("navigatore", "raccolte: ${m.raccolte.benzinai.size} benzinai, ${m.raccolte.farmacie.size} farmacie, ${m.raccolte.velox.size} autovelox, ${m.raccolte.aree.size} aree") }
@@ -68,6 +88,7 @@ class MainActivity : ComponentActivity() {
                 val v = System.nanoTime(); repeat(5) { m.ricerca.attivita.cerca(t, 41.153, 15.089) }; android.util.Log.i("navigatore", "ricerca [$t] sul telefono: ${(System.nanoTime() - v) / 5_000_000} ms"); m.cercaTesto = t
                 if (intent.getBooleanExtra("scegli", false)) l.firstOrNull { it.tipo.startsWith(Attivita.INDICATIVO) }?.let { x -> delay(5000); m.vaiA(x); delay(8000); android.util.Log.i("navigatore", "ricerca: ${x.nome} da ${x.lat},${x.lon} a ${m.meta?.lat},${m.meta?.lon} ${m.meta?.dove}") }
                 return@launch }
+            if (intent.getStringExtra("fase") == "condivisi") { condivisi(); return@launch }
             if (intent.getStringExtra("fase") == "doppio") { // un altro controllo scarica l'aggiornamento mentre l'app è aperta: deve comparire lo stesso
                 m.manutenzione(true); repeat(90) { if (m.aggiornamenti.pronta.isEmpty()) delay(500) }; delay(1500)
                 m.aggiornamenti.dimenticaPronta(); delay(300); val prima = m.aggiornamenti.pronta; m.manutenzione(true); delay(5000)

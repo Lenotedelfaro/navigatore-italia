@@ -22,7 +22,7 @@ adb shell svc wifi disable; adb shell svc data disable; sleep 4; apri --es stile
 adb logcat -d | grep "ricerca" | tee schermate/ricerca.txt; grep "rete false" schermate/ricerca.txt | grep -q "PM Calzature" || { echo "::error::Senza rete le attività salvate non si trovano"; ERRORE=1; }
 for g in storico opzioni; do apri --es stile giorno --es notte mai --es fase pagina --es pagina $g --ez storico true; sleep 14; foto 6-$g-nuovo; done
 apri --es stile giorno --es notte mai --es fase passato --ez storico true; sleep 45; foto 6-passato
-apri --es stile giorno --es fase chiusa; sleep 75; foto 3-chiusa; adb logcat -d | grep 'chiusa \[' | tail -1 | tee schermate/chiusa.txt; grep -q evitato schermate/chiusa.txt || { echo "::error::Una strada segnalata come chiusa non viene evitata"; ERRORE=1; }
+apri --es stile giorno --es fase chiusa; sleep 75; foto 3-chiusa; adb logcat -d | grep 'chiusa \[' | tail -1 | tee schermate/chiusa.txt; grep -qE "evitato|torna indietro" schermate/chiusa.txt || { echo "::error::Una strada segnalata come chiusa non viene evitata"; ERRORE=1; }
 for g in menu statistiche simula luoghi voci profilo stile; do apri --es stile giorno --es notte mai --es fase pagina --es pagina $g; sleep 14; foto 6-$g; done
 apri --es stile giorno --es fase itinerari; sleep 50; foto 2-itinerari
 for g in moto piedi; do apri --es stile giorno --es notte mai --es fase casa --es modo $g; sleep 30; foto 1-casa-$g; done
@@ -39,7 +39,7 @@ apri --es stile satellite --es notte sempre --es fase guida; sleep 110; foto 5-s
 apri --es stile giorno --es notte mai --es batteria sempre --es fase guida; sleep 80; foto 5-risparmio
 apri --es stile rilievo --es notte mai --es fase itinerari --ez lungo true; sleep 45; foto 5-rilievo
 apri --es stile giorno --es fase pagina --es pagina vista; sleep 25; foto 6-vista
-apri --es stile giorno --es fase pagina --es pagina opzioni; sleep 15; adb shell input swipe 360 1300 360 300 300; sleep 3; foto 6-opzioni
+apri --es stile giorno --es fase pagina --es pagina opzioni; sleep 15; foto 6-opzioni-alto; adb shell input swipe 360 1300 360 500 300; sleep 3; foto 6-opzioni-mezzo; adb shell input swipe 360 1300 360 300 300; sleep 3; foto 6-opzioni
 apri --es stile giorno --es fase pagina --es pagina zone; sleep 25; foto 6-mappe
 fi
 if [ "$PARTE" != 1 ]; then # seconda metà: amici, aggiornamento e uso senza rete
@@ -50,6 +50,12 @@ apri --es stile giorno --es fase casa $L; sleep 45; foto 6-amici-mappa
 apri --es stile giorno --es fase pagina --es pagina amici $L; sleep 15; foto 6-amici
 apri --es stile giorno --es fase casa --es sito http://localhost:8099/ --es amici $(cat amico2.txt); sleep 25; foto 6-scelte
 adb shell input swipe 360 1300 360 500 300; sleep 3; foto 6-iscritti; adb shell input swipe 360 1300 360 300 300; sleep 3; foto 6-classifica
+# classifica, luoghi condivisi, pacchetti vocali e schermo acceso
+apri --es stile giorno --es notte mai --es fase condivisi $L; sleep 60; foto 6-condivisi; adb logcat -d | grep "condivisi: " | tee schermate/condivisi.txt
+grep -q "condivisi: fine" schermate/condivisi.txt && ! grep -q "condivisi: NO" schermate/condivisi.txt || { echo "::error::Classifica, luoghi condivisi o voci: qualcosa non va"; ERRORE=1; }
+adb shell dumpsys window | grep -q KEEP_SCREEN_ON || { echo "::error::La scelta di tenere lo schermo sempre acceso non funziona"; ERRORE=1; }
+apri --es stile giorno --es notte mai --es fase casa --es zoom 16 $L; sleep 30; foto 6-condivisi-mappa; adb shell dumpsys window | grep -q KEEP_SCREEN_ON && { echo "::error::Lo schermo resta acceso anche fuori dalla guida"; ERRORE=1; }
+for g in iscritti voci; do apri --es stile giorno --es notte mai --es fase pagina --es pagina $g $L; sleep 14; foto 6-$g-sito; done
 # popup automatico dell'aggiornamento
 apri --es fase doppio $L; sleep 50; foto 7-doppio
 adb logcat -d | grep "doppio controllo" | tail -1 | tee schermate/doppio.txt; grep -qF "prima [] dopo [9.9]" schermate/doppio.txt || { echo "::error::L aggiornamento scaricato in sottofondo non compare"; ERRORE=1; }

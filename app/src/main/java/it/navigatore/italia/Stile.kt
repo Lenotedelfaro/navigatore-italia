@@ -45,7 +45,7 @@ object Stile {
         val vet = if (locali.isEmpty()) listOf("mappa") else locali.map { it.first } + if (online) listOf("mappa") else emptyList()
         locali.forEach { (id, u) -> src.put(id, obj("type" to "vector", "url" to u)) }
         if (nome.startsWith("satellite") && chiave.isNotEmpty()) src.put("satellite", obj("type" to "raster", "tileSize" to 256, "maxzoom" to 19, "tiles" to arr("https://api.tomtom.com/map/1/tile/sat/main/{z}/{x}/{y}.jpg?key=$chiave"), "attribution" to "© TomTom"))
-        for (s in listOf("percorso", "alternative", "fatta", "fatta-ora", "segni", "velox", "mobili", "prezzi", "farmacie", "amici")) src.put(s, vuoto())
+        for (s in listOf("percorso", "alternative", "fatta", "fatta-ora", "segni", "velox", "mobili", "prezzi", "farmacie", "iscritti", "amici")) src.put(s, vuoto())
         // la linea del percorso si disegna subito, senza mettersi in coda dietro ai pezzi di mappa: altrimenti, senza rete, può mancare per minuti
         for (s in listOf("percorso", "alternative", "fatta", "fatta-ora")) src.getJSONObject(s).put("synchronousUpdate", true).put("maxzoom", 15)
         val conTraffico = traffico && chiave.isNotEmpty() && online
@@ -104,6 +104,10 @@ object Stile {
             nuovi.put(obj("id" to "utile-benzinai", "type" to "symbol", "source" to "prezzi", "minzoom" to 11.5,
                 "layout" to obj("icon-image" to "carburante", "icon-size" to grande, "icon-padding" to 1, "symbol-sort-key" to arr("get", "ordine"), "text-field" to arr("get", "breve"), "text-font" to arr("Overpass Bold"), "text-size" to arr("interpolate", arr("linear"), arr("zoom"), 12, 13, 16, 17), "text-variable-anchor" to arr("bottom", "right", "left", "top"), "text-radial-offset" to 0.95, "text-optional" to true, "text-padding" to 0),
                 "paint" to obj("text-color" to if (scuro) "#ffd23f" else "#a83a00", "text-halo-color" to if (scuro) "#101418" else "#ffffff", "text-halo-width" to 2.2)))
+        }
+        if (mostra("utile-iscritti")) {
+            nuovi.put(obj("id" to "utile-iscritti", "type" to "circle", "source" to "iscritti", "minzoom" to 9.5, "paint" to obj("circle-radius" to arr("interpolate", arr("linear"), arr("zoom"), 10, 5, 16, 10), "circle-color" to "#0a7d74", "circle-stroke-color" to "#ffffff", "circle-stroke-width" to 2.5)))
+            nuovi.put(obj("id" to "utile-iscritti-nomi", "type" to "symbol", "source" to "iscritti", "minzoom" to 13, "layout" to obj("text-field" to arr("get", "name"), "text-font" to arr("Overpass Bold"), "text-size" to 13, "text-offset" to arr(0, 1.1), "text-anchor" to "top", "text-optional" to true, "text-max-width" to 9), "paint" to JSONObject(testo.toString())))
         }
         nuovi.put(obj("id" to "mobili", "type" to "symbol", "source" to "mobili", "minzoom" to 10, "layout" to obj("icon-image" to "velox-mobile", "icon-allow-overlap" to true)))
         nuovi.put(obj("id" to "velox", "type" to "symbol", "source" to "velox", "minzoom" to 11, "layout" to obj("icon-image" to "autovelox", "icon-allow-overlap" to true)))

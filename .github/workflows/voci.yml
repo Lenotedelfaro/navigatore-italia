@@ -1,0 +1,23 @@
+name: Voci della guida
+on:
+  workflow_dispatch:
+  push: { branches: [sonda-voci], paths: ['tools/voci.py', 'app/src/main/assets/voce/frasi.json', '.github/workflows/voci.yml'] }
+permissions: { contents: write }
+concurrency: { group: voci }
+jobs:
+  prepara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: |
+          sudo apt-get install -yq espeak-ng ffmpeg > /dev/null
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "kokoro>=0.9" piper-tts soundfile faster-whisper
+          python tools/voci.py uscita
+      - name: Pubblica
+        run: |
+          rm -rf uscita/wav; cd uscita && ls -la && git init -q -b voci && git add -A && git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Voci del $(date +%F)"
+          git push -fq https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY voci
