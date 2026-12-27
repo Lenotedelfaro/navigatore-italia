@@ -57,8 +57,8 @@ class MainActivity : ComponentActivity() {
         var luogo: LuogoIscritto? = null
         try { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { val a = m.amici; val d = m.diario; fun mio(): Double { a.leggiClassifica(); return a.classifica.firstOrNull { it.io }?.totale ?: -1.0 }
             a.chiedi("preferenze", "gara" to 1); a.aggiorna(); fun corsa(n: Int) = repeat(n) { d.passo(41.15 + it * 0.001, 15.09, 111.0, 8.0, 14.0, false, 0, false) }
-            corsa(40); m.inviaKm(); var t = d.somme(false).metri.toDouble(); var c = mio(); v("chilometri in classifica: $c su $t", t > 4000 && Math.abs(c - t) < 3)
-            corsa(20); m.inviaKm(); t = d.somme(false).metri.toDouble(); c = mio(); v("dopo altra strada: $c su $t", Math.abs(c - t) < 3)
+            m.inviaKm(); val altri = mio() - d.somme(false).metri; corsa(40); m.inviaKm(); var t = d.somme(false).metri + altri; var c = mio(); v("chilometri in classifica: $c su $t", d.somme(false).metri > 4000 && Math.abs(c - t) < 3)
+            corsa(20); m.inviaKm(); t = d.somme(false).metri + altri; c = mio(); v("dopo altra strada: $c su $t", Math.abs(c - t) < 3)
             a.chiedi("preferenze", "gara" to 0); a.aggiorna(); v("fuori dalla classifica", mio() < 0)
             val x = m.iscritti.aggiungi("Fontana di prova ${System.currentTimeMillis() % 100000}", "fontana", d.nomeComune(44.4945, 11.3390), 44.4945, 11.3390); luogo = x
             m.iscritti.porta(44.45, 11.30, 44.52, 11.38, true); v("luogo ricevuto dal sito", m.iscritti.tutti.any { it.id == x.id && it.nome == x.nome }); v("luogo nella ricerca", m.iscritti.cerca("fontana prova", 44.49, 11.33).any { it.nome == x.nome }); m.iscritti.leggiMiei(); v("luogo fra i miei", m.iscritti.miei!!.any { it.id == x.id && it.visto }) }

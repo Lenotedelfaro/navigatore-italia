@@ -58,8 +58,9 @@ adb shell input swipe 360 1300 360 500 300; sleep 3; foto 6-iscritti; adb shell 
 # classifica, luoghi condivisi, pacchetti vocali e schermo acceso
 apri --es stile giorno --es notte mai --es fase condivisi --es comandi $(base64 -w0 tools/comandi.json) $L; sleep 100; foto 6-condivisi; adb logcat -d | grep "condivisi: " | tee schermate/condivisi.txt
 grep -q "condivisi: fine" schermate/condivisi.txt && ! grep -q "condivisi: NO" schermate/condivisi.txt || { echo "::error::Classifica, luoghi condivisi o voci: qualcosa non va"; ERRORE=1; }
-adb shell dumpsys window | grep -q KEEP_SCREEN_ON || { echo "::error::La scelta di tenere lo schermo sempre acceso non funziona"; ERRORE=1; }
-apri --es stile giorno --es notte mai --es fase casa --es zoom 16 $L; sleep 30; foto 6-condivisi-mappa; adb shell dumpsys window | grep -q KEEP_SCREEN_ON && { echo "::error::Lo schermo resta acceso anche fuori dalla guida"; ERRORE=1; }
+acceso() { adb shell dumpsys power | grep "SCREEN_BRIGHT_WAKE_LOCK" | tee -a schermate/schermo.txt | grep -q "WindowManager"; }
+acceso || { echo "::error::La scelta di tenere lo schermo sempre acceso non funziona"; ERRORE=1; }
+apri --es stile giorno --es notte mai --es fase casa --es zoom 16 $L; sleep 30; foto 6-condivisi-mappa; echo -- >> schermate/schermo.txt; acceso && { echo "::error::Lo schermo resta acceso anche fuori dalla guida"; ERRORE=1; }
 for g in iscritti voci; do apri --es stile giorno --es notte mai --es fase pagina --es pagina $g $L; sleep 14; foto 6-$g-sito; done
 # popup automatico dell'aggiornamento
 apri --es fase doppio $L; sleep 50; foto 7-doppio
