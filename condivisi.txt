@@ -1,0 +1,20 @@
+12-27 22:01:37.675  7164  7164 I navigatore: condivisi: OK chilometri in classifica: 3590540.0 su 3590540.0
+12-27 22:01:37.687  7164  7164 I navigatore: condivisi: OK dopo altra strada: 3592760.0 su 3592760.0
+12-27 22:01:37.687  7164  7164 I navigatore: condivisi: OK fuori dalla classifica
+12-27 22:01:37.687  7164  7164 I navigatore: condivisi: OK luogo ricevuto dal sito
+12-27 22:01:37.687  7164  7164 I navigatore: condivisi: OK luogo nella ricerca
+12-27 22:01:37.687  7164  7164 I navigatore: condivisi: OK luogo fra i miei
+12-27 22:01:37.687  7164  7164 I navigatore: condivisi: OK rientrato in classifica con i chilometri: 6660.0
+12-27 22:01:37.687  7164  7164 I navigatore: condivisi: OK [Tra 200 metri, svolta a destra in Via Garibaldi.] = [tra, d200, dx]
+12-27 22:01:37.687  7164  7164 I navigatore: condivisi: OK [Alla rotatoria prendi la seconda uscita, poi svolta a sinistra.] = [rot2, poi, sx]
+12-27 22:01:37.687  7164  7164 I navigatore: condivisi: OK [Prosegui per 5 chilometri.] = [per, d5000]
+12-27 22:01:37.687  7164  7164 I navigatore: condivisi: OK [Una frase che non c'è.] = null
+12-27 22:01:37.688  7164  7164 I navigatore: condivisi: OK silenzio tolto dalla registrazione: 28364 byte
+12-27 22:01:37.688  7164  7164 I navigatore: condivisi: OK silenzio rifiutato
+12-27 22:01:37.688  7164  7164 I navigatore: condivisi: OK voce scaricata: 48 frasi
+12-27 22:01:37.688  7164  7164 I navigatore: condivisi: OK frase detta con le registrazioni in 3572 ms
+12-27 22:01:37.688  7164  7164 I navigatore: condivisi: OK comandi a voce capiti: 51 su 51
+12-27 22:01:37.688  7164  7164 I navigatore: condivisi: OK dove sono: Sei in Via Cesare Battisti, a Bologna, scritto sullo schermo true
+12-27 22:01:37.688  7164  7164 I navigatore: condivisi: OK portami a un luogo: Fontana di prova 76611
+12-27 22:01:37.688  7164  7164 I navigatore: condivisi: OK ferma: Va bene, annullato
+12-27 22:01:37.688  7164  7164 I navigatore: condivisi: fine

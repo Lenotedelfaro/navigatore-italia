@@ -1,0 +1,10 @@
+12-27 21:57:25.573  3530  3530 I navigatore: via:  Via Cesare Battisti
+12-27 21:57:52.941  5134  5134 I navigatore: via:  Via Cesare Battisti
+12-27 21:59:00.299  6466  6466 I navigatore: via:  Via Cesare Battisti
+12-27 21:59:27.022  6751  6751 I navigatore: inquadratura: segue l'auto senza guida, zoom 16.4, percorso false
+12-27 21:59:39.769  6751  6751 I navigatore: via:  Via Cesare Battisti
+12-27 22:00:26.145  6966  6966 I navigatore: inquadratura: segue l'auto senza guida, zoom 16.4, percorso true
+12-27 22:00:37.436  6966  6966 I navigatore: via:  Via Cesare Battisti
+12-27 22:00:52.715  6966  6966 I navigatore: via:  Galleria Ugo Bassi
+12-27 22:00:57.152  6966  6966 I navigatore: via:  Via Ugo Bassi
+12-27 22:01:01.545  6966  6966 I navigatore: via:  Galleria Ugo Bassi

@@ -1,0 +1,2 @@
+12-27 22:09:02.663  8910  8910 I navigatore: ricalcolo già pronto in 0 ms, 3897 m
+12-27 22:09:24.619  8910  8910 I navigatore: sbaglia: strada nuova 13905 ms dopo l'incrocio; guardato fino a 1420; a 330 pronta, svolta

@@ -1,0 +1,1 @@
+12-27 22:03:11.624  7809  7809 I navigatore: doppio controllo: prima [] dopo [9.9] 
