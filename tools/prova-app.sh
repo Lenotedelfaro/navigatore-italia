@@ -51,7 +51,7 @@ apri --es stile giorno --es fase pagina --es pagina opzioni; sleep 15; foto 6-op
 apri --es stile giorno --es fase pagina --es pagina zone; sleep 25; foto 6-mappe
 # telefono in orizzontale: quadrante a sinistra e tasti a destra, tutti dentro lo schermo
 adb shell wm size 1280x720; adb shell wm density 320; apri --es stile giorno --es notte mai --es fase guida; sleep 45; foto 5-orizzontale
-adb shell uiautomator dump /sdcard/o.xml > /dev/null 2>&1; adb pull /sdcard/o.xml o.xml > /dev/null 2>&1; for t in "Altri tasti" "Comandi a voce" "Voce e musica" "Ferma"; do grep -q "\"$t\"" o.xml || { echo "::error::In orizzontale manca il tasto $t"; ERRORE=1; }; done
+for i in 1 2 3 4 5 6; do adb shell uiautomator dump /sdcard/o.xml > /dev/null 2>&1; adb pull /sdcard/o.xml o.xml > /dev/null 2>&1; [ -s o.xml ] && break; sleep 5; done; for t in "Altri tasti" "Comandi a voce" "Voce e musica" "Ferma"; do grep -q "\"$t\"" o.xml || { echo "::error::In orizzontale manca il tasto $t"; ERRORE=1; }; done
 adb shell wm size 720x1600; adb shell wm density 280; sleep 3
 fi
 if parte 2; then # amici, aggiornamento e uso senza rete
