@@ -22,7 +22,7 @@ def codifica(punti):
 u = {n: chiedi('entra', gettone=n + '-gettonelunghissimo0123') for n in ('giulia', 'marco', 'sara', 'teo', 'viola')}
 k = {n: v['chiave'] for n, v in u.items()}
 for n in k:
-    chiedi('preferenze', k[n], accordo=1)
+    chiedi('preferenze', k[n], accordo=1, **({} if n == 'teo' else {'scelte': 1}))  # Teo si è iscritto prima della 2.0: l'app gli chiede di riscegliere
 chiedi('invita', k['marco'], chi='giulia@example.com')
 chiedi('rispondi', k['giulia'], id=u['marco']['io']['id'], si=1)
 chiedi('invita', k['sara'], chi='giulia@example.com')
@@ -32,6 +32,6 @@ chiedi('elenco', k['marco'], presente=1)
 for n, m in (('giulia', 512300), ('marco', 804000)):
     chiedi('preferenze', k[n], gara=2)
     chiedi('km', k[n], disp=('0123456789abcde' + n[0]).replace('g', 'a').replace('m', 'b'), m_mese=m, m_tot=m * 7, citta=9, paesi=31)
-open('amico.txt', 'w').write(k['giulia'])
+open('amico.txt', 'w').write(k['giulia']); open('amico2.txt', 'w').write(k['teo'])
 e = chiedi('elenco', k['giulia'])
 print('amici:', [a['nome'] for a in e['amici']], 'richieste:', [a['nome'] for a in e['arrivate']])

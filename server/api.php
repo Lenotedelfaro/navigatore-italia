@@ -45,8 +45,10 @@ function archivio($conf) {
   $d->exec("CREATE TABLE IF NOT EXISTS nav_chiuse(id $auto, gruppo INT NOT NULL, utente INT NOT NULL, capo INT NOT NULL DEFAULT 0, lat DOUBLE NOT NULL, lon DOUBLE NOT NULL, dati VARCHAR(120) NOT NULL, nome VARCHAR(80) NOT NULL, creato INT NOT NULL)$coda");
   // inviti con un link: chi lo manda ha già detto di sì, quindi basta che l'altro accetti. Valgono sette giorni
   $d->exec("CREATE TABLE IF NOT EXISTS nav_inviti(codice CHAR(12) NOT NULL PRIMARY KEY, utente INT NOT NULL, scade INT NOT NULL)$coda");
+  // che cosa ha scelto ogni iscritto e quando: serve a dimostrare i consensi, si cancella con l'utenza
+  $d->exec("CREATE TABLE IF NOT EXISTS nav_consensi(id $auto, utente INT NOT NULL, cosa VARCHAR(12) NOT NULL, valore INT NOT NULL, quando INT NOT NULL)$coda");
   // colonne arrivate con la versione 26: "accordo" è quando la persona ha accettato elenco e viaggi condivisi
-  foreach (['accordo' => 'INT NOT NULL DEFAULT 0', 'trovabile' => 'INT NOT NULL DEFAULT 1', 'storico' => 'INT NOT NULL DEFAULT 0', 'foto' => "VARCHAR(400) NOT NULL DEFAULT ''", 'mostrafoto' => 'INT NOT NULL DEFAULT -1'] as $n => $t) try { $d->query("SELECT $n FROM nav_utenti LIMIT 1")->fetchAll(); } catch (PDOException $e) { try { $d->exec("ALTER TABLE nav_utenti ADD COLUMN $n $t"); } catch (PDOException $e2) { $d->query("SELECT $n FROM nav_utenti LIMIT 1"); } }
+  foreach (['accordo' => 'INT NOT NULL DEFAULT 0', 'trovabile' => 'INT NOT NULL DEFAULT 1', 'storico' => 'INT NOT NULL DEFAULT 0', 'foto' => "VARCHAR(400) NOT NULL DEFAULT ''", 'mostrafoto' => 'INT NOT NULL DEFAULT -1', 'scelte' => 'INT NOT NULL DEFAULT 0', 'avvisato' => 'INT NOT NULL DEFAULT 0'] as $n => $t) try { $d->query("SELECT $n FROM nav_utenti LIMIT 1")->fetchAll(); } catch (PDOException $e) { try { $d->exec("ALTER TABLE nav_utenti ADD COLUMN $n $t"); } catch (PDOException $e2) { $d->query("SELECT $n FROM nav_utenti LIMIT 1"); } }
   return $d;
 }
 function q($s, $p = []) { global $db; $x = $db->prepare($s); $x->execute($p); return $x; }
@@ -77,10 +79,12 @@ function io($r) {
   $h = hash('sha256', $r['chiave']); $u = uno('SELECT u.*, c.usata FROM nav_chiavi c JOIN nav_utenti u ON u.id=c.utente WHERE c.impronta=?', [$h]);
   if (!$u || $u['usata'] < time() - 180 * 86400) no('Accesso scaduto: entra di nuovo.', 401);
   if ($u['bloccato']) no('Questa utenza è sospesa.', 403);
-  if ($u['usata'] < time() - 3600) { q('UPDATE nav_chiavi SET usata=? WHERE impronta=?', [time(), $h]); q('UPDATE nav_utenti SET visto=? WHERE id=?', [time(), $u['id']]); }
+  if ($u['usata'] < time() - 3600) { q('UPDATE nav_chiavi SET usata=? WHERE impronta=?', [time(), $h]); q('UPDATE nav_utenti SET visto=?, avvisato=0 WHERE id=?', [time(), $u['id']]); }
   $u['impronta'] = $h; $u['id'] = (int)$u['id']; return $u;
 }
-function scheda($u) { return ['id' => (int)$u['id'], 'nome' => $u['nome'], 'email' => $u['email'], 'codice' => $u['codice'], 'presenza' => (bool)$u['presenza'], 'gara' => (bool)$u['gara'], 'garatutti' => (int)$u['gara'] === 2, 'accordo' => (bool)$u['accordo'], 'trovabile' => (bool)$u['trovabile'], 'storico' => (int)$u['storico'], 'mostrafoto' => (int)$u['mostrafoto'], 'foto' => $u['foto']]; }
+function scheda($u) { return ['id' => (int)$u['id'], 'nome' => $u['nome'], 'email' => $u['email'], 'codice' => $u['codice'], 'presenza' => (bool)$u['presenza'], 'gara' => (bool)$u['gara'], 'garatutti' => (int)$u['gara'] === 2, 'accordo' => (bool)$u['accordo'], 'trovabile' => (bool)$u['trovabile'], 'storico' => (int)$u['storico'], 'mostrafoto' => (int)$u['mostrafoto'], 'foto' => $u['foto'], 'scelte' => (bool)$u['scelte']]; }
+/** Annota una scelta sulla privacy, solo quando cambia. */
+function annota($id, $cosa, $valore) { $x = uno('SELECT valore FROM nav_consensi WHERE utente=? AND cosa=? ORDER BY id DESC', [$id, $cosa]); if (!$x || (int)$x['valore'] !== (int)$valore) q('INSERT INTO nav_consensi(utente,cosa,valore,quando) VALUES(?,?,?,?)', [$id, $cosa, (int)$valore, time()]); }
 /** La foto di chi ha scelto di mostrarla, altrimenti vuoto. */
 function ritratto($u) { return (int)$u['mostrafoto'] === 1 ? $u['foto'] : ''; }
 /** Email abbreviata: basta a riconoscere un amico, non a scrivergli. */
@@ -88,7 +92,7 @@ function velata($e) { $p = explode('@', $e, 2); $n = $p[0]; return substr($n, 0,
 /** Versione della pagina web presente sul sito: serve ad accorgersi di una copia vecchia. */
 function pagina() { $f = @file_get_contents(__DIR__ . (is_file(__DIR__ . '/partiora.html') ? '/partiora.html' : '/Navigatore-Italia.html'), false, null, 0, 3000); return $f && preg_match('/name="versione" content="(\d+)"/', $f, $m) ? (int)$m[1] : 0; }
 function legame($x, $y) { return uno('SELECT * FROM nav_amici WHERE (a=? AND b=?) OR (a=? AND b=?)', [$x, $y, $y, $x]); }
-function cancella($id) { q('DELETE FROM nav_inviti WHERE utente=?', [$id]); q('DELETE FROM nav_storico WHERE utente=?', [$id]); q('DELETE FROM nav_chiuse WHERE utente=?', [$id]); q('DELETE FROM nav_push WHERE utente=?', [$id]); q('DELETE FROM nav_avvisi WHERE utente=?', [$id]); q('DELETE FROM nav_km WHERE utente=?', [$id]); q('DELETE FROM nav_viaggi WHERE utente=?', [$id]); q('DELETE FROM nav_amici WHERE a=? OR b=?', [$id, $id]); q('DELETE FROM nav_chiavi WHERE utente=?', [$id]); q('DELETE FROM nav_utenti WHERE id=?', [$id]); }
+function cancella($id) { q('DELETE FROM nav_consensi WHERE utente=?', [$id]); q('UPDATE nav_segnali SET utente=0 WHERE utente=?', [$id]); q('DELETE FROM nav_freno WHERE chi LIKE ?', ['%:' . (int)$id]); q('DELETE FROM nav_inviti WHERE utente=?', [$id]); q('DELETE FROM nav_storico WHERE utente=?', [$id]); q('DELETE FROM nav_chiuse WHERE utente=?', [$id]); q('DELETE FROM nav_push WHERE utente=?', [$id]); q('DELETE FROM nav_avvisi WHERE utente=?', [$id]); q('DELETE FROM nav_km WHERE utente=?', [$id]); q('DELETE FROM nav_viaggi WHERE utente=?', [$id]); q('DELETE FROM nav_amici WHERE a=? OR b=?', [$id, $id]); q('DELETE FROM nav_chiavi WHERE utente=?', [$id]); q('DELETE FROM nav_utenti WHERE id=?', [$id]); }
 /** Un codice senza lettere che si confondono. */
 function parola($n) { $s = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; $c = ''; for ($i = 0; $i < $n; $i++) $c .= $s[random_int(0, strlen($s) - 1)]; return $c; }
 function invito($c) { $c = is_string($c) ? strtoupper(preg_replace('/[^A-Za-z0-9]/', '', $c)) : ''; return strlen($c) === 12 ? uno('SELECT u.*, i.codice codice_invito FROM nav_inviti i JOIN nav_utenti u ON u.id=i.utente WHERE i.codice=? AND i.scade>? AND u.bloccato=0', [$c, time()]) : null; }
@@ -191,10 +195,23 @@ function scorcia($s, $via) {
   $o = ''; $la = $lo = 0; $w = function ($x) use (&$o) { $x = $x < 0 ? ~($x << 1) : $x << 1; while ($x >= 32) { $o .= chr((32 | ($x & 31)) + 63); $x >>= 5; } $o .= chr($x + 63); }; foreach ($p as $q) { $w($q[0] - $la); $w($q[1] - $lo); $la = $q[0]; $lo = $q[1]; } return $o;
 }
 /** Una volta al giorno toglie ciò che è vecchio, così l'archivio non cresce senza fine. */
-function pulizia($ora) {
+/** Un account fermo da 24 mesi si cancella; un mese prima arriva un avviso. */
+const FERMO = 730;
+function fermi($conf, $ora) {
+  foreach (q('SELECT id FROM nav_utenti WHERE visto<? AND avvisato>0 AND avvisato<? LIMIT 50', [$ora - FERMO * 86400, $ora - 30 * 86400])->fetchAll() as $u) cancella((int)$u['id']);
+  foreach (q('SELECT id,nome,email FROM nav_utenti WHERE visto<? AND avvisato=0 LIMIT 20', [$ora - (FERMO - 30) * 86400])->fetchAll() as $u) {
+    q('UPDATE nav_utenti SET avvisato=? WHERE id=?', [$ora, $u['id']]);
+    avvisa($conf, (int)$u['id'], AMICIZIE | VIAGGI, 'Il tuo account sta per scadere', 'Non lo usi da quasi due anni: apri PartiOra entro 30 giorni per tenerlo.');
+    if (function_exists('mail') && empty($conf['senza_posta'])) @mail($u['email'], '=?UTF-8?B?' . base64_encode('PartiOra: il tuo account sta per scadere') . '?=',
+      "Ciao {$u['nome']},\n\nnon usi il tuo account PartiOra da quasi due anni. Per proteggere i tuoi dati, tra 30 giorni lo cancelliamo insieme ad amicizie, viaggi e storico.\n\nSe vuoi tenerlo, apri PartiOra ed entra con Google: https://www.lenotedelfaro.it/app/nav/partiora.html\n\nSe non ti serve più, non devi fare nulla.\n",
+      "From: PartiOra <" . (isset($conf['mittente']) ? $conf['mittente'] : 'noreply@lenotedelfaro.it') . ">\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit");
+  }
+}
+function pulizia($conf, $ora) {
   if ((int)memo('pulizia') > $ora - 86400) return; memo('pulizia', $ora);
   q('DELETE FROM nav_tratti WHERE agg<?', [$ora - 120 * 86400]); q('DELETE FROM nav_posti WHERE agg<?', [$ora - 365 * 86400]); q('DELETE FROM nav_passati WHERE quando<?', [$ora - 60 * 86400]);
-  q('DELETE FROM nav_storico WHERE inizio<?', [$ora - 400 * 86400]);
+  q('DELETE FROM nav_storico WHERE inizio<?', [$ora - 400 * 86400]); q('DELETE FROM nav_chiavi WHERE usata<?', [$ora - 180 * 86400]); q('DELETE FROM nav_avvisi WHERE quando<?', [$ora - 86400]); q('DELETE FROM nav_segnali WHERE agg<?', [$ora - 10800]); q('DELETE FROM nav_inviti WHERE scade<?', [$ora]); q('DELETE FROM nav_freno WHERE quando<?', [$ora - 86400]);
+  fermi($conf, $ora);
   $n = uno('SELECT COUNT(*) n FROM nav_tratti'); // limite di sicurezza: meno di 100 MB per tutta Italia
   if ($n['n'] > 900000) { $t = uno('SELECT agg FROM nav_tratti ORDER BY agg LIMIT 1 OFFSET 200000'); q('DELETE FROM nav_tratti WHERE agg<=?', [$t['agg']]); }
 }
@@ -241,11 +258,14 @@ try {
     if (!$u) { // codice amico senza lettere che si confondono
       do { $c = parola(8); } while (uno('SELECT id FROM nav_utenti WHERE codice=?', [$c]));
       q('INSERT INTO nav_utenti(google,email,nome,codice,creato,visto) VALUES(?,?,?,?,?,?)', [$g['sub'], $g['email'], $g['nome'], $c, $ora, $ora]); $u = uno('SELECT * FROM nav_utenti WHERE google=?', [$g['sub']]);
-    } else q('UPDATE nav_utenti SET email=?, visto=? WHERE id=?', [$g['email'], $ora, $u['id']]);
+    } else q('UPDATE nav_utenti SET email=?, visto=?, avvisato=0 WHERE id=?', [$g['email'], $ora, $u['id']]);
     q('UPDATE nav_utenti SET foto=? WHERE id=?', [$g['foto'], $u['id']]); $u['foto'] = $g['foto'];
     if ($u['bloccato']) no('Questa utenza è sospesa.', 403);
     if (!empty($r['accordo']) && !$u['accordo']) { q('UPDATE nav_utenti SET accordo=? WHERE id=?', [$ora, $u['id']]); $u['accordo'] = $ora; if (!empty($r['foto']) && (int)$u['mostrafoto'] < 0) { q('UPDATE nav_utenti SET mostrafoto=1 WHERE id=?', [$u['id']]); $u['mostrafoto'] = 1; } }
     if (!empty($r['gara']) && (int)$r['gara'] === 2 && !(int)$u['gara']) { q('UPDATE nav_utenti SET gara=2 WHERE id=?', [$u['id']]); $u['gara'] = 2; }
+    // dalla 2.0 foto e classifica si scelgono una per una; chi non le ha ancora scelte riceve la domanda dall'app
+    if (!empty($r['scelte']) && !$u['scelte']) { $u['mostrafoto'] = empty($r['foto']) ? 0 : 1; $u['gara'] = empty($r['gara']) ? 0 : 2; $u['scelte'] = $ora; q('UPDATE nav_utenti SET mostrafoto=?, gara=?, scelte=? WHERE id=?', [$u['mostrafoto'], $u['gara'], $ora, $u['id']]); }
+    if ($u['accordo']) { annota($u['id'], 'elenco', 1); annota($u['id'], 'foto', (int)$u['mostrafoto'] === 1 ? 1 : 0); annota($u['id'], 'classifica', $u['gara']); }
     $k = caso(32); q('DELETE FROM nav_chiavi WHERE usata<?', [$ora - 180 * 86400]); q('INSERT INTO nav_chiavi(impronta,utente,usata) VALUES(?,?,?)', [hash('sha256', $k), $u['id'], $ora]);
     esci(['chiave' => $k, 'io' => scheda($u)]);
   }
@@ -254,7 +274,7 @@ try {
   switch ($az) {
     case 'elenco':
       if ($me['presenza'] && !empty($r['presente'])) q('UPDATE nav_utenti SET attivo=? WHERE id=?', [$ora, $id]);
-      q('DELETE FROM nav_viaggi WHERE agg<?', [$ora - 3600]); $amici = []; $arrivate = []; $inviate = []; $bloccati = [];
+      pulizia($conf, $ora); q('DELETE FROM nav_viaggi WHERE agg<?', [$ora - 3600]); $amici = []; $arrivate = []; $inviate = []; $bloccati = [];
       foreach (q('SELECT * FROM nav_amici WHERE a=? OR b=?', [$id, $id])->fetchAll() as $l) {
         $mia = (int)$l['a'] === $id; $u = uno('SELECT * FROM nav_utenti WHERE id=?', [$mia ? $l['b'] : $l['a']]); if (!$u) continue; $v = ['id' => (int)$u['id'], 'nome' => $u['nome'], 'foto' => ritratto($u)];
         if ($l['stato'] === 'blocco') { if ($mia) $bloccati[] = $v; continue; }
@@ -267,6 +287,8 @@ try {
       // chi ho invitato e non ha ancora accettato compare solo come "in attesa", senza il nome vero
       esci(['io' => scheda($me), 'amici' => $amici, 'arrivate' => $arrivate, 'inviate' => count($inviate), 'bloccati' => $bloccati, 'admin' => in_array($me['email'], array_map('strtolower', $conf['admin']), true)]);
     case 'preferenze':
+      foreach (['presenza' => 'presenza', 'accordo' => 'elenco', 'trovabile' => 'elenco', 'foto' => 'foto', 'gara' => 'classifica', 'storico' => 'storico'] as $k => $cosa) if (isset($r[$k])) annota($id, $cosa, $k === 'gara' || $k === 'storico' ? max(0, min(2, (int)$r[$k])) : (empty($r[$k]) ? 0 : 1));
+      if (!empty($r['scelte'])) q('UPDATE nav_utenti SET scelte=? WHERE id=?', [$ora, $id]);
       if (isset($r['presenza'])) q('UPDATE nav_utenti SET presenza=?, attivo=0 WHERE id=?', [empty($r['presenza']) ? 0 : 1, $id]);
       if (!empty($r['accordo'])) q('UPDATE nav_utenti SET accordo=? WHERE id=? AND accordo=0', [$ora, $id]);
       if (isset($r['foto'])) { q('UPDATE nav_utenti SET mostrafoto=? WHERE id=?', [empty($r['foto']) ? 0 : 1, $id]); if (!empty($r['foto']) && $me['foto'] === '') esci(['ok' => true, 'serve' => true]); }
@@ -413,7 +435,7 @@ try {
           q('UPDATE nav_tratti SET n=?, metri=?, secondi=?, persone=?, agg=? WHERE cella=? AND fascia=?', [intdiv((int)$p['n'], $k) + 1, intdiv((int)$p['metri'], $k) + $me, intdiv((int)$p['secondi'], $k) + $se, min(99, (int)$p['persone'] + ($nuova ? 1 : 0)), $ora, $c, $f]); }
         $n++;
       }
-      pulizia($ora); $db->commit(); esci(['ok' => true, 'tratti' => $n]);
+      $db->commit(); esci(['ok' => true, 'tratti' => $n]);
     case 'visita': // locali e distributori in cui si è arrivati: conta solo il luogo, mai chi
       freno("visita:$id", 40, 86400); $sale = memo('sale'); if (!$sale) $sale = memo('sale', caso(16)); $db->beginTransaction();
       foreach (array_slice(isset($r['luoghi']) && is_array($r['luoghi']) ? $r['luoghi'] : [], 0, 60) as $x) {
@@ -426,6 +448,20 @@ try {
     case 'posizione': $x = q('UPDATE nav_viaggi SET posto=?, agg=? WHERE utente=?', [posto($r), $ora, $id]); esci(['ok' => (bool)uno('SELECT utente FROM nav_viaggi WHERE utente=?', [$id])]);
     case 'fine': q('DELETE FROM nav_viaggi WHERE utente=?', [$id]); esci(['ok' => true]);
     case 'esci': q('DELETE FROM nav_viaggi WHERE utente=?', [$id]); q('DELETE FROM nav_chiavi WHERE impronta=?', [$me['impronta']]); esci(['ok' => true]);
+    case 'miei_dati': // tutto quello che il sito conserva su chi lo chiede, in un file leggibile
+      freno("miei:$id", 10, 86400); $q = function ($t) { return $t ? date('c', (int)$t) : null; }; $righe = function ($s, $p, $f) { return array_map($f, q($s, $p)->fetchAll()); };
+      esci(['creato' => $q($ora), 'titolare' => 'https://www.lenotedelfaro.it/app/nav/privacy.html',
+        'utenza' => ['nome' => $me['nome'], 'email' => $me['email'], 'foto' => $me['foto'], 'iscritto' => $q($me['creato']), 'ultimo_accesso' => $q($me['visto'])],
+        'scelte' => ['elenco' => $me['accordo'] && $me['trovabile'] ? 'visibile' : 'non visibile', 'foto' => (int)$me['mostrafoto'] === 1 ? 'visibile' : 'non visibile', 'classifica' => ['nessuno', 'solo amici', 'tutti gli iscritti'][max(0, min(2, (int)$me['gara']))], 'storico' => ['solo sul dispositivo', 'nel profilo', 'anche agli amici'][max(0, min(2, (int)$me['storico']))], 'presenza' => $me['presenza'] ? 'visibile agli amici' : 'non visibile'],
+        'cronologia_scelte' => $righe('SELECT cosa,valore,quando FROM nav_consensi WHERE utente=? ORDER BY id', [$id], function ($x) use ($q) { return ['cosa' => $x['cosa'], 'valore' => (int)$x['valore'], 'quando' => $q($x['quando'])]; }),
+        'amicizie' => $righe('SELECT u.nome,m.stato,m.creato,m.a FROM nav_amici m JOIN nav_utenti u ON u.id=CASE WHEN m.a=? THEN m.b ELSE m.a END WHERE (m.a=? OR m.b=?) AND NOT (m.stato=\'blocco\' AND m.a<>?)', [$id, $id, $id, $id], function ($x) use ($q, $id) { $mia = (int)$x['a'] === $id; return ['nome' => $x['stato'] === 'attesa' && $mia ? 'in attesa di risposta' : $x['nome'], 'stato' => $x['stato'], 'da' => $q($x['creato'])]; }),
+        'viaggio_in_corso' => $righe('SELECT meta,dati,posto,inizio FROM nav_viaggi WHERE utente=?', [$id], function ($x) use ($q) { return ['meta' => $x['meta'], 'inizio' => $q($x['inizio']), 'posizione' => json_decode($x['posto'], true), 'percorso' => json_decode($x['dati'], true)]; }),
+        'viaggi' => $righe('SELECT inizio,fine,modo,metri,secondi,massima,da,a,comda,coma,linea FROM nav_storico WHERE utente=? ORDER BY inizio', [$id], function ($x) use ($q) { return ['inizio' => $q($x['inizio']), 'fine' => $q($x['fine']), 'mezzo' => $x['modo'], 'metri' => (int)$x['metri'], 'secondi' => (int)$x['secondi'], 'velocita_massima' => (int)$x['massima'], 'partenza' => trim($x['da'] . ', ' . $x['comda'], ', '), 'arrivo' => trim($x['a'] . ', ' . $x['coma'], ', '), 'percorso' => $x['linea']]; }),
+        'chilometri' => $righe('SELECT mese,m_mese,m_tot,citta,paesi FROM nav_km WHERE utente=?', [$id], function ($x) { return ['mese' => $x['mese'], 'metri_nel_mese' => (int)$x['m_mese'], 'metri_totali' => (int)$x['m_tot'], 'citta' => (int)$x['citta'], 'paesi' => (int)$x['paesi']]; }),
+        'strade_chiuse_segnalate' => $righe('SELECT nome,lat,lon,creato FROM nav_chiuse WHERE utente=?', [$id], function ($x) use ($q) { return ['nome' => $x['nome'], 'lat' => (float)$x['lat'], 'lon' => (float)$x['lon'], 'quando' => $q($x['creato'])]; }),
+        'autovelox_segnalati' => $righe('SELECT lat,lon,creato FROM nav_segnali WHERE utente=?', [$id], function ($x) use ($q) { return ['lat' => (float)$x['lat'], 'lon' => (float)$x['lon'], 'quando' => $q($x['creato'])]; }),
+        'dispositivi_con_notifiche' => $righe('SELECT indirizzo,creato FROM nav_push WHERE utente=?', [$id], function ($x) use ($q) { return ['servizio' => parse_url($x['indirizzo'], PHP_URL_HOST), 'dal' => $q($x['creato'])]; }),
+        'accessi_attivi' => $righe('SELECT usata FROM nav_chiavi WHERE utente=?', [$id], function ($x) use ($q) { return ['ultimo_uso' => $q($x['usata'])]; })]);
     case 'cancella': cancella($id); esci(['ok' => true]);
     // --- gestione, solo per chi è indicato in config.php ---
     case 'gestione': case 'sospendi': case 'rimuovi':

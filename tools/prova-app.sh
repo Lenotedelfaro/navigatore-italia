@@ -42,6 +42,7 @@ adb reverse tcp:8099 tcp:8099; K=$(cat amico.txt); L="--es sito http://localhost
 apri --es stile giorno --es fase casa --ez impara true $L; sleep 25; foto 6-impara
 apri --es stile giorno --es fase casa $L; sleep 45; foto 6-amici-mappa
 apri --es stile giorno --es fase pagina --es pagina amici $L; sleep 15; foto 6-amici
+apri --es stile giorno --es fase casa --es sito http://localhost:8099/ --es amici $(cat amico2.txt); sleep 25; foto 6-scelte
 adb shell input swipe 360 1300 360 500 300; sleep 3; foto 6-iscritti; adb shell input swipe 360 1300 360 300 300; sleep 3; foto 6-classifica
 # popup automatico dell'aggiornamento
 apri --es fase doppio $L; sleep 50; foto 7-doppio

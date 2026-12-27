@@ -145,9 +145,20 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     val storico = Storico(app, memoria, diario, amici, ricerca)
     /** Un viaggio passato da guardare sulla mappa. */
     var visto by mutableStateOf<Fatto?>(null)
+    // foto e classifica sono facoltative: partono spente e si scelgono una per una
+    var voglioFoto by mutableStateOf(false); var voglioGara by mutableStateOf(false)
+    fun scelteFatte(accordo: Boolean = true): List<Pair<String, Any>> = (if (accordo) listOf<Pair<String, Any>>("accordo" to 1) else emptyList()) + listOf("foto" to if (voglioFoto) 1 else 0, "gara" to if (voglioGara) 2 else 0, "scelte" to 1)
+    /** Lenta. Un testo con quello che c'è su questo telefono e, per chi è iscritto, sul sito. */
+    fun mieiDati(): String { val d = org.json.JSONObject(); val q = org.json.JSONObject(); val f = getApplication<Application>().filesDir
+        q.put("luoghi", org.json.JSONArray(memoria.luoghi.filter { !it.x }.map { org.json.JSONObject().put("nome", it.n).put("indirizzo", it.d).put("tipo", it.t).put("lat", it.a).put("lon", it.o) }))
+        for (n in listOf("storico", "diario")) try { q.put(n, org.json.JSONObject(File(f, "$n.json").readText())) } catch (e: Exception) { /* non c'è ancora */ }
+        d.put("telefono", q); if (amici.iscritto) d.put("sito", amici.chiedi("miei_dati")); return d.toString(1) }
+    fun salvaDati(u: android.net.Uri) { if (occupato) return; viewModelScope.launch { occupato = true
+        avviso = try { withContext(Dispatchers.IO) { val t = mieiDati(); getApplication<Application>().contentResolver.openOutputStream(u)!!.use { it.write(t.toByteArray()) } }; "File salvato: contiene anche i tuoi luoghi, conservalo con cura" } catch (e: Exception) { e.message ?: "Non riesco a salvare il file" }
+        occupato = false } }
     /** Dopo il permesso di Google: utenza sul sito, amici e preferiti. */
-    fun entrato(accordo: Boolean = false) { viewModelScope.launch { occupato = true
-        val e = withContext(Dispatchers.IO) { try { leggiProfilo(); amici.entra(conto.gettone, accordo); amici.aggiorna(); inviaKm(); "" } catch (e: Exception) { e.message ?: "Accesso non riuscito" } }
+    fun entrato(accordo: Boolean = false) { viewModelScope.launch { occupato = true; val si = if (accordo) scelteFatte() else emptyList()
+        val e = withContext(Dispatchers.IO) { try { leggiProfilo(); amici.entra(conto.gettone, si); amici.aggiorna(); inviaKm(); "" } catch (e: Exception) { e.message ?: "Accesso non riuscito" } }
         occupato = false; giro++; avviso = e.ifEmpty { "Accesso eseguito" }; sincronizza(true) } }
     fun fotoProfilo() = File(getApplication<Application>().filesDir, "profilo.jpg")
     private suspend fun leggiProfilo() { val j = try { conto.profilo() } catch (e: Exception) { return }

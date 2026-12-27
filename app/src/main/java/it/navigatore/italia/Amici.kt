@@ -42,6 +42,8 @@ class Amici(c: Context, private val sito: () -> String) {
     /** Vero se la persona ha accettato elenco degli iscritti e viaggi condivisi. */
     var accordo by mutableStateOf(p.getBoolean("accordo", false)); private set
     var trovabile by mutableStateOf(true); private set
+    /** Falso per chi si è iscritto prima della 2.0 e non ha ancora scelto separatamente foto e classifica. */
+    var scelte by mutableStateOf(true); private set
     /** Dove stanno i viaggi conclusi: 0 solo qui, 1 anche nel profilo, 2 li vedono anche gli amici. */
     var storico by mutableIntStateOf(p.getInt("storico", 0)); private set
     fun scegliStorico(x: Int) { chiedi("preferenze", "storico" to x); storico = x; p.edit().putInt("storico", x).apply() }
@@ -78,12 +80,13 @@ class Amici(c: Context, private val sito: () -> String) {
             return j
         } finally { h.disconnect() }
     }
-    fun entra(gettone: String, accordo: Boolean = false) { val r = chiedi("entra", "gettone" to gettone, "accordo" to if (accordo) 1 else 0, "foto" to if (accordo) 1 else 0, "gara" to if (accordo) 2 else 0); tieni(r.getString("chiave"), r.getJSONObject("io").getString("codice")) }
+    /** [scelte]: che cosa ha accettato la persona; vuoto se vuole solo entrare. */
+    fun entra(gettone: String, scelte: List<Pair<String, Any>> = emptyList()) { val r = chiedi("entra", "gettone" to gettone, *scelte.toTypedArray()); tieni(r.getString("chiave"), r.getJSONObject("io").getString("codice")) }
     fun aggiorna() {
         if (!iscritto) return
         val j = chiedi("elenco", "presente" to 1); fun <T> JSONArray.lista(f: (JSONObject) -> T) = (0 until length()).map { f(getJSONObject(it)) }
         val f = { o: JSONObject -> val v = o.optJSONObject("viaggio"); val q = v?.optJSONObject("posto"); Amico(o.getInt("id"), o.getString("nome"), o.optString("email"), o.optBoolean("mostro"), if (v != null && q != null) Viaggio(v.getString("meta"), v.getString("percorso"), q.getDouble("lat"), q.getDouble("lon"), q.optDouble("secondi", 0.0), q.optDouble("metri", 0.0)) else null, o.optBoolean("online"), o.optBoolean("storico"), o.optString("foto")) }
-        val io = j.getJSONObject("io"); gara = io.optBoolean("gara"); garaTutti = io.optBoolean("garatutti"); presenza = io.optBoolean("presenza", true); accordo = io.optBoolean("accordo"); trovabile = io.optBoolean("trovabile", true); storico = io.optInt("storico"); mostrafoto = io.optInt("mostrafoto", 0); letto = true; p.edit().putBoolean("gara", gara).putBoolean("garatutti", garaTutti).putBoolean("accordo", accordo).putInt("storico", storico).apply()
+        val io = j.getJSONObject("io"); gara = io.optBoolean("gara"); garaTutti = io.optBoolean("garatutti"); presenza = io.optBoolean("presenza", true); accordo = io.optBoolean("accordo"); trovabile = io.optBoolean("trovabile", true); scelte = io.optBoolean("scelte", true); storico = io.optInt("storico"); mostrafoto = io.optInt("mostrafoto", 0); letto = true; p.edit().putBoolean("gara", gara).putBoolean("garatutti", garaTutti).putBoolean("accordo", accordo).putInt("storico", storico).apply()
         tieni(chiave, io.getString("codice")); amici = j.getJSONArray("amici").lista(f); arrivate = j.getJSONArray("arrivate").lista(f); bloccati = j.getJSONArray("bloccati").lista(f); inviate = j.optInt("inviate")
     }
     fun svuota() { tieni("", ""); classifica = emptyList(); tutti = null; gara = false; garaTutti = false; accordo = false; letto = false; storico = 0; p.edit().remove("storico").remove("accordo").remove("gara").remove("garatutti").apply(); amici = emptyList(); arrivate = emptyList(); bloccati = emptyList(); inviate = 0; ultimo = 0 }

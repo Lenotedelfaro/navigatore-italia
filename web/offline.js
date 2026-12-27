@@ -1,6 +1,6 @@
 // Le regioni salvate sul dispositivo: mappa, strade e luoghi funzionano senza internet.
 import { daMotore } from './nucleo.js';
-const CASA = new URL(window.SITO ?? 'api.php', location.href).href, leggi = () => { try { return JSON.parse(localStorage['nav.regioni'] ?? '{}'); } catch { return {}; } };
+const CASA = new URL(window.SITO ?? 'api.php', /^(https?|file):/.test(location.href) ? location.href : 'https://www.lenotedelfaro.it/app/nav/').href, leggi = () => { try { return JSON.parse(localStorage['nav.regioni'] ?? '{}'); } catch { return {}; } };
 let salvate = leggi(); const scrivi = () => { try { localStorage['nav.regioni'] = JSON.stringify(salvate); } catch { /* memoria piena */ } };
 export const possibile = () => !!navigator.storage?.getDirectory && typeof DecompressionStream !== 'undefined' && (location.protocol !== 'file:' || !!window.SITO);
 export const pronte = () => Object.values(salvate).filter((r) => r.fatto), stato = (id) => salvate[id];
