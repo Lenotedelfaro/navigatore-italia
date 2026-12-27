@@ -1,4 +1,4 @@
-import { calcola, Guida, frase, nomeVia, metri, tempo, cerca, puntoA, dist, sole, unisci, chiaveVoce, vicini, UTILI, voceMetri, proj, dir, ang } from './nucleo.js';
+import { calcola, Guida, frase, nomeVia, metri, tempo, cerca, cercaTomTom, unisciLuoghi, somiglia, puntoA, dist, sole, unisci, chiaveVoce, vicini, UTILI, voceMetri, proj, dir, ang } from './nucleo.js';
 import * as conto from './conto.js';
 import * as gente from './amici.js';
 import * as diario from './diario.js';
@@ -318,13 +318,16 @@ function dettagli(l) { // quello che si sa della destinazione
 }
 const accendi = (k) => { for (const i of k === 'farmacie' ? ['utile-farmacie', 'utile-farmacie-aperte', 'alone', 'alone-largo'] : ['utile-' + k]) if (mappa.getLayer(i)) mappa.setLayoutProperty(i, 'visibility', S.mostra[k] ? 'visible' : 'none'); visti = ''; intorno(); };
 $('#vicini').append(...Object.entries(UTILI).map(([k, [t]]) => el('button', { type: 'button', textContent: t, onclick: () => cercaVicini(k) })));
-/** Prima i luoghi salvati sul dispositivo, che rispondono subito, poi quelli in rete. */
+/** Preferiti e destinazioni recenti che cominciano come il testo: compaiono dalla prima lettera. */
+const miei = (t) => vivi(['casa', 'lavoro', 'preferito', 'recente']).map(daVoce).filter((r) => somiglia(t, [r.nome, r.voce?.n].filter(Boolean).join(' '))).slice(0, 4).map((r) => ({ ...r, voce: null }));
+/** Suggerimenti mentre si scrive: i luoghi salvati sul dispositivo rispondono subito, poi arrivano quelli in rete. */
 async function trova(t, segnale, fai) {
-  const p = S.qui ?? mappa.getCenter().toArray(); let casa = []; if (regioni.attiva()) { casa = await regioni.cerca(t, p).catch(() => []); if (segnale.aborted) return; if (casa.length) fai(casa); }
-  if (navigator.onLine === false) { if (!casa.length) throw new Error('niente'); return; }
-  try { const l = await cerca(t, p, segnale); fai([...l, ...casa.filter((c) => !l.some((x) => dist(x.p, c.p) < 300 && x.nome.toLowerCase() === c.nome.toLowerCase())).slice(0, 4)]); } catch (e) { if (e.name === 'AbortError' || !casa.length) throw e; }
+  const p = S.qui ?? mappa.getCenter().toArray(), m = miei(t), k = S.chiaveSito || S.chiave; let casa = []; if (regioni.attiva()) { casa = await regioni.cerca(t, p).catch(() => []); if (segnale.aborted) return; if (casa.length) fai(unisciLuoghi(m, casa)); }
+  if (t.length < 3) return; if (navigator.onLine === false) { if (!casa.length && !m.length) throw new Error('niente'); return; }
+  const osm = cerca(t, p, segnale, !k).catch((e) => e), tt = k ? await cercaTomTom(t, p, segnale, k).catch((e) => { if (e.name === 'AbortError') throw e; return []; }) : []; if (tt.length) fai(unisciLuoghi(m, tt, casa));
+  const l = await osm; if (l instanceof Error) { if (l.name === 'AbortError' || !tt.length && !casa.length && !m.length) throw l; return; } fai(unisciLuoghi(m, tt, casa.slice(0, 4), l));
 }
-$('#q').oninput = (e) => { clearTimeout(rit); const t = e.target.value.trim(); if (t.length < 3) { if (t) mostra([]); else iniziale(); return; } rit = setTimeout(async () => { att?.abort(); att = new AbortController(); try { await trova(t, att.signal, mostra); } catch (x) { if (x.name !== 'AbortError') avviso(regioni.attiva() ? 'Niente con questo nome nelle regioni salvate.' : 'Per cercare serve internet, oppure una regione salvata.'); } }, 350); };
+$('#q').oninput = (e) => { clearTimeout(rit); att?.abort(); const t = e.target.value.trim(); if (!t) { iniziale(); return; } mostra(miei(t)); if (t.length < 2) return; rit = setTimeout(async () => { att = new AbortController(); try { await trova(t, att.signal, mostra); } catch (x) { if (x.name !== 'AbortError') avviso(regioni.attiva() ? 'Niente con questo nome nelle regioni salvate.' : 'Per cercare serve internet, oppure una regione salvata.'); } }, 250); };
 $('#q').onfocus = (e) => { if (!e.target.value) iniziale(); }; $('#q').onkeydown = (e) => { if (e.key === 'Enter') box.querySelector('.luogo')?.click(); };
 document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.cerca')) box.hidden = true; });
 
@@ -463,7 +466,7 @@ function paginaVoci() {
 function paginaSimula() {
   let da = null, a = null; const campo = (t, vuoto, scegli) => { const i = el('input', { type: 'text', placeholder: vuoto, ariaLabel: t, autocomplete: 'off' }), o = el('div', { className: 'elenco', style: 'margin:0' }); let n = 0, ab = null;
     const mostra2 = (l) => o.replaceChildren(...l.map((x) => { const b = rigaLuogo({ ...x, voce: null }); b.onclick = () => { scegli(x); i.value = x.nome; o.replaceChildren(); }; return b; }));
-    i.oninput = () => { scegli(null); clearTimeout(n); const q = i.value.trim(); if (q.length < 3) { mostra2([]); return; } n = setTimeout(async () => { ab?.abort(); ab = new AbortController(); try { await trova(q, ab.signal, (l) => mostra2(l.slice(0, 6))); } catch (e) { if (e.name !== 'AbortError') avviso('Per cercare serve internet.'); } }, 350); };
+    i.oninput = () => { scegli(null); clearTimeout(n); ab?.abort(); const q = i.value.trim(); mostra2(q ? miei(q) : []); if (q.length < 2) return; n = setTimeout(async () => { ab = new AbortController(); try { await trova(q, ab.signal, (l) => mostra2(l.slice(0, 6))); } catch (e) { if (e.name !== 'AbortError') avviso('Per cercare serve internet.'); } }, 250); };
     i.onfocus = () => { if (!i.value) mostra2(vivi(['casa', 'lavoro', 'preferito', 'recente']).slice(0, 5).map(daVoce)); }; return [el('h3', { textContent: t, onclick: () => i.focus() }), i, o]; };
   finestra('Simula un percorso', el('p', { className: 'nota', textContent: 'Calcola tempi, chilometri e pedaggi di un viaggio e guardalo in 3D prima di partire. Non entra nelle statistiche.' }), ...campo('Partenza', S.qui ? 'La mia posizione' : 'Cerca un posto', (x) => { da = x; }), ...campo('Arrivo', 'Cerca un posto', (x) => { a = x; }), el('button', { type: 'button', className: 'grande', textContent: 'Calcola il percorso', onclick: () => { if (!a) { avviso('Scegli l’arrivo dall’elenco'); return; } if (!da && !S.qui) { avviso('Scegli anche la partenza'); return; } S.partenza = da ?? { nome: 'qui', p: S.qui }; D.close(); vaiA(a); } }));
 }

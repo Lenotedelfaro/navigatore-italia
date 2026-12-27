@@ -232,14 +232,8 @@ private val Verde = c(0x00703C); private val Blu = c(0x0B4EA2); private val Brun
 @Composable private fun BoxScope.Casa(m: Motore, apri: (String) -> Unit) {
     val k = LocalTinte.current; var t by remember { mutableStateOf("") }; var esiti by remember { mutableStateOf<List<Luogo>>(emptyList()) }; var attivo by remember { mutableStateOf(false) }; var cerca by remember { mutableStateOf(false) }; val f = LocalFocusManager.current
     LaunchedEffect(m.cercaTesto) { if (m.cercaTesto.isNotEmpty()) { t = m.cercaTesto; m.cercaTesto = ""; attivo = true } }
-    LaunchedEffect(t) {
-        if (t.trim().length < 2) { esiti = emptyList(); return@LaunchedEffect }
-        delay(220); val p = m.posizione; val la = p?.lat ?: 42.5; val lo = p?.lon ?: 12.5
-        val casa = withContext(Dispatchers.IO) { m.ricerca.offline(t, la, lo) }; esiti = casa
-        m.controllaRete(); if (!m.online || t.trim().length < 3) return@LaunchedEffect
-        delay(350); cerca = true
-        try { val r = withContext(Dispatchers.IO) { m.ricerca.online(t.trim(), la, lo) }; esiti = (casa.take(4) + r).distinctBy { it.nome.lowercase() + "%.3f".format(it.lat) } } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) { /* restano quelli sul telefono */ } finally { cerca = false }
-    }
+    LaunchedEffect(t) { if (t.isBlank()) { esiti = emptyList(); return@LaunchedEffect }
+        val p = m.posizione; m.ricerca.suggerisci(t, p?.lat ?: 42.5, p?.lon ?: 12.5, m.memoria.preferiti + m.memoria.recenti, m.memoria.tomtom, { m.controllaRete(); m.online }, { cerca = it }) { esiti = it } }
     fun vai(l: Luogo) { f.clearFocus(); attivo = false; t = ""; m.vaiA(l) }
     BackHandler(attivo) { f.clearFocus(); attivo = false; t = "" }
     Column(Modifier.align(Alignment.TopStart).safeDrawingPadding().padding(12.dp).widthIn(max = 420.dp).fillMaxWidth().shadow(8.dp, RoundedCornerShape(14.dp)).background(k.su, RoundedCornerShape(14.dp))) {
@@ -458,7 +452,7 @@ private val ORDINE = listOf("benzinai", "farmacie", "bar", "pizzerie", "ristoran
     val senza = o.chiaveSito.isEmpty(); var mia by remember { mutableStateOf(o.chiave.isNotEmpty()) }
     if (!senza) { /* la chiave arriva dal sito: non serve altro */ } else if (!mia) Gettone("Ho una mia chiave TomTom", false) { mia = true } else { var ch by remember { mutableStateOf(o.chiave) }
         Box(Modifier.fillMaxWidth().height(50.dp).border(2.dp, k.tenue, RoundedCornerShape(12.dp)).padding(horizontal = 12.dp), Alignment.CenterStart) { if (ch.isEmpty()) T("Incolla qui la chiave", col = k.tenue); BasicTextField(ch, { ch = it; o.chiave = it }, Modifier.fillMaxWidth().semantics { contentDescription = "Chiave del traffico" }, singleLine = true, textStyle = TextStyle(k.testo, 16.sp, fontFamily = Overpass), cursorBrush = SolidColor(k.primo)) } }
-    T("Dati: © collaboratori OpenStreetMap, OpenMapTiles, OpenFreeMap. Percorsi: BRouter e Valhalla (FOSSGIS). Traffico: TomTom. Satellite: Sentinel-2 cloudless © EOX oppure TomTom. Meteo: Open-Meteo. Prezzi dei carburanti: Ministero delle Imprese e del Made in Italy, licenza IODL 2.0. Autovelox fissi, farmacie e aree di servizio: OpenStreetMap. Versione ${BuildConfig.VERSION_NAME}.", Modifier.padding(top = 8.dp), 12.sp, col = k.tenue)
+    T("Dati: © collaboratori OpenStreetMap, OpenMapTiles, OpenFreeMap. Percorsi: BRouter e Valhalla (FOSSGIS). Traffico e ricerca: TomTom. Satellite: Sentinel-2 cloudless © EOX oppure TomTom. Meteo: Open-Meteo. Prezzi dei carburanti: Ministero delle Imprese e del Made in Italy, licenza IODL 2.0. Autovelox fissi, farmacie e aree di servizio: OpenStreetMap. Versione ${BuildConfig.VERSION_NAME}.", Modifier.padding(top = 8.dp), 12.sp, col = k.tenue)
 }
 
 /** Interruttore, prova dal vivo e significato dei colori. */
@@ -752,9 +746,8 @@ private fun quando(t: Long): String { val f = java.text.SimpleDateFormat("EEE d 
 
 /** Un campo che cerca un luogo e mostra i risultati sotto. */
 @Composable private fun Campo(m: Motore, nome: String, scelto: Luogo?, vuoto: String, scegli: (Luogo?) -> Unit) { val k = LocalTinte.current; var t by remember(scelto) { mutableStateOf(scelto?.nome ?: "") }; var l by remember { mutableStateOf<List<Luogo>>(emptyList()) }; var on by remember { mutableStateOf(false) }; val f = LocalFocusManager.current
-    LaunchedEffect(t, on) { if (!on || t == scelto?.nome) { l = emptyList(); return@LaunchedEffect }; if (t.trim().length < 2) { l = m.memoria.preferiti.map { it.luogo() } + m.memoria.recenti.take(5).map { it.luogo() }; return@LaunchedEffect }
-        delay(300); val p = m.posizione; val la = p?.lat ?: 42.5; val lo = p?.lon ?: 12.5; val casa = withContext(Dispatchers.IO) { m.ricerca.offline(t, la, lo) }; l = casa.take(6)
-        if (m.online && t.trim().length > 2) try { val x = withContext(Dispatchers.IO) { m.ricerca.online(t.trim(), la, lo) }; l = (casa.take(3) + x).distinctBy { it.nome.lowercase() + "%.3f".format(it.lat) }.take(7) } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) { /* restano quelli salvati */ } }
+    LaunchedEffect(t, on) { if (!on || t == scelto?.nome) { l = emptyList(); return@LaunchedEffect }; if (t.isBlank()) { l = m.memoria.preferiti.map { it.luogo() } + m.memoria.recenti.take(5).map { it.luogo() }; return@LaunchedEffect }
+        val p = m.posizione; m.ricerca.suggerisci(t, p?.lat ?: 42.5, p?.lon ?: 12.5, m.memoria.preferiti + m.memoria.recenti, m.memoria.tomtom, { m.controllaRete(); m.online }, {}) { l = it.take(7) } }
     T(nome, peso = Medio)
     Row(Modifier.fillMaxWidth().height(52.dp).border(2.dp, if (on) k.primo else k.tenue, RoundedCornerShape(12.dp)).padding(start = 14.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.weight(1f).padding(top = 3.dp)) { if (t.isEmpty()) T(vuoto, col = k.tenue, dim = 17.sp); BasicTextField(t, { t = it }, Modifier.fillMaxWidth().onFocusChanged { on = it.isFocused }.semantics { contentDescription = nome }, singleLine = true, textStyle = TextStyle(k.testo, 17.sp, Medio, fontFamily = Overpass), cursorBrush = SolidColor(k.primo)) }

@@ -4,6 +4,12 @@ import android.database.sqlite.SQLiteDatabase
 import it.navigatore.core.Geo
 import it.navigatore.core.Http
 import it.navigatore.core.Planner
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -41,7 +47,37 @@ class Ricerca : Planner.Ztl {
 
     /** Lento, serve la rete: la via in cui cade un punto, vuota se non si trova. */
     fun via(lat: Double, lon: Double): String { val f = JSONObject(Http.get(java.lang.String.format(java.util.Locale.ROOT, "https://photon.komoot.io/reverse?lat=%.5f&lon=%.5f&limit=1", lat, lon), 6000)).getJSONArray("features"); if (f.length() == 0) return ""; val p = f.getJSONObject(0).getJSONObject("properties"); return p.optString("street").ifEmpty { if (p.optString("osm_key") == "highway") p.optString("name") else "" } }
-    fun online(t: String, lat: Double, lon: Double): List<Luogo> {
+    /** Preferiti e destinazioni recenti che cominciano come il testo: rispondono dalla prima lettera. */
+    fun miei(t: String, voci: List<Voce>): List<Luogo> {
+        val q = piatto(t).split(Regex(" +")).filter { it.isNotEmpty() }; if (q.isEmpty()) return emptyList()
+        return voci.filter { v -> !v.x && piatto(v.luogo().nome + " " + v.n).split(Regex(" +")).let { p -> q.all { a -> p.any { it.startsWith(a) } } } }.map { it.luogo() }.take(4)
+    }
+    /** Toglie i doppioni: stesso nome e stesso posto, anche se arrivano da fonti diverse. */
+    fun unisci(vararg l: List<Luogo>): List<Luogo> { val o = ArrayList<Luogo>()
+        for (x in l.toList().flatten()) { val n = piatto(x.nome); if (n.isNotEmpty() && o.none { y -> piatto(y.nome) == n && Geo.dist(y.lat, y.lon, x.lat, x.lon) < (if (x.tipo == "luogo" || y.tipo == "luogo") 4000 else 400) }) o += x }
+        return o.take(14) }
+    /** Suggerimenti mentre si scrive: subito i propri luoghi, poi l'indice sul telefono, poi la rete. Lo usano la ricerca e la simulazione. */
+    suspend fun suggerisci(testo: String, lat: Double, lon: Double, voci: List<Voce>, chiave: String, rete: () -> Boolean, lavora: (Boolean) -> Unit, mostra: (List<Luogo>) -> Unit) {
+        val t = testo.trim(); val miei = miei(t, voci); mostra(miei); if (t.length < 2) return
+        delay(120); val casa = withContext(Dispatchers.IO) { offline(t, lat, lon) }; mostra(unisci(miei, casa)); if (t.length < 3 || !rete()) return
+        delay(200); lavora(true)
+        try { coroutineScope {
+            val osm = async(Dispatchers.IO) { try { online(t, lat, lon, chiave.isEmpty()) } catch (e: CancellationException) { throw e } catch (e: Exception) { emptyList() } }
+            val tt = if (chiave.isEmpty()) emptyList() else withContext(Dispatchers.IO) { try { tomtom(t, lat, lon, chiave) } catch (e: CancellationException) { throw e } catch (e: Exception) { emptyList() } }
+            if (tt.isNotEmpty()) mostra(unisci(miei, tt, casa)); mostra(unisci(miei, tt, casa.take(4), osm.await())) } } finally { lavora(false) }
+    }
+    /** Lento. Negozi, vie, numeri civici e paesi da TomTom, che conosce molte attività assenti in OpenStreetMap. */
+    fun tomtom(t: String, lat: Double, lon: Double, chiave: String): List<Luogo> {
+        val a = JSONObject(Http.get("https://api.tomtom.com/search/2/search/" + URLEncoder.encode(t, "UTF-8").replace("+", "%20") + java.lang.String.format(java.util.Locale.ROOT, ".json?key=%s&typeahead=true&countrySet=IT&language=it-IT&limit=8&lat=%.4f&lon=%.4f", chiave, lat, lon), 5000)).getJSONArray("results")
+        return (0 until a.length()).mapNotNull { i -> val o = a.getJSONObject(i); val d = o.getJSONObject("address"); val poi = o.optJSONObject("poi")?.optString("name") ?: ""
+            val via = listOf(d.optString("streetName"), d.optString("streetNumber")).filter { it.isNotEmpty() }.joinToString(" "); val comune = d.optString("municipality"); val prov = d.optString("countrySecondarySubdivision").takeIf { it != comune } ?: ""
+            val paese = o.optString("type") == "Geography"; val nome = if (poi.isNotEmpty()) poi else if (paese || via.isEmpty()) d.optString("freeformAddress").replace(Regex("^\\d{5} "), "").substringBefore(",") else via
+            // di un negozio conta l'ingresso, non il centro dell'edificio
+            var p = o.getJSONObject("position"); o.optJSONArray("entryPoints")?.let { e -> for (k in 0 until e.length()) if (e.getJSONObject(k).optString("type") == "main") p = e.getJSONObject(k).getJSONObject("position") }
+            if (nome.isEmpty()) null else Luogo(nome, (if (poi.isNotEmpty()) listOf(via, comune) else listOf(if (nome == comune) "" else comune, prov)).filter { it.isNotEmpty() }.joinToString(", "), p.getDouble("lat"), p.getDouble("lon"), if (paese) "luogo" else "") }
+    }
+    /** [riserva]: Nominatim non ammette ricerche a ogni lettera, quindi si usa solo se non c'è altro. */
+    fun online(t: String, lat: Double, lon: Double, riserva: Boolean = true): List<Luogo> {
         val q = URLEncoder.encode(t, "UTF-8")
         try {
             val a = JSONObject(Http.get("https://photon.komoot.io/api/?q=$q&limit=10&lat=$lat&lon=$lon&bbox=6.6,35.4,18.6,47.1", 6000)).getJSONArray("features")
@@ -52,7 +88,7 @@ class Ricerca : Planner.Ztl {
                 val citta = p.optString("city").ifEmpty { p.optString("district") }
                 Luogo(nome, listOf(if (nome == via) "" else via, citta, p.optString("county").takeIf { it != citta } ?: "").filter { it.isNotEmpty() }.joinToString(", "), g.getDouble(1), g.getDouble(0))
             }.filter { it.nome.isNotEmpty() }.distinctBy { it.nome to it.dove }
-        } catch (e: Exception) { /* si prova con Nominatim */ }
+        } catch (e: Exception) { if (!riserva) return emptyList() }
         val a = JSONArray(Http.get("https://nominatim.openstreetmap.org/search?q=$q&format=jsonv2&countrycodes=it&limit=8&accept-language=it", 8000))
         return List(a.length()) { i -> val o = a.getJSONObject(i); val n = o.getString("display_name").split(", "); Luogo(n[0], n.drop(1).take(3).joinToString(", "), o.getDouble("lat"), o.getDouble("lon")) }
     }

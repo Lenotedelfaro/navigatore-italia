@@ -205,12 +205,28 @@ export class Anticipo {
   }
   verso(r, a, p, rotta) { let m = null; for (let i = 1; i < r.pts.length && r.cum[i - 1] <= a; i++) { const g = dir(r.pts[i - 1], r.pts[i]); if (r.cum[i] - r.cum[i - 1] < .5 || Math.abs(ang(rotta, g)) > 32) continue; const [t, d] = proj(p, r.pts[i - 1], r.pts[i]); if (!m || d < m[1]) m = [r.cum[i - 1] + (r.cum[i] - r.cum[i - 1]) * t, d]; } return m; }
 }
+const piatto = (t) => t.toLowerCase().normalize('NFD').replace(/\p{M}+/gu, '').replace(/[^a-z0-9]+/g, ' ').trim();
+/** Toglie i doppioni: stesso nome e stesso posto, anche se arrivano da fonti diverse. */
+export function unisciLuoghi(...l) { const o = []; for (const x of l.flat()) { const n = piatto(x.nome ?? ''); if (n && !o.some((y) => piatto(y.nome) === n && dist(x.p, y.p) < (x.paese || y.paese ? 4000 : 400))) o.push(x); } return o.slice(0, 14); }
+/** Vero se ogni parola scritta comincia una parola del luogo. */
+export function somiglia(t, nome) { const q = piatto(t).split(' ').filter(Boolean), p = piatto(nome).split(' '); return !!q.length && q.every((a) => p.some((b) => b.startsWith(a))); }
+/** Negozi, vie, numeri civici e paesi da TomTom, che conosce molte attività assenti in OpenStreetMap. */
+export async function cercaTomTom(t, vicino, segnale, chiave) {
+  const u = new URLSearchParams({ key: chiave, typeahead: 'true', countrySet: 'IT', language: 'it-IT', limit: '8' }); if (vicino) { u.set('lat', vicino[1].toFixed(4)); u.set('lon', vicino[0].toFixed(4)); }
+  const x = await fetch(`https://api.tomtom.com/search/2/search/${encodeURIComponent(t)}.json?${u}`, { signal: segnale }); if (!x.ok) return [];
+  return (await x.json()).results.map((o) => {
+    const d = o.address, via = [d.streetName, d.streetNumber].filter(Boolean).join(' '), paese = o.type === 'Geography', c = d.municipality ?? '', nome = o.poi?.name ?? (paese || !via ? (d.freeformAddress ?? '').replace(/^\d{5} /, '').split(',')[0] : via);
+    const q = o.entryPoints?.find((e) => e.type === 'main')?.position ?? o.position; // di un negozio conta l'ingresso
+    return { nome, dove: (o.poi ? [via, c] : [nome === c ? '' : c, d.countrySecondarySubdivision === c ? '' : d.countrySecondarySubdivision]).filter(Boolean).join(', '), p: [q.lon, q.lat], paese };
+  }).filter((o) => o.nome);
+}
 const unici = (l) => l.filter((a, i) => a.nome && !l.slice(0, i).some((b) => b.nome === a.nome && (b.dove === a.dove || !a.dove) && dist(a.p, b.p) < 400));
-export async function cerca(t, vicino, segnale) {
+/** [riserva]: Nominatim non ammette ricerche a ogni lettera, quindi si usa solo se non c'è altro. */
+export async function cerca(t, vicino, segnale, riserva = true) {
   const u = new URLSearchParams({ q: t, limit: '8', bbox: '6.6,35.4,18.6,47.1' }); if (vicino) { u.set('lat', vicino[1]); u.set('lon', vicino[0]); }
   let f = null;
   try { const x = await fetch('https://photon.komoot.io/api/?' + u, { signal: segnale }); if (x.ok) f = (await x.json()).features.map((e) => { const p = e.properties, via = [p.street, p.housenumber].filter(Boolean).join(' '); return { nome: p.name ?? via, dove: [p.name && via, p.city ?? p.district, p.county !== p.city && p.county].filter(Boolean).join(', '), p: e.geometry.coordinates }; }); } catch (e) { if (e.name === 'AbortError') throw e; }
-  if (f) return unici(f);
+  if (f) return unici(f); if (!riserva) return [];
   const x = await fetch('https://nominatim.openstreetmap.org/search?' + new URLSearchParams({ q: t, format: 'jsonv2', countrycodes: 'it', limit: '8', 'accept-language': 'it' }), { signal: segnale });
   return unici((await x.json()).map((e) => { const [a, ...b] = e.display_name.split(', '); return { nome: a, dove: b.slice(0, 3).join(', '), p: [+e.lon, +e.lat] }; }));
 }
