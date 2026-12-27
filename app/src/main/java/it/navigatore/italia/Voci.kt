@@ -38,9 +38,9 @@ class Voci(private val app: Application, private val m: Memoria) {
     /** Vero se un lettore sta suonando; [musicaVista] resta vero dopo la pausa, per poterlo far ripartire. */
     var musicaAccesa by mutableStateOf(false); private set
     var musicaVista by mutableStateOf(false); private set
-    private var toccataMusica = 0L
+    private var toccataMusica = 0L; private var sentita = 0
     /** Da chiamare ogni tanto mentre si guarda la guida: mentre parla la voce non si capisce se suona altro. */
-    fun guardaMusica() { if (tts?.isSpeaking == true || pacchetti.parla || SystemClock.elapsedRealtime() - toccataMusica < 1500) return; val si = am.isMusicActive; musicaAccesa = si; if (si) musicaVista = true }
+    fun guardaMusica() { if (tts?.isSpeaking == true || pacchetti.parla || SystemClock.elapsedRealtime() - toccataMusica < 1500) return; val si = am.isMusicActive; if (si && !musicaVista && ++sentita < 3) return; if (!si) sentita = 0; musicaAccesa = si; if (si) musicaVista = true } // un suono breve dell'app non è musica
     private fun tasto(k: Int) { for (a in listOf(android.view.KeyEvent.ACTION_DOWN, android.view.KeyEvent.ACTION_UP)) am.dispatchMediaKeyEvent(android.view.KeyEvent(a, k)) }
     fun musica() { tasto(if (musicaAccesa) android.view.KeyEvent.KEYCODE_MEDIA_PAUSE else android.view.KeyEvent.KEYCODE_MEDIA_PLAY); musicaAccesa = !musicaAccesa; toccataMusica = SystemClock.elapsedRealtime() }
     fun brano(avanti: Boolean) { tasto(if (avanti) android.view.KeyEvent.KEYCODE_MEDIA_NEXT else android.view.KeyEvent.KEYCODE_MEDIA_PREVIOUS); musicaAccesa = true; toccataMusica = SystemClock.elapsedRealtime() }

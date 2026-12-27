@@ -95,6 +95,7 @@ class MainActivity : ComponentActivity() {
                 if (intent.getBooleanExtra("scegli", false)) l.firstOrNull { it.tipo.startsWith(Attivita.INDICATIVO) }?.let { x -> delay(5000); m.vaiA(x); delay(8000); android.util.Log.i("navigatore", "ricerca: ${x.nome} da ${x.lat},${x.lon} a ${m.meta?.lat},${m.meta?.lon} ${m.meta?.dove}") }
                 return@launch }
             if (intent.getStringExtra("fase") == "cartelli") { m.fissa(41.1536, 15.0840); delay(1500); m.vaiA(Luogo("Savignano Irpino", "", 41.2262, 15.1806)); repeat(80) { if (m.percorsi.isEmpty()) delay(500) }; delay(1500); m.parti(true); m.rapidita = 5; delay(20_000); repeat(6) { m.contaCartelli(false); delay(4000) }; m.contaCartelli(true); return@launch }
+            if (intent.getStringExtra("fase") == "segue") { val con = intent.getBooleanExtra("lungo", false); if (con) { m.vaiA(Luogo("Fiera di Bologna", "", 44.5100, 11.3600)); repeat(60) { if (m.percorsi.isEmpty()) delay(500) } }; repeat(60) { m.muoviti(44.4938 + it * 0.00011, 11.3387, 0.0, 12.0); delay(1000) }; return@launch }
             if (intent.getStringExtra("fase") == "condivisi") { condivisi(); return@launch }
             if (intent.getStringExtra("fase") == "doppio") { // un altro controllo scarica l'aggiornamento mentre l'app è aperta: deve comparire lo stesso
                 m.manutenzione(true); repeat(90) { if (m.aggiornamenti.pronta.isEmpty()) delay(500) }; delay(1500)

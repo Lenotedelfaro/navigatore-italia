@@ -185,7 +185,7 @@ const dietro = (d) => ({ bearing: S.vista === 'nord' ? 0 : d, padding: { top: fo
 setInterval(() => {
   const quieta = performance.now() - toccata > 10000; if (guida) { libera = false; if (!S.segui && quieta) S.segui = true; return; }
   if (libera || !quieta || !(S.vel > 2.5) || !prima || document.hidden || D.open || sceltaPartenza || S.manuale || visto || document.activeElement === $('#q')) return;
-  toccata = -1e9; mappa.easeTo({ center: prima.p, zoom: Math.max(vicino(), 15.5), pitch: inclina(), ...dietro(prima.d), duration: 1200 }); setTimeout(() => { libera = !guida && performance.now() - toccata > 10000; }, 1250);
+  toccata = -1e9; mappa.easeTo({ center: prima.p, zoom: mappa.getZoom() >= (meta ? 15 : 13) ? Math.min(mappa.getZoom(), 19) : vicino(), pitch: inclina(), ...dietro(prima.d), duration: 1200 }); setTimeout(() => { libera = !guida && performance.now() - toccata > 10000; }, 1250);
 }, 1000); mappa.on('error', (e) => console.warn(e.error?.message));
 let sceltaPartenza = false;
 mappa.on('click', (e) => { if (!sceltaPartenza) return; sceltaPartenza = false; mappa.getCanvas().style.cursor = ''; S.manuale = true; S.qui = e.lngLat.toArray(); muovi(S.qui, 0, 1); if (meta) vaiA(meta); else mappa.easeTo({ center: S.qui, zoom: Math.max(vicino(), mappa.getZoom()), pitch: inclina(), duration: 1200 }); });
@@ -812,7 +812,7 @@ addEventListener('keydown', (e) => { if (e.key === 'Tab') document.documentEleme
 const scritta = () => { $('#b-3d').textContent = piano() ? '2D' : '3D'; }; scritta();
 const scheda = (t, n, on, fai, figura) => { const b = el('button', { type: 'button', className: 'scheda' + (figura ? ' figura' : ''), onclick: fai }, ...(figura ? [el('img', { src: window.ANTEPRIME?.[figura] ?? `anteprime/${figura}.webp`, alt: '', width: 240, height: 130 })] : []), el('b', { textContent: t }), el('small', { textContent: n })); b.ariaPressed = on; return b; };
 $('#b-3d').onclick = () => finestra('Da dove guardi', el('div', { className: 'due' }, ...Object.entries(VISTE).map(([k, [t, n]]) => scheda(t, n, S.vista === k, () => { S.vista = k; scrivi('vista', k); scritta(); D.close(); if (!guida) mezzo.nascosto = false; if (!guida) mappa.easeTo({ pitch: inclina(), ...(S.qui && S.segui ? { center: S.qui, zoom: vicino() } : {}), ...(k === 'nord' ? { bearing: 0 } : {}) }); }))), el('a', { className: 'link', href: panorama(S.qui ?? mappa.getCenter().toArray()), target: '_blank', rel: 'noopener', textContent: 'Foto reale della strada in cui ti trovi' }));
-const zooma = (d) => { if (guida && S.segui) S.extra = Math.max(-5, Math.min(3, S.extra + d)); else mappa.easeTo({ zoom: mappa.getZoom() + d, duration: 250 }); };
+const zooma = (d) => { if (guida && S.segui) S.extra = Math.max(-5, Math.min(3, S.extra + d)); else if (libera) mappa.jumpTo({ zoom: Math.max(4, Math.min(20, mappa.getZoom() + d)) }); else mappa.easeTo({ zoom: mappa.getZoom() + d, duration: 250 }); };
 $('#b-piu').onclick = () => zooma(.8); $('#b-meno').onclick = () => zooma(-.8);
 $('#b-intero').onclick = () => { S.segui = false; tocco(); const b = new maplibregl.LngLatBounds(); (percorsi[scelto]?.pts ?? []).forEach((p) => b.extend(p)); if (!b.isEmpty()) mappa.fitBounds(b, { pitch: 0, bearing: 0, duration: 900, padding: innerWidth > 800 ? { left: 470, top: 60, right: 90, bottom: 60 } : { left: 40, right: 80, top: 130, bottom: guida ? 130 : Math.min(innerHeight * .55, 430) } }); };
 // --- comandi a voce ---
@@ -821,15 +821,16 @@ async function esegui(c) {
   const via = () => [viaOra.sigla, viaOra.nome].filter(Boolean).join(', ');
   if (c.az === 'niente') return; if (c.az === 'aiuto') { finestra('Che cosa puoi dire', el('div', { className: 'elenco' }, ...comandi.ESEMPI.map((t) => el('p', { className: 'nota', textContent: '“' + t + '”' })))); return; }
   if (c.az === 'ferma') { if (guida) { fine(); dico('Percorso fermato'); } else if (meta) { $('#itinerari button[aria-label="Chiudi"]')?.click(); dico('Va bene, annullato'); } else dico('Non c’è nessun percorso in corso'); return; }
-  if (c.az === 'parti') { if (guida) dico('La guida è già partita'); else if (percorsi.length) { zitti(); parti(!!S.partenza); } else dico('Dimmi prima dove vuoi andare'); return; }
+  if (c.az === 'parti') { if (guida) dico('La guida è già partita'); else if (percorsi.length) { zitti(); parti(!!S.partenza); } else dico(meta ? 'Sto ancora calcolando il percorso' : 'Dimmi prima dove vuoi andare'); return; }
   if (c.az === 'voce') { accendiVoce(c.si); if (c.si) dico('Voce attivata'); else avviso('Voce spenta'); return; }
   if (c.az === 'dove') { viaQui(); const n = S.qui ? diario.nomeComune(S.qui) : '', ad = /^a/i.test(n) ? 'ad' : 'a'; dico(!S.qui ? 'Non ho ancora la tua posizione' : via() ? `Sei in ${via()}${n ? `, ${ad} ${n}` : ''}` : n ? `Sei ${ad} ${n}` : 'Qui non conosco il nome della via'); return; }
   if (c.az === 'quanto') { if (!guida) { dico(percorsi.length ? `${metri(percorsi[scelto].metri)}, ${tempo(percorsi[scelto].secondi)}` : 'Non c’è nessun percorso in corso'); return; } dico(`Mancano ${$('#q-resta').textContent}. Arrivo alle ${$('#arrivo').textContent}`); return; }
   if (c.az === 'velox') { if (guida) segnalaMobile(); else dico('Puoi segnalare mentre la guida è attiva'); return; } if (c.az === 'chiusa') { if (guida) quiNonSiPassa(); else dico('Puoi segnalare mentre la guida è attiva'); return; }
   if (c.az === 'mezzo') { cambiaMezzo(c.k); dico({ auto: 'Modalità auto', moto: 'Modalità moto', piedi: 'Modalità a piedi' }[c.k]); return; } if (c.az === 'zoom') { zooma(c.d); return; }
-  if (c.az === 'vicini') { if (!c.primo) { cercaVicini(c.k); return; } if (!S.qui) { dico('Non ho ancora la tua posizione'); return; } avviso('Cerco il più vicino…'); try { const l = (await vicini(c.k, S.qui)).sort((a, b) => (a.km ?? dist(S.qui, a.p)) - (b.km ?? dist(S.qui, b.p)))[0]; if (l) verso(l); else dico('Non ho trovato niente qui vicino'); } catch (e) { dico(e.message); } return; }
+  if (c.az === 'vicini') { if (!c.primo) { if (guida) dico('Ferma prima il percorso, oppure di’: portami al più vicino'); else cercaVicini(c.k); return; } if (!S.qui) { dico('Non ho ancora la tua posizione'); return; } avviso('Cerco il più vicino…'); try { const l = (await vicini(c.k, S.qui)).sort((a, b) => (a.km ?? dist(S.qui, a.p)) - (b.km ?? dist(S.qui, b.p)))[0]; if (l) verso(l); else dico('Non ho trovato niente qui vicino'); } catch (e) { dico(e.message); } return; }
   if (c.a === 'casa' || c.a === 'lavoro') { const x = vivi([c.a])[0]; if (x) verso(daVoce(x)); else dico(c.a === 'casa' ? 'Non hai ancora salvato Casa. Cerca l’indirizzo e tocca la stella.' : 'Non hai ancora salvato Lavoro. Cerca l’indirizzo e tocca la stella.'); return; }
-  if (c.az === 'cerca' && !guida) { $('#q').value = c.a; box.hidden = false; $('#q').dispatchEvent(new Event('input')); return; }
+  if (c.az === 'cerca' && guida) { dico('Per cambiare destinazione di’: portami a, e il nome del posto'); return; }
+  if (c.az === 'cerca') { $('#q').value = c.a; box.hidden = false; $('#q').dispatchEvent(new Event('input')); return; }
   avviso('Cerco ' + c.a + '…'); let l = []; try { await trova(c.a, new AbortController().signal, (x) => { l = x; }); } catch { /* si usa quello che è arrivato */ }
   if (!l.length) { dico('Non ho trovato ' + c.a); return; } if (somiglia(c.a, l[0].nome + ' ' + (l[0].dove ?? ''))) { verso(l[0]); return; } if (guida) { dico(`Non sono sicuro di aver capito. Ho trovato ${l[0].nome}. Fermati e scegli dall’elenco.`); return; } $('#q').value = c.a; mostra(l); dico('Ho trovato questi: tocca quello giusto');
 }

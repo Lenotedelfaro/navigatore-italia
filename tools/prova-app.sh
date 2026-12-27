@@ -55,6 +55,10 @@ apri --es stile giorno --es fase casa $L; sleep 45; foto 6-amici-mappa
 apri --es stile giorno --es fase pagina --es pagina amici $L; sleep 15; foto 6-amici
 apri --es stile giorno --es fase casa --es sito http://localhost:8099/ --es amici $(cat amico2.txt); sleep 25; foto 6-scelte
 adb shell input swipe 360 1300 360 500 300; sleep 3; foto 6-iscritti; adb shell input swipe 360 1300 360 300 300; sleep 3; foto 6-classifica
+# senza guida l'inquadratura segue l'auto, anche con un percorso tracciato e non avviato
+apri --es stile plastico --es notte mai --es fase segue; sleep 45; foto 1-segue; adb logcat -d | grep -E "inquadratura: segue" | tee schermate/segue.txt
+apri --es stile giorno --es notte mai --es fase segue --ez lungo true; sleep 58; foto 2-segue; adb logcat -d | grep -E "inquadratura: segue|navigatore: via: " | tee schermate/segue.txt
+grep -q "percorso false" schermate/segue.txt && grep -q "percorso true" schermate/segue.txt || { echo "::error::L inquadratura non segue l auto senza guida"; ERRORE=1; }
 # classifica, luoghi condivisi, pacchetti vocali e schermo acceso
 apri --es stile giorno --es notte mai --es fase condivisi --es comandi $(base64 -w0 tools/comandi.json) $L; sleep 100; foto 6-condivisi; adb logcat -d | grep "condivisi: " | tee schermate/condivisi.txt
 grep -q "condivisi: fine" schermate/condivisi.txt && ! grep -q "condivisi: NO" schermate/condivisi.txt || { echo "::error::Classifica, luoghi condivisi o voci: qualcosa non va"; ERRORE=1; }

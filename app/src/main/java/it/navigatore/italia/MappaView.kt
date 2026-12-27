@@ -148,7 +148,7 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         if (t - controllata < 500_000_000L) return; controllata = t; val quieta = System.nanoTime() - toccata > 10_000_000_000L
         if (m.guida != null) { libera = false; if (!m.segue && quieta) m.segue = true; return }
         if (libera || !quieta || m.velocita < 2.5 || !pronta || m.visto != null || m.elenco || m.partenza != null || m.prova) return
-        val c = x.cameraPosition; val alto = c.zoom.coerceAtLeast(15.5).let { if (m.meta != null || c.zoom < 14) maxOf(it, 16.4) else it }; zoom = alto; libera = true; liberaDa = t + 1_250_000_000L
+        val c = x.cameraPosition; val alto = if (c.zoom >= if (m.meta != null) 15.0 else 13.0) minOf(c.zoom, 19.0) else 16.4; zoom = alto; libera = true; android.util.Log.i("navigatore", "inquadratura: segue l'auto senza guida, zoom %.1f, percorso ${m.meta != null}".format(java.util.Locale.ROOT, alto)); liberaDa = t + 1_250_000_000L
         x.animateCamera(CameraUpdateFactory.newCameraPosition(dietro(alto)), 1200)
     }
     private fun dietro(z: Double): CameraPosition { val largo = width > height; val sotto = if (m.meta != null && !largo) m.foglio.toDouble() else 0.0; val vista = m.memoria.vista
@@ -187,7 +187,7 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         x.animateCamera(CameraUpdateFactory.newLatLngBounds(b.build(), 0.0, 0.0, (48 * d).toInt(), (140 * d).toInt(), (84 * d).toInt(), (80 * d).toInt()), 900)
     }
 
-    fun zooma(d: Double) { if (m.guida != null && m.segue) extra = (extra + d).coerceIn(-5.0, 3.0) else map?.animateCamera(CameraUpdateFactory.zoomBy(d), 250) }
+    fun zooma(d: Double) { if (m.guida != null && m.segue) extra = (extra + d).coerceIn(-5.0, 3.0) else if (libera && m.guida == null) zoom = (zoom + d).coerceIn(4.0, 20.0) else map?.animateCamera(CameraUpdateFactory.zoomBy(d), 250) }
     fun zoomNormale() { extra = 0.0; toccata = -20_000_000_000L }
     /** Allarga fino a vedere tutto il percorso. */
     fun intero() { val r = m.guida?.route ?: m.percorsi.getOrNull(m.scelto) ?: return; inquadra(listOf(r)) }

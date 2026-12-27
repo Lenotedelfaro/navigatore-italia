@@ -417,7 +417,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
         when (c.az) {
             "aiuto" -> esempi = true
             "ferma" -> if (inGuida) { termina(); dico("Percorso fermato") } else if (meta != null) { chiudiItinerari(); dico("Va bene, annullato") } else dico(nessuno)
-            "parti" -> if (inGuida) dico("La guida è già partita") else if (percorsi.isNotEmpty()) { voci.zitto(); parti(partenza != null) } else dico("Dimmi prima dove vuoi andare")
+            "parti" -> if (inGuida) dico("La guida è già partita") else if (percorsi.isNotEmpty()) { voci.zitto(); parti(partenza != null) } else dico(if (calcola) "Sto ancora calcolando il percorso" else "Dimmi prima dove vuoi andare")
             "voce" -> { memoria.imposta("voce", c.si); if (c.si) dico("Voce attivata") else { voci.zitto(); avviso = "Voce spenta" } }
             "dove" -> { val p = posizione; val v = viaDetta(); viewModelScope.launch { val n = if (p == null) "" else withContext(Dispatchers.IO) { diario.nomeComune(p.lat, p.lon) }; val a = if (n.startsWith("A")) "ad" else "a"; dico(if (p == null) "Non ho ancora la tua posizione" else if (v.isNotEmpty()) "Sei in $v" + (if (n.isEmpty()) "" else ", $a $n") else if (n.isNotEmpty()) "Sei $a $n" else "Qui non conosco il nome della via") } }
             "quanto" -> { val s = stato; val r = percorsi.getOrNull(scelto); dico(if (inGuida && s != null) "Mancano ${NavEngine.shortDistance(s.remainingMeters)}. Arrivo alle ${java.text.SimpleDateFormat("H:mm", java.util.Locale.ITALY).format(java.util.Date(System.currentTimeMillis() + (s.remainingSeconds * 1000).toLong()))}" else if (r != null) "${NavEngine.shortDistance(r.meters)}, ${NavEngine.shortTime(r.seconds)}" else nessuno) }
@@ -429,7 +429,8 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
                 val p = posizione; if (p == null) { dico("Non ho ancora la tua posizione"); return }; avviso = "Cerco il più vicino…"
                 viewModelScope.launch { val l = try { vicini(u).minByOrNull { Geo.dist(p.lat, p.lon, it.lat, it.lon) } } catch (e: CancellationException) { throw e } catch (e: Exception) { null }; if (l != null) verso(l) else dico("Non ho trovato niente qui vicino") } }
             "vai", "cerca" -> { if (c.a == "casa" || c.a == "lavoro") { val x = memoria.preferiti.find { it.t == c.a }; if (x != null) verso(x.luogo()) else dico("Non hai ancora salvato ${if (c.a == "casa") "Casa" else "Lavoro"}. Cerca l'indirizzo e tocca la stella."); return }
-                if (c.az == "cerca" && !inGuida) { if (meta != null) chiudiItinerari(); cercaTesto = c.a; return }
+                if (c.az == "cerca" && inGuida) { dico("Per cambiare destinazione di': portami a, e il nome del posto"); return }
+                if (c.az == "cerca") { if (meta != null) chiudiItinerari(); cercaTesto = c.a; return }
                 avviso = "Cerco ${c.a}…"; val p = posizione
                 viewModelScope.launch { var l = emptyList<Luogo>(); try { kotlinx.coroutines.withTimeoutOrNull(12_000) { ricerca.suggerisci(c.a, p?.lat ?: 42.5, p?.lon ?: 12.5, memoria.preferiti + memoria.recenti, memoria.tomtom, { controllaRete(); online }, {}) { l = it } } } catch (e: CancellationException) { throw e } catch (e: Exception) { /* si usa quello che è arrivato */ }
                     val x = l.firstOrNull(); if (x == null) dico("Non ho trovato ${c.a}") else if (Attivita.somiglia(c.a, x.nome + " " + x.dove)) verso(x) else if (guida != null) dico("Non sono sicuro di aver capito. Ho trovato ${x.nome}. Fermati e scegli dall'elenco.") else { cercaTesto = c.a; dico("Ho trovato questi: tocca quello giusto") } } }
@@ -718,6 +719,8 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     /** Usata solo per le prove automatiche. */
     fun fissa(lat: Double, lon: Double) { nuovaPosizione(lat, lon, 0.0, 0.0, 5.0) }
 
+    /** Prova automatica: un tratto senza guida, a velocità costante. */
+    fun muoviti(lat: Double, lon: Double, dir: Double, v: Double) = nuovaPosizione(lat, lon, dir, v, 5.0)
     fun parla(t: String) = voci.parla(t)
 
     fun importa(u: Uri) { viewModelScope.launch(Dispatchers.IO) { avviso = "Copio il file…"; val r = try { zone.importa(u) } catch (e: Exception) { "Importazione non riuscita: ${e.message}" }; avviso = r; apriZone() } }
