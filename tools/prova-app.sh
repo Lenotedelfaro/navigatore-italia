@@ -2,12 +2,14 @@
 # Avvia l'app nell'emulatore e fotografa le schermate principali.
 mkdir -p schermate
 A=it.navigatore.italia
+# un comando che resta appeso non deve fermare tutta la prova
+ADB=$(command -v adb); adb() { timeout -k 5 150 "$ADB" "$@"; c=$?; [ $c = 124 ] && echo "::warning::Comando senza risposta: adb $1 $2" >&2; return $c; }
 adb install -r sito/Navigatore-Italia-emulatore.apk
 for p in ACCESS_FINE_LOCATION ACCESS_COARSE_LOCATION POST_NOTIFICATIONS; do adb shell pm grant $A android.permission.$p; done
 adb shell settings put system screen_off_timeout 1800000
 adb shell wm size 720x1600; adb shell wm density 280
 apri() { adb shell am force-stop $A; adb shell am start -W -n $A/.MainActivity --ez prova true "$@"; }
-foto() { if adb shell dumpsys window | grep -q "Application Not Responding"; then adb shell input tap 360 930; sleep 3; fi; adb exec-out screencap -p > schermate/$1.png; }
+foto() { if adb shell dumpsys window | grep -q "Application Not Responding"; then adb shell input tap 360 930; sleep 3; fi; timeout -k 5 40 "$ADB" exec-out screencap -p > schermate/$1.png || { echo "::warning::Schermata $1 non riuscita, riprovo"; sleep 5; timeout -k 5 40 "$ADB" exec-out screencap -p > schermate/$1.png; }; }
 adb shell settings put global hide_error_dialogs 1; adb logcat -G 8M; adb logcat -c
 if [ "$PARTE" != 2 ]; then # prima metà: mappa, guida e pagine
 apri --es stile giorno --es notte mai --es fase casa --ez diario true; sleep 60; foto 1-casa
