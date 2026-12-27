@@ -155,8 +155,9 @@ export async function calcola(q, chiave, vietate, locale) {
   if (chiave && !piedi && navigator.onLine !== false && !q.soloQui) try { const x = await percorribili(locale?.copre(q.da) && locale.copre(q.a) ? { attesa: 9000, ...q } : q, chiave, vietate); if (x.chiusa) dubbio = x; else { rs = x.rs; fonte = 'traffico'; nota = x.nota ?? ''; } } catch (e) { console.warn(e); }
   if (!rs?.length) try { ({ rs, fonte, nota } = await senzaTraffico(q, vietate, locale));
     if (dubbio) { // partenza o arrivo dove le auto non entrano: stesso viaggio dalla prima strada aperta, di nuovo con il traffico
-      nota = `Il percorso con il traffico passava per ${dubbio.chiusa}: questo la evita, ma i tempi sono senza traffico.`; const da = rs[0].pts[0], a = rs[0].pts.at(-1), lontano = dist(da, q.da);
-      if (lontano > 12 || dist(a, q.a) > 12) try { const x = await percorribili({ ...q, da, a, direzione: lontano > 60 ? -1 : q.direzione }, chiave, vietate); if (!x.chiusa && x.rs.length) { rs = x.rs; fonte = 'traffico'; nota = `Ho cambiato strada: la più veloce passava per ${dubbio.chiusa}.`; } } catch (e) { console.warn(e); }
+      // se bisogna girarsi, o se nemmeno questo la evita, l'avviso di chi lo ha calcolato deve arrivare com'è
+      const gira = nota.includes('Torna indietro'); if (!gira && !nota.startsWith('Attenzione')) nota = `Il percorso con il traffico passava per ${dubbio.chiusa}: questo la evita, ma i tempi sono senza traffico.`; const da = rs[0].pts[0], a = rs[0].pts.at(-1), lontano = dist(da, q.da);
+      if (!gira && (lontano > 12 || dist(a, q.a) > 12)) try { const x = await percorribili({ ...q, da, a, direzione: lontano > 60 ? -1 : q.direzione }, chiave, vietate); if (!x.chiusa && x.rs.length) { rs = x.rs; fonte = 'traffico'; nota = `Ho cambiato strada: la più veloce passava per ${dubbio.chiusa}.`; } } catch (e) { console.warn(e); }
     } } catch (e) {
     if (dubbio) { rs = dubbio.rs; fonte = 'traffico'; nota = `Attenzione: il percorso passa per ${dubbio.chiusa}.`; } else if (piedi && chiave && navigator.onLine !== false) { rs = await tomtom(q, chiave); fonte = 'online'; } else throw e;
   }

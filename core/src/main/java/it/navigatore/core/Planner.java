@@ -79,13 +79,16 @@ public final class Planner {
     // si passa per forza da una strada chiusa: di solito partenza o arrivo sono dentro una zona dove le auto non entrano
     String cosa = r.warning; r.warning = "Attenzione: il percorso passa per " + cosa + ".";
     Result s; try { s = senzaTraffico(q, online, "", null); } catch (Exception e) { if (String.valueOf(e.getMessage()).contains("annullato")) throw e; return r; }
-    Route x = s.routes.get(0); int u = x.size() - 1; RouteRequest c = q.copy(); c.fromLat = x.lat[0]; c.fromLon = x.lon[0]; c.toLat = x.lat[u]; c.toLon = x.lon[u];
+    Route x = s.routes.get(0);
+    if (s.warning.contains("Torna indietro")) return s;
+    int u = x.size() - 1; RouteRequest c = q.copy(); c.fromLat = x.lat[0]; c.fromLon = x.lon[0]; c.toLat = x.lat[u]; c.toLon = x.lon[u];
     double da = Geo.dist(c.fromLat, c.fromLon, q.fromLat, q.fromLon), a = Geo.dist(c.toLat, c.toLon, q.toLat, q.toLon);
     if (da > 12 || a > 12) try { // stesso viaggio dalla prima strada aperta, di nuovo con il traffico
       if (da > 60) c.heading = -1; Result v = new Result(); v.routes = TomTomRouter.route(c, tomtomKey); v.source = "TRAFFICO";
       if (!v.routes.isEmpty() && percorribili(c, v)) { v.warning = "Ho cambiato strada: la più veloce passava per " + cosa + "."; return v; }
     } catch (Exception e) { /* resta il percorso senza traffico */ }
-    s.warning = "Il percorso con il traffico passava per " + cosa + ": questo la evita, ma i tempi sono senza traffico."; return s;
+    // se nemmeno questo la evita, l'avviso di chi lo ha calcolato deve arrivare com'è
+    if (passabile(x, q.mode)) s.warning = "Il percorso con il traffico passava per " + cosa + ": questo la evita, ma i tempi sono senza traffico."; return s;
   }
 
   /** Tratti chiusi lungo il percorso. Con soloNuovi si guardano quelli che OpenStreetMap non conosce: gli altri il motore li evita già. */

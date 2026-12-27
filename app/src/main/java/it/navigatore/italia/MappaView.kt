@@ -125,12 +125,15 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         if (m.velocita < 1.5) return // da fermi resta dove si è fermata
         val s = stile ?: return; if (stradeDi !== s) { stradeDi = s; strade = s.layers.filterIsInstance<org.maplibre.android.style.layers.LineLayer>().filter { it.sourceLayer == "transportation" }.map { it.id }.toTypedArray() }
         val c = x.projection.toScreenLocation(LatLng(p.lat, p.lon)); if (strade.isEmpty() || c.x < 0 || c.y < 0 || c.x > width || c.y > height) { dLat = 0.0; dLon = 0.0; dDir = -1.0; return }
-        val raggio = (22 / x.projection.getMetersPerPixelAtLatitude(p.lat)).toFloat().coerceIn(6f, 400f)
+        val leggi = System.nanoTime() - lettaAlle > 1_800_000_000L; val nomi = if (leggi) livelliVia(s) else emptyArray()
+        val raggio = ((if (leggi) 28 else 22) / x.projection.getMetersPerPixelAtLatitude(p.lat)).toFloat().coerceIn(6f, 500f)
         var d = 20.0; var la = 0.0; var lo = 0.0; var dir = -1.0
         fun prova(l: List<org.maplibre.geojson.Point>) { for (i in 1 until l.size) { val a = l[i - 1]; val b = l[i]; val q = Geo.project(p.lat, p.lon, a.latitude(), a.longitude(), b.latitude(), b.longitude()); if (q[1] > d) continue
             val r = Geo.bearing(a.latitude(), a.longitude(), b.latitude(), b.longitude()); val g = Math.abs(Geo.angle(p.dir, r)); val scarto = minOf(g, 180 - g); if (scarto > 32) continue
             val costo = q[1] + scarto / 5; if (costo < d) { d = costo; la = a.latitude() + (b.latitude() - a.latitude()) * q[0]; lo = a.longitude() + (b.longitude() - a.longitude()) * q[0]; dir = if (g > 90) (r + 180) % 360 else r } } }
-        try { for (f in x.queryRenderedFeatures(android.graphics.RectF(c.x - raggio, c.y - raggio, c.x + raggio, c.y + raggio), *strade)) when (val g = f.geometry()) { is org.maplibre.geojson.LineString -> prova(g.coordinates()); is org.maplibre.geojson.MultiLineString -> g.coordinates().forEach(::prova); else -> Unit } } catch (e: Exception) { /* mappa in caricamento */ }
+        try { val (conNome, altre) = x.queryRenderedFeatures(android.graphics.RectF(c.x - raggio, c.y - raggio, c.x + raggio, c.y + raggio), *strade, *nomi).partition { it.hasNonNullValueForProperty("name") || it.hasNonNullValueForProperty("ref") }
+            for (f in altre.ifEmpty { conNome }) when (val g = f.geometry()) { is org.maplibre.geojson.LineString -> prova(g.coordinates()); is org.maplibre.geojson.MultiLineString -> g.coordinates().forEach(::prova); else -> Unit }
+            if (nomi.isNotEmpty() && x.cameraPosition.zoom >= 12.5) scriviVia(conNome, null) } catch (e: Exception) { /* mappa in caricamento */ }
         if (dir >= 0) { dLat = la - p.lat; dLon = lo - p.lon; dDir = dir } else { dLat = 0.0; dLon = 0.0; dDir = -1.0 }
     }
 
@@ -155,18 +158,34 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         return CameraPosition.Builder().target(LatLng(pLat, pLon)).zoom(z).bearing(if (vista == "nord") 0.0 else pDir).tilt(if (!m.tre) 0.0 else if (vista == "ampia") 45.0 else 55.0).padding(if (largo) width * 0.3 else 0.0, if (sotto > 0) 0.0 else height * 0.25, 0.0, sotto).build() }
 
     // il nome della via in cui si è: quella più vicina che va nella direzione dell'auto
-    private var vie: Array<String> = emptyArray(); private var vieDi: Style? = null; private var lettaAlle = 0L; private var senzaVia = 0
+    private var vie: Array<String> = emptyArray(); private var vieDi: Style? = null; private var senzaVia = 0; private var vistaAlle = 0L
+    private var lettaAlle = 0L; private var lettaLat = 0.0; private var lettaLon = 0.0; private var lettaPer: it.navigatore.core.Maneuver? = null
+    private fun livelliVia(s: Style): Array<String> { if (vieDi !== s) { vieDi = s; vie = s.layers.map { it.id }.filter { it.startsWith("via-qui") }.toTypedArray() }; return vie }
+    /**
+     * Chiedere alla mappa che cosa ha disegnato ferma l'app finché il disegno in corso non è finito, quindi va fatto di rado. In guida si chiede una volta per ogni strada
+     * nuova del percorso e poi ogni venti secondi; senza guida, in movimento, il nome arriva dalla stessa lettura che tiene l'auto sulla carreggiata; da fermi non si chiede.
+     */
     private fun viaQui(t: Long, x: MapLibreMap) {
-        if (t - lettaAlle < (if (m.risparmia) 5_000_000_000L else 2_000_000_000L) || !pronta) return; lettaAlle = t; val s = stile ?: return
-        if (vieDi !== s) { vieDi = s; vie = s.layers.map { it.id }.filter { it.startsWith("via-qui") }.toTypedArray() }
-        val c = x.projection.toScreenLocation(LatLng(pLat, pLon)); if (vie.isEmpty() || x.cameraPosition.zoom < 12.5 || c.x < 0 || c.y < 0 || c.x > width || c.y > height) return
-        val r = (28 / x.projection.getMetersPerPixelAtLatitude(pLat)).toFloat().coerceIn(8f, 500f); var m0 = 26.0; var nome = "" to ""
+        if (!pronta || t - vistaAlle < 1_000_000_000L) return; vistaAlle = t; val s = stile ?: return; val g = m.guida; val st = m.stato; val passati = System.nanoTime() - lettaAlle
+        val u = if (g != null && st != null && st.su) g.route.maneuvers.lastOrNull { it.at <= st.along - 15 } ?: g.route.maneuvers.firstOrNull() else null
+        if (u != null) { if (passati < (if (u !== lettaPer) 3_000_000_000L else if (m.risparmia) 45_000_000_000L else 20_000_000_000L)) return }
+        else if (passati < (if (m.risparmia) 8_000_000_000L else 3_000_000_000L) || m.via != "" to "" && Geo.dist(pLat, pLon, lettaLat, lettaLon) < 12) return
+        val l = livelliVia(s); val c = x.projection.toScreenLocation(LatLng(pLat, pLon)); val vede = l.isNotEmpty() && x.cameraPosition.zoom >= 12.5 && c.x >= 0 && c.y >= 0 && c.x <= width && c.y <= height
+        if (!vede && u == null) return; lettaPer = u
+        val r = (28 / x.projection.getMetersPerPixelAtLatitude(pLat)).toFloat().coerceIn(8f, 500f)
+        try { scriviVia(if (vede) x.queryRenderedFeatures(android.graphics.RectF(c.x - r, c.y - r, c.x + r, c.y + r), *l) else emptyList(), u) } catch (e: Exception) { /* mappa in caricamento */ }
+    }
+    private fun sigla(r: String) = r.substringBefore(';').replace(Regex("^(SS|SP|SR|SC|A|RA)(?=\\d)"), "$1 ").trim()
+    /** Sceglie il nome fra le strade lette dalla mappa; se lì non c'è vale quello scritto nel percorso. */
+    private fun scriviVia(l: List<org.maplibre.geojson.Feature>, u: it.navigatore.core.Maneuver?) {
+        lettaAlle = System.nanoTime(); lettaLat = pLat; lettaLon = pLon; var m0 = 26.0; var nome = "" to ""
         fun prova(l: List<org.maplibre.geojson.Point>, v: Pair<String, String>) { for (i in 1 until l.size) { val a = l[i - 1]; val b = l[i]; val q = Geo.project(pLat, pLon, a.latitude(), a.longitude(), b.latitude(), b.longitude()); if (q[1] > 26) continue; val g = Math.abs(Geo.angle(pDir, Geo.bearing(a.latitude(), a.longitude(), b.latitude(), b.longitude()))); val costo = q[1] + if (m.velocita > 2) minOf(g, 180 - g) / 5 else 0.0; if (costo < m0) { m0 = costo; nome = v } } }
-        try { for (f in x.queryRenderedFeatures(android.graphics.RectF(c.x - r, c.y - r, c.x + r, c.y + r), *vie)) { fun p(k: String) = if (f.hasNonNullValueForProperty(k)) f.getStringProperty(k) else ""
-            val v = p("ref").substringBefore(';').replace(Regex("^(SS|SP|SR|SC|A|RA)(?=\\d)"), "$1 ").trim() to p("name:it").ifEmpty { p("name") }; if (v.first.isEmpty() && v.second.isEmpty()) continue
-            when (val g = f.geometry()) { is org.maplibre.geojson.LineString -> prova(g.coordinates(), v); is org.maplibre.geojson.MultiLineString -> g.coordinates().forEach { prova(it, v) }; else -> Unit } } } catch (e: Exception) { return }
+        for (f in l) { fun p(k: String) = if (f.hasNonNullValueForProperty(k)) f.getStringProperty(k) else ""
+            val v = sigla(p("ref")) to p("name:it").ifEmpty { p("name") }; if (v.first.isEmpty() && v.second.isEmpty()) continue
+            when (val g = f.geometry()) { is org.maplibre.geojson.LineString -> prova(g.coordinates(), v); is org.maplibre.geojson.MultiLineString -> g.coordinates().forEach { prova(it, v) }; else -> Unit } }
+        if (nome.first.isEmpty() && nome.second.isEmpty() && u != null) nome = sigla(u.ref) to u.street
         // un attimo senza nome, per esempio mentre la mappa si carica, non deve far sparire la scritta
-        if (nome.first.isEmpty() && nome.second.isEmpty() && ++senzaVia < 3) return; senzaVia = 0
+        if (nome.first.isEmpty() && nome.second.isEmpty() && u == null && ++senzaVia < 3) return; senzaVia = 0
         if (m.via != nome) { m.via = nome; android.util.Log.i("navigatore", "via: ${nome.first} ${nome.second}") }
     }
 

@@ -23,7 +23,7 @@ adb shell svc wifi disable; adb shell svc data disable; sleep 4; apri --es stile
 adb logcat -d | grep "ricerca" | tee schermate/ricerca.txt; grep "rete false" schermate/ricerca.txt | grep -q "PM Calzature" || { echo "::error::Senza rete le attività salvate non si trovano"; ERRORE=1; }
 for g in storico opzioni; do apri --es stile giorno --es notte mai --es fase pagina --es pagina $g --ez storico true; sleep 14; foto 6-$g-nuovo; done
 apri --es stile giorno --es notte mai --es fase passato --ez storico true; sleep 45; foto 6-passato
-apri --es stile giorno --es fase chiusa; sleep 75; foto 3-chiusa; adb logcat -d | grep 'chiusa \[' | tail -1 | tee schermate/chiusa.txt; grep -qE "evitato|torna indietro" schermate/chiusa.txt || { echo "::error::Una strada segnalata come chiusa non viene evitata"; ERRORE=1; }
+apri --es stile giorno --es fase chiusa; for i in $(seq 1 24); do sleep 10; adb logcat -d | grep -q 'chiusa \[' && break; done; foto 3-chiusa; adb logcat -d | grep 'chiusa \[' | tail -1 | tee schermate/chiusa.txt; grep -qE "evitato|torna indietro" schermate/chiusa.txt || { echo "::error::Una strada segnalata come chiusa non viene evitata"; ERRORE=1; }
 for g in menu statistiche simula luoghi voci profilo stile; do apri --es stile giorno --es notte mai --es fase pagina --es pagina $g; sleep 14; foto 6-$g; done
 apri --es stile giorno --es fase itinerari; sleep 50; foto 2-itinerari
 for g in moto piedi; do apri --es stile giorno --es notte mai --es fase casa --es modo $g; sleep 30; foto 1-casa-$g; done
@@ -63,7 +63,7 @@ apri --es stile plastico --es notte mai --es fase segue; sleep 45; foto 1-segue;
 apri --es stile giorno --es notte mai --es fase segue --ez lungo true; sleep 58; foto 2-segue; adb logcat -d | grep -E "inquadratura: segue|navigatore: via: " | tee schermate/segue.txt
 grep -q "percorso false" schermate/segue.txt && grep -q "percorso true" schermate/segue.txt || { echo "::error::L inquadratura non segue l auto senza guida"; ERRORE=1; }
 # classifica, luoghi condivisi, pacchetti vocali e schermo acceso
-apri --es stile giorno --es notte mai --es fase condivisi --es comandi $(base64 -w0 tools/comandi.json) $L; sleep 100; foto 6-condivisi; adb logcat -d | grep "condivisi: " | tee schermate/condivisi.txt
+apri --es stile giorno --es notte mai --es fase condivisi --es comandi $(base64 -w0 tools/comandi.json) $L; for i in $(seq 1 24); do sleep 10; adb logcat -d | grep -q 'condivisi: fine' && break; done; sleep 6; foto 6-condivisi; adb logcat -d | grep "condivisi: " | tee schermate/condivisi.txt
 grep -q "condivisi: fine" schermate/condivisi.txt && ! grep -q "condivisi: NO" schermate/condivisi.txt || { echo "::error::Classifica, luoghi condivisi o voci: qualcosa non va"; ERRORE=1; }
 acceso() { adb shell dumpsys power | grep "SCREEN_BRIGHT_WAKE_LOCK" | tee -a schermate/schermo.txt | grep -q "WindowManager"; }
 acceso || { echo "::error::La scelta di tenere lo schermo sempre acceso non funziona"; ERRORE=1; }
