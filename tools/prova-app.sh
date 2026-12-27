@@ -14,6 +14,10 @@ apri --es stile giorno --es notte mai --es fase casa --ez diario true; sleep 60;
 apri --es stile giorno --es notte sempre --es fase casa --ez raccolte true --es zoom 15.3; sleep 70; foto 1-notte-farmacie
 apri --es stile giorno --es notte mai --es fase casa --es zoom 15.3; sleep 45; foto 1-benzinai
 for g in benzinai farmacie; do apri --es stile giorno --es notte mai --es fase vicini --es pagina $g; sleep 22; foto 1-vicini-$g; done
+apri --es stile giorno --es notte mai --es fase cerca --es testo "'pm calzature ariano'" --ez scegli true; sleep 55; foto 1-cerca-scelta
+apri --es stile giorno --es notte mai --es fase cerca --es testo parrucchiere; sleep 25; foto 1-cerca
+adb shell svc wifi disable; adb shell svc data disable; sleep 4; apri --es stile giorno --es notte mai --es fase cerca --es testo "'pm calzature ariano'"; sleep 25; foto 1-cerca-senza-rete; adb shell svc wifi enable; adb shell svc data enable; sleep 12
+adb logcat -d | grep "ricerca" | tee schermate/ricerca.txt; grep "rete false" schermate/ricerca.txt | grep -q "PM Calzature" || { echo "::error::Senza rete le attività salvate non si trovano"; ERRORE=1; }
 for g in storico opzioni; do apri --es stile giorno --es notte mai --es fase pagina --es pagina $g --ez storico true; sleep 14; foto 6-$g-nuovo; done
 apri --es stile giorno --es notte mai --es fase passato --ez storico true; sleep 45; foto 6-passato
 apri --es stile giorno --es fase chiusa; sleep 75; foto 3-chiusa; adb logcat -d | grep 'chiusa \[' | tail -1 | tee schermate/chiusa.txt; grep -q evitato schermate/chiusa.txt || { echo "::error::Una strada segnalata come chiusa non viene evitata"; ERRORE=1; }

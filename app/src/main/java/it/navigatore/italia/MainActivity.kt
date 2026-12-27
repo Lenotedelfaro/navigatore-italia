@@ -61,6 +61,13 @@ class MainActivity : ComponentActivity() {
             intent.getStringExtra("zoom")?.toDoubleOrNull()?.let { m.guardaDa = it }
             if (intent.getStringExtra("fase") == "vicini") { m.apriVicini = intent.getStringExtra("pagina") ?: ""; return@launch }
             if (intent.getStringExtra("fase") == "casa") return@launch
+            if (intent.getStringExtra("fase") == "cerca") { // i suggerimenti che si vedono davvero, con quello che c'è in memoria e in rete
+                m.fissa(41.153, 15.089); delay(1500); val t = intent.getStringExtra("testo") ?: ""; val t0 = System.currentTimeMillis(); var l = emptyList<Luogo>(); m.controllaRete()
+                m.ricerca.suggerisci(t, 41.153, 15.089, emptyList(), m.memoria.tomtom, { m.online }, {}) { l = it }
+                android.util.Log.i("navigatore", "ricerca [$t] rete ${m.online} in ${System.currentTimeMillis() - t0} ms fra ${m.ricerca.attivita.quante} attività: ${l.take(6).joinToString(" / ") { it.nome + ", " + it.dove + " " + it.tipo }}")
+                val v = System.nanoTime(); repeat(5) { m.ricerca.attivita.cerca(t, 41.153, 15.089) }; android.util.Log.i("navigatore", "ricerca [$t] sul telefono: ${(System.nanoTime() - v) / 5_000_000} ms"); m.cercaTesto = t
+                if (intent.getBooleanExtra("scegli", false)) l.firstOrNull { it.tipo.startsWith(Attivita.INDICATIVO) }?.let { x -> delay(5000); m.vaiA(x); delay(8000); android.util.Log.i("navigatore", "ricerca: ${x.nome} da ${x.lat},${x.lon} a ${m.meta?.lat},${m.meta?.lon} ${m.meta?.dove}") }
+                return@launch }
             if (intent.getStringExtra("fase") == "doppio") { // un altro controllo scarica l'aggiornamento mentre l'app è aperta: deve comparire lo stesso
                 m.manutenzione(true); repeat(90) { if (m.aggiornamenti.pronta.isEmpty()) delay(500) }; delay(1500)
                 m.aggiornamenti.dimenticaPronta(); delay(300); val prima = m.aggiornamenti.pronta; m.manutenzione(true); delay(5000)

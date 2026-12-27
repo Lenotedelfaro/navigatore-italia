@@ -62,7 +62,7 @@ class Proposta(val route: Route, val minuti: Int)
 class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     val memoria = Memoria(app)
     val zone = Zone(app)
-    val ricerca = Ricerca()
+    val ricerca = Ricerca(Attivita(app))
     private val planner = Planner()
     private val fusione = Fusione()
     val sensori = Sensori(app, fusione)
@@ -227,6 +227,8 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
             inviaKm()
             try { abitudini.scambia(); posizione?.let { p -> abitudini.zona(listOf(p.lat to p.lon)) } } catch (e: Exception) { /* il sito non risponde: si riprova alla prossima apertura */ }
             if (memoria.rete != "mai") { raccolte.aggiorna(); divieti() }
+            // le attività intorno a sé, e quelle delle regioni salvate, si trovano anche senza rete
+            if (memoria.rete != "mai") try { posizione?.let { ricerca.attivita.porta("", it.lat, it.lon, true) }; if (puo()) ricerca.attivita.conserva(zone.salvate(), true) } catch (e: CancellationException) { throw e } catch (e: Exception) { /* si riprova alla prossima apertura */ }
             try { storico.sincronizza() } catch (e: Exception) { /* si riprova alla prossima apertura */ }
             if (memoria.rete != "mai" && zone.daControllare()) { zone.aggiornaCatalogo(); withContext(Dispatchers.Main) { zone.automatico(memoria.rete == "sempre", if (memoria.attiva("autozona")) posizione?.let { it.lat to it.lon } else null) } }
             if (memoria.rete != "mai" && aggiornamenti.daControllare() || subito) aggiornamenti.controlla(puo(), subito)
@@ -320,6 +322,12 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     fun vaiA(l: Luogo) {
         if (guida != null) { avviso = "Per cambiare destinazione termina prima la guida."; return }
         visto = null; meta = l; percorsi = emptyList(); errore = ""; meteo = ""; giro++
+        if (l.tipo.startsWith(Attivita.INDICATIVO)) { // dell'attività si conosce solo il centro della via o del paese
+            lavoro?.cancel(); controllaRete(); calcola = true; val si = online; val chiave = memoria.tomtom
+            viewModelScope.launch { val x = if (!si) null else withContext(Dispatchers.IO) { try { ricerca.esatta(l, chiave) } catch (e: Exception) { null } }; if (meta !== l || guida != null) return@launch
+                calcola = false; if (x == null) avviso = "Posizione indicativa: controlla l'indirizzo quando sei vicino"; vaiA(x ?: l.copy(tipo = "")) }
+            return
+        }
         if (l.nome != "Punto sulla mappa") { memoria.ricorda(l); luoghiCambiati() }
         ricalcola()
     }

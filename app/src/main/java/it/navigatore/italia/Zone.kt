@@ -48,6 +48,8 @@ class Zone(private val c: Context) {
     private fun pronto(n: String) = File(cartella, n).length() > 0
 
     fun mappe(): List<File> = cartella.listFiles { f -> f.name.endsWith(".pmtiles") && f.length() > 1000 }?.sortedBy { it.name } ?: emptyList()
+    /** Riquadri delle zone con la mappa sul telefono: ovest, sud, est, nord. */
+    fun salvate(): List<DoubleArray> = ZONE.filter { pronto("${it.id}.pmtiles") }.map { it.bbox }
     fun indici(): List<File> = cartella.listFiles { f -> f.name.endsWith(".db") && f.length() > 1000 }?.sortedBy { it.name } ?: emptyList()
 
     /** Chiamata lenta: legge dalla rete le dimensioni delle mappe. */

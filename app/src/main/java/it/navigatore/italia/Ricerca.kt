@@ -6,18 +6,17 @@ import it.navigatore.core.Http
 import it.navigatore.core.Planner
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 import java.net.URLEncoder
-import java.text.Normalizer
 
 /** Cerca luoghi negli indici sul telefono e, se c'è rete, su OpenStreetMap. */
-class Ricerca : Planner.Ztl {
+class Ricerca(val attivita: Attivita) : Planner.Ztl {
     private var db: List<SQLiteDatabase> = emptyList()
 
     @Synchronized fun apri(file: List<File>) {
@@ -25,7 +24,7 @@ class Ricerca : Planner.Ztl {
         db = file.mapNotNull { try { SQLiteDatabase.openDatabase(it.path, null, SQLiteDatabase.OPEN_READONLY) } catch (e: Exception) { null } }
     }
 
-    private fun piatto(s: String) = Normalizer.normalize(s.lowercase(), Normalizer.Form.NFD).replace(Regex("\\p{M}+"), "").replace(Regex("[^a-z0-9 ]"), " ").trim()
+    private fun piatto(s: String) = Attivita.piatto(s)
 
     @Synchronized fun offline(t: String, lat: Double, lon: Double): List<Luogo> {
         val parole = piatto(t).split(Regex(" +")).filter { it.isNotEmpty() }
@@ -52,29 +51,47 @@ class Ricerca : Planner.Ztl {
         val q = piatto(t).split(Regex(" +")).filter { it.isNotEmpty() }; if (q.isEmpty()) return emptyList()
         return voci.filter { v -> !v.x && piatto(v.luogo().nome + " " + v.n).split(Regex(" +")).let { p -> q.all { a -> p.any { it.startsWith(a) } } } }.map { it.luogo() }.take(4)
     }
-    /** Toglie i doppioni: stesso nome e stesso posto, anche se arrivano da fonti diverse. */
-    fun unisci(vararg l: List<Luogo>): List<Luogo> { val o = ArrayList<Luogo>()
-        for (x in l.toList().flatten()) { val n = piatto(x.nome); if (n.isNotEmpty() && o.none { y -> piatto(y.nome) == n && Geo.dist(y.lat, y.lon, x.lat, x.lon) < (if (x.tipo == "luogo" || y.tipo == "luogo") 4000 else 400) }) o += x }
-        return o.take(14) }
-    /** Suggerimenti mentre si scrive: subito i propri luoghi, poi l'indice sul telefono, poi la rete. Lo usano la ricerca e la simulazione. */
+    /** Toglie i doppioni, anche da fonti diverse: stesse parole nel nome e stesso posto, oppure un nome che contiene l'altro a pochi passi. */
+    fun unisci(vararg l: List<Luogo>): List<Luogo> { val o = ArrayList<Luogo>(); val k = ArrayList<Set<String>>()
+        for (x in l.toList().flatten()) { val n = piatto(x.nome); if (n.isEmpty()) continue; val a = n.split(' ').toSet().let { t -> (t - DA_POCO).ifEmpty { t } }
+            val doppio = o.indices.any { i -> val b = k[i]; val y = o[i]; val d = Geo.dist(y.lat, y.lon, x.lat, x.lon); val c = if (a.size < b.size) a else b; val g = if (a.size < b.size) b else a
+                val stesso = if (x.tipo == "luogo" || y.tipo == "luogo") 4000 else 400
+                d < stesso && g.containsAll(c) && (c.size == g.size || c.size > 1 && d < 120) }
+            if (!doppio) { o += x; k += a } }
+        return o.take(20) }
+    /** Mette insieme due elenchi alternandoli, prima i luoghi che contengono tutte le parole scritte. */
+    private fun intreccia(t: String, a: List<Luogo>, b: List<Luogo>): List<Luogo> { val o = (0 until maxOf(a.size, b.size)).flatMap { listOfNotNull(a.getOrNull(it), b.getOrNull(it)) }; val (si, no) = o.partition { it.tipo == "luogo" || Attivita.somiglia(t, it.nome + " " + it.dove) }; return si + no }
+    /** Suggerimenti mentre si scrive: subito i propri luoghi e quello che è sul telefono, poi la rete. Lo usano la ricerca e la simulazione. */
     suspend fun suggerisci(testo: String, lat: Double, lon: Double, voci: List<Voce>, chiave: String, rete: () -> Boolean, lavora: (Boolean) -> Unit, mostra: (List<Luogo>) -> Unit) {
         val t = testo.trim(); val miei = miei(t, voci); mostra(miei); if (t.length < 2) return
-        delay(120); val casa = withContext(Dispatchers.IO) { offline(t, lat, lon) }; mostra(unisci(miei, casa)); if (t.length < 3 || !rete()) return
-        delay(200); lavora(true)
+        delay(120); val casa = withContext(Dispatchers.IO) { offline(t, lat, lon) }; var att = withContext(Dispatchers.Default) { attivita.cerca(t, lat, lon) }; var tt = emptyList<Luogo>(); var osm = emptyList<Luogo>()
+        fun dai() { val sue = if (tt.isEmpty() && osm.isEmpty()) casa else casa.take(4); mostra(unisci(miei, intreccia(t, tt, att), sue, osm)) }
+        dai(); if (t.length < 3) return
+        val si = rete(); if (si) delay(200); lavora(true)
         try { coroutineScope {
-            val osm = async(Dispatchers.IO) { try { online(t, lat, lon, chiave.isEmpty()) } catch (e: CancellationException) { throw e } catch (e: Exception) { emptyList() } }
-            val tt = if (chiave.isEmpty()) emptyList() else withContext(Dispatchers.IO) { try { tomtom(t, lat, lon, chiave) } catch (e: CancellationException) { throw e } catch (e: Exception) { emptyList() } }
-            if (tt.isNotEmpty()) mostra(unisci(miei, tt, casa)); mostra(unisci(miei, tt, casa.take(4), osm.await())) } } finally { lavora(false) }
+            launch { val nuove = try { attivita.porta(t, lat, lon, si) } catch (e: CancellationException) { throw e } catch (e: Exception) { false }
+                if (nuove) { att = withContext(Dispatchers.Default) { attivita.cerca(t, lat, lon) }; if (att.isNotEmpty()) dai() } }
+            if (si) { launch { osm = withContext(Dispatchers.IO) { try { online(t, lat, lon, chiave.isEmpty()) } catch (e: CancellationException) { throw e } catch (e: Exception) { emptyList() } }; if (osm.isNotEmpty()) dai() }
+                if (chiave.isNotEmpty()) launch { tt = withContext(Dispatchers.IO) { try { tomtom(t, lat, lon, chiave) } catch (e: CancellationException) { throw e } catch (e: Exception) { emptyList() } }; if (tt.isNotEmpty()) dai() } }
+        } } finally { lavora(false) }
     }
+    /** Lento. Posizione esatta di un'attività di cui si conosce solo il centro della via o del paese; null se non si trova. */
+    fun esatta(l: Luogo, chiave: String): Luogo? { val (via, comune) = l.tipo.removePrefix(Attivita.INDICATIVO).split('|', limit = 2); fun vicino(la: Double, lo: Double) = Geo.dist(la, lo, l.lat, l.lon) < 12_000
+        if (chiave.isEmpty()) return if (via.isEmpty()) null else online("$via $comune", l.lat, l.lon, false).firstOrNull { vicino(it.lat, it.lon) }?.let { l.copy(lat = it.lat, lon = it.lon, tipo = "") }
+        tomtom(l.nome + " " + comune, l.lat, l.lon, chiave).firstOrNull { it.tipo == "negozio" && vicino(it.lat, it.lon) && Attivita.somiglia(l.nome, it.nome) }?.let { return l.copy(dove = it.dove.ifEmpty { l.dove }, lat = it.lat, lon = it.lon, tipo = "") }
+        if (via.isEmpty()) return null
+        val a = JSONObject(Http.get("https://api.tomtom.com/search/2/geocode/" + URLEncoder.encode("$via, $comune", "UTF-8").replace("+", "%20") + java.lang.String.format(java.util.Locale.ROOT, ".json?key=%s&countrySet=IT&limit=1&lat=%.4f&lon=%.4f", chiave, l.lat, l.lon), 5000)).getJSONArray("results"); if (a.length() == 0) return null
+        val o = a.getJSONObject(0); if (!Regex("Address|Street|Cross").containsMatchIn(o.optString("type"))) return null; val p = ingresso(o); return if (vicino(p.getDouble("lat"), p.getDouble("lon"))) l.copy(lat = p.getDouble("lat"), lon = p.getDouble("lon"), tipo = "") else null }
+    /** Di un negozio conta l'ingresso, non il centro dell'edificio. */
+    private fun ingresso(o: JSONObject): JSONObject { var p = o.getJSONObject("position"); o.optJSONArray("entryPoints")?.let { e -> for (k in 0 until e.length()) if (e.getJSONObject(k).optString("type") == "main") p = e.getJSONObject(k).getJSONObject("position") }; return p }
     /** Lento. Negozi, vie, numeri civici e paesi da TomTom, che conosce molte attività assenti in OpenStreetMap. */
     fun tomtom(t: String, lat: Double, lon: Double, chiave: String): List<Luogo> {
         val a = JSONObject(Http.get("https://api.tomtom.com/search/2/search/" + URLEncoder.encode(t, "UTF-8").replace("+", "%20") + java.lang.String.format(java.util.Locale.ROOT, ".json?key=%s&typeahead=true&countrySet=IT&language=it-IT&limit=8&lat=%.4f&lon=%.4f", chiave, lat, lon), 5000)).getJSONArray("results")
         return (0 until a.length()).mapNotNull { i -> val o = a.getJSONObject(i); val d = o.getJSONObject("address"); val poi = o.optJSONObject("poi")?.optString("name") ?: ""
             val via = listOf(d.optString("streetName"), d.optString("streetNumber")).filter { it.isNotEmpty() }.joinToString(" "); val comune = d.optString("municipality"); val prov = d.optString("countrySecondarySubdivision").takeIf { it != comune } ?: ""
             val paese = o.optString("type") == "Geography"; val nome = if (poi.isNotEmpty()) poi else if (paese || via.isEmpty()) d.optString("freeformAddress").replace(Regex("^\\d{5} "), "").substringBefore(",") else via
-            // di un negozio conta l'ingresso, non il centro dell'edificio
-            var p = o.getJSONObject("position"); o.optJSONArray("entryPoints")?.let { e -> for (k in 0 until e.length()) if (e.getJSONObject(k).optString("type") == "main") p = e.getJSONObject(k).getJSONObject("position") }
-            if (nome.isEmpty()) null else Luogo(nome, (if (poi.isNotEmpty()) listOf(via, comune) else listOf(if (nome == comune) "" else comune, prov)).filter { it.isNotEmpty() }.joinToString(", "), p.getDouble("lat"), p.getDouble("lon"), if (paese) "luogo" else "") }
+            val p = ingresso(o)
+            if (nome.isEmpty()) null else Luogo(nome, (if (poi.isNotEmpty()) listOf(via, comune) else listOf(if (nome == comune) "" else comune, prov)).filter { it.isNotEmpty() }.joinToString(", "), p.getDouble("lat"), p.getDouble("lon"), if (paese) "luogo" else if (poi.isNotEmpty()) "negozio" else "") }
     }
     /** [riserva]: Nominatim non ammette ricerche a ogni lettera, quindi si usa solo se non c'è altro. */
     fun online(t: String, lat: Double, lon: Double, riserva: Boolean = true): List<Luogo> {
@@ -144,6 +161,7 @@ class Ricerca : Planner.Ztl {
     }
 }
 
+private val DA_POCO = setOf("srl", "srls", "snc", "sas", "spa", "s", "r", "l", "n", "c", "a", "p", "di", "e", "il", "la", "da", "del", "della", "dei")
 /** Categorie di luoghi utili: come si trovano nell'indice salvato e in rete. */
 class Utile(val id: String, val nome: String, val generico: String, val raggio: Int, val sql: String, val filtro: String, vararg val tag: String)
 val UTILI = listOf(

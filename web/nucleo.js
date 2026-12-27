@@ -206,10 +206,20 @@ export class Anticipo {
   verso(r, a, p, rotta) { let m = null; for (let i = 1; i < r.pts.length && r.cum[i - 1] <= a; i++) { const g = dir(r.pts[i - 1], r.pts[i]); if (r.cum[i] - r.cum[i - 1] < .5 || Math.abs(ang(rotta, g)) > 32) continue; const [t, d] = proj(p, r.pts[i - 1], r.pts[i]); if (!m || d < m[1]) m = [r.cum[i - 1] + (r.cum[i] - r.cum[i - 1]) * t, d]; } return m; }
 }
 const piatto = (t) => t.toLowerCase().normalize('NFD').replace(/\p{M}+/gu, '').replace(/[^a-z0-9]+/g, ' ').trim();
-/** Toglie i doppioni: stesso nome e stesso posto, anche se arrivano da fonti diverse. */
-export function unisciLuoghi(...l) { const o = []; for (const x of l.flat()) { const n = piatto(x.nome ?? ''); if (n && !o.some((y) => piatto(y.nome) === n && dist(x.p, y.p) < (x.paese || y.paese ? 4000 : 400))) o.push(x); } return o.slice(0, 14); }
+/** Le parole di un nome senza accenti; le sigle puntate contano anche unite: "P.M. Calzature" vale "pm calzature". */
+export function parole(t, sigle = true) { const l = piatto(t).split(' ').filter(Boolean); if (!sigle) return l; const o = []; let u = ''; for (const x of [...l, '..']) { if (x.length === 1 && x >= 'a') { u += x; continue; } if (u.length > 1) o.push(u); u = ''; } return [...o, ...l]; }
+const DA_POCO = new Set(['srl', 'srls', 'snc', 'sas', 'spa', 's', 'r', 'l', 'n', 'c', 'a', 'p', 'di', 'e', 'il', 'la', 'da', 'del', 'della', 'dei']);
+/** Toglie i doppioni, anche da fonti diverse: stesse parole nel nome e stesso posto, oppure un nome che contiene l'altro a pochi passi. */
+export function unisciLuoghi(...l) {
+  const o = [], k = []; for (const x of l.flat()) {
+    const n = piatto(x.nome ?? ''); if (!n) continue; let a = new Set(n.split(' ').filter((w) => !DA_POCO.has(w))); if (!a.size) a = new Set(n.split(' '));
+    if (!o.some((y, i) => { const b = k[i], d = dist(x.p, y.p); if (d >= (x.paese || y.paese ? 4000 : 400)) return false; const [c, g] = a.size < b.size ? [a, b] : [b, a]; return [...c].every((w) => g.has(w)) && (c.size === g.size || c.size > 1 && d < 120); })) { o.push(x); k.push(a); }
+  } return o.slice(0, 20);
+}
+/** Mette insieme due elenchi alternandoli, prima i luoghi che contengono tutte le parole scritte. */
+export function intreccia(t, a, b) { const o = []; for (let i = 0; i < Math.max(a.length, b.length); i++) { if (a[i]) o.push(a[i]); if (b[i]) o.push(b[i]); } const si = (x) => x.paese || somiglia(t, x.nome + ' ' + (x.dove ?? '')); return [...o.filter(si), ...o.filter((x) => !si(x))]; }
 /** Vero se ogni parola scritta comincia una parola del luogo. */
-export function somiglia(t, nome) { const q = piatto(t).split(' ').filter(Boolean), p = piatto(nome).split(' '); return !!q.length && q.every((a) => p.some((b) => b.startsWith(a))); }
+export function somiglia(t, nome) { const q = parole(t, false), p = parole(nome); return !!q.length && q.every((a) => p.some((b) => b.startsWith(a))); }
 /** Negozi, vie, numeri civici e paesi da TomTom, che conosce molte attività assenti in OpenStreetMap. */
 export async function cercaTomTom(t, vicino, segnale, chiave) {
   const u = new URLSearchParams({ key: chiave, typeahead: 'true', countrySet: 'IT', language: 'it-IT', limit: '8' }); if (vicino) { u.set('lat', vicino[1].toFixed(4)); u.set('lon', vicino[0].toFixed(4)); }
@@ -217,8 +227,17 @@ export async function cercaTomTom(t, vicino, segnale, chiave) {
   return (await x.json()).results.map((o) => {
     const d = o.address, via = [d.streetName, d.streetNumber].filter(Boolean).join(' '), paese = o.type === 'Geography', c = d.municipality ?? '', nome = o.poi?.name ?? (paese || !via ? (d.freeformAddress ?? '').replace(/^\d{5} /, '').split(',')[0] : via);
     const q = o.entryPoints?.find((e) => e.type === 'main')?.position ?? o.position; // di un negozio conta l'ingresso
-    return { nome, dove: (o.poi ? [via, c] : [nome === c ? '' : c, d.countrySecondarySubdivision === c ? '' : d.countrySecondarySubdivision]).filter(Boolean).join(', '), p: [q.lon, q.lat], paese };
+    return { nome, dove: (o.poi ? [via, c] : [nome === c ? '' : c, d.countrySecondarySubdivision === c ? '' : d.countrySecondarySubdivision]).filter(Boolean).join(', '), p: [q.lon, q.lat], paese, negozio: !!o.poi };
   }).filter((o) => o.nome);
+}
+/** Posizione esatta di un'attività di cui si conosce solo il centro della via o del paese; se non si trova torna null. */
+export async function esatta(l, chiave) {
+  const vicino = (p) => dist(p, l.p) < 12000, qui = `lat=${l.p[1].toFixed(4)}&lon=${l.p[0].toFixed(4)}`, s = AbortSignal.timeout(5000);
+  if (chiave) {
+    const r = (await cercaTomTom(l.nome + ' ' + l.comune, l.p, s, chiave)).find((x) => x.negozio && vicino(x.p) && somiglia(l.nome, x.nome)); if (r) return { ...l, p: r.p, dove: r.dove || l.dove, incerto: false };
+    if (l.via) { const x = await fetch(`https://api.tomtom.com/search/2/geocode/${encodeURIComponent(l.via + ', ' + l.comune)}.json?key=${chiave}&countrySet=IT&limit=1&${qui}`, { signal: s }), o = x.ok ? (await x.json()).results[0] : null; if (o && /Address|Street|Cross/.test(o.type)) { const q = o.entryPoints?.find((e) => e.type === 'main')?.position ?? o.position; if (vicino([q.lon, q.lat])) return { ...l, p: [q.lon, q.lat], incerto: false }; } }
+  } else if (l.via) { const r = (await cerca(l.via + ' ' + l.comune, l.p, s, false)).find((x) => vicino(x.p)); if (r) return { ...l, p: r.p, incerto: false }; }
+  return null;
 }
 const unici = (l) => l.filter((a, i) => a.nome && !l.slice(0, i).some((b) => b.nome === a.nome && (b.dove === a.dove || !a.dove) && dist(a.p, b.p) < 400));
 /** [riserva]: Nominatim non ammette ricerche a ogni lettera, quindi si usa solo se non c'è altro. */
