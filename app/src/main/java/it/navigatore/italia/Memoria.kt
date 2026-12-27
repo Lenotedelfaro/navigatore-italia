@@ -83,6 +83,9 @@ class Memoria(c: Context) {
     /** Chiave del traffico messa a disposizione dal sito, se la persona non ne ha una sua. */
     var chiaveSito: String get() = _base; set(v) { _base = v; put("chiaveSito", v) }
     /** Vince la chiave del sito: una scritta a mano in passato potrebbe essere sbagliata. */
+    private var _autore by mutableStateOf(p.getString("autore", "")!!)
+    /** Il nome in fondo al menu, letto dal sito. */
+    var autore: String get() = _autore; set(v) { _autore = v; put("autore", v) }
     val tomtom: String get() = chiaveSito.ifEmpty { chiave }
     val traffico: String get() = if (attiva("traffico")) tomtom else ""
     private var _conto by mutableStateOf(p.getString("conto", "")!!)

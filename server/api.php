@@ -5,6 +5,8 @@ header('Content-Type: application/json; charset=utf-8'); header('Cache-Control: 
 
 class Errore extends Exception {}
 function esci($d, $c = 200) { http_response_code($c); echo json_encode($d, JSON_UNESCAPED_UNICODE); exit; }
+/** Il nome in fondo al menu: si scrive solo nella copia caricata sul sito, non in questo archivio pubblico. */
+const AUTORE = '%AUTORE%';
 function no($t, $c = 400) { throw new Errore($t, $c); }
 function testo($v, $n) { $s = is_scalar($v) ? trim(preg_replace('/[\x00-\x1F\x7F]+/u', ' ', (string)$v)) : ''; return function_exists('mb_substr') ? mb_substr($s, 0, $n, 'UTF-8') : substr($s, 0, $n); }
 function numero($v, $a, $b) { if (!is_numeric($v)) no('Dati non validi.'); $x = (float)$v; if (!is_finite($x) || $x < $a || $x > $b) no('Dati non validi.'); return $x; }
@@ -236,7 +238,7 @@ try {
   $corpo = file_get_contents('php://input', false, null, 0, 60001); if (strlen($corpo) > 60000) no('Richiesta troppo grande.', 413);
   $r = json_decode($corpo, true); if (!is_array($r) || !isset($r['azione']) || !is_string($r['azione'])) no('Richiesta non valida.');
   $ora = time(); $az = $r['azione'];
-  if ($az === 'base') esci(['tomtom' => isset($conf['tomtom']) ? trim((string)$conf['tomtom']) : '', 'pagina' => pagina()]); // uguale per tutti, senza accesso
+  if ($az === 'base') esci(['autore' => AUTORE[0] === '%' ? '' : AUTORE, 'tomtom' => isset($conf['tomtom']) ? trim((string)$conf['tomtom']) : '', 'pagina' => pagina()]); // uguale per tutti, senza accesso
   $db = archivio($conf);
   if ($az === 'segnali') { // autovelox mobili segnalati nelle ultime tre ore, senza dire da chi
     $s = numero(isset($r['s']) ? $r['s'] : null, -90, 90); $w = numero(isset($r['w']) ? $r['w'] : null, -180, 180); $n = numero(isset($r['n']) ? $r['n'] : null, -90, 90); $e = numero(isset($r['e']) ? $r['e'] : null, -180, 180); $l = [];

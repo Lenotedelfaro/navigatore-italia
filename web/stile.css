@@ -143,3 +143,4 @@ dialog{touch-action:manipulation}dialog.tastiera{margin-top:0;margin-bottom:auto
 @keyframes ascolta{50%{box-shadow:0 0 0 10px #c8171e40}}@media (prefers-reduced-motion:reduce){#ascolto span{animation:none}}
 #b-mic2{width:50px;height:50px;border:0;border-radius:12px;background:var(--su);color:var(--ink);box-shadow:0 3px 12px #0c1e3c40;display:grid;place-items:center;padding:0;margin-bottom:6px;pointer-events:auto}
 @media(max-width:600px){.in-guida:has(#domanda:not([hidden])) #lato{visibility:hidden}}
+.firma{text-align:center;padding:16px 0 2px;font-size:15px;line-height:21px}.firma b{display:block;font-weight:700}.firma a{color:var(--pri);font-weight:700;display:inline-block;padding:6px 10px}[data-stile=plastico] .firma a{color:var(--ink)}

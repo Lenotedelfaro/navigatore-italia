@@ -238,7 +238,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     var occupato by mutableStateOf(false); private set
     private fun puo() = memoria.rete == "sempre" || memoria.rete == "wifi" && aggiornamenti.wifi()
     /** Impostazioni comuni, uguali per tutti: la chiave del traffico arriva da qui. */
-    private suspend fun leggiBase() = withContext(Dispatchers.IO) { try { val k = amici.chiedi("base").optString("tomtom"); if (k != memoria.chiaveSito) withContext(Dispatchers.Main) { memoria.chiaveSito = k } } catch (e: CancellationException) { throw e } catch (e: Exception) { /* servizio facoltativo */ } }
+    private suspend fun leggiBase() = withContext(Dispatchers.IO) { try { val b = amici.chiedi("base"); val k = b.optString("tomtom"); val n = b.optString("autore"); if (n.isNotEmpty() && n != memoria.autore) withContext(Dispatchers.Main) { memoria.autore = n }; if (k != memoria.chiaveSito) withContext(Dispatchers.Main) { memoria.chiaveSito = k } } catch (e: CancellationException) { throw e } catch (e: Exception) { /* servizio facoltativo */ } }
     private var controllo: Job? = null
     /** All'apertura: aggiorna da solo app e mappe, secondo la rete scelta. */
     fun manutenzione(subito: Boolean = false) {

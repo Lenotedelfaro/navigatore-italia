@@ -781,6 +781,7 @@ private fun quante(c: Int, p: Int) = (if (c == 1) "1 città" else "$c città") +
     Riga2(Ic.STRATI, "Aspetto della mappa", "Stile, notte, traffico e luoghi") { vai("stile") }
     Riga2(Ic.REGOLA, "Impostazioni", "Percorsi, avvisi, traffico e account") { vai("opzioni") }
     if (a.pronta.isEmpty()) Riga2(Ic.AGGIORNA, "Aggiorna dal sito", "Versione installata: ${BuildConfig.VERSION_NAME}") { m.manutenzione(true); vai("app") }
+    val ctx = LocalContext.current; Column(Modifier.fillMaxWidth().padding(top = 10.dp, bottom = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) { if (m.memoria.autore.isNotEmpty()) T(m.memoria.autore, dim = 15.sp, peso = Medio); T("lenotedelfaro.it", Modifier.clickable { try { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.lenotedelfaro.it"))) } catch (e: Exception) { m.avviso = "Non trovo un browser" } }.padding(8.dp, 6.dp), 15.sp, Medio, k.primo) }
 }
 
 @Composable private fun Luoghi(m: Motore, andato: () -> Unit, chiudi: () -> Unit) = Pagina("Preferiti e destinazioni", chiudi) { val k = LocalTinte.current; val o = m.memoria; var quale by remember { mutableStateOf(if (o.preferiti.isEmpty()) "r" else "p") }
