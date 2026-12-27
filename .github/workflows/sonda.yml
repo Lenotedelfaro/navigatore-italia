@@ -1,0 +1,19 @@
+name: Passo dell'app
+on: { push: { branches: [sonda] } }
+permissions: { contents: write, actions: read }
+jobs:
+  passo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy: { fail-fast: false, matrix: { v: [vecchia, nuova], n: [1, 2] } }
+    steps:
+      - uses: actions/checkout@v4
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          mkdir apk; if [ ${{ matrix.v }} = vecchia ]; then gh release download app -R $GITHUB_REPOSITORY -p Navigatore-Italia-emulatore.apk -D apk; else gh run download 52167853313 -R $GITHUB_REPOSITORY -n uscita -D uscita; cp uscita/Navigatore-Italia-emulatore.apk apk/; fi; ls -la apk
+      - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with: { api-level: 34, target: google_apis, arch: x86_64, profile: pixel_6, ram-size: 6144M, cores: 4, disk-size: 9G, disable-animations: true, emulator-options: '-no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none', script: "V=${{ matrix.v }}${{ matrix.n }} APK=apk/Navigatore-Italia-emulatore.apk sh misure-codice/passo.sh" }
+      - if: always()
+        run: |
+          mkdir /tmp/f && cp schermate/*.png /tmp/f/ && cd /tmp/f && git init -q -b foto-${{ matrix.v }}${{ matrix.n }} && git add -A && git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm foto && git push -fq https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY foto-${{ matrix.v }}${{ matrix.n }}

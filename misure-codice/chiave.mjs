@@ -1,0 +1,2 @@
+import fs from 'node:fs'; let b; for (let k = 0; k < 4 && !b; k++) try { b = await (await fetch('https://www.lenotedelfaro.it/app/nav/api.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ azione: 'base' }), signal: AbortSignal.timeout(20000) })).json(); } catch (e) { await new Promise((r) => setTimeout(r, 3000)); }
+if (!b) { console.log('sito non raggiungibile da qui'); process.exit(0); } console.log('::add-mask::' + b.tomtom); fs.appendFileSync(process.env.GITHUB_ENV, 'TT=' + b.tomtom + '\n');

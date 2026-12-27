@@ -1,0 +1,8 @@
+import duckdb,urllib.request,re
+x=urllib.request.urlopen('https://overturemaps-us-west-2.s3.amazonaws.com/?list-type=2&prefix=release/&delimiter=/',timeout=30).read().decode(); r=sorted(re.findall(r'<Prefix>release/([^<]+)/</Prefix>',x))[-1]
+c=duckdb.connect(); c.execute("INSTALL httpfs;LOAD httpfs;INSTALL spatial;LOAD spatial;SET s3_region='us-west-2';")
+c.execute(f"CREATE TABLE it AS SELECT names.primary nome,addresses[1].freeform via,addresses[1].locality com,confidence cf,round(bbox.xmin,5) lon,round(bbox.ymin,5) lat,sources[1].dataset f,taxonomy.primary t FROM read_parquet('s3://overturemaps-us-west-2/release/{r}/theme=places/type=place/*') WHERE bbox.xmin BETWEEN 6.6 AND 18.6 AND bbox.ymin BETWEEN 35.4 AND 47.1 AND addresses[1].country='IT' AND operating_status IS DISTINCT FROM 'permanently_closed' AND confidence>=.2")
+rows=c.execute("SELECT coalesce(t,'-'),count(*) n FROM it GROUP BY 1 ORDER BY 2 DESC").fetchall(); tot=sum(b for _,b in rows); print('ESITO categorie',len(rows),'tot',tot,'prime 520 =',sum(b for _,b in rows[:520]))
+for i in range(0,520,14): print('ESITO  ',', '.join(f'{a} {b}' for a,b in rows[i:i+14]))
+print('ESITO punti condivisi per fonte',c.execute("WITH g AS (SELECT lat,lon,count(*) n,count(DISTINCT lower(regexp_replace(coalesce(via,''),'[0-9].*',''))) v FROM it GROUP BY 1,2) SELECT f,count(*),count(*) FILTER(n>=8 AND v>=4),count(*) FILTER(n>=8 AND v>=4 AND via IS NULL) FROM it JOIN g USING(lat,lon) GROUP BY 1 ORDER BY 2 DESC LIMIT 5").fetchall())
+print('ESITO peggiori',c.execute("SELECT lat,lon,count(*) n,count(DISTINCT lower(via)) v,any_value(com),any_value(via) FROM it GROUP BY 1,2 ORDER BY v DESC LIMIT 12").fetchall())
