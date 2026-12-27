@@ -66,8 +66,8 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         val f = x.queryRenderedFeatures(android.graphics.RectF(c.x - r, c.y - r, c.x + r, c.y + r), *ids.toTypedArray()).firstOrNull { it.geometry() is org.maplibre.geojson.Point } ?: return false
         val g = f.geometry() as org.maplibre.geojson.Point; fun t(k: String) = if (f.hasNonNullValueForProperty(k)) f.getStringProperty(k) else ""
         if (f.hasNonNullValueForProperty("iscritto")) { val id = f.getNumberProperty("iscritto").toInt(); m.vaiA((m.iscritti.tutti.firstOrNull { it.id == id } ?: return false).luogo()); return true }
-        val tipo = f.getStringProperty("icona")?.let { "farmacia" } ?: if (f.hasProperty("tutti") || t("class") == "fuel") "benzinaio" else if (t("subclass") in setOf("mall", "department_store")) "commerciali" else "pizzerie"
-        m.vaiA(Luogo(t("name:it").ifEmpty { t("name").ifEmpty { "Distributore" } }, "", g.latitude(), g.longitude(), tipo)); return true
+        val tipo = f.getStringProperty("icona")?.let { "farmacia" } ?: if (f.hasProperty("tutti") || t("class") == "fuel") "benzinaio" else if (t("tipo").isNotEmpty()) t("tipo") else if (t("subclass") in setOf("mall", "department_store")) "commerciali" else when (t("class")) { "railway" -> "stazioni"; "bus" -> "fermate"; "parking" -> "parcheggi"; "bar", "cafe", "beer" -> "bar"; "restaurant", "fast_food" -> "pizzerie"; else -> if (t("subclass") == "tobacco") "tabacchi" else "negozi" }
+        m.vaiA(Luogo(t("name:it").ifEmpty { t("name").ifEmpty { UTILI.firstOrNull { it.id == tipo }?.generico ?: "Distributore" } }, "", g.latitude(), g.longitude(), tipo)); return true
     }
 
     /** Ricarica lo stile se è cambiato qualcosa. */
@@ -231,10 +231,13 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         if (alLavoro || t - guardati < 700_000_000L) return; guardati = t; val s = stile ?: return; val c = x.cameraPosition; val p = c.target ?: return; val z = c.zoom; val r = m.raccolte; iscritti(x, s, z)
         val b = m.memoria.attiva("utile-benzinai") && r.benzinai.isNotEmpty() && z > 11.2; val f = m.memoria.attiva("utile-farmacie") && r.farmacie.isNotEmpty() && z > 9.8
         val raggio = (width.coerceAtLeast(height) / resources.displayMetrics.density * 40075016.7 / 512 / Math.pow(2.0, z) * Math.cos(Math.toRadians(p.latitude)) * 1.1).coerceIn(900.0, 40_000.0); val q = raggio / 111_000 * 0.3
-        val chi = "${Math.round(p.latitude / q)} ${Math.round(p.longitude / q)} ${Math.round(Math.log(raggio) * 3)} $b $f ${m.memoria.carburante} ${r.versione} ${System.currentTimeMillis() / 300_000} ${System.identityHashCode(s)}"
+        val quali = if (z < 14.4) emptySet() else setOf("bar", "tabacchi", "negozi").filter { m.memoria.attiva("utile-$it") && (it != "negozi" || z >= 14.9) }.toSet()
+        val chi = "${Math.round(p.latitude / q)} ${Math.round(p.longitude / q)} ${Math.round(Math.log(raggio) * 3)} $b $f $quali ${m.memoria.carburante} ${r.versione} ${System.currentTimeMillis() / 300_000} ${System.identityHashCode(s)}"
         if (chi == visti) return; visti = chi; alLavoro = true; val la = p.latitude; val lo = p.longitude; val k = m.memoria.carburante
         fuori.execute { val vuoto = """{"type":"FeatureCollection","features":[]}"""; val a = if (b) r.disegnaBenzinai(la, lo, raggio, k) else vuoto; val d = if (f) r.disegnaFarmacie(la, lo, raggio) else vuoto
-            post { alLavoro = false; if (stile === s) { for ((id, g) in listOf("prezzi" to a, "farmacie" to d)) if (inviati[id] != g) { inviati[id] = g; s.getSourceAs<GeoJsonSource>(id)?.setGeoJson(g) } } } }
+            val v = m.ricerca.attivita; val n = if (quali.isEmpty()) vuoto else { try { v.attorno(la, lo, raggio, m.online) } catch (e: Exception) { /* si mostrano quelle che ci sono */ }
+                v.sullaMappa(la, lo, raggio.coerceAtMost(2500.0), quali).withIndex().joinToString(",", "{\"type\":\"FeatureCollection\",\"features\":[", "]}") { (i, y) -> "{\"type\":\"Feature\",\"properties\":{\"name\":${JSONObject.quote(y.nome)},\"tipo\":\"${y.tipo}\",\"ordine\":$i},\"geometry\":{\"type\":\"Point\",\"coordinates\":[${y.lon},${y.lat}]}}" } }
+            post { alLavoro = false; if (stile === s) { for ((id, g) in listOf("prezzi" to a, "farmacie" to d, "attivita" to n)) if (inviati[id] != g) { inviati[id] = g; s.getSourceAs<GeoJsonSource>(id)?.setGeoJson(g) } } } }
     }
 
     fun parti() { if (!attiva) { attiva = true; ultimo = 0; Choreographer.getInstance().postFrameCallback(this) } }

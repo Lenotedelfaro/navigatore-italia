@@ -154,6 +154,37 @@
 }
 },
 {
+"t": "Cerca un tabaccaio",
+"r": {
+"az": "vicini",
+"k": "tabacchi",
+"primo": false
+}
+},
+{
+"t": "Portami alla stazione",
+"r": {
+"az": "vicini",
+"k": "stazioni",
+"primo": true
+}
+},
+{
+"t": "Portami alla stazione di Benevento",
+"r": {
+"az": "vai",
+"a": "stazione di benevento"
+}
+},
+{
+"t": "negozi qui vicino",
+"r": {
+"az": "vicini",
+"k": "negozi",
+"primo": false
+}
+},
+{
 "t": "cerca un centro commerciale",
 "r": {
 "az": "vicini",

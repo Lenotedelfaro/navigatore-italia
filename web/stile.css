@@ -96,6 +96,8 @@ dialog .tre button{font-size:14px}
 #lato #b-menu2{display:none}.in-guida #lato #b-menu2{display:grid}
 @media(max-width:600px){.con-percorso:not(.in-guida) #lato{grid-template-columns:repeat(2,46px);gap:8px;top:max(78px,calc(env(safe-area-inset-top) + 72px))}.con-percorso:not(.in-guida) #lato button{width:46px;height:46px}}
 @media(max-height:640px){.in-guida #lato{grid-template-columns:repeat(2,50px)}}
+/* schermo basso: con tutti i tasti in fila si finirebbe sopra il riquadro della velocità, gli altri si aprono con i tre punti */
+@media(orientation:portrait) and (max-height:790px){.in-guida #lato #b-tasti{display:grid!important}.in-guida:not(.tutti) #lato :is(#b-menu2,#b-stile,#b-3d,#b-intero),.in-guida:not(.tutti):not(.altrove) #lato #b-qui{display:none}.in-guida.tutti #lato{grid-template-columns:repeat(2,50px);direction:rtl}}
 .tinte{display:flex;height:22px;border-radius:7px;overflow:hidden;margin-bottom:9px;box-shadow:inset 0 0 0 1px #0002}.tinte i{flex:1}
 .stato{margin:0 0 10px;padding:11px 14px 9px;border-radius:12px;background:var(--cam);font-size:15px;font-weight:700}.stato[data-ok="1"]{color:var(--ok)}.stato[data-ok="0"]{color:var(--ter)}
 .legenda{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mut)}.legenda span{display:flex;align-items:center;gap:7px}.legenda i{width:22px;height:6px;border-radius:3px}

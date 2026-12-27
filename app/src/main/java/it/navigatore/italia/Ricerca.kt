@@ -174,7 +174,11 @@ val UTILI = listOf(
     Utile("bar", "Bar", "Bar", 2000, "tipo='bar'", "[\"amenity\"~\"^(bar|cafe)\$\"]", "amenity:bar", "amenity:cafe"),
     Utile("ristoranti", "Ristoranti", "Ristorante", 2500, "tipo='ristorante'", "[\"amenity\"=\"restaurant\"]", "amenity:restaurant"),
     Utile("parcheggi", "Parcheggi", "Parcheggio", 1500, "tipo='parcheggio'", "[\"amenity\"=\"parking\"][\"access\"!~\"private|customers\"]", "amenity:parking"),
+    Utile("stazioni", "Stazioni", "Stazione", 15000, "tipo='stazione'", "[\"railway\"~\"^(station|halt)\$\"]", "railway:station", "railway:halt"),
+    Utile("fermate", "Fermate autobus", "Fermata", 1500, "tipo='fermata'", "[\"highway\"=\"bus_stop\"]", "highway:bus_stop"),
+    Utile("tabacchi", "Tabacchi", "Tabaccheria", 3000, "tipo='tabacchi'", "[\"shop\"=\"tobacco\"]", "shop:tobacco"),
+    Utile("negozi", "Negozi", "Negozio", 1500, "tipo='negozio'", "[\"shop\"]", "shop"),
     Utile("ricarica", "Colonnine", "Colonnina di ricarica", 6000, "tipo='ricarica'", "[\"amenity\"=\"charging_station\"]", "amenity:charging_station"),
 )
 /** Le categorie che hanno un simbolo sulla mappa. */
-val SULLA_MAPPA = UTILI.filter { it.id in setOf("benzinai", "farmacie", "pizzerie", "commerciali") }
+val SULLA_MAPPA = listOf("benzinai", "farmacie", "stazioni", "fermate", "parcheggi", "bar", "tabacchi", "negozi", "pizzerie", "commerciali").map { id -> UTILI.first { it.id == id } }

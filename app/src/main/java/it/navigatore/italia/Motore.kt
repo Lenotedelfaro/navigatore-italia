@@ -59,6 +59,9 @@ data class Area(val nome: String, val tra: Int, val prezzo: String)
 /** Un percorso più rapido trovato durante il viaggio. */
 class Proposta(val route: Route, val minuti: Int)
 
+/** Categorie che si cercano anche nell'archivio delle attività. */
+private val SOLO_ARCHIVIO = setOf("bar", "tabacchi", "negozi")
+
 class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     val memoria = Memoria(app)
     val zone = Zone(app)
@@ -272,7 +275,10 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
         if (u.id == "benzinai" && raccolte.benzinai.isNotEmpty()) return raccolte.benzinaiVicini(p.lat, p.lon, 15_000.0, 60).map { it.luogo() }
         if (u.id == "farmacie" && raccolte.farmacie.isNotEmpty()) return raccolte.farmacieVicine(p.lat, p.lon, 15_000.0, 60).map { it.luogo() }
         val casa = withContext(Dispatchers.IO) { ricerca.vicini(u, p.lat, p.lon) }
-        val l = if (casa.isNotEmpty() || !online) casa else withContext(Dispatchers.IO) { ricerca.viciniOnline(u, p.lat, p.lon) }
+        var l = if (casa.isNotEmpty() || !online) casa else withContext(Dispatchers.IO) { try { ricerca.viciniOnline(u, p.lat, p.lon) } catch (e: java.io.IOException) { if (u.id in SOLO_ARCHIVIO) emptyList() else throw e } }
+        if (u.id in SOLO_ARCHIVIO) { // nei paesi l'archivio delle attività ne conosce molti di più
+            val a = withContext(Dispatchers.IO) { ricerca.attivita.attorno(p.lat, p.lon, 8000.0, online); ricerca.attivita.sullaMappa(p.lat, p.lon, 8000.0, setOf(u.id), 400) }
+            l = (l + a.filter { x -> l.none { Geo.dist(it.lat, it.lon, x.lat, x.lon) < 40 } }.map { Luogo(it.nome, "", it.lat, it.lon) }).sortedBy { Geo.dist(p.lat, p.lon, it.lat, it.lon) }.take(25) }
         // prima i più vicini, ma chi è scelto dagli iscritti o da me vale come se fosse più vicino
         return l.map { it.copy(tipo = u.id) }.sortedBy { x -> Geo.dist(p.lat, p.lon, x.lat, x.lon) / (1 + 0.25 * minOf(abitudini.persone(x), 8) + 0.4 * minOf(maxOf(abitudini.mieVisite(x) - 1, 0), 3)) }
     }
@@ -313,7 +319,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
 
     fun apriZone() { viewModelScope.launch(Dispatchers.IO) { ricerca.apri(zone.indici()); planner.names = StreetNames(zone.mappe().mapNotNull { try { PmTiles(it) } catch (e: Exception) { null } }) } }
 
-    fun stileMappa() = Stile.crea(getApplication(), stile, zone.mappe(), online, memoria.tomtom, memoria.attiva("traffico"), modo == "piedi", raccolte.benzinai.isNotEmpty(), raccolte.farmacie.isNotEmpty(), risparmia, memoria::attiva)
+    fun stileMappa() = Stile.crea(getApplication(), stile, zone.mappe(), online, memoria.tomtom, memoria.attiva("traffico"), modo == "piedi", raccolte.benzinai.isNotEmpty(), raccolte.farmacie.isNotEmpty(), ricerca.attivita.pronto, risparmia, memoria::attiva)
 
     /** Le strade da non fare: quelle della mappa, quelle dette dagli iscritti e le mie. */
     private fun divieti() { planner.vietate = raccolte.vietate; val l = raccolte.chiuse + memoria.chiuse.map { it.second }; planner.segnalate = if (l.isEmpty()) null else it.navigatore.core.Vietate.di(l) }
@@ -539,7 +545,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
             (if (gia != null) try { gia.await() } catch (e: CancellationException) { ensureActive(); null } else null)?.takeIf { it.vicino(lat, lon, 700.0) < 20 } ?: Rientro.cerca(planner, vecchia, fatto, q)
         } } else null
         val rete = if (inRete) viewModelScope.async(Dispatchers.Default) { runCatching { planner.plan(q, true) } } else null
-        fun usa(r: Route, da: String, come: String) { percorsi = listOf(r); fonte = da; scelto = 0; inizia(r); android.util.Log.i("navigatore", "ricalcolo $come in ${SystemClock.elapsedRealtime() - t0} ms, ${r.meters.toInt()} m") }
+        fun usa(r: Route, da: String, come: String) { percorsi = listOf(r); fonte = da; scelto = 0; inizia(r); annuncia(r); android.util.Log.i("navigatore", "ricalcolo $come in ${SystemClock.elapsedRealtime() - t0} ms, ${r.meters.toInt()} m") }
         lavoro = viewModelScope.launch {
             try {
                 // vale il primo che arriva: il rientro se riporta quasi subito sul percorso di prima, altrimenti il calcolo nuovo con il traffico
@@ -563,6 +569,10 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
         }
     }
 
+    private var annunciato = 0L
+    /** Il percorso è cambiato: si scrive sempre, a voce una volta ogni tanto. */
+    private fun annuncia(r: Route) { val t = SystemClock.elapsedRealtime(); if (annunciato == 0L || t - annunciato > 20_000) { annunciato = t; parla("Ricalcolo il percorso.") }
+        avviso = "Nuovo percorso: arrivo alle " + java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT, java.util.Locale.ITALY).format(java.util.Date(System.currentTimeMillis() + (r.seconds * 1000).toLong())) }
     /** Il rientro va bene subito; intanto, se fa perdere tempo, si guarda se conviene un'altra strada. */
     private fun confronta(corto: Route, prima: Double, q: RouteRequest, rete: kotlinx.coroutines.Deferred<Result<it.navigatore.core.Planner.Result>>?) {
         if (rete == null && corto.seconds < prima + 90) return // si è rientrati quasi senza perdere tempo: inutile consumare batteria
@@ -593,7 +603,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     /** Si è entrati in una strada sbagliata già prevista: la via per riprendere il percorso c'è già. */
     private fun riprendi(r: Route, lat: Double, lon: Double, restava: Double) {
         val a = meta ?: return; lavoro?.cancel(); migliora?.cancel(); sospetto = null; calcola = false; ultimoRicalcolo = SystemClock.elapsedRealtime()
-        percorsi = listOf(r); scelto = 0; inizia(r); android.util.Log.i("navigatore", "ricalcolo già pronto in 0 ms, ${r.meters.toInt()} m")
+        percorsi = listOf(r); scelto = 0; inizia(r); annuncia(r); android.util.Log.i("navigatore", "ricalcolo già pronto in 0 ms, ${r.meters.toInt()} m")
         if (r.seconds > restava + 60) { controllaRete(); planner.tomtomKey = memoria.traffico; confronta(r, restava, richiesta(lat, lon, a).apply { alternatives = 0; attesa = 6000 }, null) }
     }
 

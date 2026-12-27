@@ -1,6 +1,6 @@
 // Pacchetti vocali: voci da scaricare e la propria voce registrata. Una frase della guida diventa una fila di registrazioni brevi.
 import FRASI from './frasi.js';
-import { contesto } from './strada.js';
+import { contesto, scorre } from './strada.js';
 export { FRASI };
 const SEDE = 'https://raw.githubusercontent.com/Lenotedelfaro/navigatore-italia/voci/', MAZZO = 'partiora-voci';
 const mazzo = () => caches.open(MAZZO), nome = (id, k) => `/voci/${id}/${k}`;
@@ -26,20 +26,25 @@ export function chiavi(testo) {
 }
 
 // --- lettore ---
-let pronte = new Map(), attivo = '', coda = 0, manopola = null, forza = 1;
+let pronte = new Map(), attivo = '', carico = null, coda = 0, manopola = null, forza = 1;
 /** Volume delle registrazioni: 1 è quello normale, fino a 2. */
 export function volume(x) { forza = x; if (manopola) manopola.gain.value = x; }
 const uscita = (c) => { if (!manopola || manopola.context !== c) { manopola = c.createGain(); manopola.gain.value = forza; manopola.connect(c.destination); } return manopola; }; const suonano = new Set();
 /** Porta in memoria le registrazioni del pacchetto; senza rete valgono quelle salvate. */
-export async function carica(id) {
-  if (id === attivo && pronte.size) return pronte.size; attivo = id; pronte = new Map(); if (!id) return 0; const c = contesto(), m = await mazzo(); if (!c) { attivo = ''; return 0; } const mie = new Map();
-  for (const { k } of FRASI) { const r = await m.match(nome(id, k)); if (r) try { mie.set(k, await c.decodeAudioData(await r.arrayBuffer())); } catch (e) { console.warn('voce', k, e); } } if (attivo === id) pronte = mie; return mie.size;
+export function carica(id) {
+  if (id === attivo && (carico || pronte.size)) return carico ?? Promise.resolve(pronte.size); attivo = id; pronte = new Map(); carico = null; if (!id) return Promise.resolve(0);
+  const p = carico = (async () => { // si leggono senza accendere l'audio, così sono pronte prima del primo tocco
+    const O = window.OfflineAudioContext ?? window.webkitOfflineAudioContext, c = O ? new O(1, 1, 44100) : contesto(), m = await mazzo(), mie = new Map(); if (!c) return 0;
+    for (const { k } of FRASI) { const r = await m.match(nome(id, k)); if (r) try { mie.set(k, await c.decodeAudioData(await r.arrayBuffer())); } catch (e) { console.warn('voce', k, e); } } if (carico === p) pronte = mie; return mie.size;
+  })(); p.catch(() => {}).then(() => { if (carico === p) { carico = null; if (!pronte.size) attivo = ''; } }); return p;
 }
 const PAUSA = { tra: .02, per: .03, poi: .03 };
 /** Dice la frase con il pacchetto scelto; falso se non può, e allora parla la voce del dispositivo. Se l'audio della pagina non si accende chiama [altrimenti]; [fine] quando ha finito. */
 let finita = 0;
 export function di(testo, altrimenti, fine) {
-  const c = contesto(), l = chiavi(testo); if (!c || !l || !pronte.size || l.some((k) => !pronte.has(k))) return false; if (c.state !== 'running') { c.resume(); if (altrimenti) setTimeout(() => { if (c.state !== 'running') { zitto(); altrimenti(); } }, 700); }
+  const c = contesto(), l = chiavi(testo); if (!c || !l || !pronte.size || l.some((k) => !pronte.has(k))) return false; if (c.state !== 'running') c.resume().catch(() => {}); const prima = c.currentTime;
+  // se dopo poco l'audio non è andato avanti la frase non si sente: si riaccende e si ripete, altrimenti la dice la voce del telefono
+  if (altrimenti) setTimeout(async () => { if (c.state === 'running' && c.currentTime > prima + .1) return; zitto(); if (await scorre() && di(testo)) return; altrimenti(); }, 700);
   let t = Math.max(c.currentTime + .03, coda); for (const [i, k] of l.entries()) { const s = c.createBufferSource(); s.buffer = pronte.get(k); s.connect(uscita(c)); if (k === 'poi' && i) t += .12; s.start(t); suonano.add(s); s.onended = () => suonano.delete(s); t += s.buffer.duration + (PAUSA[k] ?? .1); } coda = t + .25; clearTimeout(finita); if (fine) finita = setTimeout(fine, (coda - c.currentTime) * 1000 + 300); return true;
 }
 export function zitto() { for (const s of suonano) try { s.stop(); } catch { /* già finita */ } suonano.clear(); coda = 0; }
@@ -49,13 +54,13 @@ export async function ascolta(id, k) { const c = contesto(), r = await (await ma
 export async function catalogo() { const r = await fetch(SEDE + 'indice.json', { signal: AbortSignal.timeout(15000) }); if (!r.ok) throw new Error('Elenco delle voci non disponibile.'); return r.json(); }
 async function apri(id, j) {
   const m = await mazzo(); let n = 0; for (const { k } of FRASI) { const b = j.clip?.[k]; if (typeof b !== 'string' || b.length > 1.5e6) continue; await m.put(nome(id, k), new Response(Uint8Array.from(atob(b), (c) => c.charCodeAt(0)), { headers: { 'Content-Type': j.formato === 'mp3' ? 'audio/mpeg' : 'audio/wav' } })); n++; }
-  if (!n) throw new Error('In questo file non ci sono registrazioni per PartiOra.'); metti({ id, nome: String(j.nome ?? 'Voce').slice(0, 30), nota: String(j.nota ?? '').slice(0, 60), frasi: n }); if (attivo === id) attivo = ''; return trova(id);
+  if (!n) throw new Error('In questo file non ci sono registrazioni per PartiOra.'); metti({ id, nome: String(j.nome ?? 'Voce').slice(0, 30), nota: String(j.nota ?? '').replace(/^Registrata da te/, '').slice(0, 60), di: j.di === 'uomo' || j.di === 'donna' ? j.di : '', frasi: n }); if (attivo === id) attivo = ''; return trova(id);
 }
 export async function scarica(p) { const r = await fetch(SEDE + p.id + '.json', { signal: AbortSignal.timeout(60000) }); if (!r.ok) throw new Error('La voce non si scarica: riprova fra poco.'); return apri(p.id, await r.json()); }
 export async function importa(file) { if (file.size > 3e7) throw new Error('Il file è troppo grande.'); let j; try { j = JSON.parse(await file.text()); } catch { throw new Error('Questo file non è una voce di PartiOra.'); } return apri('x' + Date.now().toString(36), j); }
 export async function esporta(id) {
   const m = await mazzo(), p = trova(id), clip = {}; let formato = 'wav'; for (const { k } of FRASI) { const r = await m.match(nome(id, k)); if (!r) continue; if (r.headers.get('Content-Type') === 'audio/mpeg') formato = 'mp3'; const b = new Uint8Array(await r.arrayBuffer()); let s = ''; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192)); clip[k] = btoa(s); }
-  return new File([JSON.stringify({ nome: p.nome, nota: p.nota, formato, clip })], `PartiOra-voce-${p.nome.normalize('NFD').replace(/[^\w]+/g, '') || 'mia'}.json`, { type: 'application/json' });
+  return new File([JSON.stringify({ nome: p.nome, nota: p.mia ? '' : p.nota, di: p.di ?? '', formato, clip })], `PartiOra-voce-${p.nome.normalize('NFD').replace(/[^\w]+/g, '') || 'mia'}.json`, { type: 'application/json' });
 }
 export async function togli(id) { const m = await mazzo(); for (const { k } of FRASI) await m.delete(nome(id, k)); scrivi(leggi().filter((p) => p.id !== id)); if (attivo === id) { attivo = ''; pronte = new Map(); } }
 
@@ -79,4 +84,7 @@ export class Microfono {
   basta() { if (!this.pezzi) return; const p = this.pezzi, a = new Float32Array(p.reduce((s, x) => s + x.length, 0)); let i = 0; for (const x of p) { a.set(x, i); i += x.length; } this.pezzi = null; this.si?.(pulisci(a, this.c.sampleRate)); }
   chiudi() { this.pezzi = null; this.flusso?.getTracks().forEach((t) => t.stop()); if (this.prima) try { navigator.audioSession.type = this.prima; } catch { /* decide il sistema */ } try { this.s.disconnect(); this.p.disconnect(); this.muto.disconnect(); } catch { /* già chiuso */ } }
 }
-export async function salvaFrase(id, chi, k, wav) { await (await mazzo()).put(nome(id, k), new Response(wav, { headers: { 'Content-Type': 'audio/wav' } })); metti({ id, nome: chi, nota: 'Registrata da te', mia: true, frasi: (await registrate(id)).size }); if (attivo === id) attivo = ''; }
+/** Chi parla in un pacchetto: “uomo”, “donna” o vuoto se non si sa. */
+export const chiParla = (p) => p.di || (/\buomo\b/i.test(p.nota ?? '') ? 'uomo' : /\bdonna\b/i.test(p.nota ?? '') ? 'donna' : '');
+export const segna = (id, dati) => { const p = trova(id); if (p) metti({ ...p, ...dati }); };
+export async function salvaFrase(id, chi, k, wav, chiParla = '') { await (await mazzo()).put(nome(id, k), new Response(wav, { headers: { 'Content-Type': 'audio/wav' } })); metti({ id, nome: chi, nota: 'Registrata da te', di: chiParla, mia: true, frasi: (await registrate(id)).size }); if (attivo === id) attivo = ''; }

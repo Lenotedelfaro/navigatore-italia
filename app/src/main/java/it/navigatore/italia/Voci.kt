@@ -88,7 +88,7 @@ class Voci(private val app: Application, private val m: Memoria) {
     fun scegli(id: String) { val v = italiane().find { it.name == id } ?: return; tts?.voice = v; scelta = id; m.pacchetto = ""; m.voceScelta = id; m.motoreVoce = motore; prova() }
     fun cambiaMotore(p: String) { m.motoreVoce = p; m.voceScelta = ""; elenco = emptyList(); avvia(p) }
     fun passo() { tts?.setSpeechRate(m.ritmoVoce / 100f); tts?.setPitch(m.tonoVoce / 100f) }
-    fun prova() { zitto(); di("Tra trecento metri, svolta a destra in Via Garibaldi.") }
+    fun prova() { zitto(); di("Tra 300 metri, svolta a destra in Via Garibaldi.") }
     fun parla(t: String) { if (m.attiva("voce")) di(t) }
     /** Risposta a un comando: si dice anche con la voce della guida spenta. */
     fun rispondi(t: String) { zitto(); di(t) }

@@ -54,8 +54,26 @@ export async function porta(t, p) {
   if (c) nuove = await apriTutte(intorno(c.p, 9000, 30000)); nuove = await apriTutte([...new Set(l)]) || nuove;
   if (zone.size > 120) { const tieni = new Set(l.map((z) => z[0])); for (const k of zone.keys()) if (!tieni.has(k)) zone.delete(k); } return nuove;
 }
-/** Scarica in anticipo le attività intorno a sé, così si trovano anche senza rete. */
-export const scalda = (p) => porta('', p).catch(console.warn);
+/** Scarica in anticipo le attività intorno a sé, così si trovano anche senza rete. All'apertura si leggono solo le più vicine, le altre si mettono da parte: leggerle tutte rallenterebbe il telefono. */
+export async function scalda(p, tutte = true) {
+  try {
+    if (tutte) return await porta('', p); if (!possibile() || !await elenco()) return; const pausa = () => new Promise((f) => setTimeout(f, 120)), vicine = intorno(p, 6000, 12000); for (const z of vicine) { await apri(z); await pausa(); }
+    if (inRete()) for (const [n] of intorno(p, RAGGIO, MASSIMO)) if (!zone.has(n) && (await leggi(n))?.headers.get('x-data') !== indice.data) { const x = await fetch(SEDE + n + '.gz', { signal: AbortSignal.timeout(30000) }); if (x.ok) await scrivi(n, new Response(await x.arrayBuffer(), { headers: { 'x-data': indice.data } })); await pausa(); }
+  } catch (e) { console.warn(e); }
+}
+// --- quelle che si vedono sulla mappa ---
+const TIPI = { bar: 'Bar;Caffetteria;Pub;Birreria;Lounge bar;Cocktail bar', tabacchi: 'Tabaccheria;Bar tabacchi', negozi: 'Abbigliamento;Abbigliamento bambini;Abbigliamento donna;Abbigliamento firmato;Abbigliamento sportivo;Abbigliamento uomo;Abbigliamento usato;Abiti da sposa;Accessori moda;Alimentari;Apparecchi acustici;Articoli da regalo;Articoli per feste;Articoli per l\'infanzia;Articoli sportivi;Arredamento;Biancheria;Biciclette;Biologico;Boutique;Bricolage;Caccia e pesca;Caramelle;Cartoleria;Casalinghi;Colorificio;Dischi;Discount;Edicola;Elettrodomestici;Elettronica;Enoteca;Erboristeria;Ferramenta;Fioraio;Fiori e regali;Frutta e verdura;Fumetteria;Gelateria;Giocattoli;Gioielleria;Illuminazione;Intimo;Libreria;Macelleria;Materassi;Materiale elettrico;Mercatino dell\'usato;Mercato;Minimarket;Mobilificio;Negozio;Negozio di animali;Negozio di computer;Negozio di fotografia;Negozio di scarpe;Orologeria;Ottica;Panificio;Parafarmacia;Pasticceria;Pelletteria;Pescheria;Prodotti per capelli;Prodotti tipici;Profumeria;Ricambi auto;Salumeria;Sanitaria;Sigarette elettroniche;Souvenir;Strumenti musicali;Telefonia;Tessuti;Usato;Valigeria;Videogiochi;Vivaio' };
+const TIPO = new Map(Object.entries(TIPI).flatMap(([k, l]) => l.split(';').map((x) => [x, k])));
+/** Bar, tabacchi e negozi entro [raggio] metri: solo quelli con la posizione precisa, i più sicuri per primi. */
+export function sullaMappa(c, raggio, quali, max = 260) {
+  const o = []; for (const f of zone.values()) {
+    f.punti ??= f.righe.flatMap((r, i) => { const d = r.split('\t'), k = TIPO.get(f.generi[+d[3]]?.split('|')[0]); return k && !d[6].endsWith('i') ? [[f.w + d[5] / 1e5, f.s + d[4] / 1e5, k, parseInt(d[6]), i]] : []; });
+    for (const x of f.punti) { if (Math.abs(x[1] - c[1]) * 111000 > raggio || !quali.includes(x[2])) continue; const d = dist(c, x); if (d < raggio) o.push([d / raggio * 6 - x[3], x, f]); }
+  }
+  return o.sort((a, b) => a[0] - b[0]).slice(0, max).map(([v, x, f]) => ({ p: [x[0], x[1]], tipo: x[2], nome: f.righe[x[4]].split('\t')[0], v }));
+}
+/** Apre le zone attorno a ciò che si guarda; vero se ne è arrivata una nuova. */
+export const attorno = async (p, raggio) => possibile() && !!await elenco() && await apriTutte(intorno(p, raggio, 25000));
 
 /** Cerca fra le zone già in memoria: ogni parola deve stare nel nome, nel genere o nel comune. */
 export function cerca(t, p, quanti = 8) {

@@ -30,7 +30,16 @@ class Attivita(c: Context) {
     private class Comune(val chiave: String, val lat: Double, val lon: Double, val n: Int)
     private class Foglio(val data: String, val s: Double, val w: Double, val comuni: List<String>, val generi: List<String>, val righe: List<String>) {
         val nomi = Array(righe.size) { i -> chiave(righe[i].substringBefore('\t')) }; val kc = comuni.map(::chiave); val kg = generi.map(::chiave)
+        /** Quelle che hanno un simbolo sulla mappa e una posizione precisa: riga, tipo, latitudine, longitudine, sicurezza. */
+        val punti: List<Punto> by lazy { righe.indices.mapNotNull { i -> val d = righe[i].split('\t'); val t = TIPO[generi[d[3].toInt()].substringBefore('|')]; if (t == null || d[6].endsWith("i")) null else Punto(d[0], t, s + d[4].toInt() / 1e5, w + d[5].toInt() / 1e5, d[6][0] - '0') } }
     }
+    class Punto(val nome: String, val tipo: String, val lat: Double, val lon: Double, val sicuro: Int)
+    /** Vero se l'archivio c'è: la mappa usa quello al posto dei suoi pochi simboli. */
+    val pronto: Boolean get() = data.isNotEmpty() || File(dir, "indice.json").exists()
+    /** Bar, tabacchi e negozi entro [raggio] metri, fra le zone in memoria: i più vicini e sicuri per primi. */
+    fun sullaMappa(la: Double, lo: Double, raggio: Double, quali: Set<String>, max: Int = 260): List<Punto> = aperte.values.flatMap { f -> f.punti.mapNotNull { x -> if (x.tipo !in quali || Math.abs(x.lat - la) * 111_000 > raggio) null else { val d = Geo.dist(la, lo, x.lat, x.lon); if (d < raggio) d / raggio * 6 - x.sicuro to x else null } } }.sortedBy { it.first }.take(max).map { it.second }
+    /** Lento. Apre le zone attorno a ciò che si guarda. */
+    fun attorno(la: Double, lo: Double, raggio: Double, rete: Boolean) { if (elenco(rete)) intorno(la, lo, raggio, 25_000).forEach { apri(it, rete) } }
     private val dir = File(c.filesDir, "attivita").apply { mkdirs() }; private val porta = Mutex()
     @Volatile private var data = ""; private var zone: List<Zona> = emptyList(); private var comuni: List<Comune> = emptyList(); @Volatile private var provato = 0L
     private val aperte = ConcurrentHashMap<String, Foglio>()
@@ -103,6 +112,9 @@ class Attivita(c: Context) {
         private const val SEDE = "https://raw.githubusercontent.com/Lenotedelfaro/navigatore-italia/attivita/"
         /** Tipo dei luoghi di cui si conosce solo il centro della via o del paese; seguono via e comune. */
         const val INDICATIVO = "indicativo:"
+        private val TIPO: Map<String, String> = HashMap<String, String>().apply {
+            "Bar;Caffetteria;Pub;Birreria;Lounge bar;Cocktail bar".split(';').forEach { put(it, "bar") }; "Tabaccheria;Bar tabacchi".split(';').forEach { put(it, "tabacchi") }
+            "Abbigliamento;Abbigliamento bambini;Abbigliamento donna;Abbigliamento firmato;Abbigliamento sportivo;Abbigliamento uomo;Abbigliamento usato;Abiti da sposa;Accessori moda;Alimentari;Apparecchi acustici;Articoli da regalo;Articoli per feste;Articoli per l'infanzia;Articoli sportivi;Arredamento;Biancheria;Biciclette;Biologico;Boutique;Bricolage;Caccia e pesca;Caramelle;Cartoleria;Casalinghi;Colorificio;Dischi;Discount;Edicola;Elettrodomestici;Elettronica;Enoteca;Erboristeria;Ferramenta;Fioraio;Fiori e regali;Frutta e verdura;Fumetteria;Gelateria;Giocattoli;Gioielleria;Illuminazione;Intimo;Libreria;Macelleria;Materassi;Materiale elettrico;Mercatino dell'usato;Mercato;Minimarket;Mobilificio;Negozio;Negozio di animali;Negozio di computer;Negozio di fotografia;Negozio di scarpe;Orologeria;Ottica;Panificio;Parafarmacia;Pasticceria;Pelletteria;Pescheria;Prodotti per capelli;Prodotti tipici;Profumeria;Ricambi auto;Salumeria;Sanitaria;Sigarette elettroniche;Souvenir;Strumenti musicali;Telefonia;Tessuti;Usato;Valigeria;Videogiochi;Vivaio".split(';').forEach { put(it, "negozi") } }
         private val VUOTE = setOf("di", "del", "della", "dei", "a", "ad", "al", "in", "il", "la", "e", "da", "negozio", "negozi")
         private fun domanda(t: String): List<String> { val q = parole(t, false); return q.filter { it !in VUOTE }.ifEmpty { q } }
         fun piatto(s: String): String { var semplice = true; for (c in s) if (c.code > 127) { semplice = false; break }

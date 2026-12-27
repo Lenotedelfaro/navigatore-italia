@@ -87,7 +87,15 @@ let audio = null;
 export const sveglia = () => { try { audio ??= new (window.AudioContext ?? window.webkitAudioContext)(); audio.resume(); } catch { /* senza audio resta la voce */ } };
 addEventListener('pointerdown', sveglia, { once: true });
 // su iPhone l'audio parte solo da un tocco finito, e dopo una telefonata va riacceso
-for (const e of ['touchend', 'click', 'keydown']) addEventListener(e, () => { if (audio && audio.state !== 'running') sveglia(); }, { capture: true, passive: true });
+for (const e of ['touchend', 'click', 'keydown']) addEventListener(e, () => { if (!audio) return; if (audio.state !== 'running') sveglia(); else if (performance.now() - sentito > 3000) scorre(); }, { capture: true, passive: true });
+let sentito = 0;
+/** Su iPhone l'audio può dirsi acceso e restare fermo, dopo un'altra app o una telefonata. Vero se scorre davvero; se è fermo prova a riaccenderlo. */
+export async function scorre() {
+  const c = audio; if (!c) return false; const va = async (ms) => { if (c.state !== 'running') return false; const t = c.currentTime; await new Promise((f) => setTimeout(f, ms)); return c.currentTime > t; }, entro = (p) => Promise.race([p, new Promise((f) => setTimeout(f, 500))]).catch(() => {});
+  if (await va(160)) { sentito = performance.now(); return true; } await entro(c.suspend()); await entro(c.resume()); if (await va(200)) { sentito = performance.now(); return true; }
+  if (audio === c && c.state === 'running') { audio = null; c.close().catch(() => {}); } return false; // il prossimo tocco ne apre uno nuovo
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && audio) scorre(); });
 /** Il canale audio della pagina, lo stesso per suoni e voci registrate. */
 export const contesto = () => { if (!audio) sveglia(); return audio; };
 export function suona() {

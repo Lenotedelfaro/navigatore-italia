@@ -9,7 +9,7 @@ const ORD = ['prima', 'seconda', 'terza', 'quarta', 'quinta', 'sesta', 'settima'
 export const nomeVia = (m) => m.ref && m.via && !m.via.includes(m.ref) ? m.ref + ' ' + m.via : m.via || m.ref || '';
 export function frase(m) {
   const s = nomeVia(m), i = !s ? '' : !m.via ? ' sulla ' + s : ' in ' + s, p = s ? ' per ' + s : '';
-  return ({ parti: s ? 'Parti da ' + s : 'Parti', sx: 'Svolta a sinistra' + i, dx: 'Svolta a destra' + i, legg_sx: 'Svolta leggermente a sinistra' + i, legg_dx: 'Svolta leggermente a destra' + i, str_sx: 'Svolta stretta a sinistra' + i, str_dx: 'Svolta stretta a destra' + i, tieni_sx: 'Mantieni la sinistra' + p, tieni_dx: 'Mantieni la destra' + p, inversione: 'Fai inversione a U', rotatoria: m.exit ? `Alla rotatoria prendi la ${ORD[Math.min(m.exit, 8) - 1]} uscita` + p : 'Entra nella rotatoria', uscita_dx: "Prendi l'uscita a destra" + p, uscita_sx: "Prendi l'uscita a sinistra" + p, immissione: 'Immettiti' + (s ? ' su ' + s : ''), traghetto: 'Prendi il traghetto', arrivo: 'Sei arrivato a destinazione' })[m.tipo] ?? 'Prosegui dritto' + (s ? ' su ' + s : '');
+  return ({ parti: s ? 'Parti da ' + s : 'Parti', sx: 'Svolta a sinistra' + i, dx: 'Svolta a destra' + i, legg_sx: 'Svolta leggermente a sinistra' + i, legg_dx: 'Svolta leggermente a destra' + i, str_sx: 'Svolta stretta a sinistra' + i, str_dx: 'Svolta stretta a destra' + i, tieni_sx: 'Mantieni la sinistra' + p, tieni_dx: 'Mantieni la destra' + p, inversione: 'Appena puoi torna indietro', rotatoria: m.exit ? `Alla rotatoria prendi la ${ORD[Math.min(m.exit, 8) - 1]} uscita` + p : 'Entra nella rotatoria', uscita_dx: "Prendi l'uscita a destra" + p, uscita_sx: "Prendi l'uscita a sinistra" + p, immissione: 'Immettiti' + (s ? ' su ' + s : ''), traghetto: 'Prendi il traghetto', arrivo: 'Sei arrivato a destinazione' })[m.tipo] ?? 'Prosegui dritto' + (s ? ' su ' + s : '');
 }
 export const metri = (m) => m >= 1e4 ? Math.round(m / 1000) + ' km' : m >= 950 ? (Math.round(m / 100) / 10).toFixed(1).replace('.', ',') + ' km' : (m > 250 ? Math.round(m / 50) * 50 : Math.round(m / 10) * 10) + ' m';
 export const voceMetri = (m) => { if (m >= 950) { const k = Math.round(m / 100) / 10; if (k >= 10 || Number.isInteger(k)) { const v = Math.round(m / 1000); return v === 1 ? 'un chilometro' : v + ' chilometri'; } return String(k).replace('.', ',') + ' chilometri'; } return Math.max(10, m > 300 ? Math.round(m / 100) * 100 : m > 50 ? Math.round(m / 50) * 50 : Math.round(m / 10) * 10) + ' metri'; };
@@ -59,10 +59,13 @@ async function valhalla(q) {
 }
 const TT = { DEPART: 'parti', ARRIVE: 'arrivo', ARRIVE_LEFT: 'arrivo', ARRIVE_RIGHT: 'arrivo', TURN_RIGHT: 'dx', TURN_LEFT: 'sx', BEAR_RIGHT: 'legg_dx', BEAR_LEFT: 'legg_sx', SHARP_RIGHT: 'str_dx', SHARP_LEFT: 'str_sx', KEEP_RIGHT: 'tieni_dx', KEEP_LEFT: 'tieni_sx', MAKE_UTURN: 'inversione', TRY_MAKE_UTURN: 'inversione', TAKE_EXIT: 'uscita_dx', MOTORWAY_EXIT_RIGHT: 'uscita_dx', MOTORWAY_EXIT_LEFT: 'uscita_sx', TAKE_FERRY: 'traghetto', ENTER_MOTORWAY: 'immissione', ENTER_FREEWAY: 'immissione', ENTER_HIGHWAY: 'immissione', ENTRANCE_RAMP: 'immissione' };
 async function tomtom(q, chiave, riquadri = []) {
+  riquadri = [...(q.dietro ?? []), ...riquadri];
   const f = (p) => p[1].toFixed(6) + ',' + p[0].toFixed(6), u = new URLSearchParams({ key: chiave, traffic: 'true', instructionsType: 'text', language: 'it-IT', travelMode: { auto: 'car', moto: 'motorcycle', piedi: 'pedestrian' }[q.modo], routeType: q.panoramiche && q.modo !== 'piedi' ? 'thrilling' : 'fastest' });
   for (const s of ['motorway', 'tollRoad', 'speedLimit']) u.append('sectionType', s);
   if (q.modo !== 'piedi') { if (q.caselli) u.append('avoid', 'tollRoads'); if (q.autostrade) u.append('avoid', 'motorways'); if (!q.sterrate) u.append('avoid', 'unpavedRoads'); }
   if (q.traghetti) u.append('avoid', 'ferries'); if (!q.panoramiche) u.append('maxAlternatives', '2');
+  // senza la direzione di marcia il servizio propone volentieri di tornare indietro
+  if (q.direzione >= 0 && q.modo !== 'piedi') u.set('vehicleHeading', String(Math.round(q.direzione) % 360));
   const x = await fetch(`https://api.tomtom.com/routing/1/calculateRoute/${f(q.da)}:${f(q.a)}/json?${u}`, riquadri.length ? { signal: AbortSignal.timeout(q.attesa ?? 25000), method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ avoidAreas: { rectangles: riquadri.slice(0, 10).map(([s, w, n, e]) => ({ southWestCorner: { latitude: s, longitude: w }, northEastCorner: { latitude: n, longitude: e } })) } }) } : { signal: AbortSignal.timeout(q.attesa ?? 25000) }); if (!x.ok) throw new Error('traffico ' + x.status);
   return (await x.json()).routes.map((o) => {
     const r = crea(o.legs.flatMap((l) => l.points.map((p) => [p.longitude, p.latitude]))); let li = 0, lt = 0;
@@ -118,7 +121,7 @@ export function daMotore(j) {
 async function senzaTraffico(q, vietate, locale) {
   const qui = !!locale?.copre(q.da) && locale.copre(q.a), rete = navigator.onLine !== false && !q.soloQui, corto = dist(q.da, q.a) < 40000; let c = q, cosa = '';
   const grezzi = async (c) => {
-    if (qui && (corto || !rete)) try { return ['offline', await locale.calcola(c)]; } catch (e) { if (!rete) throw e; console.warn(e); }
+    if (qui && (corto && locale.nomi?.(q.da) !== false || !rete)) try { return ['offline', await locale.calcola(c)]; } catch (e) { if (!rete) throw e; console.warn(e); }
     if (!rete) throw new Error('Senza internet serve la mappa della regione: scaricala da Mappe offline.');
     try { return ['online', await valhalla(qui ? { attesa: 9000, ...c } : c)]; } catch (e) { if (qui) return ['offline', await locale.calcola(c)]; throw e; }
   };
@@ -138,6 +141,33 @@ async function senzaTraffico(q, vietate, locale) {
     if (giro === 4) return passa(); vicini = nuovi.every((t) => dist(t.p, q.da) < 150);
     c = { ...c, escludi: [...(c.escludi ?? []), ...nuovi.map((t) => { const [s, w, n, e] = t.area(giro); return [[w, s], [e, s], [e, n], [w, n], [w, s]]; })], punti: giro < 2 ? [...(c.punti ?? []), ...nuovi.map((t) => t.p)] : [] };
   }
+}
+/** Quanti metri del nuovo percorso ripassano, in senso opposto, sulla strada appena fatta. [scia]: gli ultimi punti toccati, dal più vecchio. */
+export function ripassa(r, scia) {
+  let m = 0; if (scia.length < 2) return 0;
+  for (let at = 15; at < Math.min(r.metri, 3000); at += 15) { const q = puntoA(r, at); let d = 1e9, g = 0; for (let i = 1; i < scia.length; i++) { const [, x] = proj(q.p, scia[i - 1], scia[i]); if (x < d) { d = x; g = dir(scia[i - 1], scia[i]); } } if (d < 16 && Math.abs(ang(g, q.dir)) > 125) m += 15; }
+  return m;
+}
+/** Vero se il percorso comincia girandosi, oppure se dopo poco fa rifare all'indietro la strada appena fatta. */
+export function tornaIndietro(r, rotta, scia = []) {
+  if (!(rotta >= 0) || r.metri < 60) return false; const q = puntoA(r, Math.min(30, r.metri / 2)).p; if (dist(r.pts[0], q) > 8 && Math.abs(ang(rotta, dir(r.pts[0], q))) > 125) return true;
+  return r.man.some((m) => m.tipo === 'inversione' && m.at < 60) || ripassa(r, scia) >= 90;
+}
+/** Fra più percorsi quello più veloce che va avanti, se non fa perdere più di [concessi] secondi rispetto a girarsi. */
+export function avanti(rs, rotta, scia, concessi) { const v = rs.reduce((a, b) => b.secondi < a.secondi ? b : a); if (!tornaIndietro(v, rotta, scia)) return v; const l = rs.filter((r) => !tornaIndietro(r, rotta, scia)); if (!l.length) return v; const a = l.reduce((x, y) => y.secondi < x.secondi ? y : x); return a.secondi <= v.secondi + concessi ? a : v; }
+/**
+ * Percorso nuovo a viaggio iniziato: si prosegue nella direzione di marcia finché costa poco più che girarsi. Se le proposte tornano tutte indietro
+ * si chiede di nuovo chiudendo la strada alle spalle; se non c'è altro, ci si gira.
+ */
+export async function daQui(q, chiave, vietate, locale, scia = [], concessi = 480) {
+  const x = await calcola(q, chiave, vietate, locale); if (!(q.direzione >= 0) || q.modo === 'piedi') return { ...x, r: x.rs.reduce((a, b) => b.secondi < a.secondi ? b : a) };
+  const r = avanti(x.rs, q.direzione, scia, concessi); if (!tornaIndietro(r, q.direzione, scia) || /Torna indietro/.test(x.nota)) return { ...x, r };
+  const g = q.direzione * K, p = q.da, c = Math.cos(p[1] * K), dietro = [18, 45].map((m) => { const o = p[0] - m * Math.sin(g) / (111320 * c), a = p[1] - m * Math.cos(g) / 111320, h = 9 / 111320; return [a - h, o - h / c, a + h, o + h / c]; });
+  try { // le aree chiuse valgono per il servizio con il traffico; gli altri le ricevono come poligoni
+    const y = await calcola({ ...q, attesa: Math.min(q.attesa ?? 5000, 5000), dietro, escludi: [...(q.escludi ?? []), ...dietro.map(([s, w, n, e]) => [[w, s], [e, s], [e, n], [w, n], [w, s]])] }, chiave, vietate, locale), a = avanti(y.rs, q.direzione, scia, 0);
+    if (!tornaIndietro(a, q.direzione, scia) && a.secondi <= r.secondi + concessi) return { ...y, r: a };
+  } catch (e) { if (e.message === 'annullato') throw e; }
+  return { ...x, r, gira: true };
 }
 /** Percorsi con il traffico solo su strade che auto e moto possono fare; se passano da un tratto chiuso si richiedono evitandolo. */
 async function percorribili(q, chiave, vietate) {
@@ -279,8 +309,8 @@ export function unisci(...liste) {
 }
 
 // --- luoghi utili intorno a un punto (OpenStreetMap) ---
-export const UTILI = { benzinai: ['Benzinai', '["amenity"="fuel"]', 'Distributore', 6000], farmacie: ['Farmacie', '["amenity"="pharmacy"]', 'Farmacia', 3000], bar: ['Bar', '["amenity"~"^(bar|cafe)$"]', 'Bar', 2000], pizzerie: ['Pizzerie', '["amenity"~"restaurant|fast_food"]["cuisine"~"pizza"]', 'Pizzeria', 3000], ristoranti: ['Ristoranti', '["amenity"="restaurant"]', 'Ristorante', 2500], commerciali: ['Centri commerciali', '["shop"~"^(mall|department_store)$"]', 'Centro commerciale', 20000], parcheggi: ['Parcheggi', '["amenity"="parking"]["access"!~"private|customers"]', 'Parcheggio', 1500], ricarica: ['Colonnine', '["amenity"="charging_station"]', 'Colonnina di ricarica', 6000] };
-const TAG = { benzinai: ['amenity:fuel'], farmacie: ['amenity:pharmacy'], bar: ['amenity:bar', 'amenity:cafe'], ristoranti: ['amenity:restaurant'], commerciali: ['shop:mall', 'shop:department_store'], parcheggi: ['amenity:parking'], ricarica: ['amenity:charging_station'], pizzerie: ['amenity:restaurant', 'amenity:fast_food'] };
+export const UTILI = { benzinai: ['Benzinai', '["amenity"="fuel"]', 'Distributore', 6000], farmacie: ['Farmacie', '["amenity"="pharmacy"]', 'Farmacia', 3000], bar: ['Bar', '["amenity"~"^(bar|cafe)$"]', 'Bar', 2000], pizzerie: ['Pizzerie', '["amenity"~"restaurant|fast_food"]["cuisine"~"pizza"]', 'Pizzeria', 3000], ristoranti: ['Ristoranti', '["amenity"="restaurant"]', 'Ristorante', 2500], commerciali: ['Centri commerciali', '["shop"~"^(mall|department_store)$"]', 'Centro commerciale', 20000], parcheggi: ['Parcheggi', '["amenity"="parking"]["access"!~"private|customers"]', 'Parcheggio', 1500], stazioni: ['Stazioni', '["railway"~"^(station|halt)$"]', 'Stazione', 15000], fermate: ['Fermate autobus', '["highway"="bus_stop"]', 'Fermata', 1500], tabacchi: ['Tabacchi', '["shop"="tobacco"]', 'Tabaccheria', 3000], negozi: ['Negozi', '["shop"]', 'Negozio', 1500], ricarica: ['Colonnine', '["amenity"="charging_station"]', 'Colonnina di ricarica', 6000] };
+const TAG = { benzinai: ['amenity:fuel'], farmacie: ['amenity:pharmacy'], bar: ['amenity:bar', 'amenity:cafe'], ristoranti: ['amenity:restaurant'], commerciali: ['shop:mall', 'shop:department_store'], parcheggi: ['amenity:parking'], ricarica: ['amenity:charging_station'], stazioni: ['railway:station', 'railway:halt'], fermate: ['highway:bus_stop'], tabacchi: ['shop:tobacco'], negozi: ['shop'], pizzerie: ['amenity:restaurant', 'amenity:fast_food'] };
 /** Riserva quando i server di OpenStreetMap sono sovraccarichi: lo stesso servizio che cerca gli indirizzi. */
 async function viciniPhoton(tipo, p) {
   const [, , generico, r] = UTILI[tipo], u = new URLSearchParams({ lat: p[1].toFixed(5), lon: p[0].toFixed(5), limit: 30 }); for (const t of TAG[tipo]) u.append('osm_tag', t);

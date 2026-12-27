@@ -36,7 +36,7 @@ object Stile {
     private fun vuoto() = obj("type" to "geojson", "data" to obj("type" to "FeatureCollection", "features" to JSONArray()))
     private fun largo(k: Double) = arr("interpolate", arr("exponential", 1.5), arr("zoom"), 6, 3.5 * k, 13, 6 * k, 16, 15 * k, 18, 30 * k, 20, 62 * k, 22, 110 * k)
 
-    fun crea(c: Context, nome: String, mappe: List<File>, online: Boolean, chiave: String, traffico: Boolean, piedi: Boolean, prezzi: Boolean, farmacie: Boolean, leggero: Boolean, mostra: (String) -> Boolean): String {
+    fun crea(c: Context, nome: String, mappe: List<File>, online: Boolean, chiave: String, traffico: Boolean, piedi: Boolean, prezzi: Boolean, farmacie: Boolean, archivio: Boolean, leggero: Boolean, mostra: (String) -> Boolean): String {
         val j = JSONObject(String(Risorse.byte(c, "stili/$nome.json")))
         val sprite = j.getString("sprite").removePrefix("asset://"); j.put("sprite", Risorse.indirizzo(c, sprite, "$sprite.json"))
         val src = j.getJSONObject("sources"); val col = j.getJSONObject("metadata").getJSONObject("colori")
@@ -45,7 +45,7 @@ object Stile {
         val vet = if (locali.isEmpty()) listOf("mappa") else locali.map { it.first } + if (online) listOf("mappa") else emptyList()
         locali.forEach { (id, u) -> src.put(id, obj("type" to "vector", "url" to u)) }
         if (nome.startsWith("satellite") && chiave.isNotEmpty()) src.put("satellite", obj("type" to "raster", "tileSize" to 256, "maxzoom" to 19, "tiles" to arr("https://api.tomtom.com/map/1/tile/sat/main/{z}/{x}/{y}.jpg?key=$chiave"), "attribution" to "© TomTom"))
-        for (s in listOf("percorso", "alternative", "fatta", "fatta-ora", "segni", "velox", "mobili", "prezzi", "farmacie", "iscritti", "amici")) src.put(s, vuoto())
+        for (s in listOf("percorso", "alternative", "fatta", "fatta-ora", "segni", "velox", "mobili", "prezzi", "farmacie", "iscritti", "attivita", "amici")) src.put(s, vuoto())
         // la linea del percorso si disegna subito, senza mettersi in coda dietro ai pezzi di mappa: altrimenti, senza rete, può mancare per minuti
         for (s in listOf("percorso", "alternative", "fatta", "fatta-ora")) src.getJSONObject(s).put("synchronousUpdate", true).put("maxzoom", 15)
         val conTraffico = traffico && chiave.isNotEmpty() && online
@@ -74,6 +74,9 @@ object Stile {
             if (id.startsWith("utile-") && !mostra(id)) continue
             // con i dati del sito i distributori hanno i prezzi e le farmacie gli orari: quelli della mappa sarebbero doppioni
             if (id == "utile-benzinai" && prezzi) continue
+            // bar, tabacchi e negozi dell'archivio al posto di quelli della mappa, che nei paesi ne conosce pochi. I nomi si vedono solo da vicino: guidando restano i simboli
+            if (archivio && id in setOf("utile-negozi", "utile-bar", "utile-tabacchi")) { val k = id.removePrefix("utile-"); val pt = l.getJSONObject("paint")
+                nuovi.put(obj("id" to "$id-archivio", "type" to "symbol", "source" to "attivita", "minzoom" to if (k == "negozi") 15.0 else 14.5, "filter" to arr("==", arr("get", "tipo"), k), "layout" to JSONObject(l.getJSONObject("layout").toString()).put("symbol-sort-key", arr("get", "ordine")).put("text-field", arr("step", arr("zoom"), "", 17.6, arr("get", "name"))), "paint" to pt)); continue }
             if (id == "luoghi-utili" && (farmacie || !mostra("utile-farmacie"))) { val c = l.getJSONArray("filter").getJSONArray(2); val n = JSONArray(); for (q in 0 until c.length()) if (c.getString(q) != "pharmacy") n.put(c.getString(q)); l.getJSONArray("filter").put(2, n) }
             if (l.optString("source") != "mappa") { nuovi.put(l); continue }
             // fuori dalle zone salvate serve la mappa in rete; dentro, disegnarla due volte rallenta e raddoppia i nomi

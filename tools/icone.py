@@ -15,6 +15,10 @@ I = {
  'parcheggio': (26, 26, tondo('#0b4ea2', f'<path d="M10 19V7.500h4a3.200 3.200 0 0 1 0 6.500h-4" {W}/>')),
  'pizzeria': (26, 26, tondo('#b3261e', f'<path d="M6.500 9.500c4-3 9-3 13 0L13 20z" {W}/><path d="M11.500 11.500v.1M14.500 11.800v.1M13 15v.1" {W}/>')),
  'commerciale': (26, 26, tondo('#7a3fa0', f'<path d="M7.500 10h11l-.8 9H8.300zM10.200 12V9a2.800 2.800 0 0 1 5.600 0v3" {W}/>')),
+ 'autobus': (26, 26, tondo('#1f7ab5', f'<rect x="7.500" y="6.800" width="11" height="10" rx="2" {W}/><path d="M7.500 12.300h11M9.500 17v2M16.500 17v2" {W}/>')),
+ 'bar': (26, 26, tondo('#6b4226', f'<path d="M7.500 10.500h8.500v5a3 3 0 0 1-3 3h-2.500a3 3 0 0 1-3-3zM16 11.700h1.300a2 2 0 0 1 0 4H16M10.200 7.800v-.9M13.300 7.800v-.9" {W}/>')),
+ 'negozio': (26, 26, tondo('#a0326f', f'<path d="M7.500 7.500h11l1.300 4H6.200zM7.800 12v7h10.400v-7M11.500 19v-4h3v4" {W}/>')),
+ 'tabacchi': (26, 26, tondo('#1d2b3a', f'<path d="M8 8.500h10M13 8.500v10.500" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>')),
  'autovelox': (30, 30, f'<circle cx="15" cy="15" r="13.500" fill="#fff" stroke="#c8171e" stroke-width="3"/><path d="M7.500 12.500h9v6h-9zM16.500 14.500l5-2.200v6.400l-5-2.200" fill="#14202b" stroke="#14202b" stroke-width="1.200" stroke-linejoin="round"/>'),
  'farmacia-accesa': (34, 34, '<path d="M12 3h10v9h9v10h-9v9H12v-9H3V12h9z" fill="#00d062" stroke="#eafff2" stroke-width="2.400" stroke-linejoin="round"/><path d="M15 6.500h4v8.500h8.500v4H19v8.500h-4V19H6.500v-4H15z" fill="#b9ffd6"/>'),
  'velox-mobile': (34, 34, '<circle cx="17" cy="17" r="15.500" fill="#c8171e" stroke="#fff" stroke-width="2.500"/><path d="M8 13.500h10.500v7H8zM18.500 16l6-2.600v7.200l-6-2.600M12 20.500l-2.500 6M14.500 20.500l2.500 6" fill="#fff" stroke="#fff" stroke-width="1.600" stroke-linejoin="round" stroke-linecap="round"/>'),
@@ -23,7 +27,7 @@ I = {
  'sosta': (36, 46, '<path d="M18 44C8 31 3 25 3 17.500a15 15 0 0 1 30 0C33 25 28 31 18 44z" fill="#0b4ea2" stroke="#fff" stroke-width="2.500"/><path d="M14 25V10.500h5a4.200 4.200 0 0 1 0 8.400h-5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'),
 }
 for r in (1, 2):
-    x = 0; meta = {}; sheet = Image.new('RGBA', (512 * r, 48 * r))
+    x = 0; meta = {}; sheet = Image.new('RGBA', (640 * r, 48 * r))
     for n, (w, h, g) in I.items():
         png = cairosvg.svg2png(f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{g}</svg>'.encode(), output_width=w * r, output_height=h * r)
         sheet.paste(Image.open(io.BytesIO(png)), (x * r, 0))

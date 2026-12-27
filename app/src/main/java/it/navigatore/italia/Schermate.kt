@@ -383,7 +383,7 @@ private fun chiama(ctx: android.content.Context, t: String) { try { ctx.startAct
     l?.forEach { x -> Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) { Column(Modifier.weight(1f)) { T(x.nome, peso = Medio, dim = 17.sp); T(if (x.visto) listOf(x.cosa, x.dove).filter { it.isNotEmpty() }.joinToString(", ") else "Nascosto: due persone hanno segnalato un errore", dim = 14.sp, col = k.tenue) }; Gettone(if (togli == x.id) "Conferma" else "Togli", togli == x.id) { if (togli == x.id) m.condividi("Tolto", { m.iscritti.togli(x.id) }) { togli = 0 } else togli = x.id } } }
     nuovo?.let { Aggiungi(m, it) { nuovo = null } }
 }
-private val ORDINE = listOf("benzinai", "farmacie", "bar", "pizzerie", "ristoranti", "commerciali", "parcheggi", "ricarica")
+private val ORDINE = listOf("benzinai", "farmacie", "bar", "pizzerie", "ristoranti", "commerciali", "parcheggi", "tabacchi", "negozi", "stazioni", "fermate", "ricarica")
 /** Piccola da vedere, ma con attorno lo spazio per toccarla comodamente. */
 @Composable private fun Pillolina(t: String, fai: () -> Unit) { val k = LocalTinte.current; val f = RoundedCornerShape(17.dp); Box(Modifier.height(46.dp).clickable(remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, null, onClick = fai), Alignment.Center) { Box(Modifier.shadow(3.dp, f).height(34.dp).background(k.su, f).padding(horizontal = 12.dp), Alignment.Center) { T(t, Modifier.padding(top = 2.dp), 14.sp, Medio, righe = 1) } } }
 @Composable private fun Pillola(t: String, fai: () -> Unit) { val k = LocalTinte.current; val f = RoundedCornerShape(24.dp); Box(Modifier.shadow(4.dp, f).height(48.dp).background(k.su, f).clip(f).clickable(onClick = fai).padding(horizontal = 18.dp), Alignment.Center) { T(t, Modifier.padding(top = 3.dp), peso = Medio) } }
@@ -729,7 +729,7 @@ private val STILI = listOf(
     if (o.notte == "tramonto") { val p = m.posizione; val (a, t) = Stile.sole(p?.lat ?: 42.3, p?.lon ?: 12.5); val f = DateFormat.getTimeFormat(ctx); T("Oggi si scurisce alle ${f.format(Date(t))} e torna chiara alle ${f.format(Date(a))}.", dim = 14.sp, col = k.tenue) }
     SezioneTraffico(m)
     T("Mostra sulla mappa", Modifier.padding(top = 8.dp), 19.sp, Forte)
-    SULLA_MAPPA.forEachIndexed { i, u -> Riga(u.nome, listOf("Con i prezzi di benzina, diesel e GPL", "Di sera si illuminano quelle aperte", "Locali con pizza nel nome", "Centri e grandi magazzini")[i], o.attiva("utile-${u.id}")) { o.imposta("utile-${u.id}", it) } }
+    SULLA_MAPPA.forEachIndexed { i, u -> Riga(u.nome, listOf("Con i prezzi di benzina, diesel e GPL", "Di sera si illuminano quelle aperte", "Treni, metropolitana e tram", "Da vicino, dove la mappa le conosce", "Pubblici e privati", "Bar, caffetterie e pub", "Tabaccherie e bar tabacchi", "Alimentari, vestiti, ferramenta e altri", "Locali con pizza nel nome", "Centri e grandi magazzini")[i], o.attiva("utile-${u.id}")) { o.imposta("utile-${u.id}", it) } }
     Riga("Luoghi aggiunti dagli iscritti", "Fontane, belvedere, officine e altro", o.attiva("utile-iscritti")) { o.imposta("utile-iscritti", it) }
 }
 

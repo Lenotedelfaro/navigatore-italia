@@ -1,6 +1,8 @@
 // Le regioni salvate sul dispositivo: mappa, strade e luoghi funzionano senza internet.
 import { daMotore } from './nucleo.js';
 const CASA = new URL(window.SITO ?? 'api.php', /^(https?|file):/.test(location.href) ? location.href : 'https://www.lenotedelfaro.it/app/nav/').href, leggi = () => { try { return JSON.parse(localStorage['nav.regioni'] ?? '{}'); } catch { return {}; } };
+// strade di una zona, prese da sole durante la guida: servono a ricalcolare subito, anche senza segnale. Non hanno mappa né nomi delle vie
+let zona = (() => { try { return JSON.parse(localStorage['nav.zona'] ?? 'null'); } catch { return null; } })() ?? { data: '', q: {} }; const scriviZona = () => { try { localStorage['nav.zona'] = JSON.stringify(zona); } catch { /* memoria piena */ } };
 let salvate = leggi(); const scrivi = () => { try { localStorage['nav.regioni'] = JSON.stringify(salvate); } catch { /* memoria piena */ } };
 export const possibile = () => !!navigator.storage?.getDirectory && typeof DecompressionStream !== 'undefined' && (location.protocol !== 'file:' || !!window.SITO);
 export const pronte = () => Object.values(salvate).filter((r) => r.fatto), stato = (id) => salvate[id];
@@ -40,16 +42,19 @@ export async function scarica(r, cat, dillo) {
 export async function protette() { try { return await navigator.storage.persisted() || await navigator.storage.persist(); } catch { return false; } }
 export function ferma() { if (inCorso) magazzino?.chiedi('ferma'); }
 /** Cancella dal dispositivo i file che nessuna regione usa più. */
-async function pulisci() { const usati = new Set(Object.values(salvate).flatMap((v) => [v.mappa, v.luoghi, ...Object.values(v.quadrati)])), l = Object.keys(await deposito().chiedi('elenco')).filter((n) => !usati.has(n)); motore?.ferma(); motore = pronto = null; if (l.length) await deposito().chiedi('togli', l); }
+async function pulisci() { const usati = new Set([...Object.values(zona.q), ...Object.values(salvate).flatMap((v) => [v.mappa, v.luoghi, ...Object.values(v.quadrati)])]), l = Object.keys(await deposito().chiedi('elenco')).filter((n) => !usati.has(n)); motore?.ferma(); motore = pronto = null; if (l.length) await deposito().chiedi('togli', l); }
 export async function togli(id) { delete salvate[id]; scrivi(); await riapri(); await pulisci(); }
 /** All'apertura: se il browser ha cancellato i file, la regione non risulta più salvata. */
 export async function controlla() {
-  if (!possibile() || !Object.keys(salvate).length) return false; const l = await deposito().chiedi('elenco'); let via = false;
+  if (!possibile() || !Object.keys(salvate).length && !Object.keys(zona.q).length) return false; const l = await deposito().chiedi('elenco'); let via = false;
+  for (const [k, n] of Object.entries(zona.q)) if (!l[n]) { delete zona.q[k]; scriviZona(); }
   for (const [id, v] of Object.entries(salvate)) if (!l[v.mappa] || !l[v.luoghi] || Object.values(v.quadrati).some((n) => !l[n])) { delete salvate[id]; via = true; } if (via) scrivi(); await riapri(); return via;
 }
 
 // --- mappa ---
 let archivi = []; export let versione = 0; export const attiva = () => archivi.length > 0;
+/** Vero se il telefono sa calcolare percorsi, anche solo per la zona intorno. */
+export const calcolo = () => attiva() || Object.keys(zona.q).length > 0;
 async function riapri() { const d = await (await navigator.storage.getDirectory()).getDirectoryHandle('partiora', { create: true }), l = []; for (const v of pronte()) try { l.push(new pmtiles.PMTiles(new pmtiles.FileSource(await (await d.getFileHandle(v.mappa)).getFile()))); } catch (e) { console.warn(e); } archivi = l; versione++; cambiate?.(); }
 let cambiate = null; export const quandoCambiano = (f) => { cambiate = f; };
 let rete = '', modello = null;
@@ -66,15 +71,29 @@ maplibregl.addProtocol('partiora', async ({ url }, c) => {
 });
 
 // --- percorsi e ricerca ---
-const quadrati = () => { const o = {}; for (const v of pronte().sort((a, b) => a.data < b.data ? -1 : 1)) Object.assign(o, v.quadrati); return o; };
-export const copre = (p) => { const k = `E${Math.floor(p[0])}_N${Math.floor(p[1])}`; return pronte().some((v) => v.quadrati[k]); };
+const quadrati = () => { const o = { ...zona.q }; for (const v of pronte().sort((a, b) => a.data < b.data ? -1 : 1)) Object.assign(o, v.quadrati); return o; };
+export const copre = (p) => { const k = `E${Math.floor(p[0])}_N${Math.floor(p[1])}`; return !!zona.q[k] || pronte().some((v) => v.quadrati[k]); };
+/** Vero se il motore conosce anche i nomi delle vie di quel punto. */
+export const nomi = (p) => pronte().some((v) => dentro({ confine: v.confine }, p));
+const nomeQuadrato = (p) => `E${Math.floor(p[0])}_N${Math.floor(p[1])}`;
+let prendo = null, riprovaZona = 0;
+/** Porta sul telefono le strade dei quadrati che contengono i punti, se mancano: pochi megabyte l'uno. Vero se ne è arrivato qualcuno. */
+export async function strade(punti) {
+  if (!possibile() || navigator.onLine === false || prendo || inCorso || Date.now() < riprovaZona) return false; let k = [...new Set(punti.map(nomeQuadrato))].filter((q) => !zona.q[q] && !pronte().some((v) => v.quadrati[q])); if (!k.length) return false;
+  return prendo = (async () => { try {
+    const cat = await catalogo(); k = k.filter((q) => cat.strade[q]).slice(0, 4); if (!k.length) return false; const nome = (q) => cat.data + '_' + q + '.strade', s = await navigator.storage.estimate?.(), tot = k.reduce((t, q) => t + cat.strade[q], 0); if (s?.quota && s.quota - s.usage < tot * 3) return false;
+    await deposito().chiedi('scarica', { casa: CASA, file: k.map((q) => [q + '.strade', nome(q), cat.strade[q]]) }); zona = { data: cat.data, q: { ...zona.q, ...Object.fromEntries(k.map((q) => [q, nome(q)])) } }; scriviZona(); return true;
+  } catch (e) { riprovaZona = Date.now() + 60000; console.warn('strade della zona', e); return false; } finally { prendo = null; } })();
+}
 async function prepara() {
-  if (motore && !motore.rotto && pronto?.v === versione) return pronto.p; if (!motore || motore.rotto) motore = new Lavoro(); const m = motore;
+  const v = versione + '|' + Object.keys(zona.q).sort(); if (motore && !motore.rotto && pronto?.v === v) return pronto.p; if (!motore || motore.rotto) motore = new Lavoro(); const m = motore;
   const p = (async () => { const t = (u) => fetch('assets/' + u).then((r) => r.text()), nomi = ['auto.brf', 'moto.brf', 'piedi.brf', 'lookups.dat'], [js, ...pr] = await Promise.all([t('motore/motore.js'), ...nomi.map((n) => t('brouter/' + n))]); await m.chiedi('prepara', { motore: js, profili: Object.fromEntries(nomi.map((n, i) => [n, pr[i]])), quadrati: quadrati(), tessere: pronte().map((v) => v.mappa) }); })();
-  pronto = { v: versione, p }; p.catch(() => { if (pronto?.p === p) pronto = null; }); return p;
+  pronto = { v, p }; p.catch(() => { if (pronto?.p === p) pronto = null; }); return p;
 }
 /** Scalda il motore, così il primo percorso senza rete parte subito. */
-export const scalda = () => { if (attiva()) prepara().catch(console.warn); };
+export const scalda = () => { if (calcolo()) prepara().catch(console.warn); };
+/** Ferma un conto che non finisce: il prossimo riparte da capo. */
+export const riparti = () => { motore?.ferma(); motore = pronto = null; conti = 0; };
 export async function calcola(q) {
   if (conti) { motore?.ferma(); motore = pronto = null; conti = 0; } // vale solo l'ultima richiesta
   await prepara(); const m = motore; conti++;
