@@ -72,9 +72,9 @@ class MainActivity : ComponentActivity() {
             val prove = org.json.JSONArray(intent.getStringExtra("comandi")?.let { String(android.util.Base64.decode(it, android.util.Base64.DEFAULT)) } ?: "[]"); var giusti = 0
             for (i in 0 until prove.length()) { val q = prove.getJSONObject(i); val r = q.getJSONObject("r"); val c2 = Comandi.capisci(q.getString("t")); val atteso = Comando(r.getString("az"), r.optString("a"), r.optString("k"), r.optBoolean("si") || r.optBoolean("primo"), r.optInt("d")); if (c2 == atteso) giusti++ else v("comando [${q.getString("t")}] = $c2", false) }
             v("comandi a voce capiti: $giusti su ${prove.length()}", giusti == prove.length() && giusti > 40)
-            m.esegui(Comandi.capisci("dove sono")); delay(2500); v("dove sono: ${m.avviso}", m.avviso.startsWith("Sei"))
+            m.esegui(Comandi.capisci("dove sono")); var visto = false; repeat(60) { if (m.avviso.isNotEmpty() && m.avviso == m.detto) visto = true; delay(100) }; v("dove sono: ${m.detto}, scritto sullo schermo $visto", m.detto.startsWith("Sei") && visto)
             m.esegui(Comandi.capisci("portami alla fontana di prova")); repeat(60) { if (m.meta == null) delay(500) }; v("portami a un luogo: ${m.meta?.nome}", m.meta?.nome?.startsWith("Fontana di prova") == true); repeat(40) { if (m.percorsi.isEmpty()) delay(500) }
-            m.esegui(Comandi.capisci("ferma il percorso")); delay(1500); v("ferma: ${m.avviso}", m.meta == null)
+            m.esegui(Comandi.capisci("ferma il percorso")); delay(1500); v("ferma: ${m.detto}", m.meta == null && m.detto.startsWith("Va bene"))
         } catch (e: Exception) { v("interrotta: $e", false) }
         o.forEach { android.util.Log.i("navigatore", "condivisi: $it") }; android.util.Log.i("navigatore", "condivisi: fine"); m.memoria.schermo = "sempre"; luogo?.let { m.vaiA(it.luogo()) } }
 

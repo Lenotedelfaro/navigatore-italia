@@ -410,7 +410,9 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     /** Solo per la prova automatica: apre subito il pannello di voce e musica. */
     var apriAudio = false
     val orecchio = Orecchio(app); var chiediChiusa by mutableStateOf(false); var esempi by mutableStateOf(false); var zoomDetto by mutableIntStateOf(0)
-    private fun dico(t: String) { avviso = t; voci.rispondi(t) }
+    /** L'ultima risposta a un comando. */
+    var detto = ""; private set
+    private fun dico(t: String) { detto = t; avviso = t; voci.rispondi(t) }
     fun microfono() { if (orecchio.testo != null) { orecchio.basta(); return }; voci.zitto(); controllaRete(); orecchio.ascolta(online, { avviso = it }) { t -> android.util.Log.i("navigatore", "comando: ${Comandi.capisci(t).az}"); esegui(Comandi.capisci(t)) } }
     fun viaDetta() = listOf(via.first, via.second).filter { it.isNotEmpty() }.joinToString(", ").ifEmpty { if (guida != null) stradaDa(false) else "" }
     fun esegui(c: Comando) { val inGuida = guida != null; val nessuno = "Non c'è nessun percorso in corso"

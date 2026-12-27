@@ -111,8 +111,8 @@ object Stile {
         }
         nuovi.put(obj("id" to "mobili", "type" to "symbol", "source" to "mobili", "minzoom" to 10, "layout" to obj("icon-image" to "velox-mobile", "icon-allow-overlap" to true)))
         nuovi.put(obj("id" to "velox", "type" to "symbol", "source" to "velox", "minzoom" to 11, "layout" to obj("icon-image" to "autovelox", "icon-allow-overlap" to true)))
-        // non si vede: serve per leggere il nome della via in cui si è
-        for (s in vet) nuovi.put(obj("id" to "via-qui-$s", "type" to "line", "source" to s, "source-layer" to "transportation_name", "minzoom" to 12, "paint" to obj("line-opacity" to 0, "line-width" to 1)))
+        // quasi trasparente: serve per leggere il nome della via in cui si è. Con opacità zero la libreria salterebbe il livello
+        for (s in vet) nuovi.put(obj("id" to "via-qui-$s", "type" to "line", "source" to s, "source-layer" to "transportation_name", "minzoom" to 12, "paint" to obj("line-color" to "#ffffff", "line-opacity" to 0.004, "line-width" to 1)))
         val punto = arr("==", arr("geometry-type"), "Point")
         nuovi.put(obj("id" to "amici-punti", "type" to "circle", "source" to "amici", "filter" to punto, "paint" to obj("circle-radius" to 11, "circle-color" to "#c2189b", "circle-stroke-color" to "#ffffff", "circle-stroke-width" to 3)))
         nuovi.put(obj("id" to "amici-nomi", "type" to "symbol", "source" to "amici", "filter" to punto, "layout" to obj("text-field" to arr("get", "nome"), "text-font" to arr("Overpass Bold"), "text-size" to 14, "text-offset" to arr(0, 1.5), "text-anchor" to "top", "text-allow-overlap" to true), "paint" to obj("text-color" to "#8d0f70", "text-halo-color" to "#ffffff", "text-halo-width" to 2)))

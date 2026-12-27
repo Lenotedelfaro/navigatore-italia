@@ -11,7 +11,8 @@ adb shell wm size 720x1600; adb shell wm density 280
 apri() { adb shell am force-stop $A; adb shell am start -W -n $A/.MainActivity --ez prova true "$@"; }
 foto() { if adb shell dumpsys window | grep -q "Application Not Responding"; then adb shell input tap 360 930; sleep 3; fi; timeout -k 5 40 "$ADB" exec-out screencap -p > schermate/$1.png || { echo "::warning::Schermata $1 non riuscita, riprovo"; sleep 5; timeout -k 5 40 "$ADB" exec-out screencap -p > schermate/$1.png; }; }
 adb shell settings put global hide_error_dialogs 1; adb logcat -G 8M; adb logcat -c
-if [ "$PARTE" != 2 ]; then # prima metà: mappa, guida e pagine
+parte() { [ -z "$PARTE" ] || [ "$PARTE" = "$1" ]; }
+if parte 1; then # mappa, ricerca, pagine e guida
 apri --es stile giorno --es notte mai --es fase casa --ez diario true; sleep 60; foto 1-casa
 apri --es stile giorno --es notte sempre --es fase casa --ez raccolte true --es zoom 15.3; sleep 70; foto 1-notte-farmacie
 apri --es stile giorno --es notte mai --es fase casa --es zoom 15.3; sleep 45; foto 1-benzinai
@@ -31,6 +32,8 @@ apri --es stile giorno --es notte mai --es fase guida --es modo moto --ez svelto
 apri --es stile giorno --es fase guida --ez autostrada true; sleep 75; foto 3-autostrada
 apri --es stile giorno --es fase guida --ez finto-velox true; sleep 60; foto 3-velox
 apri --es stile giorno --es fase guida --es auto utilitaria; sleep 80; foto 3-guida
+fi
+if parte 3; then # le viste della guida, voce e musica, cartelli, impostazioni
 apri --es stile realistico --es notte mai --es vista strada --es fase guida --es auto suv; sleep 150; foto 4-strada
 apri --es stile realistico --es notte sempre --es vista strada --es fase guida; sleep 130; foto 4-strada-notte
 apri --es stile realistico --es notte mai --es vista alto --es fase guida; sleep 130; foto 5-alto
@@ -47,7 +50,7 @@ grep "cartelli adesso" schermate/cartelli.txt | grep -qE "=([5-9]|[1-9][0-9])[,}
 apri --es stile giorno --es fase pagina --es pagina opzioni; sleep 15; foto 6-opzioni-alto; adb shell input swipe 360 1300 360 500 300; sleep 3; foto 6-opzioni-mezzo; adb shell input swipe 360 1300 360 300 300; sleep 3; foto 6-opzioni
 apri --es stile giorno --es fase pagina --es pagina zone; sleep 25; foto 6-mappe
 fi
-if [ "$PARTE" != 1 ]; then # seconda metà: amici, aggiornamento e uso senza rete
+if parte 2; then # amici, aggiornamento e uso senza rete
 # amicizie, con il servizio PHP in esecuzione sul computer di prova
 adb reverse tcp:8099 tcp:8099; K=$(cat amico.txt); L="--es sito http://localhost:8099/ --es amici $K"
 apri --es stile giorno --es fase casa --ez impara true $L; sleep 25; foto 6-impara
@@ -90,7 +93,7 @@ adb shell ls -la $D > schermate/file.txt
 adb shell svc wifi disable; adb shell svc data disable; sleep 5
 adb shell ping -c 1 -W 3 1.1.1.1 >> schermate/file.txt 2>&1
 apri --es stile giorno --es fase itinerari --ez lungo true; sleep 75; foto 8-offline-firenze
-apri --es stile giorno --es notte mai --es fase sbaglia; sleep 100; foto 9-offline-sbaglia
+apri --es stile giorno --es notte mai --es fase sbaglia; for i in $(seq 1 24); do sleep 10; adb logcat -d | grep -q "navigatore.*sbaglia: strada nuova" && break; done; foto 9-offline-sbaglia
 adb logcat -d | grep -E "navigatore.*(ricalcolo|sbaglia)" | tee schermate/ricalcolo.txt; grep -qE "di rientro|già pronto" schermate/ricalcolo.txt || { echo "::error::Senza rete il ricalcolo veloce non parte"; ERRORE=1; }
 apri --es stile giorno --es notte sempre --es fase guida; sleep 150; foto 9-offline-guida
 # senza palazzi 3D l'emulatore tiene il passo: qui la linea del percorso si deve vedere

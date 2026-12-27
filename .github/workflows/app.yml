@@ -49,7 +49,7 @@ jobs:
     needs: compila
     runs-on: ubuntu-latest
     timeout-minutes: 50
-    strategy: { fail-fast: false, matrix: { parte: [1, 2] } }
+    strategy: { fail-fast: false, matrix: { parte: [1, 2, 3] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4

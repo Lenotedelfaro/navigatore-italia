@@ -155,7 +155,7 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         return CameraPosition.Builder().target(LatLng(pLat, pLon)).zoom(z).bearing(if (vista == "nord") 0.0 else pDir).tilt(if (!m.tre) 0.0 else if (vista == "ampia") 45.0 else 55.0).padding(if (largo) width * 0.3 else 0.0, if (sotto > 0) 0.0 else height * 0.25, 0.0, sotto).build() }
 
     // il nome della via in cui si è: quella più vicina che va nella direzione dell'auto
-    private var vie: Array<String> = emptyArray(); private var vieDi: Style? = null; private var lettaAlle = 0L
+    private var vie: Array<String> = emptyArray(); private var vieDi: Style? = null; private var lettaAlle = 0L; private var senzaVia = 0
     private fun viaQui(t: Long, x: MapLibreMap) {
         if (t - lettaAlle < (if (m.risparmia) 5_000_000_000L else 2_000_000_000L) || !pronta) return; lettaAlle = t; val s = stile ?: return
         if (vieDi !== s) { vieDi = s; vie = s.layers.map { it.id }.filter { it.startsWith("via-qui") }.toTypedArray() }
@@ -165,6 +165,8 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         try { for (f in x.queryRenderedFeatures(android.graphics.RectF(c.x - r, c.y - r, c.x + r, c.y + r), *vie)) { fun p(k: String) = if (f.hasNonNullValueForProperty(k)) f.getStringProperty(k) else ""
             val v = p("ref").substringBefore(';').replace(Regex("^(SS|SP|SR|SC|A|RA)(?=\\d)"), "$1 ").trim() to p("name:it").ifEmpty { p("name") }; if (v.first.isEmpty() && v.second.isEmpty()) continue
             when (val g = f.geometry()) { is org.maplibre.geojson.LineString -> prova(g.coordinates(), v); is org.maplibre.geojson.MultiLineString -> g.coordinates().forEach { prova(it, v) }; else -> Unit } } } catch (e: Exception) { return }
+        // un attimo senza nome, per esempio mentre la mappa si carica, non deve far sparire la scritta
+        if (nome.first.isEmpty() && nome.second.isEmpty() && ++senzaVia < 3) return; senzaVia = 0
         if (m.via != nome) { m.via = nome; android.util.Log.i("navigatore", "via: ${nome.first} ${nome.second}") }
     }
 

@@ -259,7 +259,7 @@ function viaQui() {
     const q = f.properties, n = q['name:it'] ?? q.name ?? '', s = String(q.ref ?? '').split(';')[0].replace(/^(SS|SP|SR|SC|A|RA)(?=\d)/, '$1 ').trim(); if (!n && !s) continue;
     for (const l of f.geometry.type === 'LineString' ? [f.geometry.coordinates] : f.geometry.type === 'MultiLineString' ? f.geometry.coordinates : []) for (let i = 1; i < l.length; i++) { const [, w] = proj(p, l[i - 1], l[i]); if (w > 26) continue; const g = Math.abs(ang(prima?.d ?? 0, dir(l[i - 1], l[i]))), storto = S.vel > 2 ? Math.min(g, 180 - g) / 5 : 0; if (w + storto < m) { m = w + storto; v = { sigla: s, nome: n }; } }
   } } catch { return; /* mappa in caricamento */ }
-  if (!v.nome && !v.sigla && guida?.su) { const r = percorsi[scelto], u = [...r.man].reverse().find((x) => x.at <= guida.at); v = { sigla: u?.ref ?? '', nome: u?.via ?? '' }; } viaQui.p = p; scriviVia(v);
+  if (!v.nome && !v.sigla && guida?.su) { const r = percorsi[scelto], u = [...r.man].reverse().find((x) => x.at <= guida.at); v = { sigla: u?.ref ?? '', nome: u?.via ?? '' }; } viaQui.p = p; if (!v.nome && !v.sigla && (viaQui.senza = (viaQui.senza ?? 0) + 1) < 3) return; viaQui.senza = 0; scriviVia(v);
 }
 function scriviVia(v) { if (v.sigla === viaOra.sigla && v.nome === viaOra.nome && $('#dove').childElementCount) return; viaOra = v; const mostra = (n) => { n.hidden = !v.sigla && !v.nome; n.replaceChildren(...(v.sigla ? [el('span', { className: 'targa ' + (/^R?A ?\d/.test(v.sigla) ? 'a' : ''), textContent: v.sigla })] : []), el('b', { textContent: v.nome })); }; mostra($('#dove')); mostra($('#g-via')); }
 setInterval(viaQui, 2000);
