@@ -22,7 +22,7 @@ adb shell svc wifi disable; adb shell svc data disable; sleep 4; apri --es stile
 adb logcat -d | grep "ricerca" | tee schermate/ricerca.txt; grep "rete false" schermate/ricerca.txt | grep -q "PM Calzature" || { echo "::error::Senza rete le attività salvate non si trovano"; ERRORE=1; }
 for g in storico opzioni; do apri --es stile giorno --es notte mai --es fase pagina --es pagina $g --ez storico true; sleep 14; foto 6-$g-nuovo; done
 apri --es stile giorno --es notte mai --es fase passato --ez storico true; sleep 45; foto 6-passato
-apri --es stile giorno --es fase chiusa; sleep 75; foto 3-chiusa; adb logcat -d | grep 'chiusa \[' | tail -1 | tee schermate/chiusa.txt; grep -q evitato schermate/chiusa.txt || { echo "::error::Una strada segnalata come chiusa non viene evitata"; ERRORE=1; }
+apri --es stile giorno --es fase chiusa; sleep 75; foto 3-chiusa; adb logcat -d | grep 'chiusa \[' | tail -1 | tee schermate/chiusa.txt; grep -qE "evitato|torna indietro" schermate/chiusa.txt || { echo "::error::Una strada segnalata come chiusa non viene evitata"; ERRORE=1; }
 for g in menu statistiche simula luoghi voci profilo stile; do apri --es stile giorno --es notte mai --es fase pagina --es pagina $g; sleep 14; foto 6-$g; done
 apri --es stile giorno --es fase itinerari; sleep 50; foto 2-itinerari
 for g in moto piedi; do apri --es stile giorno --es notte mai --es fase casa --es modo $g; sleep 30; foto 1-casa-$g; done

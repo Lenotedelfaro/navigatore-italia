@@ -213,7 +213,7 @@ private val Verde = c(0x00703C); private val Blu = c(0x0B4EA2); private val Brun
                 LaunchedEffect(Unit) { m.manutenzione() }
                 // lo schermo resta acceso solo durante la guida; se si risparmia, nei tratti lunghi senza novità si abbassa da solo
                 val finestra = (ctx as? android.app.Activity)?.window; val calmo = m.risparmia && g != null && m.allerta == null && m.ancora == null && m.proposta == null && !m.calcola && (m.stato?.toNext ?: 0.0) > 1200
-                DisposableEffect(g != null) { if (g != null) finestra?.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) else finestra?.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); onDispose { } }
+                val acceso = when (m.memoria.schermo) { "sempre" -> true; "mai" -> false; else -> g != null }; DisposableEffect(acceso) { if (acceso) finestra?.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) else finestra?.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); onDispose { } }
                 LaunchedEffect(calmo, m.toccato) { fun luce(x: Float) { finestra?.let { w -> w.attributes = w.attributes.apply { screenBrightness = x } } }; luce(-1f); if (calmo) { delay(20_000); luce(0.12f) } }
                 val ciclo = androidx.lifecycle.compose.LocalLifecycleOwner.current
                 LaunchedEffect(m.amici.iscritto) { ciclo.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { var giro = 0; while (m.amici.iscritto) {
@@ -450,6 +450,12 @@ private fun chilometri(m: Double) = if (m < 1000) "${Math.round(m / 10) * 10} m"
     Riga("Giroscopio e bussola", if (m.sensori.presenti) "Insieme al GPS: le curve si vedono subito, da fermi l'auto non si sposta e in galleria si va avanti" else "Questo telefono non li ha", m.sensoriAccesi) { if (m.sensori.presenti) m.usaSensori(it) }
     if (o.chiuse.isNotEmpty()) { T("Strade dove non si passa", Modifier.padding(top = 8.dp), 19.sp, Forte); T("Le hai segnate tu: auto e moto non ci passano più.", dim = 14.sp, col = k.tenue)
         o.chiuse.asReversed().forEach { (n, c) -> Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) { Column(Modifier.weight(1f)) { T(n, peso = Medio, dim = 17.sp, righe = 1); T(m.diario.nomeComune(c[0], c[1]), dim = 14.sp, col = k.tenue, righe = 1) }; Gettone("Riapri", false) { m.riapri(c) } } } }
+    T("Schermo e musica", Modifier.padding(top = 8.dp), 19.sp, Forte)
+    T("Schermo acceso", peso = Medio); Scelte(listOf("guida" to "In guida", "sempre" to "Sempre", "mai" to "Mai"), o.schermo) { o.schermo = it }
+    T(when (o.schermo) { "sempre" -> "Finché PartiOra è aperta lo schermo non si spegne. Consuma più batteria."; "mai" -> "Lo schermo si spegne come nelle altre app."; else -> "Resta acceso solo mentre ti guida." }, dim = 14.sp, col = k.tenue)
+    Riga("Continua in sottofondo", "La guida va avanti con lo schermo spento o mentre usi un'altra app", o.attiva("sottofondo")) { o.imposta("sottofondo", it); m.sottofondo(it) }
+    T("Musica mentre parla la guida", Modifier.padding(top = 4.dp), peso = Medio); Scelte(listOf("abbassa" to "Si abbassa", "uguale" to "Resta uguale", "pausa" to "In pausa"), o.musica) { o.musica = it }
+    T("Vale per Spotify, radio e ogni altro lettore.", dim = 14.sp, col = k.tenue)
     T("Batteria", Modifier.padding(top = 8.dp), 19.sp, Forte)
     Scelte(listOf("auto" to "Automatico", "sempre" to "Risparmia", "mai" to "Normale"), o.batteria) { o.batteria = it }
     T("Il risparmio toglie i palazzi in 3D, rende la mappa meno fluida e abbassa lo schermo nei tratti lunghi senza svolte; un tocco lo riaccende. Guida, voce e avvisi restano uguali. In automatico parte sotto il 25% o con il risparmio energetico del telefono." + if (m.risparmia) " Adesso è attivo." else "", dim = 14.sp, col = k.tenue)
@@ -495,7 +501,7 @@ private fun chilometri(m: Double) = if (m < 1000) "${Math.round(m / 10) * 10} m"
 private const val PATTO = "accetti che gli iscritti ti trovino nell'elenco con il nome e l'email abbreviata, e che gli amici vedano destinazione, percorso e posizione dei tuoi viaggi finché dura l'amicizia, e tu i loro. Confermi di avere almeno 14 anni. Puoi cambiare idea quando vuoi."
 /** Foto e classifica: facoltative, spente finché la persona non le accende. */
 @Composable private fun Facoltativo(m: Motore) { T("Facoltativo:", Modifier.padding(top = 4.dp), 14.sp, col = LocalTinte.current.tenue)
-    Riga("La mia foto", "Accanto al nome, la vedono gli iscritti", m.voglioFoto) { m.voglioFoto = it }; Riga("I miei chilometri in classifica", "Li vedono tutti gli iscritti, mai i luoghi", m.voglioGara) { m.voglioGara = it } }
+    Riga("La mia foto", "Accanto al nome, la vedono gli iscritti", m.voglioFoto) { m.voglioFoto = it }; T("Chi vede i miei chilometri in classifica", Modifier.padding(top = 4.dp), peso = Medio); Scelte(listOf(2 to "Tutti", 1 to "Solo amici", 0 to "Nessuno"), m.voglioGara) { m.voglioGara = it }; T("Solo i totali, mai i luoghi.", dim = 14.sp, col = LocalTinte.current.tenue) }
 @Composable private fun LinkPrivacy(m: Motore) { val ctx = LocalContext.current; T("Privacy e condizioni", Modifier.clickable { try { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(m.aggiornamenti.sito + "privacy.html"))) } catch (e: Exception) { m.avviso = "Non trovo un browser" } }.padding(vertical = 8.dp), 15.sp, Medio, LocalTinte.current.primo) }
 /** Salva un file con tutti i dati della persona, dove preferisce. */
 @Composable private fun ScaricaDati(m: Motore) { val dove = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { u -> if (u != null) m.salvaDati(u) }
@@ -552,7 +558,7 @@ private const val PATTO = "accetti che gli iscritti ti trovino nell'elenco con i
 /** Tutti gli iscritti che hanno scelto di comparire, oppure solo gli amici: in testa chi ha guidato di più. */
 @Composable private fun ColumnScope.Classifica(m: Motore) { val k = LocalTinte.current; val g = m.amici; var amici by rememberSaveable { mutableStateOf(false) }; var sempre by rememberSaveable { mutableStateOf(false) }; var guasto by remember { mutableStateOf("") }
     val stati = g.amici.joinToString { "${it.id}" } + "/" + g.arrivate.size + "/" + g.inviate
-    LaunchedEffect(amici, sempre, g.gara, g.garaTutti, stati) { while (true) { withContext(Dispatchers.IO) { try { if (amici) g.leggiClassifica() else g.leggiTutti(!sempre); guasto = "" } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) { guasto = e.message ?: "Classifica non disponibile" } }; delay(12_000) } } // si aggiorna da sola finché è aperta
+    LaunchedEffect(amici, sempre, g.gara, g.garaTutti, stati) { while (true) { withContext(Dispatchers.IO) { try { m.inviaKm(); if (amici) g.leggiClassifica() else g.leggiTutti(!sempre); guasto = "" } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) { guasto = e.message ?: "Classifica non disponibile" } }; delay(12_000) } } // si aggiorna da sola finché è aperta
     Scelte(listOf(false to "Tutti gli iscritti", true to "I miei amici"), amici) { amici = it }; Scelte(listOf(false to "Questo mese", true to "Da sempre"), sempre) { sempre = it }
     if (g.letto && if (amici) !g.gara else !g.garaTutti) Column(Modifier.fillMaxWidth().border(2.5.dp, k.primo, RoundedCornerShape(14.dp)).padding(14.dp, 12.dp), Arrangement.spacedBy(8.dp)) { T("Vuoi esserci anche tu?", peso = Forte, dim = 17.sp); T(if (amici) "Solo gli amici vedono i tuoi chilometri. Mai i luoghi." else "Gli iscritti vedono nome, foto e chilometri. Mai i luoghi.", dim = 14.sp, col = k.tenue); Gettone("Sì, partecipo", true) { m.amicizia("preferenze", "", "gara" to if (amici) 1 else 2) } }
     if (guasto.isNotEmpty()) T(guasto, dim = 14.sp, col = k.terra); val l = if (amici) g.classifica.sortedByDescending { if (sempre) it.totale else it.mese } else g.tutti
@@ -561,6 +567,7 @@ private const val PATTO = "accetti che gli iscritti ti trovino nell'elenco con i
         T(if (senza) "–" else "${if (x.pos > 0) x.pos else i + 1}", Modifier.width(30.dp), 19.sp, Forte, if (i == 0 && !senza) k.ok else k.tenue); Ritratto(x.nome, x.foto, 40)
         Column(Modifier.weight(1f)) { T(x.nome + if (x.io) " (tu)" else "", peso = Medio, dim = 17.sp, righe = 1); T(if (senza) "Non mostra i chilometri" else km(if (sempre) x.totale else x.mese), dim = 14.sp, col = k.tenue, righe = 1) }
         if (x.id > 0) when (x.stato) { "" -> Box(Modifier.size(46.dp).clip(CircleShape).background(k.primo).clickable { m.amicizia("invita", "Richiesta inviata a ${x.nome}", "id" to x.id) }.semantics { contentDescription = "Aggiungi ${x.nome}" }, Alignment.Center) { Icona(Ic.PIU, Modifier.size(22.dp), spesso = 3f, col = k.suPrimo) }; "inviata" -> T("In attesa", dim = 14.sp, col = k.tenue); "amico" -> T("Amico", dim = 14.sp, col = k.tenue); "arrivata" -> Gettone("Accetta", true) { m.amicizia("rispondi", "Ora siete amici", "id" to x.id, "si" to 1) } } } } }
+    val fuori = g.amici.size - g.classifica.count { !it.io }; if (amici && g.classifica.isNotEmpty() && fuori > 0) T(if (fuori == 1) "Un amico non partecipa alla classifica." else "$fuori amici non partecipano alla classifica.", dim = 14.sp, col = k.tenue)
     if (!amici && g.posizione > 0 && g.partecipanti > 1) T("Sei al ${g.posizione}° posto su ${g.partecipanti}.", dim = 14.sp, col = k.tenue)
     if (g.gara) { T("Chi vede i miei chilometri", Modifier.padding(top = 8.dp), 19.sp, Forte); Scelte(listOf(0 to "Nessuno", 1 to "Solo amici", 2 to "Tutti"), if (g.garaTutti) 2 else 1) { m.amicizia("preferenze", "", "gara" to it) } }
 }
@@ -819,13 +826,54 @@ private val ritratti = java.util.concurrent.ConcurrentHashMap<String, androidx.c
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { Scheda(km(m.diario.versione.let { m.diario.somme(false).metri }), "Percorsi in tutto", false, Modifier.weight(1f)) { vai("statistiche") }; Scheda(m.amici.amici.size.toString(), if (m.amici.amici.size == 1) "Amico" else "Amici", false, Modifier.weight(1f)) { vai("amici") }; Scheda(o.preferiti.size.toString(), "Preferiti", false, Modifier.weight(1f)) { vai("luoghi") } } }
     SezioneConto(m) }
 
+/** Voci da scaricare e la propria voce registrata. */
+@OptIn(ExperimentalLayoutApi::class) @Composable private fun VociExtra(m: Motore) { val k = LocalTinte.current; val o = m.memoria; val p = m.voci.pacchetti; val ambito = rememberCoroutineScope(); val ctx = LocalContext.current; var registra by remember { mutableStateOf(false) }; var arriva by remember { mutableStateOf("") }; var togli by remember { mutableStateOf("") }; var senza by remember { mutableStateOf(false) }
+    fun lavora(f: suspend () -> Unit) { ambito.launch { try { f() } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) { m.avviso = e.message ?: "Non riuscito: riprova" }; arriva = "" } }
+    LaunchedEffect(Unit) { try { withContext(Dispatchers.IO) { p.leggiCatalogo() } } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) { senza = true } }
+    val permesso = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { if (it) registra = true else m.avviso = "Serve il permesso per il microfono" }
+    val apri = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u -> if (u != null) lavora { val id = withContext(Dispatchers.IO) { p.importa(u) }; m.voci.usa(id); m.avviso = "Voce aggiunta" } }
+    val salva = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { u -> if (u != null) lavora { withContext(Dispatchers.IO) { p.esporta("mia", u) }; m.avviso = "File salvato: ora puoi mandarlo a un amico" } }
+    @Composable fun Riga3(t: String, n: String, d: @Composable FlowRowScope.() -> Unit) = Column(Modifier.fillMaxWidth().padding(vertical = 6.dp), Arrangement.spacedBy(6.dp)) { T(t, peso = Medio, dim = 17.sp); T(n, dim = 14.sp, col = k.tenue); FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp), content = d) }
+    @Composable fun Togli(id: String) = Gettone(if (togli == id) "Conferma" else "Elimina", togli == id) { if (togli == id) { p.togli(id); if (o.pacchetto == id) o.pacchetto = ""; togli = "" } else togli = id }
+    T("La tua voce", Modifier.padding(top = 6.dp), 19.sp, Forte); val mia = p.miei.find { it.id == "mia" }
+    if (mia == null) { T("Registri le frasi una alla volta, bastano cinque minuti. Restano su questo telefono.", dim = 14.sp, col = k.tenue); Bottone("Registra la tua voce", Modifier.fillMaxWidth()) { permesso.launch(android.Manifest.permission.RECORD_AUDIO) } }
+    else Riga3(mia.nome, if (mia.frasi >= p.frasi.size) "Completa" else "${mia.frasi} frasi su ${p.frasi.size}: per le altre parla la voce del telefono") { Gettone(if (o.pacchetto == "mia") "In uso" else "Usa", o.pacchetto == "mia") { m.voci.usa("mia") }; Gettone(if (mia.frasi >= p.frasi.size) "Rivedi" else "Continua", false) { permesso.launch(android.Manifest.permission.RECORD_AUDIO) }; Gettone("Salva il file", false) { salva.launch("PartiOra-voce-${mia.nome.filter { it.isLetterOrDigit() }.ifEmpty { "mia" }}.json") }; Togli("mia") }
+    T("Altre voci", Modifier.padding(top = 6.dp), 19.sp, Forte)
+    p.miei.filter { it.id != "mia" }.forEach { x -> Riga3(x.nome, x.nota.ifEmpty { "Sul telefono" }) { Gettone(if (o.pacchetto == x.id) "In uso" else "Usa", o.pacchetto == x.id) { m.voci.usa(x.id) }; Togli(x.id) } }
+    p.catalogo?.filter { x -> p.miei.none { it.id == x.id } }?.forEach { x -> Riga3(x.nome, x.nota + ", " + "%.1f MB".format(java.util.Locale.ITALY, x.byte / 1e6)) { Gettone(if (arriva == x.id) "Scarico…" else "Scarica", true) { if (arriva.isEmpty()) { arriva = x.id; lavora { withContext(Dispatchers.IO) { p.scarica(x) }; m.voci.usa(x.id) } } } } }
+    if (p.catalogo == null) T(if (senza) "Per scaricare altre voci serve internet." else "Cerco le voci da scaricare…", dim = 14.sp, col = k.tenue)
+    Gettone("Aggiungi una voce da un file", false) { apri.launch(arrayOf("application/json", "application/octet-stream", "text/plain")) }
+    T("La tua voce e quelle da scaricare funzionano senza internet, ma non dicono i nomi delle vie.", dim = 14.sp, col = k.tenue)
+    if (registra) androidx.compose.ui.window.Dialog({ m.voci.pacchetti.basta(); registra = false }, androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) { Registra(m) { registra = false } }
+}
+/** Guida passo passo per registrare la propria voce. */
+@Composable private fun Registra(m: Motore, chiudi: () -> Unit) { val k = LocalTinte.current; val p = m.voci.pacchetti; val F = p.frasi; val ambito = rememberCoroutineScope(); var fatte by remember { mutableStateOf(p.registrate("mia")) }; var i by remember { mutableIntStateOf(-1) }; var nome by remember { mutableStateOf(p.miei.find { it.id == "mia" }?.nome ?: m.memoria.profilo.substringBefore(' ')) }; var va by remember { mutableStateOf(false) }; var detto by remember(i) { mutableStateOf("") }; var livello by remember { mutableFloatStateOf(0f) }
+    fun finisci() { p.basta(); if (fatte.isNotEmpty()) { m.voci.usa("mia"); m.avviso = if (fatte.size >= F.size) "La tua voce è pronta e in uso" else "Hai registrato ${fatte.size} frasi: per le altre parla la voce del telefono" }; chiudi() }
+    LaunchedEffect(va) { while (va) { livello = p.livello; delay(60) }; livello = 0f }
+    Box(Modifier.fillMaxSize().background(k.su)) { Column(Modifier.widthIn(max = 620.dp).fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(18.dp), Arrangement.spacedBy(12.dp)) { Testata("La tua voce", chiudi = ::finisci)
+        if (i < 0) { listOf("Mettiti in un posto silenzioso, con il telefono a un palmo dalla bocca.", "Leggi la frase che vedi, con tono normale. Alcune sono pezzi di frase: “Tra”, “cento metri”.", "Quando smetti di parlare si ferma da solo e te la fa riascoltare.", "Se va bene vai avanti, altrimenti la rifai. Puoi smettere e continuare un altro giorno.").forEachIndexed { n, t -> Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { T("${n + 1}.", peso = Forte); T(t) } }
+            T("Registra la tua voce, o quella di chi è d'accordo.", dim = 14.sp, col = k.tenue); T("Come si chiama questa voce", peso = Medio)
+            BasicTextField(nome, { nome = it.take(30) }, Modifier.fillMaxWidth().border(2.dp, k.tenue, RoundedCornerShape(12.dp)).padding(14.dp), textStyle = TextStyle(k.testo, 18.sp, Medio, fontFamily = Overpass), singleLine = true, cursorBrush = SolidColor(k.primo))
+            Bottone(if (fatte.isEmpty()) "Comincia" else "Continua", Modifier.fillMaxWidth()) { nome = nome.trim().ifEmpty { "La mia voce" }; i = F.indexOfFirst { it.k !in fatte }.coerceAtLeast(0) } }
+        else { val f = F[i]; val g = F.filter { it.gruppo == f.gruppo }; val gia = f.k in fatte
+            T("${f.gruppo}, ${g.indexOf(f) + 1} di ${g.size}. In tutto ${fatte.size} su ${F.size}.", dim = 14.sp, col = k.tenue)
+            Box(Modifier.fillMaxWidth().height(8.dp).background(k.campo, RoundedCornerShape(4.dp))) { Box(Modifier.fillMaxWidth(fatte.size / F.size.toFloat()).height(8.dp).background(k.primo, RoundedCornerShape(4.dp))) }
+            Box(Modifier.fillMaxWidth().heightIn(min = 120.dp), Alignment.Center) { T(f.testo, dim = 30.sp, peso = Forte) }
+            Box(Modifier.fillMaxWidth().height(8.dp).background(k.campo, RoundedCornerShape(4.dp))) { Box(Modifier.fillMaxWidth((livello * 5).coerceIn(0.001f, 1f)).height(8.dp).background(k.ok, RoundedCornerShape(4.dp))) }
+            T(detto.ifEmpty { if (va) "Si ferma da solo quando smetti di parlare." else if (gia) "Già registrata." else if (!f.base) "Questa è facoltativa: serve di rado." else "Tocca Registra e leggi la frase." }, dim = 15.sp, col = k.tenue)
+            Bottone(if (va) "Parla adesso…" else if (gia) "Rifai" else "Registra", Modifier.fillMaxWidth(), !va) { if (va) p.basta() else { va = true; detto = ""; ambito.launch { val si = try { withContext(Dispatchers.IO) { p.registra("mia", nome, f.k) } } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) { m.avviso = e.message ?: "Il microfono non risponde"; false }; va = false; fatte = p.registrate("mia"); if (si) { detto = "Riascoltala. Se va bene vai avanti, altrimenti rifalla."; p.ascolta("mia", f.k) } else detto = "Non ti ho sentito bene. Riprova, un po' più vicino." } } }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { if (i > 0) Gettone("Indietro", false) { if (!va) i-- }; if (gia) Gettone("Ascolta", false) { if (!va) p.ascolta("mia", f.k) }; Gettone(if (gia) "Avanti" else "Salta", gia) { if (!va) { val n = if (gia) (i + 1 until F.size).firstOrNull { F[it].k !in fatte } ?: (i + 1) else i + 1; if (n >= F.size) finisci() else i = n } } }
+            Gettone("Finisci dopo", false) { finisci() } } } }
+}
 @Composable private fun PaginaVoci(m: Motore, chiudi: () -> Unit) = Pagina("Voce della guida", chiudi) { val k = LocalTinte.current; val v = m.voci; val o = m.memoria
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { v.rileggi() }
     Riga("Indicazioni a voce", "Svolte, limiti e autovelox", o.attiva("voce")) { o.imposta("voce", it) }
-    if (v.problema.isNotEmpty()) T(v.problema, col = k.terra)
+    if (v.problema.isNotEmpty() && o.pacchetto.isEmpty()) T(v.problema, col = k.terra)
+    VociExtra(m)
+    T("Voci del telefono", Modifier.padding(top = 6.dp), 19.sp, Forte); T("Dicono anche i nomi delle vie.", dim = 14.sp, col = k.tenue)
     if (v.motori.size > 1) { T("Motore vocale", peso = Medio); v.motori.forEach { (p, n) -> Scheda(n, if (p == v.motore) "In uso" else "Tocca per usarlo", p == v.motore, Modifier.fillMaxWidth()) { v.cambiaMotore(p) } } }
-    T("Voci italiane", Modifier.padding(top = 6.dp), 19.sp, Forte); T("Tocca una voce per ascoltarla e usarla.", dim = 14.sp, col = k.tenue)
-    v.elenco.forEach { x -> Scheda(x.nome, if (x.pronta) x.nota else "Da scaricare", x.id == v.scelta, Modifier.fillMaxWidth()) { if (x.pronta) v.scegli(x.id) else v.scarica() } }
+    T("Tocca una voce per ascoltarla e usarla.", dim = 14.sp, col = k.tenue)
+    v.elenco.forEach { x -> Scheda(x.nome, if (x.pronta) x.nota else "Da scaricare", o.pacchetto.isEmpty() && x.id == v.scelta, Modifier.fillMaxWidth()) { if (x.pronta) v.scegli(x.id) else v.scarica() } }
     Bottone("Scarica altre voci italiane", Modifier.fillMaxWidth(), false) { if (!v.scarica()) m.avviso = "Cerca \"Sintesi vocale\" nelle impostazioni del telefono." }
     T("Velocità", Modifier.padding(top = 6.dp), peso = Medio); Slider(o.ritmoVoce.toFloat(), { o.ritmoVoce = it.toInt() }, valueRange = 70f..150f, onValueChangeFinished = { v.passo(); v.prova() })
     T("Tono", peso = Medio); Slider(o.tonoVoce.toFloat(), { o.tonoVoce = it.toInt() }, valueRange = 70f..130f, onValueChangeFinished = { v.passo(); v.prova() })

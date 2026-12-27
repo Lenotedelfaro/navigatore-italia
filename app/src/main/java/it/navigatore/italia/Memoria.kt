@@ -65,6 +65,13 @@ class Memoria(c: Context) {
     /** Nome della persona, come lo dà Google. */
     var profilo: String get() = _nomeP; set(v) { _nomeP = v; put("profiloNome", v) }
     var motoreVoce: String get() = p.getString("motoreVoce", "")!!; set(v) { put("motoreVoce", v) }
+    private var _pacchetto by mutableStateOf(p.getString("pacchettoVoce", "")!!); private var _musica by mutableStateOf(p.getString("musica", "abbassa")!!); private var _schermo by mutableStateOf(p.getString("schermo", "guida")!!)
+    /** Pacchetto vocale in uso, vuoto per le voci del telefono. */
+    var pacchetto: String get() = _pacchetto; set(v) { _pacchetto = v; put("pacchettoVoce", v) }
+    /** Che cosa fa la musica mentre la guida parla: abbassa, uguale oppure pausa. */
+    var musica: String get() = _musica; set(v) { _musica = v; put("musica", v) }
+    /** Quando lo schermo resta acceso: guida, sempre oppure mai. */
+    var schermo: String get() = _schermo; set(v) { _schermo = v; put("schermo", v) }
     var voceScelta: String get() = p.getString("voceScelta", "")!!; set(v) { put("voceScelta", v) }
     private var _ritmo by mutableStateOf(p.getInt("ritmoVoce", 100)); private var _tono by mutableStateOf(p.getInt("tonoVoce", 100))
     var ritmoVoce: Int get() = _ritmo; set(v) { _ritmo = v; put("ritmoVoce", v) }
@@ -98,7 +105,7 @@ class Memoria(c: Context) {
     var giro: Int get() = _giro; set(v) { _giro = v % 4; put("giro", v % 4) }
 
     private var _opz by mutableStateOf(p.getString("opzioni", """{"ztl":true,"limiti":true,"meteo":true,"velox":true,"voce":true}""")!!)
-    fun attiva(k: String): Boolean = JSONObject(_opz).optBoolean(k, k.startsWith("utile-") || k == "suono-velox" || k == "avviso-versioni" || k == "avviso-amici" || k == "traffico" || k == "condividi-sempre" || k == "sensori")
+    fun attiva(k: String): Boolean = JSONObject(_opz).optBoolean(k, k.startsWith("utile-") || k == "suono-velox" || k == "avviso-versioni" || k == "avviso-amici" || k == "traffico" || k == "condividi-sempre" || k == "sensori" || k == "sottofondo")
     fun imposta(k: String, v: Boolean) { _opz = JSONObject(_opz).put(k, v).toString(); put("opzioni", _opz) }
     private var _chiuse by mutableStateOf(p.getString("chiuse", "[]")!!)
     /** Tratti dove la persona ha detto che non si passa: nome e sei coordinate, mezzo, inizio e fine. */

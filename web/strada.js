@@ -86,6 +86,8 @@ export const stessoVerso = (r, at, d) => Math.abs(ang(puntoA(r, at).dir, d)) < 7
 let audio = null;
 export const sveglia = () => { try { audio ??= new (window.AudioContext ?? window.webkitAudioContext)(); audio.resume(); } catch { /* senza audio resta la voce */ } };
 addEventListener('pointerdown', sveglia, { once: true });
+/** Il canale audio della pagina, lo stesso per suoni e voci registrate. */
+export const contesto = () => { if (!audio) sveglia(); return audio; };
 export function suona() {
   if (!audio) return; const t0 = audio.currentTime + .02;
   for (const [hz, da, forza] of [[659.25, 0, .5], [987.77, .17, .55]]) for (const [k, v, dura] of [[1, 1, .9], [4, .28, .3], [2, .12, .5]]) {

@@ -155,8 +155,8 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     /** Un viaggio passato da guardare sulla mappa. */
     var visto by mutableStateOf<Fatto?>(null)
     // foto e classifica sono facoltative: partono spente e si scelgono una per una
-    var voglioFoto by mutableStateOf(false); var voglioGara by mutableStateOf(false)
-    fun scelteFatte(accordo: Boolean = true): List<Pair<String, Any>> = (if (accordo) listOf<Pair<String, Any>>("accordo" to 1) else emptyList()) + listOf("foto" to if (voglioFoto) 1 else 0, "gara" to if (voglioGara) 2 else 0, "scelte" to 1)
+    var voglioFoto by mutableStateOf(false); var voglioGara by mutableIntStateOf(0)
+    fun scelteFatte(accordo: Boolean = true): List<Pair<String, Any>> = (if (accordo) listOf<Pair<String, Any>>("accordo" to 1) else emptyList()) + listOf("foto" to if (voglioFoto) 1 else 0, "gara" to voglioGara, "scelte" to 1)
     /** Lenta. Un testo con quello che c'è su questo telefono e, per chi è iscritto, sul sito. */
     fun mieiDati(): String { val d = org.json.JSONObject(); val q = org.json.JSONObject(); val f = getApplication<Application>().filesDir
         q.put("luoghi", org.json.JSONArray(memoria.luoghi.filter { !it.x }.map { org.json.JSONObject().put("nome", it.n).put("indirizzo", it.d).put("tipo", it.t).put("lat", it.a).put("lon", it.o) }))
@@ -176,7 +176,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     fun esci() { viewModelScope.launch(Dispatchers.IO) { try { amici.chiedi("esci") } catch (e: Exception) { /* si esce comunque */ }; withContext(Dispatchers.Main) { amici.svuota(); conto.esci(); memoria.conto = ""; memoria.profilo = ""; fotoProfilo().delete(); giro++ } } }
     /** Esegue un'azione sulle amicizie e rilegge l'elenco. */
     fun amicizia(azione: String, msg: String, vararg d: Pair<String, Any>) { viewModelScope.launch { occupato = true
-        try { withContext(Dispatchers.IO) { amici.chiedi(azione, *d); if (azione == "cancella") withContext(Dispatchers.Main) { esci() } else amici.aggiorna(); if (d.any { it.first == "gara" }) inviaKm() }; if (msg.isNotEmpty()) avviso = msg } catch (e: CancellationException) { throw e } catch (e: Exception) { avviso = e.message ?: "Operazione non riuscita" } finally { occupato = false; giro++ } } }
+        try { withContext(Dispatchers.IO) { amici.chiedi(azione, *d); if (azione == "cancella") withContext(Dispatchers.Main) { esci() } else amici.aggiorna(); if (d.any { it.first == "gara" }) { mandati = ""; inviaKm() } }; if (msg.isNotEmpty()) avviso = msg } catch (e: CancellationException) { throw e } catch (e: Exception) { avviso = e.message ?: "Operazione non riuscita" } finally { occupato = false; giro++ } } }
     /** Le sole posizioni degli amici in viaggio, da chiedere spesso; l'elenco intero solo se è cambiato qualcosa. */
     suspend fun seguiAmici() { if (!amici.iscritto || !online) return; try { if (withContext(Dispatchers.IO) { amici.segui() }) aggiornaAmici() } catch (e: CancellationException) { throw e } catch (e: Exception) { /* si riprova al prossimo giro */ } }
     private var spediti = -1.0
@@ -184,7 +184,8 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     suspend fun kmDalVivo() { if (!amici.iscritto || !amici.gara || !online || prova) return; val m = diario.somme(false).metri.toDouble(); if (spediti < 0) spediti = m else if (m - spediti > 150) { spediti = m; withContext(Dispatchers.IO) { inviaKm() } } }
     suspend fun aggiornaAmici() { if (!amici.iscritto || !online) return; try { withContext(Dispatchers.IO) { amici.aggiorna() }; giro++ } catch (e: CancellationException) { throw e } catch (e: Exception) { /* si riprova al prossimo giro */ } }
     /** Alla classifica arrivano solo i totali, mai i luoghi. */
-    fun inviaKm() { if (!amici.iscritto || !amici.gara) return; val m = diario.somme(true); val t = diario.somme(false); val q = diario.comuni(); try { amici.chiedi("km", "disp" to diario.dispositivo, "mese" to diario.meseOra(), "m_mese" to m.metri, "m_tot" to t.metri, "citta" to q.count { it.citta }, "paesi" to q.count { !it.citta }) } catch (e: Exception) { /* si riprova alla prossima apertura */ } }
+    @Volatile private var mandati = ""
+    fun inviaKm() { if (!amici.iscritto || !amici.gara) return; val m = diario.somme(true); val t = diario.somme(false); val q = diario.comuni(); val f = "${diario.meseOra()} ${m.metri} ${t.metri} ${q.size} ${amici.codice}"; if (f == mandati) return; try { amici.chiedi("km", "disp" to diario.dispositivo, "mese" to diario.meseOra(), "m_mese" to m.metri, "m_tot" to t.metri, "citta" to q.count { it.citta }, "paesi" to q.count { !it.citta }); mandati = f } catch (e: Exception) { /* si riprova alla prossima apertura */ } }
 
     // --- traffico: stato leggibile ---
     /** Quando è arrivato l'ultimo calcolo con il traffico, oppure zero. */
@@ -392,11 +393,13 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
                 val v = if (modo == "piedi") 1.4 else ((g.route.limit[seg].toInt().takeIf { it > 0 } ?: 50) / 3.6).coerceAtMost(if ((s?.toNext ?: 999.0) < 60) 9.0 else 36.0)
                 at += v * rapidita; val p = StreetNames.pointAt(g.route, at.coerceAtMost(g.route.meters)); nuovaPosizione(p[0], p[1], p[2], v, 5.0); delay(1000)
             }
-        } else { GuidaService.avvia(getApplication()); diario.viaggio(); ascolta(true) }
+        } else { sottofondo(memoria.attiva("sottofondo")); diario.viaggio(); ascolta(true) }
         rivedi = viewModelScope.launch { launch { if (!simulata) while (isActive) { delay(1000); prosegui() } }; while (isActive) { delay(240_000); cercaMeglio() } }
         posizione?.let { if (!simulata) nuovaPosizione(it.lat, it.lon, it.dir, velocita, 10.0) }
     }
 
+    /** Con il servizio attivo la guida continua a schermo spento o dietro un'altra app. */
+    fun sottofondo(si: Boolean) { if (guida == null || prova) return; if (si) GuidaService.avvia(getApplication()) else GuidaService.ferma(getApplication()) }
     private var giratoAlle = 0L
     private fun inizia(r: Route) {
         rinnova = true
@@ -449,7 +452,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
         val fine = guida?.route; aPiedi = if (arrivato && modo != "piedi" && fine != null) meta?.takeIf { Geo.dist(fine.lat.last(), fine.lon.last(), it.lat, it.lon) > 70 } else null; fatta.azzera()
         if (arrivato && modo != "piedi" && !prova) posizione?.let { memoria.sosta = Luogo("Dove ho parcheggiato", meta?.nome?.let { n -> "Vicino a $n" } ?: "", it.lat, it.lon) }
         if (!arrivato) voci.zitto()
-        val dove = meta; stimata = false; val finta2 = prova; partenza = null; rapidita = 1; viewModelScope.launch(Dispatchers.IO) { diario.salva(); if (!finta2) { if (arrivato) storico.chiudi()?.let { storico.aggiungi(it, dove); try { storico.sincronizza() } catch (e: Exception) { /* più tardi */ } } else storico.metti(); abitudini.fine() }; inviaKm(); if (!finta2 && online) try { abitudini.scambia() } catch (e: Exception) { /* resta in attesa */ } }
+        val dove = meta; stimata = false; val finta2 = prova; partenza = null; rapidita = 1; viewModelScope.launch(Dispatchers.IO) { diario.salva(); if (!finta2) inviaKm(); if (!finta2) { if (arrivato) storico.chiudi()?.let { storico.aggiungi(it, dove); try { storico.sincronizza() } catch (e: Exception) { /* più tardi */ } } else storico.metti(); abitudini.fine() }; if (!finta2 && online) try { abitudini.scambia() } catch (e: Exception) { /* resta in attesa */ } }
         if (finta2) vera?.let { v -> viewModelScope.launch { velocita = 0.0; posizione = Posizione(v.latitude, v.longitude, 0.0, System.nanoTime()) } }
         guida = null; stato = null; proposta = null; meta = null; percorsi = emptyList(); velox = emptyList(); mobili = emptyList(); allerta = null; area = null; ancora = null; prova = false; calcola = false; giro++
         GuidaService.ferma(getApplication()); if (ascolto) ascolta(true)
@@ -567,7 +570,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
             val motore = planner.offline; val a = meta; if (motore != null && a != null && motore.covers(lat, lon)) { val q = richiesta(lat, lon, a).apply { alternatives = 0; heading = dir }; val fatto = s.along
                 sospetto = viewModelScope.async(Dispatchers.Default) { runCatching { Rientro.cerca(planner, g.route, fatto, q) }.getOrNull() } }
         }
-        s.next?.let { n -> if (!prova) GuidaService.scrivi(getApplication(), NavEngine.shortDistance(s.toNext) + ", " + n.phrase(), "Arrivo tra " + NavEngine.shortTime(s.remainingSeconds)) }
+        s.next?.let { n -> if (!prova && memoria.attiva("sottofondo")) GuidaService.scrivi(getApplication(), NavEngine.shortDistance(s.toNext) + ", " + n.phrase(), "Arrivo tra " + NavEngine.shortTime(s.remainingSeconds)) }
     }
 
     /** Dove sarà il veicolo in questo istante, prolungando il moto lungo la strada. */
@@ -605,7 +608,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
         for (n in scelti) { try { lm.getLastKnownLocation(n)?.let { if (posizione == null) onLocationChanged(it) }; lm.requestLocationUpdates(n, ogni, 0f, this) ; ascolto = true } catch (e: Exception) { /* sensore non disponibile */ } }
         regolaSensori()
     }
-    fun riposa() { if (guida == null) { lm.removeUpdates(this); ascolto = false; sensori.spegni() }; viewModelScope.launch(Dispatchers.IO) { storico.metti() } }
+    fun riposa() { if (guida == null) { lm.removeUpdates(this); ascolto = false; sensori.spegni() }; viewModelScope.launch(Dispatchers.IO) { storico.metti(); diario.salva(); if (!prova) inviaKm() } }
 
     private var vera: Location? = null; private var contata: Location? = null
     private var ultimaPrecisa = 0L; private var ultimoGps = 0L; private var declinato = 0L
@@ -634,8 +637,8 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
         if (dt < 0.5) { contata = p; return }
         // anche fermi in coda: è proprio il tempo che interessa
         if (guida != null && modo == "auto" && dt <= 15 && d <= 80 * dt) abitudini.passo(l.latitude, l.longitude, stato?.bearing ?: l.bearing.toDouble(), d, dt)
-        // in galleria il diario si ferma, lo storico del viaggio no
-        if (guida != null && dt in 15.0..900.0 && d > 200 && d < 45 * dt) ricorda(l, d * 1.03, dt, 0.0)
+        // galleria, o telefono che per un po' non dà la posizione: la strada fatta conta lo stesso, nel viaggio e in classifica
+        if (guida != null && dt > 15 && dt < 900 && d > 200 && d < 45 * dt) { ricorda(l, d * 1.03, dt, 0.0); diario.passo(l.latitude, l.longitude, d * 1.03, dt, d / dt, false, 0, modo == "piedi") }
         if (dt > 15 || d > 80 * dt || v < if (modo == "piedi") 0.5 else 1.5) return
         ricorda(l, d, dt, v)
         val s = stato; diario.passo(l.latitude, l.longitude, d, dt, v, s?.motorway == true, if (guida != null) s?.limit ?: 0 else 0, modo == "piedi")
@@ -669,7 +672,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
         val r = percorsi.getOrNull(scelto) ?: return@launch; lavoro?.cancel(); calcola = false; fatta.azzera(); inizia(r); segue = true; var at = 20.0
         while (at < 90) { val p = StreetNames.pointAt(r, at); nuovaPosizione(p[0], p[1], p[2], 9.0, 5.0); at += 9; delay(1000) }
         val nome = stradaDa(false); nonSiPassa(false); for (i in 0..60) { delay(500); if (guida?.route !== r) break }
-        val n = guida?.route; android.util.Log.i("navigatore", "chiusa [$nome]: ${if (n === r || n == null) "percorso non rifatto" else if (planner.passabile(n, RouteRequest.Mode.AUTO)) "percorso nuovo di ${n.meters.toInt()} m, il tratto è evitato" else "il percorso nuovo ci passa ancora"}"); memoria.chiuse = emptyList()
+        val n = guida?.route; android.util.Log.i("navigatore", "chiusa [$nome]: ${if (n === r || n == null) "percorso non rifatto" else if (planner.passabile(n, RouteRequest.Mode.AUTO)) "percorso nuovo di ${n.meters.toInt()} m, il tratto è evitato" else "il percorso nuovo ci passa ancora, avviso: $avviso"}"); memoria.chiuse = emptyList()
     } }
 
     /** Usata solo per le prove automatiche. */
