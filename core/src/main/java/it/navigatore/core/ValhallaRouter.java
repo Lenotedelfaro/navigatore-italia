@@ -53,11 +53,18 @@ public final class ValhallaRouter {
     if (!q.exclude.isEmpty()) {
       List<Object> polys = new ArrayList<>();
       for (double[] p : q.exclude) {
+        boolean punto = false; for (double[] x : q.punti) if (Geo.inside(x[0], x[1], p)) punto = true;
+        if (punto) continue;
         List<Object> ring = new ArrayList<>();
         for (int i = 0; i < p.length; i += 2) ring.add(Arrays.asList(p[i], p[i + 1]));
         polys.add(ring);
       }
-      r.put("exclude_polygons", polys);
+      if (!polys.isEmpty()) r.put("exclude_polygons", polys);
+    }
+    if (!q.punti.isEmpty()) {
+      List<Object> l = new ArrayList<>();
+      for (double[] x : q.punti) if (l.size() < 50) { Map<String, Object> m = new LinkedHashMap<>(); m.put("lat", x[0]); m.put("lon", x[1]); l.add(m); }
+      r.put("exclude_locations", l);
     }
     return Json.write(r);
   }

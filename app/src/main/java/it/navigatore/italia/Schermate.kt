@@ -216,7 +216,11 @@ private val Verde = c(0x00703C); private val Blu = c(0x0B4EA2); private val Brun
                 DisposableEffect(g != null) { if (g != null) finestra?.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) else finestra?.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); onDispose { } }
                 LaunchedEffect(calmo, m.toccato) { fun luce(x: Float) { finestra?.let { w -> w.attributes = w.attributes.apply { screenBrightness = x } } }; luce(-1f); if (calmo) { delay(20_000); luce(0.12f) } }
                 val ciclo = androidx.lifecycle.compose.LocalLifecycleOwner.current
-                LaunchedEffect(m.amici.iscritto, m.guida == null) { ciclo.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { while (m.amici.iscritto && m.guida == null) { m.aggiornaAmici(); delay(if (m.amici.amici.any { it.viaggio != null }) 25_000 else if (m.risparmia) 120_000 else 60_000) } } }
+                LaunchedEffect(m.amici.iscritto) { ciclo.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { var giro = 0; while (m.amici.iscritto) {
+                    // con un amico in viaggio la sua posizione si chiede ogni cinque secondi, anche mentre si guida; altrimenti basta l'elenco ogni tanto
+                    val qualcuno = m.amici.amici.any { it.viaggio != null }; if (qualcuno && giro % 5 != 0) m.seguiAmici() else m.aggiornaAmici(); if (giro++ % 12 == 0) m.kmDalVivo()
+                    delay(if (qualcuno) (if (m.risparmia) 10_000L else 5_000L) else if (m.risparmia) 120_000L else 30_000L) } } }
+                LaunchedEffect(g != null) { while (g != null) { delay(60_000); m.kmDalVivo() } }
                 Popup(m, g == null && pagina.isEmpty() && m.meta == null)
                 FattiTrovare(m, g == null && pagina.isEmpty() && m.meta == null && m.visto == null && m.aggiornamenti.pronta.isEmpty() && m.aggiornamenti.disponibile.isEmpty()) { pagina = "amici" }
                 Richiesta(m, g == null && pagina.isEmpty() && m.meta == null && m.visto == null && m.aggiornamenti.pronta.isEmpty() && m.aggiornamenti.disponibile.isEmpty()) { pagina = "amici" }
@@ -394,9 +398,6 @@ private val ORDINE = listOf("benzinai", "farmacie", "bar", "pizzerie", "ristoran
         if (!m.prova) { Tondo("Cambia mezzo", fai = { mezzo = !mezzo; segnala = false }) { Icona(MEZZI.first { it.first == m.modo }.third) }; Spacer(Modifier.height(6.dp)) }
         if (m.modo == "piedi") return@Column
         if (!m.prova) { Tondo("Segnala", fai = { segnala = !segnala; chiusa = false; mezzo = false }) { Icona(Ic.SEGNALA, Modifier.size(28.dp), 26f, 2.4f, c(0xC8171E)) }; Spacer(Modifier.height(6.dp)) }
-        val lim = s?.limit ?: 0; val kmh = (m.velocita * 3.6).toInt(); val troppo = lim > 0 && kmh > lim + 5
-        if (lim > 0) Box(Modifier.size(58.dp).background(Color.White, CircleShape).border(8.dp, c(0xC8171E), CircleShape), Alignment.Center) { T("$lim", Modifier.padding(top = 3.dp), if (lim > 99) 19.sp else 23.sp, Forte, c(0x14202B)) }
-        Box(Modifier.background(if (troppo) c(0xC8171E) else k.testo, RoundedCornerShape(8.dp)).padding(9.dp, 6.dp, 9.dp, 3.dp)) { T("$kmh km/h", peso = Forte, col = if (troppo) Color.White else k.su) }
     }
     val f = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)
     Column(Modifier.align(Alignment.BottomStart).widthIn(max = 460.dp).fillMaxWidth().onSizeChanged { m.pannello = it.height }.shadow(12.dp, f).background(k.su, f).navigationBarsPadding().padding(16.dp), Arrangement.spacedBy(12.dp)) {
@@ -409,15 +410,28 @@ private val ORDINE = listOf("benzinai", "farmacie", "bar", "pizzerie", "ristoran
             Bottone("Annulla", Modifier.fillMaxWidth(), false) { chiusa = false } }
         else if (segnala) { T("Che cosa vuoi segnalare?", peso = Medio, dim = 17.sp); Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { Bottone("Autovelox mobile", Modifier.weight(1f)) { segnala = false; m.segnala() }; Bottone("Qui non si passa", Modifier.weight(1f)) { segnala = false; chiusa = true } }; Bottone("Annulla", Modifier.fillMaxWidth(), false) { segnala = false } }
         else if (ancora != null) { T("L'autovelox mobile c'è ancora?", peso = Medio, dim = 17.sp); Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { Bottone("Sì", Modifier.weight(1f)) { m.conferma(ancora, true) }; Bottone("Non c'è più", Modifier.weight(1f), false) { m.conferma(ancora, false) } } }
-        if (esci) { T("Terminare la navigazione?", peso = Medio, dim = 17.sp); Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { Bottone("Termina", Modifier.weight(1f)) { m.termina() }; Bottone("Continua", pieno = false) { esci = false } } }
+        if (esci) { T("Fermare il percorso?", peso = Medio, dim = 17.sp); Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { Bottone("Ferma", Modifier.weight(1f)) { m.termina() }; Bottone("Continua", pieno = false) { esci = false } } }
         else { if (m.prova) Scelte(listOf(1 to "Velocità reale", 5 to "5 volte", 20 to "20 volte"), m.rapidita) { m.rapidita = it }
+        val lim = if (m.modo == "piedi") 0 else s?.limit ?: 0; val kmh = (m.velocita * 3.6).toInt(); val troppo = lim > 0 && kmh > lim + 5
         Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-            Box(Modifier.size(52.dp).border(2.dp, k.tenue, RoundedCornerShape(12.dp)).clickable { esci = true }.semantics { contentDescription = "Termina la navigazione" }, Alignment.Center) { Icona(Ic.X, Modifier.size(24.dp), col = if (k.scura) k.testo else c(0xC8171E), spesso = 3f) }
-            Column(horizontalAlignment = Alignment.CenterHorizontally) { T("Arrivo " + DateFormat.getTimeFormat(ctx).format(Date(System.currentTimeMillis() + ((s?.remainingSeconds ?: 0.0) * 1000).toLong())), Modifier.padding(top = 3.dp), 28.sp, Forte, righe = 1); T("${NavEngine.shortTime(s?.remainingSeconds ?: 0.0)}, ${NavEngine.shortDistance(s?.remainingMeters ?: 0.0)}" + if (m.prova) ", simulazione" else if (m.fonte == "TRAFFICO") ", con traffico" else "", peso = Medio, col = k.tenue) }
+            Row(Modifier.widthIn(min = 118.dp).semantics { contentDescription = "Velocità $kmh chilometri orari" }, Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+                Column(Modifier.widthIn(min = 64.dp).background(if (troppo) c(0xC8171E) else Color.Transparent, RoundedCornerShape(12.dp)).padding(6.dp, 5.dp, 6.dp, 2.dp), horizontalAlignment = Alignment.CenterHorizontally) { T("$kmh", dim = 42.sp, peso = Forte, col = if (troppo) Color.White else k.testo, righe = 1); T("km/h", dim = 13.sp, peso = Medio, col = if (troppo) Color.White else k.tenue) }
+                if (lim > 0) Box(Modifier.size(46.dp).background(Color.White, CircleShape).border(6.dp, c(0xC8171E), CircleShape), Alignment.Center) { T("$lim", Modifier.padding(top = 3.dp), if (lim > 99) 15.sp else 19.sp, Forte, c(0x14202B)) }
+            }
+            Column(horizontalAlignment = Alignment.CenterHorizontally) { T("Arrivo", dim = 13.sp, peso = Medio, col = k.tenue); T(DateFormat.getTimeFormat(ctx).format(Date(System.currentTimeMillis() + ((s?.remainingSeconds ?: 0.0) * 1000).toLong())), dim = 32.sp, peso = Forte, righe = 1); T("tra " + NavEngine.shortTime(s?.remainingSeconds ?: 0.0), dim = 13.sp, peso = Medio, col = k.tenue, righe = 1) }
             val voce = m.memoria.attiva("voce"); Box(Modifier.size(52.dp).border(2.dp, k.tenue, RoundedCornerShape(12.dp)).clickable { m.memoria.imposta("voce", !voce) }.semantics { contentDescription = if (voce) "Disattiva la voce" else "Attiva la voce" }, Alignment.Center) { Icona(if (voce) Ic.VOCE else Ic.MUTO) }
-        } }
+        }
+        Box(Modifier.fillMaxWidth().height(1.dp).background(k.campo))
+        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp), Alignment.CenterVertically) {
+            @Composable fun Dato(t: String, nota: String) = Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) { T(t, dim = 21.sp, peso = Forte, righe = 1); T(nota, dim = 13.sp, peso = Medio, col = k.tenue, righe = 1) }
+            Dato(chilometri(s?.remainingMeters ?: 0.0), "rimanenti"); Dato(chilometri(m.fatti + (s?.remainingMeters ?: 0.0)), "totali"); Dato(if (m.media < 0) "–" else "${m.media}", "media km/h")
+            Box(Modifier.height(46.dp).background(c(0xC8171E), RoundedCornerShape(12.dp)).clip(RoundedCornerShape(12.dp)).clickable { esci = true }.padding(horizontal = 18.dp), Alignment.Center) { T("Ferma", Modifier.padding(top = 3.dp), 17.sp, Forte, Color.White) }
+        }
+        }
     }
 }
+/** Chilometri con un decimale, metri sotto il chilometro. */
+private fun chilometri(m: Double) = if (m < 1000) "${Math.round(m / 10) * 10} m" else String.format(java.util.Locale.ITALY, if (m < 100_000) "%.1f km" else "%.0f km", m / 1000)
 
 @Composable private fun Pagina(titolo: String, chiudi: () -> Unit, dentro: @Composable ColumnScope.() -> Unit) { val k = LocalTinte.current; BackHandler(onBack = chiudi)
     Box(Modifier.fillMaxSize().background(k.su).clickable(enabled = false) {}, Alignment.TopCenter) { Column(Modifier.widthIn(max = 620.dp).fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(18.dp), Arrangement.spacedBy(12.dp)) { Testata(titolo, chiudi = chiudi); dentro() } } }
@@ -538,7 +552,7 @@ private const val PATTO = "accetti che gli iscritti ti trovino nell'elenco con i
 /** Tutti gli iscritti che hanno scelto di comparire, oppure solo gli amici: in testa chi ha guidato di più. */
 @Composable private fun ColumnScope.Classifica(m: Motore) { val k = LocalTinte.current; val g = m.amici; var amici by rememberSaveable { mutableStateOf(false) }; var sempre by rememberSaveable { mutableStateOf(false) }; var guasto by remember { mutableStateOf("") }
     val stati = g.amici.joinToString { "${it.id}" } + "/" + g.arrivate.size + "/" + g.inviate
-    LaunchedEffect(amici, sempre, g.gara, g.garaTutti, stati) { withContext(Dispatchers.IO) { try { if (amici) g.leggiClassifica() else g.leggiTutti(!sempre); guasto = "" } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) { guasto = e.message ?: "Classifica non disponibile" } } }
+    LaunchedEffect(amici, sempre, g.gara, g.garaTutti, stati) { while (true) { withContext(Dispatchers.IO) { try { if (amici) g.leggiClassifica() else g.leggiTutti(!sempre); guasto = "" } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) { guasto = e.message ?: "Classifica non disponibile" } }; delay(12_000) } } // si aggiorna da sola finché è aperta
     Scelte(listOf(false to "Tutti gli iscritti", true to "I miei amici"), amici) { amici = it }; Scelte(listOf(false to "Questo mese", true to "Da sempre"), sempre) { sempre = it }
     if (g.letto && if (amici) !g.gara else !g.garaTutti) Column(Modifier.fillMaxWidth().border(2.5.dp, k.primo, RoundedCornerShape(14.dp)).padding(14.dp, 12.dp), Arrangement.spacedBy(8.dp)) { T("Vuoi esserci anche tu?", peso = Forte, dim = 17.sp); T(if (amici) "Solo gli amici vedono i tuoi chilometri. Mai i luoghi." else "Gli iscritti vedono nome, foto e chilometri. Mai i luoghi.", dim = 14.sp, col = k.tenue); Gettone("Sì, partecipo", true) { m.amicizia("preferenze", "", "gara" to if (amici) 1 else 2) } }
     if (guasto.isNotEmpty()) T(guasto, dim = 14.sp, col = k.terra); val l = if (amici) g.classifica.sortedByDescending { if (sempre) it.totale else it.mese } else g.tutti

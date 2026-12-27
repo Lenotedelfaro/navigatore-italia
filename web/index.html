@@ -91,13 +91,21 @@ if (!/^(https?|file):/.test(location.href)) document.head.append(Object.assign(d
   <div id="stimata" hidden>Senza GPS: posizione stimata</div>
   <div id="allerta" role="alert" hidden><svg viewBox="0 0 30 30"><path d=""/></svg><div><b></b><small></small></div></div>
   <div id="area" hidden><b></b><small></small></div>
-  <div id="velocita"><button id="b-mezzo" aria-label="Cambia mezzo"></button><button id="b-segnala" aria-label="Segnala"><svg viewBox="0 0 26 26"><path d="M13 4l10 18H3zM13 10.500v5.500M13 18.800v.5"/></svg></button><div id="limite"></div><div id="kmh"></div></div>
+  <div id="velocita"><button id="b-mezzo" aria-label="Cambia mezzo"></button><button id="b-segnala" aria-label="Segnala"><svg viewBox="0 0 26 26"><path d="M13 4l10 18H3zM13 10.500v5.500M13 18.800v.5"/></svg></button></div>
   <div id="volte" class="tre" hidden></div>
   <div id="domanda" hidden></div>
   <div id="barra">
-    <button id="b-fine" aria-label="Termina la navigazione"><svg viewBox="0 0 20 20"><path d="M3 3l14 14M17 3L3 17"/></svg></button>
-    <div><div id="arrivo"></div><div id="resta"></div></div>
-    <button id="b-voce" aria-label="Voce" aria-pressed="true"><svg viewBox="0 0 26 26"><path d="M4 10v6h4l6 5V5l-6 5zM18 9.500a5 5 0 0 1 0 7M21 6.500a9.500 9.500 0 0 1 0 13"/></svg></button>
+    <div class="uno">
+      <div id="tachi"><div id="kmh"><b>0</b><small>km/h</small></div><div id="limite"></div></div>
+      <div class="ora-arrivo"><small>Arrivo</small><b id="arrivo"></b><small id="resta"></small></div>
+      <button id="b-voce" aria-label="Voce" aria-pressed="true"><svg viewBox="0 0 26 26"><path d="M4 10v6h4l6 5V5l-6 5zM18 9.500a5 5 0 0 1 0 7M21 6.500a9.500 9.500 0 0 1 0 13"/></svg></button>
+    </div>
+    <div class="due">
+      <div><b id="q-resta"></b><small>rimanenti</small></div>
+      <div><b id="q-tot"></b><small>totali</small></div>
+      <div><b id="q-media"></b><small>media km/h</small></div>
+      <button id="b-fine">Ferma</button>
+    </div>
   </div>
 </section>
 

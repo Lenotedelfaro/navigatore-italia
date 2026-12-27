@@ -96,7 +96,9 @@ function cancella($id) { q('DELETE FROM nav_consensi WHERE utente=?', [$id]); q(
 /** Un codice senza lettere che si confondono. */
 function parola($n) { $s = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; $c = ''; for ($i = 0; $i < $n; $i++) $c .= $s[random_int(0, strlen($s) - 1)]; return $c; }
 function invito($c) { $c = is_string($c) ? strtoupper(preg_replace('/[^A-Za-z0-9]/', '', $c)) : ''; return strlen($c) === 12 ? uno('SELECT u.*, i.codice codice_invito FROM nav_inviti i JOIN nav_utenti u ON u.id=i.utente WHERE i.codice=? AND i.scade>? AND u.bloccato=0', [$c, time()]) : null; }
-function posto($r) { return json_encode(['lat' => round(numero(isset($r['lat']) ? $r['lat'] : null, -90, 90), 5), 'lon' => round(numero(isset($r['lon']) ? $r['lon'] : null, -180, 180), 5), 'dir' => round(numero(isset($r['dir']) ? $r['dir'] : 0, -360, 720)), 'secondi' => round(numero(isset($r['secondi']) ? $r['secondi'] : 0, 0, 1e6)), 'metri' => round(numero(isset($r['metri']) ? $r['metri'] : 0, 0, 1e7))]); }
+function posto($r) { return json_encode(['lat' => round(numero(isset($r['lat']) ? $r['lat'] : null, -90, 90), 5), 'lon' => round(numero(isset($r['lon']) ? $r['lon'] : null, -180, 180), 5), 'dir' => round(numero(isset($r['dir']) ? $r['dir'] : 0, -360, 720)), 'secondi' => round(numero(isset($r['secondi']) ? $r['secondi'] : 0, 0, 1e6)), 'metri' => round(numero(isset($r['metri']) ? $r['metri'] : 0, 0, 1e7)), 'vel' => round(numero(isset($r['vel']) ? $r['vel'] : 0, 0, 120), 1), 'q' => round(microtime(true), 2)]); }
+/** Un viaggio come lo vede un amico: [fa] sono i secondi passati dall'ultima posizione, [giro] cambia quando cambia il percorso. */
+function daVedere($t) { $p = json_decode($t['posto'], true); $fa = isset($p['q']) ? max(0, round(microtime(true) - $p['q'], 1)) : time() - $t['agg']; unset($p['q']); $k = 'vede:' . $t['utente']; if ((int)memo($k) < time() - 8) memo($k, time()); return ['fa' => $fa, 'posto' => $p, 'giro' => substr(md5($t['dati']), 0, 8)]; }
 
 /** Prezzi, farmacie, autovelox e aree di servizio: una copia sul sito, rinnovata da sola. */
 const RACCOLTE = ['https://raw.githubusercontent.com/Lenotedelfaro/navigatore-mappe/dati/', 'https://raw.githubusercontent.com/Lenotedelfaro/navigatore-italia/dati/', 'https://cdn.jsdelivr.net/gh/Lenotedelfaro/navigatore-italia@dati/'];
@@ -280,7 +282,7 @@ try {
         if ($l['stato'] === 'blocco') { if ($mia) $bloccati[] = $v; continue; }
         if ($l['stato'] === 'attesa') { if ($mia) $inviate[] = $v; else $arrivate[] = $v + ['email' => $u['email']]; continue; }
         $v['mostro'] = (bool)$l[$mia ? 'a_mostra' : 'b_mostra']; $v['viaggio'] = null; $v['storico'] = (int)$u['storico'] === 2 && $l[$mia ? 'b_mostra' : 'a_mostra'] && !$u['bloccato']; $v['online'] = $u['presenza'] && !$u['bloccato'] && $u['attivo'] > $ora - 120;
-        if ($l[$mia ? 'b_mostra' : 'a_mostra'] && !$u['bloccato']) { $t = uno('SELECT * FROM nav_viaggi WHERE utente=? AND agg>?', [$u['id'], $ora - 900]); if ($t) $v['viaggio'] = json_decode($t['dati'], true) + ['meta' => $t['meta'], 'inizio' => (int)$t['inizio'], 'fa' => $ora - $t['agg'], 'posto' => json_decode($t['posto'], true)]; }
+        if ($l[$mia ? 'b_mostra' : 'a_mostra'] && !$u['bloccato']) { $t = uno('SELECT * FROM nav_viaggi WHERE utente=? AND agg>?', [$u['id'], $ora - 900]); if ($t) $v['viaggio'] = json_decode($t['dati'], true) + ['meta' => $t['meta'], 'inizio' => (int)$t['inizio']] + daVedere($t); }
         $amici[] = $v;
       }
       usort($amici, function ($x, $y) { return $x['viaggio'] && !$y['viaggio'] ? -1 : ($y['viaggio'] && !$x['viaggio'] ? 1 : strcasecmp($x['nome'], $y['nome'])); });
@@ -445,7 +447,11 @@ try {
         if (uno('SELECT n FROM nav_posti WHERE chiave=?', [$k])) q('UPDATE nav_posti SET n=n+1, persone=persone+?, agg=? WHERE chiave=?', [$nuova ? 1 : 0, $ora, $k]); else q('INSERT INTO nav_posti(chiave,zona,tipo,lat,lon,n,persone,agg) VALUES(?,?,?,?,?,1,1,?)', [$k, $zona, $t, $la, $lo, $ora]);
       }
       $db->commit(); esci(['ok' => true]);
-    case 'posizione': $x = q('UPDATE nav_viaggi SET posto=?, agg=? WHERE utente=?', [posto($r), $ora, $id]); esci(['ok' => (bool)uno('SELECT utente FROM nav_viaggi WHERE utente=?', [$id])]);
+    case 'posizione': $x = q('UPDATE nav_viaggi SET posto=?, agg=? WHERE utente=?', [posto($r), $ora, $id]); esci(['ok' => (bool)uno('SELECT utente FROM nav_viaggi WHERE utente=?', [$id]), 'guarda' => (int)memo("vede:$id") > $ora - 45]); // guarda: un amico ha la mappa aperta, conviene mandarla più spesso
+    case 'segui': // solo le posizioni degli amici in viaggio, da chiedere spesso
+      $l = []; foreach (q("SELECT * FROM nav_amici WHERE stato='amici' AND ((a=? AND b_mostra=1) OR (b=? AND a_mostra=1)) LIMIT 100", [$id, $id])->fetchAll() as $a) { $chi = (int)$a['a'] === $id ? (int)$a['b'] : (int)$a['a'];
+        $t = uno('SELECT v.* FROM nav_viaggi v JOIN nav_utenti u ON u.id=v.utente WHERE v.utente=? AND v.agg>? AND u.bloccato=0', [$chi, $ora - 900]); if ($t) $l[] = ['id' => $chi] + daVedere($t); }
+      esci(['viaggi' => $l]);
     case 'fine': q('DELETE FROM nav_viaggi WHERE utente=?', [$id]); esci(['ok' => true]);
     case 'esci': q('DELETE FROM nav_viaggi WHERE utente=?', [$id]); q('DELETE FROM nav_chiavi WHERE impronta=?', [$me['impronta']]); esci(['ok' => true]);
     case 'miei_dati': // tutto quello che il sito conserva su chi lo chiede, in un file leggibile

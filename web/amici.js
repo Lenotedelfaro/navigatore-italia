@@ -1,5 +1,5 @@
 // Utenze e amicizie, gestite dal sito. Mappa e percorsi restano su questo dispositivo.
-import { dist } from './nucleo.js';
+import { dist, decode, proj } from './nucleo.js';
 const URL_SITO = window.SITO ?? 'api.php';
 let chiave = '';
 try { // fino alla 1.8 l'accesso stava in nav.chiaveSito, dove finiva anche la chiave del traffico: se quello vero c'è ancora si salva
@@ -17,7 +17,25 @@ export async function sito(azione, dati = {}) {
 /** [scelte]: che cosa ha accettato la persona, oppure niente se vuole solo entrare. */
 export async function entra(gettone, scelte) { const r = await sito('entra', { gettone, ...(scelte ?? {}) }); tieni(r.chiave); stato.io = r.io; }
 export async function esci() { try { await sito('esci'); } catch { /* si esce comunque */ } tieni(''); stato.io = null; stato.amici = []; }
-export async function aggiorna() { if (chiave) Object.assign(stato, await sito('elenco', { presente: 1 })); return stato; }
+const avuti = (l) => { const t = performance.now(); for (const a of l) if (a.viaggio) a.viaggio.avuto = t; };
+export async function aggiorna() { if (chiave) { const x = await sito('elenco', { presente: 1 }); avuti(x.amici); Object.assign(stato, x); } return stato; }
+export const inViaggio = () => stato.amici.some((a) => a.viaggio);
+/** Solo le posizioni degli amici in viaggio. Vero se qualcuno è partito, arrivato o ha cambiato strada: allora serve l'elenco intero. */
+export async function segui() {
+  const { viaggi } = await sito('segui'), per = new Map(viaggi.map((v) => [v.id, v])); let cambia = false;
+  for (const a of stato.amici) { const v = per.get(a.id); per.delete(a.id); if (!v && !a.viaggio) continue; if (!v || !a.viaggio || v.giro !== a.viaggio.giro) { cambia = true; continue; } Object.assign(a.viaggio, v, { avuto: performance.now() }); }
+  return cambia || per.size > 0;
+}
+/** Dov'è adesso un amico: dall'ultima posizione si avanza lungo il suo percorso con la velocità che aveva. */
+export function adesso(v) {
+  if (v.linea?.di !== v.percorso) { const p = decode(v.percorso), cum = [0]; for (let i = 1; i < p.length; i++) cum[i] = cum[i - 1] + dist(p[i - 1], p[i]); v.linea = { di: v.percorso, p, cum }; v.su = null; }
+  const { p, cum } = v.linea, q = [v.posto.lon, v.posto.lat]; if (p.length < 2) return q;
+  if (v.su?.di !== v.posto) { let m = null; for (let i = 1; i < p.length; i++) { const [t, d] = proj(q, p[i - 1], p[i]); if (!m || d < m.d) m = { d, at: cum[i - 1] + (cum[i] - cum[i - 1]) * t }; } v.su = { di: v.posto, ...m }; }
+  if (v.su.d > 60) return q; const sec = Math.min(25, (v.fa ?? 0) + (performance.now() - (v.avuto ?? performance.now())) / 1000), at = Math.min(cum.at(-1), v.su.at + (v.posto.vel ?? 0) * sec);
+  // il puntino non torna indietro per un piccolo errore di stima, e recupera con dolcezza
+  const da = v.visto?.di === v.percorso ? v.visto.at : at; let ora = Math.abs(at - da) > 250 ? at : at < da ? da : da + (at - da) * .6; v.visto = { di: v.percorso, at: ora };
+  let i = 1; while (i < p.length - 1 && cum[i] < ora) i++; const l = cum[i] - cum[i - 1], t = l ? Math.min(1, (ora - cum[i - 1]) / l) : 0; return [p[i - 1][0] + (p[i][0] - p[i - 1][0]) * t, p[i - 1][1] + (p[i][1] - p[i - 1][1]) * t];
+}
 /** Percorso alleggerito: bastano poche centinaia di punti per mostrarlo a un amico. */
 export function comprimi(pts, max = 300) {
   let p = pts; if (p.length > max) { let len = 0; for (let i = 1; i < p.length; i++) len += dist(p[i - 1], p[i]); const passo = len / (max - 2); let a = passo; p = [pts[0]]; for (let i = 1; i < pts.length - 1; i++) { a += dist(pts[i - 1], pts[i]); if (a >= passo) { p.push(pts[i]); a = 0; } } p.push(pts.at(-1)); }

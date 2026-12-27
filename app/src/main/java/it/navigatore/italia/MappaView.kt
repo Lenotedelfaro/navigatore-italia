@@ -88,10 +88,15 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         metti("percorso", insieme(listOfNotNull(r?.toGeoJson() ?: lv?.joinToString(",", """{"type":"Feature","properties":{},"geometry":{"type":"LineString","coordinates":[""", "]}}") { "[${it[1]},${it[0]}]" })))
         metti("alternative", insieme(if (m.guida != null) emptyList() else m.percorsi.filter { it !== r }.map(Route::toGeoJson)))
         metti("segni", insieme(listOfNotNull(m.meta?.let { punto(it.lat, it.lon, "arrivo") } ?: lv?.last()?.let { punto(it[0], it[1], "arrivo") }, m.memoria.sosta?.let { punto(it.lat, it.lon, "sosta") })))
-        metti("amici", insieme(m.amici.amici.flatMap { a -> val v = a.viaggio; if (v == null) emptyList() else listOf("""{"type":"Feature","properties":{},"geometry":{"type":"LineString","coordinates":${v.linea}}}""", """{"type":"Feature","properties":{"nome":${JSONObject.quote(a.nome)}},"geometry":{"type":"Point","coordinates":[${v.lon},${v.lat}]}}""") }))
+        metti("amici", amici())
         metti("mobili", insieme(m.mobili.map { punto(it.lat, it.lon, "velox-mobile") }))
         metti("velox", insieme(m.velox.map { punto(it[0], it[1], "autovelox") }))
     }
+
+    private fun amici() = m.amici.amici.flatMap { a -> val v = a.viaggio; if (v == null) emptyList() else { val p = v.adesso(); listOf("""{"type":"Feature","properties":{},"geometry":{"type":"LineString","coordinates":${v.linea}}}""", """{"type":"Feature","properties":{"nome":${JSONObject.quote(a.nome)}},"geometry":{"type":"Point","coordinates":[${p[1]},${p[0]}]}}""") } }.joinToString(",", """{"type":"FeatureCollection","features":[""", "]}")
+    private var amiciT = 0L
+    /** Una volta al secondo gli amici in viaggio avanzano lungo la loro strada, anche fra una posizione e l'altra. */
+    private fun amiciVivi(t: Long) { if (t - amiciT < 1_000_000_000L || m.amici.amici.none { it.viaggio != null }) return; amiciT = t; val s = stile ?: return; val g = amici(); if (inviati["amici"] != g) { inviati["amici"] = g; s.getSourceAs<GeoJsonSource>("amici")?.setGeoJson(g) } }
 
     /**
      * La strada già percorsa. Ogni aggiornamento fa ridisegnare i pezzi di mappa della linea: farlo a ogni fotogramma su un telefono lento
@@ -208,7 +213,7 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
                 x.moveCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng(pLat + avanti * Math.cos(a) / 111320, pLon + avanti * Math.sin(a) / (111320 * coseno))).zoom(zoom).bearing(pDir).tilt(60.0).padding(lato, height * 0.55, 0.0, 0.0).build()))
             } else x.moveCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng(pLat, pLon)).zoom(zoom).bearing(if (vista == "nord") 0.0 else pDir).tilt(if (!m.tre) 0.0 else if (vista == "ampia") 48.0 else 60.0).padding(lato, margine, 0.0, 0.0).build()))
         }
-        intorno(t, x); percorsa(t)
+        intorno(t, x); percorsa(t); amiciVivi(t)
         val c = x.cameraPosition; val pad = c.padding
         c.target?.let { q.lat = it.latitude; q.lon = it.longitude }
         q.zoom = c.zoom; q.rotta = c.bearing; q.inclina = c.tilt

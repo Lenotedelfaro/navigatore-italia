@@ -222,7 +222,7 @@ function occhio(d) {
   const v = S.vel * 3.6, lato = innerWidth > 800 ? 200 : 0, base = S.opz.modo === 'piedi' ? 18.4 : v > 100 ? 15.6 : v > 70 ? 16.2 : v > 45 ? 16.8 : 17.4;
   const [z, pitch, su] = { dietro: [base, 62, .38], strada: [S.opz.modo === 'piedi' ? 21.4 : v > 80 ? 19 : v > 45 ? 19.8 : 20.6, 78, .46], alto: [base + 1.1, 0, .3], nord: [base, 0, 0], ampia: [base - 1.5, 48, .3], cofano: [21, 78, .3] }[S.vista];
   mezzo.px = { dietro: 78, strada: 112, alto: 100, nord: 64, ampia: 60, cofano: 100 }[S.vista]; mezzo.nascosto = false;
-  const zz = Math.max(11, Math.min(21.9, z + S.extra)); zg += (zz - zg) * (Math.abs(zz - zg) > .6 ? .07 : .02); return { bearing: S.vista === 'nord' ? 0 : d, pitch, zoom: zg, padding: { top: innerHeight * su, bottom: 0, left: lato, right: 0 } };
+  const sotto = Math.max(0, Math.min(su, 1 - 2 * ($('#barra').offsetHeight + 60) / innerHeight)); const zz = Math.max(11, Math.min(21.9, z + S.extra)); zg += (zz - zg) * (Math.abs(zz - zg) > .6 ? .07 : .02); return { bearing: S.vista === 'nord' ? 0 : d, pitch, zoom: zg, padding: { top: innerHeight * sotto, bottom: 0, left: lato, right: 0 } };
 }
 const piano = () => S.vista === 'alto' || S.vista === 'nord', inclina = () => piano() ? 0 : S.vista === 'strada' || S.vista === 'cofano' ? 74 : S.vista === 'ampia' ? 45 : 58, vicino = () => S.vista === 'strada' || S.vista === 'cofano' ? 18.6 : S.vista === 'ampia' ? 14.8 : S.vista === 'alto' ? 18 : 16.4;
 let contata = null;
@@ -492,7 +492,7 @@ regioni.quandoCambiano(() => cambiaStile()); regioni.controlla().then((via) => {
 
 // --- amici ---
 function disegnaAmici() {
-  const f = []; for (const a of gente.stato.amici) if (a.viaggio) { const v = a.viaggio; f.push({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: decode(v.percorso) } }, { type: 'Feature', properties: { nome: a.nome }, geometry: { type: 'Point', coordinates: [v.posto.lon, v.posto.lat] } }); }
+  const f = []; for (const a of gente.stato.amici) if (a.viaggio) { const v = a.viaggio; f.push({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: decode(v.percorso) } }, { type: 'Feature', properties: { nome: a.nome }, geometry: { type: 'Point', coordinates: gente.adesso(v) } }); }
   mappa.getSource('amici')?.setData({ type: 'FeatureCollection', features: gente.iscritto() ? f : [] });
   $('#b-menu').dataset.n = gente.stato.arrivate.length || '';
 }
@@ -512,11 +512,17 @@ function richiesta(a) {
   finestra('Nuova richiesta', el('div', { className: 'chi', style: 'margin:6px 0 2px' }, faccia(a.nome, a.foto, 56), el('div', {}, el('b', { textContent: a.nome, style: 'font-size:20px' }), el('small', { className: 'nota', textContent: 'vuole diventare tuo amico' }))), el('button', { type: 'button', className: 'grande', textContent: 'Accetta', onclick: rispondi(1, `Ora tu e ${a.nome} siete amici`) }), el('div', { className: 'azioni' }, el('button', { type: 'button', className: 'mini', textContent: 'Rifiuta', onclick: rispondi(0, 'Richiesta rifiutata') }), el('button', { type: 'button', className: 'mini', textContent: 'Decido dopo', onclick: () => D.close() })), condizioni('Accettando, vedrete a vicenda i percorsi dei vostri viaggi.'));
 }
 let allineato = false; async function vediAmici() { if (!gente.iscritto() || document.hidden) return; try { await gente.aggiorna(); disegnaAmici(); const libera = !D.open && !guida && !meta, nuova = gente.stato.arrivate.find((a) => !leggi('richiesteViste', []).includes(a.id)); if (libera && nuova) richiesta(nuova); else if (libera && gente.stato.io && !gente.stato.io.accordo && !leggi('chiestoAccordo', 0)) chiediAccordo(); else if (libera && gente.stato.io?.accordo && gente.stato.io.scelte === false && Date.now() - leggi('chiesteScelte', 0) > 3 * 864e5) chiediScelte(); if (!allineato) { allineato = true; storico.sincronizza().catch(() => { allineato = false; }); } } catch { if (!gente.iscritto()) avviso('Il tuo accesso è scaduto: entra di nuovo con Google dal menu'); } }
-setInterval(vediAmici, 25000); document.addEventListener('visibilitychange', vediAmici); vediAmici();
-let condiviso = 0; // quando è stata inviata l'ultima posizione
+setInterval(vediAmici, 25000);
+// chi ha un amico in viaggio sulla mappa ne chiede la posizione ogni cinque secondi; in mezzo il puntino avanza da solo
+let seguo = false; setInterval(async () => { if (seguo || document.hidden || !gente.iscritto() || !gente.inViaggio()) return; seguo = true; try { if (await gente.segui()) await vediAmici(); } catch { /* si riprova fra poco */ } seguo = false; }, 5000);
+setInterval(() => { if (!document.hidden && gente.inViaggio()) disegnaAmici(); }, 1000);
+// i chilometri fatti arrivano in classifica durante il viaggio, non solo alla fine
+let spediti = -1; setInterval(() => { if (demo || document.hidden || !gente.iscritto() || !gente.stato.io?.gara) return; diario.pronto().then(() => { const m = diario.somme(false).metri; if (spediti < 0 || m - spediti > 150) { if (spediti >= 0) inviaKm(); spediti = m; } }).catch(() => {}); }, 60000);
+ document.addEventListener('visibilitychange', vediAmici); vediAmici();
+let condiviso = 0, guardato = true; // quando è stata inviata l'ultima posizione, e se un amico la sta guardando
 async function mostraViaggio(s, p) {
-  if (!S.condividi || !gente.iscritto() || !gente.stato.io?.accordo || demo) return; const t = Date.now(), dati = { lon: p[0], lat: p[1], dir: s.dir, secondi: s.secondi, metri: s.resta };
-  if (!condiviso || condiviso === -1) { condiviso = t; const r = percorsi[scelto]; try { const x = await gente.sito('viaggio', { ...dati, meta: meta.nome, mlat: meta.p[1], mlon: meta.p[0], modo: S.opz.modo, percorso: gente.comprimi(r.pts) }); if (x.amici) avviso(x.amici === 1 ? 'Un amico può vedere questo viaggio' : `${x.amici} amici possono vedere questo viaggio`); } catch (e) { condiviso = 0; console.warn(e); } } else if (t - condiviso > 20000) { condiviso = t; gente.sito('posizione', dati).catch(() => {}); }
+  if (!S.condividi || !gente.iscritto() || !gente.stato.io?.accordo || demo) return; const t = Date.now(), dati = { lon: p[0], lat: p[1], dir: s.dir, secondi: s.secondi, metri: s.resta, vel: Math.round((S.vel || 0) * 10) / 10 };
+  if (!condiviso || condiviso === -1) { condiviso = t; const r = percorsi[scelto]; try { const x = await gente.sito('viaggio', { ...dati, meta: meta.nome, mlat: meta.p[1], mlon: meta.p[0], modo: S.opz.modo, percorso: gente.comprimi(r.pts) }); if (x.amici) avviso(x.amici === 1 ? 'Un amico può vedere questo viaggio' : `${x.amici} amici possono vedere questo viaggio`); } catch (e) { condiviso = 0; console.warn(e); } } else if (t - condiviso > (guardato ? 4500 : 15000)) { condiviso = t; gente.sito('posizione', dati).then((x) => { guardato = x.guarda ?? false; }).catch(() => {}); }
 }
 function smettiDiMostrare() { if (condiviso) { condiviso = 0; gente.sito('fine').catch(() => {}); } }
 addEventListener('pagehide', () => { if (condiviso) navigator.sendBeacon?.(window.SITO ?? 'api.php', JSON.stringify({ azione: 'fine', chiave: gente.chiaveOra() })); });
@@ -544,8 +550,8 @@ function classifica() {
       ...(io.gara ? [el('h3', { textContent: 'Chi vede i miei chilometri' }), tab({ 2: 'Tutti', 1: 'Solo amici', 0: 'Nessuno' }, io.garatutti ? '2' : '1', (k) => scegliGara(+k))] : []));
   };
   const scegliGara = async (g) => { try { await gente.sito('preferenze', { gara: g }); await gente.aggiorna(); if (g) await inviaKm(); } catch (e) { avviso(e.message); } $('#b-amici').onclick(); };
-  const carica = async () => { const mio = ++n; mostra([], null); try { const r = await gente.sito('classifica', Q.chi === 'tutti' ? { tutti: 1, mese: Q.tot ? 0 : 1 } : {}); if (mio !== n) return; const l = Q.chi === 'tutti' ? r.classifica : [...r.classifica].sort((a, b) => Q.tot ? b.totale - a.totale : b.mese - a.mese); mostra(l, r); } catch (e) { if (mio === n) d.append(el('p', { className: 'nota', textContent: e.message })); } };
-  carica(); return d;
+  let ultima = ''; const carica = async (zitta) => { const mio = zitta ? n : ++n; if (!zitta) { ultima = ''; mostra([], null); } try { const r = await gente.sito('classifica', Q.chi === 'tutti' ? { tutti: 1, mese: Q.tot ? 0 : 1 } : {}); if (mio !== n) return; const l = Q.chi === 'tutti' ? r.classifica : [...r.classifica].sort((a, b) => Q.tot ? b.totale - a.totale : b.mese - a.mese), foto = JSON.stringify(r); if (zitta && foto === ultima) return; ultima = foto; mostra(l, r); } catch (e) { if (mio === n && !zitta) d.append(el('p', { className: 'nota', textContent: e.message })); } };
+  carica(); const giro = setInterval(() => { if (!d.isConnected) { clearInterval(giro); return; } if (!document.hidden) carica(true); }, 12000); return d;
 }
 const condizioni = (t) => { const p = el('p', { className: 'postilla' }); p.append(t + ' ', el('a', { href: 'privacy.html', target: '_blank', rel: 'noopener', textContent: 'Leggi le condizioni' })); return p; };
 const PATTO = 'accetti che gli iscritti ti trovino nell’elenco con il nome e l’email abbreviata, e che gli amici vedano destinazione, percorso e posizione dei tuoi viaggi finché dura l’amicizia, e tu i loro. Confermi di avere almeno 14 anni. Puoi cambiare idea quando vuoi.';
@@ -625,7 +631,7 @@ $('#b-amici').onclick = async function amici(ev, conferma) {
 let blocco = null, ricalcolo = false;
 async function parti(finta) {
   if (!finta && S.sensori) sensori.accendi().then((si) => { if (guida) guida.preciso = si; }).catch(() => {}); if (!finta) regioni.scalda();
-  const r = percorsi[scelto]; guida = new Guida(r, S.opz.modo); azzeraFatta(); aPiedi = null; mezzi(); S.segui = true; prima = null; zg = S.vista === 'strada' ? 19.5 : 17; $('#itinerari').hidden = true; $('#guida').hidden = false; document.body.classList.add('in-guida'); disegna();
+  const r = percorsi[scelto]; guida = new Guida(r, S.opz.modo); contaGiro(); azzeraFatta(); aPiedi = null; mezzi(); S.segui = true; prima = null; zg = S.vista === 'strada' ? 19.5 : 17; $('#itinerari').hidden = true; $('#guida').hidden = false; document.body.classList.add('in-guida'); disegna();
   try { blocco = await navigator.wakeLock?.request('screen'); } catch { /* non supportato */ }
   if (!finta) preparaRientri(); strada.sveglia(); $('#b-segnala').hidden = finta || S.opz.modo === 'piedi'; $('#volte').hidden = !finta; $('#b-mezzo').hidden = finta; S.extra = 0; if (!finta) diario.viaggio();
   if (finta) { let at = 0; demo = setInterval(() => { const lim = S.opz.modo === 'piedi' ? 1.4 : Math.min(33, (r.limit[guida.seg] || 50) / 3.6); at = Math.min(r.metri, at + lim * S.volte); const q = puntoA(r, at); S.vel = lim; segui(q.p, q.dir, lim, 5); }, 1000); } else { gps(); if (S.qui) segui(S.qui, S.rotta, S.vel, 10); }
@@ -662,14 +668,19 @@ async function rifai(p, rotta, restava = null) {
     const subito = c && await Promise.race([c.then((x) => x && x.secondi < restava + 60 ? x : mai), n ? n.then(() => null, () => mai) : mai, Promise.all([c, n?.catch(() => null)]).then(() => null), pausa(3500)]);
     if (!vivo()) return; const r = subito || (nr ? null : await c); if (!vivo()) return;
     if (r) { r.pedaggio ||= vecchio.pedaggio; cambia(r); if (!subito) confronta(r, restava, n && !ne ? n : r.secondi > restava + 90 ? altrove(p, rotta, tutte) : null, io); }
-    else { const x = nr ?? await (n && !ne ? n : altrove(p, rotta, tutte)); if (!vivo()) return; if (/^Attenzione: il percorso passa/.test(x.nota)) avviso(x.nota); cambia(x.rs[0], x.fonte); }
+    else { const x = nr ?? await (n && !ne ? n : altrove(p, rotta, tutte)); if (!vivo()) return; if (/^Attenzione: il percorso passa|Torna indietro/.test(x.nota)) avviso(x.nota); cambia(x.rs[0], x.fonte); }
   } catch (e) { if (vivo() && e.message !== 'annullato') avviso(tutte ? 'Non riesco a ricalcolare da qui: riprovo fra poco.' : 'Non riesco a ricalcolare: serve internet, oppure la regione salvata.'); quieto = Date.now() + 4000; }
   finally { clearTimeout(dillo); if (io === turno) ricalcolo = rientrando = false; }
 }
+/** Conta strada e tempo dall'inizio della guida, per la velocità media e i chilometri totali. */
+const Giro = { m: 0, s: 0, p: null, t: 0 }; const contaGiro = () => { Object.assign(Giro, { m: 0, s: 0, p: null, t: 0 }); };
+function conta(p, v, acc) { const t = performance.now(); if (Giro.p && acc < 60) { const d = dist(Giro.p, p), sec = demo ? d / Math.max(v, .1) : Math.min(30, (t - Giro.t) / 1000); if (d < 2000 && (demo || v > .6)) Giro.m += d; Giro.s += sec; } if (acc < 60 || !Giro.p) Giro.p = p; Giro.t = t; }
+const numeroKm = (m) => m < 1000 ? Math.round(m / 10) * 10 + ' m' : (m / 1000).toLocaleString('it-IT', { maximumFractionDigits: m < 1e5 ? 1 : 0, minimumFractionDigits: m < 1e5 ? 1 : 0 }) + ' km';
+new ResizeObserver(([e]) => { const h = $('#barra').offsetHeight; if (h) document.documentElement.style.setProperty('--barra', h + 'px'); }).observe($('#barra'));
 async function segui(p, rotta, v, acc) {
   const s = guida.passo(p, rotta, v, acc);
   if (!demo && anticipo?.r === guida.r && (!ricalcolo || rientrando)) { const x = anticipo.sbagliata(p, rotta, v, acc, guida.at, guida.preciso); if (x) { riprendi(x, p, rotta, s.secondi); return segui(p, rotta, v, acc); } }
-  fattaFin(percorsi[scelto], s, p); muovi(s.p, s.dir);
+  fattaFin(percorsi[scelto], s, p); muovi(s.p, s.dir); conta(s.p, v, acc);
   if (s.di) parla(s.di); mostraViaggio(s, s.p); if (s.resta > 0) controlli(guida.at, v, [...percorsi[scelto].man].reverse().find((m) => m.at <= guida.at)?.ref);
   if (s.arrivato) { const m = meta, ultimo = percorsi[scelto].pts.at(-1); if (!demo) storico.arrivato(m); avviso('Sei arrivato a destinazione'); const resta = !demo && S.opz.modo !== 'piedi' && dist(ultimo, m.p) > 70; fine(); if (resta) { aPiedi = m; mezzi(); } return; }
   if (s.fuori && !ricalcolo && meta && Date.now() > quieto) { rifai(p, rotta, s.secondi); return; }
@@ -678,10 +689,13 @@ async function segui(p, rotta, v, acc) {
   const m = s.man, c = $('#cartello'); c.className = s.sterrato ? 's' : /^(A|RA)\s?\d/.test(m.ref ?? '') ? 'a' : '';
   c.innerHTML = `<div><svg viewBox="0 0 52 52" aria-hidden="true"><path d="${FRECCE[m.tipo] ?? FRECCE.dritto}"/></svg><p style="margin:0"><b></b><span></span></p></div>`; c.querySelector('b').textContent = metri(s.tra); c.querySelector('span').textContent = nomeVia(m) || (m.exit ? `Rotatoria, uscita ${m.exit}` : frase(m));
   $('#poi').textContent = s.poi && s.poi.at - m.at < 400 && s.tra < 600 ? 'poi ' + (nomeVia(s.poi) || frase(s.poi).toLowerCase()) : '';
-  $('#limite').textContent = S.opz.modo !== 'piedi' && s.limite ? s.limite : ''; const k = Math.round(v * 3.6); $('#kmh').textContent = k + ' km/h'; $('#kmh').className = s.limite && k > s.limite + 5 ? 'troppo' : '';
-  $('#arrivo').textContent = 'Arrivo ' + new Date(Date.now() + s.secondi * 1000).toLocaleTimeString('it-IT', { hour: 'numeric', minute: '2-digit' }); $('#resta').textContent = `${tempo(s.secondi)}, ${metri(s.resta)}`;
+  $('#limite').textContent = S.opz.modo !== 'piedi' && s.limite ? s.limite : ''; const k = Math.round(v * 3.6); $('#kmh b').textContent = k; $('#kmh').className = s.limite && k > s.limite + 5 ? 'troppo' : '';
+  $('#arrivo').textContent = new Date(Date.now() + s.secondi * 1000).toLocaleTimeString('it-IT', { hour: 'numeric', minute: '2-digit' }); $('#resta').textContent = 'tra ' + tempo(s.secondi); $('#q-resta').textContent = numeroKm(s.resta); $('#q-tot').textContent = numeroKm(Giro.m + s.resta); $('#q-media').textContent = Giro.s > 5 ? Math.round(Giro.m / Giro.s * 3.6) : '–';
 }
-$('#b-fine').onclick = fine; $('#b-voce').onclick = (e) => { S.voce = !S.voce; scrivi('voce', S.voce); e.currentTarget.ariaPressed = S.voce; }; $('#b-voce').ariaPressed = S.voce;
+$('#b-fine').onclick = () => {
+  const d = $('#domanda'), b = (t, f, pieno) => el('button', { type: 'button', className: pieno ? 'mini pieno' : 'mini', textContent: t, onclick: () => { clearTimeout(domanda.t); d.hidden = true; f?.(); } }); clearTimeout(domanda.t);
+  d.replaceChildren(el('b', { textContent: 'Fermare il percorso?' }), el('div', {}, b('Ferma', fine, true), b('Continua'))); d.hidden = false; domanda.t = setTimeout(() => { d.hidden = true; }, 12000);
+}; $('#b-voce').onclick = (e) => { S.voce = !S.voce; scrivi('voce', S.voce); e.currentTarget.ariaPressed = S.voce; }; $('#b-voce').ariaPressed = S.voce;
 
 // il contorno giallo serve a chi usa la tastiera, non a chi tocca lo schermo
 addEventListener('keydown', (e) => { if (e.key === 'Tab') document.documentElement.classList.add('tasti'); }); addEventListener('pointerdown', () => document.documentElement.classList.remove('tasti'));

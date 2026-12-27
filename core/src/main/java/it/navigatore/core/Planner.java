@@ -107,14 +107,25 @@ public final class Planner {
       for (Route x : r.routes) { List<Vietate.Tratto> t = chiusi(x, q.mode, true); if (t.isEmpty()) buoni.add(x); else nuovi.addAll(t); }
       if (cosa == null && !nuovi.isEmpty()) cosa = nuovi.get(0).nome();
       if (!buoni.isEmpty()) { r.routes = buoni; if (giro > 0) r.warning = (r.warning.isEmpty() ? "" : r.warning + " ") + "Ho cambiato strada: la più veloce passava per " + cosa + "."; return r; }
-      Result s = null;
-      if (giro < 4) { c = c.copy(); for (Vietate.Tratto t : nuovi) c.exclude.add(t.poligono(giro));
-        // se andando avanti non c'è altra via, si può tornare indietro
-        for (int k = 0; k < 2 && s == null; k++) try { if (k == 1) { if (c.heading < 0) break; c.heading = -1; } s = cerca(c, online, avviso, err); } catch (Exception e) { if (String.valueOf(e.getMessage()).contains("annullato")) throw e; } }
-      if (s == null || s.routes.isEmpty()) { r.warning = "Attenzione: il percorso passa per " + cosa + "."; return r; }
+      Result s = null; boolean indietro = false, qui = true; for (Vietate.Tratto t : nuovi) if (Geo.dist(t.lat, t.lon, q.fromLat, q.fromLon) > 150) qui = false;
+      if (giro < 4) { c = c.copy(); for (Vietate.Tratto t : nuovi) { c.exclude.add(t.poligono(giro)); if (giro < 2) c.punti.add(new double[]{t.lat, t.lon}); else c.punti.clear(); }
+        // se andando avanti si finisce ancora lì, si prova a tornare indietro
+        double avanti = partenza(r.routes.get(0)), dietro = (avanti + 180) % 360;
+        for (double verso : q.heading >= 0 ? new double[]{q.heading, -1, dietro} : new double[]{-1, dietro}) try {
+          c.heading = verso; Result t = cerca(c, online, avviso, err); if (t.routes.isEmpty()) continue;
+          boolean libero = false; for (Route x : t.routes) if (chiusi(x, q.mode, true).isEmpty()) libero = true;
+          if (libero || s == null) s = t; if (libero) { indietro = qui && Math.abs(Geo.angle(avanti, partenza(t.routes.get(0)))) > 120; break; }
+        } catch (Exception e) { if (String.valueOf(e.getMessage()).contains("annullato")) throw e; } }
+      // un senso unico chiuso subito davanti: allargare l'area da evitare non serve
+      boolean fermo = s != null && qui && giro > 0; if (fermo) for (Route x : s.routes) if (chiusi(x, q.mode, true).isEmpty()) fermo = false;
+      if (s == null || s.routes.isEmpty() || fermo) { r.warning = "Attenzione: il percorso passa per " + cosa + "." + (qui ? " Se puoi torna indietro: ricalcolo dal primo incrocio." : ""); return r; }
+      if (indietro) { s.routes.removeIf(x -> !chiusi(x, q.mode, true).isEmpty()); s.warning = (s.warning.isEmpty() ? "" : s.warning + " ") + "Torna indietro: davanti la strada è chiusa."; return s; }
       r = s;
     }
   }
+
+  /** La direzione in cui parte un percorso, guardando i primi metri. */
+  private static double partenza(Route x) { int i = 1; while (i < x.size() - 1 && x.cum[i] < 12) i++; return Geo.bearing(x.lat[0], x.lon[0], x.lat[i], x.lon[i]); }
 
   /** Il telefono se la zona è salvata, altrimenti Valhalla. */
   private Result cerca(RouteRequest q, boolean online, String avviso, Exception err) throws Exception {

@@ -42,7 +42,9 @@ async function valhalla(q) {
   const c = { auto: 'auto', moto: 'motorcycle', piedi: 'pedestrian' }[q.modo], o = q.modo === 'piedi'
     ? { use_tracks: [.1, .5, 1][q.sterrate], max_hiking_difficulty: q.sterrate === 2 ? 3 : 1, use_ferry: q.traghetti ? 0 : .5 }
     : { use_tolls: q.caselli ? 0 : .6, ...(q.caselli ? { toll_booth_penalty: 3600 } : {}), use_highways: q.autostrade ? 0 : q.panoramiche ? .1 : 1, use_ferry: q.traghetti ? 0 : .5, use_tracks: [0, .3, 1][q.sterrate], ...(q.sterrate === 0 ? { exclude_unpaved: true } : {}), ...(q.modo === 'moto' ? { use_trails: q.sterrate === 2 ? .8 : 0 } : {}) };
-  if (q.escludi?.length && q.modo !== 'piedi') q = { ...q, aree: { exclude_polygons: q.escludi } };
+  if (q.escludi?.length && q.modo !== 'piedi') { // i punti valgono anche sulla via in cui ci si trova, le aree no
+    const u = q.punti ?? [], a = q.escludi.filter((r) => !u.some(([x, y]) => x >= r[0][0] && x <= r[2][0] && y >= r[0][1] && y <= r[2][1])); q = { ...q, aree: { ...(a.length ? { exclude_polygons: a } : {}), ...(u.length ? { exclude_locations: u.slice(0, 50).map(([lon, lat]) => ({ lon, lat })) } : {}) } };
+  }
   const da = { lon: q.da[0], lat: q.da[1], type: 'break' }; if (q.direzione >= 0 && q.modo !== 'piedi') Object.assign(da, { heading: Math.round(q.direzione) % 360, heading_tolerance: 60 });
   const S = 'https://valhalla1.openstreetmap.de';
   const post = async (p, b) => { const x = await fetch(S + p, { method: 'POST', body: JSON.stringify(b), signal: AbortSignal.timeout(q.attesa ?? 25000) }); if (!x.ok) throw new Error((await x.json().catch(() => ({}))).error ?? 'errore ' + x.status); return x.json(); };
@@ -120,14 +122,21 @@ async function senzaTraffico(q, vietate, locale) {
     if (!rete) throw new Error('Senza internet serve la mappa della regione: scaricala da Mappe offline.');
     try { return ['online', await valhalla(qui ? { attesa: 9000, ...c } : c)]; } catch (e) { if (qui) return ['offline', await locale.calcola(c)]; throw e; }
   };
-  let prima = null;
+  let prima = null, vicini = false; const libero = ([, l]) => l.some((r) => !vietate.lungo(r, q.modo).some((x) => x.nuova)), passa = () => ({ ...prima, nota: `Attenzione: il percorso passa per ${cosa}.` + (vicini ? ' Se puoi torna indietro: ricalcolo dal primo incrocio.' : '') });
   for (let giro = 0; ; giro++) {
-    let g; try { g = await grezzi(c); } catch (e) { if (!prima) throw e; if (c.direzione >= 0) try { g = await grezzi({ ...c, direzione: -1 }); } catch { /* nemmeno tornando indietro */ } if (!g) return { rs: prima.rs, fonte: prima.fonte, nota: `Attenzione: il percorso passa per ${cosa}.` }; }
+    let g = null, indietro = false;
+    if (!prima) g = await grezzi(c); else {
+      // se andando avanti si finisce ancora lì, si prova a tornare indietro
+      const verso = (r) => { let i = 1; while (i < r.pts.length - 1 && r.cum[i] < 12) i++; return dir(r.pts[0], r.pts[i]); }, avanti = verso(prima.rs[0]), dietro = (avanti + 540) % 360;
+      for (const direzione of q.direzione >= 0 ? [q.direzione, -1, dietro] : [-1, dietro]) try { const x = await grezzi({ ...c, direzione }); if (!x[1]?.length) continue; const si = libero(x); if (si || !g) g = x; if (si) { indietro = vicini && Math.abs(ang(avanti, verso(x[1][0]))) > 120; break; } } catch (e) { if (e.message === 'annullato' || e.name === 'AbortError') throw e; }
+      // un senso unico chiuso subito davanti: allargare l'area da evitare non serve
+      if (!g || vicini && giro > 1 && !libero(g)) return passa();
+    }
     const [fonte, rs] = g; prima = { fonte, rs }; for (const r of rs) adattaOrario(r, q.modo); if (q.modo === 'piedi' || !vietate) return { rs, fonte, nota: '' };
     const buoni = [], nuovi = []; for (const r of rs) { const t = vietate.lungo(r, q.modo).filter((x) => x.nuova); if (t.length) nuovi.push(...t); else buoni.push(r); }
-    cosa ||= nuovi[0]?.nome ?? ''; if (buoni.length) return { rs: buoni, fonte, nota: giro ? `Ho cambiato strada: la più veloce passava per ${cosa}.` : '' };
-    if (giro === 4) return { rs, fonte, nota: `Attenzione: il percorso passa per ${cosa}.` };
-    c = { ...c, escludi: [...(c.escludi ?? []), ...nuovi.map((t) => { const [s, w, n, e] = t.area(giro); return [[w, s], [e, s], [e, n], [w, n], [w, s]]; })] };
+    cosa ||= nuovi[0]?.nome ?? ''; if (buoni.length) return { rs: buoni, fonte, nota: indietro ? 'Torna indietro: davanti la strada è chiusa.' : giro ? `Ho cambiato strada: la più veloce passava per ${cosa}.` : '' };
+    if (giro === 4) return passa(); vicini = nuovi.every((t) => dist(t.p, q.da) < 150);
+    c = { ...c, escludi: [...(c.escludi ?? []), ...nuovi.map((t) => { const [s, w, n, e] = t.area(giro); return [[w, s], [e, s], [e, n], [w, n], [w, s]]; })], punti: giro < 2 ? [...(c.punti ?? []), ...nuovi.map((t) => t.p)] : [] };
   }
 }
 /** Percorsi con il traffico solo su strade che auto e moto possono fare; se passano da un tratto chiuso si richiedono evitandolo. */

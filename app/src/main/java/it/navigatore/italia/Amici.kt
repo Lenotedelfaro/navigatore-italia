@@ -15,7 +15,23 @@ import java.net.HttpURLConnection
 import java.net.URL
 
 /** Un viaggio che un amico ha scelto di mostrare. */
-class Viaggio(val meta: String, val percorso: String, val lat: Double, val lon: Double, val secondi: Double, val metri: Double) {
+class Viaggio(val meta: String, val percorso: String, @Volatile var lat: Double, @Volatile var lon: Double, val secondi: Double, val metri: Double, @Volatile var vel: Double = 0.0, @Volatile var fa: Double = 0.0, val giro: String = "") {
+    /** Quando è arrivata l'ultima posizione. */
+    @Volatile var avuto = SystemClock.elapsedRealtime()
+    private val punti by lazy { Geo.decode(percorso, 1e6) }
+    private val cum by lazy { DoubleArray(punti.size).also { c -> for (i in 1 until punti.size) c[i] = c[i - 1] + Geo.dist(punti[i - 1][0], punti[i - 1][1], punti[i][0], punti[i][1]) } }
+    private var di = 0L; private var su = 0.0; private var lontano = 0.0; private var visto = -1.0
+    /** Dov'è adesso l'amico: dall'ultima posizione si avanza lungo il suo percorso con la velocità che aveva. */
+    @Synchronized fun adesso(): DoubleArray {
+        if (punti.size < 2) return doubleArrayOf(lat, lon)
+        if (di != avuto) { di = avuto; lontano = 1e9; for (i in 1 until punti.size) { val p = Geo.project(lat, lon, punti[i - 1][0], punti[i - 1][1], punti[i][0], punti[i][1]); if (p[1] < lontano) { lontano = p[1]; su = cum[i - 1] + (cum[i] - cum[i - 1]) * p[0] } } }
+        if (lontano > 60) return doubleArrayOf(lat, lon)
+        val at = (su + vel * (fa + (SystemClock.elapsedRealtime() - avuto) / 1000.0).coerceIn(0.0, 25.0)).coerceAtMost(cum.last()); val da = if (visto < 0) at else visto
+        // il puntino non torna indietro per un piccolo errore di stima, e recupera con dolcezza
+        visto = if (Math.abs(at - da) > 250) at else if (at < da) da else da + (at - da) * 0.6
+        var i = 1; while (i < punti.size - 1 && cum[i] < visto) i++; val l = cum[i] - cum[i - 1]; val t = if (l > 0) ((visto - cum[i - 1]) / l).coerceIn(0.0, 1.0) else 0.0
+        return doubleArrayOf(punti[i - 1][0] + (punti[i][0] - punti[i - 1][0]) * t, punti[i - 1][1] + (punti[i][1] - punti[i - 1][1]) * t)
+    }
     /** Coordinate in formato GeoJSON. */
     val linea: String by lazy { Geo.decode(percorso, 1e6).joinToString(",", "[", "]") { "[${it[1]},${it[0]}]" } }
 }
@@ -85,7 +101,7 @@ class Amici(c: Context, private val sito: () -> String) {
     fun aggiorna() {
         if (!iscritto) return
         val j = chiedi("elenco", "presente" to 1); fun <T> JSONArray.lista(f: (JSONObject) -> T) = (0 until length()).map { f(getJSONObject(it)) }
-        val f = { o: JSONObject -> val v = o.optJSONObject("viaggio"); val q = v?.optJSONObject("posto"); Amico(o.getInt("id"), o.getString("nome"), o.optString("email"), o.optBoolean("mostro"), if (v != null && q != null) Viaggio(v.getString("meta"), v.getString("percorso"), q.getDouble("lat"), q.getDouble("lon"), q.optDouble("secondi", 0.0), q.optDouble("metri", 0.0)) else null, o.optBoolean("online"), o.optBoolean("storico"), o.optString("foto")) }
+        val f = { o: JSONObject -> val v = o.optJSONObject("viaggio"); val q = v?.optJSONObject("posto"); Amico(o.getInt("id"), o.getString("nome"), o.optString("email"), o.optBoolean("mostro"), if (v != null && q != null) Viaggio(v.getString("meta"), v.getString("percorso"), q.getDouble("lat"), q.getDouble("lon"), q.optDouble("secondi", 0.0), q.optDouble("metri", 0.0), q.optDouble("vel", 0.0), v.optDouble("fa", 0.0), v.optString("giro")) else null, o.optBoolean("online"), o.optBoolean("storico"), o.optString("foto")) }
         val io = j.getJSONObject("io"); gara = io.optBoolean("gara"); garaTutti = io.optBoolean("garatutti"); presenza = io.optBoolean("presenza", true); accordo = io.optBoolean("accordo"); trovabile = io.optBoolean("trovabile", true); scelte = io.optBoolean("scelte", true); storico = io.optInt("storico"); mostrafoto = io.optInt("mostrafoto", 0); letto = true; p.edit().putBoolean("gara", gara).putBoolean("garatutti", garaTutti).putBoolean("accordo", accordo).putInt("storico", storico).apply()
         tieni(chiave, io.getString("codice")); amici = j.getJSONArray("amici").lista(f); arrivate = j.getJSONArray("arrivate").lista(f); bloccati = j.getJSONArray("bloccati").lista(f); inviate = j.optInt("inviate")
     }
@@ -94,11 +110,18 @@ class Amici(c: Context, private val sito: () -> String) {
     // --- il mio viaggio ---
     private var ultimo = 0L
     val mostrato get() = ultimo != 0L
-    fun daInviare() = SystemClock.elapsedRealtime() - ultimo > 20_000
+    /** Vero se un amico ha la mappa aperta: la posizione si manda più spesso. */
+    @Volatile private var guardato = true
+    fun daInviare() = SystemClock.elapsedRealtime() - ultimo > if (guardato) 4_500 else 15_000
+    /** Lenta. Solo le posizioni degli amici in viaggio; vero se qualcuno è partito, arrivato o ha cambiato strada. */
+    fun segui(): Boolean { val a = chiedi("segui").getJSONArray("viaggi"); val per = HashMap<Int, JSONObject>(); for (i in 0 until a.length()) a.getJSONObject(i).let { per[it.getInt("id")] = it }; var cambia = false
+        for (x in amici) { val v = x.viaggio; val n = per.remove(x.id); if (v == null && n == null) continue; if (v == null || n == null || n.optString("giro") != v.giro) { cambia = true; continue }
+            val q = n.getJSONObject("posto"); synchronized(v) { v.lat = q.getDouble("lat"); v.lon = q.getDouble("lon"); v.vel = q.optDouble("vel", 0.0); v.fa = n.optDouble("fa", 0.0); v.avuto = SystemClock.elapsedRealtime() } }
+        return cambia || per.isNotEmpty() }
     /** Invia percorso e posizione; restituisce quanti amici lo vedono, oppure -1 se era solo un aggiornamento. */
-    fun invia(r: Route?, meta: Luogo, modo: String, lat: Double, lon: Double, dir: Double, secondi: Double, metri: Double): Int {
-        val nuovo = r != null; ultimo = SystemClock.elapsedRealtime(); val q = arrayOf<Pair<String, Any>>("lat" to lat, "lon" to lon, "dir" to dir, "secondi" to secondi, "metri" to metri)
-        if (!nuovo) { chiedi("posizione", *q); return -1 }
+    fun invia(r: Route?, meta: Luogo, modo: String, lat: Double, lon: Double, dir: Double, secondi: Double, metri: Double, vel: Double): Int {
+        val nuovo = r != null; ultimo = SystemClock.elapsedRealtime(); val q = arrayOf<Pair<String, Any>>("lat" to lat, "lon" to lon, "dir" to dir, "secondi" to secondi, "metri" to metri, "vel" to Math.round(vel * 10) / 10.0)
+        if (!nuovo) { guardato = chiedi("posizione", *q).optBoolean("guarda"); return -1 }
         return chiedi("viaggio", *q, "meta" to meta.nome, "mlat" to meta.lat, "mlon" to meta.lon, "modo" to modo, "percorso" to comprimi(r!!)).optInt("amici")
     }
     fun fine() { ultimo = 0; chiedi("fine") }
