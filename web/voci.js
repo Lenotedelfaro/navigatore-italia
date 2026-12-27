@@ -26,7 +26,10 @@ export function chiavi(testo) {
 }
 
 // --- lettore ---
-let pronte = new Map(), attivo = '', coda = 0; const suonano = new Set();
+let pronte = new Map(), attivo = '', coda = 0, manopola = null, forza = 1;
+/** Volume delle registrazioni: 1 è quello normale, fino a 2. */
+export function volume(x) { forza = x; if (manopola) manopola.gain.value = x; }
+const uscita = (c) => { if (!manopola || manopola.context !== c) { manopola = c.createGain(); manopola.gain.value = forza; manopola.connect(c.destination); } return manopola; }; const suonano = new Set();
 /** Porta in memoria le registrazioni del pacchetto; senza rete valgono quelle salvate. */
 export async function carica(id) {
   if (id === attivo && pronte.size) return pronte.size; attivo = id; pronte = new Map(); if (!id) return 0; const c = contesto(), m = await mazzo(); if (!c) { attivo = ''; return 0; } const mie = new Map();
@@ -36,7 +39,7 @@ const PAUSA = { tra: .02, per: .03, poi: .03 };
 /** Dice la frase con il pacchetto scelto; falso se non può, e allora parla la voce del dispositivo. */
 export function di(testo) {
   const c = contesto(), l = chiavi(testo); if (!c || !l || !pronte.size || l.some((k) => !pronte.has(k))) return false; if (c.state !== 'running') c.resume();
-  let t = Math.max(c.currentTime + .03, coda); for (const [i, k] of l.entries()) { const s = c.createBufferSource(); s.buffer = pronte.get(k); s.connect(c.destination); if (k === 'poi' && i) t += .12; s.start(t); suonano.add(s); s.onended = () => suonano.delete(s); t += s.buffer.duration + (PAUSA[k] ?? .1); } coda = t + .25; return true;
+  let t = Math.max(c.currentTime + .03, coda); for (const [i, k] of l.entries()) { const s = c.createBufferSource(); s.buffer = pronte.get(k); s.connect(uscita(c)); if (k === 'poi' && i) t += .12; s.start(t); suonano.add(s); s.onended = () => suonano.delete(s); t += s.buffer.duration + (PAUSA[k] ?? .1); } coda = t + .25; return true;
 }
 export function zitto() { for (const s of suonano) try { s.stop(); } catch { /* già finita */ } suonano.clear(); coda = 0; }
 export async function ascolta(id, k) { const c = contesto(), r = await (await mazzo()).match(nome(id, k)); if (!c || !r) return; await c.resume(); const s = c.createBufferSource(); s.buffer = await c.decodeAudioData(await r.arrayBuffer()); s.connect(c.destination); zitto(); s.start(); suonano.add(s); return new Promise((f) => { s.onended = f; }); }

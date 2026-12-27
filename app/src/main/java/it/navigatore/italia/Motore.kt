@@ -92,6 +92,12 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     var velocita by mutableDoubleStateOf(0.0); private set
     var posizione by mutableStateOf<Posizione?>(null); private set
     var segue by mutableStateOf(true)
+    /** Sigla e nome della via in cui si è, letti dalla mappa; vuoti fuori strada. */
+    var via by mutableStateOf("" to "")
+    /** Quanto è alto il pannello dei percorsi, per tenere l'auto nella parte libera. */
+    var foglio = 0
+    /** Solo per la prova automatica: quanti cartelli uguali si vedono, con la distanza di adesso o con quella di prima. */
+    var contaCartelli: (Boolean) -> Unit = {}
     /** Altezza in pixel del pannello in basso durante la guida: l'auto deve restarci sopra. */
     var pannello by mutableStateOf(0)
     /** Strada fatta e tempo passato dall'inizio della guida, per la velocità media e i chilometri totali. */
@@ -184,9 +190,6 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
         try { withContext(Dispatchers.IO) { amici.chiedi(azione, *d); if (azione == "cancella") withContext(Dispatchers.Main) { esci() } else amici.aggiorna(); if (d.any { it.first == "gara" }) { mandati = ""; inviaKm() } }; if (msg.isNotEmpty()) avviso = msg } catch (e: CancellationException) { throw e } catch (e: Exception) { avviso = e.message ?: "Operazione non riuscita" } finally { occupato = false; giro++ } } }
     /** Le sole posizioni degli amici in viaggio, da chiedere spesso; l'elenco intero solo se è cambiato qualcosa. */
     suspend fun seguiAmici() { if (!amici.iscritto || !online) return; try { if (withContext(Dispatchers.IO) { amici.segui() }) aggiornaAmici() } catch (e: CancellationException) { throw e } catch (e: Exception) { /* si riprova al prossimo giro */ } }
-    private var spediti = -1.0
-    /** I chilometri fatti arrivano in classifica durante il viaggio, non solo alla fine. */
-    suspend fun kmDalVivo() { if (!amici.iscritto || !amici.gara || !online || prova) return; val m = diario.somme(false).metri.toDouble(); if (spediti < 0) spediti = m else if (m - spediti > 150) { spediti = m; withContext(Dispatchers.IO) { inviaKm() } } }
     suspend fun aggiornaAmici() { if (!amici.iscritto || !online) return; try { withContext(Dispatchers.IO) { amici.aggiorna() }; giro++ } catch (e: CancellationException) { throw e } catch (e: Exception) { /* si riprova al prossimo giro */ } }
     /** Alla classifica arrivano solo i totali, mai i luoghi. */
     @Volatile private var mandati = ""
@@ -224,7 +227,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     private fun mostraViaggio(s: NavEngine.State, v: Double) {
         if (prova || !amici.iscritto || !amici.accordo || !memoria.attiva("condividi-sempre") || !online || spedizione?.isActive == true || amici.mostrato && !rinnova && !amici.daInviare()) return
         val g = guida ?: return; val a = meta ?: return; val nuovo = !amici.mostrato || rinnova; val primo = !amici.mostrato; rinnova = false
-        spedizione = viewModelScope.launch { try { val n = withContext(Dispatchers.IO) { amici.invia(if (nuovo) g.route else null, a, modo, s.lat, s.lon, s.bearing, s.remainingSeconds, s.remainingMeters, v) }; if (primo && n > 0) avviso = if (n == 1) "Un amico può vedere questo viaggio" else "$n amici possono vedere questo viaggio" } catch (e: CancellationException) { throw e } catch (e: Exception) { android.util.Log.w("navigatore", "viaggio non condiviso", e) } }
+        spedizione = viewModelScope.launch { try { withContext(Dispatchers.IO) { amici.invia(if (nuovo) g.route else null, a, modo, s.lat, s.lon, s.bearing, s.remainingSeconds, s.remainingMeters, v) } } catch (e: CancellationException) { throw e } catch (e: Exception) { android.util.Log.w("navigatore", "viaggio non condiviso", e) } }
     }
     /** Chi vede i viaggi conclusi: 0 solo questo telefono, 1 tutti i miei dispositivi, 2 anche gli amici. */
     fun scegliStorico(x: Int) { viewModelScope.launch { occupato = true; try { withContext(Dispatchers.IO) { amici.scegliStorico(x); if (x == 0) storico.soloQui() else storico.sincronizza() }; avviso = listOf("I viaggi restano solo su questo telefono", "Ritrovi i viaggi su tutti i tuoi dispositivi", "Gli amici possono vedere i tuoi viaggi passati")[x] } catch (e: CancellationException) { throw e } catch (e: Exception) { avviso = e.message ?: "Scelta non salvata" } finally { occupato = false } } }
@@ -387,7 +390,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
 
     // --- navigazione ---
     fun parti(simulata: Boolean) {
-        val r = percorsi.getOrNull(scelto) ?: return
+        val r = percorsi.getOrNull(scelto) ?: return; if (!simulata) viewModelScope.launch(Dispatchers.IO) { inviaKm() }
         lavoro?.cancel(); planner.offline?.cancel(); calcola = false
         fatti = 0.0; durata = 0.0; primaQuando = 0L
         fatta.azzera(); aPiedi = null; inizia(r); segue = true; prova = simulata; ultimoRicalcolo = SystemClock.elapsedRealtime()
@@ -402,6 +405,38 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
         rivedi = viewModelScope.launch { launch { if (!simulata) while (isActive) { delay(1000); prosegui() } }; while (isActive) { delay(240_000); cercaMeglio() } }
         posizione?.let { if (!simulata) nuovaPosizione(it.lat, it.lon, it.dir, velocita, 10.0) }
     }
+
+    // --- comandi a voce ---
+    /** Solo per la prova automatica: apre subito il pannello di voce e musica. */
+    var apriAudio = false
+    val orecchio = Orecchio(app); var chiediChiusa by mutableStateOf(false); var esempi by mutableStateOf(false); var zoomDetto by mutableIntStateOf(0)
+    private fun dico(t: String) { avviso = t; voci.rispondi(t) }
+    fun microfono() { if (orecchio.testo != null) { orecchio.basta(); return }; voci.zitto(); controllaRete(); orecchio.ascolta(online, { avviso = it }) { t -> android.util.Log.i("navigatore", "comando: ${Comandi.capisci(t).az}"); esegui(Comandi.capisci(t)) } }
+    fun viaDetta() = listOf(via.first, via.second).filter { it.isNotEmpty() }.joinToString(", ").ifEmpty { if (guida != null) stradaDa(false) else "" }
+    fun esegui(c: Comando) { val inGuida = guida != null; val nessuno = "Non c'è nessun percorso in corso"
+        when (c.az) {
+            "aiuto" -> esempi = true
+            "ferma" -> if (inGuida) { termina(); dico("Percorso fermato") } else if (meta != null) { chiudiItinerari(); dico("Va bene, annullato") } else dico(nessuno)
+            "parti" -> if (inGuida) dico("La guida è già partita") else if (percorsi.isNotEmpty()) { voci.zitto(); parti(partenza != null) } else dico("Dimmi prima dove vuoi andare")
+            "voce" -> { memoria.imposta("voce", c.si); if (c.si) dico("Voce attivata") else { voci.zitto(); avviso = "Voce spenta" } }
+            "dove" -> { val p = posizione; val v = viaDetta(); viewModelScope.launch { val n = if (p == null) "" else withContext(Dispatchers.IO) { diario.nomeComune(p.lat, p.lon) }; val a = if (n.startsWith("A")) "ad" else "a"; dico(if (p == null) "Non ho ancora la tua posizione" else if (v.isNotEmpty()) "Sei in $v" + (if (n.isEmpty()) "" else ", $a $n") else if (n.isNotEmpty()) "Sei $a $n" else "Qui non conosco il nome della via") } }
+            "quanto" -> { val s = stato; val r = percorsi.getOrNull(scelto); dico(if (inGuida && s != null) "Mancano ${NavEngine.shortDistance(s.remainingMeters)}. Arrivo alle ${java.text.SimpleDateFormat("H:mm", java.util.Locale.ITALY).format(java.util.Date(System.currentTimeMillis() + (s.remainingSeconds * 1000).toLong()))}" else if (r != null) "${NavEngine.shortDistance(r.meters)}, ${NavEngine.shortTime(r.seconds)}" else nessuno) }
+            "velox" -> if (inGuida) segnala() else dico("Puoi segnalare mentre la guida è attiva")
+            "chiusa" -> if (inGuida) chiediChiusa = true else dico("Puoi segnalare mentre la guida è attiva")
+            "mezzo" -> { cambiaMezzo(c.k); dico(when (c.k) { "moto" -> "Modalità moto"; "piedi" -> "Modalità a piedi"; else -> "Modalità auto" }) }
+            "zoom" -> zoomDetto = c.d
+            "vicini" -> { val u = UTILI.find { it.id == c.k } ?: return; if (!c.si) { if (inGuida) dico("Ferma prima il percorso, oppure di' portami al più vicino") else { if (meta != null) chiudiItinerari(); apriVicini = c.k }; return }
+                val p = posizione; if (p == null) { dico("Non ho ancora la tua posizione"); return }; avviso = "Cerco il più vicino…"
+                viewModelScope.launch { val l = try { vicini(u).minByOrNull { Geo.dist(p.lat, p.lon, it.lat, it.lon) } } catch (e: CancellationException) { throw e } catch (e: Exception) { null }; if (l != null) verso(l) else dico("Non ho trovato niente qui vicino") } }
+            "vai", "cerca" -> { if (c.a == "casa" || c.a == "lavoro") { val x = memoria.preferiti.find { it.t == c.a }; if (x != null) verso(x.luogo()) else dico("Non hai ancora salvato ${if (c.a == "casa") "Casa" else "Lavoro"}. Cerca l'indirizzo e tocca la stella."); return }
+                if (c.az == "cerca" && !inGuida) { if (meta != null) chiudiItinerari(); cercaTesto = c.a; return }
+                avviso = "Cerco ${c.a}…"; val p = posizione
+                viewModelScope.launch { var l = emptyList<Luogo>(); try { kotlinx.coroutines.withTimeoutOrNull(12_000) { ricerca.suggerisci(c.a, p?.lat ?: 42.5, p?.lon ?: 12.5, memoria.preferiti + memoria.recenti, memoria.tomtom, { controllaRete(); online }, {}) { l = it } } } catch (e: CancellationException) { throw e } catch (e: Exception) { /* si usa quello che è arrivato */ }
+                    val x = l.firstOrNull(); if (x == null) dico("Non ho trovato ${c.a}") else if (Attivita.somiglia(c.a, x.nome + " " + x.dove)) verso(x) else if (guida != null) dico("Non sono sicuro di aver capito. Ho trovato ${x.nome}. Fermati e scegli dall'elenco.") else { cercaTesto = c.a; dico("Ho trovato questi: tocca quello giusto") } } }
+        } }
+    /** Destinazione detta a voce: a guida attiva si cambia percorso e si riparte, altrimenti si mostra e si aspetta "parti". */
+    private fun verso(l: Luogo) { val inGuida = guida != null && !prova; if (guida != null) termina(); vaiA(l); viewModelScope.launch { delay(300); var n = 0; while (n++ < 240 && percorsi.isEmpty() && errore.isEmpty() && meta != null) delay(250); val r = percorsi.getOrNull(scelto)
+        if (r == null) { if (meta != null) dico("Non trovo un percorso per ${l.nome}") } else if (inGuida) { parti(false); dico("Nuova destinazione: ${l.nome}") } else dico("${l.nome}, ${NavEngine.shortTime(r.seconds)}. Tocca Parti, oppure dillo al microfono.") } }
 
     /** Con il servizio attivo la guida continua a schermo spento o dietro un'altra app. */
     fun sottofondo(si: Boolean) { if (guida == null || prova) return; if (si) GuidaService.avvia(getApplication()) else GuidaService.ferma(getApplication()) }

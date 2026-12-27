@@ -25,7 +25,7 @@ class Frase(val k: String, val testo: String, val gruppo: String, val base: Bool
 class VocePacchetto(val id: String, val nome: String, val nota: String, val frasi: Int, val byte: Long = 0)
 
 /** Pacchetti vocali: voci da scaricare e la propria voce registrata. Stesse regole e stessi file della pagina web (voci.js). */
-class Pacchetti(private val app: Application, private val attr: AudioAttributes) {
+class Pacchetti(private val app: Application, private val attr: AudioAttributes, private val canale: Int, private val volume: () -> Float) {
     private val dir = File(app.filesDir, "voci").apply { mkdirs() }
     val frasi: List<Frase> by lazy { val a = JSONArray(String(Risorse.byte(app, "voce/frasi.json"))); List(a.length()) { i -> a.getJSONObject(i).let { Frase(it.getString("k"), it.getString("t"), it.getString("g"), it.getInt("b") == 1) } } }
     var miei by mutableStateOf(leggi()); private set
@@ -64,10 +64,11 @@ class Pacchetti(private val app: Application, private val attr: AudioAttributes)
 
     // --- lettore: una registrazione dopo l'altra, senza buchi ---
     private val coda = ArrayDeque<File>(); private var suona: MediaPlayer? = null; private var poi: MediaPlayer? = null; private var fine: () -> Unit = {}
+    val parla get() = suona != null
     /** Mette in coda la frase; falso se manca qualche registrazione, e allora parla la voce del telefono. */
     fun di(id: String, testo: String, finito: () -> Unit): Boolean { val l = (chiavi(testo) ?: return false).map { file(id, it) }; if (l.any { !it.exists() }) return false; synchronized(this) { fine = finito; coda += l; if (suona == null) avanti() }; return true }
     fun ascolta(id: String, k: String, finito: () -> Unit = {}) { zitto(); val f = file(id, k); if (f.exists()) synchronized(this) { fine = finito; coda += f; avanti() } else finito() }
-    private fun prepara(f: File): MediaPlayer? = try { MediaPlayer().apply { setAudioAttributes(attr); setDataSource(f.path); prepare() } } catch (e: Exception) { android.util.Log.w("navigatore", "voce ${f.name}", e); null }
+    private fun prepara(f: File): MediaPlayer? = try { MediaPlayer().apply { setAudioAttributes(attr); audioSessionId = canale; setDataSource(f.path); prepare(); volume().let { setVolume(it, it) } } } catch (e: Exception) { android.util.Log.w("navigatore", "voce ${f.name}", e); null }
     @Synchronized private fun avanti() { val ora = poi ?: coda.removeFirstOrNull()?.let(::prepara); val pronta = poi != null; poi = null; suona = ora; if (ora == null) { if (coda.isNotEmpty()) avanti() else fine(); return }
         val dopo = coda.removeFirstOrNull()?.let(::prepara); poi = dopo; if (dopo != null) try { ora.setNextMediaPlayer(dopo) } catch (e: Exception) { /* parte alla fine di questa */ }
         ora.setOnCompletionListener { x -> x.release(); avanti() }; ora.setOnErrorListener { x, _, _ -> x.release(); avanti(); true }; if (!pronta) ora.start() }

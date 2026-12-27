@@ -39,6 +39,11 @@ apri --es stile satellite --es notte sempre --es fase guida; sleep 110; foto 5-s
 apri --es stile giorno --es notte mai --es batteria sempre --es fase guida; sleep 80; foto 5-risparmio
 apri --es stile rilievo --es notte mai --es fase itinerari --ez lungo true; sleep 45; foto 5-rilievo
 apri --es stile giorno --es fase pagina --es pagina vista; sleep 25; foto 6-vista
+# pannello di voce e musica durante la guida
+apri --es stile giorno --es notte mai --es fase guida --ez audio true; sleep 40; foto 3-audio
+# cartelli della stessa strada nelle viste basse, e nome della via in cui si è
+apri --es stile plastico --es notte mai --es vista strada --es fase cartelli; sleep 62; foto 3-cartelli; sleep 22; foto 3-cartelli-prima; adb logcat -d | grep -E "navigatore.*(cartelli |via: )" | tail -20 | tee schermate/cartelli.txt
+grep "cartelli adesso" schermate/cartelli.txt | grep -qE "=([5-9]|[1-9][0-9])[,}]" && { echo "::error::Cartelli ripetuti sulla stessa strada"; ERRORE=1; }; grep -q "via: " schermate/cartelli.txt || { echo "::error::Il nome della via non si legge"; ERRORE=1; }
 apri --es stile giorno --es fase pagina --es pagina opzioni; sleep 15; foto 6-opzioni-alto; adb shell input swipe 360 1300 360 500 300; sleep 3; foto 6-opzioni-mezzo; adb shell input swipe 360 1300 360 300 300; sleep 3; foto 6-opzioni
 apri --es stile giorno --es fase pagina --es pagina zone; sleep 25; foto 6-mappe
 fi
@@ -51,7 +56,7 @@ apri --es stile giorno --es fase pagina --es pagina amici $L; sleep 15; foto 6-a
 apri --es stile giorno --es fase casa --es sito http://localhost:8099/ --es amici $(cat amico2.txt); sleep 25; foto 6-scelte
 adb shell input swipe 360 1300 360 500 300; sleep 3; foto 6-iscritti; adb shell input swipe 360 1300 360 300 300; sleep 3; foto 6-classifica
 # classifica, luoghi condivisi, pacchetti vocali e schermo acceso
-apri --es stile giorno --es notte mai --es fase condivisi $L; sleep 60; foto 6-condivisi; adb logcat -d | grep "condivisi: " | tee schermate/condivisi.txt
+apri --es stile giorno --es notte mai --es fase condivisi --es comandi $(base64 -w0 tools/comandi.json) $L; sleep 100; foto 6-condivisi; adb logcat -d | grep "condivisi: " | tee schermate/condivisi.txt
 grep -q "condivisi: fine" schermate/condivisi.txt && ! grep -q "condivisi: NO" schermate/condivisi.txt || { echo "::error::Classifica, luoghi condivisi o voci: qualcosa non va"; ERRORE=1; }
 adb shell dumpsys window | grep -q KEEP_SCREEN_ON || { echo "::error::La scelta di tenere lo schermo sempre acceso non funziona"; ERRORE=1; }
 apri --es stile giorno --es notte mai --es fase casa --es zoom 16 $L; sleep 30; foto 6-condivisi-mappa; adb shell dumpsys window | grep -q KEEP_SCREEN_ON && { echo "::error::Lo schermo resta acceso anche fuori dalla guida"; ERRORE=1; }

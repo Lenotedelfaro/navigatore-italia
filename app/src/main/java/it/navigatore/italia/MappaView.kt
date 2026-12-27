@@ -49,10 +49,13 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
             x.setMaxPitchPreference(60.0)
             x.uiSettings.apply { isCompassEnabled = false; isLogoEnabled = false; attributionGravity = Gravity.BOTTOM or Gravity.START; setAttributionMargins(12, 0, 0, 12) }
             x.moveCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng(42.3, 12.5)).zoom(4.8).build()))
-            x.addOnCameraMoveStartedListener { r -> if (r == MapLibreMap.OnCameraMoveStartedListener.REASON_API_GESTURE) m.segue = false }
+            x.addOnCameraMoveStartedListener { r -> if (r == MapLibreMap.OnCameraMoveStartedListener.REASON_API_GESTURE) { m.segue = false; tocco() } }
+            x.addOnCameraMoveListener { if (!m.segue && !libera && mossa) toccata = System.nanoTime() }; x.addOnCameraIdleListener { mossa = false }
             x.addOnMapLongClickListener { p -> m.vaiA(Luogo("Punto sulla mappa", "", p.latitude, p.longitude)); true }
             x.addOnMapClickListener { p -> if (m.guida != null || !toccaLuogo(x, p)) m.toccaMappa(p.latitude, p.longitude); true }
             aggiornaStile()
+            m.contaCartelli = { prima -> stile?.let { s -> val l = s.layers.filterIsInstance<org.maplibre.android.style.layers.SymbolLayer>().filter { it.id.startsWith("sigle-strade") }; if (prima) l.forEach { it.setProperties(org.maplibre.android.style.layers.PropertyFactory.symbolSpacing(420f)) }
+                postDelayed({ val v = try { x.queryRenderedFeatures(android.graphics.RectF(0f, 0f, width.toFloat(), height.toFloat()), *l.map { it.id }.toTypedArray()) } catch (e: Exception) { emptyList() }; android.util.Log.i("navigatore", "cartelli ${if (prima) "prima" else "adesso"}: " + v.groupingBy { it.getStringProperty("ref") }.eachCount() + " zoom %.1f".format(java.util.Locale.ROOT, x.cameraPosition.zoom)) }, if (prima) 9000 else 100) } }
         }
     }
 
@@ -137,12 +140,40 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         veicolo.colora(m.memoria.colore(v.id))
     }
 
+    // toccando la mappa si guarda altrove; dopo dieci secondi senza toccarla l'inquadratura torna sull'auto
+    private var toccata = -20_000_000_000L; private var mossa = false; private var libera = false; private var liberaDa = 0L; private var controllata = 0L
+    private fun tocco() { toccata = System.nanoTime(); mossa = true; libera = false }
+    /** In guida si torna a seguire; senza guida si segue quando l'auto si muove, anche con un percorso tracciato e non ancora avviato. */
+    private fun riprendi(x: MapLibreMap, t: Long) {
+        if (t - controllata < 500_000_000L) return; controllata = t; val quieta = System.nanoTime() - toccata > 10_000_000_000L
+        if (m.guida != null) { libera = false; if (!m.segue && quieta) m.segue = true; return }
+        if (libera || !quieta || m.velocita < 2.5 || !pronta || m.visto != null || m.elenco || m.partenza != null || m.prova) return
+        val c = x.cameraPosition; val alto = c.zoom.coerceAtLeast(15.5).let { if (m.meta != null || c.zoom < 14) maxOf(it, 16.4) else it }; zoom = alto; libera = true; liberaDa = t + 1_250_000_000L
+        x.animateCamera(CameraUpdateFactory.newCameraPosition(dietro(alto)), 1200)
+    }
+    private fun dietro(z: Double): CameraPosition { val largo = width > height; val sotto = if (m.meta != null && !largo) m.foglio.toDouble() else 0.0; val vista = m.memoria.vista
+        return CameraPosition.Builder().target(LatLng(pLat, pLon)).zoom(z).bearing(if (vista == "nord") 0.0 else pDir).tilt(if (!m.tre) 0.0 else if (vista == "ampia") 45.0 else 55.0).padding(if (largo) width * 0.3 else 0.0, if (sotto > 0) 0.0 else height * 0.25, 0.0, sotto).build() }
+
+    // il nome della via in cui si è: quella più vicina che va nella direzione dell'auto
+    private var vie: Array<String> = emptyArray(); private var vieDi: Style? = null; private var lettaAlle = 0L
+    private fun viaQui(t: Long, x: MapLibreMap) {
+        if (t - lettaAlle < (if (m.risparmia) 5_000_000_000L else 2_000_000_000L) || !pronta) return; lettaAlle = t; val s = stile ?: return
+        if (vieDi !== s) { vieDi = s; vie = s.layers.map { it.id }.filter { it.startsWith("via-qui") }.toTypedArray() }
+        val c = x.projection.toScreenLocation(LatLng(pLat, pLon)); if (vie.isEmpty() || x.cameraPosition.zoom < 12.5 || c.x < 0 || c.y < 0 || c.x > width || c.y > height) return
+        val r = (28 / x.projection.getMetersPerPixelAtLatitude(pLat)).toFloat().coerceIn(8f, 500f); var m0 = 26.0; var nome = "" to ""
+        fun prova(l: List<org.maplibre.geojson.Point>, v: Pair<String, String>) { for (i in 1 until l.size) { val a = l[i - 1]; val b = l[i]; val q = Geo.project(pLat, pLon, a.latitude(), a.longitude(), b.latitude(), b.longitude()); if (q[1] > 26) continue; val g = Math.abs(Geo.angle(pDir, Geo.bearing(a.latitude(), a.longitude(), b.latitude(), b.longitude()))); val costo = q[1] + if (m.velocita > 2) minOf(g, 180 - g) / 5 else 0.0; if (costo < m0) { m0 = costo; nome = v } } }
+        try { for (f in x.queryRenderedFeatures(android.graphics.RectF(c.x - r, c.y - r, c.x + r, c.y + r), *vie)) { fun p(k: String) = if (f.hasNonNullValueForProperty(k)) f.getStringProperty(k) else ""
+            val v = p("ref").substringBefore(';').replace(Regex("^(SS|SP|SR|SC|A|RA)(?=\\d)"), "$1 ").trim() to p("name:it").ifEmpty { p("name") }; if (v.first.isEmpty() && v.second.isEmpty()) continue
+            when (val g = f.geometry()) { is org.maplibre.geojson.LineString -> prova(g.coordinates(), v); is org.maplibre.geojson.MultiLineString -> g.coordinates().forEach { prova(it, v) }; else -> Unit } } } catch (e: Exception) { return }
+        if (m.via != nome) { m.via = nome; android.util.Log.i("navigatore", "via: ${nome.first} ${nome.second}") }
+    }
+
     fun inquadra(rs: List<Route>) {
         val x = map ?: return; if (rs.isEmpty() || width == 0) return
         val b = LatLngBounds.Builder()
         rs.forEach { r -> for (i in 0 until r.size() step maxOf(1, r.size() / 200)) b.include(LatLng(r.lat[i], r.lon[i])); b.include(LatLng(r.lat.last(), r.lon.last())) }
         val d = resources.displayMetrics.density; val largo = width > height
-        m.segue = false
+        m.segue = false; toccata = System.nanoTime(); libera = false
         x.animateCamera(CameraUpdateFactory.newLatLngBounds(b.build(), 0.0, 0.0, if (largo) (440 * d).toInt() else (44 * d).toInt(), (100 * d).toInt(), (84 * d).toInt(), if (largo) (40 * d).toInt() else (height * 0.56).toInt()), 900)
     }
 
@@ -157,7 +188,7 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
     }
 
     fun zooma(d: Double) { if (m.guida != null && m.segue) extra = (extra + d).coerceIn(-5.0, 3.0) else map?.animateCamera(CameraUpdateFactory.zoomBy(d), 250) }
-    fun zoomNormale() { extra = 0.0 }
+    fun zoomNormale() { extra = 0.0; toccata = -20_000_000_000L }
     /** Allarga fino a vedere tutto il percorso. */
     fun intero() { val r = m.guida?.route ?: m.percorsi.getOrNull(m.scelto) ?: return; inquadra(listOf(r)) }
 
@@ -222,6 +253,8 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
                 x.moveCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng(pLat + avanti * Math.cos(a) / 111320, pLon + avanti * Math.sin(a) / (111320 * coseno))).zoom(zoom).bearing(pDir).tilt(60.0).padding(lato, height * 0.55, 0.0, 0.0).build()))
             } else x.moveCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng(pLat, pLon)).zoom(zoom).bearing(if (vista == "nord") 0.0 else pDir).tilt(if (!m.tre) 0.0 else if (vista == "ampia") 48.0 else 60.0).padding(lato, margine, 0.0, 0.0).build()))
         }
+        else if (libera && m.guida == null && pronta && t > liberaDa) x.moveCamera(CameraUpdateFactory.newCameraPosition(dietro(zoom)))
+        riprendi(x, t); viaQui(t, x)
         intorno(t, x); percorsa(t); amiciVivi(t)
         val c = x.cameraPosition; val pad = c.padding
         c.target?.let { q.lat = it.latitude; q.lon = it.longitude }

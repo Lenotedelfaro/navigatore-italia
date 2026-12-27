@@ -69,6 +69,12 @@ class MainActivity : ComponentActivity() {
             val f = 24000; val s = ShortArray(f * 2) { i -> if (i in f / 2 until f) (Math.sin(i * 0.05) * 6000).toInt().toShort() else (Math.sin(i * 0.9) * 12).toInt().toShort() }; val w = Pacchetti.pulisci(s, s.size, f); v("silenzio tolto dalla registrazione: ${w?.size} byte", w != null && w.size in 24_000..30_000); v("silenzio rifiutato", Pacchetti.pulisci(ShortArray(f * 2), f * 2, f) == null)
             kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { p.leggiCatalogo(); p.scarica(p.catalogo!!.first()) }; val id = p.catalogo!!.first().id; v("voce scaricata: ${p.miei.find { it.id == id }?.frasi} frasi", p.miei.find { it.id == id }?.frasi == p.frasi.size)
             var finita = false; val t0 = System.currentTimeMillis(); val si = p.di(id, "Tra 300 metri, svolta a destra.") { finita = true }; repeat(100) { if (!finita) delay(100) }; val ms = System.currentTimeMillis() - t0; v("frase detta con le registrazioni in $ms ms", si && finita && ms in 1500..8000); m.memoria.pacchetto = id
+            val prove = org.json.JSONArray(intent.getStringExtra("comandi")?.let { String(android.util.Base64.decode(it, android.util.Base64.DEFAULT)) } ?: "[]"); var giusti = 0
+            for (i in 0 until prove.length()) { val q = prove.getJSONObject(i); val r = q.getJSONObject("r"); val c2 = Comandi.capisci(q.getString("t")); val atteso = Comando(r.getString("az"), r.optString("a"), r.optString("k"), r.optBoolean("si") || r.optBoolean("primo"), r.optInt("d")); if (c2 == atteso) giusti++ else v("comando [${q.getString("t")}] = $c2", false) }
+            v("comandi a voce capiti: $giusti su ${prove.length()}", giusti == prove.length() && giusti > 40)
+            m.esegui(Comandi.capisci("dove sono")); delay(2500); v("dove sono: ${m.avviso}", m.avviso.startsWith("Sei"))
+            m.esegui(Comandi.capisci("portami alla fontana di prova")); repeat(60) { if (m.meta == null) delay(500) }; v("portami a un luogo: ${m.meta?.nome}", m.meta?.nome?.startsWith("Fontana di prova") == true); repeat(40) { if (m.percorsi.isEmpty()) delay(500) }
+            m.esegui(Comandi.capisci("ferma il percorso")); delay(1500); v("ferma: ${m.avviso}", m.meta == null)
         } catch (e: Exception) { v("interrotta: $e", false) }
         o.forEach { android.util.Log.i("navigatore", "condivisi: $it") }; android.util.Log.i("navigatore", "condivisi: fine"); m.memoria.schermo = "sempre"; luogo?.let { m.vaiA(it.luogo()) } }
 
@@ -88,6 +94,7 @@ class MainActivity : ComponentActivity() {
                 val v = System.nanoTime(); repeat(5) { m.ricerca.attivita.cerca(t, 41.153, 15.089) }; android.util.Log.i("navigatore", "ricerca [$t] sul telefono: ${(System.nanoTime() - v) / 5_000_000} ms"); m.cercaTesto = t
                 if (intent.getBooleanExtra("scegli", false)) l.firstOrNull { it.tipo.startsWith(Attivita.INDICATIVO) }?.let { x -> delay(5000); m.vaiA(x); delay(8000); android.util.Log.i("navigatore", "ricerca: ${x.nome} da ${x.lat},${x.lon} a ${m.meta?.lat},${m.meta?.lon} ${m.meta?.dove}") }
                 return@launch }
+            if (intent.getStringExtra("fase") == "cartelli") { m.fissa(41.1536, 15.0840); delay(1500); m.vaiA(Luogo("Savignano Irpino", "", 41.2262, 15.1806)); repeat(80) { if (m.percorsi.isEmpty()) delay(500) }; delay(1500); m.parti(true); m.rapidita = 5; delay(20_000); repeat(6) { m.contaCartelli(false); delay(4000) }; m.contaCartelli(true); return@launch }
             if (intent.getStringExtra("fase") == "condivisi") { condivisi(); return@launch }
             if (intent.getStringExtra("fase") == "doppio") { // un altro controllo scarica l'aggiornamento mentre l'app è aperta: deve comparire lo stesso
                 m.manutenzione(true); repeat(90) { if (m.aggiornamenti.pronta.isEmpty()) delay(500) }; delay(1500)
@@ -101,7 +108,7 @@ class MainActivity : ComponentActivity() {
             repeat(60) { if (m.percorsi.isEmpty()) delay(500) }
             if (intent.getStringExtra("fase") == "chiusa") { delay(1500); m.provaChiusa(); return@launch }
             if (intent.getStringExtra("fase") == "sbaglia") { delay(1500); m.provaSbaglia(); return@launch }
-            delay(1500); m.parti(true); if (intent.getBooleanExtra("svelto", false)) m.rapidita = 5; if (intent.getBooleanExtra("autostrada", false)) m.rapidita = 20; if (intent.getBooleanExtra("finto-velox", false)) m.provaVelox()
+            m.apriAudio = intent.getBooleanExtra("audio", false); delay(1500); m.parti(true); if (intent.getBooleanExtra("svelto", false)) m.rapidita = 5; if (intent.getBooleanExtra("autostrada", false)) m.rapidita = 20; if (intent.getBooleanExtra("finto-velox", false)) m.provaVelox()
         }
     }
 }

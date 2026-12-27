@@ -74,6 +74,9 @@ class Memoria(c: Context) {
     var schermo: String get() = _schermo; set(v) { _schermo = v; put("schermo", v) }
     var voceScelta: String get() = p.getString("voceScelta", "")!!; set(v) { put("voceScelta", v) }
     private var _ritmo by mutableStateOf(p.getInt("ritmoVoce", 100)); private var _tono by mutableStateOf(p.getInt("tonoVoce", 100))
+    private var _forza by mutableStateOf(p.getInt("forzaVoce", 100))
+    /** Volume della voce rispetto alla musica, in percentuale: 100 è lo stesso livello, sopra è più forte. */
+    var forzaVoce: Int get() = _forza; set(v) { _forza = v; put("forzaVoce", v) }
     var ritmoVoce: Int get() = _ritmo; set(v) { _ritmo = v; put("ritmoVoce", v) }
     var tonoVoce: Int get() = _tono; set(v) { _tono = v; put("tonoVoce", v) }
     private var _base by mutableStateOf(p.getString("chiaveSito", "")!!)

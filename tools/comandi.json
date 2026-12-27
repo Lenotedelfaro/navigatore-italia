@@ -1,0 +1,320 @@
+[
+{
+"t": "Ferma il percorso",
+"r": {
+"az": "ferma"
+}
+},
+{
+"t": "stop",
+"r": {
+"az": "ferma"
+}
+},
+{
+"t": "Termina la navigazione",
+"r": {
+"az": "ferma"
+}
+},
+{
+"t": "fermati al primo bar",
+"r": {
+"az": "cerca",
+"a": "fermati al primo bar"
+}
+},
+{
+"t": "Parti",
+"r": {
+"az": "parti"
+}
+},
+{
+"t": "avvia il percorso",
+"r": {
+"az": "parti"
+}
+},
+{
+"t": "Andiamo",
+"r": {
+"az": "parti"
+}
+},
+{
+"t": "Portami a casa",
+"r": {
+"az": "vai",
+"a": "casa"
+}
+},
+{
+"t": "casa",
+"r": {
+"az": "vai",
+"a": "casa"
+}
+},
+{
+"t": "vai al lavoro",
+"r": {
+"az": "vai",
+"a": "lavoro"
+}
+},
+{
+"t": "Portami a Benevento, via Roma",
+"r": {
+"az": "vai",
+"a": "benevento via roma"
+}
+},
+{
+"t": "Voglio andare ad Ariano Irpino",
+"r": {
+"az": "vai",
+"a": "ariano irpino"
+}
+},
+{
+"t": "Portami all'ospedale di Ariano",
+"r": {
+"az": "vai",
+"a": "ospedale di ariano"
+}
+},
+{
+"t": "andiamo da PM Calzature",
+"r": {
+"az": "vai",
+"a": "pm calzature"
+}
+},
+{
+"t": "come arrivo a Napoli",
+"r": {
+"az": "vai",
+"a": "napoli"
+}
+},
+{
+"t": "Indicazioni per l'aeroporto di Bari",
+"r": {
+"az": "vai",
+"a": "aeroporto di bari"
+}
+},
+{
+"t": "Portami al benzinaio più vicino",
+"r": {
+"az": "vicini",
+"k": "benzinai",
+"primo": true
+}
+},
+{
+"t": "Cerca un benzinaio",
+"r": {
+"az": "vicini",
+"k": "benzinai",
+"primo": false
+}
+},
+{
+"t": "devo fare benzina",
+"r": {
+"az": "vicini",
+"k": "benzinai",
+"primo": false
+}
+},
+{
+"t": "Dov'è una farmacia aperta?",
+"r": {
+"az": "vicini",
+"k": "farmacie",
+"primo": false
+}
+},
+{
+"t": "farmacia di turno",
+"r": {
+"az": "vicini",
+"k": "farmacie",
+"primo": false
+}
+},
+{
+"t": "c'è un parcheggio qui vicino",
+"r": {
+"az": "vicini",
+"k": "parcheggi",
+"primo": false
+}
+},
+{
+"t": "cerca un centro commerciale",
+"r": {
+"az": "vicini",
+"k": "commerciali",
+"primo": false
+}
+},
+{
+"t": "Cerca pizzeria da Michele",
+"r": {
+"az": "cerca",
+"a": "pizzeria da michele"
+}
+},
+{
+"t": "cerca parrucchiere",
+"r": {
+"az": "cerca",
+"a": "parrucchiere"
+}
+},
+{
+"t": "viale Pini Montecalvo Irpino",
+"r": {
+"az": "cerca",
+"a": "viale pini montecalvo irpino"
+}
+},
+{
+"t": "Quanto manca?",
+"r": {
+"az": "quanto"
+}
+},
+{
+"t": "A che ora arrivo?",
+"r": {
+"az": "quanto"
+}
+},
+{
+"t": "Dove sono?",
+"r": {
+"az": "dove"
+}
+},
+{
+"t": "In che via siamo",
+"r": {
+"az": "dove"
+}
+},
+{
+"t": "come si chiama questa strada",
+"r": {
+"az": "dove"
+}
+},
+{
+"t": "Segnala autovelox",
+"r": {
+"az": "velox"
+}
+},
+{
+"t": "c'è un autovelox",
+"r": {
+"az": "velox"
+}
+},
+{
+"t": "Qui non si passa",
+"r": {
+"az": "chiusa"
+}
+},
+{
+"t": "la strada è chiusa",
+"r": {
+"az": "chiusa"
+}
+},
+{
+"t": "strada chiusa",
+"r": {
+"az": "chiusa"
+}
+},
+{
+"t": "togli la voce",
+"r": {
+"az": "voce",
+"si": false
+}
+},
+{
+"t": "silenzio",
+"r": {
+"az": "voce",
+"si": false
+}
+},
+{
+"t": "riattiva la voce",
+"r": {
+"az": "voce",
+"si": true
+}
+},
+{
+"t": "vado a piedi",
+"r": {
+"az": "mezzo",
+"k": "piedi"
+}
+},
+{
+"t": "in moto",
+"r": {
+"az": "mezzo",
+"k": "moto"
+}
+},
+{
+"t": "avvicina",
+"r": {
+"az": "zoom",
+"d": 1
+}
+},
+{
+"t": "allontana",
+"r": {
+"az": "zoom",
+"d": -1
+}
+},
+{
+"t": "che cosa posso dire",
+"r": {
+"az": "aiuto"
+}
+},
+{
+"t": "",
+"r": {
+"az": "niente"
+}
+},
+{
+"t": "PartiOra portami a casa",
+"r": {
+"az": "vai",
+"a": "casa"
+}
+},
+{
+"t": "vai a casa per favore",
+"r": {
+"az": "vai",
+"a": "casa"
+}
+}
+]

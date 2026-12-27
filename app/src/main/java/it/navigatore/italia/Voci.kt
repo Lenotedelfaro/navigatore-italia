@@ -28,7 +28,22 @@ class Voci(private val app: Application, private val m: Memoria) {
     /** La musica si abbassa, va in pausa o resta com'è, secondo la scelta fatta nelle impostazioni. */
     private fun prendi() { val f = when (m.musica) { "uguale" -> null; "pausa" -> pausa; else -> abbassa }; if (f != presa) molla(); presa = f; f?.let { am.requestAudioFocus(it) } }
     private fun molla() { presa?.let { am.abandonAudioFocusRequest(it) }; presa = null }
-    val pacchetti = Pacchetti(app, attr)
+    // voce e registrazioni usano lo stesso canale, così il volume si regola rispetto alla musica
+    private val canale = am.generateAudioSessionId(); private val spinta: android.media.audiofx.LoudnessEnhancer? = try { android.media.audiofx.LoudnessEnhancer(canale) } catch (e: Exception) { null }
+    private val volume get() = (m.forzaVoce / 100f).coerceIn(0.05f, 1f)
+    private fun regola() { try { spinta?.setTargetGain(((m.forzaVoce - 100) * 10).coerceIn(0, 1000)); spinta?.enabled = m.forzaVoce > 100 } catch (e: Exception) { /* il telefono non lo permette: resta il volume normale */ } }
+    val pacchetti = Pacchetti(app, attr, canale) { volume }
+
+    // --- la musica delle altre app ---
+    /** Vero se un lettore sta suonando; [musicaVista] resta vero dopo la pausa, per poterlo far ripartire. */
+    var musicaAccesa by mutableStateOf(false); private set
+    var musicaVista by mutableStateOf(false); private set
+    private var toccataMusica = 0L
+    /** Da chiamare ogni tanto mentre si guarda la guida: mentre parla la voce non si capisce se suona altro. */
+    fun guardaMusica() { if (tts?.isSpeaking == true || pacchetti.parla || SystemClock.elapsedRealtime() - toccataMusica < 1500) return; val si = am.isMusicActive; musicaAccesa = si; if (si) musicaVista = true }
+    private fun tasto(k: Int) { for (a in listOf(android.view.KeyEvent.ACTION_DOWN, android.view.KeyEvent.ACTION_UP)) am.dispatchMediaKeyEvent(android.view.KeyEvent(a, k)) }
+    fun musica() { tasto(if (musicaAccesa) android.view.KeyEvent.KEYCODE_MEDIA_PAUSE else android.view.KeyEvent.KEYCODE_MEDIA_PLAY); musicaAccesa = !musicaAccesa; toccataMusica = SystemClock.elapsedRealtime() }
+    fun brano(avanti: Boolean) { tasto(if (avanti) android.view.KeyEvent.KEYCODE_MEDIA_NEXT else android.view.KeyEvent.KEYCODE_MEDIA_PREVIOUS); musicaAccesa = true; toccataMusica = SystemClock.elapsedRealtime() }
     var elenco by mutableStateOf<List<VoceGuida>>(emptyList()); private set
     /** Motori vocali installati: pacchetto e nome. */
     var motori by mutableStateOf<List<Pair<String, String>>>(emptyList()); private set
@@ -75,7 +90,9 @@ class Voci(private val app: Application, private val m: Memoria) {
     fun passo() { tts?.setSpeechRate(m.ritmoVoce / 100f); tts?.setPitch(m.tonoVoce / 100f) }
     fun prova() { zitto(); di("Tra trecento metri, svolta a destra in Via Garibaldi.") }
     fun parla(t: String) { if (m.attiva("voce")) di(t) }
-    private fun di(t: String) { if (m.pacchetto.isNotEmpty()) { prendi(); if (pacchetti.di(m.pacchetto, t) { molla() }) return }; if (!ok) return; prendi(); tts?.speak(t, TextToSpeech.QUEUE_ADD, null, "g${SystemClock.elapsedRealtime()}") }
+    /** Risposta a un comando: si dice anche con la voce della guida spenta. */
+    fun rispondi(t: String) { zitto(); di(t) }
+    private fun di(t: String) { regola(); if (m.pacchetto.isNotEmpty()) { prendi(); if (pacchetti.di(m.pacchetto, t) { molla() }) return }; if (!ok) return; prendi(); tts?.speak(t, TextToSpeech.QUEUE_ADD, android.os.Bundle().apply { putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, volume); putInt(TextToSpeech.Engine.KEY_PARAM_SESSION_ID, canale) }, "g${SystemClock.elapsedRealtime()}") }
     fun zitto() { tts?.stop(); pacchetti.zitto(); molla() }
     fun usa(id: String) { m.pacchetto = id; prova() }
     fun chiudi() { tts?.shutdown() }
