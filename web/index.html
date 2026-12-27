@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="versione" content="49"><meta name="nome-versione" content="2.0">
-<script>if (location.protocol === 'http:' && /(^|\.)lenotedelfaro\.it$/.test(location.hostname)) location.replace('https:' + location.href.slice(5));</script>
+<script>if (location.protocol === 'http:' && /(^|\.)lenotedelfaro\.it$/.test(location.hostname)) location.replace('https:' + location.href.slice(5));
+// dentro un'anteprima la pagina non ha un indirizzo proprio
+if (!/^(https?|file):/.test(location.href)) document.head.append(Object.assign(document.createElement('base'), { href: 'https://www.lenotedelfaro.it/app/nav/' }));</script>
 <title>PartiOra, il navigatore per l’Italia</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#dfe9ea">

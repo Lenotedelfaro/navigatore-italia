@@ -132,3 +132,4 @@ body:has(#domanda:not([hidden])) :is(#b-qui,#b-intero){visibility:hidden}
 .versione{border:2px solid var(--lin);border-radius:16px;padding:14px;margin:4px 0 14px}.versione small{display:block;color:var(--mut);font-size:14px}.versione b{display:block;font-size:26px;line-height:1.2;margin:2px 0 10px}.versione .grande{margin:0}.versione .link{display:block;margin-top:10px}
 dialog{touch-action:manipulation}dialog.tastiera{margin-top:0;margin-bottom:auto;bottom:auto}
 .voce .volto{flex:none}.voce b{display:block;font-size:17px}.voce.io{background:var(--cam);border-radius:10px;box-shadow:0 0 0 6px var(--cam);margin:8px 0}dialog>.chi b,dialog>.chi small{display:block;margin:0}.schede{margin-bottom:10px}.tre+.tre{margin-top:8px}.versione+h3{margin-top:18px}
+.spunta input[type=checkbox]{flex:none}.scelte{margin-bottom:12px}

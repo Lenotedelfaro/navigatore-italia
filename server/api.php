@@ -291,11 +291,11 @@ try {
       if (!empty($r['scelte'])) q('UPDATE nav_utenti SET scelte=? WHERE id=?', [$ora, $id]);
       if (isset($r['presenza'])) q('UPDATE nav_utenti SET presenza=?, attivo=0 WHERE id=?', [empty($r['presenza']) ? 0 : 1, $id]);
       if (!empty($r['accordo'])) q('UPDATE nav_utenti SET accordo=? WHERE id=? AND accordo=0', [$ora, $id]);
-      if (isset($r['foto'])) { q('UPDATE nav_utenti SET mostrafoto=? WHERE id=?', [empty($r['foto']) ? 0 : 1, $id]); if (!empty($r['foto']) && $me['foto'] === '') esci(['ok' => true, 'serve' => true]); }
+      if (isset($r['foto'])) { q('UPDATE nav_utenti SET mostrafoto=? WHERE id=?', [empty($r['foto']) ? 0 : 1, $id]); }
       if (isset($r['storico'])) { $s = max(0, min(2, (int)$r['storico'])); q('UPDATE nav_utenti SET storico=? WHERE id=?', [$s, $id]); if (!$s) q('DELETE FROM nav_storico WHERE utente=?', [$id]); }
       if (isset($r['trovabile'])) q('UPDATE nav_utenti SET trovabile=? WHERE id=?', [empty($r['trovabile']) ? 0 : 1, $id]);
       if (isset($r['gara'])) { q('UPDATE nav_utenti SET gara=? WHERE id=?', [max(0, min(2, (int)$r['gara'])), $id]); if (empty($r['gara'])) q('DELETE FROM nav_km WHERE utente=?', [$id]); }
-      esci(['ok' => true]);
+      esci(['ok' => true] + (!empty($r['foto']) && $me['foto'] === '' ? ['serve' => true] : [])); // serve: la foto arriva solo rientrando con Google
     case 'storico': // i miei viaggi, oppure quelli di un amico che ha scelto di mostrarli
       $u = $me; $di = isset($r['di']) ? (int)$r['di'] : 0; $prima = isset($r['prima']) ? (int)$r['prima'] : $ora + 86400;
       if ($di && $di !== $id) { $l = legame($id, $di); $u = uno('SELECT * FROM nav_utenti WHERE id=?', [$di]); if (!$l || $l['stato'] !== 'amici' || !$u || $u['bloccato'] || (int)$u['storico'] !== 2 || !$l[(int)$l['a'] === $di ? 'a_mostra' : 'b_mostra']) no('Questa persona non mostra il suo storico.', 403); } else $di = 0;
