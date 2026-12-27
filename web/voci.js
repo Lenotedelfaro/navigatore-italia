@@ -36,10 +36,11 @@ export async function carica(id) {
   for (const { k } of FRASI) { const r = await m.match(nome(id, k)); if (r) try { mie.set(k, await c.decodeAudioData(await r.arrayBuffer())); } catch (e) { console.warn('voce', k, e); } } if (attivo === id) pronte = mie; return mie.size;
 }
 const PAUSA = { tra: .02, per: .03, poi: .03 };
-/** Dice la frase con il pacchetto scelto; falso se non può, e allora parla la voce del dispositivo. */
-export function di(testo) {
-  const c = contesto(), l = chiavi(testo); if (!c || !l || !pronte.size || l.some((k) => !pronte.has(k))) return false; if (c.state !== 'running') c.resume();
-  let t = Math.max(c.currentTime + .03, coda); for (const [i, k] of l.entries()) { const s = c.createBufferSource(); s.buffer = pronte.get(k); s.connect(uscita(c)); if (k === 'poi' && i) t += .12; s.start(t); suonano.add(s); s.onended = () => suonano.delete(s); t += s.buffer.duration + (PAUSA[k] ?? .1); } coda = t + .25; return true;
+/** Dice la frase con il pacchetto scelto; falso se non può, e allora parla la voce del dispositivo. Se l'audio della pagina non si accende chiama [altrimenti]; [fine] quando ha finito. */
+let finita = 0;
+export function di(testo, altrimenti, fine) {
+  const c = contesto(), l = chiavi(testo); if (!c || !l || !pronte.size || l.some((k) => !pronte.has(k))) return false; if (c.state !== 'running') { c.resume(); if (altrimenti) setTimeout(() => { if (c.state !== 'running') { zitto(); altrimenti(); } }, 700); }
+  let t = Math.max(c.currentTime + .03, coda); for (const [i, k] of l.entries()) { const s = c.createBufferSource(); s.buffer = pronte.get(k); s.connect(uscita(c)); if (k === 'poi' && i) t += .12; s.start(t); suonano.add(s); s.onended = () => suonano.delete(s); t += s.buffer.duration + (PAUSA[k] ?? .1); } coda = t + .25; clearTimeout(finita); if (fine) finita = setTimeout(fine, (coda - c.currentTime) * 1000 + 300); return true;
 }
 export function zitto() { for (const s of suonano) try { s.stop(); } catch { /* già finita */ } suonano.clear(); coda = 0; }
 export async function ascolta(id, k) { const c = contesto(), r = await (await mazzo()).match(nome(id, k)); if (!c || !r) return; await c.resume(); const s = c.createBufferSource(); s.buffer = await c.decodeAudioData(await r.arrayBuffer()); s.connect(c.destination); zitto(); s.start(); suonano.add(s); return new Promise((f) => { s.onended = f; }); }

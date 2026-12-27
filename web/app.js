@@ -29,9 +29,28 @@ const avviso = (t) => { const a = $('#avviso'); a.textContent = t; a.hidden = fa
 // voce: si usano quelle del dispositivo; senza una scelta si prende la più naturale
 const italiane = () => (window.speechSynthesis?.getVoices() ?? []).filter((v) => /^it\b/i.test(v.lang.replace('_', '-'))).sort((a, b) => pregio(b) - pregio(a)), pregio = (v) => (/natural|neural|premium|enhanced|migliorata/i.test(v.name) ? 4 : 0) + (/google|siri/i.test(v.name) ? 2 : 0) + (v.localService ? 0 : 1);
 window.speechSynthesis?.getVoices();
-/** Che cosa fa la musica delle altre app: solo Safari lascia scegliere, e su iPhone una pagina non può abbassarla. */
-function canale() { const s = navigator.audioSession; if (s) try { s.type = { uguale: 'ambient', pausa: 'transient-solo' }[S.musica] ?? 'auto'; } catch { /* decide il sistema */ } }
-function pronuncia(t) { if (S.vocePiu.pacchetto && pacchetti.di(t)) return; if (!window.speechSynthesis) return; const u = new SpeechSynthesisUtterance(t), l = italiane(); u.lang = 'it-IT'; u.voice = l.find((v) => v.name === S.vocePiu.nome) ?? l[0] ?? null; u.volume = Math.max(.05, Math.min(1, S.forza / 100)); u.rate = S.vocePiu.ritmo; u.pitch = S.vocePiu.tono; speechSynthesis.speak(u); }
+/** Che cosa fa la musica delle altre app: solo Safari lascia scegliere, e su iPhone una pagina non può abbassarla. Con “In pausa” il canale si prende solo mentre la guida parla. */
+function canale(parlando = false) { const s = navigator.audioSession; if (s) try { s.type = S.musica === 'uguale' ? 'ambient' : S.musica === 'pausa' && parlando ? 'playback' : 'auto'; } catch { /* decide il sistema */ } }
+// Safari: la prima frase vale solo se nasce da un tocco, e dopo una telefonata o un cambio di app la voce può restare inceppata senza dare errori.
+const SAFARI = !!navigator.audioSession || /iP(hone|ad|od)/.test(navigator.userAgent), lettore = { libero: !SAFARI, coda: [], ora: null, muta: null, detto: 0 };
+function sbloccaVoce() {
+  if (!window.speechSynthesis) return; if (!lettore.libero) { lettore.libero = true; speechSynthesis.speak(new SpeechSynthesisUtterance('')); }
+  const m = lettore.muta; if (m) { lettore.muta = null; speechSynthesis.cancel(); if (performance.now() - m.quando < 20000 && S.voce) leggiVoce(m.t); }
+}
+if (SAFARI) for (const e of ['touchend', 'click', 'keydown']) addEventListener(e, sbloccaVoce, { capture: true, passive: true });
+const frase1 = (t) => { const u = new SpeechSynthesisUtterance(t), l = italiane(); u.lang = 'it-IT'; u.voice = l.find((v) => v.name === S.vocePiu.nome) ?? l[0] ?? null; u.volume = Math.max(.05, Math.min(1, S.forza / 100)); u.rate = S.vocePiu.ritmo; u.pitch = S.vocePiu.tono; return u; };
+/** Una frase con la voce del dispositivo. In Safari se ne dà una alla volta e si controlla che parta davvero: se resta muta si riprova, poi lo si dice. */
+function leggiVoce(t) { if (!window.speechSynthesis) return; if (!SAFARI) { lettore.u = frase1(t); speechSynthesis.speak(lettore.u); return; }
+  if (!lettore.libero) { lettore.muta = { t, quando: performance.now() }; avviso('Tocca lo schermo per sentire la voce della guida.'); return; } lettore.coda.push(t); if (lettore.coda.length > 3) lettore.coda.shift(); if (!lettore.ora) prossima(); }
+function prossima(t = lettore.coda.shift(), giro = 0) {
+  clearTimeout(lettore.t); if (t == null) { lettore.ora = null; canale(); return; } const u = lettore.ora = frase1(t), mia = () => lettore.ora === u, dopo = () => { if (mia()) { lettore.ora = null; prossima(); } };
+  u.onstart = () => { if (!mia()) return; lettore.muta = null; clearTimeout(lettore.t); lettore.t = setTimeout(() => { if (mia()) { speechSynthesis.cancel(); dopo(); } }, 5000 + t.length * 130); }; u.onend = dopo;
+  u.onerror = (e) => { if (mia() && !/interrupted|canceled/.test(e?.error ?? '')) dopo(); };
+  lettore.t = setTimeout(() => { if (!mia()) return; speechSynthesis.cancel(); if (!giro) { lettore.t = setTimeout(() => { if (mia()) prossima(t, 1); }, 80); return; }
+    lettore.ora = null; lettore.coda.length = 0; lettore.muta = { t, quando: performance.now() }; canale(); if (performance.now() - lettore.detto > 60000 || !lettore.detto) { lettore.detto = performance.now(); avviso('La voce non parte: tocca lo schermo e controlla la levetta del silenzioso.'); } }, 3000);
+  if (speechSynthesis.paused) speechSynthesis.resume(); canale(true); speechSynthesis.speak(u);
+}
+function pronuncia(t) { if (S.vocePiu.pacchetto) { canale(true); if (pacchetti.di(t, () => leggiVoce(t), canale)) return; } leggiVoce(t); }
 function parla(t) { if (S.voce) pronuncia(t); }
 
 // --- mappa ---
@@ -179,11 +198,15 @@ setInterval(() => { if (stileOra() !== mostrato) cambiaStile(); }, 30000);
 // Toccando la mappa si guarda altrove; dopo dieci secondi senza toccarla l'inquadratura torna sull'auto.
 let toccata = -1e9, libera = false; const tocco = (e) => { if (!e || e.originalEvent) { toccata = performance.now(); libera = false; } };
 mappa.on('dragstart', () => { S.segui = false; tocco(); }); for (const e of ['drag', 'zoom', 'rotate', 'pitch']) mappa.on(e, (x) => { if (x.originalEvent) toccata = performance.now(); }); for (const e of ['zoomstart', 'rotatestart', 'pitchstart']) mappa.on(e, tocco);
-const fondoFoglio = () => !guida && !$('#itinerari').hidden && innerWidth <= 800 ? $('#itinerari').offsetHeight : 0;
+/** Telefono in orizzontale: pannelli in una colonna a sinistra, tasti sul bordo destro. Stessa misura di stile.css. */
+const steso = matchMedia('(orientation:landscape) and (max-height:500px) and (min-width:560px)'), inLargo = () => steso.matches || innerWidth > 800;
+/** Quanto spazio tengono i pannelli a sinistra, tolti i tasti a destra: l'auto sta in mezzo alla parte libera. */
+const aSinistra = () => steso.matches ? guida ? Math.min(286, innerWidth * .38) - 40 : $('#itinerari').hidden ? 0 : Math.min(330, innerWidth * .46) - 40 : innerWidth > 800 ? 200 : 0;
+const fondoFoglio = () => !guida && !$('#itinerari').hidden && !inLargo() ? $('#itinerari').offsetHeight : 0;
 /** Senza guida l'inquadratura segue l'auto quando si muove, anche con un percorso tracciato e non ancora avviato. */
-const dietro = (d) => ({ bearing: S.vista === 'nord' ? 0 : d, padding: { top: fondoFoglio() ? 0 : innerHeight * .25, bottom: fondoFoglio(), left: innerWidth > 800 ? 200 : 0, right: 0 } });
+const dietro = (d) => ({ bearing: S.vista === 'nord' ? 0 : d, padding: { top: fondoFoglio() ? 0 : innerHeight * .25, bottom: fondoFoglio(), left: aSinistra(), right: 0 } });
 setInterval(() => {
-  const quieta = performance.now() - toccata > 10000; if (guida) { libera = false; if (!S.segui && quieta) S.segui = true; return; }
+  const quieta = performance.now() - toccata > 10000; if (guida) { libera = false; if (!S.segui && quieta) S.segui = true; document.body.classList.toggle('altrove', !S.segui); return; }
   if (libera || !quieta || !(S.vel > 2.5) || !prima || document.hidden || D.open || sceltaPartenza || S.manuale || visto || document.activeElement === $('#q')) return;
   toccata = -1e9; mappa.easeTo({ center: prima.p, zoom: mappa.getZoom() >= (meta ? 15 : 13) ? Math.min(mappa.getZoom(), 19) : vicino(), pitch: inclina(), ...dietro(prima.d), duration: 1200 }); setTimeout(() => { libera = !guida && performance.now() - toccata > 10000; }, 1250);
 }, 1000); mappa.on('error', (e) => console.warn(e.error?.message));
@@ -239,15 +262,15 @@ function muovi(p, d, ms = 900) { // scorrimento fluido fra due rilevamenti
 // inquadratura durante la guida, secondo la vista scelta
 /** Come dal posto di guida: l'occhio sta sopra l'auto e il centro della mappa cade più avanti sulla strada. */
 function parabrezza(p, d) {
-  const alt = (S.opz.modo === 'piedi' ? 4 : 7) * 2 ** -S.extra, incl = 78 * Math.PI / 180, D = alt / Math.cos(incl), c = Math.cos(p[1] * Math.PI / 180), a = d * Math.PI / 180, m = D * Math.sin(incl), lato = innerWidth > 800 ? 200 : 0;
+  const alt = (S.opz.modo === 'piedi' ? 4 : 7) * 2 ** -S.extra, incl = 78 * Math.PI / 180, D = alt / Math.cos(incl), c = Math.cos(p[1] * Math.PI / 180), a = d * Math.PI / 180, m = D * Math.sin(incl), lato = aSinistra();
   zg = Math.min(22, Math.log2(40075016.7 * c * 1.5 * innerHeight / (512 * D))); return { center: [p[0] + m * Math.sin(a) / (111320 * c), p[1] + m * Math.cos(a) / 111320], bearing: d, pitch: 78, zoom: zg, padding: { top: innerHeight * .3, bottom: 0, left: lato, right: 0 } };
 }
 let zg = 17.4;
 function occhio(d) {
-  const v = S.vel * 3.6, lato = innerWidth > 800 ? 200 : 0, base = S.opz.modo === 'piedi' ? 18.4 : v > 100 ? 15.6 : v > 70 ? 16.2 : v > 45 ? 16.8 : 17.4;
+  const v = S.vel * 3.6, lato = aSinistra(), base = S.opz.modo === 'piedi' ? 18.4 : v > 100 ? 15.6 : v > 70 ? 16.2 : v > 45 ? 16.8 : 17.4;
   const [z, pitch, su] = { dietro: [base, 62, .38], strada: [S.opz.modo === 'piedi' ? 21.4 : v > 80 ? 19 : v > 45 ? 19.8 : 20.6, 78, .46], alto: [base + 1.1, 0, .3], nord: [base, 0, 0], ampia: [base - 1.5, 48, .3], cofano: [21, 78, .3] }[S.vista];
   mezzo.px = { dietro: 78, strada: 112, alto: 100, nord: 64, ampia: 60, cofano: 100 }[S.vista]; mezzo.nascosto = false;
-  const sotto = Math.max(0, Math.min(su, 1 - 2 * ($('#barra').offsetHeight + 60) / innerHeight)); const zz = Math.max(11, Math.min(21.9, z + S.extra)); zg += (zz - zg) * (Math.abs(zz - zg) > .6 ? .07 : .02); return { bearing: S.vista === 'nord' ? 0 : d, pitch, zoom: zg, padding: { top: innerHeight * sotto, bottom: 0, left: lato, right: 0 } };
+  const sotto = steso.matches ? su : Math.max(0, Math.min(su, 1 - 2 * ($('#barra').offsetHeight + 60) / innerHeight)); const zz = Math.max(11, Math.min(21.9, z + S.extra)); zg += (zz - zg) * (Math.abs(zz - zg) > .6 ? .07 : .02); return { bearing: S.vista === 'nord' ? 0 : d, pitch, zoom: zg, padding: { top: innerHeight * sotto, bottom: 0, left: lato, right: 0 } };
 }
 const piano = () => S.vista === 'alto' || S.vista === 'nord', inclina = () => piano() ? 0 : S.vista === 'strada' || S.vista === 'cofano' ? 74 : S.vista === 'ampia' ? 45 : 58, vicino = () => S.vista === 'strada' || S.vista === 'cofano' ? 18.6 : S.vista === 'ampia' ? 14.8 : S.vista === 'alto' ? 18 : 16.4;
 /** Il nome della via in cui si è: quella più vicina che va nella direzione dell'auto; vuoto se non si è su una strada. */
@@ -430,7 +453,7 @@ async function vaiA(l) {
 }
 /** Le strade da non fare: quelle della mappa, quelle dette dagli iscritti e le mie. */
 async function chiuse() { const [v, s] = await Promise.all([Promise.race([strada.vietate(), new Promise((r) => setTimeout(r, 9000, null))]), Promise.race([strada.segnalate(), new Promise((r) => setTimeout(r, 3000, []))])]), l = [...s, ...S.chiuse.map((x) => x.c)]; return divieti(v, l.length ? Vietate.di(l) : null); }
-function inquadra() { tocco(); const b = new maplibregl.LngLatBounds(); percorsi.forEach((r) => r.pts.forEach((p) => b.extend(p))); if (!b.isEmpty()) mappa.fitBounds(b, { pitch: 0, bearing: 0, duration: 900, padding: innerWidth > 800 ? { left: 470, top: 60, right: 90, bottom: 60 } : { left: 40, right: 80, top: 90, bottom: Math.min(innerHeight * .55, 430) } }); }
+function inquadra() { tocco(); const b = new maplibregl.LngLatBounds(); percorsi.forEach((r) => r.pts.forEach((p) => b.extend(p))); if (!b.isEmpty()) mappa.fitBounds(b, { pitch: 0, bearing: 0, duration: 900, padding: steso.matches ? { left: aSinistra() + 80, top: 40, right: 80, bottom: 24 } : innerWidth > 800 ? { left: 470, top: 60, right: 90, bottom: 60 } : { left: 40, right: 80, top: 90, bottom: Math.min(innerHeight * .55, 430) } }); }
 function scegli(i) { scelto = i; disegna(); foglio(); }
 const sigla = (r) => r.ref ? el('span', { className: 'targa ' + (/^A\d|^A \d|^RA|^E/.test(r.ref) ? 'a' : ''), textContent: r.ref }) : r.sterrati > r.metri * .3 ? el('span', { className: 'targa s', textContent: 'STR' }) : el('span', { className: 'targa x', textContent: 'VIA' });
 const STELLA = 'M10 1.800l2.500 5.300 5.700.7-4.200 4 1.100 5.700L10 14.700l-5.100 2.800 1.100-5.700-4.200-4 5.700-.7z';
@@ -471,6 +494,10 @@ const legenda = () => el('div', { className: 'legenda' }, ...[['#2bae4b', 'Scorr
 const km = (m) => (m < 1e5 ? (m / 1000).toLocaleString('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : Math.round(m / 1000).toLocaleString('it-IT')) + ' km', quante = (c, p) => `${c} città, ${p === 1 ? '1 paese' : p + ' paesi'}`;
 const vociMenu = { luoghi: ['Preferiti e destinazioni', 'Preferiti, recenti e ricorrenti', () => paginaLuoghi()], iscritti: ['Luoghi degli iscritti', 'Aggiungi un posto per tutti', () => paginaIscritti()], storico: ['Storico viaggi', '', () => paginaStorico()], stat: ['Statistiche', '', () => paginaStat()], amici: ['Amici e classifica', '', () => $('#b-amici').onclick()], simula: ['Simula un percorso', 'Scegli partenza e arrivo, senza muoverti', () => paginaSimula()], mappe: ['Mappe offline', '', () => paginaMappe()], garage: ['Garage', 'Veicolo e colori', () => $('#b-garage').onclick()], voce: ['Voce della guida', 'Scegli e prova le voci', () => paginaVoci()], stile: ['Aspetto della mappa', 'Stile, notte, traffico e luoghi', () => $('#b-stile').onclick()], altro: ['Impostazioni', 'Traffico, posizione e avvisi', () => $('#b-altro').onclick()] };
 $('#b-menu2').onclick = () => $('#b-menu').onclick();
+// in orizzontale i tasti che servono di rado si aprono con i tre puntini e si richiudono da soli
+const tuttiTasti = (si) => { clearTimeout(tuttiTasti.t); document.body.classList.toggle('tutti', si); $('#b-tasti').setAttribute('aria-expanded', si); if (si) tuttiTasti.t = setTimeout(tuttiTasti, 9000, false); };
+$('#b-tasti').onclick = () => { const si = !document.body.classList.contains('tutti'); if (si) $('#domanda').hidden = true; tuttiTasti(si); };
+new MutationObserver(() => { if (!$('#domanda').hidden) tuttiTasti(false); }).observe($('#domanda'), { attributes: true, attributeFilter: ['hidden'] });
 $('#b-menu').onclick = () => { conto.prepara().catch(() => {}); box.hidden = true; const G = gente.stato, on = G.amici.filter((a) => a.online).length; vociMenu.storico[1] = storico.viaggi.length ? (storico.viaggi.length === 1 ? '1 viaggio' : storico.viaggi.length + ' viaggi') : 'I viaggi di almeno un chilometro'; vociMenu.mappe[1] = regioni.pronte().map((r) => r.nome).join(', ') || 'Per usarla senza internet'; vociMenu.stat[1] = km(diario.somme(true).metri) + ' questo mese'; vociMenu.amici[1] = G.arrivate.length ? 'Hai una richiesta di amicizia' : !gente.iscritto() ? 'Viaggi degli amici sulla mappa' : on === 1 ? '1 amico online' : on + ' amici online'; finestra('Menu', el('button', { type: 'button', className: 'io', onclick: () => { paginaProfilo(); } }, volto(56), el('span', {}, el('b', { textContent: S.conto ? S.profilo.nome || 'Il tuo profilo' : 'Accedi con Google' }), el('small', { textContent: S.conto || 'Facoltativo: amici e preferiti ovunque' }))), el('div', { className: 'voci' }, ...Object.values(vociMenu).map(([t, n, f]) => scheda(t, n, false, f))), firma()); };
 /** Chi ha fatto PartiOra, solo in fondo al menu. */
 const firma = () => { const n = document.querySelector('meta[name=autore]')?.content ?? ''; return el('footer', { className: 'firma' }, ...(n && n[0] !== '%' ? [el('b', { textContent: n })] : []), el('a', { href: 'https://www.lenotedelfaro.it', target: '_blank', rel: 'noopener', textContent: 'lenotedelfaro.it' })); };
@@ -507,7 +534,7 @@ let visto = null;
 function guardaViaggio(v, amico) { // un viaggio passato, disegnato sulla mappa
   const p = storico.punti(v); D.close(); visto = p.length > 1 ? p : null; meta = null; percorsi = []; disegna(); const f = $('#itinerari'), chiudi = () => { f.hidden = true; visto = null; disegna(); }, X2 = el('button', { type: 'button', ariaLabel: 'Chiudi', innerHTML: '<svg viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16"/></svg>', onclick: chiudi }), via = el('button', { type: 'button', className: 'mini', textContent: 'Elimina' }); let si = false; via.onclick = () => { if (!si) { si = true; via.textContent = 'Conferma: elimina'; return; } storico.togli(v.id); chiudi(); paginaStorico(); };
   f.replaceChildren(el('div', { className: 'testa' }, el('h2', { textContent: tratta(v) }), X2), el('p', { className: 'nota', style: 'margin-top:0', textContent: `${quando(v.i)}, ${tempo(v.s)}, ${km(v.k)}. In media ${Math.round(v.k / Math.max(1, v.s) * 3.6)} km/h${v.x ? `, al massimo ${v.x}` : ''}.` }), ...(p.length ? [el('button', { type: 'button', className: 'grande', textContent: 'Torna in questo posto', onclick: () => { visto = null; vaiA({ nome: v.a, dove: v.cb && v.cb !== v.a ? v.cb : '', p: p.at(-1) }); } })] : []), el('div', { className: 'azioni', style: 'margin-top:10px' }, el('button', { type: 'button', className: 'mini', textContent: 'Altri viaggi', onclick: () => { chiudi(); paginaStorico(amico); } }), ...(amico ? [] : [via]))); f.hidden = false;
-  if (visto) { const b = new maplibregl.LngLatBounds(); p.forEach((q) => b.extend(q)); mappa.fitBounds(b, { pitch: 0, bearing: 0, duration: 900, padding: innerWidth > 800 ? { left: 470, top: 60, right: 90, bottom: 60 } : { left: 40, right: 80, top: 90, bottom: Math.min(innerHeight * .45, 340) } }); }
+  if (visto) { const b = new maplibregl.LngLatBounds(); p.forEach((q) => b.extend(q)); mappa.fitBounds(b, { pitch: 0, bearing: 0, duration: 900, padding: steso.matches ? { left: aSinistra() + 80, top: 40, right: 80, bottom: 24 } : innerWidth > 800 ? { left: 470, top: 60, right: 90, bottom: 60 } : { left: 40, right: 80, top: 90, bottom: Math.min(innerHeight * .45, 340) } }); }
 }
 /** Le regioni da salvare per usare la pagina senza internet. */
 async function paginaMappe() {
@@ -530,7 +557,7 @@ async function paginaMappe() {
   try { cat = await regioni.catalogo(); } catch (e) { guasto = e.message; } if (aperta()) righe();
 }
 function sceltaFile() { const f = el('input', { type: 'file', id: 'f', accept: '.pmtiles', ariaLabel: 'File .pmtiles' }); f.onchange = async () => { const x = f.files[0]; if (!x) return; try { const p = new pmtiles.PMTiles(new pmtiles.FileSource(x)), h = await p.getHeader(); archivio.add(p); offline = p.source.getKey(); await cambiaStile(); mappa.fitBounds([[h.minLon, h.minLat], [h.maxLon, h.maxLat]]); avviso('Mappa caricata'); D.close(); } catch { avviso('Questo file non è una mappa valida.'); } }; return f; }
-const PROVA = 'Tra trecento metri, svolta a destra in Via Garibaldi.', zitti = () => { window.speechSynthesis?.cancel(); pacchetti.zitto(); };
+const PROVA = 'Tra trecento metri, svolta a destra in Via Garibaldi.', zitti = () => { clearTimeout(lettore.t); lettore.ora = null; lettore.coda.length = 0; window.speechSynthesis?.cancel(); pacchetti.zitto(); };
 /** Sceglie un pacchetto, oppure la voce del dispositivo se è vuoto. */
 async function usaPacchetto(id) { S.vocePiu.pacchetto = id; scrivi('vocePiu', S.vocePiu); zitti(); if (id) await pacchetti.carica(id); }
 if (S.vocePiu.pacchetto) addEventListener('pointerdown', () => pacchetti.carica(S.vocePiu.pacchetto).catch(console.warn), { once: true });
@@ -816,7 +843,7 @@ const scheda = (t, n, on, fai, figura) => { const b = el('button', { type: 'butt
 $('#b-3d').onclick = () => finestra('Da dove guardi', el('div', { className: 'due' }, ...Object.entries(VISTE).map(([k, [t, n]]) => scheda(t, n, S.vista === k, () => { S.vista = k; scrivi('vista', k); scritta(); D.close(); if (!guida) mezzo.nascosto = false; if (!guida) mappa.easeTo({ pitch: inclina(), ...(S.qui && S.segui ? { center: S.qui, zoom: vicino() } : {}), ...(k === 'nord' ? { bearing: 0 } : {}) }); }))), el('a', { className: 'link', href: panorama(S.qui ?? mappa.getCenter().toArray()), target: '_blank', rel: 'noopener', textContent: 'Foto reale della strada in cui ti trovi' }));
 const zooma = (d) => { if (guida && S.segui) S.extra = Math.max(-5, Math.min(3, S.extra + d)); else if (libera) mappa.jumpTo({ zoom: Math.max(4, Math.min(20, mappa.getZoom() + d)) }); else mappa.easeTo({ zoom: mappa.getZoom() + d, duration: 250 }); };
 $('#b-piu').onclick = () => zooma(.8); $('#b-meno').onclick = () => zooma(-.8);
-$('#b-intero').onclick = () => { S.segui = false; tocco(); const b = new maplibregl.LngLatBounds(); (percorsi[scelto]?.pts ?? []).forEach((p) => b.extend(p)); if (!b.isEmpty()) mappa.fitBounds(b, { pitch: 0, bearing: 0, duration: 900, padding: innerWidth > 800 ? { left: 470, top: 60, right: 90, bottom: 60 } : { left: 40, right: 80, top: 130, bottom: guida ? 130 : Math.min(innerHeight * .55, 430) } }); };
+$('#b-intero').onclick = () => { S.segui = false; tocco(); const b = new maplibregl.LngLatBounds(); (percorsi[scelto]?.pts ?? []).forEach((p) => b.extend(p)); if (!b.isEmpty()) mappa.fitBounds(b, { pitch: 0, bearing: 0, duration: 900, padding: steso.matches ? { left: aSinistra() + 80, top: 40, right: 80, bottom: 24 } : innerWidth > 800 ? { left: 470, top: 60, right: 90, bottom: 60 } : { left: 40, right: 80, top: 130, bottom: guida ? 130 : Math.min(innerHeight * .55, 430) } }); };
 // --- comandi a voce ---
 const dico = (t) => { avviso(t); zitti(); pronuncia(t); };
 async function esegui(c) {
@@ -842,7 +869,7 @@ async function verso(l) { const inGuida = guida && !demo; if (guida) fine(); awa
 function accendiVoce(si) { S.voce = si; scrivi('voce', si); $('#b-voce').ariaPressed = si; if (!si) zitti(); }
 const cursoreVoce = () => { const f = () => 'Volume della voce: ' + (S.forza > 105 ? 'più forte' : S.forza < 95 ? 'più bassa' : 'normale'), t = el('span', { textContent: f() }), i = el('input', { type: 'range', min: 20, max: S.vocePiu.pacchetto ? 200 : 100, step: 5, value: S.forza, ariaLabel: 'Volume della voce', oninput: () => { S.forza = +i.value; t.textContent = f(); }, onchange: () => { scrivi('forzaVoce', S.forza); pacchetti.volume(S.forza / 100); if (S.voce || !guida) { zitti(); pronuncia(PROVA); } } }); return el('label', { className: 'regola' }, t, i); };
 function pannelloAudio() {
-  const d = $('#domanda'); clearTimeout(domanda.t); d.dataset.che = 'audio'; d.replaceChildren(el('b', { textContent: 'Voce della guida' }), tab({ si: 'Accesa', no: 'Spenta' }, S.voce ? 'si' : 'no', (k) => { accendiVoce(k === 'si'); pannelloAudio(); }), cursoreVoce(), ...(navigator.audioSession ? [el('b', { textContent: 'Musica mentre parla', style: 'margin-top:10px' }), tab({ auto: 'Automatica', uguale: 'Uguale', pausa: 'In pausa' }, S.musica, (k) => { S.musica = k; scrivi('musica', k); canale(); pannelloAudio(); })] : []), el('button', { type: 'button', className: 'mini', style: 'width:100%;margin-top:10px', textContent: 'Chiudi', onclick: () => { d.hidden = true; } })); d.hidden = false;
+  const d = $('#domanda'); clearTimeout(domanda.t); d.dataset.che = 'audio'; d.replaceChildren(el('b', { textContent: 'Voce della guida' }), tab({ si: 'Accesa', no: 'Spenta' }, S.voce ? 'si' : 'no', (k) => { accendiVoce(k === 'si'); pannelloAudio(); }), cursoreVoce(), el('button', { type: 'button', className: 'mini', style: 'width:100%;margin-top:10px', textContent: 'Prova la voce', onclick: () => { zitti(); pronuncia(PROVA); } }), ...(navigator.audioSession ? [el('b', { textContent: 'Musica mentre parla', style: 'margin-top:10px' }), tab({ auto: 'Automatica', uguale: 'Uguale', pausa: 'In pausa' }, S.musica, (k) => { S.musica = k; scrivi('musica', k); canale(); pannelloAudio(); })] : []), el('button', { type: 'button', className: 'mini', style: 'width:100%;margin-top:10px', textContent: 'Chiudi', onclick: () => { d.hidden = true; } })); d.hidden = false;
 }
 pacchetti.volume(S.forza / 100);
 const NON_VA = { 'not-allowed': 'Il permesso per il microfono è spento: attivalo nelle impostazioni del browser.', 'no-speech': 'Non ho sentito niente. Riprova.', 'audio-capture': 'Non trovo il microfono.', network: 'Per i comandi a voce serve internet.', aborted: '' };
@@ -903,7 +930,7 @@ function contoUI() {
 }
 const schermoUI = () => [el('h3', { textContent: 'Schermo acceso' }), ...(navigator.wakeLock ? [tab({ guida: 'In guida', sempre: 'Sempre', mai: 'Mai' }, S.schermo, (k) => { S.schermo = k; scrivi('schermo', k); schermo(); $('#b-altro').onclick(); }), el('p', { className: 'nota', textContent: { guida: 'Resta acceso solo mentre ti guida.', sempre: 'Finché PartiOra è aperta lo schermo non si spegne. Consuma più batteria.', mai: 'Lo schermo si spegne come nelle altre app.' }[S.schermo] })] : [el('p', { className: 'nota', textContent: 'Questo browser non permette di tenere lo schermo acceso: allunga il blocco automatico nelle impostazioni del telefono.' })]),
   el('p', { className: 'nota', textContent: IPHONE ? 'Su iPhone la guida si ferma se passi a un’altra app o spegni lo schermo, e riprende quando torni: è un limite di Apple per le pagine web.' : 'La pagina guida solo quando è davanti. Per continuare a schermo spento usa l’app Android.' }),
-  el('h3', { textContent: 'Musica mentre parla la guida' }), ...(navigator.audioSession ? [tab({ auto: 'Automatica', uguale: 'Resta uguale', pausa: 'In pausa' }, S.musica, (k) => { S.musica = k; scrivi('musica', k); canale(); $('#b-altro').onclick(); }), el('p', { className: 'nota', textContent: 'Vale per Spotify, radio e ogni altro lettore. Con “Automatica” decide il telefono. Se la voce non si sente, togli la modalità silenziosa.' })] : [el('p', { className: 'nota', textContent: 'Qui decide il telefono. Nell’app Android puoi scegliere se abbassarla, lasciarla uguale o metterla in pausa.' })]), cursoreVoce()];
+  el('h3', { textContent: 'Musica mentre parla la guida' }), ...(navigator.audioSession ? [tab({ auto: 'Automatica', uguale: 'Resta uguale', pausa: 'In pausa' }, S.musica, (k) => { S.musica = k; scrivi('musica', k); canale(); $('#b-altro').onclick(); }), el('p', { className: 'nota', textContent: 'Vale per Spotify, radio e ogni altro lettore. Con “Automatica” decide il telefono. Se la voce non si sente, guarda la levetta del silenzioso sul fianco dell’iPhone. Con “In pausa” le voci da scaricare si sentono anche in silenzioso.' })] : [el('p', { className: 'nota', textContent: 'Qui decide il telefono. Nell’app Android puoi scegliere se abbassarla, lasciarla uguale o metterla in pausa.' })]), cursoreVoce()];
 $('#b-altro').onclick = () => {
   const k = el('input', { type: 'text', id: 'k', value: S.chiave, placeholder: 'Incolla qui la chiave', autocomplete: 'off' });
   k.onchange = () => { S.chiave = k.value.trim(); scrivi('chiave', S.chiave); cambiaStile(); avviso(S.chiave ? 'Traffico attivato' : 'Traffico disattivato'); };

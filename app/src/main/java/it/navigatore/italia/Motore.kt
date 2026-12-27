@@ -94,6 +94,8 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     var segue by mutableStateOf(true)
     /** Sigla e nome della via in cui si è, letti dalla mappa; vuoti fuori strada. */
     var via by mutableStateOf("" to "")
+    /** In orizzontale, durante la guida: vero mentre si vedono anche i tasti che servono di rado. */
+    var tutti by mutableStateOf(false)
     /** Quanto è alto il pannello dei percorsi, per tenere l'auto nella parte libera. */
     var foglio = 0
     /** Solo per la prova automatica: quanti cartelli uguali si vedono, con la distanza di adesso o con quella di prima. */

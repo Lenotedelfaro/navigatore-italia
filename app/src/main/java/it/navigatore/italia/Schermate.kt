@@ -115,6 +115,7 @@ val Forte = FontWeight.ExtraBold; val Medio = FontWeight.Bold
     Canvas(mod) { scale(size.width / lato, size.height / lato, Offset.Zero) { if (pieno) drawPath(p, col) else drawPath(p, col, style = Stroke(spesso, cap = StrokeCap.Round, join = StrokeJoin.Round)) } }
 }
 object Ic {
+    const val ALTRI = "M6 13h.01M13 13h.01M20 13h.01"
     const val STRATI = "M13 3l10 5.5-10 5.5L3 8.5zM3 13.500L13 19l10-5.500M3 18.200l10 5.500 10-5.500"
     const val AUTO = "M4 17v-3.500l2.500-6A2 2 0 0 1 8.400 6.200h9.200a2 2 0 0 1 1.900 1.300l2.500 6V20h-3v-2H7v2H4zM4.500 13h17M7.500 15.500h2M16.500 15.500h2"
     const val MOTO = "M9.500 18.500a3.700 3.700 0 1 1-7.400 0a3.700 3.700 0 0 1 7.400 0M23.900 18.500a3.700 3.700 0 1 1-7.400 0a3.700 3.700 0 0 1 7.400 0M5.800 18.500l3.700-6h6.500l-3 6H9.500M20.200 18.500l-4-11h-3.200M9.500 12.500L7.500 10H3.500M16 7.500h2.500"
@@ -144,6 +145,9 @@ private const val DRITTO = "M26 48V8M14 20L26 7l12 13"
 
 @Composable fun Bottone(t: String, mod: Modifier = Modifier, pieno: Boolean = true, fai: () -> Unit) { val k = LocalTinte.current
     Box(mod.height(54.dp).clip(RoundedCornerShape(14.dp)).background(if (pieno) k.primo else k.campo).clickable(onClick = fai).padding(horizontal = 18.dp), Alignment.Center) { T(t, Modifier.padding(top = 3.dp), 18.sp, Forte, if (pieno) k.suPrimo else k.testo, 1) } }
+/** Telefono in orizzontale: quello che serve sta in una colonna stretta a sinistra, i tasti sul bordo destro, la strada resta libera in mezzo. */
+@Composable fun steso() = LocalConfiguration.current.let { it.screenWidthDp >= 560 && it.screenHeightDp < 500 && it.screenWidthDp > it.screenHeightDp }
+@Composable private fun colonna() = (LocalConfiguration.current.screenWidthDp * 0.38f).coerceIn(272f, 292f).dp
 @Composable fun Tondo(nome: String, mod: Modifier = Modifier, lato: Int = 50, fai: () -> Unit, dentro: @Composable BoxScope.() -> Unit) { val k = LocalTinte.current
     Box(mod.shadow(4.dp, RoundedCornerShape(12.dp)).size(lato.dp).background(k.su, RoundedCornerShape(12.dp)).clickable(onClickLabel = nome, onClick = fai).semantics { contentDescription = nome }, Alignment.Center) { CompositionLocalProvider(LocalContentColor provides k.testo) { dentro() } } }
 @Composable fun Gettone(t: String, on: Boolean, fai: () -> Unit) { val k = LocalTinte.current; val f = RoundedCornerShape(22.dp)
@@ -206,12 +210,23 @@ private val Verde = c(0x00703C); private val Blu = c(0x0B4EA2); private val Brun
                 }
                 val qui: @Composable () -> Unit = { if (g == null || !m.segue) Tondo("La mia posizione", fai = { m.segue = true; v.zoomNormale(); m.ascolta(); if (g == null) m.posizione?.let { v.centra(it.lat, it.lon) } }) { Icona(Ic.QUI) } }
                 val menu: @Composable () -> Unit = { Tondo("Menu", fai = { pagina = "menu" }) { Icona(Ic.MENU) } }
-                val basso = LocalConfiguration.current.screenHeightDp < 640
+                val basso = LocalConfiguration.current.screenHeightDp < 640; val steso = steso()
                 val dove = Modifier.align(Alignment.TopEnd).safeDrawingPadding().padding(top = if (g != null) 160.dp else if (scheda) 10.dp else 76.dp, end = 12.dp)
-                if (m.elenco) Unit else if (scheda) Row(dove, Arrangement.spacedBy(10.dp)) { Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { aspetto(); qui() }; Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { zoom() } }
+                if (steso && g != null) {
+                    LaunchedEffect(m.tutti) { if (m.tutti) { delay(9000); m.tutti = false } } // i tasti che servono di rado si richiudono da soli
+                    Row(Modifier.align(Alignment.TopEnd).safeDrawingPadding().padding(8.dp), Arrangement.spacedBy(6.dp)) {
+                        if (m.tutti) Column(verticalArrangement = Arrangement.spacedBy(6.dp)) { Tondo("Menu", lato = 44, fai = { pagina = "menu" }) { Icona(Ic.MENU) }; Tondo("Aspetto della mappa", lato = 44, fai = { pagina = "stile" }) { Icona(Ic.STRATI) }; Tondo("Cambia punto di vista", lato = 44, fai = { pagina = if (pagina == "vista") "" else "vista" }) { T(if (m.tre) "3D" else "2D", Modifier.padding(top = 3.dp), peso = Forte) }; if (m.segue) Tondo("Percorso intero", lato = 44, fai = { m.tutti = false; v.intero() }) { Icona(Ic.INTERO) } }
+                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) { Tondo(if (m.tutti) "Meno tasti" else "Altri tasti", lato = 44, fai = { m.tutti = !m.tutti }) { Icona(Ic.ALTRI, spesso = 4.5f) }; Tondo("Ingrandisci", lato = 44, fai = { v.zooma(0.8) }) { Icona(Ic.PIU) }; Tondo("Rimpicciolisci", lato = 44, fai = { v.zooma(-0.8) }) { Icona(Ic.MENO) }
+                            if (!m.segue) Tondo("La mia posizione", lato = 44, fai = { m.segue = true; v.zoomNormale(); m.ascolta() }) { Icona(Ic.QUI) } }
+                    }
+                } else if (m.elenco) Unit else if (steso) Column(Modifier.align(Alignment.TopEnd).safeDrawingPadding().padding(8.dp), Arrangement.spacedBy(6.dp)) {
+                    Tondo("Aspetto della mappa", lato = 44, fai = { pagina = "stile" }) { Icona(Ic.STRATI) }; Tondo("Cambia punto di vista", lato = 44, fai = { pagina = if (pagina == "vista") "" else "vista" }) { T(if (m.tre) "3D" else "2D", Modifier.padding(top = 3.dp), peso = Forte) }
+                    Tondo("Ingrandisci", lato = 44, fai = { v.zooma(0.8) }) { Icona(Ic.PIU) }; Tondo("Rimpicciolisci", lato = 44, fai = { v.zooma(-0.8) }) { Icona(Ic.MENO) }; if (m.percorsi.isNotEmpty()) Tondo("Percorso intero", lato = 44, fai = { v.intero() }) { Icona(Ic.INTERO) }
+                    Tondo("La mia posizione", lato = 44, fai = { m.segue = true; v.zoomNormale(); m.ascolta(); m.posizione?.let { v.centra(it.lat, it.lon) } }) { Icona(Ic.QUI) }
+                } else if (scheda) Row(dove, Arrangement.spacedBy(10.dp)) { Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { aspetto(); qui() }; Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { zoom() } }
                 else if (g != null && basso) Row(dove, Arrangement.spacedBy(10.dp)) { Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { menu(); aspetto() }; Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { zoom(); qui() } }
                 else Column(dove, Arrangement.spacedBy(10.dp)) { if (g != null) menu(); aspetto(); zoom(); qui() }
-                if (scheda) Box(Modifier.align(Alignment.TopStart).safeDrawingPadding().padding(start = 12.dp, top = 10.dp)) { menu() }
+                if (scheda && !steso) Box(Modifier.align(Alignment.TopStart).safeDrawingPadding().padding(start = 12.dp, top = 10.dp)) { menu() }
                 LaunchedEffect(Unit) { m.manutenzione() }
                 // lo schermo resta acceso solo durante la guida; se si risparmia, nei tratti lunghi senza novità si abbassa da solo
                 val finestra = (ctx as? android.app.Activity)?.window; val calmo = m.risparmia && g != null && m.allerta == null && m.ancora == null && m.proposta == null && !m.calcola && (m.stato?.toNext ?: 0.0) > 1200
@@ -227,7 +242,8 @@ private val Verde = c(0x00703C); private val Blu = c(0x0B4EA2); private val Brun
                 FattiTrovare(m, g == null && pagina.isEmpty() && m.meta == null && m.visto == null && m.aggiornamenti.pronta.isEmpty() && m.aggiornamenti.disponibile.isEmpty()) { pagina = "amici" }
                 Richiesta(m, g == null && pagina.isEmpty() && m.meta == null && m.visto == null && m.aggiornamenti.pronta.isEmpty() && m.aggiornamenti.disponibile.isEmpty()) { pagina = "amici" }
                 Impara(m, m.amici.let { a -> !a.iscritto || a.letto && a.arrivate.all { "${it.id}" in a.viste } && if (a.accordo) a.scelte || m.memoria.attiva("chieste-scelte") else m.memoria.attiva("chiesto-accordo") } && g == null && pagina.isEmpty() && m.meta == null && m.aggiornamenti.pronta.isEmpty() && m.aggiornamenti.disponibile.isEmpty())
-                AnimatedVisibility(m.avviso.isNotEmpty(), Modifier.align(Alignment.Center)) { Box(Modifier.padding(24.dp).background(c(0x14202B), RoundedCornerShape(12.dp)).padding(18.dp, 13.dp, 18.dp, 10.dp)) { T(m.avviso, col = Color.White, peso = Medio, al = TextAlign.Center) } }
+                val fianco = steso && (g != null || m.meta != null)
+                AnimatedVisibility(m.avviso.isNotEmpty(), if (fianco) Modifier.align(Alignment.TopStart).safeDrawingPadding().padding(start = (if (g != null) colonna() else largoFoglio()) + 16.dp, end = if (m.tutti) 108.dp else 60.dp, top = 8.dp) else Modifier.align(Alignment.Center)) { Box(Modifier.padding(if (fianco) 0.dp else 24.dp).background(c(0x14202B), RoundedCornerShape(12.dp)).padding(18.dp, 13.dp, 18.dp, 10.dp)) { T(m.avviso, col = Color.White, peso = Medio, al = TextAlign.Center) } }
                 LaunchedEffect(m.avviso) { val t = m.avviso; if (t.isNotEmpty()) { delay(4500); if (m.avviso == t) m.avviso = "" } }
                 when (pagina) { "opzioni" -> Opzioni(m, { pagina = "zone" }) { pagina = ""; if (m.meta != null) m.ricalcola() }; "garage" -> Garage(m) { pagina = "" }; "zone" -> Offline(m) { pagina = "" }; "stile" -> Aspetto(m) { pagina = "" }; "vista" -> Vista(m, { if (g == null) m.posizione?.let { v.centra(it.lat, it.lon) } }) { pagina = "" }; "app" -> Novita(m) { pagina = "" }; "menu" -> Menu(m, { if (it == "storico") storicoDi = 0; pagina = it }) { pagina = "" }; "luoghi" -> Luoghi(m, { pagina = "" }) { pagina = "menu" }; "iscritti" -> PaginaIscritti(m, { pagina = "profilo" }) { pagina = "menu" }; "statistiche" -> Statistiche(m) { pagina = "menu" }; "storico" -> PaginaStorico(m, storicoDi) { pagina = if (storicoDi == 0) "menu" else "amici" }; "voci" -> PaginaVoci(m) { pagina = "menu" }; "profilo" -> Profilo(m, { pagina = it }) { pagina = "menu" }; "simula" -> Simula(m, { pagina = "" }) { pagina = "menu" }; "amici" -> PaginaAmici(m, { pagina = ""; v.guarda(it) }, { storicoDi = it; pagina = "storico" }) { pagina = "" } }
             }
@@ -242,8 +258,8 @@ private val Verde = c(0x00703C); private val Blu = c(0x0B4EA2); private val Brun
         val p = m.posizione; m.ricerca.suggerisci(t, p?.lat ?: 42.5, p?.lon ?: 12.5, m.memoria.preferiti + m.memoria.recenti, m.memoria.tomtom, { m.controllaRete(); m.online }, { cerca = it }) { esiti = it } }
     fun vai(l: Luogo) { f.clearFocus(); attivo = false; t = ""; m.vaiA(l) }
     BackHandler(attivo) { f.clearFocus(); attivo = false; t = "" }
-    Column(Modifier.align(Alignment.TopStart).safeDrawingPadding().padding(12.dp).widthIn(max = 420.dp).fillMaxWidth().shadow(8.dp, RoundedCornerShape(14.dp)).background(k.su, RoundedCornerShape(14.dp))) {
-        Row(Modifier.height(56.dp).padding(end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+    Column(Modifier.align(Alignment.TopStart).safeDrawingPadding().padding(if (steso()) 8.dp else 12.dp).widthIn(max = if (steso()) 360.dp else 420.dp).fillMaxWidth().shadow(8.dp, RoundedCornerShape(14.dp)).background(k.su, RoundedCornerShape(14.dp))) {
+        Row(Modifier.height(if (steso()) 50.dp else 56.dp).padding(end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(56.dp).clickable { f.clearFocus(); attivo = false; apri("menu") }.semantics { contentDescription = "Menu" }, Alignment.Center) { Icona(Ic.MENU); if (m.amici.arrivate.isNotEmpty() || m.aggiornamenti.pronta.isNotEmpty()) Box(Modifier.align(Alignment.TopEnd).padding(12.dp).size(12.dp).background(c(0xC2189B), CircleShape)) }
             Box(Modifier.weight(1f).padding(top = 3.dp)) {
                 if (t.isEmpty()) T("Dove vai?", dim = 18.sp, peso = Medio, col = k.tenue)
@@ -253,7 +269,7 @@ private val Verde = c(0x00703C); private val Blu = c(0x0B4EA2); private val Brun
             if (!attivo) Microfono(m, Modifier.size(44.dp))
             if (cerca) CircularProgressIndicator(Modifier.size(20.dp), k.primo, 2.5.dp) else if (!attivo) Box(Modifier.clip(CircleShape).clickable { apri("profilo") }.semantics { contentDescription = if (m.memoria.conto.isEmpty()) "Accedi con Google" else "Il tuo profilo" }) { Volto(m, 38) } else if (attivo) Box(Modifier.size(44.dp).clickable { f.clearFocus(); attivo = false; t = "" }.semantics { contentDescription = "Chiudi" }, Alignment.Center) { Icona(Ic.X, Modifier.size(20.dp)) }
         }
-        if (attivo) LazyColumn(Modifier.heightIn(max = 460.dp)) {
+        if (attivo) LazyColumn(Modifier.heightIn(max = if (steso()) (LocalConfiguration.current.screenHeightDp - 96).dp else 460.dp)) {
             if (t.isBlank()) {
                 m.memoria.sosta?.let { p -> item { Riga1(p) { vai(p) } } }
                 val pr = m.memoria.preferiti; val re = m.memoria.recenti
@@ -270,10 +286,10 @@ private val Verde = c(0x00703C); private val Blu = c(0x0B4EA2); private val Brun
     }
     var utile by remember { mutableStateOf<Utile?>(null) }
     LaunchedEffect(m.apriVicini) { if (m.apriVicini.isNotEmpty()) { utile = UTILI.find { it.id == m.apriVicini }; m.apriVicini = "" } }
-    if (!attivo && utile == null) Row(Modifier.align(Alignment.TopStart).safeDrawingPadding().padding(top = 74.dp, end = 72.dp).horizontalScroll(rememberScrollState()).padding(12.dp, 0.dp, 12.dp, 8.dp), Arrangement.spacedBy(6.dp)) { UTILI.sortedBy { ORDINE.indexOf(it.id) }.forEach { u -> Pillolina(u.nome) { utile = u } } }
+    if (!attivo && utile == null) Row(Modifier.align(Alignment.TopStart).safeDrawingPadding().padding(top = if (steso()) 62.dp else 74.dp, end = 72.dp).horizontalScroll(rememberScrollState()).padding(12.dp, 0.dp, 12.dp, 8.dp), Arrangement.spacedBy(6.dp)) { UTILI.sortedBy { ORDINE.indexOf(it.id) }.forEach { u -> Pillolina(u.nome) { utile = u } } }
     utile?.let { Vicini(m, it) { utile = null } }
     DisposableEffect(utile != null) { m.elenco = utile != null; onDispose { m.elenco = false } }
-    if (!attivo && utile == null) Column(Modifier.align(Alignment.BottomStart).safeDrawingPadding().padding(bottom = 26.dp), Arrangement.spacedBy(2.dp)) {
+    if (!attivo && utile == null) Column(Modifier.align(Alignment.BottomStart).safeDrawingPadding().padding(bottom = if (steso()) 8.dp else 26.dp), Arrangement.spacedBy(2.dp)) {
         Row(Modifier.horizontalScroll(rememberScrollState()).padding(12.dp, 8.dp), Arrangement.spacedBy(8.dp)) {
         m.aPiedi?.let { l -> Pillola("Prosegui a piedi") { m.aPiedi = null; m.cambiaMezzo("piedi"); m.vaiA(l) } }
         if (m.aggiornamenti.pronta.isNotEmpty()) Pillola("Aggiorna l'app") { apri("app") }
@@ -372,8 +388,12 @@ private val ORDINE = listOf("benzinai", "farmacie", "bar", "pizzerie", "ristoran
 @Composable private fun Pillolina(t: String, fai: () -> Unit) { val k = LocalTinte.current; val f = RoundedCornerShape(17.dp); Box(Modifier.height(46.dp).clickable(remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, null, onClick = fai), Alignment.Center) { Box(Modifier.shadow(3.dp, f).height(34.dp).background(k.su, f).padding(horizontal = 12.dp), Alignment.Center) { T(t, Modifier.padding(top = 2.dp), 14.sp, Medio, righe = 1) } } }
 @Composable private fun Pillola(t: String, fai: () -> Unit) { val k = LocalTinte.current; val f = RoundedCornerShape(24.dp); Box(Modifier.shadow(4.dp, f).height(48.dp).background(k.su, f).clip(f).clickable(onClick = fai).padding(horizontal = 18.dp), Alignment.Center) { T(t, Modifier.padding(top = 3.dp), peso = Medio) } }
 
-@Composable private fun BoxScope.Foglio(largo: Boolean = LocalConfiguration.current.screenWidthDp > 700, alto: (Int) -> Unit = {}, dentro: @Composable ColumnScope.() -> Unit) { val k = LocalTinte.current; val f = RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp)
-    Column(Modifier.align(Alignment.BottomStart).then(if (largo) Modifier.width(420.dp) else Modifier.fillMaxWidth()).onSizeChanged { alto(it.height) }.shadow(14.dp, f).background(k.su, f).heightIn(max = (LocalConfiguration.current.screenHeightDp * 0.74).dp).verticalScroll(rememberScrollState()).navigationBarsPadding().padding(16.dp), Arrangement.spacedBy(12.dp), content = dentro) }
+@Composable private fun largoFoglio() = (LocalConfiguration.current.screenWidthDp * 0.46f).coerceAtMost(348f).dp
+/** Il pannello in basso; in orizzontale sta a sinistra a tutta altezza e [fondo] resta sempre visibile. */
+@Composable private fun BoxScope.Foglio(largo: Boolean = LocalConfiguration.current.screenWidthDp > 700, alto: (Int) -> Unit = {}, fondo: (@Composable () -> Unit)? = null, dentro: @Composable ColumnScope.() -> Unit) { val k = LocalTinte.current
+    if (steso()) { val f = RoundedCornerShape(topEnd = 18.dp); Column(Modifier.align(Alignment.BottomStart).statusBarsPadding().shadow(14.dp, f).background(k.su, f).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Start + WindowInsetsSides.Bottom)).width(largoFoglio()).onSizeChanged { alto(it.height) }) {
+        Column(Modifier.weight(1f, false).verticalScroll(rememberScrollState()).padding(12.dp), Arrangement.spacedBy(9.dp), content = dentro); if (fondo != null) Box(Modifier.padding(start = 12.dp, end = 12.dp, bottom = 10.dp)) { fondo() } } }
+    else { val f = RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp); Column(Modifier.align(Alignment.BottomStart).then(if (largo) Modifier.width(420.dp) else Modifier.fillMaxWidth()).onSizeChanged { alto(it.height) }.shadow(14.dp, f).background(k.su, f).heightIn(max = (LocalConfiguration.current.screenHeightDp * 0.74).dp).verticalScroll(rememberScrollState()).navigationBarsPadding().padding(16.dp), Arrangement.spacedBy(12.dp), content = dentro) } }
 
 @Composable private fun Testata(t: String, accanto: @Composable () -> Unit = {}, chiudi: () -> Unit) { val k = LocalTinte.current; Row(verticalAlignment = Alignment.CenterVertically) { T(t, Modifier.weight(1f).padding(top = 3.dp, end = 10.dp), 22.sp, Forte, righe = 2); accanto(); Box(Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(k.campo).clickable(onClick = chiudi).semantics { contentDescription = "Chiudi" }, Alignment.Center) { Icona(Ic.X, Modifier.size(22.dp)) } } }
 
@@ -381,7 +401,8 @@ private val ORDINE = listOf("benzinai", "farmacie", "bar", "pizzerie", "ristoran
     val k = LocalTinte.current; val o = m.memoria; BackHandler { m.chiudiItinerari() }
     fun gira(x: String) { o.imposta(x, !o.attiva(x)); m.ricalcola() }
     DisposableEffect(Unit) { onDispose { m.foglio = 0 } }
-    Foglio(alto = { m.foglio = it }) {
+    val steso = steso(); val via: @Composable () -> Unit = { Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { if (m.partenza == null) { Bottone("Parti", Modifier.weight(1f)) { m.parti(false) }; Bottone("Simula", pieno = false) { m.parti(true) } } else Bottone("Avvia la simulazione", Modifier.weight(1f)) { m.parti(true) } } }
+    Foglio(alto = { m.foglio = it }, fondo = if (steso && m.percorsi.isNotEmpty()) via else null) {
         val meta = m.meta; val gia = meta?.let { l -> o.preferiti.find { Geo.dist(it.a, it.o, l.lat, l.lon) < 40 } }; var salva by remember(meta) { mutableStateOf(false) }
         Testata(meta?.nome ?: "", { Box(Modifier.padding(end = 8.dp).size(44.dp).clip(RoundedCornerShape(12.dp)).background(k.campo).clickable { if (gia != null) { o.togli(gia); m.luoghiCambiati() } else salva = !salva }.semantics { contentDescription = if (gia != null) "Togli dai preferiti" else "Salva nei preferiti" }, Alignment.Center) { Icona(Ic.STELLA, Modifier.size(24.dp), 20f, 1.8f, if (gia != null) k.primo else k.testo, gia != null) } }, m::chiudiItinerari)
         if (salva && meta != null) { T("Salva come", peso = Medio); Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf("preferito" to "Preferito", "casa" to "Casa", "lavoro" to "Lavoro").forEach { (id, t) -> Gettone(t, false) { o.salva(meta.copy(tipo = ""), id); m.luoghiCambiati(); salva = false; m.avviso = "Salvato" } } } }
@@ -399,7 +420,7 @@ private val ORDINE = listOf("benzinai", "farmacie", "bar", "pizzerie", "ristoran
         if (m.meteo.isNotEmpty()) Box(Modifier.fillMaxWidth().background(c(0xFFF3C2), RoundedCornerShape(12.dp)).padding(14.dp, 12.dp, 14.dp, 9.dp)) { T(m.meteo, dim = 15.sp, peso = Medio, col = c(0x3A2C00)) }
         if (m.percorsi.isNotEmpty()) {
             if (m.amici.accordo && m.partenza == null && o.attiva("condividi-sempre") && m.amici.amici.any { it.mostro }) T("I tuoi amici vedranno questo viaggio.", dim = 14.sp, col = k.tenue)
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { if (m.partenza == null) { Bottone("Parti", Modifier.weight(1f)) { m.parti(false) }; Bottone("Simula", pieno = false) { m.parti(true) } } else Bottone("Avvia la simulazione", Modifier.weight(1f)) { m.parti(true) } }
+            if (!steso) via()
             m.meta?.let { l -> FotoStrada("Guarda la foto della strada all'arrivo", l.lat, l.lon) }
             T(when (m.fonte) { "TRAFFICO" -> "Tempi con il traffico delle ${DateFormat.getTimeFormat(LocalContext.current).format(Date(m.oraTraffico))}, dati TomTom."; "OFFLINE" -> if (m.online) "Calcolato sul telefono. Tempi tipici per quest'ora: il traffico in tempo reale non è disponibile." else "Calcolato sul telefono, senza internet. Tempi tipici per quest'ora."; else -> "Tempi tipici per quest'ora: il traffico in tempo reale non è disponibile." }, dim = 13.sp, col = k.tenue)
         }
@@ -431,7 +452,7 @@ private val ORDINE = listOf("benzinai", "farmacie", "bar", "pizzerie", "ristoran
     Box(mod.clip(CircleShape).clickable { if (ctx.checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED) m.microfono() else chiedi.launch(android.Manifest.permission.RECORD_AUDIO) }.semantics { contentDescription = "Comandi a voce" }, Alignment.Center) { Icona(Ic.MICROFONO) } }
 /** Quello che il telefono sta sentendo, e gli esempi di che cosa si può dire. */
 @Composable private fun BoxScope.Ascolto(m: Motore) { val t = m.orecchio.testo
-    if (t != null) { BackHandler { m.orecchio.basta() }; val f = RoundedCornerShape(18.dp); Row(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(12.dp).widthIn(max = 440.dp).fillMaxWidth().shadow(10.dp, f).background(c(0x14202B), f).padding(16.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
+    if (t != null) { BackHandler { m.orecchio.basta() }; val f = RoundedCornerShape(18.dp); Row(Modifier.align(if (steso()) Alignment.BottomEnd else Alignment.BottomCenter).then(if (steso()) Modifier.safeDrawingPadding().padding(end = 52.dp) else Modifier.navigationBarsPadding()).padding(12.dp).widthIn(max = if (steso()) 360.dp else 440.dp).fillMaxWidth().shadow(10.dp, f).background(c(0x14202B), f).padding(16.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
         Box(Modifier.size(48.dp).background(c(0xC8171E), CircleShape), Alignment.Center) { Icona(Ic.MICROFONO, col = Color.White) }; Column(Modifier.weight(1f)) { T(t.ifEmpty { "Ti ascolto…" }, dim = 18.sp, peso = Forte, col = Color.White); T("“Portami a casa”, “Cerca un benzinaio”, “Ferma il percorso”", dim = 14.sp, col = c(0xC9D3DC)) }
         T("Annulla", Modifier.clip(RoundedCornerShape(10.dp)).clickable { m.orecchio.basta() }.padding(8.dp, 12.dp), 16.sp, Medio, Color.White) } }
     if (m.esempi) Riquadro("Che cosa puoi dire", { m.esempi = false }) { Comandi.ESEMPI.forEach { T("“$it”") } } }
@@ -439,23 +460,30 @@ private val ORDINE = listOf("benzinai", "farmacie", "bar", "pizzerie", "ristoran
 @Composable private fun BoxScope.Guida(m: Motore) {
     val k = LocalTinte.current; val ctx = LocalContext.current; val s = m.stato; var esci by remember { mutableStateOf(false) }; var segnala by remember { mutableStateOf(false) }; var chiusa by remember { mutableStateOf(false) }; var mezzo by remember { mutableStateOf(false) }; var audio by remember { mutableStateOf(m.apriAudio) }; LaunchedEffect(Unit) { while (true) { m.voci.guardaMusica(); delay(1500) } }; DisposableEffect(audio) { m.elenco = audio; onDispose { m.elenco = false } }; BackHandler { if (audio) audio = false else if (chiusa) chiusa = false else if (segnala) segnala = false else if (mezzo) mezzo = false else esci = !esci }
     LaunchedEffect(m.chiediChiusa) { if (m.chiediChiusa) { m.chiediChiusa = false; chiusa = true; segnala = false; mezzo = false } }
-    val n = s?.next; val basso = m.memoria.stile == "plastico" && LocalConfiguration.current.screenWidthDp <= 700
+    val n = s?.next; val steso = steso(); val col = colonna(); val basso = m.memoria.stile == "plastico" && LocalConfiguration.current.screenWidthDp <= 700 && !steso
     val fondo = if (k.bordo == Color.Transparent) k.cartello else if (s?.unpaved == true) Bruno else if (n != null && autostrada(n.ref)) Verde else k.cartello
-    if (n != null) Column(Modifier.align(if (basso) Alignment.BottomStart else Alignment.TopStart).then(if (basso) Modifier.navigationBarsPadding().padding(bottom = 92.dp) else Modifier.safeDrawingPadding()).padding(12.dp).widthIn(max = 420.dp)) {
+    if (n != null) Column(Modifier.align(if (basso) Alignment.BottomStart else Alignment.TopStart).then(if (basso) Modifier.navigationBarsPadding().padding(bottom = 92.dp) else Modifier.safeDrawingPadding()).padding(if (steso) 8.dp else 12.dp).widthIn(max = if (steso) col else 420.dp)) {
         CompositionLocalProvider(LocalContentColor provides k.suCartello) {
-            Row(Modifier.fillMaxWidth().shadow(8.dp, RoundedCornerShape(14.dp)).background(fondo, RoundedCornerShape(14.dp)).padding(5.dp).border(2.5.dp, k.bordo, RoundedCornerShape(10.dp)).padding(14.dp, 11.dp, 14.dp, 8.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
-                Icona(FRECCE[n.type] ?: DRITTO, Modifier.size(52.dp), 52f, 5.2f, if (k.scura && m.stile.contains("notte")) k.primo else k.suCartello)
-                Column { T(NavEngine.shortDistance(s.toNext), dim = 34.sp, peso = Forte); T(n.streetLabel().ifEmpty { if (n.exit > 0) "Rotatoria, uscita ${n.exit}" else n.phrase() }.let { if (n.type == Maneuver.Type.ARRIVO) m.meta?.nome ?: it else if (n.exit > 0 && n.streetLabel().isNotEmpty()) "$it, uscita ${n.exit}" else it }, dim = 20.sp, peso = Medio, righe = 2) }
+            Row(Modifier.fillMaxWidth().shadow(8.dp, RoundedCornerShape(14.dp)).background(fondo, RoundedCornerShape(14.dp)).then(if (steso) Modifier.padding(3.dp).border(2.dp, k.bordo, RoundedCornerShape(11.dp)).padding(10.dp, 6.dp, 10.dp, 3.dp) else Modifier.padding(5.dp).border(2.5.dp, k.bordo, RoundedCornerShape(10.dp)).padding(14.dp, 11.dp, 14.dp, 8.dp)), Arrangement.spacedBy(if (steso) 10.dp else 14.dp), Alignment.CenterVertically) {
+                Icona(FRECCE[n.type] ?: DRITTO, Modifier.size(if (steso) 34.dp else 52.dp), 52f, 5.2f, if (k.scura && m.stile.contains("notte")) k.primo else k.suCartello)
+                Column { T(NavEngine.shortDistance(s.toNext), dim = if (steso) 23.sp else 34.sp, peso = Forte); T(n.streetLabel().ifEmpty { if (n.exit > 0) "Rotatoria, uscita ${n.exit}" else n.phrase() }.let { if (n.type == Maneuver.Type.ARRIVO) m.meta?.nome ?: it else if (n.exit > 0 && n.streetLabel().isNotEmpty()) "$it, uscita ${n.exit}" else it }, dim = if (steso) 15.sp else 20.sp, peso = Medio, righe = 2) }
             }
         }
         val a = s.after; if (a != null && a.at - n.at < 400 && s.toNext < 600 && !basso) Row(Modifier.padding(start = 12.dp).background(k.su, RoundedCornerShape(bottomStart = 8.dp, bottomEnd = 8.dp)).padding(12.dp, 7.dp, 12.dp, 4.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) { Icona(FRECCE[a.type] ?: DRITTO, Modifier.size(20.dp), 52f, 6f); T("poi " + (if (a.type == Maneuver.Type.ARRIVO) "arrivo" else a.streetLabel().ifEmpty { a.phrase().lowercase() }), dim = 15.sp, peso = Medio, righe = 1) }
         if (m.calcola) Row(Modifier.padding(top = 8.dp).background(k.su, RoundedCornerShape(10.dp)).padding(12.dp, 9.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) { CircularProgressIndicator(Modifier.size(18.dp), k.primo, 2.5.dp); T("Ricalcolo il percorso…", peso = Medio, dim = 15.sp) }
         if (m.stimata) Row(Modifier.padding(top = 8.dp).background(k.su, RoundedCornerShape(10.dp)).padding(12.dp, 9.dp, 12.dp, 7.dp)) { T("Senza GPS: posizione stimata", peso = Medio, dim = 15.sp) }
-        m.allerta?.let { a -> val f = RoundedCornerShape(12.dp); Row(Modifier.padding(top = 8.dp).shadow(6.dp, f).background(c(0xC8171E), f).border(2.5.dp, Color.White, f).padding(12.dp, 9.dp, 16.dp, 7.dp), Arrangement.spacedBy(11.dp), Alignment.CenterVertically) {
-            Icona(if (a.mobile) CAVALLETTO else CAMERA, Modifier.size(30.dp), 30f, 2.4f, Color.White); Column { T(if (a.mobile) "Autovelox mobile segnalato" else "Autovelox", peso = Forte, dim = 17.sp, col = Color.White); T("tra " + NavEngine.shortDistance(a.tra.toDouble()) + if (a.limite > 0) ", limite ${a.limite}" else "", peso = Medio, dim = 15.sp, col = Color.White) } } }
+        m.allerta?.let { a -> val f = RoundedCornerShape(12.dp); Row(Modifier.padding(top = 8.dp).shadow(6.dp, f).background(c(0xC8171E), f).border(2.5.dp, Color.White, f).then(if (steso) Modifier.padding(9.dp, 6.dp, 11.dp, 4.dp) else Modifier.padding(12.dp, 9.dp, 16.dp, 7.dp)), Arrangement.spacedBy(if (steso) 8.dp else 11.dp), Alignment.CenterVertically) {
+            Icona(if (a.mobile) CAVALLETTO else CAMERA, Modifier.size(if (steso) 24.dp else 30.dp), 30f, 2.4f, Color.White); Column { T(if (a.mobile) "Autovelox mobile segnalato" else "Autovelox", peso = Forte, dim = if (steso) 15.sp else 17.sp, col = Color.White); T("tra " + NavEngine.shortDistance(a.tra.toDouble()) + if (a.limite > 0) ", limite ${a.limite}" else "", peso = Medio, dim = if (steso) 13.sp else 15.sp, col = Color.White) } } }
         m.area?.let { a -> Row(Modifier.padding(top = 8.dp).background(Verde, RoundedCornerShape(8.dp)).padding(10.dp, 6.dp, 12.dp, 4.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) { Icona(POMPA, Modifier.size(18.dp), 26f, 2.6f, Color.White); Column { T(a.nome.let { n -> if (n.startsWith("Area", true)) n else "Area di servizio $n" } + ", " + NavEngine.shortDistance(a.tra.toDouble()), peso = Medio, dim = 14.sp, col = Color.White, righe = 1); if (a.prezzo.isNotEmpty()) T(a.prezzo, dim = 13.sp, col = Color.White) } } }
     }
-    Column(Modifier.align(Alignment.BottomStart).then(if (basso) Modifier.navigationBarsPadding() else Modifier).padding(start = 14.dp, bottom = if (basso) 230.dp else with(androidx.compose.ui.platform.LocalDensity.current) { m.pannello.toDp() } + 10.dp), Arrangement.spacedBy(4.dp), Alignment.CenterHorizontally) {
+    if (steso) Row(Modifier.align(Alignment.BottomEnd).safeDrawingPadding().padding(8.dp), Arrangement.spacedBy(6.dp), Alignment.Bottom) {
+        if (m.tutti && !m.prova) Tondo("Cambia mezzo", lato = 44, fai = { m.tutti = false; mezzo = !mezzo; segnala = false; audio = false }) { Icona(MEZZI.first { it.first == m.modo }.third) }
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            if (m.voci.musicaVista) Tondo(if (m.voci.musicaAccesa) "Metti in pausa la musica" else "Fai ripartire la musica", lato = 44, fai = { m.voci.musica() }) { Icona(if (m.voci.musicaAccesa) Ic.PAUSA else Ic.SUONA) }
+            Tondo("Comandi a voce", lato = 44, fai = {}) { Microfono(m, Modifier.matchParentSize()) }
+            if (!m.prova && m.modo != "piedi") Tondo("Segnala", lato = 44, fai = { segnala = !segnala; chiusa = false; mezzo = false; audio = false }) { Icona(Ic.SEGNALA, Modifier.size(25.dp), 26f, 2.4f, c(0xC8171E)) }
+        }
+    } else Column(Modifier.align(Alignment.BottomStart).then(if (basso) Modifier.navigationBarsPadding() else Modifier).padding(start = 14.dp, bottom = if (basso) 230.dp else with(androidx.compose.ui.platform.LocalDensity.current) { m.pannello.toDp() } + 10.dp), Arrangement.spacedBy(4.dp), Alignment.CenterHorizontally) {
         if (m.voci.musicaVista) { Tondo(if (m.voci.musicaAccesa) "Metti in pausa la musica" else "Fai ripartire la musica", fai = { m.voci.musica() }) { Icona(if (m.voci.musicaAccesa) Ic.PAUSA else Ic.SUONA) }; Spacer(Modifier.height(6.dp)) }
         Tondo("Comandi a voce", fai = {}) { Microfono(m, Modifier.matchParentSize()) }; Spacer(Modifier.height(6.dp))
         if (!m.prova) { Tondo("Cambia mezzo", fai = { mezzo = !mezzo; segnala = false }) { Icona(MEZZI.first { it.first == m.modo }.third) }; Spacer(Modifier.height(6.dp)) }
@@ -463,37 +491,45 @@ private val ORDINE = listOf("benzinai", "farmacie", "bar", "pizzerie", "ristoran
         if (!m.prova) { Tondo("Segnala", fai = { segnala = !segnala; chiusa = false; mezzo = false }) { Icona(Ic.SEGNALA, Modifier.size(28.dp), 26f, 2.4f, c(0xC8171E)) }; Spacer(Modifier.height(6.dp)) }
     }
     val f = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)
-    Column(Modifier.align(Alignment.BottomStart).widthIn(max = 460.dp).fillMaxWidth().onSizeChanged { m.pannello = it.height }.shadow(12.dp, f).background(k.su, f).navigationBarsPadding().padding(16.dp), Arrangement.spacedBy(12.dp)) {
+    val ancora = m.ancora
+    val domande: @Composable ColumnScope.() -> Unit = {
         m.proposta?.let { p -> T("Più rapido per ${p.route.via.ifEmpty { "un'altra strada" }}: ${p.minuti} min in meno", peso = Medio, dim = 17.sp); Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { Bottone("Cambia strada", Modifier.weight(1f)) { m.rispondi(true) }; Bottone("Resta", pieno = false) { m.rispondi(false) } } }
-        val ancora = m.ancora
         if (audio) { Row(verticalAlignment = Alignment.CenterVertically) { T("Voce e musica", Modifier.weight(1f), 17.sp, Medio); Box(Modifier.size(40.dp).clip(CircleShape).clickable { audio = false }.semantics { contentDescription = "Chiudi" }, Alignment.Center) { Icona(Ic.X, Modifier.size(18.dp)) } }; Audio(m) }
         else if (mezzo) { T("Come prosegui?", peso = Medio, dim = 17.sp); Scelte(MEZZI.map { it.first to it.second }, m.modo) { mezzo = false; m.cambiaMezzo(it) } }
         else if (chiusa) { T("Quale strada non si può fare?", peso = Medio, dim = 17.sp); val qui = m.stradaDa(false); val poi = m.stradaDa(true)
             Bottone(if (qui.isEmpty()) "Quella davanti a me" else "Davanti a me: $qui", Modifier.fillMaxWidth()) { chiusa = false; m.nonSiPassa(false) }
             if (m.svoltaVicina) Bottone(if (poi.isEmpty()) "Quella dopo la svolta" else "Dopo la svolta: $poi", Modifier.fillMaxWidth()) { chiusa = false; m.nonSiPassa(true) }
             Bottone("Annulla", Modifier.fillMaxWidth(), false) { chiusa = false } }
-        else if (segnala) { T("Che cosa vuoi segnalare?", peso = Medio, dim = 17.sp); Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { Bottone("Autovelox mobile", Modifier.weight(1f)) { segnala = false; m.segnala() }; Bottone("Qui non si passa", Modifier.weight(1f)) { segnala = false; chiusa = true } }; Bottone("Annulla", Modifier.fillMaxWidth(), false) { segnala = false } }
+        else if (segnala) { T("Che cosa vuoi segnalare?", peso = Medio, dim = 17.sp); if (steso) { Bottone("Autovelox mobile", Modifier.fillMaxWidth()) { segnala = false; m.segnala() }; Bottone("Qui non si passa", Modifier.fillMaxWidth()) { segnala = false; chiusa = true } }
+            else Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { Bottone("Autovelox mobile", Modifier.weight(1f)) { segnala = false; m.segnala() }; Bottone("Qui non si passa", Modifier.weight(1f)) { segnala = false; chiusa = true } }; Bottone("Annulla", Modifier.fillMaxWidth(), false) { segnala = false } }
         else if (ancora != null) { T("L'autovelox mobile c'è ancora?", peso = Medio, dim = 17.sp); Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { Bottone("Sì", Modifier.weight(1f)) { m.conferma(ancora, true) }; Bottone("Non c'è più", Modifier.weight(1f), false) { m.conferma(ancora, false) } } }
         if (esci) { T("Fermare il percorso?", peso = Medio, dim = 17.sp); Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { Bottone("Ferma", Modifier.weight(1f)) { m.termina() }; Bottone("Continua", pieno = false) { esci = false } } }
-        else { if (m.via != "" to "") { Box(Modifier.fillMaxWidth(), Alignment.Center) { ViaOra(m) }; Box(Modifier.fillMaxWidth().height(1.dp).background(k.campo)) }
-        if (m.prova) Scelte(listOf(1 to "Velocità reale", 5 to "5 volte", 20 to "20 volte"), m.rapidita) { m.rapidita = it }
+        if (steso && m.prova && !esci) Scelte(listOf(1 to "Reale", 5 to "5 volte", 20 to "20 volte"), m.rapidita) { m.rapidita = it }
+    }
+    val quadrante: @Composable ColumnScope.() -> Unit = { val z = if (steso) 0.7f else 1f // in orizzontale le stesse cose, più piccole
+        if (m.via != "" to "") { Box(Modifier.fillMaxWidth(), Alignment.Center) { ViaOra(m) }; Box(Modifier.fillMaxWidth().height(1.dp).background(k.campo)) }
+        if (m.prova && !steso) Scelte(listOf(1 to "Velocità reale", 5 to "5 volte", 20 to "20 volte"), m.rapidita) { m.rapidita = it }
         val lim = if (m.modo == "piedi") 0 else s?.limit ?: 0; val kmh = (m.velocita * 3.6).toInt(); val troppo = lim > 0 && kmh > lim + 5
         Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-            Row(Modifier.widthIn(min = 118.dp).semantics { contentDescription = "Velocità $kmh chilometri orari" }, Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
-                Column(Modifier.widthIn(min = 64.dp).background(if (troppo) c(0xC8171E) else Color.Transparent, RoundedCornerShape(12.dp)).padding(6.dp, 5.dp, 6.dp, 2.dp), horizontalAlignment = Alignment.CenterHorizontally) { T("$kmh", dim = 42.sp, peso = Forte, col = if (troppo) Color.White else k.testo, righe = 1); T("km/h", dim = 13.sp, peso = Medio, col = if (troppo) Color.White else k.tenue) }
-                if (lim > 0) Box(Modifier.size(46.dp).background(Color.White, CircleShape).border(6.dp, c(0xC8171E), CircleShape), Alignment.Center) { T("$lim", Modifier.padding(top = 3.dp), if (lim > 99) 15.sp else 19.sp, Forte, c(0x14202B)) }
+            Row(Modifier.widthIn(min = if (steso) 50.dp else 118.dp).semantics { contentDescription = "Velocità $kmh chilometri orari" }, Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+                Column(Modifier.widthIn(min = if (steso) 46.dp else 64.dp).background(if (troppo) c(0xC8171E) else Color.Transparent, RoundedCornerShape(12.dp)).padding(if (steso) 3.dp else 6.dp, if (steso) 2.dp else 5.dp, if (steso) 3.dp else 6.dp, if (steso) 0.dp else 2.dp), horizontalAlignment = Alignment.CenterHorizontally) { T("$kmh", dim = 42.sp * z, peso = Forte, col = if (troppo) Color.White else k.testo, righe = 1); T("km/h", dim = if (steso) 12.sp else 13.sp, peso = Medio, col = if (troppo) Color.White else k.tenue) }
+                if (lim > 0) Box(Modifier.size(46.dp * z + if (steso) 4.dp else 0.dp).background(Color.White, CircleShape).border(if (steso) 5.dp else 6.dp, c(0xC8171E), CircleShape), Alignment.Center) { T("$lim", Modifier.padding(top = if (steso) 2.dp else 3.dp), if (lim > 99) 15.sp * (z + 0.1f) else 19.sp * z, Forte, c(0x14202B)) }
             }
-            Column(horizontalAlignment = Alignment.CenterHorizontally) { T("Arrivo", dim = 13.sp, peso = Medio, col = k.tenue); T(DateFormat.getTimeFormat(ctx).format(Date(System.currentTimeMillis() + ((s?.remainingSeconds ?: 0.0) * 1000).toLong())), dim = 32.sp, peso = Forte, righe = 1); T("tra " + NavEngine.shortTime(s?.remainingSeconds ?: 0.0), dim = 13.sp, peso = Medio, col = k.tenue, righe = 1) }
-            val voce = m.memoria.attiva("voce"); Box(Modifier.size(52.dp).border(2.dp, k.tenue, RoundedCornerShape(12.dp)).clickable { audio = !audio }.semantics { contentDescription = "Voce e musica" }, Alignment.Center) { Icona(if (voce) Ic.VOCE else Ic.MUTO) }
+            Column(horizontalAlignment = Alignment.CenterHorizontally) { if (!steso) T("Arrivo", dim = 13.sp, peso = Medio, col = k.tenue); T(DateFormat.getTimeFormat(ctx).format(Date(System.currentTimeMillis() + ((s?.remainingSeconds ?: 0.0) * 1000).toLong())), dim = 32.sp * z, peso = Forte, righe = 1); T("tra " + NavEngine.shortTime(s?.remainingSeconds ?: 0.0), dim = 13.sp, peso = Medio, col = k.tenue, righe = 1) }
+            val voce = m.memoria.attiva("voce"); Box(Modifier.size(if (steso) 40.dp else 52.dp).border(2.dp, k.tenue, RoundedCornerShape(12.dp)).clickable { audio = !audio; if (steso) { segnala = false; chiusa = false; mezzo = false } }.semantics { contentDescription = "Voce e musica" }, Alignment.Center) { Icona(if (voce) Ic.VOCE else Ic.MUTO) }
         }
         Box(Modifier.fillMaxWidth().height(1.dp).background(k.campo))
-        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp), Alignment.CenterVertically) {
-            @Composable fun Dato(t: String, nota: String) = Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) { T(t, dim = 21.sp, peso = Forte, righe = 1); T(nota, dim = 13.sp, peso = Medio, col = k.tenue, righe = 1) }
-            Dato(chilometri(s?.remainingMeters ?: 0.0), "rimanenti"); Dato(chilometri(m.fatti + (s?.remainingMeters ?: 0.0)), "totali"); Dato(if (m.media < 0) "–" else "${m.media}", "media km/h")
-            Box(Modifier.height(46.dp).background(c(0xC8171E), RoundedCornerShape(12.dp)).clip(RoundedCornerShape(12.dp)).clickable { esci = true }.padding(horizontal = 18.dp), Alignment.Center) { T("Ferma", Modifier.padding(top = 3.dp), 17.sp, Forte, Color.White) }
-        }
+        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(if (steso) 2.dp else 6.dp), Alignment.CenterVertically) {
+            @Composable fun Dato(t: String, nota: String) = Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) { T(t, dim = if (steso) 14.sp else 21.sp, peso = Forte, righe = 1); T(nota, dim = if (steso) 11.5.sp else 13.sp, peso = Medio, col = k.tenue, righe = 1) }
+            Dato(chilometri(s?.remainingMeters ?: 0.0), "rimanenti"); Dato(chilometri(m.fatti + (s?.remainingMeters ?: 0.0)), "totali"); Dato(if (m.media < 0) "–" else "${m.media}", if (steso) "media" else "media km/h")
+            Box(Modifier.height(if (steso) 36.dp else 46.dp).background(c(0xC8171E), RoundedCornerShape(12.dp)).clip(RoundedCornerShape(12.dp)).clickable { esci = true }.padding(horizontal = if (steso) 11.dp else 18.dp), Alignment.Center) { T("Ferma", Modifier.padding(top = 2.dp), if (steso) 15.sp else 17.sp, Forte, Color.White) }
         }
     }
+    if (steso) { val r = RoundedCornerShape(16.dp); val chiede = m.proposta != null || audio || mezzo || chiusa || segnala || ancora != null || esci || m.prova
+        Column(Modifier.align(Alignment.BottomStart).safeDrawingPadding().padding(8.dp).width(col).onSizeChanged { m.pannello = it.height }.shadow(10.dp, r).background(k.su, r).padding(10.dp, 7.dp), Arrangement.spacedBy(5.dp), content = quadrante)
+        if (chiede) Column(Modifier.align(Alignment.BottomStart).safeDrawingPadding().padding(start = col + 18.dp, top = 8.dp, bottom = 8.dp, end = 60.dp).widthIn(max = 330.dp).shadow(10.dp, r).background(k.su, r).verticalScroll(rememberScrollState()).padding(12.dp), Arrangement.spacedBy(9.dp), content = domande)
+        LaunchedEffect(audio, segnala, chiusa, mezzo, esci) { if (audio || segnala || chiusa || mezzo || esci) m.tutti = false }
+    } else Column(Modifier.align(Alignment.BottomStart).widthIn(max = 460.dp).fillMaxWidth().onSizeChanged { m.pannello = it.height }.shadow(12.dp, f).background(k.su, f).navigationBarsPadding().padding(16.dp), Arrangement.spacedBy(12.dp)) { domande(); if (!esci) quadrante() }
 }
 /** Chilometri con un decimale, metri sotto il chilometro. */
 private fun chilometri(m: Double) = if (m < 1000) "${Math.round(m / 10) * 10} m" else String.format(java.util.Locale.ITALY, if (m < 100_000) "%.1f km" else "%.0f km", m / 1000)

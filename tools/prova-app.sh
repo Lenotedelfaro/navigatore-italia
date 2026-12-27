@@ -49,6 +49,10 @@ apri --es stile plastico --es notte mai --es vista strada --es fase cartelli; sl
 grep "cartelli adesso" schermate/cartelli.txt | grep -qE "=([5-9]|[1-9][0-9])[,}]" && { echo "::error::Cartelli ripetuti sulla stessa strada"; ERRORE=1; }; grep -q "via: " schermate/cartelli.txt || { echo "::error::Il nome della via non si legge"; ERRORE=1; }
 apri --es stile giorno --es fase pagina --es pagina opzioni; sleep 15; foto 6-opzioni-alto; adb shell input swipe 360 1300 360 500 300; sleep 3; foto 6-opzioni-mezzo; adb shell input swipe 360 1300 360 300 300; sleep 3; foto 6-opzioni
 apri --es stile giorno --es fase pagina --es pagina zone; sleep 25; foto 6-mappe
+# telefono in orizzontale: quadrante a sinistra e tasti a destra, tutti dentro lo schermo
+adb shell wm size 1280x720; adb shell wm density 320; apri --es stile giorno --es notte mai --es fase guida; sleep 45; foto 5-orizzontale
+adb shell uiautomator dump /sdcard/o.xml > /dev/null 2>&1; adb pull /sdcard/o.xml o.xml > /dev/null 2>&1; for t in "Altri tasti" "Comandi a voce" "Voce e musica" "Ferma"; do grep -q "\"$t\"" o.xml || { echo "::error::In orizzontale manca il tasto $t"; ERRORE=1; }; done
+adb shell wm size 720x1600; adb shell wm density 280; sleep 3
 fi
 if parte 2; then # amici, aggiornamento e uso senza rete
 # amicizie, con il servizio PHP in esecuzione sul computer di prova

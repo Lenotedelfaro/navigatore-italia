@@ -86,6 +86,8 @@ export const stessoVerso = (r, at, d) => Math.abs(ang(puntoA(r, at).dir, d)) < 7
 let audio = null;
 export const sveglia = () => { try { audio ??= new (window.AudioContext ?? window.webkitAudioContext)(); audio.resume(); } catch { /* senza audio resta la voce */ } };
 addEventListener('pointerdown', sveglia, { once: true });
+// su iPhone l'audio parte solo da un tocco finito, e dopo una telefonata va riacceso
+for (const e of ['touchend', 'click', 'keydown']) addEventListener(e, () => { if (audio && audio.state !== 'running') sveglia(); }, { capture: true, passive: true });
 /** Il canale audio della pagina, lo stesso per suoni e voci registrate. */
 export const contesto = () => { if (!audio) sveglia(); return audio; };
 export function suona() {

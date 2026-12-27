@@ -155,7 +155,7 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         x.animateCamera(CameraUpdateFactory.newCameraPosition(dietro(alto)), 1200)
     }
     private fun dietro(z: Double): CameraPosition { val largo = width > height; val sotto = if (m.meta != null && !largo) m.foglio.toDouble() else 0.0; val vista = m.memoria.vista
-        return CameraPosition.Builder().target(LatLng(pLat, pLon)).zoom(z).bearing(if (vista == "nord") 0.0 else pDir).tilt(if (!m.tre) 0.0 else if (vista == "ampia") 45.0 else 55.0).padding(if (largo) width * 0.3 else 0.0, if (sotto > 0) 0.0 else height * 0.25, 0.0, sotto).build() }
+        return CameraPosition.Builder().target(LatLng(pLat, pLon)).zoom(z).bearing(if (vista == "nord") 0.0 else pDir).tilt(if (!m.tre) 0.0 else if (vista == "ampia") 45.0 else 55.0).padding(if (largo && (m.meta != null || height > 500 * resources.displayMetrics.density)) width * 0.3 else 0.0, if (sotto > 0) 0.0 else height * 0.25, 0.0, sotto).build() }
 
     // il nome della via in cui si è: quella più vicina che va nella direzione dell'auto
     private var vie: Array<String> = emptyArray(); private var vieDi: Style? = null; private var senzaVia = 0; private var vistaAlle = 0L
@@ -195,7 +195,7 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         rs.forEach { r -> for (i in 0 until r.size() step maxOf(1, r.size() / 200)) b.include(LatLng(r.lat[i], r.lon[i])); b.include(LatLng(r.lat.last(), r.lon.last())) }
         val d = resources.displayMetrics.density; val largo = width > height
         m.segue = false; toccata = System.nanoTime(); libera = false
-        x.animateCamera(CameraUpdateFactory.newLatLngBounds(b.build(), 0.0, 0.0, if (largo) (440 * d).toInt() else (44 * d).toInt(), (100 * d).toInt(), (84 * d).toInt(), if (largo) (40 * d).toInt() else (height * 0.56).toInt()), 900)
+        x.animateCamera(CameraUpdateFactory.newLatLngBounds(b.build(), 0.0, 0.0, if (largo) minOf(440 * d, width * 0.5f).toInt() else (44 * d).toInt(), (if (largo && height < 500 * d) 36 * d else 100 * d).toInt(), (84 * d).toInt(), if (largo) (40 * d).toInt() else (height * 0.56).toInt()), 900)
     }
 
     /** Mostra un viaggio passato. */

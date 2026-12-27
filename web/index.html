@@ -75,6 +75,7 @@ if (!/^(https?|file):/.test(location.href)) document.head.append(Object.assign(d
 <div id="mezzi" role="group" aria-label="Come ti muovi"></div>
 
 <div id="lato">
+  <button id="b-tasti" aria-label="Altri tasti" aria-expanded="false"><svg viewBox="0 0 26 26"><path d="M6 13h.01M13 13h.01M20 13h.01" style="stroke-width:4.500"/></svg></button>
   <button id="b-menu2" aria-label="Menu"><svg viewBox="0 0 26 26"><path d="M4 7h18M4 13h18M4 19h18"/></svg></button>
   <button id="b-stile" aria-label="Aspetto della mappa"><svg viewBox="0 0 26 26"><path d="M13 3l10 5.500-10 5.500L3 8.500zM3 13.500L13 19l10-5.500M3 18.200l10 5.500 10-5.500"/></svg></button>
   <button id="b-3d" aria-label="Cambia punto di vista">3D</button>
@@ -107,7 +108,7 @@ if (!/^(https?|file):/.test(location.href)) document.head.append(Object.assign(d
     <div class="due">
       <div><b id="q-resta"></b><small>rimanenti</small></div>
       <div><b id="q-tot"></b><small>totali</small></div>
-      <div><b id="q-media"></b><small>media km/h</small></div>
+      <div><b id="q-media"></b><small>media<i> km/h</i></small></div>
       <button id="b-fine">Ferma</button>
     </div>
   </div>
