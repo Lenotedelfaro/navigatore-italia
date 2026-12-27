@@ -1,0 +1,43 @@
+OK   pc-1-casa
+     esiti: Piazza Maggiore Bologna | Bologna | Piazza Maggiore Bologna | Centro commerciale, Piazza Maggiore, Bologna | Radical - Luggage Storage Bologna Piazza Maggiore | 2 Via Caduti di Cefalonia, Bologna | 3 Store Bologna Via Indipendenza ang. Piazza Maggiore | Abbigliamento, Via dell'Indipendenza, 1, Bolog
+OK   pc-2-cerca
+     esiti: Monte alle Croci - piazzale Michelangelo | Chiesa, Via San Salvatore Monte Alle Croci, Firenze | Piazzale Michelangelo | Piazza, Piazzale Michelangelo, Firenze | Piazzale Michelangelo Chiesa San Miniato A Monte | Chiesa, Firenze 52, Firenze | Piazzale Michelangelo | Luogo storico, Firenze 52, Firenz
+     percorsi: Monte alle Croci - piazzale Michelangelo | Aggiungi per tutti gli iscritti | Auto | Moto | A piedi | Evita caselli | Evita autostrade | Panoramiche | Sterrate: evita | Evita traghetti | A1 | Più veloce | A1, pedaggio | 1 h 11 | 107 km | A1 | Alternativa | A1, pedaggio | 1 h 27 | 110 km | Scegli la partenza sulla mappa | Guarda la foto della strada all’arrivo | Parti | Simula |  | Tempi tipici per quest’ora: il traffico in tempo reale non è disponibile.
+OK   pc-3-firenze
+     percorsi: Monte alle Croci - piazzale Michelangelo | Aggiungi per tutti gli iscritti | Auto | Moto | A piedi | Evita caselli | Evita autostrade | Panoramiche | Sterrate: evita | Evita traghetti | SS65 | Più veloce | SS65 | 1 h 58 | 109 km | SP325 | Alternativa | SP325 | 2 h 01 | 116 km | SS64 | Alternativa | SS64 | 2 h 20 | 136 km | Scegli la partenza sulla mappa | Guarda la foto della strada all’arrivo | Parti | Simula |  | Tempi tipici per quest’ora: il traffico in tempo reale non è disponibile.
+OK   pc-4-senza-caselli
+     cartello: 1,3 km | Viale Giosuè Carducci
+OK   pc-5-guida
+     dati: benzinai 21193, farmacie 16883, velox 5101, aree 2223
+NO   pc-7-benzinai Locator.click: Timeout 30000ms exceeded.
+NO   pc-7-farmacie Locator.click: Timeout 30000ms exceeded.
+NO   pc-7-bar Locator.click: Timeout 30000ms exceeded.
+NO   pc-7-centri Locator.click: Timeout 30000ms exceeded.
+NO   pc-8-strada Page.wait_for_selector: Timeout 40000ms exceeded.
+OK   pc-9-strada-notte
+OK   pc-10-alto
+NO   pc-17-prezzi Locator.click: Timeout 30000ms exceeded.
+OK   pc-6-satellite
+OK   pc-11-rilievo
+OK   pc-12-rilievo-notte
+OK   pc-13-satellite-notte
+OK   telefono-1-casa
+     esiti: Piazza Maggiore Bologna | Bologna | Piazza Maggiore Bologna | Centro commerciale, Piazza Maggiore, Bologna | Radical - Luggage Storage Bologna Piazza Maggiore | 2 Via Caduti di Cefalonia, Bologna | 3 Store Bologna Via Indipendenza ang. Piazza Maggiore | Abbigliamento, Via dell'Indipendenza, 1, Bolog
+OK   telefono-2-cerca
+     esiti: Piazzale Michelangelo | Piazza, Piazzale Michelangelo, Firenze | Piazzale Michelangelo Chiesa San Miniato A Monte | Chiesa, Firenze 52, Firenze | Monte alle Croci - piazzale Michelangelo | Chiesa, Via San Salvatore Monte Alle Croci, Firenze | Piazzale Michelangelo | Luogo storico, Firenze 52, Firenz
+     percorsi: Piazzale Michelangelo | Aggiungi per tutti gli iscritti | Auto | Moto | A piedi | Evita caselli | Evita autostrade | Panoramiche | Sterrate: evita | Evita traghetti | A1 | Più veloce | A1, pedaggio | 1 h 14 | 115 km | A1 | Alternativa | A1, pedaggio | 1 h 28 | 112 km | Scegli la partenza sulla mappa | Guarda la foto della strada all’arrivo | Parti | Simula |  | Tempi tipici per quest’ora: il traffico in tempo reale non è disponibile.
+OK   telefono-3-firenze
+     percorsi: Piazzale Michelangelo | Aggiungi per tutti gli iscritti | Auto | Moto | A piedi | Evita caselli | Evita autostrade | Panoramiche | Sterrate: evita | Evita traghetti | SS65 | Più veloce | SS65 | 1 h 58 | 111 km | SP325 | Alternativa | SP325 | 2 h 14 | 130 km | SS64 | Alternativa | SS64 | 2 h 21 | 139 km | Scegli la partenza sulla mappa | Guarda la foto della strada all’arrivo | Parti | Simula |  | Tempi tipici per quest’ora: il traffico in tempo reale non è disponibile.
+OK   telefono-4-senza-caselli
+     cartello: 1,3 km | Viale Giosuè Carducci
+OK   telefono-5-guida
+     dati: benzinai 21193, farmacie 16883, velox 5101, aree 2223
+NO   telefono-7-benzinai Locator.click: Timeout 30000ms exceeded.
+NO   telefono-7-farmacie Locator.click: Timeout 30000ms exceeded.
+NO   telefono-7-bar Locator.click: Timeout 30000ms exceeded.
+NO   telefono-7-centri Locator.click: Timeout 30000ms exceeded.
+NO   telefono-8-strada Page.wait_for_selector: Timeout 40000ms exceeded.
+OK   telefono-9-strada-notte
+OK   telefono-10-alto
+NO   telefono-17-prezzi Locator.click: Timeout 30000ms exceeded.
+OK   accesso-resta
