@@ -1,0 +1,300 @@
+12-27 22:12:42.971   547  1944 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-27 22:12:42.989   547  1934 D CoreBackPreview: Window{4e09b50 u0 Splash Screen it.navigatore.italia}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@1f0b76f, mPriority=0, mIsAnimationCallback=false}
+12-27 22:12:43.021   547   581 I ActivityManager: Start proc 10130:it.navigatore.italia/u0a192 for next-top-activity {it.navigatore.italia/it.navigatore.italia.MainActivity}
+12-27 22:12:43.068   547   572 W WindowManager: Failed to deliver inset control state change to w=Window{6bd8de7 u0 it.navigatore.italia/it.navigatore.italia.MainActivity EXITING}
+12-27 22:12:43.141 10130 10130 D nativeloader: Configuring clns-6 for other apk /data/app/~~CrG3reRiGuVOhm_x03Fvkg==/it.navigatore.italia-oMT3DPRM2NAAaEQZuzTpZQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~CrG3reRiGuVOhm_x03Fvkg==/it.navigatore.italia-oMT3DPRM2NAAaEQZuzTpZQ==/lib/x86_64:/data/app/~~CrG3reRiGuVOhm_x03Fvkg==/it.navigatore.italia-oMT3DPRM2NAAaEQZuzTpZQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/it.navigatore.italia
+12-27 22:12:43.151 10130 10130 V GraphicsEnvironment: ANGLE GameManagerService for it.navigatore.italia: false
+12-27 22:12:43.151 10130 10130 V GraphicsEnvironment: it.navigatore.italia is not listed in per-application setting
+12-27 22:12:43.263   547   568 V WindowManager: Sent Transition #41 createdAt=12-27 22:12:42.631 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=31 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=it.navigatore.italia/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{it.navigatore.italia/it.navigatore.italia.MainActivity} numActivities=0 lastActiveTime=904420 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{84d3221 Task{a0ed035 #31 type=standard A=10192:it.navigatore.italia}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-27 22:12:43.263   547   568 V WindowManager:     info={id=41 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{b2f7eb9 Task{68f8d4d #32 type=standard A=10192:it.navigatore.italia}}} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=32)/@0xe41b103 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0},{WCT{RemoteToken{84d3221 Task{a0ed035 #31 type=standard A=10192:it.navigatore.italia}}} m=CLOSE f=NONE leash=Surface(name=Task=31)/@0x7f62c7a sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{5c10a8d token=android.os.Binder@c353f24})/@0xab276ca sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0}]}
+12-27 22:12:43.316   547  2395 W WindowManager: Exception thrown during dispatchAppVisibility Window{6bd8de7 u0 it.navigatore.italia/it.navigatore.italia.MainActivity EXITING}
+12-27 22:12:43.327   547  2395 W WindowManager: Failed to deliver inset control state change to w=Window{6bd8de7 u0 it.navigatore.italia/it.navigatore.italia.MainActivity EXITING}
+12-27 22:12:43.371   547  2395 D ConnectivityService: requestNetwork for uid/pid:10192/10130 activeRequest: null callbackRequest: 193 [NetworkRequest [ REQUEST id=194, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-27 22:12:43.373   547   839 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=194, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
+12-27 22:12:43.373   547   839 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=194, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
+12-27 22:12:43.373   547   839 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=194, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
+12-27 22:12:43.373   547   839 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=194, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
+12-27 22:12:43.610 10130 10130 I Filament: FEngine (64 bits) created at 0x7ec5ec2677b0 (threading is enabled)
+12-27 22:12:43.610 10130 10187 I Filament: FEngine resolved backend: Vulkan
+12-27 22:12:43.721 10130 10187 D vulkan  : searching for layers in '/data/app/~~CrG3reRiGuVOhm_x03Fvkg==/it.navigatore.italia-oMT3DPRM2NAAaEQZuzTpZQ==/lib/x86_64'
+12-27 22:12:43.722 10130 10187 D vulkan  : searching for layers in '/data/app/~~CrG3reRiGuVOhm_x03Fvkg==/it.navigatore.italia-oMT3DPRM2NAAaEQZuzTpZQ==/base.apk!/lib/x86_64'
+12-27 22:12:43.761 10130 10187 I Filament: Vulkan device driver: SwiftShader driver 
+12-27 22:12:43.761 10130 10187 I Filament: Selected physical device 'SwiftShader Device (Subzero)' from 1 physical devices. (vendor 0x1ae0, device 0xc0de, driver 0x1400000, api 1.3)
+12-27 22:12:43.845 10130 10130 I Filament: Backend feature level: 3
+12-27 22:12:43.845 10130 10130 I Filament: FEngine feature level: 1
+12-27 22:12:44.004   547  2395 D CoreBackPreview: Window{bb8585e u0 it.navigatore.italia/it.navigatore.italia.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@3414ec2, mPriority=0, mIsAnimationCallback=false}
+12-27 22:12:45.075   547   568 I ActivityTaskManager: Displayed it.navigatore.italia/.MainActivity for user 0: +2s176ms
+12-27 22:12:45.151   547  1919 D CoreBackPreview: Window{4e09b50 u0 Splash Screen it.navigatore.italia EXITING}: Setting back callback null
+12-27 22:12:45.154   547  2395 W InputManager-JNI: Input channel object '4e09b50 Splash Screen it.navigatore.italia (client)' was disposed without first being removed with the input manager!
+12-27 22:12:45.660 10130 10130 V Mbgl-ConnectivityReceiver: connected - true
+12-27 22:12:45.743   547  2395 I ImeTracker: it.navigatore.italia:5b9464e: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-27 22:12:45.743   547  2395 I ImeTracker: it.navigatore.italia:5b9464e: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-27 22:12:45.762  1666  1666 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
+12-27 22:12:45.806 10130 10130 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
+12-27 22:12:46.690 10130 10187 I Filament: vkCreateSwapchain: 720x1600, 37, 0, swapchain-size=5, identity-transform=true, depth=126, protected=false
+12-27 22:12:49.361 10130 10219 I navigatore: simboli: 15 attività entro 900 m in 568 ms
+12-27 22:12:51.184 10130 10235 D ProfileInstaller: Skipping profile installation for it.navigatore.italia
+12-27 22:12:52.247 10130 10225 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-27 22:12:52.247 10130 10223 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-27 22:12:52.248 10130 10153 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8704/5930.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-27 22:12:52.251 10130 10153 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/12/2176/1482.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-27 22:12:52.278 10130 10224 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-27 22:12:52.279 10130 10153 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8704/5931.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-27 22:12:52.295 10130 10208 W Mbgl    : {Worker 4}[General]: Invalid geometry in line layer
+12-27 22:12:53.179 10130 10130 I navigatore: percorso ONLINE: 89 km 60 min A1, 92 km 75 min A1 calcolato in 4961 ms
+12-27 22:12:55.968   547  2395 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/10130 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@65dbc94 callingPack=it.navigatore.italia req=3 flags=0x0 sdk=36
+12-27 22:12:56.843 10130 10219 I navigatore: simboli: 14 attività entro 900 m in 21 ms
+12-27 22:12:57.666   547  2395 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/10130 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@65dbc94 callingPack=it.navigatore.italia req=3 flags=0x0 sdk=36
+12-27 22:12:59.215 10130 10130 I navigatore: via:  Via Porrettana
+12-27 22:12:59.249 10130 10219 I navigatore: simboli: 14 attività entro 900 m in 10 ms
+12-27 22:12:59.598   547  2395 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/10130 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@65dbc94 callingPack=it.navigatore.italia req=3 flags=0x0 sdk=36
+12-27 22:13:00.132 10130 10219 I navigatore: simboli: 18 attività entro 900 m in 9 ms
+12-27 22:13:01.887 10130 10219 I navigatore: simboli: 43 attività entro 900 m in 3 ms
+12-27 22:13:02.887 10130 10153 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/13/4351/2965.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-27 22:13:02.892 10130 10153 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/13/4352/2965.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-27 22:13:02.899 10130 10153 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8703/5931.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-27 22:13:02.899 10130 10224 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-27 22:13:02.900 10130 10223 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+12-27 22:13:02.901 10130 10225 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+12-27 22:13:03.132 10130 10219 I navigatore: simboli: 43 attività entro 900 m in 4 ms
+12-27 22:13:03.133   547  1944 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/10130 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@65dbc94 callingPack=it.navigatore.italia req=3 flags=0x0 sdk=36
+12-27 22:13:04.270 10130 10219 I navigatore: simboli: 54 attività entro 900 m in 2 ms
+12-27 22:13:04.333   547  1944 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/10130 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@65dbc94 callingPack=it.navigatore.italia req=3 flags=0x0 sdk=36
+12-27 22:13:04.335   547  1944 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/10130 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@65dbc94 callingPack=it.navigatore.italia req=3 flags=0x0 sdk=36
+12-27 22:13:05.010 10130 10219 I navigatore: simboli: 113 attività entro 900 m in 1 ms
+12-27 22:13:06.064   547  2390 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/10130 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@65dbc94 callingPack=it.navigatore.italia req=3 flags=0x0 sdk=36
+12-27 22:13:07.720 10130 10153 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/12/2175/1482.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-27 22:13:07.721 10130 10225 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+12-27 22:13:07.721 10130 10153 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8703/5931.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-27 22:13:07.722 10130 10281 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+12-27 22:13:07.733 10130 10224 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-27 22:13:07.738 10130 10219 I navigatore: simboli: 119 attività entro 900 m in 37 ms
+12-27 22:13:07.769 10130 10153 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/12/2175/1483.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-27 22:13:07.780 10130 10223 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-27 22:13:07.782 10130 10153 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/12/2176/1483.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-27 22:13:07.783 10130 10283 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-27 22:13:07.784 10130 10153 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8703/5932.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-27 22:13:07.799 10130 10282 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-27 22:13:07.801 10130 10153 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8704/5932.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-27 22:13:07.945 10130 10130 I navigatore: veicolo 3D: quadro 30, vetrina false, 720x1600, modello true
+12-27 22:13:08.379   547  1944 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/10130 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@65dbc94 callingPack=it.navigatore.italia req=3 flags=0x0 sdk=36
+12-27 22:13:08.494 10130 10219 I navigatore: simboli: 113 attività entro 900 m in 7 ms
+12-27 22:13:10.844 10130 10219 I navigatore: simboli: 108 attività entro 900 m in 2 ms
+12-27 22:13:11.300   547  1944 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/10130 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@65dbc94 callingPack=it.navigatore.italia req=3 flags=0x0 sdk=36
+12-27 22:13:11.525 10130 10219 I navigatore: simboli: 99 attività entro 900 m in 1 ms
+12-27 22:13:13.262   547  2390 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/10130 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@65dbc94 callingPack=it.navigatore.italia req=3 flags=0x0 sdk=36
+12-27 22:13:13.277 10130 10219 I navigatore: simboli: 81 attività entro 900 m in 5 ms
+12-27 22:13:14.693 10130 10282 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-27 22:13:14.717 10130 10153 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8703/5933.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-27 22:13:14.810 10130 10130 I navigatore: via: SS 64 Ponte Leonardo da Vinci
+12-27 22:13:14.842 10130 10282 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-27 22:13:14.843 10130 10153 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8704/5933.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-27 22:13:15.469   547  2390 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/10130 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@65dbc94 callingPack=it.navigatore.italia req=3 flags=0x0 sdk=36
+12-27 22:13:16.583   547  2390 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/10130 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@65dbc94 callingPack=it.navigatore.italia req=3 flags=0x0 sdk=36
+12-27 22:13:17.347 10130 10219 I navigatore: simboli: 75 attività entro 900 m in 20 ms
+12-27 22:13:17.823   547  2390 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/10130 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@65dbc94 callingPack=it.navigatore.italia req=3 flags=0x0 sdk=36
+12-27 22:13:19.613 10130 10130 I navigatore: via:  R43
+12-27 22:13:19.631 10130 10219 I navigatore: simboli: 71 attività entro 900 m in 1 ms
+12-27 22:13:21.907 10130 10219 I navigatore: simboli: 7 attività entro 900 m in 2 ms
+12-27 22:13:22.857 10130 10219 I navigatore: simboli: 0 attività entro 900 m in 13 ms
+12-27 22:13:23.991 10130 10219 I navigatore: simboli: 1 attività entro 900 m in 4 ms
+12-27 22:13:25.168 10130 10219 I navigatore: simboli: 1 attività entro 900 m in 0 ms
+12-27 22:13:27.688 10130 10219 I navigatore: simboli: 1 attività entro 900 m in 1 ms
+12-27 22:13:27.699   547  2395 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/10130 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@65dbc94 callingPack=it.navigatore.italia req=3 flags=0x0 sdk=36
+12-27 22:13:28.998 10130 10219 I navigatore: simboli: 1 attività entro 900 m in 1 ms
+12-27 22:13:30.046 10130 10219 I navigatore: simboli: 1 attività entro 900 m in 1 ms
+12-27 22:13:30.046   547  2395 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/10130 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@65dbc94 callingPack=it.navigatore.italia req=3 flags=0x0 sdk=36
+12-27 22:13:31.063 10130 10219 I navigatore: simboli: 0 attività entro 900 m in 1 ms
+12-27 22:13:31.797 10130 10219 I navigatore: simboli: 0 attività entro 900 m in 1 ms
+12-27 22:13:32.794 10130 10130 I navigatore: via:  
+12-27 22:13:33.087   547  1919 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/10130 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@65dbc94 callingPack=it.navigatore.italia req=3 flags=0x0 sdk=36
+12-27 22:13:33.112 10130 10219 I navigatore: simboli: 1 attività entro 900 m in 1 ms
+12-27 22:13:34.398 10130 10219 I navigatore: simboli: 1 attività entro 900 m in 2 ms
+12-27 22:13:35.130   547  1919 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/10130 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@65dbc94 callingPack=it.navigatore.italia req=3 flags=0x0 sdk=36
+12-27 22:13:36.967 10130 10130 I navigatore: via: A 1 Autostrada del Sole
+12-27 22:13:36.986 10130 10283 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-27 22:13:37.009 10130 10282 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-27 22:13:37.033 10130 10153 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8704/5934.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-27 22:13:37.033 10130 10153 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8704/5935.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-27 22:13:37.764 10130 10219 I navigatore: simboli: 1 attività entro 900 m in 1 ms
+12-27 22:13:41.438 10130 10219 I navigatore: simboli: 1 attività entro 900 m in 1115 ms
+12-27 22:13:43.481 10130 10219 I navigatore: simboli: 1 attività entro 900 m in 404 ms
+12-27 22:13:43.852 10130 10153 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/13/4352/2967.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-27 22:13:43.853 10130 10283 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+12-27 22:13:43.982 10130 10219 I navigatore: simboli: 0 attività entro 900 m in 4 ms
+12-27 22:13:45.002 10130 10219 I navigatore: simboli: 0 attività entro 929 m in 24 ms
+12-27 22:13:46.828 10130 10219 I navigatore: simboli: 0 attività entro 974 m in 4 ms
+12-27 22:13:47.974 10130 10219 I navigatore: simboli: 0 attività entro 996 m in 31 ms
+12-27 22:13:47.987 10130 10283 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-27 22:13:48.040 10130 10153 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/12/2176/1484.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-27 22:13:48.040 10130 10153 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8704/5936.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-27 22:13:48.040 10130 10153 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8705/5935.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-27 22:13:48.041 10130 10282 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+12-27 22:13:48.042 10130 10223 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+12-27 22:13:48.043 10130 10153 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8705/5936.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-27 22:13:48.044 10130 10224 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+12-27 22:13:48.294 10130 10223 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-27 22:13:48.304 10130 10153 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8704/5935.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-27 22:13:48.897 10130 10219 I navigatore: simboli: 2 attività entro 1048 m in 2 ms
+12-27 22:13:49.905 10130 10219 I navigatore: simboli: 16 attività entro 1078 m in 9 ms
+12-27 22:13:51.112 10130 10219 I navigatore: simboli: 29 attività entro 1094 m in 4 ms
+12-27 22:13:52.155 10130 10219 I navigatore: simboli: 29 attività entro 1120 m in 29 ms
+12-27 22:13:53.044 10130 10219 I navigatore: simboli: 27 attività entro 1137 m in 14 ms
+12-27 22:13:54.692 10130 10219 I navigatore: simboli: 15 attività entro 1157 m in 2 ms
+12-27 22:13:55.804 10130 10219 I navigatore: simboli: 13 attività entro 1175 m in 1 ms
+12-27 22:13:56.761 10130 10219 I navigatore: simboli: 1 attività entro 1191 m in 2 ms
+12-27 22:13:58.381 10130 10153 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/11/1088/742.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-27 22:13:58.387 10130 10153 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8703/5936.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-27 22:13:58.387 10130 10153 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8703/5937.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-27 22:13:58.387 10130 10153 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8704/5936.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-27 22:13:58.387 10130 10153 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8704/5937.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-27 22:13:58.390 10130 10223 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+12-27 22:13:58.390 10130 10282 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+12-27 22:13:58.390 10130 10225 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+12-27 22:13:58.391 10130 10224 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+12-27 22:13:58.391 10130 10281 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+12-27 22:13:58.420 10130 10283 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-27 22:13:58.430 10130 10153 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/11/1087/742.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-27 22:13:58.497 10130 10219 I navigatore: simboli: 3 attività entro 1208 m in 29 ms
+12-27 22:13:59.551 10130 10219 I navigatore: simboli: 3 attività entro 1221 m in 1 ms
+12-27 22:13:59.600   547  2390 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/10130 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@65dbc94 callingPack=it.navigatore.italia req=3 flags=0x0 sdk=36
+12-27 22:14:00.833   547  2390 I ActivityManager: Force stopping it.navigatore.italia appid=10192 user=0: from pid 10362
+12-27 22:14:00.835   547  2390 I ActivityManager: Killing 10130:it.navigatore.italia/u0a192 (adj 0): stop it.navigatore.italia due to from pid 10362
+12-27 22:14:00.837   547  2390 W ActivityTaskManager: Force removing ActivityRecord{19a3077 u0 it.navigatore.italia/.MainActivity t32 f}}: app died, no saved state
+12-27 22:14:00.838   917   956 V WindowManagerShell: Transition requested: android.os.BinderProxy@454a40 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=32 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=it.navigatore.italia/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{it.navigatore.italia/it.navigatore.italia.MainActivity} numActivities=0 lastActiveTime=967185 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@7a04d79} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-27 22:14:00.868  1147  1147 D CarrierSvcBindHelper: onHandleForceStop: [it.navigatore.italia]
+12-27 22:14:01.038   547  2395 I ActivityTaskManager: Add Task{68f8d4d #32 type=standard A=10192:it.navigatore.italia} to hidden list because adding Task{4b45a92 #33 type=standard A=10192:it.navigatore.italia}
+12-27 22:14:01.039   547  2395 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-27 22:14:01.041   547   571 W ActivityManager: ProcessRecord{a09ea4e 0:it.navigatore.italia/u0a192} is attached to a previous process 10130
+12-27 22:14:01.062   547  1919 D CoreBackPreview: Window{6556919 u0 Splash Screen it.navigatore.italia}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@bcad28c, mPriority=0, mIsAnimationCallback=false}
+12-27 22:14:01.188   547   997 V ActivityManager: Got obituary of 10130:it.navigatore.italia
+12-27 22:14:01.189   547   997 I WindowManager: WIN DEATH: Window{bb8585e u0 it.navigatore.italia/it.navigatore.italia.MainActivity}
+12-27 22:14:01.190   547   997 W InputManager-JNI: Input channel object 'bb8585e it.navigatore.italia/it.navigatore.italia.MainActivity (client)' was disposed without first being removed with the input manager!
+12-27 22:14:01.193   547   996 I ImeTracker: it.navigatore.italia:8e1a8cc5: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+12-27 22:14:01.193   547   996 I ImeTracker: it.navigatore.italia:8e1a8cc5: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-27 22:14:01.246   547   846 D ConnectivityService: releasing NetworkRequest [ REQUEST id=194, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ] (release request)
+12-27 22:14:01.250   547   581 I ActivityManager: Start proc 10373:it.navigatore.italia/u0a192 for next-top-activity {it.navigatore.italia/it.navigatore.italia.MainActivity}
+12-27 22:14:01.511 10373 10373 D nativeloader: Configuring clns-6 for other apk /data/app/~~CrG3reRiGuVOhm_x03Fvkg==/it.navigatore.italia-oMT3DPRM2NAAaEQZuzTpZQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~CrG3reRiGuVOhm_x03Fvkg==/it.navigatore.italia-oMT3DPRM2NAAaEQZuzTpZQ==/lib/x86_64:/data/app/~~CrG3reRiGuVOhm_x03Fvkg==/it.navigatore.italia-oMT3DPRM2NAAaEQZuzTpZQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/it.navigatore.italia
+12-27 22:14:01.517 10373 10373 V GraphicsEnvironment: ANGLE GameManagerService for it.navigatore.italia: false
+12-27 22:14:01.517 10373 10373 V GraphicsEnvironment: it.navigatore.italia is not listed in per-application setting
+12-27 22:14:01.582   547   568 V WindowManager: Sent Transition #42 createdAt=12-27 22:14:00.837 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=32 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=it.navigatore.italia/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{it.navigatore.italia/it.navigatore.italia.MainActivity} numActivities=0 lastActiveTime=967185 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{b2f7eb9 Task{68f8d4d #32 type=standard A=10192:it.navigatore.italia}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-27 22:14:01.582   547   568 V WindowManager:     info={id=42 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{afdfd66 Task{4b45a92 #33 type=standard A=10192:it.navigatore.italia}}} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=33)/@0x101c2a8 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0},{WCT{RemoteToken{b2f7eb9 Task{68f8d4d #32 type=standard A=10192:it.navigatore.italia}}} m=CLOSE f=NONE leash=Surface(name=Task=32)/@0xe41b103 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0}]}
+12-27 22:14:01.667   547  2053 W WindowManager: Exception thrown during dispatchAppVisibility Window{bb8585e u0 it.navigatore.italia/it.navigatore.italia.MainActivity EXITING}
+12-27 22:14:01.688   547  2053 W WindowManager: Failed to deliver inset control state change to w=Window{bb8585e u0 it.navigatore.italia/it.navigatore.italia.MainActivity EXITING}
+12-27 22:14:01.735   547  2053 D ConnectivityService: requestNetwork for uid/pid:10192/10373 activeRequest: null callbackRequest: 195 [NetworkRequest [ REQUEST id=196, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-27 22:14:01.740   547   839 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=196, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
+12-27 22:14:01.740   547   839 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=196, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
+12-27 22:14:01.740   547   839 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=196, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
+12-27 22:14:01.740   547   839 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=196, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
+12-27 22:14:01.827 10373 10373 I Filament: FEngine (64 bits) created at 0x7ec5ec2677b0 (threading is enabled)
+12-27 22:14:01.828 10373 10436 I Filament: FEngine resolved backend: Vulkan
+12-27 22:14:01.858 10373 10436 D vulkan  : searching for layers in '/data/app/~~CrG3reRiGuVOhm_x03Fvkg==/it.navigatore.italia-oMT3DPRM2NAAaEQZuzTpZQ==/lib/x86_64'
+12-27 22:14:01.858 10373 10436 D vulkan  : searching for layers in '/data/app/~~CrG3reRiGuVOhm_x03Fvkg==/it.navigatore.italia-oMT3DPRM2NAAaEQZuzTpZQ==/base.apk!/lib/x86_64'
+12-27 22:14:01.885 10373 10436 I Filament: Vulkan device driver: SwiftShader driver 
+12-27 22:14:01.887 10373 10436 I Filament: Selected physical device 'SwiftShader Device (Subzero)' from 1 physical devices. (vendor 0x1ae0, device 0xc0de, driver 0x1400000, api 1.3)
+12-27 22:14:01.951 10373 10373 I Filament: Backend feature level: 3
+12-27 22:14:01.951 10373 10373 I Filament: FEngine feature level: 1
+12-27 22:14:02.092   547   906 D CoreBackPreview: Window{a23831c u0 it.navigatore.italia/it.navigatore.italia.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@da656d9, mPriority=0, mIsAnimationCallback=false}
+12-27 22:14:03.158   547   568 I ActivityTaskManager: Displayed it.navigatore.italia/.MainActivity for user 0: +2s136ms
+12-27 22:14:03.260   547  2395 D CoreBackPreview: Window{6556919 u0 Splash Screen it.navigatore.italia EXITING}: Setting back callback null
+12-27 22:14:03.261   547   906 W InputManager-JNI: Input channel object '6556919 Splash Screen it.navigatore.italia (client)' was disposed without first being removed with the input manager!
+12-27 22:14:03.710 10373 10373 V Mbgl-ConnectivityReceiver: connected - true
+12-27 22:14:03.785   547   906 I ImeTracker: it.navigatore.italia:91375cbd: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-27 22:14:03.785   547   906 I ImeTracker: it.navigatore.italia:91375cbd: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-27 22:14:03.799  1666  1666 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
+12-27 22:14:03.811 10373 10373 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
+12-27 22:14:04.720 10373 10436 I Filament: vkCreateSwapchain: 720x1600, 37, 0, swapchain-size=5, identity-transform=true, depth=126, protected=false
+12-27 22:14:05.657 10373 10469 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-27 22:14:05.683 10373 10404 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/1/1/0.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-27 22:14:07.221 10373 10469 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-27 22:14:07.256 10373 10404 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/5/17/11.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-27 22:14:07.256 10373 10404 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/5/16/11.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-27 22:14:07.256 10373 10404 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/5/16/12.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-27 22:14:07.256 10373 10404 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/5/17/12.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-27 22:14:07.268 10373 10469 W Mbgl-HttpRequest: Request failed due to a permanent error: stream was reset: CANCEL 
+12-27 22:14:07.334 10373 10483 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+12-27 22:14:07.335 10373 10484 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+12-27 22:14:07.358 10373 10485 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+12-27 22:14:08.147 10373 10464 I navigatore: simboli: 260 attività entro 900 m in 996 ms
+12-27 22:14:08.504 10373 10493 D ProfileInstaller: Skipping profile installation for it.navigatore.italia
+12-27 22:14:08.522 10373 10454 W Mbgl    : {Worker 1}[General]: Invalid geometry in line layer
+12-27 22:14:10.579 10373 10373 I navigatore: percorso ONLINE: 4 km 9 min Viale Pietro Pietramellara, 9 km 13 min RA1, 7 km 13 min Via Ernesto Masi calcolato in 3973 ms
+12-27 22:14:17.382   547  2053 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/10373 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@bd6f730 callingPack=it.navigatore.italia req=3 flags=0x0 sdk=36
+12-27 22:14:19.627 10373 10373 I navigatore: via:  Via Cesare Battisti
+12-27 22:14:19.691 10373 10464 I navigatore: simboli: 260 attività entro 900 m in 17 ms
+12-27 22:14:34.722 10373 10373 I navigatore: veicolo 3D: quadro 30, vetrina false, 720x1600, modello true
+12-27 22:14:38.689 10373 10464 I navigatore: simboli: 260 attività entro 900 m in 15 ms
+12-27 22:14:54.190   547  2053 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/10373 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@bd6f730 callingPack=it.navigatore.italia req=3 flags=0x0 sdk=36
+12-27 22:14:58.973   547  1013 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/10373 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@bd6f730 callingPack=it.navigatore.italia req=3 flags=0x0 sdk=36
+12-27 22:15:01.015 10373 10464 I navigatore: simboli: 260 attività entro 900 m in 532 ms
+12-27 22:15:04.042   547  2053 I ActivityManager: Force stopping it.navigatore.italia appid=10192 user=0: from pid 10551
+12-27 22:15:04.045   547  2053 I ActivityManager: Killing 10373:it.navigatore.italia/u0a192 (adj 0): stop it.navigatore.italia due to from pid 10551
+12-27 22:15:04.047   547  2053 W ActivityTaskManager: Force removing ActivityRecord{645681d u0 it.navigatore.italia/.MainActivity t33 f}}: app died, no saved state
+12-27 22:15:04.048   917   956 V WindowManagerShell: Transition requested: android.os.BinderProxy@ac64bc4 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=33 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=it.navigatore.italia/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{it.navigatore.italia/it.navigatore.italia.MainActivity} numActivities=0 lastActiveTime=1045589 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@f1c2aad} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-27 22:15:04.186  1147  1147 D CarrierSvcBindHelper: onHandleForceStop: [it.navigatore.italia]
+12-27 22:15:04.242   547  2381 V ActivityManager: Got obituary of 10373:it.navigatore.italia
+12-27 22:15:04.247   547   996 I WindowManager: WIN DEATH: Window{a23831c u0 it.navigatore.italia/it.navigatore.italia.MainActivity}
+12-27 22:15:04.248   547   996 W InputManager-JNI: Input channel object 'a23831c it.navigatore.italia/it.navigatore.italia.MainActivity (client)' was disposed without first being removed with the input manager!
+12-27 22:15:04.249   547   846 D ConnectivityService: releasing NetworkRequest [ REQUEST id=196, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ] (release request)
+12-27 22:15:04.252   547   997 I ImeTracker: it.navigatore.italia:148f55c5: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+12-27 22:15:04.253   547   997 I ImeTracker: it.navigatore.italia:148f55c5: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-27 22:15:04.575   547   568 V WindowManager: Sent Transition #43 createdAt=12-27 22:15:04.047 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=33 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=it.navigatore.italia/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{it.navigatore.italia/it.navigatore.italia.MainActivity} numActivities=0 lastActiveTime=1045589 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{afdfd66 Task{4b45a92 #33 type=standard A=10192:it.navigatore.italia}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-27 22:15:04.575   547   568 V WindowManager:     info={id=43 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{afdfd66 Task{4b45a92 #33 type=standard A=10192:it.navigatore.italia}}} m=CLOSE f=NONE leash=Surface(name=Task=33)/@0x101c2a8 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0},{WCT{RemoteToken{ec8f421 Task{b4c39ae #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x4662a8c sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{5c10a8d token=android.os.Binder@c353f24})/@0xab276ca sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0}]}
+12-27 22:15:04.587   547   996 I ActivityTaskManager: Add Task{4b45a92 #33 type=standard A=10192:it.navigatore.italia} to hidden list because adding Task{7b562d4 #34 type=standard A=10192:it.navigatore.italia}
+12-27 22:15:04.598   547   996 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-27 22:15:04.608   917   956 V WindowManagerShell: Transition requested: android.os.BinderProxy@4b62df4 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=34 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=it.navigatore.italia/.MainActivity } baseActivity=ComponentInfo{it.navigatore.italia/it.navigatore.italia.MainActivity} topActivity=ComponentInfo{it.navigatore.italia/it.navigatore.italia.MainActivity} origActivity=null realActivity=ComponentInfo{it.navigatore.italia/it.navigatore.italia.MainActivity} numActivities=1 lastActiveTime=1108716 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@24a191d} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 85 - 0, 0) topActivityInfo=ActivityInfo{6a1b792 it.navigatore.italia.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-27 22:15:04.631   547   572 W WindowManager: Failed to deliver inset control state change to w=Window{a23831c u0 it.navigatore.italia/it.navigatore.italia.MainActivity EXITING}
+12-27 22:15:04.647   547  2389 W WindowManager: Exception thrown during dispatchAppVisibility Window{a23831c u0 it.navigatore.italia/it.navigatore.italia.MainActivity EXITING}
+12-27 22:15:04.689   547   581 I ActivityManager: Start proc 10565:it.navigatore.italia/u0a192 for next-top-activity {it.navigatore.italia/it.navigatore.italia.MainActivity}
+12-27 22:15:04.696   547  2389 W WindowManager: Failed to deliver inset control state change to w=Window{a23831c u0 it.navigatore.italia/it.navigatore.italia.MainActivity EXITING}
+12-27 22:15:04.711   547   997 D CoreBackPreview: Window{6270d1f u0 Splash Screen it.navigatore.italia}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b005d6e, mPriority=0, mIsAnimationCallback=false}
+12-27 22:15:04.864 10565 10565 D nativeloader: Configuring clns-6 for other apk /data/app/~~CrG3reRiGuVOhm_x03Fvkg==/it.navigatore.italia-oMT3DPRM2NAAaEQZuzTpZQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~CrG3reRiGuVOhm_x03Fvkg==/it.navigatore.italia-oMT3DPRM2NAAaEQZuzTpZQ==/lib/x86_64:/data/app/~~CrG3reRiGuVOhm_x03Fvkg==/it.navigatore.italia-oMT3DPRM2NAAaEQZuzTpZQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/it.navigatore.italia
+12-27 22:15:04.887 10565 10565 V GraphicsEnvironment: ANGLE GameManagerService for it.navigatore.italia: false
+12-27 22:15:04.887 10565 10565 V GraphicsEnvironment: it.navigatore.italia is not listed in per-application setting
+12-27 22:15:05.130   547   568 V WindowManager: Sent Transition #44 createdAt=12-27 22:15:04.580 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=34 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=it.navigatore.italia/.MainActivity } baseActivity=ComponentInfo{it.navigatore.italia/it.navigatore.italia.MainActivity} topActivity=ComponentInfo{it.navigatore.italia/it.navigatore.italia.MainActivity} origActivity=null realActivity=ComponentInfo{it.navigatore.italia/it.navigatore.italia.MainActivity} numActivities=1 lastActiveTime=1108716 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{7195d5d Task{7b562d4 #34 type=standard A=10192:it.navigatore.italia}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 85 - 0, 0) topActivityInfo=ActivityInfo{32d46d2 it.navigatore.italia.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-27 22:15:05.130   547   568 V WindowManager:     info={id=44 t=OPEN f=0x0 trk=1 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{7195d5d Task{7b562d4 #34 type=standard A=10192:it.navigatore.italia}}} m=OPEN f=NONE leash=Surface(name=Task=34)/@0x344de07 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0},{WCT{RemoteToken{ec8f421 Task{b4c39ae #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x4662a8c sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0}]}
+12-27 22:15:05.264   547  1352 D ConnectivityService: requestNetwork for uid/pid:10192/10565 activeRequest: null callbackRequest: 197 [NetworkRequest [ REQUEST id=198, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-27 22:15:05.291   547   839 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=198, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
+12-27 22:15:05.291   547   839 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=198, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
+12-27 22:15:05.291   547   839 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=198, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
+12-27 22:15:05.291   547   839 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=198, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
+12-27 22:15:05.527 10565 10565 I Filament: FEngine (64 bits) created at 0x7ec5ec2677b0 (threading is enabled)
+12-27 22:15:05.528 10565 10621 I Filament: FEngine resolved backend: Vulkan
+12-27 22:15:05.664 10565 10621 D vulkan  : searching for layers in '/data/app/~~CrG3reRiGuVOhm_x03Fvkg==/it.navigatore.italia-oMT3DPRM2NAAaEQZuzTpZQ==/lib/x86_64'
+12-27 22:15:05.664 10565 10621 D vulkan  : searching for layers in '/data/app/~~CrG3reRiGuVOhm_x03Fvkg==/it.navigatore.italia-oMT3DPRM2NAAaEQZuzTpZQ==/base.apk!/lib/x86_64'
+12-27 22:15:05.724 10565 10621 I Filament: Vulkan device driver: SwiftShader driver 
+12-27 22:15:05.725 10565 10621 I Filament: Selected physical device 'SwiftShader Device (Subzero)' from 1 physical devices. (vendor 0x1ae0, device 0xc0de, driver 0x1400000, api 1.3)
+12-27 22:15:05.850 10565 10565 I Filament: Backend feature level: 3
+12-27 22:15:05.850 10565 10565 I Filament: FEngine feature level: 1
+12-27 22:15:06.122   547  1352 D CoreBackPreview: Window{7dac7d0 u0 it.navigatore.italia/it.navigatore.italia.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c651139, mPriority=0, mIsAnimationCallback=false}
+12-27 22:15:07.277   547   568 I ActivityTaskManager: Displayed it.navigatore.italia/.MainActivity for user 0: +2s696ms
+12-27 22:15:07.291   547  1352 D CoreBackPreview: Window{6270d1f u0 Splash Screen it.navigatore.italia EXITING}: Setting back callback null
+12-27 22:15:07.291   547  1352 W InputManager-JNI: Input channel object '6270d1f Splash Screen it.navigatore.italia (client)' was disposed without first being removed with the input manager!
+12-27 22:15:08.035 10565 10565 V Mbgl-ConnectivityReceiver: connected - true
+12-27 22:15:08.119   547   564 I ImeTracker: it.navigatore.italia:4738dc1e: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-27 22:15:08.119   547   564 I ImeTracker: it.navigatore.italia:4738dc1e: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-27 22:15:08.124  1666  1666 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
+12-27 22:15:08.165 10565 10565 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
+12-27 22:15:08.979 10565 10621 I Filament: vkCreateSwapchain: 720x1600, 37, 0, swapchain-size=5, identity-transform=true, depth=126, protected=false
+12-27 22:15:11.112 10565 10660 D ProfileInstaller: Skipping profile installation for it.navigatore.italia
+12-27 22:15:11.927 10565 10652 I navigatore: simboli: 260 attività entro 900 m in 783 ms
+12-27 22:15:12.045 10565 10587 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/5/17/11.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-27 22:15:12.046 10565 10587 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/5/16/11.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-27 22:15:12.047 10565 10587 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/9/271/184.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-27 22:15:12.049 10565 10587 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/9/271/185.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-27 22:15:12.050 10565 10587 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/9/272/184.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-27 22:15:12.056 10565 10666 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+12-27 22:15:12.056 10565 10668 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+12-27 22:15:12.091 10565 10665 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+12-27 22:15:12.097 10565 10667 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+12-27 22:15:12.755 10565 10661 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+12-27 22:15:12.838 10565 10641 W Mbgl    : {Worker 2}[General]: Invalid geometry in line layer
+12-27 22:15:14.289 10565 10565 I navigatore: percorso ONLINE: 4 km 9 min Viale Pietro Pietramellara, 9 km 13 min RA1, 7 km 13 min Via Ernesto Masi calcolato in 3997 ms
+12-27 22:15:19.415   547   564 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/10565 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@c41d9d7 callingPack=it.navigatore.italia req=3 flags=0x0 sdk=36
+12-27 22:15:21.748 10565 10565 I navigatore: via:  Via Cesare Battisti
+12-27 22:15:21.798 10565 10652 I navigatore: simboli: 260 attività entro 900 m in 6 ms
+12-27 22:15:34.947 10565 10565 I navigatore: veicolo 3D: quadro 30, vetrina false, 720x1600, modello true
+12-27 22:15:49.254 10565 10652 I navigatore: simboli: 260 attività entro 900 m in 89 ms
+12-27 22:15:59.969   547  2382 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/10565 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@c41d9d7 callingPack=it.navigatore.italia req=3 flags=0x0 sdk=36
+12-27 22:16:12.024   547   996 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/10565 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@c41d9d7 callingPack=it.navigatore.italia req=3 flags=0x0 sdk=36
+12-27 22:16:17.023 10565 10565 I navigatore: via:  Via Barberia

@@ -1,0 +1,7 @@
+12-27 22:01:44.485  7321  7321 I navigatore: ricerca [pm calzature ariano] rete true in 3940 ms fra 46202 attività: PM Calzature, Negozio di scarpe, Via manna, Ariano Irpino indicativo:Via manna|Ariano Irpino / Pm Moda S.r.l., Negozio di scarpe, Via Serra 87, Ariano Irpino 
+12-27 22:01:44.821  7321  7321 I navigatore: ricerca [pm calzature ariano] sul telefono: 67 ms
+12-27 22:01:58.147  7321  7321 I navigatore: ricerca: PM Calzature da 41.1375,15.08205 a 41.1819156,15.1174929 Negozio di scarpe, Via manna, Ariano Irpino
+12-27 22:02:40.286  7566  7566 I navigatore: ricerca [parrucchiere] rete true in 2726 ms fra 46202 attività: Parrucchiere Hair Studio Palmino, Parrucchiere, Via XXV Aprile 1, Ariano Irpino  / Parrucchiere da Dino, Centro estetico, Corso Italia, 28, Melito Irpino  / Elan Parrucchiere, Centro estetico, Via Intonti, 47, Ariano Irpino  / BlowART Parrucchiere Uomo, Barbiere, Via R, Via D'Afflitto, n°1, Ariano Irpino  / Gino Parrucchiere Uomo, Centro estetico, via cardito, Ariano Irpino  / Jose parrucchiere, Centro benessere, Contrada Torana, Ariano Irpino 
+12-27 22:02:40.657  7566  7566 I navigatore: ricerca [parrucchiere] sul telefono: 74 ms
+12-27 22:03:12.431  7734  7734 I navigatore: ricerca [pm calzature ariano] rete false in 3180 ms fra 46202 attività: PM Calzature, Negozio di scarpe, Via manna, Ariano Irpino indicativo:Via manna|Ariano Irpino / Pm Moda S.r.l., Negozio di scarpe, Via Serra 87, Ariano Irpino 
+12-27 22:03:12.913  7734  7734 I navigatore: ricerca [pm calzature ariano] sul telefono: 96 ms
