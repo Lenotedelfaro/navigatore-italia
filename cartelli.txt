@@ -1,0 +1,20 @@
+12-27 22:06:38.978  7790  7790 I navigatore: via:  Via Cesare Battisti
+12-27 22:07:14.233  7790  7790 I navigatore: via:  Via Barberia
+12-27 22:07:55.349  7790  7790 I navigatore: via:  Piazza Malpighi
+12-27 22:08:26.543  8114  8114 I navigatore: via:  Via Cesare Battisti
+12-27 22:09:01.742  8114  8114 I navigatore: via:  Via Barberia
+12-27 22:09:32.817  8114  8114 I navigatore: via:  Piazza Malpighi
+12-27 22:09:54.894  8343  8343 I navigatore: via:  Via Cesare Battisti
+12-27 22:10:41.146  8633  8633 I navigatore: via:  Via Cesare Battisti
+12-27 22:11:07.995  8759  8759 I navigatore: via:  Via Cesare Battisti
+12-27 22:11:51.081  8970  8970 I navigatore: via:  Corso Vittorio Emanuele
+12-27 22:12:11.246  8970  8970 I navigatore: cartelli adesso: {} zoom 20.1
+12-27 22:12:11.571  8970  8970 I navigatore: via:  Via Sant'Antonio
+12-27 22:12:15.552  8970  8970 I navigatore: cartelli adesso: {} zoom 20.6
+12-27 22:12:20.154  8970  8970 I navigatore: cartelli adesso: {} zoom 20.8
+12-27 22:12:24.555  8970  8970 I navigatore: cartelli adesso: {} zoom 20.8
+12-27 22:12:29.849  8970  8970 I navigatore: cartelli adesso: {} zoom 20.9
+12-27 22:12:34.363  8970  8970 I navigatore: cartelli adesso: {} zoom 20.7
+12-27 22:12:42.487  8970  8970 I navigatore: via: SPexSS414 Via Sant'Antonio
+12-27 22:12:48.674  8970  8970 I navigatore: cartelli prima: {} zoom 20.2
+12-27 22:13:04.125  8970  8970 I navigatore: via:  Rione Martiri
