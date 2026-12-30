@@ -1,0 +1,14 @@
+motore webkit 27.2
+OK   si parte dalla 2.3
+OK   la 2.3 ha la chiave come sempre
+OK   la 2.4 arriva da sola 56
+OK   la chiave è sparita dal telefono
+OK   il traffico passa dal sito
+OK   in partenza solo benzinai, semafori e stazioni {"on":"benzinai,semafori,stazioni","altre":0,"tasto":"3","tasti":1}
+OK   accanto a Punti non c’è altro
+OK   la 2.3 torna da sola 57
+OK   con le scelte di prima
+OK   e con il suo traffico
+OK   nessun errore nella pagina []
+OK   la chiave non è mai chiesta dalla 2.4 423
+12 prove superate su 12
