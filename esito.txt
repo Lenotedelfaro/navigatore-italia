@@ -1,0 +1,40 @@
+2015 fic_etiq_edition_40-mars-2015.csv colonne {'marca': 0, 'fam': 1, 'vers': 4, 'carb': 7, 'ibr': 8, 'kw': 10, 'camb': 12, 'urb': 13, 'ext': 14, 'mix': 15}
+2015 righe buone 20824
+2014 mars-2014-complete.csv colonne {'marca': 0, 'fam': 1, 'vers': 3, 'carb': 6, 'ibr': 7, 'kw': 9, 'camb': 10, 'urb': 11, 'ext': 12, 'mix': 13}
+2014 righe buone 55010
+2013 cl_JUIN_2013-complet3.csv riga saltata ['marque', 'modele_dossier', 'modele_utac', 'designation_commerciale', 'cnit', 'type_variante_version_tvv', 'carburant', 'hybride', 'puissance_administrative', 'puissance_maximale_kw', 'boite_de_vitesse', 'consommation_urbaine_l_100km', 'consommation_extra_urbaine_l_100km', 'consommation_mixte_l_100km', 'co2_g_km', 'co_type_i_g_km', 'hc_g_km', 'nox_g_km', 'hc_nox_g_km', 'particules_g_km', 'masse_vide_euro_min_kg', 'masse_vide_euro_max_kg', 'champ_v9', 'date_de_mise_a_jour']
+2013 cl_JUIN_2013-complet3.csv riga saltata ['alfa_romeo', '159', '159', '159_1750_tbi_200ch', 'm10alfvp000g340', '939axn1b52c', 'es', 'non', '12', '147', 'm_6', '11_3', '5_8', '7_8', '182', '0_647', '0_052', '0_032', '', '0_002', '1505', '1505', '715_2007_692_2008euro5', 'juin_13']
+2013 cl_JUIN_2013-complet3.csv riga saltata ['alfa_romeo', '159', '159', '159_2_0_jtdm_170ch_eco', 'm10alfvp000u221', '939axp1b54c', 'go', 'non', '9', '125', 'm_6', '6_6', '4_3', '5_1', '136', '0_192', '', '0_169', '0_19', '0_003', '1565', '1565', '715_2007_692_2008euro5', 'juin_13']
+2013 righe buone 0
+2012 BASE CL MAJ JUIN 2012.csv colonne {'marca': 0, 'fam': 1, 'vers': 3, 'carb': 6, 'ibr': 7, 'kw': 9, 'camb': 10, 'urb': 11, 'ext': 12, 'mix': 13}
+2012 righe buone 40022
+2011 BASE CL MAJ JUIN 2011.xls colonne {'marca': 0, 'fam': 1, 'vers': 3, 'carb': 6, 'kw': 8, 'camb': 9, 'urb': 10, 'ext': 11, 'mix': 12}
+2011 righe buone 37775
+2010 16-fic_etiq_edition_mai_2010.xls colonne {'marca': 0, 'vers': 1, 'carb': 10, 'kw': 4, 'camb': 5, 'urb': 6, 'ext': 7, 'mix': 8}
+2010 righe buone 25317
+2009 12-fic_etiq_edition_avril_2009.xls colonne {'marca': 0, 'vers': 1, 'carb': 10, 'kw': 4, 'camb': 5, 'urb': 6, 'ext': 7, 'mix': 8}
+2009 righe buone 19477
+2008 11-fic_etiq_edition_juillet_2008.xls colonne {'marca': 0, 'vers': 1, 'carb': 10, 'kw': 4, 'camb': 5, 'urb': 6, 'ext': 7, 'mix': 8}
+2008 righe buone 15368
+2007 9-fic_etiq_edition_janvier_2007.xls colonne {'marca': 0, 'vers': 1, 'carb': 10, 'kw': 4, 'camb': 5, 'urb': 6, 'ext': 7, 'mix': 8}
+2007 righe buone 15114
+2006 8-fic_etiq_edition_janvier2006.xls riga saltata ['alfa_romeo', '147_3p_1_6l_ts_105ch', 'mal1301jz595', '937axa1a00h', 'es', '7_0', '77_0', 'm_5', '11_3', '6_4', '8_2', '196_0', 'janvier_2006']
+2006 8-fic_etiq_edition_janvier2006.xls riga saltata ['alfa_romeo', '147_3p_1_6l_ts_120ch', 'mal1401jb597', '937axb1a01h', 'es', '8_0', '88_0', 'm_5', '11_2', '6_4', '8_2', '194_0', 'janvier_2006']
+2006 8-fic_etiq_edition_janvier2006.xls riga saltata ['alfa_romeo', '147_3p_2_0l_selespeed', 'mal1601jx599', '937axc1102h', 'es', '10_0', '110_0', 'm_5', '12_1', '7_0', '8_9', '211_0', 'janvier_2006']
+2006 righe buone 0
+2005 7-fic_etiq_edition_janvier2005.xls colonne {'marca': 0, 'vers': 1, 'carb': 10, 'kw': 4, 'camb': 5, 'urb': 6, 'ext': 7, 'mix': 8}
+2005 righe buone 7975
+2004 6-fic_etiq_edition_jan_2004.xls riga saltata ['marques', 'modeles_versions', 'cnit', 'carburant', 'puiss_administrative', 'puissance_max', 'bv', 'conso_urb', 'conso_ex_urb', 'conso_mixte', 'co2', '']
+2004 6-fic_etiq_edition_jan_2004.xls riga saltata ['volkswagen', 'lupo_3l_tdi_61ch_tiptronic', 'mvw70k1ru464', 'go', '3_0', '45_0', 'a_5', '3_6', '2_7', '3_0', '81_0', 'decembre_2003']
+2004 6-fic_etiq_edition_jan_2004.xls riga saltata ['volkswagen', 'lupo_3l_tdi_61ch_tiptronic', 'mvw70k1rx467', 'go', '3_0', '45_0', 'a_5', '4_2', '2_8', '3_3', '88_0', 'decembre_2003']
+2004 righe buone 0
+2003 4-fic_etiq_edition_01_maj_MARS2003.xls colonne {'marca': 0, 'vers': 1, 'carb': 4, 'kw': 6, 'camb': 7, 'urb': 8, 'ext': 9, 'mix': 10}
+2003 righe buone 5386
+2002 3-fic_etiq_edition_01_maj_dec2002.xls colonne {'marca': 1, 'vers': 2, 'carb': 7, 'kw': 9, 'camb': 10, 'urb': 11, 'ext': 12, 'mix': 13}
+2002 righe buone 5176
+2001 1-fic_etiq_edition_janvier2001.xls riga saltata ['marques', 'modele', 'typ_mines', 'cnit', 'carb', 'cv', 'puiss', 'bv', 'urbain', 'ex_urb', 'mixte', 'co2']
+2001 1-fic_etiq_edition_janvier2001.xls riga saltata ['volkswagen', 'lupo_3l_tdi', 'mvw70c1r4385', '6escanyx01agfd5850021n0h', 'go', '3_0', '45_0', 'a_5', '3_6', '2_7', '3_0', '81_0']
+2001 1-fic_etiq_edition_janvier2001.xls riga saltata ['volkswagen', 'lupo_3l_tdi', 'mvw70c1rx572', '6escayzx01agfd5850021n0h', 'go', '3_0', '45_0', 'a_5', '3_6', '2_7', '3_0', '81_0']
+2001 righe buone 0
+versioni 28082 [('GO', 14377), ('ES', 12889), ('FE', 233), ('GP/ES', 129), ('ES/GP', 122), ('GN/ES', 84), ('ES/GN', 77), ('EH', 70), ('GH', 41), ('GN', 35), ('EE', 21), ('EN', 2), ('GL', 1), ('GN/GS', 1)]
+NUOVE 3605 ['Marque', 'Libellé modèle', 'Modèle', 'Groupe', 'Description Commerciale', 'Energie', 'Carrosserie', 'Cylindrée', 'Gamme', 'Puissance fiscale', 'Puissance maximale', 'Puissance nominale électrique', 'Poids à vide', 'Rapport poids-puissance', 'Type de boite', 'Nombre rapports', 'Conso basse vitesse Min', 'Conso basse vitesse Max', 'Conso moyenne vitesse Min', 'Conso moyenne vitesse Max', 'Conso haute vitesse Min', 'Conso haute vitesse Max', 'Conso T-haute vitesse Min', 'Conso T-haute vitesse Max', 'Conso vitesse mixte Min', 'Conso vitesse mixte Max', 'Conso elec Min', 'Conso elec Max', 'Autonomie elec Min', 'Autonomie elec Max', 'Autonomie elec urbain Min', 'Autonomie elec urbain Max', 'CO2 basse vitesse Min', 'CO2 basse vitesse Max', 'CO2 moyenne vitesse Min', 'CO2 moyenne vitesse Max', 'CO2 haute vitesse Min', 'CO2 haute vitesse Max', 'CO2 T-haute vitesse Min', 'CO2 T-haute vitesse Max', 'CO2 vitesse mixte Min', 'CO2 vitesse mixte Max', 'Essai CO2 type 1', 'Essai HC', 'Essai Nox', 'Essai HCNox', 'Essai particules', 'Masse OM Min', 'Masse OM Max', 'Bonus-Malus', 'Barème Bonus-Malus', 'Prix véhicule']
