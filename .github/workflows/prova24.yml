@@ -1,12 +1,25 @@
-name: Controllo del sito
+name: Quanti punti dei corrieri
 on: { push: { branches: [prova24] } }
 permissions: { contents: write }
 jobs:
-  sito:
+  sonda:
+    strategy: { fail-fast: false, matrix: { fonte: [osm, overture, atp] } }
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          mkdir -p "$RUNNER_TEMP/f"; python3 tools/prova/sito-vero.py 54 partiora.html=b59dd9054245527fa4ec7ee01f2f9328df60f5d231c4515f3771ba04bcb92158 privacy.html=3156469a971f38d2cbbe0aee8613134a9c24693cf5c70040716d0ac8bd5e9953 | tee "$RUNNER_TEMP/f/sito.txt" || true
-          cd "$RUNNER_TEMP/f" && git init -q -b prove-24-sito && git add -A && git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Controllo del sito" && git push -fq "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" HEAD
+      - env: { FONTE: '${{ matrix.fonte }}' }
+        run: |
+          mkdir -p "$RUNNER_TEMP/f"; exec > >(tee "$RUNNER_TEMP/f/$FONTE.txt") 2>&1; set +e
+          if [ $FONTE = osm ]; then sudo apt-get install -yq osmium-tool >/dev/null; pip install -q osmium; curl -fsSL --retry 3 -o i.osm.pbf https://download.geofabrik.de/europe/italy-latest.osm.pbf || curl -fsSL -o i.osm.pbf https://download.openstreetmap.fr/extracts/europe/italy-latest.osm.pbf; osmium tags-filter -R -o p.osm.pbf i.osm.pbf nw/amenity=bank,parcel_locker,post_office,vending_machine,post_depot nw/post_office nw/vending nw/office=courier,logistics nw/shop nw/brand nw/operator; ls -la *.pbf; python sonda/osm.py p.osm.pbf; fi
+          if [ $FONTE = overture ]; then pip install -q duckdb; python sonda/overture.py; fi
+          if [ $FONTE = atp ]; then git clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/alltheplaces/alltheplaces; cd alltheplaces; git ls-tree -r --name-only HEAD locations/spiders | grep -iE 'inpost|gls|/ups|ups_|brt|bartolini|intesa|sanpaolo|poste_it|poste_ita|poste|_it\.py' | head -80; curl -sL https://data.alltheplaces.xyz/runs/latest.json | head -c 700; echo; for s in $(git ls-tree -r --name-only HEAD locations/spiders | grep -iE 'inpost|gls|/ups|ups_|brt|bartolini|intesa|sanpaolo|poste_it|posteit' | sed 's#.*/##; s#\.py##'); do for d in https://alltheplaces-data.openaddresses.io/runs/latest/output; do curl -sL -m 60 -o $s.json -w "$s %{http_code} %{size_download}\n" $d/$s.geojson; python3 -c "
+          import json,sys
+          try: f=json.load(open('$s.json'))['features']
+          except Exception as e: print('   illeggibile',e); sys.exit()
+          i=[x for x in f if x.get('geometry') and 6.6<x['geometry']['coordinates'][0]<18.6 and 35.4<x['geometry']['coordinates'][1]<47.2 and x['properties'].get('addr:country','IT')=='IT']; print('   tutti',len(f),'Italia',len(i))
+          for x in i[:3]: print('     ',json.dumps(x['properties'],ensure_ascii=False)[:500])"; done; done; fi
+          true
+      - if: always()
+        run: |
+          cd "$RUNNER_TEMP/f" && git init -q -b prove-24-corrieri-${{ matrix.fonte }} && git add -A && git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Sonda" && git push -fq "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" HEAD
