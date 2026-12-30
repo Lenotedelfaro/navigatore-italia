@@ -1,10 +1,11 @@
 """Dopo il caricamento: i file sul sito sono quelli consegnati? E api.php inoltra davvero a TomTom senza mostrare la chiave?
 Uso: sito-vero.py versione file=sha256 [file=sha256 ...]     Non scrive mai le risposte per intero."""
-import hashlib, json, sys, urllib.error, urllib.parse, urllib.request
+import hashlib, json, socket, sys, time, urllib.error, urllib.parse, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 CASA = 'https://www.lenotedelfaro.it/app/nav/'; rotte = 0
 def chiedi(u, d=None, h={}):
     r = urllib.request.Request(CASA + u, json.dumps(d).encode() if d is not None else None, {'User-Agent': 'NavigatoreItalia/1.0', 'Cache-Control': 'no-cache', **({'Content-Type': 'application/json'} if d is not None else {}), **h})
-    try: x = urllib.request.urlopen(r, timeout=40); return x.status, x.headers.get('Content-Type', ''), x.read()
+    try: x = urllib.request.urlopen(r, timeout=20); return x.status, x.headers.get('Content-Type', ''), x.read()
     except urllib.error.HTTPError as e: return e.code, e.headers.get('Content-Type', ''), e.read()
     except Exception as e: return 0, type(e).__name__, b''
 def vero(n, si, *a):
@@ -12,8 +13,16 @@ def vero(n, si, *a):
 def j(b):
     try: return json.loads(b)
     except Exception: return {}
-for x in sys.argv[2:]:
-    f, s = x.split('='); c, t, b = chiedi(f); vero(f, hashlib.sha256(b).hexdigest() == s, c, len(b), 'byte')
+# prima si guarda se il sito risponde: senza risposta è inutile aspettare tutte le altre
+t0 = time.time(); c, t, b = chiedi('privacy.html')
+if not c:
+    try: a = socket.getaddrinfo('www.lenotedelfaro.it', 443)[0][4][0]
+    except Exception as e: a = type(e).__name__
+    print(f'il sito non risponde da qui: {t} dopo {time.time() - t0:.0f} secondi, indirizzo {a}'); sys.exit(2)
+print(f'il sito risponde in {time.time() - t0:.1f} secondi')
+attesi = [x.split('=') for x in sys.argv[2:]]
+with ThreadPoolExecutor(3) as gruppo: presi = list(gruppo.map(lambda x: chiedi(x[0]), attesi))
+for (f, s), (c, t, b) in zip(attesi, presi): vero(f, hashlib.sha256(b).hexdigest() == s, c, len(b), 'byte')
 c, t, b = chiedi('api.php', {'azione': 'base', 'tt': 1}); d = j(b); vero('la pagina nuova non riceve la chiave', c == 200 and d.get('traffico') is True and 'tomtom' not in d, c, sorted(d)); vero('versione vista dal sito', str(d.get('pagina')) == sys.argv[1], d.get('pagina'))
 c, t, b = chiedi('api.php', {'azione': 'base'}); k = j(b).get('tomtom') or ''; vero("l'app 2.3 riceve ancora il traffico", c == 200 and len(k) > 10, c)
 pulita = lambda b: not k or k.encode() not in b
