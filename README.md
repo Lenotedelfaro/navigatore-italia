@@ -12,7 +12,8 @@ Navigatore 3D per l'Italia: app Android nativa che funziona anche senza internet
 | Mappa 3D | MapLibre Native, GPU con Vulkan |
 | Veicolo 3D | Filament, GPU |
 | Percorsi offline | BRouter sul telefono, un'alternativa per ogni core del processore |
-| Percorsi online | Valhalla (FOSSGIS), oppure TomTom con traffico se inserisci la tua chiave |
+| Percorsi online | Valhalla (FOSSGIS), oppure TomTom con traffico. La chiave sta in `config.php` sul sito: la pagina web chiede ad `api.php`, che inoltra solo le richieste ammesse e non la rivela |
+| Punti sulla mappa | OpenStreetMap per ospedali, semafori, parcheggi, ristoranti e altri, divisi in quadrati nel ramo `punti` ogni settimana (`tools/punti.py`). Dei semafori si sa solo la posizione, mai il colore |
 | Dati | OpenStreetMap |
 
 Guida e tempi sono indicativi: valgono sempre la segnaletica e le condizioni della strada.
