@@ -8,7 +8,7 @@ I semafori stanno in una riga sola: di loro si conosce solo il posto, mai il col
 """
 import collections, gzip, json, math, pathlib, re, struct, sys, time
 QUI = pathlib.Path(__file__).parent; PASSO = 4
-GENERI = ('ps', 'ospedali', 'ricarica', 'parcheggi', 'ristoranti', 'bar', 'supermercati', 'bancomat', 'poste', 'chiese', 'intesa', 'inpost', 'ups', 'gls', 'brt')
+GENERI = ('ps', 'ospedali', 'ricarica', 'parcheggi', 'ristoranti', 'bar', 'supermercati', 'bancomat', 'poste', 'chiese', 'intesa', 'inpost', 'ups', 'gls', 'brt', 'stazioni')
 g = (QUI.parent / 'app/src/main/assets/comuni/griglia.bin').read_bytes(); NOMI = json.loads((QUI.parent / 'app/src/main/assets/comuni/nomi.json').read_text())
 R, C = struct.unpack('<ii', g[:8]); S, W, DY, DX = 35.4, 6.6, .005, .006
 griglia = []; i = 8
@@ -63,6 +63,8 @@ def genere(t, lati=0):
     a = t.get('amenity', '')
     if t.get('disused') == 'yes' or t.get('abandoned') == 'yes': return None
     if a == 'hospital': return 'ospedali', {'yes': 'ps', 'no': 'Senza pronto soccorso'}.get(t.get('emergency', ''), '')
+    if t.get('railway') in ('station', 'halt'):
+        s = t.get('station', ''); return None if not t.get('name') or s in ('miniature', 'tram') or t.get('usage') == 'tourism' else ('stazioni', {'subway': 'Metropolitana', 'funicular': 'Funicolare'}.get(s, 'Metropolitana' if t.get('subway') == 'yes' else 'Treni'))
     if t.get('access') in CHIUSI: return None
     if a == 'charging_station':
         if t.get('motorcar') == 'no' or t.get('bicycle') in ('yes', 'designated') and t.get('motorcar') != 'yes' and not prese(t): return None
@@ -79,7 +81,7 @@ def genere(t, lati=0):
     if a == 'place_of_worship' and t.get('religion', 'christian') == 'christian':
         c = CULTI.get(t.get('denomination', ''), ''); return None if c == '-' else ('chiese', c)
     return None
-GENERICO = {'ps': 'Pronto soccorso', 'ospedali': 'Ospedale', 'ricarica': 'Colonnina di ricarica', 'parcheggi': 'Parcheggio', 'ristoranti': 'Ristorante', 'bar': 'Bar', 'supermercati': 'Supermercato', 'bancomat': 'Bancomat', 'poste': 'Ufficio postale', 'chiese': 'Chiesa'}
+GENERICO = {'ps': 'Pronto soccorso', 'ospedali': 'Ospedale', 'ricarica': 'Colonnina di ricarica', 'parcheggi': 'Parcheggio', 'ristoranti': 'Ristorante', 'bar': 'Bar', 'supermercati': 'Supermercato', 'bancomat': 'Bancomat', 'poste': 'Ufficio postale', 'chiese': 'Chiesa', 'stazioni': 'Stazione'}
 def nome(k, t):
     n = quale(t, 'name:it', 'name', 'brand', 'operator', 'network') if k not in ('bancomat', 'ricarica') else quale(t, 'operator', 'brand', 'network', 'name')
     n = pulito(n, 60)
@@ -124,7 +126,7 @@ def unici(l, m=60):
             for j in (-1, 0, 1):
                 for y in q.get((k[0], k[1] + i, k[2] + j), []):
                     b = piatto(y[3]); d = metri(x[1:3], y[1:3])
-                    if d < m and (a == b or a == g0 or a in b) and (x[0] != 'parcheggi' or d < 25): doppio = True
+                    if d < (110 if x[0] == 'stazioni' else m) and (a == b or a == g0 or a in b) and (x[0] != 'parcheggi' or d < 25): doppio = True
         if not doppio: q.setdefault(k, []).append(x); o.append(x)
     return o
 def incroci(l, m=42):
@@ -171,7 +173,7 @@ def ospedali(l):
     return altri + tieni
 
 def scrivi(punti, semafori, d):
-    d = pathlib.Path(d); d.mkdir(parents=True, exist_ok=True); data = time.strftime('%Y-%m-%d'); celle = collections.defaultdict(lambda: ([], [])); conto = collections.Counter()
+    d = pathlib.Path(d); d.mkdir(parents=True, exist_ok=True); data = time.strftime('%Y-%m-%dT%H'); celle = collections.defaultdict(lambda: ([], [])); conto = collections.Counter()
     for p in punti:
         c = comune(p[1], p[2])
         if c: celle[math.floor(p[1] * PASSO), math.floor(p[2] * PASSO)][0].append((p, NOMI[c - 1][0])); conto[p[0]] += 1
@@ -195,5 +197,5 @@ if __name__ == '__main__':
         if sum(r[0] == 'poste' for r in marchi) > 10000: punti = [x for x in punti if x[0] != 'poste']
         punti += marchi
     conto = scrivi(punti, incroci(semafori), sys.argv[2])
-    minimi = {'ps': 200, 'ospedali': 300, 'ricarica': 3000, 'parcheggi': 30000, 'ristoranti': 25000, 'bar': 25000, 'supermercati': 8000, 'bancomat': 4000, 'poste': 6000, 'chiese': 20000, 'semafori': 12000}
+    minimi = {'ps': 200, 'ospedali': 300, 'ricarica': 3000, 'parcheggi': 30000, 'ristoranti': 25000, 'bar': 25000, 'supermercati': 8000, 'bancomat': 4000, 'poste': 6000, 'chiese': 20000, 'stazioni': 1500, 'semafori': 12000}
     if '--prova' not in sys.argv: assert all(conto[k] >= n for k, n in minimi.items()), f'dati incompleti: {[k for k, n in minimi.items() if conto[k] < n]}'
