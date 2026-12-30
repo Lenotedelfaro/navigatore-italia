@@ -2,17 +2,20 @@ name: Prova della 2.4
 on: { push: { branches: [prova24] } }
 permissions: { contents: write }
 jobs:
-  servizi:
-    strategy: { fail-fast: false, matrix: { formato: [pc, telefono] } }
+  punti:
+    strategy: { fail-fast: false, matrix: { include: [ { n: 1, solo: 'passaggio dalla 2.3,partenza,orari,ritorno alla 2.3' }, { n: 2, solo: 'regione,grafica,menu,ordine' }, { n: 3, solo: 'regione,elenco,iscritti,riapertura' }, { n: 4, solo: 'regione,categorie' }, { n: 5, solo: 'regione,sosta' }, { n: 6, solo: 'regione,senza rete' } ] } }
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
       - run: |
-          T="$RUNNER_TEMP"; mkdir -p "$T/h" "$T/e" && (cd "$T/e" && npm i --silent esbuild)
-          python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/e/partiora.html"
-          pip install -q playwright && playwright install --with-deps chromium >/dev/null
-          FORMATO=${{ matrix.formato }} python3 tools/prova-html.py "$T/e/partiora.html" "$T/h"
+          T="$RUNNER_TEMP"; mkdir -p "$T/e" "$T/p" "$T/f" "$T/main"; git fetch -q --depth 1 origin main && git archive FETCH_HEAD | tar x -C "$T/main"
+          (cd "$T/e" && npm i --silent esbuild playwright && npx playwright install --with-deps webkit >/dev/null)
+          python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/p/v24.html"; (cd "$T/main" && python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/p/v23.html"); sed 's/\(name="versione" content="\)53/\157/' "$T/p/v23.html" > "$T/p/v23b.html"; sha256sum "$T/p"/* > "$T/f/file.txt"
+          mkdir -p "$T/e/lav" && cp tools/prova/web/*.mjs "$T/e/lav/"
+          SOLO="${{ matrix.solo }}" node "$T/e/lav/punti.mjs" "$T/p" "$T/f" webkit || true
       - if: always()
         run: |
-          cd "$RUNNER_TEMP/h" && git init -q -b prove-241-servizi-${{ matrix.formato }} && git add -A && git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Prova 2.4.1" && git push -fq "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" HEAD
+          cd "$RUNNER_TEMP/f" && rm -rf profilo-* && git init -q -b prove-241-finale-${{ matrix.n }} && git add -A && git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Prova 2.4.1" && git push -fq "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" HEAD
