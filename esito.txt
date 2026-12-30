@@ -1,0 +1,54 @@
+LICENZA fr-lo risorse 17
+   [2015] Emissions de polluants, CO2 et caractéristiques des véhicules c | zip 295854 https://static.data.gouv.fr/resources/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france/20151015-121340/fic_etiq_edition_40-mars-2015.zip
+   [2014] Emissions de polluants, CO2 et caractéristiques des véhicules c | zip 591798 https://static.data.gouv.fr/resources/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france/da84abee-6038-43ea-b316-cdaea2514f66/20140707-092807/carlab-mars-2014-complete.zip
+   Dictionnaire des variables | xlsx 12271 https://static.data.gouv.fr/resources/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france/e4ed13fe-a8c3-41fb-b9a6-73f73da6dc2b/20140707-092807/carlab-annuaire-variable.xlsx
+   [2013] Emissions de polluants, CO2 et caractéristiques des véhicules c | zip 490150 https://static.data.gouv.fr/resources/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france/6ff09b59-84ca-4346-a8d1-3587ed94da15/20140708-001121/carlab-mars-2013-complete.zip
+   [2012] Emissions de polluants, CO2 et caractéristiques des véhicules c | zip 474665 https://static.data.gouv.fr/resources/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france/b6c87a29-2df0-4e23-8837-1a71cdf254b9/20140708-001121/carlab-mars-2012-complete.zip
+   [2011] Emissions de CO2 et caractéristiques des véhicules commercialis | zip 1882471 https://static.data.gouv.fr/resources/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france/cd14cf59-c3c2-4e00-beb5-85a92a4e438a/20140708-001121/carlab-mars-2011-complete.zip
+   [2010] Emissions de CO2 et caractéristiques des véhicules commercialis | zip 2413550 https://static.data.gouv.fr/resources/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france/dffe2017-5e55-4ab3-995f-cb5bab905978/20140708-001121/carlab-mars-2010-complete.zip
+   [2009] Emissions de CO2 et caractéristiques des véhicules commercialis | zip 2122549 https://static.data.gouv.fr/resources/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france/5a7ad8be-34c7-491d-ac60-ec0e9d063838/20140708-001121/carlab-mars-2009-complete.zip
+   [2008] Emissions de CO2 et caractéristiques des véhicules commercialis | zip 1511421 https://static.data.gouv.fr/resources/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france/84600896-331d-4553-b1fd-d13abb4a8715/20140708-001121/carlab-mars-2008-complete.zip
+   [2007] Emissions de CO2 et caractéristiques des véhicules commercialis | zip 766205 https://static.data.gouv.fr/resources/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france/c88e1772-f773-454a-9dd3-73fa15cb11e7/20140708-001121/carlab-mars-2007-complete.zip
+   [2006] Emissions de CO2 et caractéristiques des véhicules commercialis | zip 920256 https://static.data.gouv.fr/resources/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france/2c204db4-f992-4bae-aa3f-bb76315f745c/20140708-001121/carlab-mars-2006-complete.zip
+   [2006] Emissions de CO2 et caractéristiques des véhicules commercialis | zip 920256 https://static.data.gouv.fr/resources/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france/ac3d623e-16c2-4f7e-b0e8-88b4913c4ac8/20140708-001121/carlab-mars-2006-complete.zip
+   [2005] Emissions de CO2 et caractéristiques des véhicules commercialis | zip 947329 https://static.data.gouv.fr/resources/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france/abecde3f-1fb5-4ce0-aed0-e1e747d90a39/20140708-001121/carlab-mars-2005-complete.zip
+   [2004] Emissions de CO2 et caractéristiques des véhicules commercialis | zip 864590 https://static.data.gouv.fr/resources/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france/5d801a18-965f-4fdb-98de-12f6b3c7237e/20140708-001121/carlab-mars-2004-complete.zip
+   [2003] Emissions de CO2 et caractéristiques des véhicules commercialis | zip 622428 https://static.data.gouv.fr/resources/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france/9259f32e-09d0-412a-b7b4-8034f7d102e6/20140708-001121/carlab-mars-2003-complete.zip
+   [2002] Emissions de CO2 et caractéristiques des véhicules commercialis | 7z 391515 https://static.data.gouv.fr/resources/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france/33754f80-60a7-4e32-9558-2d568053e1a8/20140708-001121/carlab-mars-2002-complete.7z
+   [2001] Emissions de CO2 et caractéristiques des véhicules commercialis | zip 320713 https://static.data.gouv.fr/resources/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france/4c5fe711-fe26-4def-81c2-15748ee98fdd/20140708-001121/carlab-mars-2001-complete.zip
+== 2015 fic_etiq_edition_40-mars-2015.csv 4415781
+  RIGHE 20881
+  TESTA lib_mrq_doss;lib_mod_doss;mrq_utac;mod_utac;dscom;cnit;tvv;energ;hybride;puiss_admin;puiss_max;puiss_heure;typ_boite_nb_rapp;conso_urb_93;conso_exurb;conso_mixte;co2_mixte;co_typ_1;hc;nox;hcnox;ptcl;masse_ordma_min;masse_ordma_max;champ_v9;date_maj
+   SEDICI 16
+      FIAT ;SEDICI ;FIAT ;SEDICI ;SEDICI 1.6 16V BVA ;M10FATVP000C001 ;FYA21SAT ;ES ;non ;7;88;;A 4 ;9.2;5.9;7.2;165;0.082;0.029;0.01;;;1230;1230;715/2007*692/2008EURO5 ;juin-14
+      FIAT ;SEDICI ;FIAT ;SEDICI ;SEDICI 1.6 16V BVA ;M10FATVP001P304 ;FYA21SAT ;ES ;non ;7;88;;A 4 ;8.7;5.6;6.7;155;0.082;0.029;0.01;;;1230;1230;715/2007*692/2008EURO5 ;juin-14
+      FIAT ;SEDICI ;FIAT ;SEDICI ;SEDICI 1.6 16V 4x2 (120ch) ;M10FATVP000D002 ;FYA21SMT ;ES ;non ;7;88;;M 5 ;7.9;5.2;6.2;143;0.419;0.054;0.005;;;1215;1215;715/2007*692/2008EURO5 ;juin-14
+      FIAT ;SEDICI ;FIAT ;SEDICI ;SEDICI 1.6 16V 4x2 ;M10FATVP001R305 ;FYA21SMT ;ES ;non ;7;88;;M 5 ;7.9;5.1;6.2;141;0.419;0.054;0.005;;;1215;1215;715/2007*692/2008EURO5 ;juin-14
+   SORENTO 2
+      KIA ;SORENTO ;KIA ;SORENTO ;SORENTO 2.2 diesel CRDi (200ch) ISG BVA6 4x4 7PL ;M10K1AVP0028309 ;UMC7D24A63BZ1 ;GO ;non ;12;147;;A 6 ;7.7;6.1;6.7;177;0.076;;0.042;0.08;0;1953;1953;715/2007*136/2014EURO6 ;mars-15
+      KIA ;SORENTO ;KIA ;SORENTO ;SORENTO 2.2 diesel CRDi (200ch) ISG BVM6 4x4 7PL ;M10K1AVP002Y299 ;UMC7D24M62BZ1 ;GO ;non ;12;147;;M 6 ;7.6;5.3;6.1;161;0.084;;0.052;0.079;0;1932;1932;715/2007*136/2014EURO6 ;mars-15
+   PANDA 38
+      FIAT ;PANDA ;FIAT ;PANDA ;PANDA 1.2 (69ch) ;M10FATVP001P084 ;169AXF1A08C ;ES ;non ;4;51;;M 5 ;6.3;3.9;4.8;110;0.294;0.042;0.019;;;935;1009;715/2007*692/2008EURO5 ;juin-14
+      FIAT ;PANDA ;FIAT ;PANDA ;PANDA 1.2 (69ch) 5PL ;M10FATVP001P085 ;169AXF1A08D ;ES ;non ;4;51;;M 5 ;6.3;3.9;4.8;110;0.294;0.042;0.019;;;935;1000;715/2007*692/2008EURO5 ;juin-14
+      FIAT ;PANDA ;FIAT ;PANDA ;PANDA 4x4 1.2 (69ch) ;M10FATVP0000934 ;169AXF2A09C ;ES ;non ;5;51;;M 5 ;7.3;5.3;6;139;0.249;0.039;0.026;;;1055;1142;715/2007*692/2008EURO5 ;juin-14
+      FIAT ;PANDA ;FIAT ;PANDA ;PANDA 4x4 1.3 MultiJet (75ch) ;M10FATVP001M143 ;169AXG2A11C ;GO ;non ;5;55;;M 5 ;6.4;4;4.9;128;0.348;;0.172;0.23;0.001;1150;1240;715/2007*692/2008EURO5 ;juin-14
+== 2012 BASE CL MAJ JUIN 2012.csv 7746427
+  RIGHE 40053
+  TESTA lib_mrq;lib_mod_doss;lib_mod;dscom;cnit;tvv;typ_cbr;hybride;puiss_admin_98;puiss_max;typ_boite_nb_rapp;conso_urb;conso_exurb;conso_mixte;co2;co_typ_1;hc;nox;hcnox;ptcl;masse_ordma_min;masse_ordma_max;champ_v9;date_maj;Carrosserie;gamme
+   SEDICI 16
+      FIAT;SEDICI;SEDICI;SEDICI 1.6 16V BVA;M10FATVP000C001;FYA21SAT;ES;non;7;88;A 4;9,2;5,9;7,2;165;0,082;0,029;0,01;;;1230;1230;715/2007*692/2008EURO5;;TS TERRAINS/CHEMINS;INFERIEURE
+      FIAT;SEDICI;SEDICI;SEDICI 1.6 16V 4x2 (120ch);M10FATVP000D002;FYA21SMT;ES;non;7;88;M 5;7,9;5,2;6,2;143;0,419;0,054;0,005;;;1215;1215;715/2007*692/2008EURO5;;TS TERRAINS/CHEMINS;INFERIEURE
+      FIAT;SEDICI;SEDICI;SEDICI 1.6 16V 4x4 (120ch);M10FATVP000F004;FYB21SMT;ES;non;7;88;M 5;8,2;5,5;6,5;149;0,295;0,048;0,005;;;1275;1275;715/2007*692/2008EURO5;;TS TERRAINS/CHEMINS;INFERIEURE
+      FIAT;SEDICI;SEDICI;SEDICI 1.6 16V BVA;M10FATVP000W991;FYA21VAT;ES;non;7;88;A 4;9,2;5,9;7,2;165;0,082;0,029;0,01;;;1230;1230;715/2007*692/2008EURO5;;TS TERRAINS/CHEMINS;INFERIEURE
+   SORENTO 3
+      KIA;SORENTO;SORENTO;SORENTO 2.2 CRDi (197ch) BVM6 7PL;M10K1AVP0007964;XMF7D14A62AZ1;GO;non;12;145;A 6;9,3;6,2;7,4;194;0,139;;0,136;0,139;0,002;1920;2008;715/2007*692/2008EURO5;;TS TERRAINS/CHEMINS;SUPERIEURE
+      KIA;SORENTO;SORENTO;SORENTO 2.2 CRDi (197ch) BVA6 7PL;M10K1AVP0008965;XMF7D14M62AZ1;GO;non;12;145;M 6;8,8;5,5;6,7;177;0,247;;0,132;0,16;0,001;1890;1975;715/2007*692/2008EURO5;;TS TERRAINS/CHEMINS;SUPERIEURE
+      KIA;SORENTO;SORENTO;SORENTO 2.2 CRDi (197ch) BVM6 5PL;M10K1AVP000Y955;XMF5D14M62AZ1;GO;non;12;145;M 6;8,6;5,4;6,6;174;0,247;;0,132;0,16;0,001;1835;1919;715/2007*692/2008EURO5;;TS TERRAINS/CHEMINS;SUPERIEURE
+   PANDA 27
+      FIAT;PANDA;PANDA;PANDA 4x4 1.2 (69ch);M10FATVP0000934;169AXF2A09C;ES;non;5;51;M 5;7,3;5,3;6;139;0,249;0,039;0,026;;;1055;1142;715/2007*692/2008EURO5;;TS TERRAINS/CHEMINS;INFERIEURE
+      FIAT;PANDA;PANDA;PANDA 4x4 1.3 MultiJet (75ch);M10FATVP001M143;169AXG2A11C;GO;non;5;55;M 5;6,4;4;4,9;128;0,348;;0,172;0,23;0,001;1150;1240;715/2007*692/2008EURO5;;TS TERRAINS/CHEMINS;INFERIEURE
+      FIAT;PANDA;PANDA;PANDA 4x4 1.3 MultiJet (75ch) 5PL;M10FATVP001N144;169AXG2A11D;GO;non;5;55;M 5;6,4;4;4,9;128;0,348;;0,172;0,23;0,001;1150;1220;715/2007*692/2008EURO5;;TS TERRAINS/CHEMINS;INFERIEURE
+      FIAT;PANDA;PANDA;PANDA 1.2 (69ch);M10FATVP001P084;169AXF1A08C;ES;non;4;51;M 5;6,3;3,9;4,8;110;0,294;0,042;0,019;;;935;1009;715/2007*692/2008EURO5;;BERLINE;INFERIEURE
+== 2010 16-fic_etiq_edition_mai_2010.xls 16806912
+== 2008 11-fic_etiq_edition_juillet_2008.xls 8755712
+== 2007 9-fic_etiq_edition_janvier_2007.xls 3679232
