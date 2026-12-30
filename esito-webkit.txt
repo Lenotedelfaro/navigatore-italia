@@ -1,0 +1,26 @@
+motore webkit 27.2
+OK   regione salvata con i suoi punti Molise salvata: funziona anche senza internet
+OK   i punti della regione restano sul dispositivo 21
+OK   la mappa è disegnata 4287 colori
+OK   il veicolo 3D c’è
+ERRORE null is not an object (evaluating 'this.style.getSource')
+OK   dopo una pausa della grafica la mappa torna 4287 colori
+OK   e torna anche il veicolo 3D
+OK   il menu ha ventisette categorie
+OK   anche tabacchi si accende qui
+OK   e si spegne
+OK   una categoria si accende
+OK   la distanza si sceglie
+OK   il menu si chiude
+OK   nessun simbolo sopra un altro {"n":26,"sopra":0,"uniti":6,"semafori":0}
+OK   i vicini si uniscono, i semafori no
+OK   c’è posto per tutte le categorie accese farmacie benzinai semafori parcheggi poste bancomat supermercati chiese ristoranti bar
+OK   un tocco apre l’elenco 2
+OK   dall’elenco alla scheda
+OK   filtro 1 km 977
+OK   filtro 5 km 2452
+OK   filtro 25 km 2452
+OK   ridisegno veloce 10 ms
+OK   nessun errore nella pagina []
+OK   la chiave non è mai chiesta dalla 2.4 180
+23 prove superate su 23
