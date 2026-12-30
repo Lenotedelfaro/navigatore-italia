@@ -1,14 +1,14 @@
 """Punti di interesse italiani da OpenStreetMap, divisi in quadrati di un quarto di grado da mostrare sulla mappa.
 
-Uso: python punti.py filtrato.osm.pbf cartella   (serve osmium; il file è già ridotto con osmium tags-filter, vedi punti.yml)
-Fonte: © OpenStreetMap contributors, ODbL.
+Uso: python punti.py filtrato.osm.pbf cartella [marchi.json.gz]   (serve osmium; il file è già ridotto con osmium tags-filter, vedi punti.yml)
+Fonte: © OpenStreetMap contributors, ODbL. Poste, Intesa Sanpaolo, InPost e corrieri arrivano da marchi.py.
 Scrive indice.json e, per ogni quadrato, <riga>_<colonna>.gz. La prima riga dice versione, angolo del quadrato e data, la seconda i comuni.
 Poi una riga per punto: genere, nord e est in centomillesimi di grado dall'angolo, nome, via, comune, telefono, orari, altro.
 I semafori stanno in una riga sola: di loro si conosce solo il posto, mai il colore.
 """
 import collections, gzip, json, math, pathlib, re, struct, sys, time
 QUI = pathlib.Path(__file__).parent; PASSO = 4
-GENERI = ('ps', 'ospedali', 'ricarica', 'parcheggi', 'ristoranti', 'bar', 'supermercati', 'bancomat', 'poste', 'chiese')
+GENERI = ('ps', 'ospedali', 'ricarica', 'parcheggi', 'ristoranti', 'bar', 'supermercati', 'bancomat', 'poste', 'chiese', 'intesa', 'inpost', 'ups', 'gls', 'brt', 'stazioni')
 g = (QUI.parent / 'app/src/main/assets/comuni/griglia.bin').read_bytes(); NOMI = json.loads((QUI.parent / 'app/src/main/assets/comuni/nomi.json').read_text())
 R, C = struct.unpack('<ii', g[:8]); S, W, DY, DX = 35.4, 6.6, .005, .006
 griglia = []; i = 8
@@ -56,6 +56,7 @@ def parcheggio(t):
     p = t.get('parking', ''); n = re.match(r'\d+$', t.get('capacity', '')); f = t.get('fee', '')
     return ', '.join(filter(None, ['Coperto' if p in ('underground', 'multi-storey') else '', 'gratis' if f == 'no' else 'a pagamento' if f and f != 'no' else '', f'{n[0]} posti' if n and int(n[0]) else ''])).strip()
 def sistema(s): return s[:1].upper() + s[1:]
+CORRIERI = {'brt': r'\b(brt|bartolini)\b|fermo ?point', 'gls': r'\bgls\b', 'ups': r'\bups\b'}
 CHIUSI = {'private', 'no', 'customers', 'employees', 'residents', 'permit', 'delivery', 'members'}
 PRONTO = re.compile(r'pronto\s+soccorso|dipartimento (di |d.)?emergenza', re.I); NON_PRONTO = re.compile(r'veterin|animal|dentist|odonto|informatic|auto|pc\b|computer', re.I)
 def genere(t, lati=0):
@@ -63,7 +64,14 @@ def genere(t, lati=0):
     a = t.get('amenity', '')
     if t.get('disused') == 'yes' or t.get('abandoned') == 'yes': return None
     if a == 'hospital': return 'ospedali', {'yes': 'ps', 'no': 'Senza pronto soccorso'}.get(t.get('emergency', ''), '')
+    if t.get('railway') in ('station', 'halt'):
+        s = t.get('station', ''); return None if not t.get('name') or s in ('miniature', 'tram') or t.get('usage') == 'tourism' else ('stazioni', {'subway': 'Metropolitana', 'funicular': 'Funicolare'}.get(s, 'Metropolitana' if t.get('subway') == 'yes' and t.get('train') != 'yes' else ''))
     if t.get('access') in CHIUSI: return None
+    if a in ('parcel_locker', 'post_office', 'post_depot') or t.get('office') in ('courier', 'logistics'):
+        chi = ' '.join(t.get(c, '') for c in ('name', 'brand', 'operator', 'network'))
+        if not re.search(r'(?i)poste italiane', chi):
+            for k, r in CORRIERI.items():
+                if re.search(r, chi, re.I): return k, 'Armadietto per ritirare i pacchi' if a == 'parcel_locker' else 'Negozio dove ritirare e spedire' if a == 'post_office' else 'Sede ' + k.upper()
     if a == 'charging_station':
         if t.get('motorcar') == 'no' or t.get('bicycle') in ('yes', 'designated') and t.get('motorcar') != 'yes' and not prese(t): return None
         return 'ricarica', prese(t)
@@ -79,7 +87,7 @@ def genere(t, lati=0):
     if a == 'place_of_worship' and t.get('religion', 'christian') == 'christian':
         c = CULTI.get(t.get('denomination', ''), ''); return None if c == '-' else ('chiese', c)
     return None
-GENERICO = {'ps': 'Pronto soccorso', 'ospedali': 'Ospedale', 'ricarica': 'Colonnina di ricarica', 'parcheggi': 'Parcheggio', 'ristoranti': 'Ristorante', 'bar': 'Bar', 'supermercati': 'Supermercato', 'bancomat': 'Bancomat', 'poste': 'Ufficio postale', 'chiese': 'Chiesa'}
+GENERICO = {'ps': 'Pronto soccorso', 'ospedali': 'Ospedale', 'ricarica': 'Colonnina di ricarica', 'parcheggi': 'Parcheggio', 'ristoranti': 'Ristorante', 'bar': 'Bar', 'supermercati': 'Supermercato', 'bancomat': 'Bancomat', 'poste': 'Ufficio postale', 'chiese': 'Chiesa', 'stazioni': 'Stazione', 'brt': 'BRT (Bartolini)', 'gls': 'GLS', 'ups': 'UPS'}
 def nome(k, t):
     n = quale(t, 'name:it', 'name', 'brand', 'operator', 'network') if k not in ('bancomat', 'ricarica') else quale(t, 'operator', 'brand', 'network', 'name')
     n = pulito(n, 60)
@@ -124,7 +132,7 @@ def unici(l, m=60):
             for j in (-1, 0, 1):
                 for y in q.get((k[0], k[1] + i, k[2] + j), []):
                     b = piatto(y[3]); d = metri(x[1:3], y[1:3])
-                    if d < m and (a == b or a == g0 or a in b) and (x[0] != 'parcheggi' or d < 25): doppio = True
+                    if d < (110 if x[0] == 'stazioni' else m) and (a == b or a == g0 or a in b) and (x[0] != 'parcheggi' or d < 25): doppio = True
         if not doppio: q.setdefault(k, []).append(x); o.append(x)
     return o
 def incroci(l, m=42):
@@ -171,7 +179,7 @@ def ospedali(l):
     return altri + tieni
 
 def scrivi(punti, semafori, d):
-    d = pathlib.Path(d); d.mkdir(parents=True, exist_ok=True); data = time.strftime('%Y-%m-%d'); celle = collections.defaultdict(lambda: ([], [])); conto = collections.Counter()
+    d = pathlib.Path(d); d.mkdir(parents=True, exist_ok=True); data = time.strftime('%Y-%m-%dT%H'); celle = collections.defaultdict(lambda: ([], [])); conto = collections.Counter()
     for p in punti:
         c = comune(p[1], p[2])
         if c: celle[math.floor(p[1] * PASSO), math.floor(p[2] * PASSO)][0].append((p, NOMI[c - 1][0])); conto[p[0]] += 1
@@ -189,6 +197,13 @@ def scrivi(punti, semafori, d):
 
 if __name__ == '__main__':
     punti, semafori, entrate = leggi(sys.argv[1]); print(len(punti), 'punti,', len(semafori), 'semafori,', len(entrate), 'ingressi di pronto soccorso')
-    punti = ospedali(unici(pronto(punti, entrate))); conto = scrivi(punti, incroci(semafori), sys.argv[2])
-    minimi = {'ps': 200, 'ospedali': 300, 'ricarica': 3000, 'parcheggi': 30000, 'ristoranti': 25000, 'bar': 25000, 'supermercati': 8000, 'bancomat': 4000, 'poste': 6000, 'chiese': 20000, 'semafori': 12000}
+    punti = ospedali(unici(pronto(punti, entrate)))
+    if len(sys.argv) > 3 and pathlib.Path(sys.argv[3]).exists():  # gli elenchi delle catene sono più completi della mappa: per la posta prendono il suo posto
+        marchi = [r + [0] for r in json.loads(gzip.decompress(pathlib.Path(sys.argv[3]).read_bytes()))]
+        if sum(r[0] == 'poste' for r in marchi) > 10000: punti = [x for x in punti if x[0] != 'poste']
+        for k in CORRIERI:  # i pochi che stanno solo in OpenStreetMap si aggiungono, gli altri ci sono già
+            loro = [r for r in marchi if r[0] == k]; miei = [x for x in punti if x[0] == k and not any(abs(x[1] - r[1]) < .003 and metri(x[1:3], r[1:3]) < 150 for r in loro)]; print(k, len(loro), 'dagli elenchi e', len(miei), 'da OpenStreetMap'); marchi += miei
+        punti = [x for x in punti if x[0] not in CORRIERI] + marchi
+    conto = scrivi(punti, incroci(semafori), sys.argv[2])
+    minimi = {'ps': 200, 'ospedali': 300, 'ricarica': 3000, 'parcheggi': 30000, 'ristoranti': 25000, 'bar': 25000, 'supermercati': 8000, 'bancomat': 4000, 'poste': 6000, 'chiese': 20000, 'stazioni': 1500, 'semafori': 12000}
     if '--prova' not in sys.argv: assert all(conto[k] >= n for k, n in minimi.items()), f'dati incompleti: {[k for k, n in minimi.items() if conto[k] < n]}'
