@@ -4,4 +4,5 @@ mkdir -p sito finto && cp server/api.php sito/ && cp tools/prova/finto-google.ph
 (cd finto && nohup php -S 127.0.0.1:8098 r.php > /dev/null 2>&1 &)
 (cd sito && PHP_CLI_SERVER_WORKERS=4 nohup php -S 127.0.0.1:8099 > ../sito.log 2>&1 &)
 sleep 2
+python3 tools/prova/traffico.py
 python3 tools/prova/amici.py

@@ -58,15 +58,22 @@ async function valhalla(q) {
   return rs;
 }
 const TT = { DEPART: 'parti', ARRIVE: 'arrivo', ARRIVE_LEFT: 'arrivo', ARRIVE_RIGHT: 'arrivo', TURN_RIGHT: 'dx', TURN_LEFT: 'sx', BEAR_RIGHT: 'legg_dx', BEAR_LEFT: 'legg_sx', SHARP_RIGHT: 'str_dx', SHARP_LEFT: 'str_sx', KEEP_RIGHT: 'tieni_dx', KEEP_LEFT: 'tieni_sx', MAKE_UTURN: 'inversione', TRY_MAKE_UTURN: 'inversione', TAKE_EXIT: 'uscita_dx', MOTORWAY_EXIT_RIGHT: 'uscita_dx', MOTORWAY_EXIT_LEFT: 'uscita_sx', TAKE_FERRY: 'traghetto', ENTER_MOTORWAY: 'immissione', ENTER_FREEWAY: 'immissione', ENTER_HIGHWAY: 'immissione', ENTRANCE_RAMP: 'immissione' };
+// Con una chiave personale si parla con TomTom direttamente; con 'sito' risponde il sito, che ci mette la sua chiave senza mostrarla.
+const casa = () => new URL(globalThis.SITO ?? 'api.php', location.href).href;
+/** Indirizzo dei riquadri di traffico e satellite. */
+export const riquadriTT = (via, chiave) => chiave === 'sito' ? `${casa()}?tt=${via}` : `https://api.tomtom.com${via}?key=${encodeURIComponent(chiave)}`;
+/** Percorsi, ricerca e velocità: al sito le coordinate vanno nel corpo, così non restano scritte nei registri del server. */
+export const chiediTT = (via, chiave, u, { signal, corpo } = {}) => chiave === 'sito' ? fetch(casa(), { signal, method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ azione: 'tt', via, u: String(u).replaceAll('+', '%20'), corpo }) })
+  : fetch(`https://api.tomtom.com${via}?key=${encodeURIComponent(chiave)}&${u}`, corpo ? { signal, method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) } : { signal });
 async function tomtom(q, chiave, riquadri = []) {
   riquadri = [...(q.dietro ?? []), ...riquadri];
-  const f = (p) => p[1].toFixed(6) + ',' + p[0].toFixed(6), u = new URLSearchParams({ key: chiave, traffic: 'true', instructionsType: 'text', language: 'it-IT', travelMode: { auto: 'car', moto: 'motorcycle', piedi: 'pedestrian' }[q.modo], routeType: q.panoramiche && q.modo !== 'piedi' ? 'thrilling' : 'fastest' });
+  const f = (p) => p[1].toFixed(6) + ',' + p[0].toFixed(6), u = new URLSearchParams({ traffic: 'true', instructionsType: 'text', language: 'it-IT', travelMode: { auto: 'car', moto: 'motorcycle', piedi: 'pedestrian' }[q.modo], routeType: q.panoramiche && q.modo !== 'piedi' ? 'thrilling' : 'fastest' });
   for (const s of ['motorway', 'tollRoad', 'speedLimit']) u.append('sectionType', s);
   if (q.modo !== 'piedi') { if (q.caselli) u.append('avoid', 'tollRoads'); if (q.autostrade) u.append('avoid', 'motorways'); if (!q.sterrate) u.append('avoid', 'unpavedRoads'); }
   if (q.traghetti) u.append('avoid', 'ferries'); if (!q.panoramiche) u.append('maxAlternatives', '2');
   // senza la direzione di marcia il servizio propone volentieri di tornare indietro
   if (q.direzione >= 0 && q.modo !== 'piedi') u.set('vehicleHeading', String(Math.round(q.direzione) % 360));
-  const x = await fetch(`https://api.tomtom.com/routing/1/calculateRoute/${f(q.da)}:${f(q.a)}/json?${u}`, riquadri.length ? { signal: AbortSignal.timeout(q.attesa ?? 25000), method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ avoidAreas: { rectangles: riquadri.slice(0, 10).map(([s, w, n, e]) => ({ southWestCorner: { latitude: s, longitude: w }, northEastCorner: { latitude: n, longitude: e } })) } }) } : { signal: AbortSignal.timeout(q.attesa ?? 25000) }); if (!x.ok) throw new Error('traffico ' + x.status);
+  const x = await chiediTT(`/routing/1/calculateRoute/${f(q.da)}:${f(q.a)}/json`, chiave, u, { signal: AbortSignal.timeout(q.attesa ?? 25000), corpo: riquadri.length ? { avoidAreas: { rectangles: riquadri.slice(0, 10).map(([s, w, n, e]) => ({ southWestCorner: { latitude: s, longitude: w }, northEastCorner: { latitude: n, longitude: e } })) } } : undefined }); if (!x.ok) throw new Error('traffico ' + x.status);
   return (await x.json()).routes.map((o) => {
     const r = crea(o.legs.flatMap((l) => l.points.map((p) => [p.longitude, p.latitude]))); let li = 0, lt = 0;
     for (const i of o.guidance?.instructions ?? []) { const idx = Math.min(i.pointIndex, r.pts.length - 1); riempi(r, li, idx, lt, i.travelTimeInSeconds); li = idx; lt = i.travelTimeInSeconds; r.man.push({ tipo: i.maneuver.startsWith('ROUNDABOUT') ? 'rotatoria' : TT[i.maneuver] ?? 'dritto', idx, exit: i.roundaboutExitNumber ?? 0, via: i.street ?? '', ref: i.roadNumbers?.[0] ?? '' }); }
@@ -219,7 +226,9 @@ export class Guida {
     if (!this.fuori) s.di = this.parla(k, s, v);
     return s;
   }
-  parla(k, s, v) {
+  /** Con [tappa] il percorso finisce a una sosta: non si dice “a destinazione”. */
+  parla(k, s, v) { const t = this.di(k, s, v); return this.tappa && t ? t.replace('arriverai a destinazione', 'arriverai alla sosta').replace(/ei arrivato( a destinazione)?/, 'ei arrivato alla sosta') : t; }
+  di(k, s, v) {
     const lungo = this.modo === 'piedi' ? 60 : v > 25 ? 1500 : v > 15 ? 600 : 250, ora = this.modo === 'piedi' ? 18 : Math.max(35, v * 4.5), min = (t) => t[0].toLowerCase() + t.slice(1);
     if (!this.via) { this.via = true; if (s.tra > 400) { this.detta = k; this.fase = s.tra > lungo ? 1 : 2; return frase(this.r.man[0]) + '. Prosegui per ' + voceMetri(s.tra) + '.'; } }
     if (k !== this.detta) { this.detta = k; this.fase = 0; }
@@ -261,9 +270,11 @@ export function intreccia(t, a, b) { const o = []; for (let i = 0; i < Math.max(
 /** Vero se ogni parola scritta comincia una parola del luogo. */
 export function somiglia(t, nome) { const q = parole(t, false), p = parole(nome); return !!q.length && q.every((a) => p.some((b) => b.startsWith(a))); }
 /** Negozi, vie, numeri civici e paesi da TomTom, che conosce molte attività assenti in OpenStreetMap. */
+/** Il testo cercato: al sito va com'è, ci pensa lui a scriverlo nell'indirizzo. */
+const cerco = (t, chiave) => chiave === 'sito' ? t.replace(/[/?#]/g, ' ').slice(0, 100) : encodeURIComponent(t);
 export async function cercaTomTom(t, vicino, segnale, chiave) {
-  const u = new URLSearchParams({ key: chiave, typeahead: 'true', countrySet: 'IT', language: 'it-IT', limit: '8' }); if (vicino) { u.set('lat', vicino[1].toFixed(4)); u.set('lon', vicino[0].toFixed(4)); }
-  const x = await fetch(`https://api.tomtom.com/search/2/search/${encodeURIComponent(t)}.json?${u}`, { signal: segnale }); if (!x.ok) return [];
+  const u = new URLSearchParams({ typeahead: 'true', countrySet: 'IT', language: 'it-IT', limit: '8' }); if (vicino) { u.set('lat', vicino[1].toFixed(4)); u.set('lon', vicino[0].toFixed(4)); }
+  const x = await chiediTT(`/search/2/search/${cerco(t, chiave)}.json`, chiave, u, { signal: segnale }); if (!x.ok) return [];
   return (await x.json()).results.map((o) => {
     const d = o.address, via = [d.streetName, d.streetNumber].filter(Boolean).join(' '), paese = o.type === 'Geography', c = d.municipality ?? '', nome = o.poi?.name ?? (paese || !via ? (d.freeformAddress ?? '').replace(/^\d{5} /, '').split(',')[0] : via);
     const q = o.entryPoints?.find((e) => e.type === 'main')?.position ?? o.position; // di un negozio conta l'ingresso
@@ -275,7 +286,7 @@ export async function esatta(l, chiave) {
   const vicino = (p) => dist(p, l.p) < 12000, qui = `lat=${l.p[1].toFixed(4)}&lon=${l.p[0].toFixed(4)}`, s = AbortSignal.timeout(5000);
   if (chiave) {
     const r = (await cercaTomTom(l.nome + ' ' + l.comune, l.p, s, chiave)).find((x) => x.negozio && vicino(x.p) && somiglia(l.nome, x.nome)); if (r) return { ...l, p: r.p, dove: r.dove || l.dove, incerto: false };
-    if (l.via) { const x = await fetch(`https://api.tomtom.com/search/2/geocode/${encodeURIComponent(l.via + ', ' + l.comune)}.json?key=${chiave}&countrySet=IT&limit=1&${qui}`, { signal: s }), o = x.ok ? (await x.json()).results[0] : null; if (o && /Address|Street|Cross/.test(o.type)) { const q = o.entryPoints?.find((e) => e.type === 'main')?.position ?? o.position; if (vicino([q.lon, q.lat])) return { ...l, p: [q.lon, q.lat], incerto: false }; } }
+    if (l.via) { const x = await chiediTT(`/search/2/geocode/${cerco(l.via + ', ' + l.comune, chiave)}.json`, chiave, `countrySet=IT&limit=1&${qui}`, { signal: s }), o = x.ok ? (await x.json()).results[0] : null; if (o && /Address|Street|Cross/.test(o.type)) { const q = o.entryPoints?.find((e) => e.type === 'main')?.position ?? o.position; if (vicino([q.lon, q.lat])) return { ...l, p: [q.lon, q.lat], incerto: false }; } }
   } else if (l.via) { const r = (await cerca(l.via + ' ' + l.comune, l.p, s, false)).find((x) => vicino(x.p)); if (r) return { ...l, p: r.p, incerto: false }; }
   return null;
 }

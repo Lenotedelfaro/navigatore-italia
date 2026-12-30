@@ -25,9 +25,22 @@ I = {
  'coda': (30, 28, '<path d="M15 3l12.500 22h-25z" fill="#fff" stroke="#c8171e" stroke-width="3" stroke-linejoin="round"/><path d="M15 11v6.500M15 21v.2" stroke="#14202b" stroke-width="2.600" stroke-linecap="round"/>'),
  'arrivo': (36, 46, '<path d="M18 44C8 31 3 25 3 17.500a15 15 0 0 1 30 0C33 25 28 31 18 44z" fill="#c8171e" stroke="#fff" stroke-width="2.500"/><circle cx="18" cy="17.500" r="5.500" fill="#fff"/>'),
  'sosta': (36, 46, '<path d="M18 44C8 31 3 25 3 17.500a15 15 0 0 1 30 0C33 25 28 31 18 44z" fill="#0b4ea2" stroke="#fff" stroke-width="2.500"/><path d="M14 25V10.500h5a4.200 4.200 0 0 1 0 8.400h-5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'),
+ # punti di interesse della 2.4. Il semaforo è sempre bianco e grigio: della luce non si sa niente
+ 'ps': (26, 26, '<rect x="1" y="1" width="24" height="24" rx="7" fill="#fff" stroke="#c8171e" stroke-width="2"/><path d="M13 8v10M8 13h10" fill="none" stroke="#c8171e" stroke-width="4.200" stroke-linecap="round"/>'),
+ 'ricarica': (26, 26, tondo('#00798c', '<path d="M14.500 6.500L8.500 14h4l-1 5.500 6-7.500h-4z" fill="#fff" stroke="#fff" stroke-width="1.400" stroke-linejoin="round"/>')),
+ 'semaforo': (26, 26, tondo('#2b3540', f'<path d="M11.500 5.800h3a2 2 0 0 1 2 2v10.400a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2V7.800a2 2 0 0 1 2-2zM13 9.300v.01M13 13v.01M13 16.700v.01" {W}/>')),
+ 'area': (26, 26, tondo('#124e57', f'<path d="M6.500 9.500h13M8.500 9.500V19M17.500 9.500V19M11 19v-4.500h4V19" {W}/>')),
+ 'ristorante': (26, 26, tondo('#94690a', f'<path d="M8 7v4a2 2 0 0 0 4 0V7M10 7v12.500M17.500 19.500V7c-2 1-2.600 3.800-2.600 6.200h2.600" {W}/>')),
+ 'supermercato': (26, 26, tondo('#547000', f'<path d="M6.500 8h2l1.600 7.500h7.200L19 10H9M11 18.800v.01M16.300 18.800v.01" {W}/>')),
+ 'bancomat': (26, 26, tondo('#465aa5', f'<path d="M17 9a4.800 4.800 0 1 0 0 8M7 11.700h7M7 14.300h6.500" {W}/>')),
+ 'posta': (26, 26, tondo('#ffd21f', '<path d="M7 9h12v8.500H7zM7 9.500l6 4.500 6-4.500" fill="none" stroke="#14202b" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"/>')),
+ 'chiesa': (26, 26, tondo('#6d5a86', f'<path d="M13 5.500v4M11.200 7h3.600M8 19.500v-6l5-4 5 4v6zM13 19.500v-3" {W}/>')),
+ 'tappa': (36, 46, '<path d="M18 44C8 31 3 25 3 17.500a15 15 0 0 1 30 0C33 25 28 31 18 44z" fill="#e07b00" stroke="#fff" stroke-width="2.500"/><path d="M14 11.500v12M22 11.500v12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'),
+ 'cerchio': (22, 22, '<circle cx="11" cy="11" r="9.500" fill="#14202b" stroke="#fff" stroke-width="2"/>'),
+ 'scelto': (38, 38, '<rect x="3" y="3" width="32" height="32" rx="11" fill="none" stroke="#ff9f1c" stroke-width="4.500"/>'),
 }
 for r in (1, 2):
-    x = 0; meta = {}; sheet = Image.new('RGBA', (640 * r, 48 * r))
+    x = 0; meta = {}; sheet = Image.new('RGBA', (900 * r, 48 * r))
     for n, (w, h, g) in I.items():
         png = cairosvg.svg2png(f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{g}</svg>'.encode(), output_width=w * r, output_height=h * r)
         sheet.paste(Image.open(io.BytesIO(png)), (x * r, 0))

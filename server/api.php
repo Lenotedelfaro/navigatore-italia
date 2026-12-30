@@ -197,6 +197,31 @@ function pezzo($conf, $n) {
     curl_exec($h); curl_close($h); if ($ok) exit; }
   no('Le mappe non sono raggiungibili: riprova fra poco.', 502);
 }
+// --- traffico, ricerca e satellite di TomTom: la chiave resta qui, alla pagina non arriva mai ---
+/** Le sole richieste ammesse, con i soli parametri che la pagina usa. */
+const TT = ['~^/map/1/tile/sat/main/\d{1,2}/\d{1,7}/\d{1,7}\.jpg$~' => [], '~^/traffic/map/4/tile/flow/relative0/\d{1,2}/\d{1,7}/\d{1,7}\.png$~' => [],
+  '~^/traffic/services/4/flowSegmentData/relative0/12/json$~' => ['point', 'unit'], '~^/search/2/(search|geocode)/[^/?#]{1,300}\.json$~' => ['typeahead', 'countrySet', 'language', 'limit', 'lat', 'lon'],
+  '~^/routing/1/calculateRoute/-?\d{1,3}\.\d{1,6},-?\d{1,3}\.\d{1,6}:-?\d{1,3}\.\d{1,6},-?\d{1,3}\.\d{1,6}/json$~' => ['traffic', 'instructionsType', 'language', 'travelMode', 'routeType', 'sectionType', 'avoid', 'maxAlternatives', 'vehicleHeading']];
+/** Freno leggero, senza archivio: tante richieste all'ora per indirizzo. */
+function lento($conf, $che, $max) { $c = cartella($conf); $f = $c . '/freno-' . substr(hash('sha256', (isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '') . date('YmdH') . $che), 0, 20); @file_put_contents($f, '.', FILE_APPEND); clearstatcache(); if (@filesize($f) > $max) no('Troppe richieste: riprova più tardi.', 429); if (mt_rand(0, 400) === 0) foreach (glob("$c/freno-*") as $x) if (filemtime($x) < time() - 7200) @unlink($x); }
+function tomtom($conf, $via, $u, $corpo) {
+  $k = isset($conf['tomtom']) ? trim((string)$conf['tomtom']) : ''; if ($k === '' || !function_exists('curl_init')) no('Il traffico non è acceso su questo sito.', 503);
+  if (isset($_SERVER['HTTP_SEC_FETCH_SITE']) && $_SERVER['HTTP_SEC_FETCH_SITE'] === 'cross-site') no('Richiesta non valida.', 403); // vale solo per la nostra pagina
+  if (!is_string($via) || !is_string($u) || strlen($via) > 500 || strlen($u) > 600) no('Richiesta non valida.'); $ammessi = null; foreach (TT as $m => $p) if (preg_match($m, $via)) $ammessi = $p; if ($ammessi === null) no('Richiesta non valida.', 404);
+  $o = ['key=' . rawurlencode($k)]; foreach ($u === '' ? [] : explode('&', $u) as $x) { $x = explode('=', $x, 2); $v = isset($x[1]) ? rawurldecode($x[1]) : ''; if (!in_array($x[0], $ammessi, true) || !preg_match('/^[A-Za-z0-9.,_-]{1,40}$/', $v)) no('Richiesta non valida.'); $o[] = $x[0] . '=' . rawurlencode($v); } if (count($o) > 20) no('Richiesta non valida.');
+  preg_match_all('/-?\d{1,3}\.\d{1,6}/', strpos($via, '/routing/') === 0 ? $via : '', $n); foreach ($n[0] as $i => $x) if ($i % 2 ? $x < 4 || $x > 21 : $x < 34 || $x > 49) no('Fuori zona.'); // l'Italia e un po' intorno
+  if (strpos($via, '/search/') === 0) { $p = explode('/', $via, 5); $via = "/search/2/{$p[3]}/" . rawurlencode(substr($p[4], 0, -5)) . '.json'; }
+  $foto = !$ammessi; lento($conf, $foto ? 'riquadri' : 'tt', $foto ? 9000 : 1200); $manda = null;
+  if (isset($corpo['avoidAreas']['rectangles']) && is_array($corpo['avoidAreas']['rectangles']) && strpos($via, '/routing/') === 0) { $l = []; foreach (array_slice($corpo['avoidAreas']['rectangles'], 0, 10) as $r) { $y = []; foreach (['southWestCorner', 'northEastCorner'] as $a) $y[$a] = ['latitude' => numero(isset($r[$a]['latitude']) ? $r[$a]['latitude'] : null, -90, 90), 'longitude' => numero(isset($r[$a]['longitude']) ? $r[$a]['longitude'] : null, -180, 180)]; $l[] = $y; } if ($l) $manda = json_encode(['avoidAreas' => ['rectangles' => $l]]); }
+  $scade = ''; $h = curl_init((isset($conf['tomtom_prova']) ? $conf['tomtom_prova'] : 'https://api.tomtom.com') . $via . '?' . implode('&', $o));
+  curl_setopt_array($h, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => $foto ? 10 : 20, CURLOPT_CONNECTTIMEOUT => 5, CURLOPT_ENCODING => '', CURLOPT_HEADERFUNCTION => function ($h, $r) use (&$scade) { if (preg_match('/^cache-control:\s*([\w=, -]{1,100})\s*$/i', $r, $m)) $scade = $m[1]; return strlen($r); }]);
+  if ($manda) curl_setopt_array($h, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $manda, CURLOPT_HTTPHEADER => ['Content-Type: application/json']]);
+  $r = curl_exec($h); $s = (int)curl_getinfo($h, CURLINFO_HTTP_CODE); $t = (string)curl_getinfo($h, CURLINFO_CONTENT_TYPE); curl_close($h);
+  if ($r === false || !$s) no('TomTom non risponde.', 502); if ($s !== 200) no("TomTom ha risposto $s.", $s >= 400 && $s < 600 ? $s : 502);
+  if ($foto) { header('Content-Type: ' . (strpos($t, 'image/') === 0 ? preg_replace('/[^\w\/+.-].*/', '', $t) : 'application/octet-stream')); header('Cache-Control: ' . ($scade !== '' ? $scade : 'private, max-age=60')); }
+  if (!$foto && strlen($r) > 4000 && isset($_SERVER['HTTP_ACCEPT_ENCODING']) && strpos($_SERVER['HTTP_ACCEPT_ENCODING'], 'gzip') !== false && function_exists('gzencode') && !ini_get('zlib.output_compression')) { header('Content-Encoding: gzip'); header('Vary: Accept-Encoding'); $r = gzencode($r, 5); }
+  echo $r; exit;
+}
 // --- storico dei viaggi ---
 /** Toglie inizio e fine al percorso: agli amici non si mostra il portone da cui si è partiti. */
 function scorcia($s, $via) {
@@ -233,12 +258,14 @@ try {
   if (!$conf) no('Manca il file config.php.', 500);
   if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['dati']) && in_array($_GET['dati'], ['prezzi.json', 'farmacie.json', 'strada.json', 'turni.json', 'vietate.bin'], true)) raccolta($conf, $_GET['dati']);
   if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['pezzo'])) pezzo($conf, $_GET['pezzo']);
+  if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['tt'])) tomtom($conf, $_GET['tt'], '', null);
   if (in_array($_SERVER['REQUEST_METHOD'], ['GET', 'HEAD'], true) && isset($_GET['app'])) scarica_app($_GET['app']);
   if ($_SERVER['REQUEST_METHOD'] !== 'POST') no('PartiOra: servizio attivo.', 405);
   $corpo = file_get_contents('php://input', false, null, 0, 60001); if (strlen($corpo) > 60000) no('Richiesta troppo grande.', 413);
   $r = json_decode($corpo, true); if (!is_array($r) || !isset($r['azione']) || !is_string($r['azione'])) no('Richiesta non valida.');
   $ora = time(); $az = $r['azione'];
-  if ($az === 'base') esci(['autore' => AUTORE[0] === '%' ? '' : AUTORE, 'tomtom' => isset($conf['tomtom']) ? trim((string)$conf['tomtom']) : '', 'pagina' => pagina()]); // uguale per tutti, senza accesso
+  if ($az === 'base') { $k = isset($conf['tomtom']) ? trim((string)$conf['tomtom']) : ''; esci(['autore' => AUTORE[0] === '%' ? '' : AUTORE] + (empty($r['tt']) ? ['tomtom' => $k] : ['traffico' => $k !== '' && function_exists('curl_init')]) + ['pagina' => pagina()]); } // uguale per tutti, senza accesso. L'app e la pagina fino alla 2.3 chiedono ancora la chiave, dalla 2.4 la pagina no
+  if ($az === 'tt') tomtom($conf, isset($r['via']) ? $r['via'] : null, isset($r['u']) ? $r['u'] : '', isset($r['corpo']) && is_array($r['corpo']) ? $r['corpo'] : null); // con le coordinate nel corpo, i registri del server non le conservano
   $db = archivio($conf);
   if ($az === 'segnali') { // autovelox mobili segnalati nelle ultime tre ore, senza dire da chi
     $s = numero(isset($r['s']) ? $r['s'] : null, -90, 90); $w = numero(isset($r['w']) ? $r['w'] : null, -180, 180); $n = numero(isset($r['n']) ? $r['n'] : null, -90, 90); $e = numero(isset($r['e']) ? $r['e'] : null, -180, 180); $l = [];

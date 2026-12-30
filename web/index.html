@@ -2,7 +2,7 @@
 <html lang="it" data-stile="giorno">
 <head>
 <meta charset="utf-8">
-<meta name="versione" content="53"><meta name="nome-versione" content="2.3"><meta name="autore" content="%AUTORE%">
+<meta name="versione" content="54"><meta name="nome-versione" content="2.4"><meta name="autore" content="%AUTORE%">
 <script>if (location.protocol === 'http:' && /(^|\.)lenotedelfaro\.it$/.test(location.hostname)) location.replace('https:' + location.href.slice(5));
 // dentro un'anteprima la pagina non ha un indirizzo proprio
 if (!/^(https?|file):/.test(location.href)) document.head.append(Object.assign(document.createElement('base'), { href: 'https://www.lenotedelfaro.it/app/nav/' }));</script>
@@ -71,6 +71,7 @@ if (!/^(https?|file):/.test(location.href)) document.head.append(Object.assign(d
     <div id="esiti" role="listbox" hidden></div>
   </div>
   <div id="vicini" aria-label="Cerca qui vicino"></div>
+  <div id="tappa" class="tappa" hidden></div>
 </section>
 <div id="mezzi" role="group" aria-label="Come ti muovi"></div>
 
@@ -88,6 +89,7 @@ if (!/^(https?|file):/.test(location.href)) document.head.append(Object.assign(d
 <div id="dove" class="via-ora" hidden></div>
 
 <section id="itinerari" class="foglio" hidden></section>
+<section id="punto" class="foglio" aria-label="Punti sulla mappa" hidden></section>
 
 <section id="guida" class="strato" hidden>
   <div id="cartello" aria-live="polite"></div>
