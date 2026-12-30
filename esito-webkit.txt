@@ -1,0 +1,67 @@
+motore webkit 27.2
+OK   si parte dalla 2.3
+OK   la 2.3 ha la chiave come sempre
+OK   la 2.4 arriva da sola 54
+OK   la chiave è sparita dal telefono
+OK   il traffico passa dal sito
+OK   regione salvata con i suoi punti Molise salvata: funziona anche senza internet
+OK   i punti della regione restano sul dispositivo 21
+OK   la mappa è disegnata 5254 colori
+OK   il veicolo 3D c’è
+ERRORE null is not an object (evaluating 'this.style.getSource')
+OK   dopo una pausa della grafica la mappa torna 5254 colori
+OK   e torna anche il veicolo 3D
+OK   sei categorie accese in partenza
+OK   il menu ha quindici categorie
+OK   sette altre categorie
+OK   negozi spenti nella 2.3 restano spenti
+OK   una categoria si accende
+OK   la distanza si sceglie
+OK   il menu si chiude
+OK   categoria farmacie {"n":14,"t":"Farmacia San Giuseppe Moscati | Farmacia, a 86 km in linea d’aria | Napoli | Orari non indicati | Da OpenStreetMap: di notte telefona prima di andare | Imposta come desti","meta":true,"sosta":true}
+OK   categoria ospedali {"n":1,"t":"Ospedale Santa Maria del Popolo degli Incurabili | Ospedale, a 86 km in linea d’aria | Via Maria Longo 50, Napoli | In un’emergenza chiama il 112. | Da OpenStreetMap: pot","meta":true,"sosta":true}
+OK   categoria ps {"n":1,"t":"Azienda Ospedaliera Universitaria “Luigi Vanvitelli” | Pronto soccorso, a 86 km in linea d’aria | Napoli | In un’emergenza chiama il 112. | Da OpenStreetMap: potrebbe non","meta":true,"sosta":true}
+OK   categoria benzinai {"n":1,"t":"Pompe Bianche | Distributore, a 86 km in linea d’aria | Napoli | Benzina servito | 1,819 | Diesel servito | 2,069 | Prezzi comunicati al Ministero il 28/12 | Imposta come","meta":true,"sosta":true}
+OK   categoria ricarica {"n":1,"t":"Enel X | Ricarica elettrica, a 84 km in linea d’aria | Napoli | Tipo 2 fino a 22 kW | Da OpenStreetMap: potrebbe non essere aggiornato. | Imposta come destinazione | Aggi","meta":true,"sosta":true}
+OK   categoria autovelox {"n":1,"t":"Autovelox | A 447 km in linea d’aria | Sant'Agata li Battiati | Limite 50 km/h","meta":false,"sosta":false}
+OK   categoria semafori {"n":8,"t":"Semaforo | A 86 km in linea d’aria | Napoli | Mostro solo dove si trova. Non so se è verde o rosso.","meta":false,"sosta":false}
+OK   categoria parcheggi {"n":7,"t":"Parcheggio | A 86 km in linea d’aria | Napoli | Da OpenStreetMap: potrebbe non essere aggiornato. | Imposta come destinazione | Aggiungi come sosta","meta":true,"sosta":true}
+OK   categoria aree {"n":1,"t":"Area di servizio | A 522 km in linea d’aria | Noto | Da OpenStreetMap: potrebbe non essere aggiornato. | Imposta come destinazione | Aggiungi come sosta","meta":true,"sosta":true}
+OK   categoria ristoranti {"n":26,"t":"Pizzeria del Portico | Ristorante, a 86 km in linea d’aria | Via dei Tribunali, Napoli | Da OpenStreetMap: potrebbe non essere aggiornato. | Imposta come destinazione | A","meta":true,"sosta":true}
+OK   categoria bar {"n":26,"t":"Enjoy Caffe' | Bar, a 86 km in linea d’aria | Napoli | Da OpenStreetMap: potrebbe non essere aggiornato. | Imposta come destinazione | Aggiungi come sosta","meta":true,"sosta":true}
+OK   categoria supermercati {"n":5,"t":"Decò | Supermercato, a 86 km in linea d’aria | Napoli | Aperto adesso. Lun-sab 8:00-20:30, dom 8:30-14:00 | Da OpenStreetMap: potrebbe non essere aggiornato. | Imposta co","meta":true,"sosta":true}
+OK   categoria bancomat {"n":7,"t":"Bancomat Euronet | Bancomat, a 86 km in linea d’aria | Via San Sebastiano 63, Napoli | Aperto adesso. Sempre aperto | Da OpenStreetMap: potrebbe non essere aggiornato. | ","meta":true,"sosta":true}
+OK   categoria poste {"n":3,"t":"Ufficio postale | A 86 km in linea d’aria | Via Giuseppe de Blasiis 9b, Napoli | Da OpenStreetMap: potrebbe non essere aggiornato. | Imposta come destinazione | Aggiungi ","meta":true,"sosta":true}
+OK   categoria chiese {"n":26,"t":"Chiesa di Palazzo Troiano Spinelli di Laurino | Chiesa, a 86 km in linea d’aria | Napoli | Da OpenStreetMap: potrebbe non essere aggiornato. | Imposta come destinazione |","meta":true,"sosta":true}
+OK   nessun simbolo sopra un altro {"n":26,"sopra":0,"uniti":4,"semafori":0}
+OK   i vicini si uniscono, i semafori no
+OK   c’è posto per tutte le categorie accese farmacie benzinai semafori parcheggi poste bancomat supermercati chiese ristoranti bar
+OK   un tocco apre l’elenco 2
+OK   dall’elenco alla scheda
+OK   filtro 1 km 977
+OK   filtro 5 km 2452
+OK   filtro 25 km 2452
+OK   ridisegno veloce 12 ms
+OK   percorso con la sosta {"meta":"Arrivo di prova","finale":null,"sosta":"Fermata di prova","dopo":28115,"at":-1,"tot":-1,"bar":"Arrivo"} prima 51460
+OK   il foglio lo dice
+OK   la guida va prima alla sosta {"meta":"Fermata di prova","finale":"Arrivo di prova","sosta":"Fermata di prova","dopo":28115,"at":42,"tot":25228,"bar":"Alla sosta 19:53 tra 24 min"}
+OK   solo punti lungo il percorso {"n":29,"max":448}
+OK   in viaggio le altre categorie si nascondono
+OK   e tornano se si vuole vedere tutto
+OK   dopo la sosta si riparte per la destinazione {"meta":"Arrivo di prova","finale":null,"sosta":null,"dopo":0,"at":0,"tot":28115,"bar":"Arrivo 19:57 tra 26 min"}
+OK   la voce dice sosta, non destinazione
+OK   sosta aggiunta in viaggio {"meta":"Seconda fermata","finale":"Arrivo di prova","sosta":"Seconda fermata","dopo":51460,"at":56,"tot":25466,"bar":"Alla sosta 19:55 tra 25 min"}
+OK   la sosta si salta {"meta":"Arrivo di prova","finale":null,"sosta":null,"dopo":0,"at":97,"tot":25466,"bar":"Alla sosta 19:55 tra 24 min"}
+OK   si arriva
+OK   alla fine non resta niente
+OK   le altre categorie si rivedono
+OK   senza rete i punti ci sono farmacie1 farmacie1 benzinai1 benzinai2 benzinai1 parcheggi3 parcheggi1 parcheggi1 parcheggi1 parcheggi1 parcheggi3 bar2 bar1 bar5 bar1
+OK   la sosta aspetta la destinazione
+OK   percorso con sosta senza rete {"meta":"Arrivo di prova","finale":null,"sosta":"Fermata di prova","dopo":28115,"at":-1,"tot":-1,"bar":"Arrivo19:33tra 1 min"}
+OK   le scelte restano
+OK   la 2.3 torna da sola 55
+OK   con le scelte di prima
+OK   e con il suo traffico
+OK   nessun errore nella pagina []
+OK   la chiave non è mai chiesta dalla 2.4 5827
+64 prove superate su 64
