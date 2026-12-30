@@ -1,0 +1,25 @@
+OK   telefono-1-casa
+     esiti: Piazza Maggiore Bologna | Bologna | Piazza Maggiore Bologna | Centro commerciale, Piazza Maggiore, Bologna | Radical - Luggage Storage Bologna Piazza Maggiore | 2 Via Caduti di Cefalonia, Bologna | 3 Store Bologna Via Indipendenza ang. Piazza Maggiore | Abbigliamento, Via dell'Indipendenza, 1, Bolog
+OK   telefono-2-cerca
+     esiti: Piazzale Michelangelo | Piazza, Piazzale Michelangelo, Firenze | Monte alle Croci - piazzale Michelangelo | Chiesa, Via San Salvatore Monte Alle Croci, Firenze | Piazzale Michelangelo Chiesa San Miniato A Monte | Chiesa, Firenze 52, Firenze | Piazzale Michelangelo | Luogo storico, Firenze 52, Firenz
+     percorsi: Piazzale Michelangelo | Aggiungi per tutti gli iscritti | Auto | Moto | A piedi | Evita caselli | Evita autostrade | Panoramiche | Sterrate: evita | Evita traghetti | A1 | Più veloce | A1, pedaggio | 1 h 19 | 115 km | A1 | Alternativa | A1, pedaggio | 1 h 37 | 112 km | Scegli la partenza sulla mappa | Guarda la foto della strada all’arrivo | Parti | Simula |  | Tempi tipici per quest’ora: il traffico in tempo reale non è disponibile.
+OK   telefono-3-firenze
+     percorsi: Piazzale Michelangelo | Aggiungi per tutti gli iscritti | Auto | Moto | A piedi | Evita caselli | Evita autostrade | Panoramiche | Sterrate: evita | Evita traghetti | SS65 | Più veloce | SS65 | 2 h 18 | 111 km | SP325 | Alternativa | SP325 | 2 h 20 | 118 km | SP325 | Alternativa | SP325 | 2 h 33 | 130 km | Scegli la partenza sulla mappa | Guarda la foto della strada all’arrivo | Parti | Simula |  | Tempi tipici per quest’ora: il traffico in tempo reale non è disponibile.
+OK   telefono-4-senza-caselli
+     cartello: 1,3 km | Viale Giosuè Carducci
+OK   telefono-5-guida
+     dati: benzinai 21168, farmacie 16892, velox 5100, aree 2223
+     Benzinai: Api-Ip | 2,7 km, Diesel 2,079 | 1,789 | del 28/12 | Q8 | 3,4 km, Diesel 2,079 | 1,789 | del 22/12 | Esso | 2,9 km, Diesel 2,099 | 1,799 | del 28/12 | Api-Ip | 3,5 km, Diesel 2,089 | 1,789 | del 28/12 | Api-Ip | 3,6 km, Diesel 2,079 | 1,789 | del 28/12 | Q8 | 3
+OK   telefono-7-benzinai
+     Farmacie: Zarri | Orari non indicati | 50 m, Via Ugo Bassi 1 | Farmacia Comunale | Orari non indicati | 120 m | Medi-Market | Aperta fino alle 19:30 | 220 m, Via Ugo Bassi 11b | Chiama | Ss. Annunziata | Orari non indicati | 220 m, Via degli Orefici 17b | Speranza | Ora
+OK   telefono-7-farmacie
+     Bar: Canton de' Fiori | 10 m | Caffè Nettuno | 60 m, Via Francesco Rizzoli 1, Bologna | Altroverso | 60 m, Piazza del Nettuno 3, Bologna | La Linea | 90 m, Piazza Re Enzo 1/4, Bologna | Vittorio Emmanuele | 90 m | La Torinese | 100 m, Piazza Re Enzo 1c, Bologna | T
+OK   telefono-7-bar
+     Centri commerciali: Muji | 200 m, Via Ugo Bassi | Coin | 250 m | Coin | 250 m, Via Francesco Rizzoli 7e, Bologna | Centro Viale Repubblica | 1,9 km | Minganti | 2,0 km, Bologna | Centro Andrea Costa | 2,4 km | Centro Lame | 2,4 km | Centro commerciale Marco Polo | 2,9 km | Ca' Bi
+OK   telefono-7-centri
+OK   telefono-8-strada
+OK   telefono-9-strada-notte
+OK   telefono-10-alto
+     strada fatta, punti: 58
+OK   telefono-17-prezzi
+OK   accesso-resta
