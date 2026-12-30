@@ -1,0 +1,34 @@
+motore webkit 27.2
+OK   regione salvata con i suoi punti Molise salvata: funziona anche senza internet
+OK   i punti della regione restano sul dispositivo 21
+OK   categoria farmacie {"n":14,"t":"Farmacia San Giuseppe Moscati | Farmacia, a 86 km in linea d’aria | Napoli | Orari non indicati | Da OpenStreetMap: di notte telefona prima di andare | Imposta come desti","meta":true,"sosta":true}
+OK   categoria ospedali {"n":1,"t":"Ospedale Santa Maria del Popolo degli Incurabili | Ospedale, a 86 km in linea d’aria | Via Maria Longo 50, Napoli | In un’emergenza chiama il 112. | Da OpenStreetMap: pot","meta":true,"sosta":true}
+OK   categoria ps {"n":1,"t":"Azienda Ospedaliera Universitaria “Luigi Vanvitelli” | Pronto soccorso, a 86 km in linea d’aria | Napoli | In un’emergenza chiama il 112. | Da OpenStreetMap: potrebbe non","meta":true,"sosta":true}
+OK   categoria benzinai {"n":1,"t":"Pompe Bianche | Distributore, a 86 km in linea d’aria | Napoli | Benzina servito | 1,819 | Diesel servito | 2,069 | Prezzi comunicati al Ministero il 28/12 | Imposta come","meta":true,"sosta":true}
+OK   categoria ricarica {"n":2,"t":"Enel X | Ricarica elettrica, a 84 km in linea d’aria | Napoli | Tipo 2 fino a 22 kW | Da OpenStreetMap: potrebbe non essere aggiornato. | Imposta come destinazione | Aggi","meta":true,"sosta":true}
+OK   categoria autovelox {"n":2,"t":"Autovelox | A 447 km in linea d’aria | Sant'Agata li Battiati | Limite 50 km/h","meta":false,"sosta":false}
+OK   categoria semafori {"n":13,"t":"Semaforo | A 86 km in linea d’aria | Napoli | Mostro solo dove si trova. Non so se è verde o rosso.","meta":false,"sosta":false}
+OK   categoria parcheggi {"n":5,"t":"Parcheggio | A 86 km in linea d’aria | Napoli | Da OpenStreetMap: potrebbe non essere aggiornato. | Imposta come destinazione | Aggiungi come sosta","meta":true,"sosta":true}
+OK   categoria aree {"n":3,"t":"Area di servizio | A 522 km in linea d’aria | Noto | Da OpenStreetMap: potrebbe non essere aggiornato. | Imposta come destinazione | Aggiungi come sosta","meta":true,"sosta":true}
+OK   categoria ristoranti {"n":26,"t":"Pizzeria del Portico | Ristorante, a 86 km in linea d’aria | Via dei Tribunali, Napoli | Da OpenStreetMap: potrebbe non essere aggiornato. | Imposta come destinazione | A","meta":true,"sosta":true}
+OK   categoria bar {"n":26,"t":"Enjoy Caffe' | Bar, a 86 km in linea d’aria | Napoli | Da OpenStreetMap: potrebbe non essere aggiornato. | Imposta come destinazione | Aggiungi come sosta","meta":true,"sosta":true}
+OK   categoria supermercati {"n":8,"t":"Decò | Supermercato, a 86 km in linea d’aria | Napoli | Aperto adesso. Lun-sab 8:00-20:30, dom 8:30-14:00 | Da OpenStreetMap: potrebbe non essere aggiornato. | Imposta co","meta":true,"sosta":true}
+OK   categoria bancomat {"n":5,"t":"Bancomat Euronet | Bancomat, a 86 km in linea d’aria | Via San Sebastiano 63, Napoli | Aperto adesso. Sempre aperto | Da OpenStreetMap: potrebbe non essere aggiornato. | ","meta":true,"sosta":true}
+OK   categoria poste {"n":2,"t":"Ufficio postale | A 86 km in linea d’aria | Via Vincenzo Bellini 61, Napoli | Da OpenStreetMap: potrebbe non essere aggiornato. | Imposta come destinazione | Aggiungi com","meta":true,"sosta":true}
+OK   categoria chiese {"n":26,"t":"Chiesa di Palazzo Troiano Spinelli di Laurino | Chiesa, a 86 km in linea d’aria | Napoli | Da OpenStreetMap: potrebbe non essere aggiornato. | Imposta come destinazione |","meta":true,"sosta":true}
+OK   percorso con la sosta {"meta":"Arrivo di prova","finale":null,"sosta":"Fermata di prova","dopo":28115,"at":-1,"tot":-1,"bar":"Arrivo"} prima 51460
+OK   il foglio lo dice
+OK   la guida va prima alla sosta {"meta":"Fermata di prova","finale":"Arrivo di prova","sosta":"Fermata di prova","dopo":28115,"at":42,"tot":25228,"bar":"Alla sosta 19:38 tra 25 min"}
+OK   solo punti lungo il percorso {"n":29,"max":448}
+OK   in viaggio le altre categorie si nascondono
+OK   e tornano se si vuole vedere tutto
+OK   dopo la sosta si riparte per la destinazione {"meta":"Arrivo di prova","finale":null,"sosta":null,"dopo":0,"at":0,"tot":28115,"bar":"Arrivo 19:41 tra 26 min"}
+OK   la voce dice sosta, non destinazione
+OK   sosta aggiunta in viaggio {"meta":"Seconda fermata","finale":"Arrivo di prova","sosta":"Seconda fermata","dopo":51460,"at":42,"tot":25466,"bar":"Alla sosta 19:39 tra 25 min"}
+OK   la sosta si salta {"meta":"Arrivo di prova","finale":null,"sosta":null,"dopo":0,"at":69,"tot":25466,"bar":"Alla sosta 19:39 tra 25 min"}
+OK   si arriva
+OK   alla fine non resta niente
+OK   le altre categorie si rivedono
+OK   nessun errore nella pagina []
+OK   la chiave non è mai chiesta dalla 2.4 6133
+32 prove superate su 32
