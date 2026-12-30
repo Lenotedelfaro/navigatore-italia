@@ -157,6 +157,19 @@ def pronto(punti, entrate):
         if n not in usate and PRONTO.search(e[3]) and not vicino_ps(e): x = ['ps', e[0], e[1], e[3], '', '', '', '', 0]; osp.append(x)
     return altri + osp
 
+UFFICIO = re.compile(r"\basl\b|\basp\b|\bats\b|\busl\b|azienda (sanitaria|usl)|distretto|dipartimento|ambulator|guardia medica|continuit. assistenziale|consultorio|veterinari|medicina di gruppo|casa (della|di) (salute|comunit)|laboratorio|\buffici|\bcroce\b|misericordia|pubblica assistenza|soccorso (cinofilo|alpino)|antincendio|vaccin|postazione|centro servizi|sede (operativa|territoriale)|\bavis\b|fisio|costruzione", re.I); VERO = re.compile(r'ospedal|pronto soccorso|policlinic|clinica|hospital', re.I)
+def ospedali(l):
+    """Uffici sanitari, ambulatori e guardie mediche non sono ospedali: in un'emergenza porterebbero nel posto sbagliato. Due ingressi dello stesso ospedale valgono uno."""
+    o = []; altri = []
+    for p in l:
+        if p[0] not in ('ps', 'ospedali'): altri.append(p); continue
+        if p[0] == 'ospedali' and UFFICIO.search(p[3]) and not VERO.search(p[3]) or 'costruzione' in p[3].lower(): continue
+        o.append(p)
+    piatto = lambda t: re.sub(r'\W+', '', t.lower()); tieni = []
+    for p in sorted(o, key=lambda x: (x[0] != 'ps', -sum(map(bool, x[4:7])), -len(x[3]))):
+        if not any(abs(q[1] - p[1]) < .006 and ((d := metri(q[1:3], p[1:3])) < 600 and piatto(q[3]) == piatto(p[3]) or d < 60 and q[0] == p[0]) for q in tieni): tieni.append(p)
+    return altri + tieni
+
 def scrivi(punti, semafori, d):
     d = pathlib.Path(d); d.mkdir(parents=True, exist_ok=True); data = time.strftime('%Y-%m-%d'); celle = collections.defaultdict(lambda: ([], [])); conto = collections.Counter()
     for p in punti:
@@ -176,6 +189,6 @@ def scrivi(punti, semafori, d):
 
 if __name__ == '__main__':
     punti, semafori, entrate = leggi(sys.argv[1]); print(len(punti), 'punti,', len(semafori), 'semafori,', len(entrate), 'ingressi di pronto soccorso')
-    punti = unici(pronto(punti, entrate)); conto = scrivi(punti, incroci(semafori), sys.argv[2])
+    punti = ospedali(unici(pronto(punti, entrate))); conto = scrivi(punti, incroci(semafori), sys.argv[2])
     minimi = {'ps': 200, 'ospedali': 300, 'ricarica': 3000, 'parcheggi': 30000, 'ristoranti': 25000, 'bar': 25000, 'supermercati': 8000, 'bancomat': 4000, 'poste': 6000, 'chiese': 20000, 'semafori': 12000}
     if '--prova' not in sys.argv: assert all(conto[k] >= n for k, n in minimi.items()), f'dati incompleti: {[k for k, n in minimi.items() if conto[k] < n]}'
