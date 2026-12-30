@@ -1,0 +1,165 @@
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+-rw-r--r-- 1 runner runner 2266763221 Dec 30 21:09 i.osm.pbf
+-rw-r--r-- 1 runner runner   34245687 Dec 30 21:09 p.osm.pbf
+5127	poste italiane	post_office	operator
+3052	poste italiane	post_box	operator
+2032	poste italiane	post_office	brand
+1236	poste italiane	atm	operator
+1206	sanpaolo	bank	brand
+566	TUTTI	parcel_locker	InPost
+561	inpost	parcel_locker	brand
+423	amazon locker	parcel_locker	brand
+421	TUTTI	parcel_locker	Amazon Locker
+330	amazon hub	parcel_locker	brand
+306	TUTTI	parcel_locker	Amazon Hub
+264	poste italiane	post_office	name
+260	sanpaolo	atm	brand
+215	poste italiane		operator
+178	TUTTI	parcel_locker	-
+137	san paolo		name
+120	TUTTI	post_office	Poste Italiane
+116	locker	shop:shoes	brand
+105	san paolo	bank	name
+104	sanpaolo	bank	name
+94	poste italiane	charging_station	operator
+62	poste italiane	post_box	brand
+48	sanpaolo	atm	operator
+46	locker	parcel_locker	brand
+44	inpost	parcel_locker	name
+37	poste italiane	parcel_locker	operator
+33	poste italiane	post_depot	operator
+32	san paolo	atm	operator
+31	TUTTI	parcel_locker	PuntoPoste
+30	locker	parcel_locker	name
+29	dhl	post_office	brand
+28	poste italiane	charging_station	brand
+27	san paolo	bank	operator
+25	gls	post_office	operator
+25	TUTTI	parcel_locker	Amazon Hub Locker
+23	TUTTI	parcel_locker	Amazon
+22	gls	post_depot	name
+21	TUTTI	post_office	-
+21	TUTTI	parcel_locker	Lockeritalia
+20	sanpaolo	bank	operator
+19	locker	parcel_locker	operator
+17	dhl	post_depot	brand
+17	inpost	parcel_locker	operator
+16	san paolo	shop:books	name
+16	brt	parcel_locker	brand
+16	TUTTI	parcel_locker	LockerItalia
+15	TUTTI	shop:tobacco	-
+15	TUTTI	parcel_locker	BRT
+14	sanpaolo		brand
+14	poste italiane		brand
+14	TUTTI	parcel_locker	Esselunga
+14	poste italiane	parking	operator
+12	brt		operator
+11	ups	post_depot	brand
+10	bartolini	fuel	operator
+10	TUTTI	parcel_locker	Locker InPost
+10	TUTTI	parcel_locker	Locker Italia
+9	brt	office:courier	name
+9	gls	office:courier	name
+9	gls	parcel_locker	brand
+8	bartolini		name
+8	poste italiane	atm	brand
+8	brt	parcel_locker	name
+7	san paolo	pharmacy	name
+7	san paolo	bank	brand
+7	punto poste	shop:tobacco	post_office:brand
+7	TUTTI	parcel_locker	GLS
+7	brt	post_depot	operator
+6	sanpaolo		operator
+6	poste italiane	letter_box	operator
+6	brt	office:logistics	name
+6	brt	parcel_locker	operator
+5	san paolo	police	name
+5	san paolo	pharmacy	operator
+5	san paolo		operator
+5	TUTTI	parcel_locker	Poste Italiane
+5	locker	luggage_locker	operator
+5	san paolo	school	name
+5	poste italiane	parcel_locker	brand
+5	TUTTI	parcel_locker	brt
+5	brt		network
+4	gls	office:logistics	name
+4	bartolini		operator
+4	TUTTI	shop:mobile_phone	-
+4	TUTTI	shop:newsagent	-
+4	brt	post_depot	name
+4	TUTTI	shop:stationery	-
+4	brt		name
+4	TUTTI	parcel_locker	Inpost
+4	TUTTI	parcel_locker	Poste Italiane;DHL
+3	poste italiane	left_luggage	operator
+3	bartolini	restaurant	operator
+3	poste italiane	atm	network
+3	inpost	shop:mobile_phone	post_office:brand
+3	poste italiane	office:courier	operator
+3	brt	post_office	operator
+3	TUTTI	cafe	-
+3	TUTTI	parcel_locker	DHL
+3	bartolini	shop:optician	name
+3	amazon locker	parcel_locker	description
+3	TUTTI	parcel_locker	Amazon EU SARL
+3	brt	shop:stationery	post_office:brand
+3	dhl	office:logistics	brand
+3	poste italiane	post_depot	name
+3	gls	post_depot	operator
+3	amazon counter	shop:tobacco	name
+3	TUTTI	parcel_locker	Conad
+3	bartolini	parcel_locker	operator
+3	TUTTI	parcel_locker	Bartolini
+3	inpost	post_office	operator
+('poste italiane', 'post_office') [{"amenity": "post_office", "branch": "Paduli", "name": "Poste Italiane", "operator": "Poste Italiane", "operator:wikidata": "Q495026", "phone": "+39 0824 927 150", "ref": "09045"}, {"amenity": "post_office", "operator": "Poste Italiane", "operator:wikidata": "Q495026"}, {"addr:city": "Pescara", "addr:housenumber": "70", "addr:postcode": "65124", "addr:street": "Via Passo Lanciano", "amenity": "post_office", "branch": "Pescara 5", "brand": "Poste Italiane", "brand:wikidata": "Q495026", "brand:wikipedia": "en:Poste italiane", "check_date:opening_hours": "2025-09-16", "contact:fax": "+39 085 421 2126", "contact:phone": "+39 085 428 0138", "name": "Poste Italiane", "opening_hours": "Mo-Fr 08:20
+('sanpaolo', 'bank') [{"amenity": "bank", "atm": "yes", "branch": "Sanpaolo", "brand": "Intesa Sanpaolo", "brand:wikidata": "Q1343118", "name": "Intesa Sanpaolo"}, {"amenity": "bank", "atm": "yes", "brand": "Intesa Sanpaolo", "brand:wikidata": "Q1343118", "brand:wikipedia": "it:Intesa Sanpaolo", "check_date": "2025-09-17", "email": "genova.00300@intesasanpaolo.com", "name": "Intesa Sanpaolo", "opening_hours": "Mo-Th 08:30-16:55; Fr 08:30-16:25", "operator": "Intesa SanPaolo", "phone": "+39 010 54861"}, {"addr:housenumber": "18 rosso", "addr:street": "Via Timavo", "amenity": "bank", "atm": "yes", "brand": "Intesa Sanpaolo", "brand:wikidata": "Q1343118", "brand:wikipedia": "it:Intesa Sanpaolo", "name": "Intesa San
+('sanpaolo', 'atm') [{"amenity": "atm", "brand": "Intesa Sanpaolo", "brand:wikidata": "Q1343118", "brand:wikipedia": "it:Intesa Sanpaolo", "name": "Intesa Sanpaolo", "operator": "Intesa Sanpaolo", "operator:wikidata": "Q1343118", "operator:wikipedia": "it:Intesa Sanpaolo"}, {"amenity": "atm", "brand": "Intesa Sanpaolo", "brand:wikidata": "Q1343118", "name": "Intesa SanPaolo", "operator": "Intesa Sanpaolo", "operator:wikidata": "Q1343118"}, {"amenity": "atm", "brand": "Intesa Sanpaolo", "brand:wikidata": "Q1343118", "brand:wikipedia": "it:Intesa Sanpaolo", "cash_in": "yes", "indoor": "yes", "name": "Intesa Sanpaolo", "operator": "Intesa Sanpaolo", "operator:wikidata": "Q1343118", "operator:wikipedia": "it:Intesa
+('poste italiane', 'atm') [{"amenity": "atm", "brand": "Postamat", "brand:wikidata": "Q3909447", "brand:wikipedia": "it:Postamat", "indoor": "yes", "name": "Postamat", "operator": "Poste Italiane", "operator:wikidata": "Q495026", "operator:wikipedia": "it:Poste italiane"}, {"amenity": "atm", "brand": "Postamat", "brand:wikidata": "Q3909447", "operator": "Poste Italiane", "operator:wikidata": "Q495026"}, {"addr:floor": "EG", "amenity": "atm", "brand": "Postamat", "check_date": "2025-09-16", "level": "0", "operator": "Poste Italiane", "operator:wikidata": "Q495026"}]
+('bartolini', 'fuel') [{"amenity": "fuel", "brand": "Total", "brand:wikidata": "Q154037", "name": "Total", "operator": "Bartolini Raffaele Carburanti S.N.C.", "ref:mise": "14303"}, {"amenity": "fuel", "brand": "IP", "brand:wikidata": "Q3788748", "name": "IP", "operator": "B M S.N.C. - di Bartolini Marco & C.", "ref:mise": "37329"}, {"amenity": "fuel", "compressed_air": "yes", "name": "kaloroil", "nobrand": "yes", "opening_hours": "24/7", "operator": "Kaloroil di Bartolini Mario e Figli S.R.L.", "ref:mise": "18330", "self_service": "yes", "wheelchair": "yes"}]
+('poste italiane', 'post_box') [{"amenity": "post_box", "operator": "Poste Italiane", "operator:wikidata": "Q495026", "operator:wikipedia": "en:Poste italiane"}, {"amenity": "post_box", "collection_times:signed": "no", "operator": "Poste Italiane"}, {"amenity": "post_box", "operator": "Poste Italiane", "operator:wikidata": "Q495026", "operator:wikipedia": "en:Poste italiane"}]
+('poste italiane', 'post_office;atm') [{"amenity": "post_office;atm", "created_by": "Potlatch 0.7b", "operator": "Poste Italiane"}]
+('sanpaolo', '') [{"atm": "yes", "brand": "Intesa Sanpaolo", "brand:wikidata": "Q1343118", "brand:wikipedia": "it:Intesa Sanpaolo", "check_date": "2025-08-23", "disused:amenity": "bank", "drive_through": "no", "name": "Intesa Sanpaolo", "opening_hours": "Mo-Fr 08:05-13:00,14:15-18:30; Sa 09:00-13:00", "wheelchair": "yes"}, {"atm": "yes", "check_date": "2024-07-06", "disused:amenity": "bank", "name": "Intesa SanPaolo", "operator": "Intesa SanPaolo S.p.A."}, {"disused:amenity": "atm", "operator": "Intesa SanPaolo", "ref": "3397", "wheelchair": "yes"}]
+('san paolo', 'bank') [{"amenity": "bank", "atm": "yes", "operator": "Intesa San Paolo", "wheelchair": "yes"}, {"amenity": "bank", "atm": "yes", "check_date": "2026-07-15", "name": "Banca Intesa San Paolo"}, {"amenity": "bank", "created_by": "Potlatch 0.10b", "name": "Banco San Paolo"}]
+('san paolo', '') [{"name": "Biella San Paolo", "network:wikidata": "Q1060049", "operator": "Rete Ferroviaria Italiana", "operator:short": "RFI", "public_transport": "station", "railway": "station", "wikidata": "Q3969042", "wikipedia": "it:Stazione di Biella San Paolo"}, {"name": "San Paolo Solbrito", "operator": "Rete Ferroviaria Italiana", "operator:short": "RFI", "operator:wikidata": "Q1060049", "public_transport": "stop_position", "railway": "stop", "train": "yes"}, {"bus": "yes", "highway": "bus_stop", "name": "San Paolo di Ravone", "network": "TPER", "network:wikidata": "Q3997843", "network:wikipedia": "it:Trasporto Passeggeri Emilia-Romagna", "operator": "TPER", "public_transport": "stop_position", "re
+('san paolo', 'shop:books') [{"addr:housenumber": "31 rosso", "addr:street": "Piazza Giacomo Matteotti", "check_date": "2025-10-14", "name": "Libreria San Paolo", "shop": "books"}, {"name": "Libreria San Paolo Gregoriana", "shop": "books", "wheelchair": "yes"}, {"addr:city": "Sondrio", "addr:housenumber": "78", "addr:postcode": "23100", "addr:street": "Via Giuseppe Piazzi", "name": "Libreria San Paolo", "shop": "books"}]
+('poste italiane', '') [{"man_made": "street_cabinet", "operator": "Poste Italiane", "street_cabinet": "postal_service"}, {"country": "AS", "flag:name": "American Samoa", "flag:type": "national", "flag:wikidata": "Q242502", "man_made": "flagpole", "name": "Preganziol", "operator": "Poste Italiane", "operator:wikidata": "Q495026", "phone": "+39 0422 631831", "ref": "65079", "subject": "American Samoa", "subject:wikidata": "Q16641"}, {"addr:city": "Trento", "addr:country": "IT", "addr:housenumber": "24", "addr:postcode": "38123", "addr:street": "Via della Villa", "atm": "yes", "branch": "Villazzano", "brand": "Poste Italiane", "brand:wikidata": "Q495026", "brand:wikipedia": "en:Poste italiane", "contact:fax": "+39 0
+('poste italiane', 'post_office;clock') [{"addr:city": "Casciago", "addr:country": "IT", "addr:housenumber": "6", "addr:postcode": "21020", "addr:street": "Largo Alcide De Gasperi", "amenity": "post_office;clock", "name": "Casciago", "operator": "Poste Italiane", "ref": "89245"}]
+('san paolo', 'police') [{"amenity": "police", "name": "Commissariato San Paolo XV", "operator": "Polizia di Stato", "operator:wikidata": "Q897817"}, {"alt_name": "Centro Polifunzionale \"Rosario Berardi\"", "amenity": "police", "branch": "Bari San Paolo", "landuse": "commercial", "name": "Polizia di Stato - Commissariato Bari San Paolo", "operator": "Polizia di Stato", "operator:wikidata": "Q897817"}, {"amenity": "police", "building": "public", "name": "Polizia - Commissariato San Paolo", "operator": "Polizia di Stato", "operator:wikidata": "Q897817"}]
+('dhl', 'shop:computer') [{"addr:city": "Trieste", "addr:housenumber": "54a", "addr:place": "Opicina / Opčine", "addr:postcode": "34151", "addr:street": "Strada per Vienna", "description": "Vendita e riparazione PC\nProdaja in popravila računalnikov\nDHL ServicePoint", "email": "posta@peproject.com", "name": "P&E Project computers", "official_name": "P&E Project di Stojan Sosič", "opening_hours": "Tu-Sa 08:30-12:30,16:00-19:00", "payment:cash": "yes", "payment:credit_cards": "yes", "phone": "+39 040 214472", "ref:vatin": "IT00765830328", "shop": "computer", "website": "http://www.peproject.com/", "wheelchair": "limited"}]
+('locker', 'shop:shoes') [{"addr:city": "Città Sant'Angelo", "addr:hamlet": "San Martino Bassa", "addr:housenumber": "140-144", "addr:postcode": "65013", "addr:street": "Via Leonardo Petruzzi", "brand": "Foot Locker", "brand:wikidata": "Q63335", "brand:wikipedia": "en:Foot Locker", "name": "Foot Locker", "shop": "shoes"}, {"addr:city": "Roma", "addr:postcode": "00192", "addr:street": "Piazza del Risorgimento", "addr:suburb": "Municipio Roma I", "brand": "Foot Locker", "brand:wikidata": "Q63335", "brand:wikipedia": "en:Foot Locker", "check_date": "2026-07-20", "name": "Foot Locker", "shop": "shoes", "wheelchair": "no"}, {"addr:city": "Trento", "addr:country": "IT", "addr:housenumber": "7/9", "addr:postcode": "38122",
+('san paolo', 'pharmacy') [{"addr:city": "Missaglia", "addr:housenumber": "25", "addr:postcode": "23873", "addr:street": "Via Alessandro Manzoni", "amenity": "pharmacy", "dispensing": "yes", "drive_through": "no", "fax": "+390399200760", "healthcare": "pharmacy", "name": "Farmacia San Paolo", "opening_hours": "Mo-Fr 08:30-12:30,15:00-19:30; Sa 08:30-12:30,15:00-19:00", "operator": "Dott. Carlo Bonfanti", "phone": "+390399200760", "ref:vatin": "IT03538220132", "website": "http://farmaciadimaresso.it/"}, {"addr:city": "Verona", "addr:housenumber": "1a", "addr:postcode": "37129", "addr:street": "Via San Vitale", "amenity": "pharmacy", "check_date": "2024-09-09", "contact:facebook": "https://www.facebook.com/farmaciaspao
+('san paolo', 'doctors') [{"addr:city": "Bregnano", "addr:housenumber": "78", "addr:postcode": "22070", "addr:street": "Via San Rocco", "amenity": "doctors", "healthcare:speciality": "radiology", "name": "Alliance Medical San Paolo radiologia", "operator": "Alliance Medical Diagnostics"}]
+('san paolo', 'atm') [{"amenity": "atm", "operator": "San Paolo - Banco di Napoli"}, {"amenity": "atm", "operator": "Banca Intesa San Paolo"}, {"amenity": "atm", "check_date": "2025-06-04", "operator": "Banca San Paolo"}]
+('inpost', 'post_box') [{"amenity": "post_box", "collection_times:signed": "no", "operator": "Inpost"}, {"addr:city": "Reggio Emilia", "addr:housenumber": "103", "addr:street": "Via Aristotele", "amenity": "post_box", "brand": "Mail Boxes Etc.", "description": "InPost point", "operator": "Mail Boxes Etc.", "operator:wikidata": "Q1139182"}]
+('bartolini', 'shop:convenience') [{"addr:city": "Capolona", "addr:country": "IT", "addr:housenumber": "18", "addr:postcode": "52010", "addr:street": "Viale Pier Antonio Soderi", "entrance": "yes", "level": "0", "name": "La Bottega di Bartolini", "opening_hours": "Mo-Fr,Su 08:00-13:00,17:00-20:00; Sa 08:00-13:00", "shop": "convenience"}]
+('san paolo', 'post_office') [{"amenity": "post_office", "name": "Ufficio Postale San Paolo Masarone"}, {"addr:housenumber": "191", "addr:street": "Via Alessandro Severo", "amenity": "post_office", "name": "Ufficio Postale San Paolo", "note": "not poste italiane"}]
+('poste italiane', 'letter_box') [{"amenity": "letter_box", "operator": "Poste Italiane", "operator:wikidata": "Q495026", "ref": "F7970015"}, {"amenity": "letter_box", "operator": "Poste Italiane", "operator:wikidata": "Q495026", "operator:wikipedia": "en:Poste italiane"}, {"amenity": "letter_box", "collection_times": "Mo-Fr 12:00; PH closed", "operator": "Poste italiane", "post_box:type": "wall"}]
+('san paolo', 'fuel') [{"amenity": "fuel", "brand": "San Marco Petroli", "brand:wikidata": "Q124623464", "name": "San Marco Petroli", "operator": "Trevisan Paolo", "ref:mise": "38863"}]
+('poste italiane', 'left_luggage') [{"addr:city": "Roma", "addr:housenumber": "34", "addr:postcode": "00185", "addr:street": "Via Giovanni Giolitti", "amenity": "left_luggage", "branch": "Termini", "brand": "Kibag", "brand:website": "https://www.kibag.it/", "covered": "yes", "fee": "yes", "indoor": "yes", "level": "0", "name": "KiPoint", "opening_hours": "07:00-21:00", "operator": "Poste Italiane", "operator:wikidata": "Q495026", "operator:wikipedia": "en:Poste italiane", "website": "https://www.kibag.it/deposito-bagagli-roma/deposito-bagagli-roma-termini/"}, {"amenity": "left_luggage", "check_date": "2026-11-01", "email": "ki211@kipointspa.it", "name": "Deposito Bagagli Kipoint", "opening_hours": "Mo-Su 07:00-20:00", "operat
+('poste italiane', 'shop:tobacco') [{"addr:housenumber": "6", "addr:postcode": "57121", "addr:street": "Via Piero Gobetti", "name": "Tabaccheria № 8", "post_office:parcel_pickup": "Poste Italiane", "ref:lottery": "LI3258", "ref:tobacco": "8", "shop": "tobacco", "tickets:public_transport": "yes"}, {"addr:city": "Capriolo", "addr:housenumber": "53", "addr:postcode": "25031", "addr:street": "Via per Calepio", "contact:phone": "+39 030 7461197", "name": "Sunny Bar", "opening_hours": "Mo-Su 05:00-20:30", "post_office": "post_partner", "post_office:service_provider": "Poste Italiane", "shop": "tobacco"}, {"addr:city": "Marcon", "addr:country": "IT", "addr:housenumber": "8", "addr:postcode": "30020", "addr:street": "Piazza del Munic
+('in post', 'shop:florist') [{"addr:city": "Neumarkt - Egna", "addr:city:de": "Neumarkt", "addr:city:it": "Egna", "addr:housenumber": "37", "addr:postcode": "39044", "addr:street": "Rathausring - Largo Municipio", "addr:street:de": "Rathausring", "addr:street:it": "Largo Municipio", "email": "karin@clematisblumen.it", "name": "Clematis Blumen & Dekor", "opening_hours": "Mo-Sa 08:30-12:00; Mo,Tu,Th,Fr 15:30-18:30", "operator": "Karin Postingel", "phone": "+39 0471 820915", "ref:vatin": "IT02327190217", "shop": "florist", "website": "http://www.clematisblumen.it"}]
+('poste italiane', 'bank') [{"amenity": "bank", "atm": "yes", "name": "Poste Italiane"}, {"amenity": "bank", "atm": "yes", "name": "Poste Italiane", "operator": "Poste Italiane"}, {"addr:city": "Nocera Terinese", "addr:postcode": "88047", "addr:street": "Via Santa Caterina", "amenity": "bank", "atm": "yes", "name": "Poste Italiane"}]
+('poste italiane', 'shop:hobby') [{"addr:city": "Roma", "addr:country": "IT", "addr:housenumber": "18", "addr:postcode": "00187", "addr:street": "Piazza di San Silvestro", "hobby": "stamps", "name": "Ufficio Filatelico Poste Italiane", "note": "Si tratta di locale separato dall'ufficio postale in cui sono venduti articoli di filatelia, compresi francobolli, non ho trovato alcun tag adeguato", "shop": "hobby"}]
+('bartolini', '') [{"bench": "no", "bin": "no", "bus": "yes", "check_date:shelter": "2022-12-25", "highway": "bus_stop", "lit": "yes", "name": "Bartolini - Porta Cartara", "operator": "Start", "public_transport": "platform", "shelter": "no", "tactile_paving": "no"}, {"check_date": "2026-07-11", "disused:amenity": "bar", "name": "Chiosco Bar Ristorante Parco del Cormor", "operator": "Bartolini Paolo & C. s.a.s.", "ref:vatin": "IT01768210302"}, {"bench": "no", "bus": "yes", "highway": "bus_stop", "name": "Chiantigiana Bartolini", "operator": "Autolinee Toscane", "public_transport": "platform", "shelter": "no"}]
+('poste italiane', 'service_post_box') [{"amenity": "service_post_box", "operator": "Poste Italiane", "operator:wikidata": "Q495026", "operator:wikipedia": "en:Poste italiane"}]
+('locker', '') [{"addr:city": "Selva di Val Gardena - Wolkenstein in Gröden", "addr:city:de": "Wolkenstein in Gröden", "addr:city:it": "Selva di Val Gardena", "addr:country": "IT", "addr:housename": "Arya Alpine Lodge", "addr:housenumber": "6", "addr:postcode": "39048", "addr:province:de": "Südtirol", "addr:province:en": "South Tyrol", "addr:province:it": "Alto Adige", "addr:province:nl": "Zuid Tirol", "addr:street": "Streda Frëina", "breakfast": "buffet=Mo-Su 07:30-10:00", "building": "hotel", "contact:website": "https://www.aryaalpinelodge.com/", "description": "Ski-in & ski-out Boutique B&B Hotel Garni in the center of Selva di Val Gardena, on the ski slopes of the Dolomiti Superski ski area and Sellaro
+('sanpaolo', 'restaurant') [{"amenity": "restaurant", "atm": "yes", "cuisine": "pizza", "name": "Le Valli", "operator": "Intesa SanPaolo"}]
+('poste italiane', 'post_depot') [{"addr:city": "Fano", "addr:housenumber": "139", "addr:postcode": "61032", "addr:street": "Viale Piceno", "amenity": "post_depot", "name": "Fano Recapito", "operator": "Poste Italiane", "operator:wikidata": "Q495026", "phone": "+39 0721 814342"}, {"amenity": "post_depot", "brand": "Poste Italiane", "name": "Poste Italiane", "operator": "Poste Italiane", "operator:wikidata": "Q495026"}, {"addr:housenumber": "25", "addr:street": "Via Spalato", "amenity": "post_depot", "operator": "Poste Italiane", "operator:wikidata": "Q495026"}]
+('san paolo', 'cafe') [{"addr:city": "Roma", "addr:housenumber": "15", "addr:postcode": "00145", "addr:street": "Via Gaspare Gozzi", "amenity": "cafe", "indoor_seating": "yes", "internet_access": "no", "name": "Bar San Paolo", "operator": "Fabrizio Di Giovambattista", "outdoor_seating": "yes", "ref:vatin": "IT08264541007"}, {"addr:housenumber": "51;53", "addr:street": "Via Giustiniano Imperatore", "alt_phone": "+39 328 3655335", "amenity": "cafe", "indoor_seating": "yes", "name": "Gran Caffè San Paolo", "operator": "Brando 10 SAS di Boffa A.", "outdoor_seating": "yes", "phone": "+39 06 8941 3740", "ref:vatin": "IT16358271001", "shop": "pastry"}]
+('gls', 'office:logistics') [{"addr:housenumber": "22", "addr:street": "Via Malcontenta", "branch": "Venezia - V5", "name": "GLS", "office": "logistics"}, {"name": "GLS", "office": "logistics"}, {"name": "GLS Monsano", "office": "logistics"}]
+('san paolo', 'shop:seafood') [{"name": "San Paolo", "shop": "seafood"}]
+('bartolini', 'restaurant') [{"addr:city": "Montecosaro", "addr:country": "IT", "addr:housenumber": "1", "addr:postcode": "62010", "addr:street": "Via Bruscantini", "amenity": "restaurant", "cuisine": "italian", "email": "info@laluma.it", "name": "Ristorante Enoteca La Luma", "operator": "Bartolini Giovanni", "phone": "+39 0733 229701;+39 0733 222273", "stars": "3", "website": "https://www.laluma.it/"}, {"addr:city": "Milano", "addr:housenumber": "56", "addr:postcode": "20144", "addr:street": "Via Tortona", "air_conditioning": "yes", "amenity": "restaurant", "award:michelin": "3", "check_date": "2026-11-22", "contact:email": "bistrot@enricobartolini.net", "contact:phone": "+39 02 84293706", "contact:tripadvisor": "http
+('poste italiane', 'parcel_locker') [{"amenity": "parcel_locker", "check_date": "2026-08-18", "operator": "Poste Italiane", "parcel_mail_in": "yes", "parcel_pickup": "yes"}, {"addr:postcode": "88900", "amenity": "parcel_locker", "brand": "PuntoPoste", "brand:wikidata": "Q110748322", "collection_times": "24/7", "name": "PuntoPoste", "operator": "Poste Italiane", "operator:wikidata": "Q495026", "parcel_mail_in": "yes", "parcel_pickup": "yes"}, {"amenity": "parcel_locker", "brand": "PuntoPoste", "brand:wikidata": "Q110748322", "name": "PuntoPoste", "operator": "Poste Italiane", "operator:wikidata": "Q495026", "operator:wikipedia": "it:Poste italiane", "parcel_mail_in": "yes"}]
+('san paolo', 'shop:food') [{"addr:housenumber": "159", "addr:street": "Viale Leonardo da Vinci", "name": "San Paolo", "shop": "food"}]
