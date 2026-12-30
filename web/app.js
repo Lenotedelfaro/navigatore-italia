@@ -438,7 +438,7 @@ async function listaPunti(k, p) {
   if (k === 'iscritti') { await Promise.race([iscritti.porta([p]).catch(() => {}), pausa(5000)]); if (!qui()) return; l = iscritti.tutti().map((x) => ({ k, p: x.p, nome: x.nome, via: x.dove, x: {} })); } else for (const r of [4000, 12000, 40000]) { if (!DI_CASA.includes(k)) await punti.attorno(p, r).catch(() => {}); if (!qui()) return; l = fonti(p, r, [k]); if (l.length > 14) break; }
   l = l.map((x) => [x, dist(p, x.p)]).filter((x) => x[1] < 60000).sort((a, b) => a[1] - b[1]).slice(0, 25);
   finestra(T, el('div', { className: 'elenco' }, ...l.map(([x, m]) => {
-    const t = telefono(x), a = x.orari ? strada.aperta({ orari: x.orari }, d) : -1, r = rigaLuogo({ ...luogo(x), dove: [metri(m), x.altro, indirizzo(x)].filter(Boolean).join(', ') }); if (a >= 0) r.insertBefore(el('em', { className: a ? 'aperta' : '', textContent: a ? 'Aperto adesso' : 'Chiuso adesso' }), r.querySelector('span'));
+    const t = telefono(x), a = x.orari ? strada.aperta({ orari: x.orari }, d) : -1, r = rigaLuogo({ ...luogo(x), dove: [metri(m), x.altro, indirizzo(x)].filter(Boolean).join(', ') }); if (a >= 0) r.insertBefore(el('em', { className: a ? 'aperta' : '', textContent: a ? 'Aperto adesso' : /^Risulta/.test(punti.orari(x.orari)) ? punti.orari(x.orari) : 'Chiuso adesso' }), r.querySelector('span'));
     return t ? el('div', { className: 'salvato' }, r, el('a', { className: 'mini', href: 'tel:' + t.replaceAll(' ', ''), textContent: 'Chiama' })) : r; })),
     ...(l.length ? [] : [el('p', { className: 'nota', textContent: k !== 'iscritti' && navigator.onLine === false && !punti.pronto(p) ? 'Qui servono dati non ancora salvati, e adesso non c’è rete.' : 'Nessun risultato nei dintorni.' })]), ...(k === 'iscritti' || !l.length ? [] : [el('p', { className: 'postilla', textContent: daDoveViene({ k }) })]), ...ritiro(k));
 }
@@ -518,7 +518,7 @@ function notizie(x) {
   if (x.k === 'semafori') return [el('p', { className: 'riga-punto', textContent: 'Mostro solo dove si trova. Non so se è verde o rosso.' })];
   if (x.k === 'autovelox') return [el('p', { className: 'riga-punto', textContent: x.limite ? `Limite ${x.limite} km/h` : 'Limite non indicato' })];
   if (x.k === 'benzinai' && x.x?.giorno || x.k === 'farmacie' && x.x?.nome) return dettagli(luogo(x)).filter((n) => n.tagName !== 'A');
-  const o = punti.orari(x.orari), a = x.orari ? strada.aperta({ orari: x.orari }) : -1, r = []; if (x.altro) r.push(x.altro); if (o) r.push((a === 1 ? 'Aperto adesso. ' : a === 0 ? 'Chiuso adesso. ' : '') + (o === 'Sempre aperto' && a === 1 ? 'Sempre aperto' : o)); if (telefono(x)) r.push('Tel. ' + telefono(x));
+  const o = punti.orari(x.orari), a = x.orari ? strada.aperta({ orari: x.orari }) : -1, r = []; if (x.altro) r.push(x.altro); if (o) r.push((a === 1 ? 'Aperto adesso. ' : a === 0 && !/^Risulta/.test(o) ? 'Chiuso adesso. ' : '') + (o === 'Sempre aperto' && a === 1 ? 'Sempre aperto' : o)); if (telefono(x)) r.push('Tel. ' + telefono(x));
   return [...r.map((t) => el('p', { className: 'riga-punto', textContent: t })), ...(x.k === 'ps' || x.k === 'ospedali' ? [el('p', { className: 'riga-punto', textContent: 'In un’emergenza chiama il 112.' })] : []), el('p', { className: 'postilla', textContent: daDoveViene(x) }), ...(/^Sede/.test(x.altro ?? '') ? ritiro(x.k) : [])];
 }
 function schedaPunto(x, torna) {
