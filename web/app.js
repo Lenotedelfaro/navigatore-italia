@@ -255,6 +255,8 @@ function disegna() {
   mappa.getSource('meta').setData({ type: 'FeatureCollection', features: [sosta && punto(sosta.p, { icona: 'tappa' }), finale && punto(finale.p, { icona: 'arrivo' }), meta && meta !== sosta && punto(meta.p, { icona: 'arrivo' })].filter(Boolean) });
 }
 async function cambiaStile() { mappa.setStyle(await stile(), { diff: false }); mappa.once('style.load', () => { arreda(); mezzo.notte(notteOra()); mezzo.carica(usato(), tinta()); }); }
+// il telefono può togliere la grafica a una pagina rimasta sullo sfondo: quando la ridà, si ridisegna tutto, veicolo compreso
+mappa.on('webglcontextrestored', () => cambiaStile());
 mappa.on('load', () => { arreda(); mezzo.notte(notteOra()); mezzo.carica(usato(), tinta()); });
 setInterval(() => { if (stileOra() !== mostrato) cambiaStile(); }, 30000);
 // Toccando la mappa si guarda altrove; dopo dieci secondi senza toccarla l'inquadratura torna sull'auto.
