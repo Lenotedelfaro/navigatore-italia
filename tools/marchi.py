@@ -11,6 +11,9 @@ import collections, gzip, json, math, pathlib, re, sys, time, urllib.request
 MINIMI = {'inpost': 6000, 'intesa': 2500, 'poste': 10000, 'ups': 800, 'gls': 120, 'brt': 40}
 def metri(a, b): return math.hypot((a[0] - b[0]) * 111320, (a[1] - b[1]) * 111320 * math.cos(math.radians(a[0])))
 def pulito(t, n): return re.sub(r'\s+', ' ', re.sub(r'[\x00-\x1f|]', ' ', t or '')).strip(' ,;')[:n]
+def corto(n, m=60):  # i nomi troppo lunghi finiscono a una parola intera
+    if len(n) > m: n = re.split(r'\s*[(,]|\s+si trova', n)[0] if 8 < len(re.split(r'\s*[(,]|\s+si trova', n)[0]) <= m else n[:m].rsplit(' ', 1)[0]
+    return n.strip(' ,;-(')
 PICCOLE = {'di', 'del', 'della', 'dei', 'degli', 'delle', 'dello', 'da', 'dal', 'dalla', 'e', 'ed', 'in', 'al', 'alla', 'ai', 'a', 'la', 'il', 'lo', 'le', 'gli', 'i', 'con', 'per', 'su'}
 def bello(s):  # TUTTO MAIUSCOLO -> Maiuscole normali
     s = pulito(s, 90)
@@ -47,7 +50,7 @@ def inpost():
     for x in elenco('inpost_it'):
         if not (b := base(x)): continue
         p, la, lo, via, t, h = b; locker = p.get('amenity') == 'parcel_locker'; n = bello(p.get('name'))
-        o.append(['inpost', la, lo, pulito(('InPost ' if not re.search('inpost', n, re.I) else '') + n, 60), via, '', h, 'Locker per ritirare e spedire' if locker else 'Negozio dove ritirare e spedire'])
+        o.append(['inpost', la, lo, corto(('InPost ' if not re.search('inpost', n, re.I) else '') + n), via, '', h, 'Locker per ritirare e spedire' if locker else 'Negozio dove ritirare e spedire'])
     return o
 def intesa():
     filiali, bancomat = [], []
@@ -69,7 +72,7 @@ def poste():
     o = []
     for x in elenco('poste_italiane_it'):
         if not (b := base(x)): continue
-        p, la, lo, via, t, h = b; n = re.sub(r'(?i)^ufficio postale', 'Ufficio postale', bello(p.get('name') or 'Ufficio postale')); o.append(['poste', la, lo, pulito(n, 60), via, t, h, 'Con Postamat' if p.get('atm') == 'yes' else ''])
+        p, la, lo, via, t, h = b; n = re.sub(r'(?i)^ufficio postale', 'Ufficio postale', bello(p.get('name') or 'Ufficio postale')); o.append(['poste', la, lo, corto(n), via, t, h, 'Con Postamat' if p.get('atm') == 'yes' else ''])
     return o
 def corrieri():
     import duckdb
@@ -80,7 +83,9 @@ def corrieri():
       AND regexp_matches(coalesce(names.primary, ''), '(?i)\\b(brt|gls|ups|bartolini)\\b|fermo ?point')""").fetchall(); o = []
     for n, via, t, cf, tipo, la, lo in sorted(l, key=lambda r: -r[3]):
         if not re.search('courier|shipping|freight|post_office|package|warehouse|delivery_service|logist|transportation', tipo) or 'food' in tipo: continue
-        n = pulito(n, 60); via = pulito(re.sub(r',?\s*\b\d{5}\b.*$', '', bello(via)), 50); via = '' if via == 'None' else via
+        n = corto(pulito(n, 90)); t = '' if re.match(r'(\+?39)?3', telefono(t)) else t  # i cellulari possono essere di una persona
+        if re.search(r'(?i)in-?out|\b(s\.?r\.?l|s\.?a\.?s|s\.?n\.?c)\b', n): continue  # ditte che lavorano per il corriere
+        via = pulito(re.sub(r',?\s*\b\d{5}\b.*$', '', bello(via)), 50); via = '' if via == 'None' else via
         if re.search(r'(?i)\bups\b.*access point|\bups point\b|drop.?off', n): o.append(['ups', la, lo, 'UPS Access Point', via, '', '', 'Negozio dove ritirare e spedire'])
         elif re.match(r'(?i)ups\b', n) and not re.search(r'(?i)supply|camm', n): o.append(['ups', la, lo, n, via, telefono(t), '', 'Sede'])
         if re.search(r'(?i)\bgls\b', n) and not re.search(r'(?i)\bups\b|\bbrt\b', n): punto = re.search(r'(?i)punto gls|gls (shop|point)|punto di', n); o.append(['gls', la, lo, re.sub(r'(?i)\bgls\b', 'GLS', n), via, telefono(t), '', 'Punto GLS' if punto else 'Sede GLS'])
