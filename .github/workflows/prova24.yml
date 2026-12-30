@@ -3,7 +3,7 @@ on: { push: { branches: [prova24] } }
 permissions: { contents: write }
 jobs:
   punti:
-    strategy: { fail-fast: false, matrix: { include: [ { n: 1, solo: 'passaggio dalla 2.3,partenza,ritorno alla 2.3' }, { n: 2, solo: 'regione,grafica,menu,ordine' }, { n: 3, solo: 'regione,elenco,riapertura' }, { n: 4, solo: 'regione,categorie' }, { n: 5, solo: 'regione,sosta' }, { n: 6, solo: 'regione,senza rete' } ] } }
+    strategy: { fail-fast: false, matrix: { include: [ { n: 1, solo: 'passaggio dalla 2.3,partenza,ritorno alla 2.3' }, { n: 2, solo: 'regione,grafica,menu,ordine' }, { n: 3, solo: 'regione,elenco,iscritti,riapertura' }, { n: 4, solo: 'regione,categorie' }, { n: 5, solo: 'regione,sosta' }, { n: 6, solo: 'regione,senza rete' } ] } }
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
