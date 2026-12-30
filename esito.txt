@@ -1,0 +1,40 @@
+== 2007 9-fic_etiq_edition_janvier_2007.xls 1er_semestre_2007 15115 12
+  TESTA ['MARQUE', 'MODELE VERSION', 'CNIT', 'puissance fiscale', 'puissance reelle', 'bv', 'urb', 'ex-urb', 'mixte', 'CO2', 'carburant', 'ETIQUETTE ENERGIE']
+  TESTA ['ALFA-ROMEO', '147 3P 1.6L TS (105ch)', 'MAL1301JZ595', '7.0', '77.0', 'M 5', '11.3', '6.4', '8.2', '196.0', 'ES', 'E']
+  TESTA ['ALFA-ROMEO', '147 3P 1.6L TS (120ch)', 'MAL1401JB597', '8.0', '88.0', 'M 5', '11.2', '6.4', '8.2', '194.0', 'ES', 'E']
+   SEDICI 2
+      ['FIAT', 'SEDICI 1.6L 4X4', 'MFT2312FQ893', '7.0', '79.0', 'M 5', '8.9', '6.1', '7.1', '173.0', 'ES', 'E']
+      ['FIAT', 'SEDICI 1.9JTD 4X4', 'MFT6412FV912', '7.0', '88.0', 'M 6', '8.1', '5.7', '6.6', '174.0', 'GO', 'E']
+   SORENTO 0
+== 2008 11-fic_etiq_edition_juillet_2008.xls fic_etiq_edition_14 15376 14
+  TESTA ['MARQUE', 'MODELE VERSION', 'CNIT', 'puissance fiscale', 'puissance reelle', 'bv', 'urb', 'ex-urb', 'mixte', 'CO2', 'carburant', 'ETIQUETTE ENERGIE', 'BONUS(-)/MALUS( )', 'TYPE 2']
+  TESTA ['DAIHATSU', 'CUORE II BVM5', 'MJD1102JU185', '4.0', '51.0', 'M 5', '5.5', '3.8', '4.4', '104.0', 'ES', 'B', '-700.0', 'MJD1102J']
+  TESTA ['TOYOTA', 'PRIUS (75ch) VVT-i', 'MJT9162TM872', '4.0', '57.0', 'V 0', '5.0', '4.2', '4.3', '104.0', 'ES', 'B', '-2000.0', 'MJT9162T']
+   SEDICI 4
+      ['FIAT', 'SEDICI 1.6 16v 4x2', 'MFT1322F6329', '7.0', '79.0', 'M 5', '8.4', '5.7', '6.7', '159.0', 'ES', 'D', '-', 'MFT1322F']
+      ['FIAT', 'SEDICI 1.6 16v 4x4', 'MFT2322FA330', '7.0', '79.0', 'M 5', '8.7', '5.9', '6.9', '164.0', 'ES', 'E', '  200', 'MFT2322F']
+      ['FIAT', 'SEDICI 1.6 16v BVA', 'MFT3322FB328', '7.0', '79.0', 'A 4', '9.4', '6.2', '7.4', '175.0', 'ES', 'E', '  750', 'MFT3322F']
+      ['FIAT', 'SEDICI 1.9JTD', 'MFT6422FX331', '7.0', '88.0', 'M 6', '7.9', '5.6', '6.4', '170.0', 'GO', 'E', '  750', 'MFT6422F']
+   SORENTO 4
+      ['KIA', 'SORENTO 2.5 CRDi', 'MKA6704N5574', '11.0', '125.0', 'M 5', '10.0', '6.7', '7.9', '209.0', 'GO', 'F', '  1600', 'MKA6704N']
+      ['KIA', 'SORENTO 2.5 CRDi', 'MKA6704N9578', '11.0', '120.0', 'M 5', '10.0', '6.7', '7.9', '209.0', 'GO', 'F', '  1600', 'MKA6704N']
+      ['KIA', 'SORENTO 2.5 CRDi BVA', 'MKA8704NC575', '11.0', '120.0', 'A 5', '11.0', '7.3', '8.6', '228.0', 'GO', 'F', '  1600', 'MKA8704N']
+      ['KIA', 'SORENTO 2.5 CRDi BVA', 'MKA8704NG579', '11.0', '125.0', 'A 5', '11.0', '7.3', '8.6', '228.0', 'GO', 'F', '  1600', 'MKA8704N']
+== 2009 12-fic_etiq_edition_avril_2009.xls fic_etiq_edition_14 19478 15
+  TESTA ['MARQUE', 'MODELE VERSION', 'CNIT', 'puissance fiscale', 'puissance reelle', 'bv', 'urb', 'ex-urb', 'mixte', 'CO2', 'carburant', 'ETIQUETTE ENERGIE', 'BONUS(-)/MALUS(+)', '', '']
+  TESTA ['ALFA-ROMEO', 'MiTo 1.4 MPI (78ch)', 'MAL1101P0804', '5.0', '58.0', 'M 6', '7.7', '4.8', '5.9', '138.0', 'ES', 'C', '-', '', '']
+  TESTA ['ALFA-ROMEO', 'MiTo 1.4 MPI (78ch)', 'MAL1101PZ803', '5.0', '58.0', 'M 6', '7.7', '4.8', '5.9', '138.0', 'ES', 'C', '-', '', '']
+   SEDICI 4
+      ['FIAT', 'SEDICI 1.6 16v 4x2', 'MFT1322F6329', '7.0', '79.0', 'M 5', '8.4', '5.7', '6.7', '159.0', 'ES', 'D', '-', '', '']
+      ['FIAT', 'SEDICI 1.6 16v 4x4', 'MFT2322FA330', '7.0', '79.0', 'M 5', '8.7', '5.9', '6.9', '164.0', 'ES', 'E', '+ 200', '', '']
+      ['FIAT', 'SEDICI 1.6 16v BVA', 'MFT3322FB328', '7.0', '79.0', 'A 4', '9.4', '6.2', '7.4', '175.0', 'ES', 'E', '+ 750', '', '']
+      ['FIAT', 'SEDICI 1.9JTD', 'MFT6422FX331', '7.0', '88.0', 'M 6', '7.9', '5.6', '6.4', '170.0', 'GO', 'E', '+ 750', '', '']
+   SORENTO 8
+      ['KIA', 'SORENTO 2.5 CRDi', 'MKA6704N2826', '11.0', '125.0', 'M 5', '10.0', '6.7', '7.9', '209.0', 'GO', 'F', '+ 1600', '', '']
+      ['KIA', 'SORENTO 2.5 CRDi', 'MKA6704N5574', '11.0', '125.0', 'M 5', '10.0', '6.7', '7.9', '209.0', 'GO', 'F', '+ 1600', '', '']
+      ['KIA', 'SORENTO 2.5 CRDi', 'MKA6704N9578', '11.0', '125.0', 'M 5', '10.0', '6.7', '7.9', '209.0', 'GO', 'F', '+ 1600', '', '']
+      ['KIA', 'SORENTO 2.5 CRDi', 'MKA6704NY822', '11.0', '125.0', 'M 5', '10.0', '6.7', '7.9', '209.0', 'GO', 'F', '+ 1600', '', '']
+      ['KIA', 'SORENTO 2.5 CRDi BVA', 'MKA8704N5823', '11.0', '125.0', 'A 5', '10.2', '7.4', '8.5', '224.0', 'GO', 'F', '+ 1600', '', '']
+      ['KIA', 'SORENTO 2.5 CRDi BVA', 'MKA8704N9827', '11.0', '125.0', 'A 5', '10.2', '7.4', '8.5', '224.0', 'GO', 'F', '+ 1600', '', '']
+      ['KIA', 'SORENTO 2.5 CRDi BVA', 'MKA8704NC575', '11.0', '125.0', 'A 5', '11.0', '7.3', '8.6', '228.0', 'GO', 'F', '+ 1600', '', '']
+      ['KIA', 'SORENTO 2.5 CRDi BVA', 'MKA8704NG579', '11.0', '125.0', 'A 5', '11.0', '7.3', '8.6', '228.0', 'GO', 'F', '+ 1600', '', '']
