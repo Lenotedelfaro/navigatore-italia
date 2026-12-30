@@ -1,0 +1,85 @@
+motore webkit 27.2
+  > Failed to load resource: the server responded with a status of 405 (Method Not Allowed)
+  > Failed to load resource: the server responded with a status of 405 (Method Not Allowed)
+  > Failed to load resource: the server responded with a status of 405 (Method Not Allowed)
+  > Failed to load resource: the server responded with a status of 405 (Method Not Allowed)
+  > Failed to load resource: the server responded with a status of 405 (Method Not Allowed)
+possibile: true function,function,function
+  > Unable to load glyph range 6, 1536-1791. Rendering codepoint U+0627 locally instead. Error: AJAXError:  (404): https://interno.invalid/assets/glyphs/Overpass Medium/1536-1791.pbf
+  > Unable to load glyph range 6, 1536-1791. Rendering codepoint U+0628 locally instead. Error: AJAXError:  (404): https://interno.invalid/assets/glyphs/Overpass Medium/1536-1791.pbf
+  > Unable to load glyph range 6, 1536-1791. Rendering codepoint U+062C locally instead. Error: AJAXError:  (404): https://interno.invalid/assets/glyphs/Overpass Medium/1536-1791.pbf
+  > Unable to load glyph range 6, 1536-1791. Rendering codepoint U+062E locally instead. Error: AJAXError:  (404): https://interno.invalid/assets/glyphs/Overpass Medium/1536-1791.pbf
+  > Unable to load glyph range 6, 1536-1791. Rendering codepoint U+0633 locally instead. Error: AJAXError:  (404): https://interno.invalid/assets/glyphs/Overpass Medium/1536-1791.pbf
+  > Unable to load glyph range 6, 1536-1791. Rendering codepoint U+0642 locally instead. Error: AJAXError:  (404): https://interno.invalid/assets/glyphs/Overpass Medium/1536-1791.pbf
+  > Unable to load glyph range 6, 1536-1791. Rendering codepoint U+0644 locally instead. Error: AJAXError:  (404): https://interno.invalid/assets/glyphs/Overpass Medium/1536-1791.pbf
+  > Unable to load glyph range 6, 1536-1791. Rendering codepoint U+064A locally instead. Error: AJAXError:  (404): https://interno.invalid/assets/glyphs/Overpass Medium/1536-1791.pbf
+scaricata: [1,"","Molise\n36 MB di 36 MB\nFerma"] 6.075 s
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+ricerca: ["Isernia / ","Isernia / ","Isernia centro / Isernia"]
+vicino:  1 ms
+Termoli:  1 ms
+Isernia:  1 ms
+rientri: ["12 pronti in 2021 ms","rientro 223 ms, 53076 m, arrivo a 14.233062,41.595954"]
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: WebKit encountered an internal error
+  > Failed to load resource: the server responded with a status of 405 (Method Not Allowed)
+  > Failed to load resource: the server responded with a status of 405 (Method Not Allowed)
+  > Failed to load resource: the server responded with a status of 405 (Method Not Allowed)
+  > Failed to load resource: the server responded with a status of 405 (Method Not Allowed)
+  > Failed to load resource: the server responded with a status of 405 (Method Not Allowed)
+  > Unable to load glyph range 6, 1536-1791. Rendering codepoint U+0627 locally instead. Error: AJAXError:  (404): https://interno.invalid/assets/glyphs/Overpass Medium/1536-1791.pbf
+  > Unable to load glyph range 6, 1536-1791. Rendering codepoint U+0628 locally instead. Error: AJAXError:  (404): https://interno.invalid/assets/glyphs/Overpass Medium/1536-1791.pbf
+  > Unable to load glyph range 6, 1536-1791. Rendering codepoint U+062C locally instead. Error: AJAXError:  (404): https://interno.invalid/assets/glyphs/Overpass Medium/1536-1791.pbf
+  > Unable to load glyph range 6, 1536-1791. Rendering codepoint U+062E locally instead. Error: AJAXError:  (404): https://interno.invalid/assets/glyphs/Overpass Medium/1536-1791.pbf
+  > Unable to load glyph range 6, 1536-1791. Rendering codepoint U+0633 locally instead. Error: AJAXError:  (404): https://interno.invalid/assets/glyphs/Overpass Medium/1536-1791.pbf
+  > Unable to load glyph range 6, 1536-1791. Rendering codepoint U+0642 locally instead. Error: AJAXError:  (404): https://interno.invalid/assets/glyphs/Overpass Medium/1536-1791.pbf
+  > Unable to load glyph range 6, 1536-1791. Rendering codepoint U+0644 locally instead. Error: AJAXError:  (404): https://interno.invalid/assets/glyphs/Overpass Medium/1536-1791.pbf
+  > Unable to load glyph range 6, 1536-1791. Rendering codepoint U+064A locally instead. Error: AJAXError:  (404): https://interno.invalid/assets/glyphs/Overpass Medium/1536-1791.pbf
+dopo aver riaperto: [1,true]
+  > Failed to load resource: Connection terminated unexpectedly
+  > Failed to load resource: Connection terminated unexpectedly
+  > Failed to load resource: Connection terminated unexpectedly
+  > Failed to load resource: Connection terminated unexpectedly
+  > Failed to load resource: Connection terminated unexpectedly
+riaperta senza rete: [1,true]
