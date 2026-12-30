@@ -1,0 +1,15 @@
+motore webkit 27.2
+OK   si parte dalla 2.3
+OK   la 2.3 ha la chiave come sempre
+OK   la 2.4 arriva da sola 58
+OK   la chiave è sparita dal telefono
+OK   il traffico passa dal sito
+OK   in partenza le otto voci scelte {"on":"aree,autovelox,bar,benzinai,parcheggi,ps,semafori,stazioni","altre":0,"tasto":"8","tasti":1}
+OK   accanto a Punti non c’è altro
+OK   orari letti bene ["Risulta chiuso tutti i giorni","Aperto adesso. Sempre aperto","Chiuso adesso. Lun-ven 8:20-13:35, sab 8:20-12:35, dom chiuso","Chiuso adesso. Lun, mer, ven 8:20-13:45, mar, gio, sab-dom chiuso"]
+OK   la 2.3 torna da sola 59
+OK   con le scelte di prima
+OK   e con il suo traffico
+OK   nessun errore nella pagina []
+OK   la chiave non è mai chiesta dalla 2.4 214
+13 prove superate su 13
