@@ -1,0 +1,34 @@
+== https://carfueldata.vehicle-certification-agency.gov.uk/downloads/default.aspx 200 15680
+<?xml version="1.0" encoding="utf-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"> <html xmlns="http://www.w3.org/1999/xhtml" xml:lang
+   downloads/default.aspx | Download car fuel and emissions information
+   http://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/copyright-and-re-use/crown-copyright/ | &copy; Crown copyright
+  LIC uk/information-management/re-using-public-sector-information/copyright-and-re-use/crown-copyright/" class="newwindow" title="Crown copyright - opens in new window"
+  LIC &copy; Crown copyright
+== https://carfueldata.vehicle-certification-agency.gov.uk/downloads/archive.aspx 200 15680
+<?xml version="1.0" encoding="utf-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"> <html xmlns="http://www.w3.org/1999/xhtml" xml:lang
+   downloads/default.aspx | Download car fuel and emissions information
+   http://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/copyright-and-re-use/crown-copyright/ | &copy; Crown copyright
+  LIC uk/information-management/re-using-public-sector-information/copyright-and-re-use/crown-copyright/" class="newwindow" title="Crown copyright - opens in new window"
+  LIC &copy; Crown copyright
+== https://www.vehicle-certification-agency.gov.uk/fuel-consumption-co2/ 200 125119
+<!DOCTYPE html> <!--[if IE 9]> <html lang='en' class="ie-9"> <![endif]--> <!--[if IE]><!--> <html lang='en'> <!--<![endif]--> <head> <!-- Global site tag (gtag.js) - Google Analytics --> <meta charset
+   https://www.vehicle-certification-agency.gov.uk/fuel-consumption-co2/ | {"@context":"https:\/\/schema.org","@graph":[{"@type":"WebPage","@id":"https:\/\
+   https://www.civilservicejobs.service.gov.uk/csr/jobs.cgi?pageaction=searchbyquick&#038;storesearchcontext=1&#038;nghr_dept=183997 | Current Vacancies
+  LIC 1
+* Licensed under the MIT license - http://opensource
+  LIC org/licenses/MIT
+*
+* Copyright (c) 2020 Animate
+  LIC div class='row' id="copyright"
+== https://carfueldata.vehicle-certification-agency.gov.uk/downloads/download.aspx?rg=latest text/html; charset=utf-8 15680 b'<?xml version="1.0" encoding="utf-8"?>\r\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML'
+== https://carfueldata.vehicle-certification-agency.gov.uk/downloads/create_latest_data_csv.asp?id=6 application/x-zip-compressed 123765 b'PK\x03\x04\x14\x00\x00\x00\x08\x00{\xb5\x9e]\xf8l\xe8\xe2\xf1\xe2\x01\x00x\xd4\x16\x00\x11\x00\x00\x00Euro_6_latest.csv\xec\xfd\xdbv\x1cG\xb2&\x0c\xde\xcfZ\xf3\x0e15k\xba\xa5\xd9A*\xfc\x1c\xf1\xcf\x15HB"\xab\x08\x8a'
+Euro_6_latest.csv 5796
+Manufacturer,Model,Description,Transmission,Manual or Automatic,Engine Capacity,Fuel Type,Powertrain,Engine Power (PS),Engine Power (Kw),Electric energy consumption Miles/kWh,wh/km,Maximum range (Km),Maximum range (Miles),Euro Standard,Diesel VED Supplement,Testing Scheme,WLTP Imperial Low,WLTP Imperial Medium,WLTP Imperial High,WLTP Imperial Extra High,WLTP Imperial Combined,WLTP Imperial Combined (Weighted),WLTP Metric Low,WLTP Metric Medium,WLTP Metric High,WLTP Metric Extra High,WLTP Metric Combined,WLTP Metric Combined (Weighted),WLTP CO2,WLTP CO2 Weighted,Equivalent All Electric Range Miles,Equivalent All Electric Range KM,Electric Range City Miles,Electric Range City Km,Emissions CO [mg/km],THC Emissions [mg/km],Emissions NOx [mg/km],THC + NOx Emissions [mg/km],Particulates [No.] [mg/km],RDE NOx Urban,RDE NOx Combined,Noise Level dB(A),Date of change,
+FIAT,Grande Panda MY25,Electric 113 ,A1,Electric - Not Applicable,0,Electricity,Battery Electric Vehicle (BEV) / Pure Electric Vehicle / Electric Vehicle (EV),113,83,3.3,185,289,180,Euro 6-WLTP (for BEVs only),False,WLTP,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,242,389,0,,,,,,,68.0,28 November 2025,
+FIAT,Grande Panda MY25,Electric 113hp ,A1,Electric - Not Applicable,0,Electricity,Battery Electric Vehicle (BEV) / Pure Electric Vehicle / Electric Vehicle (EV),113,83,4,155,344,214,Euro 6-WLTP (for BEVs only),False,WLTP,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,293,472,0,,,,,,,68.0,28 November 2025,
+FIAT,Grande Panda MY25,Hybrid 110hp ,A6,Automatic,1199,Petrol Electric,Mild Hybrid Electric Vehicle (MHEV),100,74,0,,,,Euro 6 EB,False,WLTP,58.9,68.9,67.3,49.6,58.9,0,4.8,4.1,4.2,5.7,4.8,0,108,0,,,,,318,17,13,,,60,60,66.0,28 November 2025,
+FIAT,Grande Panda MY25,Hybrid 110hp ,A6,Automatic,1199,Petrol Electric,Mild Hybrid Electric Vehicle (MHEV),100,74,0,,,,Euro 6 EB,False,WLTP,55.4,60.1,57.6,42.2,51.4,0,5.1,4.7,4.9,6.7,5.5,0,125,0,,,,,318,17,13,,,60,60,66.0,28 November 2025,
+FIAT,Grande Panda MY26,Electric 113hp (VL),A1,Electric - Not Applicable,0,Electricity,Battery Electric Vehicle (BEV) / Pure Electric Vehicle / Electric Vehicle (EV),113,83,4,155,344,214,Euro 6-WLTP (for BEVs only),False,WLTP,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,293,472,,,,,,,,68.0,28 September 2026,
+FIAT,Grande Panda MY26,Electric 113 (VH),A1,Electric - Not Applicable,0,Electricity,Battery Electric Vehicle (BEV) / Pure Electric Vehicle / Electric Vehicle (EV),113,83,3.4,185,289,180,Euro 6-WLTP (for BEVs only),False,WLTP,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,242,389,,,,,,,,68.0,28 September 2026,
+FIAT,Grande Panda MY26,Hybrid 110hp (VL),A6,Automatic,1199,Petrol Electric,Mild Hybrid Electric Vehicle (MHEV),100,74,,,,,Euro 6 EB,False,WLTP,58.9,68.9,67.3,49.6,58.9,0,4.8,4.1,4.2,5.7,4.8,0,108,0,,,,,318,17,13,,,60,60,66.0,28 September 2026,
+FIAT,Grande Panda MY26,Hybrid 110hp (VH),A6,Automatic,1199,Petrol Electric,Mild Hybrid Electric Vehicle (MHEV),100,74,,,,,Euro 6 EB,False,WLTP,55.4,60.1,57.6,42.2,51.4,0,5.1,4.7,4.9,6.7,5.5,0,125,0,,,,,318,17,13,,,60,60,66.0,28 September 2026,
