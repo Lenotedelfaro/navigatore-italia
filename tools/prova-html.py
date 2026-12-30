@@ -38,14 +38,14 @@ with sync_playwright() as p:
         passo(pg, nome + '-1-casa', apri); passo(pg, nome + '-2-cerca', cerca); passo(pg, nome + '-3-firenze', firenze)
         passo(pg, nome + '-4-senza-caselli', caselli); passo(pg, nome + '-5-guida', guida)
         def vicini(k):
-            pg.get_by_role('button', name=k, exact=True).click(); pg.wait_for_selector('.elenco .luogo', timeout=45000); dici('     ' + k + ':', pg.inner_text('.elenco').replace('\n', ' | ')[:260])
+            pg.click('#b-punti'); pg.get_by_role('button', name='Elenco dei vicini').click(); pg.locator('.tessera', has_text=k).first.click(); pg.wait_for_selector('.elenco .luogo', timeout=45000); dici('     ' + k + ':', pg.inner_text('.elenco').replace('\n', ' | ')[:260])
         def strada():
             pg.keyboard.press('Escape'); pg.evaluate("NAV.S.notte.modo='mai';NAV.S.stile='realistico';NAV.S.vista='strada';NAV.cambiaStile()"); pg.evaluate("NAV.vaiA({nome:'Porta San Mamolo',dove:'',p:[11.3405,44.4853]})"); pg.wait_for_selector('.via', timeout=40000); pg.get_by_role('button', name='Simula', exact=True).click(); pg.wait_for_timeout(14000)
         def notte(): pg.evaluate("NAV.S.notte.modo='sempre';NAV.cambiaStile()"); pg.wait_for_timeout(8000)
         def alto(): pg.evaluate("NAV.S.notte.modo='mai';NAV.S.vista='alto';NAV.cambiaStile()"); pg.wait_for_timeout(8000)
         ferma(pg)
         pg.wait_for_function('NAV.strada.dati.farmacie.length&&NAV.strada.dati.benzinai.length&&NAV.strada.dati.aree.length',timeout=120000); dici('     dati:', pg.evaluate("Object.entries(NAV.strada.dati).map(([k,v])=>k+' '+v.length).join(', ')"))
-        for k in ('Benzinai', 'Farmacie', 'Bar', 'Centri commerciali'): passo(pg, nome + '-7-' + k.split()[0].lower(), lambda: vicini(k)); pg.keyboard.press('Escape')
+        for k in ('Benzinai', 'Farmacie', 'Stazioni', 'Poste Italiane', 'InPost', 'GLS', 'Ristoranti', 'Centri commerciali', 'Fermate bus', 'Tabacchi'): passo(pg, nome + '-7-' + k.split()[0].lower(), lambda: vicini(k)); pg.keyboard.press('Escape')
         passo(pg, nome + '-8-strada', strada); passo(pg, nome + '-9-strada-notte', notte); passo(pg, nome + '-10-alto', alto)
         ferma(pg) if pg.locator('#b-fine').is_visible() else None; passo(pg, nome + '-17-prezzi', mezzi)
         if nome == 'pc': passo(pg, 'pc-6-satellite', satellite)
