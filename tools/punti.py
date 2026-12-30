@@ -64,7 +64,7 @@ def genere(t, lati=0):
     if t.get('disused') == 'yes' or t.get('abandoned') == 'yes': return None
     if a == 'hospital': return 'ospedali', {'yes': 'ps', 'no': 'Senza pronto soccorso'}.get(t.get('emergency', ''), '')
     if t.get('railway') in ('station', 'halt'):
-        s = t.get('station', ''); return None if not t.get('name') or s in ('miniature', 'tram') or t.get('usage') == 'tourism' else ('stazioni', {'subway': 'Metropolitana', 'funicular': 'Funicolare'}.get(s, 'Metropolitana' if t.get('subway') == 'yes' else 'Treni'))
+        s = t.get('station', ''); return None if not t.get('name') or s in ('miniature', 'tram') or t.get('usage') == 'tourism' else ('stazioni', {'subway': 'Metropolitana', 'funicular': 'Funicolare'}.get(s, 'Metropolitana' if t.get('subway') == 'yes' and t.get('train') != 'yes' else ''))
     if t.get('access') in CHIUSI: return None
     if a == 'charging_station':
         if t.get('motorcar') == 'no' or t.get('bicycle') in ('yes', 'designated') and t.get('motorcar') != 'yes' and not prese(t): return None
