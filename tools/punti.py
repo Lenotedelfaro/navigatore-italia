@@ -1,14 +1,14 @@
 """Punti di interesse italiani da OpenStreetMap, divisi in quadrati di un quarto di grado da mostrare sulla mappa.
 
-Uso: python punti.py filtrato.osm.pbf cartella   (serve osmium; il file è già ridotto con osmium tags-filter, vedi punti.yml)
-Fonte: © OpenStreetMap contributors, ODbL.
+Uso: python punti.py filtrato.osm.pbf cartella [marchi.json.gz]   (serve osmium; il file è già ridotto con osmium tags-filter, vedi punti.yml)
+Fonte: © OpenStreetMap contributors, ODbL. Poste, Intesa Sanpaolo, InPost e corrieri arrivano da marchi.py.
 Scrive indice.json e, per ogni quadrato, <riga>_<colonna>.gz. La prima riga dice versione, angolo del quadrato e data, la seconda i comuni.
 Poi una riga per punto: genere, nord e est in centomillesimi di grado dall'angolo, nome, via, comune, telefono, orari, altro.
 I semafori stanno in una riga sola: di loro si conosce solo il posto, mai il colore.
 """
 import collections, gzip, json, math, pathlib, re, struct, sys, time
 QUI = pathlib.Path(__file__).parent; PASSO = 4
-GENERI = ('ps', 'ospedali', 'ricarica', 'parcheggi', 'ristoranti', 'bar', 'supermercati', 'bancomat', 'poste', 'chiese')
+GENERI = ('ps', 'ospedali', 'ricarica', 'parcheggi', 'ristoranti', 'bar', 'supermercati', 'bancomat', 'poste', 'chiese', 'intesa', 'inpost', 'ups', 'gls', 'brt')
 g = (QUI.parent / 'app/src/main/assets/comuni/griglia.bin').read_bytes(); NOMI = json.loads((QUI.parent / 'app/src/main/assets/comuni/nomi.json').read_text())
 R, C = struct.unpack('<ii', g[:8]); S, W, DY, DX = 35.4, 6.6, .005, .006
 griglia = []; i = 8
@@ -189,6 +189,11 @@ def scrivi(punti, semafori, d):
 
 if __name__ == '__main__':
     punti, semafori, entrate = leggi(sys.argv[1]); print(len(punti), 'punti,', len(semafori), 'semafori,', len(entrate), 'ingressi di pronto soccorso')
-    punti = ospedali(unici(pronto(punti, entrate))); conto = scrivi(punti, incroci(semafori), sys.argv[2])
+    punti = ospedali(unici(pronto(punti, entrate)))
+    if len(sys.argv) > 3 and pathlib.Path(sys.argv[3]).exists():  # gli elenchi delle catene sono più completi della mappa: per la posta prendono il suo posto
+        marchi = [r + [0] for r in json.loads(gzip.decompress(pathlib.Path(sys.argv[3]).read_bytes()))]
+        if sum(r[0] == 'poste' for r in marchi) > 10000: punti = [x for x in punti if x[0] != 'poste']
+        punti += marchi
+    conto = scrivi(punti, incroci(semafori), sys.argv[2])
     minimi = {'ps': 200, 'ospedali': 300, 'ricarica': 3000, 'parcheggi': 30000, 'ristoranti': 25000, 'bar': 25000, 'supermercati': 8000, 'bancomat': 4000, 'poste': 6000, 'chiese': 20000, 'semafori': 12000}
     if '--prova' not in sys.argv: assert all(conto[k] >= n for k, n in minimi.items()), f'dati incompleti: {[k for k, n in minimi.items() if conto[k] < n]}'

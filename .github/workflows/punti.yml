@@ -2,7 +2,7 @@ name: Punti di interesse
 on:
   workflow_dispatch:
   schedule: [{ cron: '20 4 * * 2' }]
-  push: { branches: [main, v2.4], paths: ['tools/punti.py', '.github/workflows/punti.yml'] }
+  push: { branches: [main, v2.4], paths: ['tools/punti.py', 'tools/marchi.py', '.github/workflows/punti.yml'] }
 permissions: { contents: write }
 concurrency: { group: punti }
 jobs:
@@ -16,7 +16,9 @@ jobs:
           sudo apt-get install -yq osmium-tool > /dev/null; pip install -q osmium
           curl -fsSL --retry 3 --retry-all-errors --retry-delay 20 -o i.osm.pbf https://download.geofabrik.de/europe/italy-latest.osm.pbf || curl -fsSL --retry 2 --retry-all-errors --retry-delay 20 -o i.osm.pbf https://download.openstreetmap.fr/extracts/europe/italy-latest.osm.pbf || { echo '::warning::OpenStreetMap non raggiungibile: restano i punti di prima'; exit 0; }
           osmium tags-filter -o p.osm.pbf i.osm.pbf n/highway=traffic_signals n/crossing=traffic_signals n/crossing:signals=yes nwr/emergency=emergency_ward_entrance,department,emergency_department 'nwr/name=*ronto soccorso*' 'nwr/name=*ronto Soccorso*' 'nwr/name=*RONTO SOCCORSO*' nwr/amenity=hospital,charging_station,parking,restaurant,bar,cafe,atm,bank,post_office,place_of_worship nwr/shop=supermarket && rm i.osm.pbf; ls -la *.pbf
-          python tools/punti.py p.osm.pbf uscita 2>&1 | tee registro.txt; test "${PIPESTATUS[0]}" = 0; cp registro.txt uscita/
+          pip install -q duckdb; curl -fsSL -o prima.json.gz https://raw.githubusercontent.com/$GITHUB_REPOSITORY/punti/marchi.json.gz || true
+          python -u tools/marchi.py marchi.json.gz prima.json.gz 2>&1 | tee marchi.txt
+          python tools/punti.py p.osm.pbf uscita marchi.json.gz 2>&1 | tee registro.txt; test "${PIPESTATUS[0]}" = 0; cat marchi.txt >> registro.txt; cp registro.txt marchi.json.gz uscita/
       - name: Pubblica
         run: |
           test -f uscita/indice.json || exit 0; cd uscita && git init -q -b punti && git add -A && git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Punti del $(date +%F)"
