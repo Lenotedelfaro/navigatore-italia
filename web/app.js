@@ -122,7 +122,7 @@ function arreda() {
 }
 // --- punti di interesse: quindici categorie, una scheda, un menu (dati e regole di disegno in punti.js) ---
 const vuoto = () => ({ type: 'FeatureCollection', features: [] }), punto = (p, properties = {}) => ({ type: 'Feature', properties, geometry: { type: 'Point', coordinates: p } });
-const PUNTI = { km: 5, strada: true, ...leggi('punti', {}) }; if (PUNTI.v !== 2) { PUNTI.v = 2; PUNTI.on = {}; } // dalla 2.4.1 in partenza sono accese solo tre categorie, anche per chi aveva le scelte di prima
+const PUNTI = { km: 5, strada: true, ...leggi('punti', {}) }; if (PUNTI.v !== 3) { PUNTI.v = 3; PUNTI.on = {}; } // dalla 2.4.2 in partenza sono accese le otto di ACCESE, anche per chi aveva le scelte di prima
 PUNTI.on = Object.fromEntries(Object.keys(CATEGORIE).map((k) => [k, PUNTI.on[k] ?? ACCESE.includes(k)]));
 const attive = () => Object.keys(CATEGORIE).filter((k) => PUNTI.on[k]), accese = () => attive().length + Object.keys(ALTRE).filter((k) => S.mostra[k]).length, salvaPunti = () => { scrivi('punti', PUNTI); contaPunti(); firmaPunti = ''; intorno(); attorno(); };
 let gruppi = [], firmaPunti = '', puntoScelto = null;
