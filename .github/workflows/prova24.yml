@@ -1,22 +1,12 @@
-name: Prova della 2.4
+name: Controllo del sito
 on: { push: { branches: [prova24] } }
 permissions: { contents: write }
 jobs:
-  punti:
-    strategy: { fail-fast: false, matrix: { include: [ { su: ubuntu-latest, motore: webkit } ] } }
-    runs-on: ${{ matrix.su }}
-    timeout-minutes: 45
+  sito:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
       - run: |
-          T="$RUNNER_TEMP"; mkdir -p "$T/e" "$T/p" "$T/f" "$T/s" "$T/main"; git fetch -q --depth 1 origin main && git archive FETCH_HEAD | tar x -C "$T/main"
-          (cd "$T/e" && npm i --silent esbuild playwright && npx playwright install --with-deps ${{ matrix.motore }} >/dev/null)
-          python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/p/v24.html"; (cd "$T/main" && python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/p/v23.html"); sed 's/\(name="versione" content="\)53/\155/' "$T/p/v23.html" > "$T/p/v23b.html"
-          mkdir -p "$T/e/lav" && cp tools/prova/web/*.mjs "$T/e/lav/"
-          node "$T/e/lav/punti.mjs" "$T/p" "$T/f" ${{ matrix.motore }} || true
-          [ ${{ matrix.motore }} = no ] && { node "$T/e/lav/safari.mjs" "$T/p/v24.html" "$T/s" webkit || true; for x in "$T/s"/*.png "$T/s"/*.txt; do cp "$x" "$T/f/offline-$(basename "$x")" || true; done; } || true
-      - if: always()
-        run: |
-          cd "$RUNNER_TEMP/f" && rm -rf profilo-* && git init -q -b prove-24-finale && git add -A && git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Prova 2.4" && git push -fq "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" HEAD
+          mkdir -p "$RUNNER_TEMP/f"; python3 tools/prova/sito-vero.py 54 partiora.html=b59dd9054245527fa4ec7ee01f2f9328df60f5d231c4515f3771ba04bcb92158 privacy.html=3156469a971f38d2cbbe0aee8613134a9c24693cf5c70040716d0ac8bd5e9953 | tee "$RUNNER_TEMP/f/sito.txt" || true
+          cd "$RUNNER_TEMP/f" && git init -q -b prove-24-sito && git add -A && git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Controllo del sito" && git push -fq "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" HEAD
