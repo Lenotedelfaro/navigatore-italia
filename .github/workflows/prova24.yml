@@ -3,7 +3,7 @@ on: { push: { branches: [prova24] } }
 permissions: { contents: write }
 jobs:
   punti:
-    strategy: { fail-fast: false, matrix: { include: [ { su: macos-15-intel, motore: webkit }, { su: ubuntu-latest, motore: webkit }, { su: ubuntu-latest, motore: chromium } ] } }
+    strategy: { fail-fast: false, matrix: { include: [ { su: ubuntu-latest, motore: webkit } ] } }
     runs-on: ${{ matrix.su }}
     timeout-minutes: 45
     steps:
@@ -15,21 +15,8 @@ jobs:
           (cd "$T/e" && npm i --silent esbuild playwright && npx playwright install --with-deps ${{ matrix.motore }} >/dev/null)
           python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/p/v24.html"; (cd "$T/main" && python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/p/v23.html"); sed 's/\(name="versione" content="\)53/\155/' "$T/p/v23.html" > "$T/p/v23b.html"
           mkdir -p "$T/e/lav" && cp tools/prova/web/*.mjs "$T/e/lav/"
-          node "$T/e/lav/punti.mjs" "$T/p" "$T/f" ${{ matrix.motore }} || true
-          [ ${{ matrix.motore }} = webkit ] && { node "$T/e/lav/safari.mjs" "$T/p/v24.html" "$T/s" webkit || true; for x in "$T/s"/*.png "$T/s"/*.txt; do cp "$x" "$T/f/offline-$(basename "$x")" || true; done; } || true
+          SOLO=regione,categorie,sosta node "$T/e/lav/punti.mjs" "$T/p" "$T/f" ${{ matrix.motore }} || true
+          [ ${{ matrix.motore }} = no ] && { node "$T/e/lav/safari.mjs" "$T/p/v24.html" "$T/s" webkit || true; for x in "$T/s"/*.png "$T/s"/*.txt; do cp "$x" "$T/f/offline-$(basename "$x")" || true; done; } || true
       - if: always()
         run: |
-          cd "$RUNNER_TEMP/f" && rm -rf profilo-* && git init -q -b prove-24-${{ matrix.su }}-${{ matrix.motore }} && git add -A && git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Prova 2.4" && git push -fq "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" HEAD
-  servizi:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - run: |
-          T="$RUNNER_TEMP"; mkdir -p "$T/h" "$T/e" && (cd "$T/e" && npm i --silent esbuild)
-          python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/e/partiora.html"
-          pip install -q playwright && playwright install --with-deps chromium >/dev/null
-          python3 tools/prova-html.py "$T/e/partiora.html" "$T/h"
-      - if: always()
-        run: |
-          cd "$RUNNER_TEMP/h" && git init -q -b prove-24-servizi && git add -A && git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Prova 2.4" && git push -fq "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" HEAD
+          cd "$RUNNER_TEMP/f" && rm -rf profilo-* && git init -q -b prove-24-ripetute && git add -A && git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Prova 2.4" && git push -fq "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" HEAD
