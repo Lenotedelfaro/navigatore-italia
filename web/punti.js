@@ -13,7 +13,7 @@ export const ALTRE = { fermate: 'Fermate bus', pizzerie: 'Pizzerie', tabacchi: '
 export const GRUPPI = { 'In viaggio': ['benzinai', 'semafori', 'stazioni', 'autovelox', 'ricarica', 'parcheggi', 'aree', 'fermate'], Emergenza: ['farmacie', 'ospedali', 'ps'], 'Banca, posta e pacchi': ['bancomat', 'intesa', 'poste', 'inpost', 'ups', 'gls', 'brt'], Mangiare: ['ristoranti', 'pizzerie', 'bar'], 'Negozi e servizi': ['supermercati', 'commerciali', 'negozi', 'tabacchi', 'chiese', 'iscritti'] };
 /** Chi resta quando due simboli si coprono: prima le emergenze. */
 export const ORDINE = ['ps', 'ospedali', 'farmacie', 'autovelox', 'benzinai', 'ricarica', 'stazioni', 'semafori', 'aree', 'parcheggi', 'poste', 'intesa', 'inpost', 'ups', 'gls', 'brt', 'bancomat', 'supermercati', 'chiese', 'ristoranti', 'bar'];
-export const ACCESE = ['benzinai', 'semafori', 'stazioni'], RAGGI = [1, 5, 10, 25], MASSIMO = 26;
+export const ACCESE = ['benzinai', 'semafori', 'stazioni', 'autovelox', 'aree', 'parcheggi', 'bar', 'ps'], RAGGI = [1, 5, 10, 25], MASSIMO = 26;
 /** Di questi si sa solo dove sono: non sono posti dove andare. */
 export const FERMI = ['semafori', 'autovelox'];
 
