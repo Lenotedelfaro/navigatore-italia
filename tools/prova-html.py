@@ -1,5 +1,5 @@
 """Prova il file HTML unico con i servizi veri: ricerca, percorsi, guida, satellite."""
-import sys
+import os, sys
 from playwright.sync_api import sync_playwright
 f, d = sys.argv[1:3]
 log = open(d + '/esito.txt', 'w')
@@ -8,9 +8,11 @@ def passo(pg, nome, fn):
     try: fn(); dici('OK  ', nome)
     except Exception as e: dici('NO  ', nome, str(e).split('\n')[0][:250])
     pg.wait_for_timeout(9000); pg.screenshot(path=f'{d}/{nome}.png')
+def ferma(pg): pg.click('#b-fine'); pg.locator('#domanda').get_by_role('button', name='Ferma', exact=True).click(); pg.wait_for_function('!NAV.guida', timeout=10000)
 with sync_playwright() as p:
     b = p.chromium.launch(args=['--use-angle=swiftshader', '--use-gl=angle', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
-    for nome, dim in (('pc', (1200, 760)), ('telefono', (390, 800))):
+    for nome, dim in (('pc', (1200, 760)), ('telefono', (390, 800))): # FORMATO=pc oppure telefono ne prova uno solo
+        if os.environ.get('FORMATO', nome) != nome: continue
         c = b.new_context(viewport={'width': dim[0], 'height': dim[1]}, locale='it-IT', geolocation={'latitude': 44.4949, 'longitude': 11.3426}, permissions=['geolocation'])
         pg = c.new_page()
         pg.on('pageerror', lambda e: dici('ERR ', str(e)[:300]))
@@ -29,7 +31,7 @@ with sync_playwright() as p:
             pg.evaluate("NAV.S.stile='giorno';NAV.S.vista='dietro';NAV.cambiaStile()"); pg.wait_for_timeout(5000)
             pg.locator('#mezzi').get_by_role('button', name='A piedi').click(); pg.wait_for_timeout(6000); pg.screenshot(path=f'{d}/{nome}-14-omino.png'); assert pg.evaluate('NAV.S.opz.modo') == 'piedi'
             pg.evaluate("NAV.vaiA({nome:'Giardini Margherita',dove:'',p:[11.3530,44.4830]})"); pg.wait_for_selector('.via', timeout=40000); pg.get_by_role('button', name='Simula', exact=True).click(); pg.evaluate('NAV.S.volte=20'); pg.wait_for_timeout(20000)
-            n = pg.evaluate("mappa.getSource('fatta-ora').serialize().data.features[0]?.geometry.coordinates.length ?? 0"); dici('     strada fatta, punti:', n); assert n > 1; pg.screenshot(path=f'{d}/{nome}-15-fatta-piedi.png'); pg.click('#b-fine'); pg.wait_for_timeout(1500)
+            n = pg.evaluate("mappa.getSource('fatta-ora').serialize().data.features[0]?.geometry.coordinates.length ?? 0"); dici('     strada fatta, punti:', n); assert n > 1; pg.screenshot(path=f'{d}/{nome}-15-fatta-piedi.png'); ferma(pg); pg.wait_for_timeout(1500)
             pg.locator('#mezzi').get_by_role('button', name='Moto').click(); pg.wait_for_timeout(5000); pg.screenshot(path=f'{d}/{nome}-16-moto.png'); pg.locator('#mezzi').get_by_role('button', name='Auto').click()
             pg.evaluate("mappa.jumpTo({center:[11.3695,44.4690],zoom:14.6,pitch:0})"); pg.wait_for_timeout(9000)
         def satellite(): pg.keyboard.press('Escape'); pg.click('#b-stile'); pg.get_by_role('button', name='Satellite').click()
@@ -41,11 +43,11 @@ with sync_playwright() as p:
             pg.keyboard.press('Escape'); pg.evaluate("NAV.S.notte.modo='mai';NAV.S.stile='realistico';NAV.S.vista='strada';NAV.cambiaStile()"); pg.evaluate("NAV.vaiA({nome:'Porta San Mamolo',dove:'',p:[11.3405,44.4853]})"); pg.wait_for_selector('.via', timeout=40000); pg.get_by_role('button', name='Simula', exact=True).click(); pg.wait_for_timeout(14000)
         def notte(): pg.evaluate("NAV.S.notte.modo='sempre';NAV.cambiaStile()"); pg.wait_for_timeout(8000)
         def alto(): pg.evaluate("NAV.S.notte.modo='mai';NAV.S.vista='alto';NAV.cambiaStile()"); pg.wait_for_timeout(8000)
-        pg.click('#b-fine')
+        ferma(pg)
         pg.wait_for_function('NAV.strada.dati.farmacie.length&&NAV.strada.dati.benzinai.length&&NAV.strada.dati.aree.length',timeout=120000); dici('     dati:', pg.evaluate("Object.entries(NAV.strada.dati).map(([k,v])=>k+' '+v.length).join(', ')"))
         for k in ('Benzinai', 'Farmacie', 'Bar', 'Centri commerciali'): passo(pg, nome + '-7-' + k.split()[0].lower(), lambda: vicini(k)); pg.keyboard.press('Escape')
         passo(pg, nome + '-8-strada', strada); passo(pg, nome + '-9-strada-notte', notte); passo(pg, nome + '-10-alto', alto)
-        pg.click('#b-fine') if pg.locator('#b-fine').is_visible() else None; passo(pg, nome + '-17-prezzi', mezzi)
+        ferma(pg) if pg.locator('#b-fine').is_visible() else None; passo(pg, nome + '-17-prezzi', mezzi)
         if nome == 'pc': passo(pg, 'pc-6-satellite', satellite)
         def aspetto(st, nt): pg.keyboard.press('Escape'); pg.evaluate(f"NAV.S.notte.modo='{nt}';NAV.S.stile='{st}';NAV.cambiaStile();mappa.jumpTo({{center:[11.12,46.07],zoom:10.5,pitch:40}})"); pg.wait_for_timeout(9000)
         if nome == 'pc':
