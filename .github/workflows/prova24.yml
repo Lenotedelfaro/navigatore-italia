@@ -3,7 +3,7 @@ on: { push: { branches: [prova24] } }
 permissions: { contents: write }
 jobs:
   sonda:
-    strategy: { fail-fast: false, matrix: { fonte: [osm, overture, atp] } }
+    strategy: { fail-fast: false, matrix: { fonte: [atp] } }
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -13,12 +13,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/f"; exec > >(tee "$RUNNER_TEMP/f/$FONTE.txt") 2>&1; set +e
           if [ $FONTE = osm ]; then sudo apt-get install -yq osmium-tool >/dev/null; pip install -q osmium; curl -fsSL --retry 3 -o i.osm.pbf https://download.geofabrik.de/europe/italy-latest.osm.pbf || curl -fsSL -o i.osm.pbf https://download.openstreetmap.fr/extracts/europe/italy-latest.osm.pbf; osmium tags-filter -R -o p.osm.pbf i.osm.pbf nw/amenity=bank,parcel_locker,post_office,vending_machine,post_depot nw/post_office nw/vending nw/office=courier,logistics nw/shop nw/brand nw/operator; ls -la *.pbf; python sonda/osm.py p.osm.pbf; fi
           if [ $FONTE = overture ]; then pip install -q duckdb; python sonda/overture.py; fi
-          if [ $FONTE = atp ]; then git clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/alltheplaces/alltheplaces; cd alltheplaces; git ls-tree -r --name-only HEAD locations/spiders | grep -iE 'inpost|gls|/ups|ups_|brt|bartolini|intesa|sanpaolo|poste_it|poste_ita|poste|_it\.py' | head -80; curl -sL https://data.alltheplaces.xyz/runs/latest.json | head -c 700; echo; for s in $(git ls-tree -r --name-only HEAD locations/spiders | grep -iE 'inpost|gls|/ups|ups_|brt|bartolini|intesa|sanpaolo|poste_it|posteit' | sed 's#.*/##; s#\.py##'); do for d in https://alltheplaces-data.openaddresses.io/runs/latest/output; do curl -sL -m 60 -o $s.json -w "$s %{http_code} %{size_download}\n" $d/$s.geojson; python3 -c "
-          import json,sys
-          try: f=json.load(open('$s.json'))['features']
-          except Exception as e: print('   illeggibile',e); sys.exit()
-          i=[x for x in f if x.get('geometry') and 6.6<x['geometry']['coordinates'][0]<18.6 and 35.4<x['geometry']['coordinates'][1]<47.2 and x['properties'].get('addr:country','IT')=='IT']; print('   tutti',len(f),'Italia',len(i))
-          for x in i[:3]: print('     ',json.dumps(x['properties'],ensure_ascii=False)[:500])"; done; done; fi
+          if [ $FONTE = atp ]; then pip install -q duckdb; python sonda/atp.py; git clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/alltheplaces/alltheplaces; cd alltheplaces; git ls-tree -r --name-only HEAD locations/spiders | grep -iE '/(gls|ups|brt|dhl|amazon|mbe|mailbox|kipoint|poste|fermo|punto)|parcel|locker' ; for s in inpost_it intesa_sanpaolo_it poste_italiane_it; do echo "== $s"; git show HEAD:locations/spiders/$s.py | head -70; done; fi
           true
       - if: always()
         run: |
