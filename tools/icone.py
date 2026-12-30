@@ -40,7 +40,7 @@ I = {
  'scelto': (38, 38, '<rect x="3" y="3" width="32" height="32" rx="11" fill="none" stroke="#ff9f1c" stroke-width="4.500"/>'),
 }
 for r in (1, 2):
-    x = 0; meta = {}; sheet = Image.new('RGBA', (900 * r, 48 * r))
+    x = 0; meta = {}; sheet = Image.new('RGBA', (960 * r, 48 * r))
     for n, (w, h, g) in I.items():
         png = cairosvg.svg2png(f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{g}</svg>'.encode(), output_width=w * r, output_height=h * r)
         sheet.paste(Image.open(io.BytesIO(png)), (x * r, 0))

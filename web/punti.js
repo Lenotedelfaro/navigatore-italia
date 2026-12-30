@@ -58,15 +58,18 @@ export const quanti = () => [...celle.values()].reduce((s, l) => s + l.length, 0
 
 /**
  * Che cosa si disegna. Ogni punto ha già il suo posto sullo schermo (x0, y0) e la sua distanza m. I vicini della stessa categoria diventano un simbolo solo con il numero;
- * semafori, autovelox e farmacie aperte restano singoli. Fra categorie diverse vince la più importante, e in tutto non se ne vedono più di [max].
+ * semafori, autovelox e farmacie aperte restano singoli. In tutto non se ne vedono più di [max]: prima un po' di posto a ogni categoria accesa, poi quello che resta alle più importanti.
  */
 export function raduna(l, max = MASSIMO, lato = 42) {
   const per = new Map(ORDINE.map((k) => [k, []])); for (const x of l) per.get(x.k).push(x);
-  const messi = [], quante = [...per.values()].filter((v) => v.length).length, tetto = quante > 1 ? Math.max(6, Math.round(max * .4)) : max, tocca = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+  const messi = [], pronti = [], quante = [...per.values()].filter((v) => v.length).length, tetto = quante > 1 ? Math.max(6, Math.round(max * .4)) : max, tocca = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
   for (const [k, suoi] of per) {
     const g = [], q = new Map(), c = (x) => [Math.floor(x.x0 / lato), Math.floor(x.y0 / lato)]; suoi.sort((a, b) => !!b.accesa - !!a.accesa || a.m - b.m); // i più vicini fanno da centro
     for (const x of suoi) { const [i, j] = c(x); let v = null; if (!x.solo && !FERMI.includes(k)) for (let a = -1; a < 2 && !v; a++) for (let b = -1; b < 2 && !v; b++) v = q.get((i + a) * 9999 + j + b)?.find((y) => Math.hypot(y.x - x.x0, y.y - x.y0) < lato); if (v) { v.tutti.push(x); continue; } const n = { k, x: x.x0, y: x.y0, tutti: [x] }; g.push(n); if (!x.solo) { const z = i * 9999 + j; (q.get(z) ?? q.set(z, []).get(z)).push(n); } }
-    let n = 0; for (const y of g) { if (messi.length >= max || n >= tetto) break; const m = y.tutti.length > 1, r = [[y.x - 17, y.y - (m ? 25 : 17), y.x + (m ? 25 : 17), y.y + 17]]; if (y.tutti[0].testo && !m) r.push([y.x - 22, y.y + 14, y.x + 22, y.y + 32]); if (messi.some((o) => o.r.some((a) => r.some((b) => tocca(a, b))))) continue; y.r = r; messi.push(y); n++; }
+    pronti.push(g);
+  }
+  for (const fino of quante > 1 ? [Math.max(2, Math.floor(max / quante)), tetto] : [max]) for (const g of pronti) {
+    let n = g.filter((y) => y.r).length; for (const y of g) { if (messi.length >= max || n >= fino) break; if (y.r) continue; const m = y.tutti.length > 1, r = [[y.x - 17, y.y - (m ? 25 : 17), y.x + (m ? 25 : 17), y.y + 17]]; if (y.tutti[0].testo && !m) r.push([y.x - 22, y.y + 14, y.x + 22, y.y + 32]); if (messi.some((o) => o.r.some((a) => r.some((b) => tocca(a, b))))) continue; y.r = r; messi.push(y); n++; }
   }
   return messi;
 }

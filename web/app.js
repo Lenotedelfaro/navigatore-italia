@@ -148,7 +148,9 @@ function arredaStrada() {
   firmaPunti = visteAtt = ''; intorno(); disegnaControlli(); alleggerisci(); nomiSimboli();
 }
 /** I nomi di negozi e fermate si leggono guardando la mappa da vicino; durante la guida restano solo i simboli. */
-function nomiSimboli() { for (const k of ['negozi', 'tabacchi', 'fermate']) for (const [i, n] of [['utile-' + k, ['coalesce', ['get', 'name:it'], ['get', 'name']]], [`utile-${k}-archivio`, ['get', 'name']]]) if (mappa.getLayer(i)) mappa.setLayoutProperty(i, 'text-field', guida ? '' : ['step', ['zoom'], '', 17, n]); }
+function nomiSimboli() { for (const k of ['negozi', 'tabacchi', 'fermate']) for (const [i, n] of [['utile-' + k, ['coalesce', ['get', 'name:it'], ['get', 'name']]], [`utile-${k}-archivio`, ['get', 'name']]]) if (mappa.getLayer(i)) mappa.setLayoutProperty(i, 'text-field', guida ? '' : ['step', ['zoom'], '', 17, n]); altriSimboli(); }
+/** Le altre categorie non sanno stare lungo il percorso: in viaggio si vedono solo se si è chiesto di vedere tutto attorno. */
+function altriSimboli() { for (const k of SIMBOLI) for (const i of ['utile-' + k, `utile-${k}-archivio`]) if (mappa.getLayer(i)) mappa.setLayoutProperty(i, 'visibility', S.mostra[k] !== false && !(guida && PUNTI.strada) ? 'visible' : 'none'); }
 const segnaIscritti = () => mappa.getSource('iscritti')?.setData({ type: 'FeatureCollection', features: iscritti.tutti().map((x) => punto(x.p, { name: x.nome, id: x.iscritto })) });
 /** I luoghi degli iscritti attorno a quello che si guarda. */
 function portaIscritti() { if (S.mostra.iscritti === false || mappa.getZoom() < 8 || !(location.protocol === 'https:' || window.SITO)) return; const b = mappa.getBounds(), n = (x) => [Math.min(b.getEast(), b.getWest() + 3), x], l = [mappa.getCenter().toArray()]; for (let la = b.getSouth(); la < Math.min(b.getNorth(), b.getSouth() + 3) + 1; la++) for (let lo = b.getWest(); lo < n(0)[0] + 1; lo++) l.push([Math.min(lo, b.getEast()), Math.min(la, b.getNorth())]); iscritti.porta(l).then((si) => { if (si) segnaIscritti(); }); }
@@ -164,7 +166,7 @@ function fonti(c, raggio, quali) {
   da('farmacie', D.farmacie); da('benzinai', D.benzinai); da('autovelox', D.velox); da('aree', D.aree);
   const piu = ['bar', 'ristoranti'].filter((k) => si.has(k)); if (piu.length && raggio < 6000) { // nei paesi l'archivio delle attività ne conosce molti di più: si aggiungono quelli che mancano
     const gia = o.filter((x) => piu.includes(x.k)).map((x) => [x.p, lettere(x.nome)]); for (const x of attivita.sullaMappa(c, Math.min(raggio, 2500), piu)) { const n = lettere(x.nome); if (!gia.some(([p, m]) => { const d = dist(p, x.p); return d < 8 || d < 60 && m.some((w) => n.includes(w)); })) o.push({ k: x.tipo, p: x.p, nome: x.nome, archivio: true }); } }
-  const senza = quali.filter((k) => k === 'farmacie' ? !D.farmacie.length : k === 'benzinai' ? !D.benzinai.length : !DI_CASA.includes(k) && !punti.quanti()); if (senza.length) o.push(...dallaMappa(c, raggio, new Set(senza)));
+  const senza = quali.filter((k) => k === 'farmacie' ? !D.farmacie.length : k === 'benzinai' ? !D.benzinai.length : !DI_CASA.includes(k) && !punti.pronto(c) && (navigator.onLine === false || !punti.data())); if (senza.length) o.push(...dallaMappa(c, raggio, new Set(senza)));
   return o;
 }
 const scritto = (k, x) => k === 'autovelox' ? { k, p: x.p, nome: 'Autovelox', limite: x.limite, solo: true } : k === 'aree' ? { k, p: x.p, nome: /^area/i.test(x.nome) ? x.nome : 'Area di servizio ' + x.nome } : { k, p: x.p, nome: x.nome, x };
@@ -474,10 +476,10 @@ async function paginaIscritti() {
 function dettagli(l) { // quello che si sa della destinazione
   const b = l.tipo === 'benzinaio' ? strada.vicini(strada.dati.benzinai, l.p, 60, 1)[0] : null, f = l.tipo === 'farmacia' ? strada.vicini(strada.dati.farmacie, l.p, 40, 1)[0] : null;
   if (b) return [el('div', { className: 'prezzi' }, ...[0, 1, 2, 3].filter((k) => b.prezzi[k]).map((k) => el('span', {}, el('small', { textContent: strada.CARBURANTI[k] + (b.prezzi[k] < 0 ? ' servito' : '') }), el('b', { textContent: strada.euro(b.prezzi[k]) })))), el('p', { className: 'postilla', style: 'margin:0 0 12px', textContent: 'Prezzi comunicati al Ministero il ' + b.giorno })];
-  if (f) return [el('p', { className: 'orario' + (strada.aperta(f) === 1 ? ' aperta' : ''), textContent: strada.detto(f) }), el('p', { className: 'postilla', style: 'margin:0 0 12px', textContent: f.turno ? 'Turno pubblicato dal Comune' : 'Orario da OpenStreetMap: di notte telefona prima di andare' }), ...(f.telefono ? [el('a', { className: 'link', href: 'tel:' + f.telefono.replaceAll(' ', ''), textContent: 'Chiama ' + f.telefono })] : [])];
+  if (f) return [el('p', { className: 'orario' + (strada.aperta(f) === 1 ? ' aperta' : ''), textContent: strada.detto(f) }), el('p', { className: 'postilla', style: 'margin:0 0 12px', textContent: f.turno ? 'Turno pubblicato dal Comune' : (strada.aperta(f) < 0 ? 'Da OpenStreetMap' : 'Orario da OpenStreetMap') + ': di notte telefona prima di andare' }), ...(f.telefono ? [el('a', { className: 'link', href: 'tel:' + f.telefono.replaceAll(' ', ''), textContent: 'Chiama ' + f.telefono })] : [])];
   return luogoPerTutti(l);
 }
-const accendi = (k) => { for (const i of k === 'iscritti' ? ['utile-iscritti', 'utile-iscritti-nomi'] : ['utile-' + k, `utile-${k}-archivio`]) if (mappa.getLayer(i)) mappa.setLayoutProperty(i, 'visibility', S.mostra[k] ? 'visible' : 'none'); visteAtt = ''; attorno(); portaIscritti(); };
+const accendi = (k) => { if (k !== 'iscritti') altriSimboli(); else for (const i of ['utile-iscritti', 'utile-iscritti-nomi']) if (mappa.getLayer(i)) mappa.setLayoutProperty(i, 'visibility', S.mostra[k] ? 'visible' : 'none'); visteAtt = ''; attorno(); portaIscritti(); };
 // --- menu dei punti e scheda di un luogo ---
 const ALTRE = { stazioni: 'Stazioni', fermate: 'Fermate bus', pizzerie: 'Pizzerie', tabacchi: 'Tabacchi', negozi: 'Negozi', commerciali: 'Centri comm.', iscritti: 'Dagli iscritti' };
 const chiudiTasto = (f) => el('button', { type: 'button', ariaLabel: 'Chiudi', innerHTML: CROCE, onclick: f });
@@ -491,11 +493,11 @@ function menuPunti() {
   const tessera = (k) => { const b = interr(CATEGORIE[k][0], PUNTI.on[k], (si) => { PUNTI.on[k] = si; salvaPunti(); spiega(k); }, 'tessera'); b.dataset.k = k; b.insertAdjacentHTML('afterbegin', icona(k, 27)); return b; };
   apriPunto('menu', null, el('div', { className: 'testa' }, el('h2', { textContent: 'Punti sulla mappa' }), chiudiTasto(chiudiPunto)),
     el('h3', { textContent: 'Mostra fino a' }), (() => { const t = tab(Object.fromEntries(RAGGI.map((r) => ['k' + r, r + ' km'])), 'k' + PUNTI.km, (k) => { PUNTI.km = +k.slice(1); salvaPunti(); for (const b of t.children) b.ariaPressed = b.textContent === PUNTI.km + ' km'; }); return t; })(),
-    interr('In viaggio, solo lungo il percorso', PUNTI.strada, (si) => { PUNTI.strada = si; salvaPunti(); }),
+    interr('In viaggio, solo lungo il percorso', PUNTI.strada, (si) => { PUNTI.strada = si; salvaPunti(); altriSimboli(); }),
     ...Object.entries(GRUPPI).flatMap(([t, l]) => [el('h3', { textContent: t }), el('div', { className: 'tessere' }, ...l.map(tessera))]),
-    el('details', {}, el('summary', { textContent: `Altre categorie di oggi (${Object.keys(ALTRE).length})` }), el('div', { className: 'gettoni' }, ...Object.entries(ALTRE).map(([k, t]) => { const b = el('button', { type: 'button', textContent: t, onclick: () => { S.mostra[k] = S.mostra[k] === false; scrivi('mostra', S.mostra); b.ariaPressed = S.mostra[k]; accendi(k); } }); b.ariaPressed = S.mostra[k] !== false; return b; }))), nota);
+    el('details', {}, el('summary', { textContent: `Altre categorie (${Object.keys(ALTRE).length})` }), el('div', { className: 'gettoni' }, ...Object.entries(ALTRE).map(([k, t]) => { const b = el('button', { type: 'button', textContent: t, onclick: () => { S.mostra[k] = S.mostra[k] === false; scrivi('mostra', S.mostra); b.ariaPressed = S.mostra[k]; accendi(k); } }); b.ariaPressed = S.mostra[k] !== false; return b; }))), nota);
 }
-const lontano = (p) => S.qui ? `a ${metri(dist(S.qui, p))} in linea d’aria` : '', indirizzo = (x) => [x.via || x.x?.via, x.comune || diario.nomeComune(x.p)].filter(Boolean).join(', '), telefono = (x) => x.telefono || x.x?.telefono || '', luogo = (x) => ({ tipo: { benzinai: 'benzinaio', farmacie: 'farmacia' }[x.k] ?? '', nome: x.nome, dove: indirizzo(x), p: x.p });
+const lontano = (p) => S.qui ? `a ${metri(dist(S.qui, p))} in linea d’aria` : '', indirizzo = (x) => [(x.via || x.x?.via || '').replaceAll(';', '-'), x.comune || diario.nomeComune(x.p)].filter(Boolean).join(', '), telefono = (x) => x.telefono || x.x?.telefono || '', luogo = (x) => ({ tipo: { benzinai: 'benzinaio', farmacie: 'farmacia' }[x.k] ?? '', nome: x.nome, dove: indirizzo(x), p: x.p });
 /** Quello che si sa di un punto: prezzi, orari, prese. Quello che non si sa non si scrive. */
 function notizie(x) {
   if (x.k === 'semafori') return [el('p', { className: 'riga-punto', textContent: 'Mostro solo dove si trova. Non so se è verde o rosso.' })];
@@ -778,7 +780,10 @@ const cambioPagina = location.protocol === 'https:' || window.SITO ? gente.sito(
   const k = b.traffico !== undefined ? b.traffico ? 'sito' : '' : b.tomtom ?? S.chiaveSito; // 'sito': il traffico lo chiede il sito con la sua chiave, che qui non arriva. Un api.php di prima la mandava ancora
   if (k !== S.chiaveSito) { S.chiaveSito = k; scrivi('trafficoSito', k === 'sito' ? k : ''); cambiaStile(); } return false; }).catch(() => false) : Promise.resolve(false);
 addEventListener('offline', () => avviso(guida && S.qui && regioni.copre(S.qui) ? 'Senza rete: la guida e il ricalcolo continuano' : regioni.attiva() ? 'Senza rete: uso le regioni salvate' : 'Senza rete. Per navigare lo stesso salva la tua regione da Mappe offline, quando torna.'));
-regioni.quandoCambiano(() => cambiaStile()); regioni.controlla().then((via) => { if (via) avviso('Il browser ha cancellato una regione salvata: scaricala di nuovo da Mappe offline.'); }).catch(console.warn); setInterval(storico.controlla, 30000); storico.conosci(() => vivi(['casa', 'lavoro', 'preferito']).map(daVoce)); addEventListener('online', () => avviso('Rete tornata'));
+regioni.quandoCambiano(() => cambiaStile()); regioni.controlla().then((via) => { if (via) avviso('Il browser ha cancellato una regione salvata: scaricala di nuovo da Mappe offline.'); }).catch(console.warn); setInterval(storico.controlla, 30000);
+// chi ha salvato una regione trova anche i suoi punti senza rete; si guarda se ce ne sono di nuovi una volta per apertura
+setTimeout(async () => { if (navigator.onLine !== false) for (const r of regioni.pronte()) if (r.confine) await punti.regione(r.confine).catch(console.warn); }, 25000);
+ storico.conosci(() => vivi(['casa', 'lavoro', 'preferito']).map(daVoce)); addEventListener('online', () => avviso('Rete tornata'));
 
 // --- amici ---
 function disegnaAmici() {
