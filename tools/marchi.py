@@ -88,7 +88,7 @@ def corrieri():
         via = pulito(re.sub(r',?\s*\b\d{5}\b.*$', '', bello(via)), 50); via = '' if via == 'None' else via
         if re.search(r'(?i)\bups\b.*access point|\bups point\b|drop.?off', n): o.append(['ups', la, lo, 'UPS Access Point', via, '', '', 'Negozio dove ritirare e spedire'])
         elif re.match(r'(?i)ups\b', n) and not re.search(r'(?i)supply|camm', n): o.append(['ups', la, lo, n, via, telefono(t), '', 'Sede'])
-        if re.search(r'(?i)\bgls\b', n) and not re.search(r'(?i)\bups\b|\bbrt\b', n): punto = re.search(r'(?i)punto gls|gls (shop|point)|punto di', n); o.append(['gls', la, lo, re.sub(r'(?i)\bgls\b', 'GLS', n), via, telefono(t), '', 'Punto GLS' if punto else 'Sede GLS'])
+        if re.search(r'(?i)\bgls\b', n) and not re.search(r'(?i)\bups\b|\bbrt\b', n): punto = re.search(r'(?i)punto gls|gls (shop|point|punto|ritiro)|punto (di )?(ritiro|consegna)', n); o.append(['gls', la, lo, re.sub(r'(?i)\bgls\b', 'GLS', n), via, telefono(t), '', 'Punto GLS' if punto else 'Sede GLS'])
         if re.search(r'(?i)fermo ?point', n): o.append(['brt', la, lo, 'BRT-fermopoint', via, '', '', 'Negozio dove ritirare e spedire'])
         elif re.search(r'(?i)^brt\b(?!.*ups)', n) or re.fullmatch(r'(?i)(corriere )?bartolini( corriere.*| s\.?p\.?a\.?.*| depot)?', n): o.append(['brt', la, lo, re.sub(r'(?i)^brt\b', 'BRT', bello(n)) if re.match('(?i)brt', n) else 'BRT (Bartolini)', via, telefono(t), '', 'Sede BRT'])
     tieni = []; q = collections.defaultdict(list)  # la stessa sede arriva da più archivi, con il nome scritto in modi diversi

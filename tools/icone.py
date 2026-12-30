@@ -35,12 +35,17 @@ I = {
  'bancomat': (26, 26, tondo('#465aa5', f'<path d="M17 9a4.800 4.800 0 1 0 0 8M7 11.700h7M7 14.300h6.500" {W}/>')),
  'posta': (26, 26, tondo('#ffd21f', '<path d="M7 9h12v8.500H7zM7 9.500l6 4.500 6-4.500" fill="none" stroke="#14202b" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"/>')),
  'chiesa': (26, 26, tondo('#6d5a86', f'<path d="M13 5.500v4M11.200 7h3.600M8 19.500v-6l5-4 5 4v6zM13 19.500v-3" {W}/>')),
+ 'intesa': (26, 26, tondo('#00713d', '<path d="M6.500 11L13 6.500 19.500 11zM8.500 11v6M13 11v6M17.500 11v6M6.500 19h13" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>')),
+ 'inpost': (26, 26, tondo('#ffcd00', '<path d="M7.500 11.500v6M7.500 8v.01M12 17.500v-6M12 14.300a3 3 0 0 1 6 0v3.200" fill="none" stroke="#14202b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>')),
+ 'ups': (26, 26, tondo('#4b2a14', '<path d="M5 9v5.500a2 2 0 0 0 4 0V9M11.300 17V9h2a2.200 2.200 0 0 1 0 4.500h-2M21 10.300c-.4-.8-1.100-1.200-1.900-1.200-1.100 0-1.900.7-1.900 1.800 0 2.500 4 1.700 4 4.200 0 1.200-.9 1.900-2.100 1.900-1 0-1.800-.5-2.100-1.300" fill="none" stroke="#ffc52e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>')),
+ 'gls': (26, 26, tondo('#061ab1', '<path d="M9 10.400A2.400 2.400 0 0 0 4.600 11.600v2.700a2.300 2.300 0 0 0 4.600 0V13.300H7.400M11.800 9v8h3.200M21 10.300c-.4-.8-1.100-1.200-1.900-1.200-1.100 0-1.900.7-1.900 1.800 0 2.500 4 1.700 4 4.200 0 1.200-.9 1.900-2.100 1.900-1 0-1.800-.5-2.100-1.300" fill="none" stroke="#ffd100" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>')),
+ 'brt': (26, 26, tondo('#c4002b', '<path d="M4.800 17V9h2.100a1.900 1.900 0 0 1 0 3.800H4.800M6.900 12.800h.4a2.100 2.100 0 0 1 0 4.200H4.800M11.500 17V9h2a2.100 2.100 0 0 1 0 4.200h-2M13.500 13.200L15.500 17M17 9h4.600M19.300 9v8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>')),
  'tappa': (36, 46, '<path d="M18 44C8 31 3 25 3 17.500a15 15 0 0 1 30 0C33 25 28 31 18 44z" fill="#e07b00" stroke="#fff" stroke-width="2.500"/><path d="M14 11.500v12M22 11.500v12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'),
  'cerchio': (22, 22, '<circle cx="11" cy="11" r="9.500" fill="#14202b" stroke="#fff" stroke-width="2"/>'),
  'scelto': (38, 38, '<rect x="3" y="3" width="32" height="32" rx="11" fill="none" stroke="#ff9f1c" stroke-width="4.500"/>'),
 }
 for r in (1, 2):
-    x = 0; meta = {}; sheet = Image.new('RGBA', (960 * r, 48 * r))
+    x = 0; meta = {}; sheet = Image.new('RGBA', (1120 * r, 48 * r))
     for n, (w, h, g) in I.items():
         png = cairosvg.svg2png(f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{g}</svg>'.encode(), output_width=w * r, output_height=h * r)
         sheet.paste(Image.open(io.BytesIO(png)), (x * r, 0))

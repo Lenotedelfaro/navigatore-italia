@@ -56,6 +56,7 @@ def parcheggio(t):
     p = t.get('parking', ''); n = re.match(r'\d+$', t.get('capacity', '')); f = t.get('fee', '')
     return ', '.join(filter(None, ['Coperto' if p in ('underground', 'multi-storey') else '', 'gratis' if f == 'no' else 'a pagamento' if f and f != 'no' else '', f'{n[0]} posti' if n and int(n[0]) else ''])).strip()
 def sistema(s): return s[:1].upper() + s[1:]
+CORRIERI = {'brt': r'\b(brt|bartolini)\b|fermo ?point', 'gls': r'\bgls\b', 'ups': r'\bups\b'}
 CHIUSI = {'private', 'no', 'customers', 'employees', 'residents', 'permit', 'delivery', 'members'}
 PRONTO = re.compile(r'pronto\s+soccorso|dipartimento (di |d.)?emergenza', re.I); NON_PRONTO = re.compile(r'veterin|animal|dentist|odonto|informatic|auto|pc\b|computer', re.I)
 def genere(t, lati=0):
@@ -66,6 +67,11 @@ def genere(t, lati=0):
     if t.get('railway') in ('station', 'halt'):
         s = t.get('station', ''); return None if not t.get('name') or s in ('miniature', 'tram') or t.get('usage') == 'tourism' else ('stazioni', {'subway': 'Metropolitana', 'funicular': 'Funicolare'}.get(s, 'Metropolitana' if t.get('subway') == 'yes' and t.get('train') != 'yes' else ''))
     if t.get('access') in CHIUSI: return None
+    if a in ('parcel_locker', 'post_office', 'post_depot') or t.get('office') in ('courier', 'logistics'):
+        chi = ' '.join(t.get(c, '') for c in ('name', 'brand', 'operator', 'network'))
+        if not re.search(r'(?i)poste italiane', chi):
+            for k, r in CORRIERI.items():
+                if re.search(r, chi, re.I): return k, 'Armadietto per ritirare i pacchi' if a == 'parcel_locker' else 'Negozio dove ritirare e spedire' if a == 'post_office' else 'Sede ' + k.upper()
     if a == 'charging_station':
         if t.get('motorcar') == 'no' or t.get('bicycle') in ('yes', 'designated') and t.get('motorcar') != 'yes' and not prese(t): return None
         return 'ricarica', prese(t)
@@ -81,7 +87,7 @@ def genere(t, lati=0):
     if a == 'place_of_worship' and t.get('religion', 'christian') == 'christian':
         c = CULTI.get(t.get('denomination', ''), ''); return None if c == '-' else ('chiese', c)
     return None
-GENERICO = {'ps': 'Pronto soccorso', 'ospedali': 'Ospedale', 'ricarica': 'Colonnina di ricarica', 'parcheggi': 'Parcheggio', 'ristoranti': 'Ristorante', 'bar': 'Bar', 'supermercati': 'Supermercato', 'bancomat': 'Bancomat', 'poste': 'Ufficio postale', 'chiese': 'Chiesa', 'stazioni': 'Stazione'}
+GENERICO = {'ps': 'Pronto soccorso', 'ospedali': 'Ospedale', 'ricarica': 'Colonnina di ricarica', 'parcheggi': 'Parcheggio', 'ristoranti': 'Ristorante', 'bar': 'Bar', 'supermercati': 'Supermercato', 'bancomat': 'Bancomat', 'poste': 'Ufficio postale', 'chiese': 'Chiesa', 'stazioni': 'Stazione', 'brt': 'BRT (Bartolini)', 'gls': 'GLS', 'ups': 'UPS'}
 def nome(k, t):
     n = quale(t, 'name:it', 'name', 'brand', 'operator', 'network') if k not in ('bancomat', 'ricarica') else quale(t, 'operator', 'brand', 'network', 'name')
     n = pulito(n, 60)
@@ -195,7 +201,9 @@ if __name__ == '__main__':
     if len(sys.argv) > 3 and pathlib.Path(sys.argv[3]).exists():  # gli elenchi delle catene sono più completi della mappa: per la posta prendono il suo posto
         marchi = [r + [0] for r in json.loads(gzip.decompress(pathlib.Path(sys.argv[3]).read_bytes()))]
         if sum(r[0] == 'poste' for r in marchi) > 10000: punti = [x for x in punti if x[0] != 'poste']
-        punti += marchi
+        for k in CORRIERI:  # i pochi che stanno solo in OpenStreetMap si aggiungono, gli altri ci sono già
+            loro = [r for r in marchi if r[0] == k]; miei = [x for x in punti if x[0] == k and not any(abs(x[1] - r[1]) < .003 and metri(x[1:3], r[1:3]) < 150 for r in loro)]; print(k, len(loro), 'dagli elenchi e', len(miei), 'da OpenStreetMap'); marchi += miei
+        punti = [x for x in punti if x[0] not in CORRIERI] + marchi
     conto = scrivi(punti, incroci(semafori), sys.argv[2])
     minimi = {'ps': 200, 'ospedali': 300, 'ricarica': 3000, 'parcheggi': 30000, 'ristoranti': 25000, 'bar': 25000, 'supermercati': 8000, 'bancomat': 4000, 'poste': 6000, 'chiese': 20000, 'stazioni': 1500, 'semafori': 12000}
     if '--prova' not in sys.argv: assert all(conto[k] >= n for k, n in minimi.items()), f'dati incompleti: {[k for k, n in minimi.items() if conto[k] < n]}'
