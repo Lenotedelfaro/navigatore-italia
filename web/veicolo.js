@@ -168,7 +168,12 @@ export function cerca(j, q, max = 40) {
 export const RESA = [1, 1, 1.28, .67]; export const converti = (c, da, a) => { const k = (RESA[a] ?? 1) / (RESA[da] ?? 1); return c.map((x) => giro1(x * k)); };
 /** Le righe dell'elenco che possono essere questo veicolo; per il GPL si parte dalla stessa auto a benzina. */
 export function ufficiale(j, v) {
-  if (v.moto || !v.nome) return null; const q = v.nome + (v.anno ? ' ' + v.anno : ''); for (const [al, k] of v.al === 2 || v.al === 3 ? [[v.al, 1], [0, RESA[v.al]]] : [[v.al, 1]]) { const l = cerca(j, q, 400).l.filter((x) => x.al === al && (x.misto || x.kwh)); if (!l.length) continue; l.sort((a, b) => (a.misto || a.kwh) - (b.misto || b.kwh)); const a = l[l.length >> 1], c = daArchivio(a, v.anno); if (c) return { c: c.map((x) => giro1(x * k)), uff: giro1((a.misto || a.kwh) * k), quante: l.length }; } return null;
+  if (v.moto || !v.nome) return null; const y = v.anno ? ' ' + v.anno : '', marche = new Set(j.marche.map(piatto)), modello = (p) => p.some((w) => !marche.has(w) && !/^\d\.\d$/.test(w)), tutte = piatto(v.nome).split(' ').filter((w) => +w !== v.anno);
+  for (const [al, k] of v.al === 2 || v.al === 3 ? [[v.al, 1], [0, RESA[v.al]]] : [[v.al, 1]]) {
+    const trova = (p) => modello(p) ? cerca(j, p.join(' ') + y, 400).l.filter((x) => x.al === al && (x.misto || x.kwh)) : []; let p = tutte, l = trova(p);
+    if (!l.length && modello(p)) { p = p.filter((w) => (w.length > 2 || marche.has(w)) && cerca(j, w + y, 1).l.length); l = trova(p); while (!l.length && modello(p)) { p = p.slice(0, -1); l = trova(p); } } // via le parole che nell'elenco non ci sono, come un soprannome o il colore
+    if (!l.length) continue; l.sort((a, b) => (a.misto || a.kwh) - (b.misto || b.kwh)); const a = l[l.length >> 1], c = daArchivio(a, v.anno); if (c) return { c: c.map((x) => giro1(x * k)), uff: giro1((a.misto || a.kwh) * k), quante: l.length };
+  } return null;
 }
 export const cv = (kw) => kw ? Math.round(kw * 1.35962) : 0;
 export const cambioDi = (c) => c?.[0] === 'M' ? 'manuale' : c?.[0] === 'A' ? 'automatica' : '';
