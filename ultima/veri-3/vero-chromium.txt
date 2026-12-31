@@ -1,18 +1,18 @@
     === Benevento
-    prime strade dopo 1.5 s, tutte dopo 3.5 s, richieste [200,200]
-    {"n":"Consigliato","anche":"","min":42,"km":44,"A":58,"ped":1.7,"tot":7.03,"curve":7,"via":"RA9","ritardo":0}
-    {"n":"No autostrade","anche":"","min":49,"km":40,"A":0,"ped":0,"tot":4.68,"curve":61,"via":"SP287","ritardo":0}
-    {"n":"Senza pedaggio","anche":"","min":53,"km":48,"A":0,"ped":0,"tot":5.81,"curve":52,"via":"SS90bis","ritardo":0}
+    prime strade dopo 2.6 s, tutte dopo 2.6 s, richieste [200,200]
+    {"n":"Consigliato","anche":"","min":40,"km":44,"A":59,"ped":1.7,"tot":6.86,"curve":7,"via":"RA9","ritardo":0}
+    {"n":"No autostrade","anche":"","min":46,"km":40,"A":0,"ped":0,"tot":4.64,"curve":61,"via":"SP287","ritardo":0}
+    {"n":"Senza pedaggio","anche":"","min":50,"km":48,"A":0,"ped":0,"tot":5.78,"curve":52,"via":"SS90bis","ritardo":0}
 OK  con il traffico di adesso
-OK  itinerari: 3 strada in comune, a coppie: 0.07 0.06 0.13
+OK  itinerari: 3 strada in comune, a coppie: 0.04 0.04 0.13
 OK  ognuno con la sua spesa
-    Arrivo alle 20:44 Strade: SS90 (12 km), A16 (13 km), RA9 (13 km) Pedaggio circa 1,70 €, diesel circa 2,5 litri 58% autostrada, scorrevole, 7 curve strette Perché: arrivi 7 min prima con 2,35 € in più.
-OK  in viaggio su «Consigliato»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":9,"restava":29,"mia":29,"ritardo":0,"altre":[39,47,50],"giri":[4],"s":2}
+    Arrivo alle 22:05 Strade: SS90 (12 km), A16 (13 km), RA9 (13 km) Pedaggio circa 1,70 €, diesel circa 2,4 litri 59% autostrada, scorrevole, 7 curve strette Perché: arrivi 6 min prima con 2,21 € in più.
+OK  in viaggio su «Consigliato»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":9,"restava":28,"mia":29,"ritardo":0,"altre":[37,41,47],"giri":[4],"s":0.7}
     proposta: nessuna proposta richieste [200,200]
-OK  toccando l’ora di arrivo: ["Consigliato 29 min 35 km più veloce SS90, A16, RA9 Carburante 4,23 € Pedaggio 1,70 € strada attuale *","No autostrade 39 min 34 km +10 min SP27 Carburante 4,06 € Pedaggio 0 €","Senza pedaggio 47 min 40 km +18 min SS90, SS7, SP24, SP12 Carburante 4,71 € Pedaggio 0 €","Via SP49 50 min 40 km +21 min SS90, SP271, SP49 Carburante 4,72 € Pedaggio 0 €"] prime strade in 1480 ms, tutte in 1485 ms, richieste 1
-OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 20:41
-    prime strade dopo 0.8 s, tutte dopo 2.0 s, richieste [200,200]
-OK  in viaggio su «Senza pedaggio»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":10,"restava":37,"mia":38,"ritardo":0,"altre":[45,39,58],"giri":[4],"s":1.7}
+OK  toccando l’ora di arrivo: ["Consigliato 29 min 35 km più veloce SS90, A16, RA9 Carburante 4,04 € Pedaggio 1,70 € strada attuale *","No autostrade 37 min 34 km +9 min SP27 Carburante 4,03 € Pedaggio 0 €","Senza pedaggio 41 min 39 km +12 min SS90, SS7, RA9 Carburante 4,57 € Pedaggio 0 €","Via A16 44 min 42 km +15 min SS90, A16 Carburante 5,01 € Pedaggio 1,70 €"] prime strade in 1950 ms, tutte in 1957 ms, richieste 1
+OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 22:02
+    prime strade dopo 0.8 s, tutte dopo 0.8 s, richieste [200,200]
+OK  in viaggio su «Senza pedaggio»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":10,"restava":35,"mia":36,"ritardo":0,"altre":[44,37,57],"giri":[4],"s":1.7}
     proposta: nessuna proposta richieste [200,200]
-OK  toccando l’ora di arrivo: ["Consigliato 39 min 37 km stesso tempo SS90bis Carburante 4,43 € Pedaggio 0 €","Senza pedaggio 37 min 38 km più veloce SS90bis Carburante 4,59 € Pedaggio 0 € strada attuale *","Via SP287 45 min 37 km +8 min SP287, SP32, SP27 Carburante 4,41 € Pedaggio 0 €","Via SS90 51 min 52 km +13 min SS90, A16, RA9 Carburante 6,20 € Pedaggio 1,70 €"] prime strade in 1853 ms, tutte in 1860 ms, richieste 2
-OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 20:42
+OK  toccando l’ora di arrivo: ["Consigliato 37 min 37 km stesso tempo SS90bis Carburante 4,41 € Pedaggio 0 €","Senza pedaggio 36 min 38 km più veloce SS90bis Carburante 4,58 € Pedaggio 0 € strada attuale *","Via SP287 44 min 37 km +8 min SP287, SP32, SP27 Carburante 4,39 € Pedaggio 0 €","Via SS90 49 min 52 km +13 min SS90, A16, RA9 Carburante 6,09 € Pedaggio 1,70 €"] prime strade in 2732 ms, tutte in 2734 ms, richieste 2
+OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 22:02
