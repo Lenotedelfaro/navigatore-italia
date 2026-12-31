@@ -1,5 +1,5 @@
 // Gli itinerari da proporre: percorsi già calcolati e percorribili, mai inventati. Nessun accesso alla pagina: si prova anche da solo.
-import { ang, dir } from './nucleo.js';
+import { ang, dir, nomeVia } from './nucleo.js';
 
 /** Nome e ordine. Il colore sta in stile.css, uguale per la riga sulla mappa e per il riquadro. */
 export const NOMI = { c: 'Consigliato', d: 'Alternativa', n: 'No autostrade' };
@@ -34,6 +34,13 @@ export const uguali = (a, b, quanto = .88) => a === b || Math.abs(a.metri - b.me
 
 /** I numeri di un percorso. [costo] è quello di auto.js: { v, q, f, p, ped, senza, tot }, null a piedi. */
 export const voce = (r, costo) => ({ r, q: quota(r), curve: curve(r), ped: costo?.ped ?? 0, senza: !!costo?.senza, tot: costo?.v && costo.tot != null ? costo.tot : null, costo });
+/** Le strade principali nell'ordine in cui si fanno, con i chilometri: [{ nome, metri }]. Restano fuori quelle di pochi metri. */
+export function strade(r, quante = 6) {
+  const m = new Map(); for (const t of r.tratti ?? [r]) (t.man ?? []).forEach((x, i) => { const nome = x.ref || nomeVia(x), l = (t.man[i + 1]?.at ?? t.metri) - x.at; if (nome && l > 0) { if (!m.has(nome)) m.set(nome, { nome, metri: 0 }); m.get(nome).metri += l; } });
+  const tutte = [...m.values()], poco = Math.max(300, r.metri * .03), lunghe = [...tutte].sort((a, b) => b.metri - a.metri), scelte = new Set(lunghe.filter((x) => x.metri >= poco).slice(0, quante)); if (!scelte.size && lunghe.length) scelte.add(lunghe[0]); return tutte.filter((x) => scelte.has(x));
+}
+/** Le stesse strade in poche lettere, «SS90, A16, A1»: se non ci stanno tutte restano le più lunghe. */
+export function inBreve(r, lettere = 22) { for (let n = 4; n > 1; n--) { const s = strade(r, n).map((x) => x.nome).join(', '); if (s.length <= lettere) return s; } return strade(r, 1)[0]?.nome ?? ''; }
 /** Due tratti come una strada sola. */
 export function somma(a, b) {
   const lungo = a.metri >= b.metri ? a : b, metri = a.metri + b.metri;
