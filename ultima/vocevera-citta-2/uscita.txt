@@ -1,0 +1,14 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.evaluate: TypeError: Cannot read properties of null (reading 'r')
+    at eval (eval at evaluate (:377:30), <anonymous>:1:41)
+    at UtilityScript.evaluate (<anonymous>:379:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:47)
+    at E (/home/runner/work/_temp/e/lav/voce-vera.mjs:9:24)
+    at /home/runner/work/_temp/e/lav/voce-vera.mjs:12:30 {
+  log: []
+}
+
+Node.js v22.24.0
