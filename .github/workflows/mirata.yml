@@ -2,16 +2,19 @@ name: Prova mirata
 on: { push: { branches: [prova-25] } }
 permissions: { contents: write }
 jobs:
-  sito:
+  voce:
     if: ${{ contains(github.event.head_commit.message, 'mirata') }}
-    strategy: { fail-fast: false, matrix: { n: [1, 2, 3, 4, 5] } }
+    strategy: { fail-fast: false, max-parallel: 3, matrix: { q: [citta, paese, autostrada], n: [1, 2] } }
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
       - run: |
-          mkdir -p "$RUNNER_TEMP/f"; curl -sS -m 12 -o /dev/null https://www.lenotedelfaro.it/app/nav/privacy.html || curl -sS -m 12 -o /dev/null https://www.lenotedelfaro.it/app/nav/privacy.html || { echo "da qui il sito non risponde"; exit 0; }
-          python3 tools/prova/sito-vero.py 76 partiora.html=a2f76aa1857b28e295e64d55c206d16bb565d04a86f8d3abcf44b8cd13a3bcab privacy.html=37da7483745d63286b9b4dbd34de3c1d821f9a1ef62af3868c6dee57e5c21aea partiora-sw.js=ee5e1e8f1ebc146a579a69ebb518a02feab465a50b37253ed4ff1405b941fa2a > "$RUNNER_TEMP/f/sito.txt" 2>&1 || true; cat "$RUNNER_TEMP/f/sito.txt"
+          T="$RUNNER_TEMP"; mkdir -p "$T/e/lav" "$T/f"; curl -sS -m 12 -o /dev/null https://www.lenotedelfaro.it/app/nav/privacy.html || { echo "il sito non risponde da qui"; exit 0; }
+          (cd "$T/e" && npm i --silent esbuild playwright && for k in 1 2 3; do npx playwright install --with-deps chromium >/dev/null && break; done); python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/e/partiora.html"; cp tools/prova/web/*.mjs "$T/e/lav/"
+          cd "$T/e/lav"; node voce-vera.mjs "$T/e/partiora.html" "$T/f" ${{ matrix.q }} > "$T/f/uscita.txt" 2>&1 || true
       - if: always()
-        run: if [ -n "$(ls -A "$RUNNER_TEMP/f")" ]; then bash tools/consegna-esiti.sh "$RUNNER_TEMP/f" sito28-${{ matrix.n }}; fi
+        run: if [ -n "$(ls -A "$RUNNER_TEMP/f")" ]; then bash tools/consegna-esiti.sh "$RUNNER_TEMP/f" vocevera-${{ matrix.q }}-${{ matrix.n }}; fi
         env: { TOKEN: '${{ github.token }}' }
