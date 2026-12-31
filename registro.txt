@@ -1,0 +1,17 @@
+415208 punti, 67934 semafori, 723 ingressi di pronto soccorso
+brt 93 dagli elenchi e 59 da OpenStreetMap
+gls 222 dagli elenchi e 41 da OpenStreetMap
+ups 1369 dagli elenchi e 14 da OpenStreetMap
+709 quadrati, 7.4 MB, il più grande 175 kB
+{'ristoranti': 77167, 'chiese': 66294, 'parcheggi': 140826, 'ricarica': 7103, 'stazioni': 3838, 'bancomat': 12778, 'bar': 64215, 'supermercati': 18906, 'ps': 677, 'ospedali': 1037, 'inpost': 9854, 'intesa': 3588, 'poste': 12610, 'ups': 1383, 'gls': 263, 'brt': 152, 'semafori': 19270}
+inpost_it 9854 dal giro latest
+intesa_sanpaolo_it 7384 dal giro latest
+poste_italiane_it 12610 dal giro latest
+Overture 2026-12-16.0
+inpost 9854 nuovi, 9854 di prima, aggiornati [('Locker per ritirare e spedire', 6103), ('Negozio dove ritirare e spedire', 3751)]
+intesa 3588 nuovi, 3588 di prima, aggiornati [('Filiale con bancomat', 1898), ('Solo bancomat', 1178), ('Filiale', 512)]
+poste 12610 nuovi, 12610 di prima, aggiornati [('Con Postamat', 9406), ('', 3204)]
+ups 1369 nuovi, 1369 di prima, aggiornati [('Negozio dove ritirare e spedire', 1348), ('Sede', 21)]
+gls 222 nuovi, 222 di prima, aggiornati [('Sede GLS', 172), ('Punto GLS', 50)]
+brt 93 nuovi, 93 di prima, aggiornati [('Sede BRT', 79), ('Negozio dove ritirare e spedire', 14)]
+27736 voci
