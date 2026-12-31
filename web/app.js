@@ -677,7 +677,10 @@ const CROCE = '<svg viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16"/></svg>';
 const panorama = (p) => `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${p[1].toFixed(6)},${p[0].toFixed(6)}`;
 /** Un itinerario da toccare: nome, tempo, spesa, strada. */
 function tessera(v, l, on, fn, ...sotto) {
-  const r = v.x.r, più = itinerari.ritardo(l, v), b = el('button', { type: 'button', className: 'strada', onclick: fn }, el('span', { className: 'n' }, el('i'), v.nome), el('span', { className: 't' }, el('b', { textContent: tempo(r.secondi) }), ...(v.x.tot != null ? [el('small', { className: 'p', textContent: auto.soldi(v.x.tot) })] : [])), el('small', { textContent: `${kmVia(r.metri)}, ${v.anche ? v.anche.toLowerCase() : più <= 0 ? 'il più veloce' : più < 90 ? 'stesso tempo' : '+' + tempo(più)}` }), ...sotto.filter(Boolean).map((t) => el('small', { textContent: t })));
+  const r = v.x.r, più = itinerari.ritardo(l, v), riga = (n, x) => el('span', { className: 'v' }, el('small', { textContent: n }), el('b', { textContent: typeof x === 'string' ? x : x < 100 ? auto.soldi(x) : `${Math.round(x)} €` })), casello = l.some((x) => x.x.ped > 0 || x.x.r.pedaggio);
+  // il carburante e il pedaggio sono due spese diverse: si leggono una sotto l'altra, e il totale sta nel confronto
+  const b = el('button', { type: 'button', className: 'strada', onclick: fn }, el('span', { className: 'n' }, el('i'), v.nome), el('span', { className: 't' }, el('b', { textContent: tempo(r.secondi) }), el('small', {}, kmVia(r.metri), el('br'), più <= 0 ? 'più veloce' : più < 90 ? 'stesso tempo' : '+' + tempo(più))),
+    ...(v.x.tot != null ? [riga(auto.elettrico(v.x.costo) ? 'Corrente' : 'Carburante', v.x.tot - v.x.ped)] : []), ...(casello ? [riga('Pedaggio', v.x.ped > 0 ? v.x.ped : r.pedaggio ? 'non stimato' : '0 €')] : []), ...sotto.filter(Boolean).map((t) => el('small', { textContent: t })));
   b.ariaPressed = !!on; b.style.setProperty('--c', colori()[v.k]); return b;
 }
 function foglio(msg) {

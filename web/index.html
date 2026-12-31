@@ -2,8 +2,8 @@
 <html lang="it" data-stile="giorno">
 <head>
 <meta charset="utf-8">
-<meta name="versione" content="70"><meta name="nome-versione" content="2.6.2"><meta name="autore" content="%AUTORE%"><meta name="peso" content="00000000">
-<meta name="novita" content="Scegli dove andare e vedi subito tutti gli itinerari, ognuno con il suo colore|Il primo percorso arriva molto prima, anche con poco segnale|Sui telefoni piccoli la mappa ha più spazio">
+<meta name="versione" content="72"><meta name="nome-versione" content="2.6.3"><meta name="autore" content="%AUTORE%"><meta name="peso" content="00000000">
+<meta name="novita" content="Negli itinerari carburante e pedaggio sono scritti separati|In guida il cruscotto conta solo il carburante consumato|Il pedaggio pagato resta in Consumi del viaggio">
 <script>if (location.protocol === 'http:' && /(^|\.)lenotedelfaro\.it$/.test(location.hostname)) location.replace('https:' + location.href.slice(5));
 // dentro un'anteprima la pagina non ha un indirizzo proprio
 if (!/^(https?|file):/.test(location.href)) document.head.append(Object.assign(document.createElement('base'), { href: 'https://www.lenotedelfaro.it/app/nav/' }));</script>
@@ -107,7 +107,7 @@ if (!/^(https?|file):/.test(location.href)) document.head.append(Object.assign(d
     <div class="uno">
       <div id="tachi"><div id="kmh"><b>0</b><small>km/h</small></div><div id="limite"></div></div>
       <div class="ora-arrivo"><small>Arrivo</small><b id="arrivo"></b><small id="resta"></small></div>
-      <div id="spesi" hidden><small class="su">Spesi finora</small><b></b><small class="giu"></small><small class="corta"></small></div>
+      <div id="spesi" hidden><small class="su">Carburante</small><b></b><small class="giu"></small><small class="corta"></small></div>
       <button id="b-voce" aria-label="Voce" aria-pressed="true"><svg viewBox="0 0 26 26"><path d="M4 10v6h4l6 5V5l-6 5zM18 9.500a5 5 0 0 1 0 7M21 6.500a9.500 9.500 0 0 1 0 13"/></svg></button>
     </div>
     <div class="due">
