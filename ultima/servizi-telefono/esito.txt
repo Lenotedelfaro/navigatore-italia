@@ -32,6 +32,3 @@ OK   telefono-7-tabacchi
 OK   telefono-8-strada
 OK   telefono-9-strada-notte
 OK   telefono-10-alto
-     strada fatta, punti: 57
-OK   telefono-17-prezzi
-OK   accesso-resta
