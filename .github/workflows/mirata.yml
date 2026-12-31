@@ -2,14 +2,17 @@ name: Prova mirata
 on: { push: { branches: [prova-25] } }
 permissions: { contents: write }
 jobs:
-  sito:
+  servizio:
     if: ${{ contains(github.event.head_commit.message, 'mirata') }}
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
       - run: |
-          mkdir -p "$RUNNER_TEMP/f"; python3 tools/prova/sito-vero.py 70 partiora.html=8bdef40d2718b9f0eab4f8db0cc8a763c8081201acf3a8bab9e16f75c9bcc8bb privacy.html=d9b3ff23774065be6888e2b2f8033b43236c0adc0376c4badb0491108e9f1670 partiora-sw.js=ee5e1e8f1ebc146a579a69ebb518a02feab465a50b37253ed4ff1405b941fa2a > "$RUNNER_TEMP/f/sito.txt" 2>&1 || true; cat "$RUNNER_TEMP/f/sito.txt"
+          mkdir -p "$RUNNER_TEMP/f"; for k in 1 2 3 4 5 6; do curl -sS -m 12 -o /dev/null https://www.lenotedelfaro.it/app/nav/privacy.html && break; sleep 10; done
+          node tools/prova/web/tempi-servizio.mjs "$RUNNER_TEMP/f" || true
       - if: always()
-        run: bash tools/consegna-esiti.sh "$RUNNER_TEMP/f" sito-1
+        run: bash tools/consegna-esiti.sh "$RUNNER_TEMP/f" servizio
         env: { TOKEN: '${{ github.token }}' }
