@@ -1,0 +1,29 @@
+{
+"entries": [
+{
+"hash": "EE25602DD5E1C6E2007C9A5244364746D00E9F31",
+"bodySize": 7692831,
+"worth": 0,
+"partition": "",
+"timestamp": 1798717569441.6934,
+"URL": "http://localhost:8111/partiora.html",
+"bodyHash": "2D24E4CD52E23651EEA6A4A6369E62BDBFD1554E",
+"bodyShareCount": 0,
+"headers": {
+    "Content-Type": "text/html",
+    "ETag": "\"v24b-7692831\"",
+    "Date": "Thu, 31 Dec 2026 11:46:09 GMT",
+    "Connection": "keep-alive",
+    "Keep-Alive": "timeout=5",
+    "Transfer-Encoding": "chunked"
+}
+},
+{}
+],
+"totals": {
+"capacity": 1073741824,
+"count": 1,
+"bodySize": 7692831,
+"averageWorth": 0
+}
+}
