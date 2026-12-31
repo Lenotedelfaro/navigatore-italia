@@ -214,7 +214,7 @@ internal val Verde = c(0x00703C); internal val Blu = c(0x0B4EA2); internal val B
                 val qui: @Composable () -> Unit = { if (g == null || !m.segue) Tondo("La mia posizione", fai = { m.segue = true; v.zoomNormale(); m.ascolta(); if (g == null) m.posizione?.let { v.centra(it.lat, it.lon) } }) { Icona(Ic.QUI) } }
                 val menu: @Composable () -> Unit = { Tondo("Menu", fai = { pagina = "menu" }) { Icona(Ic.MENU) } }
                 val basso = LocalConfiguration.current.screenHeightDp < 640; val steso = steso()
-                val dove = Modifier.align(Alignment.TopEnd).safeDrawingPadding().padding(top = if (g != null) 160.dp else if (scheda) 10.dp else 76.dp, end = 12.dp)
+                val dove = Modifier.align(Alignment.TopEnd).safeDrawingPadding().padding(top = if (g != null) (if (m.memoria.stile == "plastico" && !steso && LocalConfiguration.current.screenWidthDp <= 700) 12.dp else 160.dp) else if (scheda) 10.dp else 76.dp, end = 12.dp)
                 if (steso && g != null) {
                     LaunchedEffect(m.tutti) { if (m.tutti) { delay(9000); m.tutti = false } } // i tasti che servono di rado si richiudono da soli
                     Row(Modifier.align(Alignment.TopEnd).safeDrawingPadding().padding(8.dp), Arrangement.spacedBy(6.dp)) {

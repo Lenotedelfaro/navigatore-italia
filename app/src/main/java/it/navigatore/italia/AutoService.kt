@@ -90,7 +90,7 @@ class SessioneAuto : Session() {
         return if (m.permesso()) CasaAuto(this) else PermessoAuto(this)
     }
     /** Quello che sul telefono si fa aprendo l'app. */
-    internal fun accendi() { m.controllaRete(); m.zone.aggiorna(); m.manutenzione(); if (m.permesso()) m.ascolta() }
+    internal fun accendi() { m.controllaRete(); m.zone.aggiorna(); m.manutenzione(); if (m.permesso() && BuildConfig.FLAVOR != "vettura" /* il simulatore dell'auto sta in California */) m.ascolta() }
     override fun onNewIntent(i: Intent) { leggi(i); if (BuildConfig.FLAVOR == "vettura") prova(i) }
     override fun onCarConfigurationChanged(c: Configuration) { notte = carContext.isDarkMode }
     /** Un indirizzo arrivato da un'altra app o dall'assistente dell'auto. */
@@ -187,7 +187,7 @@ class SessioneAuto : Session() {
 private fun SessioneAuto.prova(i: Intent) { val o = m.memoria; val che = i.getStringExtra("passo") ?: return; android.util.Log.i("navigatore", "auto: prova $che, passi $passi"); val firenze = Luogo("Firenze", "Piazza del Duomo", 43.7731, 11.2560); val fiera = Luogo("Fiera di Bologna", "Viale Aldo Moro, Bologna", 44.5100, 11.3600)
     fun piu(ms: Long, f: () -> Unit) { filo.postDelayed(f, ms) }
     when (che.substringBefore(':')) {
-        "inizio" -> { o.batteria = "mai"; o.stile = che.substringAfter(':', "giorno"); m.parco.esempio(false); m.fissa(44.4938, 11.3387); o.salva(Luogo("Via Emilia Levante 10", "Bologna", 44.4850, 11.3800), "casa"); o.salva(Luogo("Zona industriale Roveri", "Bologna", 44.4960, 11.4060), "lavoro"); for ((k, x) in listOf("Palestra" to 44.501, "Nonna" to 44.478, "Meccanico" to 44.512).withIndex()) o.salva(Luogo(x.first, "Bologna", x.second, 11.33 + k * .01), "preferito")
+        "inizio" -> if (m.guida == null && m.meta == null) { o.batteria = "mai"; o.stile = che.substringAfter(':', "giorno"); m.parco.esempio(false); m.fissa(44.4938, 11.3387); o.salva(Luogo("Via Emilia Levante 10", "Bologna", 44.4850, 11.3800), "casa"); o.salva(Luogo("Zona industriale Roveri", "Bologna", 44.4960, 11.4060), "lavoro"); for ((k, x) in listOf("Palestra" to 44.501, "Nonna" to 44.478, "Meccanico" to 44.512).withIndex()) o.salva(Luogo(x.first, "Bologna", x.second, 11.33 + k * .01), "preferito")
             for ((n, la, lo) in listOf(Triple("Modena", 44.6471, 10.9252), Triple("Imola", 44.3531, 11.7146), Triple("Ferrara", 44.8381, 11.6198))) o.salva(Luogo(n, "", la, lo), "recente") }
         "posti" -> apri(postiAuto(this, m.guida != null)); "vicini" -> apri(viciniAuto(che.substringAfter(':'), false)); "eco" -> apri(viciniAuto("benzinai", true)); "cerca" -> apri(CercaAuto(this, che.substringAfter(':', "")))
         "opzioni" -> apri(opzioniAuto(this)); "viaggiare" -> apri(viaggiareAuto(this)); "aspetto" -> apri(aspettoAuto(this)); "punti" -> apri(puntiAuto(this)); "voce" -> apri(voceMusica(this)); "veicoli" -> apri(veicoliAuto(this)); "menu" -> apri(menuAuto(this)); "consumi" -> apri(ConsumiAuto(this)); "chiusa" -> m.chiediChiusa = true; "esempi" -> m.esempi = true
