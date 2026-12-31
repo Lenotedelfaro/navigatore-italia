@@ -5,9 +5,9 @@ OK  le strade sono tutte dentro la mappa che si vede {"si":true,"x":[65,247],"y"
 OK  carburante e pedaggio separati in ogni itinerario [{"Carburante":"12,14 €","Pedaggio":"7,10 €","giusti":true,"interi":true},{"Carburante":"9,58 €","Pedaggio":"3,00 €","giusti":true,"interi":true},{"Carburante":"9,23 €","Pedaggio":"0 €","giusti":true,"interi":true}]
 OK  e si leggono per intero
 OK  ogni itinerario dice che strade fa, in ordine [["SS90, A16, SS658",true],["SS90, A16, SS401",true],["SS7",true]]
-OK  e sotto ci sono tutte, con i chilometri: Arrivo alle 22:08 Strade: SS90 (3,6 km), A16 (85 km), SS658 (3 km) Pedaggio circa 7,10 €, diesel circa 5,7 litri 93% aut
+OK  e sotto ci sono tutte, con i chilometri: Arrivo alle 23:07 Strade: SS90 (3,6 km), A16 (85 km), SS658 (3 km) Pedaggio circa 7,10 €, diesel circa 5,7 litri 93% aut
 OK  i crediti della mappa non coprono le strade
-OK  arrivo e perché: Arrivo alle 22:08 Strade: SS90 (3,6 km), A16 (85 km), SS658 (3 km) Pedaggio circa 7,10 €, diesel circa 5,7 litri 93% autostrada, scorrevole, poche curve Perché: arrivi 25 min prima con 10,01 € in più.
+OK  arrivo e perché: Arrivo alle 23:07 Strade: SS90 (3,6 km), A16 (85 km), SS658 (3 km) Pedaggio circa 7,10 €, diesel circa 5,7 litri 93% autostrada, scorrevole, poche curve Perché: arrivi 25 min prima con 10,01 € in più.
 OK  tre itinerari con nomi diversi: Consigliato, Via SS401, No autostrade
 OK  il primo è il consigliato, quello senza autostrade si riconosce
 OK  sulla mappa tre colori diversi {"mia":["#5aa2ff"],"altre":["#35c47c","#ff9d42"]}
@@ -16,7 +16,7 @@ OK  tempo, spesa e chilometri in ogni riquadro: Consigliato 50 min 92 km più ve
 OK  sulla mappa i cartellini con il tempo: 3
 OK  niente tagliato, Parti si vede senza scorrere {"largo":true,"tagliati":[],"parti":654,"alto":664,"mappa":186}
 OK  toccando il riquadro la strada passa in primo piano
-OK  e sotto c’è la spiegazione: Arrivo alle 22:33 Strade: SS7 (85 km) Senza pedaggio, diesel circa 4,3 litri scorrevole, poche curve
+OK  e sotto c’è la spiegazione: Arrivo alle 23:32 Strade: SS7 (85 km) Senza pedaggio, diesel circa 4,3 litri scorrevole, poche curve
 OK  si sceglie anche dal cartellino sulla mappa
 OK  confronto: Confronto Consi­gliato Via SS401 No auto­strade Tempo 50 min 1 h 01 1 h 15 In più 0 11 min 25 min Strada 92 km 84 km 87 km Autostrada 93% 39% 0% Pedaggio 7,10 € 3,00 € 0,00 € Diesel 12,14 € 9,58 € 9,23 € Spesa 19,24 € 12,58 € 9,23 € Traffico libero libero libero Curve strette 0 0 0 Per te conta di più Il tempo Equilibrio La spesa Da qui dipende la strada che ti consiglio: adesso un’ora in meno vale 15 €. Pedaggi, car
 OK  la tabella ci sta
