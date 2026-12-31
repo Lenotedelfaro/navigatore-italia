@@ -1,19 +1,8 @@
 OK  con una sosta la sosta resta {"meta":"Bar di prova","finale":"Ferrara di prova","dopo":11987,"primo":3996,"dom":"Viaggio ripreso verso Ferrara di prova"} [8s]
-POSIZIONE 3000 {
-  qui: [ 11.45046507385784, 44.600002 ],
-  guida: false,
-  demo: false,
-  manuale: undefined
-}
-node:internal/modules/run_main:123
-    triggerUncaughtException(
-    ^
-
-page.waitForFunction: Timeout 15000ms exceeded.
-    at arrivaQui (/Users/runner/work/_temp/e/lav/leggera.mjs:50:29)
-    at /Users/runner/work/_temp/e/lav/leggera.mjs:115:24 {
-  log: [],
-  name: 'TimeoutError'
-}
-
-Node.js v22.24.0
+OK  una simulazione non si salva [19s]
+OK  dopo un’ora non si riprende [22s]
+OK  già arrivati non si riprende [11.43784880539338,44.6] [27s]
+OK  chi aveva scelto senza autostrade ci resta {"no":["tollRoads","motorways","unpavedRoads"]} [29s]
+OK  arrivati a destinazione non resta niente da riprendere [31s]
+OK  senza servizio la destinazione resta lì [31s]
+TUTTO BENE 7
