@@ -311,7 +311,8 @@ document.addEventListener('visibilitychange', () => {
   }
   if (document.hidden) { if (!guida && ascolto) { navigator.geolocation.clearWatch(ascolto); ascolto = 0; inPausa = true; } } else if (inPausa) { inPausa = false; gps(); }
 }); let ripresa = 0; let inPausa = false; // a pagina nascosta il GPS si spegne, se non si sta guidando
-mappa.on('load', () => { parsimonia.fatto = false; parsimonia(); setTimeout(() => { const a = $('.maplibregl-ctrl-attrib'); a?.classList.remove('maplibregl-compact-show'); a?.removeAttribute('open'); }, 6000); }); // i crediti si leggono all'apertura, poi restano sotto la i
+mappa.on('load', () => { parsimonia.fatto = false; parsimonia(); setTimeout(crediti, 6000); }); // i crediti si leggono all'apertura, poi restano sotto la i: subito, se c'è un percorso da guardare
+function crediti() { const a = $('.maplibregl-ctrl-attrib'); a?.classList.remove('maplibregl-compact-show'); a?.removeAttribute('open'); }
 // --- strada già percorsa in questo viaggio ---
 const F = { chiusi: [[]], r: null, da: 0, prima: 0, ultimo: 0, nuova: false, t: 0 };
 const pezzo = (r, a, b) => { if (b <= a) return []; const o = [puntoA(r, a).p]; for (let i = 0; i < r.pts.length && r.cum[i] < b; i++) if (r.cum[i] > a) o.push(r.pts[i]); o.push(puntoA(r, b).p); return o; };
@@ -640,7 +641,7 @@ function dopoLaSosta(p, rotta) {
 const mostraArrivo = () => { $('.ora-arrivo>small').textContent = finale ? 'Alla sosta' : 'Arrivo'; const n = $('.ora-arrivo'), si = S.opz.modo !== 'piedi'; n.classList.toggle('tocca', si); if (si) { n.role = 'button'; n.tabIndex = 0; n.title = 'Altri itinerari'; } else { n.role = null; n.tabIndex = -1; n.title = ''; } };
 /** Le strade da non fare: quelle della mappa, quelle dette dagli iscritti e le mie. */
 async function chiuse(attesa = 9000) { const [v, s] = await Promise.all([Promise.race([strada.vietate(), new Promise((r) => setTimeout(r, attesa, null))]), Promise.race([strada.segnalate(), new Promise((r) => setTimeout(r, 3000, []))])]), l = [...s, ...S.chiuse.map((x) => x.c)]; return divieti(v, l.length ? Vietate.di(l) : null); }
-function inquadra() { tocco(); const b = new maplibregl.LngLatBounds(); (guida || !lista.length ? [...percorsi, ...(tratto2 ? [tratto2.r] : [])] : lista.flatMap((v) => v.x.r.tratti ?? [v.x.r])).forEach((r) => r.pts.forEach((p) => b.extend(p))); if (!b.isEmpty()) mappa.fitBounds(b, { pitch: 0, bearing: 0, duration: 600, padding: steso.matches ? { left: aSinistra() + 80, top: 40, right: 80, bottom: 24 } : innerWidth > 800 ? { left: 470, top: 60, right: 90, bottom: 60 } : { left: 44, right: 122, top: $('.cerca').offsetHeight ? 112 : 58, bottom: Math.min(innerHeight * .72, $('#itinerari').offsetHeight + 14) } }); etichette(true); }
+function inquadra() { tocco(); crediti(); const b = new maplibregl.LngLatBounds(); (guida || !lista.length ? [...percorsi, ...(tratto2 ? [tratto2.r] : [])] : lista.flatMap((v) => v.x.r.tratti ?? [v.x.r])).forEach((r) => r.pts.forEach((p) => b.extend(p))); if (!b.isEmpty()) mappa.fitBounds(b, { pitch: 0, bearing: 0, duration: 600, padding: steso.matches ? { left: aSinistra() + 80, top: 40, right: 80, bottom: 24 } : innerWidth > 800 ? { left: 470, top: 60, right: 90, bottom: 60 } : { left: 44, right: 122, top: $('.cerca').offsetHeight ? 112 : 58, bottom: Math.min(innerHeight * .72, $('#itinerari').offsetHeight + 14) } }); etichette(true); }
 function scegli(i) { scelto = i; aMano = lista[i] ?? null; secondo(); disegna(); foglio(); etichette(); }
 /** Il tempo di ogni strada scritto sulla mappa, dove quella strada è più lontana dalle altre. Si tocca per sceglierla. */
 let cartellini = [], attesaCartellini = 0;
