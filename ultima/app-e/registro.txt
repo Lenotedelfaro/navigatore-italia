@@ -1,300 +1,300 @@
-12-31 23:35:35.228  3400  3443 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/14/8707/5926.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:35:35.228  3400  3443 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/14/8708/5925.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:35:35.228  3400  3443 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/14/8707/5925.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:35:35.230  3400  4012 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:35:35.236  3400  4016 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:35:35.240  3400  4015 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:35:35.241  3400  4014 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:35:35.241  3400  4013 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:35:35.241  3400  4011 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:35:35.241  3400  3994 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:35:35.324  3400  3443 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/11/1088/740.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:35:35.324  3400  3908 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:35:35.333  3400  3443 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/14/8708/5926.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:35:35.333  3400  3443 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/14/8707/5926.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:35:35.333  3400  3443 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/14/8708/5925.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:35:35.333  3400  3443 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/14/8707/5925.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:35:35.340  3400  3994 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:35:35.341  3400  4014 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:35:35.342  3400  4011 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:35:35.426  3400  4013 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:35:36.681  3400  4014 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:35:37.304  3400  4011 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:35:37.304  3400  3994 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:35:37.455  3400  4217 D ProfileInstaller: Installing profile for it.navigatore.italia
-12-31 23:35:37.526  3400  3443 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/12/2176/1481.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:35:37.573  3400  4013 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:35:37.579  3400  4015 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:35:37.678  3400  3908 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:35:37.947  3400  3443 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/12/2177/1481.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:35:37.947  3400  3443 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/14/8707/5926.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:35:38.125  3400  3443 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/14/8708/5926.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:35:38.143  3400  3443 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/14/8707/5925.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:35:38.298  3400  3443 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/14/8708/5925.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:35:38.748  3400  3897 W Mbgl    : {Worker 2}[General]: Invalid geometry in line layer
-12-31 23:35:42.088  1555  3458 I BlockstoreStorage: Clearing Blockstore Data for package it.navigatore.italia [CONTEXT service_id=258 ]
-12-31 23:35:48.216  3400  3400 I navigatore: via:  Via Cesare Battisti
-12-31 23:35:57.162  3400  3528 I navigatore: raccolta prezzi.json: HTTP 404 
-12-31 23:35:57.522  3400  3528 I navigatore: raccolta turni.json: HTTP 404 
-12-31 23:35:57.622  3400  3528 I navigatore: raccolta strada.json: HTTP 404 
-12-31 23:35:57.824  3400  3528 I navigatore: raccolta farmacie.json: HTTP 404 
-12-31 23:35:58.200  3400  3528 I navigatore: strade chiuse: HTTP 404
-12-31 23:36:01.289  3400  3528 I navigatore: dal sito: impostazioni.json
-12-31 23:36:01.341  3400  3528 I navigatore: dal sito: tariffe.json
-12-31 23:36:04.416  3400  3625 E androidemu: 	 process name: it.navigatore.italia
-12-31 23:36:06.422  3400  3625 E androidemu: 	 process name: it.navigatore.italia
-12-31 23:36:18.843   552  2130 I ActivityManager: Force stopping it.navigatore.italia appid=10192 user=0: from pid 5633
-12-31 23:36:18.885   552  2130 I ActivityManager: Killing 3400:it.navigatore.italia/u0a192 (adj 0): stop it.navigatore.italia due to from pid 5633
-12-31 23:36:18.885   552  2130 W ActivityTaskManager: Force removing ActivityRecord{5321c27 u0 it.navigatore.italia/.MainActivity t8 f}}: app died, no saved state
-12-31 23:36:18.892   910   961 V WindowManagerShell: Transition requested: android.os.BinderProxy@3f4016d TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=it.navigatore.italia/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{it.navigatore.italia/it.navigatore.italia.MainActivity} numActivities=0 lastActiveTime=31366 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@ea201a2} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
-12-31 23:36:18.992   552   573 W WindowManager: Failed to deliver inset control state change to w=Window{994791 u0 it.navigatore.italia/it.navigatore.italia.MainActivity}
-12-31 23:36:19.125  1128  1128 D CarrierSvcBindHelper: onHandleForceStop: [it.navigatore.italia]
-12-31 23:36:19.254   552  1739 I ActivityTaskManager: Add Task{d16c5bc #8 type=standard A=10192:it.navigatore.italia} to hidden list because adding Task{b229fe7 #9 type=standard A=10192:it.navigatore.italia}
-12-31 23:36:19.284   552  1739 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
-12-31 23:36:19.286   552   572 W ActivityManager: ProcessRecord{31c974 0:it.navigatore.italia/u0a192} is attached to a previous process 3400
-12-31 23:36:19.430   552  1753 D CoreBackPreview: Window{aaa615c u0 Splash Screen it.navigatore.italia}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@649fa1, mPriority=0, mIsAnimationCallback=false}
-12-31 23:36:19.683   552  1753 V ActivityManager: Got obituary of 3400:it.navigatore.italia
-12-31 23:36:19.684   552  1753 I ImeTracker: it.navigatore.italia:38e83f50: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
-12-31 23:36:19.684   552   991 I WindowManager: WIN DEATH: Window{994791 u0 it.navigatore.italia/it.navigatore.italia.MainActivity}
-12-31 23:36:19.684   552   991 W InputManager-JNI: Input channel object '994791 it.navigatore.italia/it.navigatore.italia.MainActivity (client)' was disposed without first being removed with the input manager!
-12-31 23:36:19.685   552  1753 I ImeTracker: it.navigatore.italia:38e83f50: onCancelled at PHASE_SERVER_SHOULD_HIDE
-12-31 23:36:19.706   552   840 D ConnectivityService: releasing NetworkRequest [ REQUEST id=82, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ] (release request)
-12-31 23:36:19.730   552   581 I ActivityManager: Start proc 5654:it.navigatore.italia/u0a192 for next-top-activity {it.navigatore.italia/it.navigatore.italia.MainActivity}
-12-31 23:36:20.084   552   573 W WindowManager: Failed to deliver inset control state change to w=Window{994791 u0 it.navigatore.italia/it.navigatore.italia.MainActivity EXITING}
-12-31 23:36:20.124  5654  5654 D nativeloader: Configuring clns-6 for other apk /data/app/~~UxduFJ2PGHW37pKSEnaAOg==/it.navigatore.italia-4RhAZ0LUsXybxrPZPvwhLQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~UxduFJ2PGHW37pKSEnaAOg==/it.navigatore.italia-4RhAZ0LUsXybxrPZPvwhLQ==/lib/x86_64:/data/app/~~UxduFJ2PGHW37pKSEnaAOg==/it.navigatore.italia-4RhAZ0LUsXybxrPZPvwhLQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/it.navigatore.italia
-12-31 23:36:20.308  5654  5654 V GraphicsEnvironment: ANGLE GameManagerService for it.navigatore.italia: false
-12-31 23:36:20.308  5654  5654 V GraphicsEnvironment: it.navigatore.italia is not listed in per-application setting
-12-31 23:36:20.315   552   569 V WindowManager: Sent Transition #8 createdAt=12-31 23:36:18.885 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=it.navigatore.italia/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{it.navigatore.italia/it.navigatore.italia.MainActivity} numActivities=0 lastActiveTime=31366 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{1306ed1 Task{d16c5bc #8 type=standard A=10192:it.navigatore.italia}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
-12-31 23:36:20.315   552   569 V WindowManager:     info={id=8 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{d4600d2 Task{b229fe7 #9 type=standard A=10192:it.navigatore.italia}}} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=9)/@0xb9a8534 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0},{WCT{RemoteToken{1306ed1 Task{d16c5bc #8 type=standard A=10192:it.navigatore.italia}}} m=CLOSE f=NONE leash=Surface(name=Task=8)/@0xecd55a sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0}]}
-12-31 23:36:20.342   552  1851 W WindowManager: Exception thrown during dispatchAppVisibility Window{994791 u0 it.navigatore.italia/it.navigatore.italia.MainActivity EXITING}
-12-31 23:36:20.346   552  1851 W WindowManager: Failed to deliver inset control state change to w=Window{994791 u0 it.navigatore.italia/it.navigatore.italia.MainActivity EXITING}
-12-31 23:36:20.917   552  2135 D ConnectivityService: requestNetwork for uid/pid:10192/5654 activeRequest: null callbackRequest: 135 [NetworkRequest [ REQUEST id=136, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
-12-31 23:36:20.924   552   833 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=136, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
-12-31 23:36:20.925   552   833 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=136, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
-12-31 23:36:20.925   552   833 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=136, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
-12-31 23:36:20.925   552   833 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=136, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
-12-31 23:36:21.488  5654  5654 I Filament: FEngine (64 bits) created at 0x7a463c2dfc90 (threading is enabled)
-12-31 23:36:21.581  5654  5756 I Filament: FEngine resolved backend: Vulkan
-12-31 23:36:21.616  5654  5756 D vulkan  : searching for layers in '/data/app/~~UxduFJ2PGHW37pKSEnaAOg==/it.navigatore.italia-4RhAZ0LUsXybxrPZPvwhLQ==/lib/x86_64'
-12-31 23:36:21.618  5654  5756 D vulkan  : searching for layers in '/data/app/~~UxduFJ2PGHW37pKSEnaAOg==/it.navigatore.italia-4RhAZ0LUsXybxrPZPvwhLQ==/base.apk!/lib/x86_64'
-12-31 23:36:22.042  5654  5756 I Filament: Vulkan device driver: SwiftShader driver 
-12-31 23:36:22.042  5654  5756 I Filament: Selected physical device 'SwiftShader Device (Subzero)' from 1 physical devices. (vendor 0x1ae0, device 0xc0de, driver 0x1400000, api 1.3)
-12-31 23:36:22.654  5654  5654 I Filament: Backend feature level: 3
-12-31 23:36:22.654  5654  5654 I Filament: FEngine feature level: 1
-12-31 23:36:23.027   552  1888 D CoreBackPreview: Window{e88749d u0 it.navigatore.italia/it.navigatore.italia.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6994fd6, mPriority=0, mIsAnimationCallback=false}
-12-31 23:36:24.347   552  1739 W InputManager-JNI: Input channel object 'aaa615c Splash Screen it.navigatore.italia (client)' was disposed without first being removed with the input manager!
-12-31 23:36:24.349   552  2080 D CoreBackPreview: Window{aaa615c u0 Splash Screen it.navigatore.italia EXITING}: Setting back callback null
-12-31 23:36:24.349   552   569 I ActivityTaskManager: Displayed it.navigatore.italia/.MainActivity for user 0: +5s239ms
-12-31 23:36:25.469  5654  5654 V Mbgl-ConnectivityReceiver: connected - true
-12-31 23:36:25.618   552  1901 I ImeTracker: it.navigatore.italia:72bb62ea: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-12-31 23:36:25.618   552  1901 I ImeTracker: it.navigatore.italia:72bb62ea: onCancelled at PHASE_SERVER_SHOULD_HIDE
-12-31 23:36:25.693  1648  1648 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
-12-31 23:36:25.725  5654  5654 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
-12-31 23:36:26.178  5654  5756 I Filament: vkCreateSwapchain: 720x1600, 37, 0, swapchain-size=5, identity-transform=true, depth=126, protected=false
-12-31 23:36:26.190  5654  5717 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/0/0/0.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:36:26.191  5654  5717 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/4/8/5.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:36:26.191  5654  5717 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/4/8/6.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:36:26.191  5654  6006 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:36:26.217  5654  6005 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:36:26.225  5654  6004 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:36:26.574  5654  5717 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/8/135/91.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:36:26.574  5654  5717 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/8/136/91.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:36:26.601  5654  6043 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:36:26.837  5654  6004 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:36:26.840  5654  6041 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:36:26.865  5654  5717 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/8/136/92.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:36:26.865  5654  5717 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/4/8/5.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:36:26.881  5654  6005 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:36:26.889  5654  6006 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:36:26.901  5654  6055 D ProfileInstaller: Skipping profile installation for it.navigatore.italia
-12-31 23:36:26.924  5654  5717 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/8/135/92.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:36:26.955  5654  5717 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/8/135/93.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:36:26.955  5654  5717 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/8/136/93.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:36:26.956  5654  6040 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:36:26.956  5654  6039 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:36:26.960  5654  6004 W Mbgl-HttpRequest: Request failed due to a permanent error: stream was reset: CANCEL 
-12-31 23:36:30.206  5654  5967 W Mbgl    : {Worker 3}[General]: Invalid geometry in line layer
-12-31 23:36:33.841  5654  5654 I navigatore: via:  Via Cesare Battisti
-12-31 23:36:42.047   552  2080 I ActivityManager: Force stopping it.navigatore.italia appid=10192 user=0: from pid 6355
-12-31 23:36:42.048   552  2080 I ActivityManager: Killing 5654:it.navigatore.italia/u0a192 (adj 0): stop it.navigatore.italia due to from pid 6355
-12-31 23:36:42.051   552  2080 W ActivityTaskManager: Force removing ActivityRecord{9d8c9a6 u0 it.navigatore.italia/.MainActivity t9 f}}: app died, no saved state
-12-31 23:36:42.054   910   961 V WindowManagerShell: Transition requested: android.os.BinderProxy@ae9815a TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=it.navigatore.italia/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{it.navigatore.italia/it.navigatore.italia.MainActivity} numActivities=0 lastActiveTime=81533 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@71af8b} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
-12-31 23:36:42.095  1128  1128 D CarrierSvcBindHelper: onHandleForceStop: [it.navigatore.italia]
-12-31 23:36:42.255   552  2104 V ActivityManager: Got obituary of 5654:it.navigatore.italia
-12-31 23:36:42.258   552  1753 I ImeTracker: it.navigatore.italia:b25bdef7: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
-12-31 23:36:42.258   552  1753 I ImeTracker: it.navigatore.italia:b25bdef7: onCancelled at PHASE_SERVER_SHOULD_HIDE
-12-31 23:36:42.267   552   569 V WindowManager: Sent Transition #9 createdAt=12-31 23:36:42.051 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=it.navigatore.italia/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{it.navigatore.italia/it.navigatore.italia.MainActivity} numActivities=0 lastActiveTime=81533 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{d4600d2 Task{b229fe7 #9 type=standard A=10192:it.navigatore.italia}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
-12-31 23:36:42.267   552   569 V WindowManager:     info={id=9 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{d4600d2 Task{b229fe7 #9 type=standard A=10192:it.navigatore.italia}}} m=CLOSE f=NONE leash=Surface(name=Task=9)/@0xb9a8534 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0},{WCT{RemoteToken{ab84ccb Task{29b9883 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x25da568 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{537104b token=android.os.Binder@758ed1a})/@0x62630de sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0}]}
-12-31 23:36:42.268   552  2080 I WindowManager: WIN DEATH: Window{e88749d u0 it.navigatore.italia/it.navigatore.italia.MainActivity}
-12-31 23:36:42.268   552  2080 W InputManager-JNI: Input channel object 'e88749d it.navigatore.italia/it.navigatore.italia.MainActivity (client)' was disposed without first being removed with the input manager!
-12-31 23:36:42.281   552   840 D ConnectivityService: releasing NetworkRequest [ REQUEST id=136, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ] (release request)
-12-31 23:36:42.300   552  1848 W WindowManager: Exception thrown during dispatchAppVisibility Window{e88749d u0 it.navigatore.italia/it.navigatore.italia.MainActivity EXITING}
-12-31 23:36:42.324   552   992 I ActivityManager: Force stopping it.navigatore.italia appid=10192 user=0: clear data
-12-31 23:36:42.328   552   580 I ActivityManager: Force stopping it.navigatore.italia appid=10192 user=-1: clearApplicationUserData
-12-31 23:36:42.467  1128  1128 D CarrierSvcBindHelper: onHandleForceStop: [it.navigatore.italia]
-12-31 23:36:42.558  1749  2744 D MediaProvider: Deleted 0 Android/media items belonging to it.navigatore.italia on /data/user/0/com.google.android.providers.media.module/databases/external.db
-12-31 23:36:42.583  1749  2744 D MediaGrants: Removed 0 media_grants for 0 user for it.navigatore.italia. Reason: Package orphaned
-12-31 23:36:42.596  5905  6076 I Icing   : doRemovePackageData it.navigatore.italia
-12-31 23:36:42.623   911   911 D PersistedStoragePackageUninstalledReceiver: Received android.intent.action.PACKAGE_DATA_CLEARED for it.navigatore.italia for u0
-12-31 23:36:43.677   552   993 I ActivityManager: Force stopping it.navigatore.italia appid=10192 user=0: from pid 6455
-12-31 23:36:43.692  1128  1128 D CarrierSvcBindHelper: onHandleForceStop: [it.navigatore.italia]
-12-31 23:36:43.873   552  2062 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
-12-31 23:36:43.881   910   961 V WindowManagerShell: Transition requested: android.os.BinderProxy@af09b98 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=it.navigatore.italia/.MainActivity } baseActivity=ComponentInfo{it.navigatore.italia/it.navigatore.italia.MainActivity} topActivity=ComponentInfo{it.navigatore.italia/it.navigatore.italia.MainActivity} origActivity=null realActivity=ComponentInfo{it.navigatore.italia/it.navigatore.italia.MainActivity} numActivities=1 lastActiveTime=105331 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@76abff1} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{45557d6 it.navigatore.italia.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
-12-31 23:36:43.914   552   581 I ActivityManager: Start proc 6463:it.navigatore.italia/u0a192 for next-top-activity {it.navigatore.italia/it.navigatore.italia.MainActivity}
-12-31 23:36:43.964   552  2105 D CoreBackPreview: Window{74ee5b5 u0 Splash Screen it.navigatore.italia}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d2a8e84, mPriority=0, mIsAnimationCallback=false}
-12-31 23:36:44.133  6463  6463 D nativeloader: Configuring clns-6 for other apk /data/app/~~UxduFJ2PGHW37pKSEnaAOg==/it.navigatore.italia-4RhAZ0LUsXybxrPZPvwhLQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~UxduFJ2PGHW37pKSEnaAOg==/it.navigatore.italia-4RhAZ0LUsXybxrPZPvwhLQ==/lib/x86_64:/data/app/~~UxduFJ2PGHW37pKSEnaAOg==/it.navigatore.italia-4RhAZ0LUsXybxrPZPvwhLQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/it.navigatore.italia
-12-31 23:36:44.133   552   569 V WindowManager: Sent Transition #10 createdAt=12-31 23:36:43.780 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=it.navigatore.italia/.MainActivity } baseActivity=ComponentInfo{it.navigatore.italia/it.navigatore.italia.MainActivity} topActivity=ComponentInfo{it.navigatore.italia/it.navigatore.italia.MainActivity} origActivity=null realActivity=ComponentInfo{it.navigatore.italia/it.navigatore.italia.MainActivity} numActivities=1 lastActiveTime=105331 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{5b32a1c Task{17833fd #10 type=standard A=10192:it.navigatore.italia}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{1c5a625 it.navigatore.italia.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
-12-31 23:36:44.143   552   569 V WindowManager:     info={id=10 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{5b32a1c Task{17833fd #10 type=standard A=10192:it.navigatore.italia}}} m=OPEN f=NONE leash=Surface(name=Task=10)/@0xc6296ee sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0},{WCT{RemoteToken{ab84ccb Task{29b9883 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x25da568 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0}]}
-12-31 23:36:44.165  6463  6463 V GraphicsEnvironment: ANGLE GameManagerService for it.navigatore.italia: false
-12-31 23:36:44.165  6463  6463 V GraphicsEnvironment: it.navigatore.italia is not listed in per-application setting
-12-31 23:36:44.517   552  2128 D ConnectivityService: requestNetwork for uid/pid:10192/6463 activeRequest: null callbackRequest: 145 [NetworkRequest [ REQUEST id=146, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
-12-31 23:36:44.525   552   833 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=146, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
-12-31 23:36:44.525   552   833 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=146, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
-12-31 23:36:44.525   552   833 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=146, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
-12-31 23:36:44.525   552   833 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=146, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
-12-31 23:36:44.693  6463  6463 I Filament: FEngine (64 bits) created at 0x7a463c2dfc90 (threading is enabled)
-12-31 23:36:44.693  6463  6520 I Filament: FEngine resolved backend: Vulkan
-12-31 23:36:44.712  6463  6520 D vulkan  : searching for layers in '/data/app/~~UxduFJ2PGHW37pKSEnaAOg==/it.navigatore.italia-4RhAZ0LUsXybxrPZPvwhLQ==/lib/x86_64'
-12-31 23:36:44.712  6463  6520 D vulkan  : searching for layers in '/data/app/~~UxduFJ2PGHW37pKSEnaAOg==/it.navigatore.italia-4RhAZ0LUsXybxrPZPvwhLQ==/base.apk!/lib/x86_64'
-12-31 23:36:44.727  6463  6520 I Filament: Vulkan device driver: SwiftShader driver 
-12-31 23:36:44.727  6463  6520 I Filament: Selected physical device 'SwiftShader Device (Subzero)' from 1 physical devices. (vendor 0x1ae0, device 0xc0de, driver 0x1400000, api 1.3)
-12-31 23:36:44.816  6463  6463 I Filament: Backend feature level: 3
-12-31 23:36:44.817  6463  6463 I Filament: FEngine feature level: 1
-12-31 23:36:45.039   552  1738 D CoreBackPreview: Window{54c3cfe u0 it.navigatore.italia/it.navigatore.italia.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@cca4b4f, mPriority=0, mIsAnimationCallback=false}
-12-31 23:36:46.077   552   569 I ActivityTaskManager: Displayed it.navigatore.italia/.MainActivity for user 0: +2s301ms
-12-31 23:36:46.121   552  2062 D CoreBackPreview: Window{74ee5b5 u0 Splash Screen it.navigatore.italia EXITING}: Setting back callback null
-12-31 23:36:46.125   552   899 W InputManager-JNI: Input channel object '74ee5b5 Splash Screen it.navigatore.italia (client)' was disposed without first being removed with the input manager!
-12-31 23:36:47.263  6463  6463 V Mbgl-ConnectivityReceiver: connected - true
-12-31 23:36:47.338   552   899 I ImeTracker: it.navigatore.italia:338d14b7: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-12-31 23:36:47.338   552   899 I ImeTracker: it.navigatore.italia:338d14b7: onCancelled at PHASE_SERVER_SHOULD_HIDE
-12-31 23:36:47.346  1648  1648 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
-12-31 23:36:47.356  6463  6463 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
-12-31 23:36:47.947  6463  6520 I Filament: vkCreateSwapchain: 720x1600, 37, 0, swapchain-size=5, identity-transform=true, depth=126, protected=false
-12-31 23:36:48.238  6463  6549 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:36:48.239  6463  6485 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:36:48.504  6463  6485 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/7/68/46.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:36:48.505  6463  6549 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:36:48.560  6463  6485 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/9/272/185.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:36:48.561  6463  6549 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:36:48.621  6463  6485 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/13/4354/2963.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:36:48.622  6463  6485 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/13/4353/2963.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:36:48.622  6463  6485 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/13/4354/2962.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:36:48.622  6463  6485 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/13/4353/2962.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:36:48.622  6463  6485 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/13/4353/2961.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:36:48.622  6463  6485 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/13/4354/2961.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:36:48.623  6463  6567 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:36:48.623  6463  6568 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:36:48.630  6463  6572 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:36:48.630  6463  6569 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:36:48.636  6463  6570 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:36:48.824  6463  6485 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/10/544/370.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:36:48.824  6463  6571 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:36:48.824  6463  6549 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:36:48.826  6463  6485 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/14/8708/5926.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:36:48.826  6463  6549 W Mbgl-HttpRequest: Request failed due to a permanent error: stream was reset: CANCEL 
-12-31 23:36:48.829  6463  6485 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/14/8707/5926.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:36:48.829  6463  6485 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/14/8708/5925.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:36:48.829  6463  6485 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/14/8707/5925.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:36:48.829  6463  6485 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/14/8707/5924.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:36:48.829  6463  6485 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/14/8708/5924.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:36:48.829  6463  6567 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:36:48.837  6463  6570 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:36:48.874  6463  6573 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:36:48.874  6463  6569 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:36:48.925  6463  6568 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:36:48.950  6463  6572 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:36:49.112  6463  6485 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/11/1088/740.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:36:49.112  6463  6485 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/14/8708/5926.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:36:49.113  6463  6485 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/14/8707/5926.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:36:49.113  6463  6569 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:36:49.116  6463  6573 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:36:49.126  6463  6568 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:36:49.129  6463  6485 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/14/8708/5925.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:36:49.130  6463  6485 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/14/8707/5925.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:36:49.131  6463  6570 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:36:49.132  6463  6567 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:36:49.728  6463  6573 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:36:49.925  6463  6568 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:36:49.925  6463  6569 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:36:49.925  6463  6567 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:36:49.925  6463  6570 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:36:49.925  6463  6572 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:36:50.396  6463  6485 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/12/2176/1481.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:36:50.427  6463  6485 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/12/2177/1481.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:36:50.476  6463  6485 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/14/8707/5926.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:36:50.581  6463  6639 D ProfileInstaller: Installing profile for it.navigatore.italia
-12-31 23:36:50.715  6463  6485 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/14/8707/5925.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:36:51.047  6463  6485 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/14/8708/5926.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:36:51.106  6463  6539 W Mbgl    : {Worker 1}[General]: Invalid geometry in line layer
-12-31 23:36:51.113  6463  6485 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/14/8708/5925.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:36:59.129  6463  6463 I navigatore: via:  Via Cesare Battisti
-12-31 23:37:10.683  6463  6502 I navigatore: raccolta prezzi.json: HTTP 404 
-12-31 23:37:10.791  6463  6502 I navigatore: raccolta turni.json: HTTP 404 
-12-31 23:37:10.820  6463  6502 I navigatore: raccolta strada.json: HTTP 404 
-12-31 23:37:10.868  6463  6502 I navigatore: raccolta farmacie.json: HTTP 404 
-12-31 23:37:10.948  6463  6502 I navigatore: strade chiuse: HTTP 404
-12-31 23:37:12.352  6463  6502 I navigatore: dal sito, impostazioni.json: Unterminated string at character 33 of {"quando": 1, "testi": {"Dove vai
-12-31 23:37:12.356  6463  6502 I navigatore: dal sito: tariffe.json
-12-31 23:37:31.289   552   991 I ActivityManager: Force stopping it.navigatore.italia appid=10192 user=0: from pid 6895
-12-31 23:37:31.291   552   991 I ActivityManager: Killing 6463:it.navigatore.italia/u0a192 (adj 0): stop it.navigatore.italia due to from pid 6895
-12-31 23:37:31.291   552   991 W ActivityTaskManager: Force removing ActivityRecord{726854 u0 it.navigatore.italia/.MainActivity t10 f}}: app died, no saved state
-12-31 23:37:31.296   910   961 V WindowManagerShell: Transition requested: android.os.BinderProxy@d098d52 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=it.navigatore.italia/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{it.navigatore.italia/it.navigatore.italia.MainActivity} numActivities=0 lastActiveTime=105554 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@58c5823} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
-12-31 23:37:31.303  1128  1128 D CarrierSvcBindHelper: onHandleForceStop: [it.navigatore.italia]
-12-31 23:37:31.405   552   840 D ConnectivityService: releasing NetworkRequest [ REQUEST id=146, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ] (release request)
-12-31 23:37:31.420   552   992 V ActivityManager: Got obituary of 6463:it.navigatore.italia
-12-31 23:37:31.436   552  1251 I ImeTracker: it.navigatore.italia:cfb0a9d: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
-12-31 23:37:31.436   552  1251 I ImeTracker: it.navigatore.italia:cfb0a9d: onCancelled at PHASE_SERVER_SHOULD_HIDE
-12-31 23:37:31.450   552   573 W WindowManager: Failed to deliver inset control state change to w=Window{54c3cfe u0 it.navigatore.italia/it.navigatore.italia.MainActivity}
-12-31 23:37:31.466   552   566 I ActivityTaskManager: Add Task{17833fd #10 type=standard A=10192:it.navigatore.italia} to hidden list because adding Task{7dab8ed #11 type=standard A=10192:it.navigatore.italia}
-12-31 23:37:31.467   552   566 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
-12-31 23:37:31.472   552   624 I WindowManager: WIN DEATH: Window{54c3cfe u0 it.navigatore.italia/it.navigatore.italia.MainActivity}
-12-31 23:37:31.472   552   624 W InputManager-JNI: Input channel object '54c3cfe it.navigatore.italia/it.navigatore.italia.MainActivity (client)' was disposed without first being removed with the input manager!
-12-31 23:37:31.497   552   581 I ActivityManager: Start proc 6905:it.navigatore.italia/u0a192 for next-top-activity {it.navigatore.italia/it.navigatore.italia.MainActivity}
-12-31 23:37:31.524   552   624 D CoreBackPreview: Window{936f6e9 u0 Splash Screen it.navigatore.italia}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c6d9a21, mPriority=0, mIsAnimationCallback=false}
-12-31 23:37:31.528   552   573 W WindowManager: Failed to deliver inset control state change to w=Window{54c3cfe u0 it.navigatore.italia/it.navigatore.italia.MainActivity EXITING}
-12-31 23:37:31.551  6905  6905 D nativeloader: Configuring clns-6 for other apk /data/app/~~UxduFJ2PGHW37pKSEnaAOg==/it.navigatore.italia-4RhAZ0LUsXybxrPZPvwhLQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~UxduFJ2PGHW37pKSEnaAOg==/it.navigatore.italia-4RhAZ0LUsXybxrPZPvwhLQ==/lib/x86_64:/data/app/~~UxduFJ2PGHW37pKSEnaAOg==/it.navigatore.italia-4RhAZ0LUsXybxrPZPvwhLQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/it.navigatore.italia
-12-31 23:37:31.555  6905  6905 V GraphicsEnvironment: ANGLE GameManagerService for it.navigatore.italia: false
-12-31 23:37:31.555  6905  6905 V GraphicsEnvironment: it.navigatore.italia is not listed in per-application setting
-12-31 23:37:31.739   552   569 V WindowManager: Sent Transition #11 createdAt=12-31 23:37:31.296 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=it.navigatore.italia/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{it.navigatore.italia/it.navigatore.italia.MainActivity} numActivities=0 lastActiveTime=105554 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{5b32a1c Task{17833fd #10 type=standard A=10192:it.navigatore.italia}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
-12-31 23:37:31.739   552   569 V WindowManager:     info={id=11 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{99f18a0 Task{7dab8ed #11 type=standard A=10192:it.navigatore.italia}}} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=11)/@0xe298d2 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0},{WCT{RemoteToken{5b32a1c Task{17833fd #10 type=standard A=10192:it.navigatore.italia}}} m=CLOSE f=NONE leash=Surface(name=Task=10)/@0xc6296ee sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0}]}
-12-31 23:37:31.762   552  1895 W WindowManager: Exception thrown during dispatchAppVisibility Window{54c3cfe u0 it.navigatore.italia/it.navigatore.italia.MainActivity EXITING}
-12-31 23:37:31.768   552  1895 W WindowManager: Failed to deliver inset control state change to w=Window{54c3cfe u0 it.navigatore.italia/it.navigatore.italia.MainActivity EXITING}
-12-31 23:37:31.802   552  1895 D ConnectivityService: requestNetwork for uid/pid:10192/6905 activeRequest: null callbackRequest: 149 [NetworkRequest [ REQUEST id=150, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
-12-31 23:37:31.819   552   833 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=150, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
-12-31 23:37:31.819   552   833 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=150, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
-12-31 23:37:31.819   552   833 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=150, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
-12-31 23:37:31.819   552   833 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=150, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
-12-31 23:37:31.965  6905  6905 I Filament: FEngine (64 bits) created at 0x7a463c2dfc90 (threading is enabled)
-12-31 23:37:31.966  6905  6964 I Filament: FEngine resolved backend: Vulkan
-12-31 23:37:31.978  6905  6964 D vulkan  : searching for layers in '/data/app/~~UxduFJ2PGHW37pKSEnaAOg==/it.navigatore.italia-4RhAZ0LUsXybxrPZPvwhLQ==/lib/x86_64'
-12-31 23:37:31.978  6905  6964 D vulkan  : searching for layers in '/data/app/~~UxduFJ2PGHW37pKSEnaAOg==/it.navigatore.italia-4RhAZ0LUsXybxrPZPvwhLQ==/base.apk!/lib/x86_64'
-12-31 23:37:31.984  6905  6964 I Filament: Vulkan device driver: SwiftShader driver 
-12-31 23:37:31.984  6905  6964 I Filament: Selected physical device 'SwiftShader Device (Subzero)' from 1 physical devices. (vendor 0x1ae0, device 0xc0de, driver 0x1400000, api 1.3)
-12-31 23:37:32.036  6905  6905 I Filament: Backend feature level: 3
-12-31 23:37:32.036  6905  6905 I Filament: FEngine feature level: 1
-12-31 23:37:32.140   552   624 D CoreBackPreview: Window{42365fb u0 it.navigatore.italia/it.navigatore.italia.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2a21a2e, mPriority=0, mIsAnimationCallback=false}
-12-31 23:37:32.963   552   569 I ActivityTaskManager: Displayed it.navigatore.italia/.MainActivity for user 0: +1s507ms
-12-31 23:37:32.977   552  2104 W InputManager-JNI: Input channel object '936f6e9 Splash Screen it.navigatore.italia (client)' was disposed without first being removed with the input manager!
-12-31 23:37:32.980   552   624 D CoreBackPreview: Window{936f6e9 u0 Splash Screen it.navigatore.italia EXITING}: Setting back callback null
-12-31 23:37:33.032  6905  6905 V Mbgl-ConnectivityReceiver: connected - true
-12-31 23:37:33.083   552   624 I ImeTracker: it.navigatore.italia:5c149ddb: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-12-31 23:37:33.083   552   624 I ImeTracker: it.navigatore.italia:5c149ddb: onCancelled at PHASE_SERVER_SHOULD_HIDE
-12-31 23:37:33.091  1648  1648 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
-12-31 23:37:33.096  6905  6905 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
-12-31 23:37:33.465  6905  6993 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:37:33.510  6905  6995 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:37:33.524  6905  6928 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/0/0/0.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:37:33.601  6905  6994 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:37:33.670  6905  6964 I Filament: vkCreateSwapchain: 720x1600, 37, 0, swapchain-size=5, identity-transform=true, depth=126, protected=false
-12-31 23:37:33.704  6905  6928 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/4/8/6.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:37:33.801  6905  6928 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/4/8/5.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:37:37.041  6905  7009 D ProfileInstaller: Skipping profile installation for it.navigatore.italia
-12-31 23:37:39.088  6905  6987 W Mbgl    : {Worker 4}[General]: Invalid geometry in line layer
-12-31 23:37:40.840  6905  6905 I navigatore: percorso ONLINE: 4 km 9 min Viale Pietro Pietramellara, 9 km 13 min RA1, 7 km 13 min Via Ernesto Masi calcolato in 3898 ms; itinerari Consigliato, Via RA1, No autostrade
-12-31 23:37:43.599  6905  6905 I navigatore: via:  Via Cesare Battisti
-12-31 23:37:48.533  6905  6994 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:37:48.537  6905  6928 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/11/1088/740.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:37:52.400  6905  6994 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:37:52.429  6905  6995 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:37:52.431  6905  6928 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/7/68/46.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:37:52.478  6905  6928 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/11/1088/741.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:51:07.064   543  1910 D CoreBackPreview: Window{482c4a u0 it.navigatore.italia/it.navigatore.italia.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ba0d078, mPriority=0, mIsAnimationCallback=false}
+12-31 23:51:07.726  5955  6004 I navigatore: raccolta prezzi.json: HTTP 404 
+12-31 23:51:08.284   543   562 I ActivityTaskManager: Displayed it.navigatore.italia/.MainActivity for user 0: +3s214ms
+12-31 23:51:08.339   543   556 D CoreBackPreview: Window{47c64 u0 Splash Screen it.navigatore.italia EXITING}: Setting back callback null
+12-31 23:51:08.340   543   556 W InputManager-JNI: Input channel object '47c64 Splash Screen it.navigatore.italia (client)' was disposed without first being removed with the input manager!
+12-31 23:51:08.932  5955  6004 I navigatore: raccolta turni.json: HTTP 404 
+12-31 23:51:08.963  5955  6004 I navigatore: raccolta strada.json: HTTP 404 
+12-31 23:51:09.051  5955  6004 I navigatore: raccolta farmacie.json: HTTP 404 
+12-31 23:51:10.054  5955  6004 I navigatore: strade chiuse: HTTP 404
+12-31 23:51:10.716  1569  5401 I Icing   : doRemovePackageData it.navigatore.italia
+12-31 23:51:10.877  5955  5955 V Mbgl-ConnectivityReceiver: connected - true
+12-31 23:51:10.880   543  1938 I ImeTracker: it.navigatore.italia:942639d5: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-31 23:51:10.880   543  1938 I ImeTracker: it.navigatore.italia:942639d5: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-31 23:51:10.886  1666  1666 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
+12-31 23:51:10.998   911   911 D PersistedStoragePackageUninstalledReceiver: Received android.intent.action.PACKAGE_DATA_CLEARED for it.navigatore.italia for u0
+12-31 23:51:11.025  5955  5955 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
+12-31 23:51:11.121  1776  2561 D MediaProvider: Deleted 0 Android/media items belonging to it.navigatore.italia on /data/user/0/com.google.android.providers.media.module/databases/external.db
+12-31 23:51:11.152  1776  2561 D MediaGrants: Removed 0 media_grants for 0 user for it.navigatore.italia. Reason: Package orphaned
+12-31 23:51:12.175  5955  6021 I Filament: vkCreateSwapchain: 720x1600, 37, 0, swapchain-size=5, identity-transform=true, depth=126, protected=false
+12-31 23:51:12.365  5955  6181 D ProfileInstaller: Installing profile for it.navigatore.italia
+12-31 23:51:12.780  5955  6149 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:51:12.865  5955  5980 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:51:13.373  5955  6149 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:51:13.559  5955  5980 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/12/2177/1481.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:51:14.729  5955  6140 W Mbgl    : {Worker 4}[General]: Invalid geometry in line layer
+12-31 23:51:15.119  5955  6149 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:51:15.150  5955  5980 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/12/2176/1481.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:51:15.527  5955  6229 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:51:15.887  5955  6231 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:51:16.129  5955  5980 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/14/8708/5926.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:51:16.339  5955  6232 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:51:16.679  5955  5980 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/14/8707/5925.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:51:17.043  5955  6230 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:51:17.093  5955  5980 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/14/8708/5925.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:51:18.249  5955  5980 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/14/8707/5926.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:51:19.534  5955  6004 I navigatore: dal sito, impostazioni.json: Unterminated string at character 33 of {"quando": 1, "testi": {"Dove vai
+12-31 23:51:19.545  5955  6004 I navigatore: dal sito: tariffe.json
+12-31 23:51:23.325  5955  5955 I navigatore: via:  Via Cesare Battisti
+12-31 23:51:53.752   543   898 I ActivityManager: Force stopping it.navigatore.italia appid=10192 user=0: from pid 6839
+12-31 23:51:53.755   543   898 I ActivityManager: Killing 5955:it.navigatore.italia/u0a192 (adj 0): stop it.navigatore.italia due to from pid 6839
+12-31 23:51:53.759   543   898 W ActivityTaskManager: Force removing ActivityRecord{c8bd5ff u0 it.navigatore.italia/.MainActivity t10 f}}: app died, no saved state
+12-31 23:51:53.760   910   952 V WindowManagerShell: Transition requested: android.os.BinderProxy@17b7d60 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=it.navigatore.italia/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{it.navigatore.italia/it.navigatore.italia.MainActivity} numActivities=0 lastActiveTime=125436 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@a07d219} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-31 23:51:53.912   543  1269 V ActivityManager: Got obituary of 5955:it.navigatore.italia
+12-31 23:51:53.917   543   841 D ConnectivityService: releasing NetworkRequest [ REQUEST id=141, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ] (release request)
+12-31 23:51:53.918   543   898 I ImeTracker: it.navigatore.italia:82e3ed7: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+12-31 23:51:53.918   543   898 I ImeTracker: it.navigatore.italia:82e3ed7: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-31 23:51:53.969   543   566 W WindowManager: Failed to deliver inset control state change to w=Window{482c4a u0 it.navigatore.italia/it.navigatore.italia.MainActivity}
+12-31 23:51:53.983   543  2820 I WindowManager: WIN DEATH: Window{482c4a u0 it.navigatore.italia/it.navigatore.italia.MainActivity}
+12-31 23:51:53.983   543  2820 W InputManager-JNI: Input channel object '482c4a it.navigatore.italia/it.navigatore.italia.MainActivity (client)' was disposed without first being removed with the input manager!
+12-31 23:51:53.995  1138  1138 D CarrierSvcBindHelper: onHandleForceStop: [it.navigatore.italia]
+12-31 23:51:54.155   543  1886 I ActivityTaskManager: Add Task{4f7ffcc #10 type=standard A=10192:it.navigatore.italia} to hidden list because adding Task{2c0ca5c #11 type=standard A=10192:it.navigatore.italia}
+12-31 23:51:54.156   543  1886 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-31 23:51:54.174   543   575 I ActivityManager: Start proc 6850:it.navigatore.italia/u0a192 for next-top-activity {it.navigatore.italia/it.navigatore.italia.MainActivity}
+12-31 23:51:54.236   543  2152 D CoreBackPreview: Window{660aee1 u0 Splash Screen it.navigatore.italia}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6d8c060, mPriority=0, mIsAnimationCallback=false}
+12-31 23:51:54.299   543   566 W WindowManager: Failed to deliver inset control state change to w=Window{482c4a u0 it.navigatore.italia/it.navigatore.italia.MainActivity EXITING}
+12-31 23:51:54.399  6850  6850 D nativeloader: Configuring clns-6 for other apk /data/app/~~VW0clNVwpoj0appiM2fZsA==/it.navigatore.italia-bA_LyXRRnqN0mo4QuSLRsA==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~VW0clNVwpoj0appiM2fZsA==/it.navigatore.italia-bA_LyXRRnqN0mo4QuSLRsA==/lib/x86_64:/data/app/~~VW0clNVwpoj0appiM2fZsA==/it.navigatore.italia-bA_LyXRRnqN0mo4QuSLRsA==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/it.navigatore.italia
+12-31 23:51:54.427  6850  6850 V GraphicsEnvironment: ANGLE GameManagerService for it.navigatore.italia: false
+12-31 23:51:54.427  6850  6850 V GraphicsEnvironment: it.navigatore.italia is not listed in per-application setting
+12-31 23:51:54.734   543   562 V WindowManager: Sent Transition #13 createdAt=12-31 23:51:53.759 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=it.navigatore.italia/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{it.navigatore.italia/it.navigatore.italia.MainActivity} numActivities=0 lastActiveTime=125436 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{2961a18 Task{4f7ffcc #10 type=standard A=10192:it.navigatore.italia}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-31 23:51:54.735   543   562 V WindowManager:     info={id=13 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{74d919a Task{2c0ca5c #11 type=standard A=10192:it.navigatore.italia}}} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=11)/@0xa825a8e sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0},{WCT{RemoteToken{2961a18 Task{4f7ffcc #10 type=standard A=10192:it.navigatore.italia}}} m=CLOSE f=NONE leash=Surface(name=Task=10)/@0xb26b43a sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{df6b35 token=android.os.Binder@b53996c})/@0xb7fc857 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0}]}
+12-31 23:51:54.745   543  2510 W WindowManager: Failed to deliver inset control state change to w=Window{482c4a u0 it.navigatore.italia/it.navigatore.italia.MainActivity EXITING}
+12-31 23:51:54.752   543  2510 W WindowManager: Exception thrown during dispatchAppVisibility Window{482c4a u0 it.navigatore.italia/it.navigatore.italia.MainActivity EXITING}
+12-31 23:51:54.837   543  2510 D ConnectivityService: requestNetwork for uid/pid:10192/6850 activeRequest: null callbackRequest: 152 [NetworkRequest [ REQUEST id=153, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-31 23:51:54.853   543   834 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=153, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
+12-31 23:51:54.853   543   834 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=153, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
+12-31 23:51:54.854   543   834 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=153, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
+12-31 23:51:54.854   543   834 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=153, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
+12-31 23:51:54.954  6850  6850 I Filament: FEngine (64 bits) created at 0x70bfc7be5c90 (threading is enabled)
+12-31 23:51:54.968  6850  6907 I Filament: FEngine resolved backend: Vulkan
+12-31 23:51:55.064  6850  6907 D vulkan  : searching for layers in '/data/app/~~VW0clNVwpoj0appiM2fZsA==/it.navigatore.italia-bA_LyXRRnqN0mo4QuSLRsA==/lib/x86_64'
+12-31 23:51:55.065  6850  6907 D vulkan  : searching for layers in '/data/app/~~VW0clNVwpoj0appiM2fZsA==/it.navigatore.italia-bA_LyXRRnqN0mo4QuSLRsA==/base.apk!/lib/x86_64'
+12-31 23:51:55.094  6850  6907 I Filament: Vulkan device driver: SwiftShader driver 
+12-31 23:51:55.094  6850  6907 I Filament: Selected physical device 'SwiftShader Device (Subzero)' from 1 physical devices. (vendor 0x1ae0, device 0xc0de, driver 0x1400000, api 1.3)
+12-31 23:51:55.266  6850  6850 I Filament: Backend feature level: 3
+12-31 23:51:55.266  6850  6850 I Filament: FEngine feature level: 1
+12-31 23:51:55.633   543  2152 D CoreBackPreview: Window{e7237ee u0 it.navigatore.italia/it.navigatore.italia.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c4d9abd, mPriority=0, mIsAnimationCallback=false}
+12-31 23:51:56.745   543   562 I ActivityTaskManager: Displayed it.navigatore.italia/.MainActivity for user 0: +2s654ms
+12-31 23:51:56.880   543  1084 D CoreBackPreview: Window{660aee1 u0 Splash Screen it.navigatore.italia EXITING}: Setting back callback null
+12-31 23:51:56.920   543  2152 W InputManager-JNI: Input channel object '660aee1 Splash Screen it.navigatore.italia (client)' was disposed without first being removed with the input manager!
+12-31 23:51:58.171  6850  6850 V Mbgl-ConnectivityReceiver: connected - true
+12-31 23:51:58.266   543  2510 I ImeTracker: it.navigatore.italia:bb6ef6b: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-31 23:51:58.266   543  2510 I ImeTracker: it.navigatore.italia:bb6ef6b: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-31 23:51:58.275  1666  1666 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
+12-31 23:51:58.337  6850  6850 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
+12-31 23:51:59.021  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/0/0/0.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:51:59.021  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/4/8/5.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:51:59.021  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/4/8/6.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:51:59.021  6850  6952 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+12-31 23:51:59.039  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/7/68/46.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:51:59.136  6850  6953 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+12-31 23:51:59.137  6850  6954 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+12-31 23:51:59.137  6850  6955 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+12-31 23:51:59.519  6850  6907 I Filament: vkCreateSwapchain: 720x1600, 37, 0, swapchain-size=5, identity-transform=true, depth=126, protected=false
+12-31 23:52:00.245  6850  6952 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+12-31 23:52:00.245  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4353/2962.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:00.305  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 13/4353/2962=>13 for source traffico: HTTP status code 509
+12-31 23:52:00.331  6850  6953 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+12-31 23:52:00.331  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4353/2963.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:00.335  6850  6955 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+12-31 23:52:00.337  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2963.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:00.342  6850  6954 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+12-31 23:52:00.343  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2962.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:00.772  6850  6988 D ProfileInstaller: Skipping profile installation for it.navigatore.italia
+12-31 23:52:01.493  6850  6955 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+12-31 23:52:01.493  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2963.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:01.494  6850  6953 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+12-31 23:52:01.494  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2962.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:01.508  6850  6954 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+12-31 23:52:01.514  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4353/2963.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:02.679  6850  6954 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+12-31 23:52:02.679  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2963.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:02.697  6850  6953 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+12-31 23:52:02.697  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2962.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:02.715  6850  6955 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+12-31 23:52:02.716  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4353/2963.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:03.041  6850  6850 I navigatore: percorso TRAFFICO: 4 km 11 min Piazza Malpighi, 5 km 14 min Piazza 7 Novembre 1944, 5 km 16 min Viale Giambattista Ercolani calcolato in 3186 ms; itinerari Consigliato, Alternativa, Meno curve
+12-31 23:52:03.495  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 13/4353/2963=>13 for source traffico: HTTP status code 509
+12-31 23:52:03.495  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 13/4354/2963=>13 for source traffico: HTTP status code 509
+12-31 23:52:03.495  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 13/4354/2962=>13 for source traffico: HTTP status code 509
+12-31 23:52:04.111  6850  7051 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+12-31 23:52:04.111  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47405.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:04.179  6850  7047 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:04.347  6850  6952 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:04.509  6850  7040 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:04.509  6850  7043 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:04.514  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47411.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:04.526  6850  7052 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+12-31 23:52:04.527  6850  7041 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:04.543  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69665/47409.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:04.580  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47407.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:04.597  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47410.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:04.725  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47410.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:04.799  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47405.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:04.817  6850  7051 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+12-31 23:52:04.818  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47404.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:05.142  6850  6930 W Mbgl    : {Worker 2}[General]: Invalid geometry in line layer
+12-31 23:52:05.149  6850  7054 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+12-31 23:52:05.149  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47404.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:05.248  6850  7051 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+12-31 23:52:05.248  6850  7041 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+12-31 23:52:05.248  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/12/2177/1481.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:05.249  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47403.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:05.288  6850  7044 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:05.334  6850  7053 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:05.362  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47407.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:05.373  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69665/47405.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:05.439  6850  6952 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:05.439  6850  7054 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+12-31 23:52:05.440  6850  7041 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+12-31 23:52:05.442  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69662/47404.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:05.442  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/12/2176/1481.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:05.443  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47405.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:06.141  6850  7045 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:06.176  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47411.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:06.211  6850  7051 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:06.215  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47405.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:06.216  6850  7054 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:06.288  6850  7047 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:06.312  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69665/47409.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:06.312  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69662/47403.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:06.331  6850  7044 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:06.431  6850  6952 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:06.472  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47410.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:06.493  6850  7053 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:06.494  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47407.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:06.507  6850  7054 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+12-31 23:52:06.512  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47410.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:06.524  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47403.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:06.631  6850  7047 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+12-31 23:52:06.632  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/12/2177/1481.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:06.655  6850  6952 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+12-31 23:52:06.711  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47407.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:06.722  6850  7053 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+12-31 23:52:06.723  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69662/47404.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:06.724  6850  7054 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+12-31 23:52:06.725  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69665/47405.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:06.735  6850  7044 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+12-31 23:52:06.735  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/12/2176/1481.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:06.869  6850  7047 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+12-31 23:52:06.873  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47405.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:06.922  6850  6955 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:06.927  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47409.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:07.158  6850  7046 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:07.167  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69665/47407.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:07.191  6850  7043 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:07.203  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69665/47404.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:07.225  6850  7041 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:07.236  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47411.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:07.339  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 17/69664/47405=>17 for source traffico: HTTP status code 509
+12-31 23:52:07.339  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 17/69663/47405=>17 for source traffico: HTTP status code 509
+12-31 23:52:07.339  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 17/69663/47404=>17 for source traffico: HTTP status code 509
+12-31 23:52:07.340  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 17/69664/47404=>17 for source traffico: HTTP status code 509
+12-31 23:52:07.340  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 12/2177/1481=>12 for source traffico: HTTP status code 509
+12-31 23:52:07.340  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 17/69664/47403=>17 for source traffico: HTTP status code 509
+12-31 23:52:07.340  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 12/2176/1481=>12 for source traffico: HTTP status code 509
+12-31 23:52:07.341  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47405.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:07.350  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47404.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:07.350  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47404.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:07.350  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47411.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:07.350  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69662/47403.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:07.350  6850  7045 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+12-31 23:52:07.350  6850  7046 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+12-31 23:52:07.351  6850  7043 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+12-31 23:52:07.352  6850  7051 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+12-31 23:52:07.354  6850  7041 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+12-31 23:52:07.959  6850  6953 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:07.970  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47409.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:08.160  6850  7040 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:08.160  6850  7042 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:08.169  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69665/47408.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:08.170  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47403.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:09.346  6850  7048 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:09.346  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47406.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:09.398  6850  7040 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:09.412  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47409.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:09.503  6850  6953 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:09.508  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47403.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:09.559  6850  7042 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:09.567  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69665/47408.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:09.953  6850  6954 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:09.967  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47408.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:10.156  6850  7049 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:10.163  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47406.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:10.198  6850  7052 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:10.201  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69665/47403.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:10.511  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47406.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:10.512  6850  7052 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+12-31 23:52:10.567  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47408.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:10.567  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69665/47406.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:10.568  6850  7039 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+12-31 23:52:10.572  6850  7050 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+12-31 23:52:10.790  6850  7052 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:10.815  6850  7039 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:10.835  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/8/136/92.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:10.835  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/12/2176/1482.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:10.841  6850  7050 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:10.867  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/12/2177/1482.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:10.925  6850  7049 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:11.039  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/11/1088/740.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:11.040  6850  7052 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+12-31 23:52:11.040  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/14/8709/5929.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:11.041  6850  7048 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+12-31 23:52:11.041  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/14/8709/5927.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:11.041  6850  7053 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+12-31 23:52:11.041  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/14/8709/5924.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:11.042  6850  6953 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+12-31 23:52:11.042  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/14/8708/5927.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:11.042  6850  7039 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+12-31 23:52:11.042  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/14/8708/5929.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:11.042  6850  7050 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+12-31 23:52:11.042  6850  7042 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+12-31 23:52:11.042  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/14/8707/5929.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:11.042  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/14/8708/5926.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:11.106  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 14/8709/5929=>14 for source traffico: HTTP status code 509
+12-31 23:52:11.106  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 14/8709/5927=>14 for source traffico: HTTP status code 509
+12-31 23:52:11.106  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 14/8709/5924=>14 for source traffico: HTTP status code 509
+12-31 23:52:11.106  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 14/8708/5927=>14 for source traffico: HTTP status code 509
+12-31 23:52:11.106  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 14/8708/5929=>14 for source traffico: HTTP status code 509
+12-31 23:52:11.106  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 14/8707/5929=>14 for source traffico: HTTP status code 509
+12-31 23:52:11.107  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 14/8708/5926=>14 for source traffico: HTTP status code 509
+12-31 23:52:11.138  6850  6954 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:11.147  6850  7047 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:11.162  6850  7044 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:11.186  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/14/8709/5928.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:11.187  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/10/544/370.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:11.249  6850  7046 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:11.249  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/14/8707/5928.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:11.249  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/14/8709/5925.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:11.249  6850  7051 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:11.249  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/14/8708/5925.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:11.253  6850  7042 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+12-31 23:52:11.256  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2963.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:11.452  6850  6850 I navigatore: via:  Via Cesare Battisti
+12-31 23:52:11.457  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 13/4354/2963=>13 for source traffico: HTTP status code 509
+12-31 23:52:11.593  6850  7042 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+12-31 23:52:11.594  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4353/2964.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:11.681  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 13/4353/2964=>13 for source traffico: HTTP status code 509
+12-31 23:52:11.810  6850  7042 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+12-31 23:52:11.811  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/12/2176/1482.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:11.938  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 12/2176/1482=>12 for source traffico: HTTP status code 509
+12-31 23:52:12.102  6850  7041 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:12.107  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/14/8707/5926.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:13.086  6850  6952 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:13.094  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/14/8707/5924.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:14.125  6850  6955 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:14.135  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/14/8707/5925.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:15.112  6850  7054 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:15.120  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/14/8708/5924.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:15.588  6850  7054 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:15.589  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2962.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:16.132  6850  7043 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:16.141  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/14/8707/5927.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:17.136  6850  7040 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:17.146  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/14/8709/5926.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:18.146  6850  7045 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:18.156  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/14/8708/5928.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:18.483  6850  7045 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:18.493  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2964.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-31 23:52:18.806  6850  7045 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-31 23:52:18.813  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/11/1088/741.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
