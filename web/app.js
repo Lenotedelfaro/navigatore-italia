@@ -1,4 +1,4 @@
-import { calcola, Guida, frase, nomeVia, metri, tempo, cerca, riquadriTT, chiediTT, cercaTomTom, unisciLuoghi, intreccia, esatta, somiglia, puntoA, dist, sole, unisci, chiaveVoce, vicini, UTILI, voceMetri, proj, dir, ang, daQui, tornaIndietro, riquadro } from './nucleo.js';
+import { calcola, Guida, frase, nomeVia, metri, tempo, cerca, riquadriTT, chiediTT, cercaTomTom, unisciLuoghi, intreccia, esatta, somiglia, puntoA, dist, sole, unisci, chiaveVoce, vicini, UTILI, voceMetri, proj, dir, ang, daQui, tornaIndietro, riquadro, tempiSosta } from './nucleo.js';
 import * as conto from './conto.js';
 import * as gente from './amici.js';
 import * as diario from './diario.js';
@@ -1168,7 +1168,9 @@ const PESO = () => itinerari.PESI[S.conta] ?? itinerari.PESI.equilibrio;
 /** Quanto vale un percorso per chi guida, in secondi: tempo, spesa e curve insieme. Fra due che si equivalgono vince quello che riprende la strada scelta alla partenza. */
 const pesa = (r, c = auto.costo(r)) => itinerari.punti(itinerari.voce(r, c), PESO()) / PESO() * 3600 * (strategia?.r ? 1 - .08 * itinerari.comune(r, strategia.r) : 1) * (vietata(r) ? 1.5 : 1);
 /** Chi ha scelto una strada senza autostrade, o senza pedaggi, non ci finisce se c'è un altro modo. */
-const vietata = (r) => !!strategia && (strategia.opz.autostrade && itinerari.quota(r) >= .01 || strategia.opz.caselli && !!r.pedaggio);
+const vietata = (r) => !!strategia && (strategia.opz.autostrade && resta1(r, false) || strategia.opz.caselli && resta1(r, true));
+/** Ci passa ancora? Il pezzo fino all'uscita non conta per chi ha scelto di uscire mentre c'era già dentro: [strategia.uscita] metri quando lo ha detto. */
+const resta1 = (r, pagate) => { if (!strategia?.uscita) return pagate ? !!r.pedaggio : itinerari.quota(r) >= .01; const [m, p] = itinerari.dentro(r, pagate); return m - (p < strategia.uscita + 2000 ? p : 0) >= Math.max(500, r.metri * .01); };
 const conviene = (nuovo, vecchio, soglia = 0) => !strategia || strategia.veloce && vietata(nuovo) === vietata(vecchio) ? nuovo.secondi + soglia < vecchio.secondi : pesa(nuovo) + soglia < pesa(vecchio);
 function decidi(v = lista[scelto], l = lista, via = percorsi[scelto]) { // che cosa si è scelto
   if (!v || S.opz.modo === 'piedi') { strategia = null; return; } const { r, q } = v.x, conA = l.some((x) => x.x.q > .6), conP = l.some((x) => x.x.r.pedaggio), senzaA = conA && q < .01 && !r.pedaggio && !r.autostrada;
@@ -1334,34 +1336,42 @@ const luoghiDetti = async (t) => { let l = []; try { await trova(t, new AbortCon
 /** Destinazione detta a voce: a guida attiva si chiede conferma e si riparte, altrimenti si mostra e si aspetta "parti". */
 async function verso(l, evita) {
   const senza = evita ? `, senza ${evita === 'caselli' ? 'pedaggi' : 'autostrade'}` : '', vai = async (inGuida) => { if (evita) { S.opz[evita] = true; scrivi('opz', S.opz); } if (guida) fine(); await vaiA(l); if (!percorsi.length) { dico('Non trovo un percorso per ' + l.nome); return; } if (inGuida) { parti(false); dico('Nuova destinazione: ' + l.nome + senza); return; } dico(`${l.nome}, ${assistente.minuti(percorsi[scelto].secondi)}${senza}.${senza ? ' Vale anche per i prossimi viaggi.' : ''} Tocca Parti, oppure dillo al microfono.`); };
-  if (guida && !demo) { assistente.chiedi(`Cambio destinazione: ${[l.nome, l.dove].filter(Boolean).join(', ')}${senza}. Va bene?`, () => vai(true)); return; } await vai(false);
+  if (guida && !demo) { assistente.chiedi(`Cambio destinazione: ${l.dove?.startsWith(l.nome) ? l.dove : [l.nome, l.dove].filter(Boolean).join(', ')}${senza}. Va bene?`, () => vai(true)); return; } await vai(false);
 }
 /** I posti di quel tipo attorno a un punto, dal più vicino. */
 async function postiQui(k, p) {
   let l = []; if (CATEGORIE[k]) { if (!DI_CASA.includes(k)) await Promise.race([punti.attorno(p, 25000).catch(() => {}), pausa(8000)]); l = fonti(p, 25000, [k]); if (k === 'farmacie') { const d = new Date(), a = l.filter((x) => strada.aperta(x.x, d) === 1); if (a.length) l = a; } }
   if (!l.length && k in UTILI) l = (await vicini(k, p)).map((x) => ({ ...x, k })); return l.sort((a, b) => dist(a.p, p) - dist(b.p, p)).map((x) => ({ ...luogo(x), k: x.k ?? k, x: x.x }));
 }
-/** I posti di quel tipo sulla strada ancora da fare: prima quelli lungo il percorso, poi quelli poco lontano. Le urgenze si cercano attorno. */
+/** I posti di quel tipo sulla strada ancora da fare, il più comodo per primo. Si guarda quanto si allunga davvero: in autostrada un posto vicino può essere lontano dall'uscita. Le urgenze si cercano attorno. */
 async function postiDavanti(k, eco) {
-  const r = guida.r, at = guida.at, D = strada.dati, d = new Date(), q = doveSono().p, da = at + Math.max(300, S.vel * 20), prezzo = (x) => Math.abs(x.x?.prezzi?.[S.carburante] ?? 0);
-  if (k === 'ps' || k === 'ospedali' || !CATEGORIE[k]) return (await postiQui(k, q)).slice(0, 3);
-  const casa = { farmacie: D.farmacie, benzinai: D.benzinai, aree: D.aree }[k], pezzi = [{ r, da, a: at + 45000, o: 0 }]; if (finale && tratto2 && r.metri < at + 45000) pezzi.push({ r: tratto2.r, da: 0, a: at + 45000 - r.metri, o: r.metri }); // chi ha già una sosta può volerne un'altra più avanti
-  if (!casa) await Promise.race([punti.lungoStrada(r, at - 1500, at + 45000).catch(() => {}), pausa(8000)]);
-  const lungo = (x, largo) => {
+  const r = guida.r, at = guida.at, D = strada.dati, d = new Date(), q = doveSono(), da = at + Math.max(300, S.vel * 20), fin = at + 45000, urgente = k === 'ps' || k === 'ospedali', prezzo = (x) => Math.abs(x.x?.prezzi?.[S.carburante] ?? 0);
+  const pezzi = [{ r, da, a: fin, o: 0 }]; if (finale && tratto2 && r.metri < fin) pezzi.push({ r: tratto2.r, da: 0, a: fin - r.metri, o: r.metri }); // chi ha già una sosta può volerne un'altra più avanti
+  const sulla = (k, largo) => pezzi.flatMap((x) => {
     let i = 0, j; const q = x.r; while (i < q.pts.length - 2 && q.cum[i + 1] < x.da) i++; j = i + 1; while (j < q.pts.length - 1 && q.cum[j] < x.a) j++; const t = { pts: q.pts.slice(i, j + 1), cum: q.cum.slice(i, j + 1) }, lo = t.pts.map((p) => p[0]), la = t.pts.map((p) => p[1]), W = Math.min(...lo) - .04, E = Math.max(...lo) + .04, s = Math.min(...la) - .03, n = Math.max(...la) + .03;
-    return strada.lungo(t, casa ? casa.filter(({ p }) => p[0] > W && p[0] < E && p[1] > s && p[1] < n).map((z) => scritto(k, z)) : punti.presiLungo([k]), largo).filter((v) => { const A = inAutostrada(q, v.at); if (v.at < x.da) return false; if (k === 'aree') return A && v.lato > -25 && v.d < 400; if (k === 'benzinai') return A ? v.x.x.autostrada && v.lato > -25 && v.d < 400 : !v.x.x.autostrada; if (k === 'farmacie' && strada.aperta(v.x.x, d) === 0) return false; return !A; }).map((v) => ({ ...v, at: v.at + x.o }));
-  };
-  for (const largo of [400, 3000]) {
-    let l = pezzi.flatMap((x) => lungo(x, largo)); if (finale) l = l.filter((v) => dist(v.x.p, meta.p) > 30);
-    if (eco) { l = l.filter((v) => prezzo(v.x)); const m = l.map((v) => prezzo(v.x)).sort((a, b) => a - b)[l.length >> 1]; l = l.filter((v) => prezzo(v.x) > m * .88).sort((a, b) => prezzo(a.x) - prezzo(b.x) || a.at - b.at).slice(0, 1); }
-    if (k === 'farmacie') l.sort((a, b) => (strada.aperta(b.x.x, d) === 1) - (strada.aperta(a.x.x, d) === 1) || a.at - b.at); if (l.length) return l.slice(0, 2).map((v) => ({ ...luogo(v.x), k, x: v.x.x }));
-  } return eco ? [] : (await postiQui(k, q)).slice(0, 2);
+    return strada.lungo(t, D[k].filter(({ p }) => p[0] > W && p[0] < E && p[1] > s && p[1] < n).map((z) => scritto(k, z)), largo).filter((v) => { const A = inAutostrada(q, v.at); return v.at >= x.da && (k === 'aree' ? A && v.lato > -25 && v.d < 400 : A ? v.x.x.autostrada && v.lato > -25 && v.d < 400 : !v.x.x.autostrada); }).map((v) => ({ ...v, at: v.at + x.o }));
+  }).filter((v) => !finale || dist(v.x.p, meta.p) > 30), dai = (l) => l.map((v) => ({ ...luogo(v.x), k: v.x.k, x: v.x.x }));
+  if (k === 'aree') return dai(sulla('aree', 400).slice(0, 1));
+  if (k === 'benzinai') for (const largo of [400, 1500]) {
+    let l = sulla(k, largo); if (eco) { l = l.filter((v) => prezzo(v.x)); const m = l.map((v) => prezzo(v.x)).sort((a, b) => a - b)[l.length >> 1]; l = l.filter((v) => prezzo(v.x) > m * .88).sort((a, b) => prezzo(a.x) - prezzo(b.x) || a.at - b.at).slice(0, 1); } if (l.length) return dai(l.slice(0, 2));
+  }
+  let l = [], lontano = r.metri > at + 70000 || !finale || !tratto2 ? puntoA(r, Math.min(r.metri, at + 70000)).p : puntoA(tratto2.r, Math.min(tratto2.r.metri, at + 70000 - r.metri)).p;
+  if (k !== 'benzinai' && !urgente && CATEGORIE[k]) {
+    if (k !== 'farmacie') await Promise.race([punti.lungoStrada(r, at - 1500, fin).catch(() => {}), pausa(8000)]); const passi = pezzi.flatMap((x) => { const o = []; for (let m = x.da; m < Math.min(x.a, x.r.metri); m += 400) o.push({ p: puntoA(x.r, m).p, at: m + x.o, A: inAutostrada(x.r, m) }); return o; }), c = Math.cos(q.p[1] * Math.PI / 180) * 111320, vicino = (p) => { let b = null, m = 1e9; for (const y of passi) { const e = Math.hypot((p[0] - y.p[0]) * c, (p[1] - y.p[1]) * 111320); if (e < m) { m = e; b = y; } } return b && m < 6000 ? { d: m, at: b.at, A: b.A } : null; };
+    let t = (k === 'farmacie' ? D.farmacie.map((z) => scritto(k, z)) : punti.presiLungo([k])).flatMap((x) => { const v = vicino(x.p); return v && (!finale || dist(x.p, meta.p) > 30) ? [{ ...v, x, si: k === 'farmacie' ? strada.aperta(x.x, d) : 1 }] : []; }).filter((v) => v.si !== 0); if (t.some((v) => v.si === 1)) t = t.filter((v) => v.si === 1);
+    const g = new Map(); for (const v of t.sort((a, b) => a.d - b.d)) { const z = Math.floor((v.at - at) / 3000), h = g.get(z) ?? []; if (h.length < (z < 2 ? 2 : 1)) g.set(z, [...h, v]); } l = [...g.values()].flat(); if (k === 'bar' || k === 'ristoranti') l.push(...sulla('aree', 400).slice(0, 2).map((v) => ({ ...v, d: 0, A: false }))); // in autostrada il bar è nell'area di servizio
+    l = l.sort((a, b) => a.at + a.d * 4 + (a.A ? 20000 : 0) - b.at - b.d * 4 - (b.A ? 20000 : 0)).slice(0, 18); l = dai(l);
+  }
+  if (!l.length) l = (await postiQui(k, q.p)).slice(0, 8); if (l.length < 2 || navigator.onLine === false) return l.slice(0, 2);
+  const t = await tempiSosta({ ...S.opz, da: q.p, direzione: versoOra(q), a: lontano }, l.map((x) => x.p)).catch((e) => { console.warn('tempi delle soste', e.message); return null; }); if (!t?.some(Boolean)) return l.slice(0, urgente ? 3 : 2);
+  const costo = (x) => !x ? 1e9 : urgente ? x.va : x.piu + x.va * .3; return l.map((x, i) => [costo(t[i]), x]).sort((a, b) => a[0] - b[0]).slice(0, 1).map((x) => x[1]);
 }
 /** Quanto si allunga il viaggio passando di lì, con la strada vera: { metri, va, piu }. */
 async function deviazione(x) {
   const arrivo = finale ?? meta, q = doveSono(), v = await chiuse(), reg = regioni.calcolo() ? regioni : null, ora = quantoManca() + (finale && tratto2 ? tratto2.r.secondi : 0);
   const [a, b] = await Promise.all([daQui({ ...opzioni(), da: q.p, a: x.p, direzione: versoOra(q), alternative: 0 }, chiaveT(), v, reg, Scia, 480), secondoTratto(x, arrivo)]); return { metri: a.r.metri, va: a.r.secondi, piu: finale && !tratto2 ? null : a.r.secondi + b.r.secondi - ora };
 }
+const corto = (t) => t.length > 42 ? t.slice(0, t.lastIndexOf(' ', 42) > 12 ? t.lastIndexOf(' ', 42) : 42) : t, chiamato = (x) => { const n = x.k && x.k !== 'benzinai' && !/\s/.test(x.nome) ? diario.nomeComune(x.p) : ''; return corto(x.nome) + (n ? ` ${/^a/i.test(n) ? 'ad' : 'a'} ${n}` : ''); }; // «Farmacia» da sola non dice quale
 async function sostaAVoce(c) {
   if (!c.k && !c.a) { assistente.scegli('Dove vuoi fermarti?', [['Benzinaio', 'sosta dal benzinaio'], ['Bar', 'sosta al bar'], ['Area di servizio', 'sosta in area di servizio'], ['Farmacia', 'sosta in farmacia']]); return; }
   if (!guida) { if (c.k && !meta) { cercaVicini(c.k); return; } const l = c.k ? await postiQui(c.k, S.qui ?? meta.p) : c.a === 'casa' ? vivi(['casa']).map(daVoce) : await luoghiDetti(c.a); if (!l.length) { dico(c.a === 'casa' ? 'Non hai ancora salvato Casa' : 'Non ho trovato niente'); return; } await aggiungiSosta(l[0]); dico(`Sosta a ${l[0].nome}`); return; }
@@ -1369,20 +1379,20 @@ async function sostaAVoce(c) {
   if (guida?.r !== r && !guida) return; if (!l.length) { dico(c.a === 'casa' ? 'Non hai ancora salvato Casa. Cerca l’indirizzo e tocca la stella.' : c.k ? `Lungo la strada non trovo ${nome}` : 'Non ho trovato ' + c.a); return; }
   const g = await Promise.all(l.map((x) => Promise.race([deviazione(x).catch(() => null), pausa(10000)]))); if (!guida) return; const urgente = c.k === 'ps' || c.k === 'ospedali'; let i = 0; g.forEach((x, j) => { if (x && (!g[i] || (urgente ? x.va < g[i].va : x.piu < g[i].piu - 120))) i = j; });
   const x = l[i], q = g[i], d = q ? q.metri : dist(doveSono().p, x.p), note = [c.k === 'benzinai' && x.x?.prezzi?.[S.carburante] ? strada.scritta(x.x, S.carburante).replace(' ', ' a ') : '', c.k === 'farmacie' && x.x ? { 1: 'aperta adesso' }[strada.aperta(x.x)] ?? 'non so se è aperta' : ''].filter(Boolean);
-  assistente.chiedi(`${[x.nome, ...(c.a && c.a !== 'casa' && x.dove ? [x.dove] : []), 'tra ' + voceMetri(d), ...note].join(', ')}${q ? `: ${urgente || q.piu === null ? `ci arrivi in ${assistente.minuti(q.va)}` : assistente.inPiu(q.piu)}` : ''}. ${finale ? `Ci fermiamo qui invece che a ${meta.nome}?` : 'Ci fermiamo?'}`, () => aggiungiSosta(x));
+  assistente.chiedi(`${[chiamato(x), ...(c.a && c.a !== 'casa' && x.dove ? [x.dove] : []), 'tra ' + voceMetri(d), ...note].join(', ')}${q ? `: ${urgente || q.piu === null ? `ci arrivi in ${assistente.minuti(q.va)}` : assistente.inPiu(q.piu)}` : ''}. ${finale ? `Ci fermiamo qui invece che a ${corto(meta.nome)}?` : 'Ci fermiamo?'}`, () => aggiungiSosta(x));
 }
 /** Autostrade e pedaggi: in viaggio si cerca prima la strada nuova, si dice quanto cambia e si aspetta il sì. */
 async function evitaAVoce(k, si) {
   const nome = k === 'caselli' ? 'i pedaggi' : 'le autostrade', senza = k === 'caselli' ? 'Senza pedaggi' : 'Senza autostrade'; if (S.opz.modo === 'piedi') { dico('A piedi le autostrade non si usano'); return; }
   if (!guida) { S.opz[k] = si; if (!si) S.opz.caselli = S.opz.autostrade = false; scrivi('opz', S.opz); if (meta) vaiA(meta); dico(si ? `Va bene, evito ${nome}. Vale anche per i prossimi viaggi.` : 'Va bene, uso anche le autostrade'); return; }
-  const o = opzioni(), r = guida.r, at = guida.at, resta = coda.resto(r, at, quantoManca()), ce = k === 'caselli' ? !!r.pedaggio : itinerari.quota(resta) >= .01; if (si && o[k] && !ce) { dico(`Sto già evitando ${nome}`); return; } if (!si && !o.autostrade && !o.caselli) { dico('Le autostrade le sto già usando, quando convengono'); return; }
-  const opz = si ? { ...strategia?.opz, [k]: true } : { autostrade: false, caselli: false }, tieni = (r2) => { strategia = { k: 'v', nome: 'La tua scelta', ritardo: 0, ...strategia, r: r2, veloce: !si, opz }; };
+  const o = opzioni(), r = guida.r, at = guida.at, resta = coda.resto(r, at, quantoManca()), ce = k === 'caselli' ? !!resta.pedaggio : itinerari.quota(resta) >= .01; if (si && o[k] && !ce) { dico(`Sto già evitando ${nome}`); return; } if (!si && !o.autostrade && !o.caselli) { dico('Le autostrade le sto già usando, quando convengono'); return; }
+  const opz = si ? { ...strategia?.opz, [k]: true } : { autostrade: false, caselli: false }, tieni = (r2, uscita = 0) => { strategia = { k: 'v', nome: 'La tua scelta', ritardo: 0, ...strategia, r: r2, veloce: !si, opz, uscita }; };
   const dopoSosta = () => { if (finale) secondoTratto(meta, finale).then((b) => { if (finale) { tratto2 = b; disegna(); } }).catch(console.warn); }, davanti = k === 'caselli' ? 'non ci sono pedaggi' : 'non ci sono autostrade';
   if (si && !ce) { tieni(r); const poi = finale && tratto2 && (k === 'caselli' ? tratto2.r.pedaggio : itinerari.quota(tratto2.r) >= .01); if (poi) dopoSosta(); dico(poi ? `Fino alla sosta ${davanti}. Dopo ${k === 'caselli' ? 'li' : 'le'} evito.` : `Davanti a te ${davanti}. Se la strada cambia, ${k === 'caselli' ? 'li' : 'le'} evito.`); return; }
-  const q = doveSono(), x = await daQui({ ...S.opz, ...opz, da: q.p, a: meta.p, direzione: versoOra(q), alternative: 0 }, chiaveT(), await chiuse(), regioni.calcolo() ? regioni : null, Scia, 480); if (!guida) return; const n = x.r;
-  if (si && (k === 'caselli' ? n.pedaggio : itinerari.quota(n) >= .01)) { dico(`Da qui non trovo una strada ${k === 'caselli' ? 'senza pedaggi' : 'senza autostrade'}`); return; }
-  assistente.chiedi(`${si ? senza : 'Con le autostrade'} arrivi ${finale ? 'alla sosta ' : ''}alle ${oraBreve(Date.now() + n.secondi * 1000)}, ${assistente.confronto(n.secondi - quantoManca())}. Cambio strada?`, async () => {
-    if (!guida) return; const era = strategia, p = doveSono(), v = guida.r; tieni(n); if (v === r && passaDa(n, p.p, n.metri) < 40) { turno++; cambia(n, x.fonte); avviso(`Nuovo percorso: arrivo alle ${$('#arrivo').textContent}`); dopoSosta(); return; }
+  const q = doveSono(), x = await daQui({ ...S.opz, ...opz, da: q.p, a: meta.p, direzione: versoOra(q), alternative: 0 }, chiaveT(), await chiuse(), regioni.calcolo() ? regioni : null, Scia, 480); if (!guida) return; const n = x.r, [ora, mia] = itinerari.dentro(resta, k === 'caselli'), [m, p] = itinerari.dentro(n, k === 'caselli'), esce = mia > 0 && p > 0 && p < ora - 1000 ? p : 0; // chi c'è già dentro esce alla prima uscita utile
+  if (si && m - esce >= Math.max(500, n.metri * .01)) { dico(`Da qui non trovo una strada ${k === 'caselli' ? 'senza pedaggi' : 'senza autostrade'}`); return; }
+  assistente.chiedi(`${esce > 300 ? `Si esce tra ${voceMetri(esce)}. ` : ''}${si ? senza : 'Con le autostrade'} arrivi ${finale ? 'alla sosta ' : ''}alle ${oraBreve(Date.now() + n.secondi * 1000)}, ${assistente.confronto(n.secondi - quantoManca())}. Cambio strada?`, async () => {
+    if (!guida) return; const era = strategia, p = doveSono(), v = guida.r; tieni(n, esce); if (v === r && passaDa(n, p.p, n.metri) < 40) { turno++; cambia(n, x.fonte); avviso(`Nuovo percorso: arrivo alle ${$('#arrivo').textContent}`); dopoSosta(); return; }
     await rifai(p.p, p.dir); if (guida?.r === v && !ricalcolo) { strategia = era; avviso('Non trovo la strada adesso: il viaggio resta com’era.'); return; } dopoSosta(); // il bivio è già passato: la strada si rifà da qui
   });
 }
@@ -1391,7 +1401,7 @@ function contiAVoce(che) {
   const E = assistente.euro, x = auto.conti(); if (S.opz.modo === 'piedi') return 'A piedi non si spende niente';
   if (!guida || !x) { const c = percorsi[scelto] ? auto.costo(percorsi[scelto], tratto2?.r) : null; if (!percorsi[scelto]) return 'Dimmi prima dove vuoi andare'; if (!c?.v) return `${c?.ped ? `Circa ${E(c.ped)} di pedaggio. ` : ''}Per il carburante dimmi che veicolo hai, dal menu Il mio veicolo.`; if (che === 'autonomia') return 'L’autonomia te la dico durante il viaggio'; return che === 'consumo' ? `Circa ${auto.quantita(c.q, c.f)}` : c.p ? `Circa ${E(c.tot - c.ped)} di ${auto.nomeCarburante(c).toLowerCase()}${c.ped ? ` e ${E(c.ped)} di pedaggio` : c.senza ? '. Il pedaggio qui non riesco a stimarlo' : ', nessun pedaggio'}` : `Circa ${auto.quantita(c.q, c.f)}`; }
   if (che === 'autonomia') { if (!x.au) return 'L’autonomia la so dopo un pieno segnato'; const a = x.au.km - x.resta / x.media * 100; return `Puoi fare ancora circa ${Math.round(Math.max(0, x.au.km) / 10) * 10} chilometri. ${a > 40 ? 'Bastano per arrivare' : 'Prima di arrivare conviene fare rifornimento'}`; }
-  if (che === 'consumo' || !x.p) return `Circa ${auto.quantita(x.q + x.resta, x.f)} in tutto. Finora ${auto.quantita(x.q, x.f)}`;
+  if (che === 'consumo' || !x.p) return `Circa ${auto.quantita(x.q + x.resta, x.f)} in tutto. ${x.q < .05 ? 'Finora quasi niente' : `Finora ${auto.quantita(x.q, x.f)}`}`;
   return `Circa ${E((x.q + x.resta) * x.p)} di ${auto.quantita(1, x.f).split(' di ')[1] ?? 'corrente'}${x.ped > 0 ? ` e ${E(x.ped)} di pedaggio` : ', nessun pedaggio'}. Finora hai speso ${E(x.q * x.p + x.pagato)}`;
 }
 function curvaAVoce() {
