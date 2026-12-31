@@ -1,1 +1,6 @@
-fermo: page.waitForFunction: Timeout 60000ms exceeded.
+Firenze ["traffico",1]
+foto itinerari
+fermo: locator.click: Timeout 40000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'Confronta', exact: true })
+

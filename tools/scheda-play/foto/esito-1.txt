@@ -1,12 +1,4 @@
+Piazza Rivoli ["traffico",3]
 foto guida-giorno
-fermo: page.evaluate: TypeError: Cannot read properties of undefined (reading 'pts')
-    at Kx (https://www.lenotedelfaro.it/app/nav/partiora.html:423:21757)
-    at am (https://www.lenotedelfaro.it/app/nav/partiora.html:423:26283)
-    at gy (https://www.lenotedelfaro.it/app/nav/partiora.html:423:27316)
-    at Object.Jl [as parti] (https://www.lenotedelfaro.it/app/nav/partiora.html:4247:113757)
-    at eva
-ERRORE Cannot read properties of undefined (reading 'metri')
-ERRORE Cannot read properties of undefined (reading 'man')
-ERRORE Cannot read properties of undefined (reading 'metri')
-ERRORE Cannot read properties of undefined (reading 'metri')
-ERRORE Cannot read properties of undefined (reading 'man')
+Piazza Rivoli ["traffico",3]
+foto guida-notte
