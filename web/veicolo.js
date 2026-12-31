@@ -8,6 +8,16 @@ export const pompa = (al) => PREZZO[al] ?? 0;
 export const elettrica = (v) => v?.al === 7;
 export const nomeCarb = (f) => ['benzina', 'diesel', 'GPL', 'metano', 'corrente'][f] ?? 'carburante';
 export const unita = (f, n = 2) => f === 3 ? 'kg' : f === 4 ? 'kWh' : n === 1 ? 'litro' : 'litri';
+const MARCHE = /^(alfa romeo|alfa|aprilia|aston martin|audi|benelli|bmw|byd|chevrolet|chrysler|citro[eë]n|cupra|dacia|daewoo|daihatsu|dodge|dr|ds|ducati|ferrari|fiat|ford|great wall|harley[- ]davidson|honda|husqvarna|hyundai|infiniti|isuzu|iveco|jaguar|jeep|kawasaki|kia|ktm|kymco|lada|lamborghini|lancia|land rover|lexus|lynk ?& ?co|mahindra|maserati|mazda|mercedes[- ]benz|mercedes|mg|mini|mitsubishi|moto guzzi|nissan|omoda|opel|peugeot|piaggio|polestar|porsche|renault|rover|royal enfield|saab|seat|[sš]koda|smart|ssangyong|subaru|suzuki|sym|tesla|toyota|triumph|volkswagen|vw|volvo|yamaha)\s+(?=\S)/i;
+const CON_DUE = /^(serie|classe|class|grande|gran|grand|model|range|santa|land|id\.?|monster|street)$/i, DAVANTI = /^(new|nuova|nuovo|the)$/i;
+/** Il nome corto di un veicolo, da leggere al volo: «KIA SORENTO 2.5 CRDi» diventa «Sorento». */
+export function breve(nome) {
+  const n = String(nome ?? '').replace(/["“”]/g, '').trim().replace(/\s+/g, ' '), marca = MARCHE.exec(n)?.[1] ?? ''; if (!marca) return !/[A-Z\s]/.test(n) && n ? n[0].toUpperCase() + n.slice(1) : n.length > 14 && n.includes(' ') ? n.split(' ').reduce((a, x) => (a + ' ' + x).trim().length <= 14 ? (a + ' ' + x).trim() : a, '') || n : n;
+  let l = n.slice(marca.length).trim().split(' ').map((x, i) => i ? x : x.replace(/^(.*[A-Za-z].*?|\d{3})\d\.\d.*$/, '$1')); // negli elenchi la cilindrata a volte è attaccata: «PANDA1.3»
+  if (l.length > 1 && DAVANTI.test(l[0])) l = l.slice(1); const k = l.length > 1 && CON_DUE.test(l[0]) ? 2 : 1;
+  const bello = (x) => /^[A-ZÀ-Ý!'-]{4,}$/.test(x) ? x.toLowerCase().replace(/(^|-)./g, (y) => y.toUpperCase()) : /^[a-zà-ý]{2,}$/.test(x) ? x[0].toUpperCase() + x.slice(1) : x, x = l.slice(0, k).map(bello).join(' ').replace(/[,;(]+$/, '');
+  return x.length < 2 ? `${bello(marca)} ${x}`.trim() : x;
+}
 /** Il carburante che entra nel serbatoio quando si fa rifornimento: la corrente è il 4. */
 export const carbDi = (v) => elettrica(v) ? 4 : pompa(v?.al ?? 0);
 /** Un numero scritto a mano, con la virgola o con il punto; null se non è un numero. Con [piccolo] il punto è sempre una virgola: 1.659 al litro non è milleseicento. */
@@ -61,6 +71,8 @@ export class Conta {
     if (!vei?.c || !(m >= 0) || !(s >= 0) || s > 900) return; if (m < 1 && s > 180) return; const k = strada(limite, autostrada, m / Math.max(s, .5)); if (this.tipo >= 0 && k !== this.tipo && this.m > 60) this.chiudi(vei); if (this.tipo < 0 || m > 3) this.tipo = k; this.m += m; this.s = Math.min(this.s + s, 240); if (this.m >= 300) this.chiudi(vei);
   }
   chiudi(vei) { if (this.m > 0) { const c = consumo(vei, Math.max(0, this.tipo), this.m / Math.max(1, this.s)); this.q += c * this.m / 1e5; this.km += this.m / 1000; this.ora = this.ora ? this.ora * .55 + c * .45 : c; } this.m = this.s = 0; this.tipo = -1; }
+  /** Il viaggio era di un altro veicolo: gli stessi chilometri con i consumi di questo. */
+  passa(da, a) { this.chiudi(da); const media = (v) => v?.c ? (v.c[0] + v.c[1] + v.c[2]) / 3 : 0, x = media(da), y = media(a); this.q = x ? this.q * y / x : this.km * y / 100; this.ora = 0; }
   totale(vei) { return this.q + (this.m > 0 && vei?.c ? consumo(vei, Math.max(0, this.tipo), this.m / Math.max(1, this.s)) * this.m / 1e5 : 0); }
   metri() { return this.km * 1000 + this.m; }
 }
