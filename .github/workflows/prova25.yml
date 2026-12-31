@@ -5,12 +5,12 @@ jobs:
   sonda:
     strategy: { fail-fast: false, matrix: { n: [1, 2, 3] } }
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: |
           T="$RUNNER_TEMP"; mkdir -p "$T/d" "$T/f" "$T/e"; (cd "$T/e" && npm i --silent esbuild playwright && for k in 1 2 3; do npx playwright install --with-deps chromium >/dev/null && break; sleep 15; done)
-          bash tools/sonda26/prepara.sh "$T/d" "$T/e/node_modules/.bin/esbuild"; cp tools/sonda26/sonda.mjs "$T/e/"; cd "$T/e"; node sonda.mjs "$T/d/pacco.js" "$T/f" 2>&1 | tee "$T/f/sonda.txt" || true
+          bash tools/sonda26/prepara.sh "$T/d" "$T/e/node_modules/.bin/esbuild"; cp tools/sonda26/* "$T/e/"; cd "$T/e"; node foto.mjs "$T/d/pacco.js" "$T/f" 2>&1 | tee "$T/f/sonda.txt" || true
           cd "$T/f" && git init -q -b prove-1 && git add -A && git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Sonda itinerari" && git push -fq "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" HEAD:refs/heads/prove-sonda-${{ matrix.n }}

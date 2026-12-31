@@ -5,7 +5,7 @@ import sys; d = sys.argv[1]; s = open(d + '/nucleo.js').read()
 def m(a, b):
     global s; assert s.count(a) == 1, a; s = s.replace(a, b)
 m('async function valhalla(q)', 'export async function valhalla(q)'); m('async function tomtom(q, chiave', 'export async function tomtom(q, chiave')
-m("routeType: q.panoramiche", "routeType: q.tipo ? q.tipo : q.panoramiche"); m("use_tolls: q.caselli ? 0 : .6", "use_tolls: q.caselli ? 0 : q.tutte ? 1 : .6")
+m("routeType: q.panoramiche", "routeType: q.tipo ? q.tipo : q.panoramiche"); m("u.append('maxAlternatives', '2')", "u.append('maxAlternatives', String(q.quanti ?? 2))"); m("use_tolls: q.caselli ? 0 : .6", "use_tolls: q.caselli ? 0 : q.tutte ? 1 : .6")
 m("if (s.sectionType === 'MOTORWAY') r.autostrada = true;", "if (s.sectionType === 'MOTORWAY') { r.autostrada = true; r.kmA = (r.kmA ?? 0) + r.cum[Math.min(s.endPointIndex, r.cum.length - 1)] - r.cum[s.startPointIndex]; }")
 open(d + '/nucleo26.js', 'w').write(s)
 P
