@@ -1,0 +1,33 @@
+name: Schermate per il Play Store
+on: { push: { branches: ['claude/project-thread-lwf47q'], paths: ['tools/scheda-play/foto.mjs', '.github/workflows/scheda-play.yml'] } }
+permissions: { contents: write }
+concurrency: { group: scheda-play, cancel-in-progress: true }
+jobs:
+  foto:
+    strategy: { fail-fast: false, matrix: { parte: [1, 2, 3, 4, 5] } }
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: mio }
+      # la pagina più recente, quella dei passi web
+      - uses: actions/checkout@v4
+        with: { ref: v2.4, path: web }
+      - run: |
+          mkdir -p e h && cd e && npm init -y >/dev/null && npm i --silent esbuild playwright && npx playwright install --with-deps chromium >/dev/null
+          cd ../web && python3 tools/file-unico.py ../e/node_modules/.bin/esbuild ../e/partiora.html
+          cd .. && cp mio/tools/scheda-play/foto.mjs e/ && timeout 480 node e/foto.mjs e/partiora.html h ${{ matrix.parte }} || true
+      - uses: actions/upload-artifact@v4
+        with: { name: 'foto-${{ matrix.parte }}', path: h, retention-days: 3 }
+  raccogli:
+    needs: foto
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.ref_name }}' }
+      - uses: actions/download-artifact@v4
+        with: { path: nuove, merge-multiple: true }
+      - run: |
+          mkdir -p tools/scheda-play/foto && cp nuove/* tools/scheda-play/foto/ && rm -rf nuove && git add -A tools/scheda-play/foto
+          git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Schermate per il Play Store" && git push -q origin HEAD:${{ github.ref_name }}
