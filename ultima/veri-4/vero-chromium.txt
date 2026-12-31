@@ -1,24 +1,24 @@
     === Bari
-    prime strade dopo 4.0 s, tutte dopo 9.0 s, richieste [200,200,200]
-    Consigliato, autostrada 2 h 31 55,73 € 262 km, arrivo alle 15:30 Pedaggio circa 21,50 €, diesel circa 16,1 litri 93% autostrada, scorrevole, poche curve Perché: arrivi 42 min prima con 20,04 € in più.
-    {"n":"Consigliato","anche":"Autostrada","min":151,"km":262,"A":93,"ped":21.5,"tot":55.73,"curve":3,"via":"A16","ritardo":5}
-    {"n":"Bilanciato","anche":"","min":193,"km":285,"A":55,"ped":2.3,"tot":35.69,"curve":22,"via":"A3","ritardo":5}
-    {"n":"Alternativa","anche":"","min":177,"km":276,"A":49,"ped":13.1,"tot":45.57,"curve":3,"via":"A16","ritardo":0}
-    {"n":"No autostrade","anche":"","min":351,"km":316,"A":0,"ped":0,"tot":37.75,"curve":67,"via":"Via dei Dauni","ritardo":83}
+    prime strade dopo 5.1 s, tutte dopo 9.5 s, richieste [200,200,200]
+    Consigliato, autostrada 2 h 32 55,73 € 262 km, arrivo alle 15:45 Pedaggio circa 21,50 €, diesel circa 16,1 litri 93% autostrada, scorrevole, poche curve Perché: arrivi 1 h 24 prima con 23,41 € in più.
+    {"n":"Consigliato","anche":"Autostrada","min":152,"km":262,"A":93,"ped":21.5,"tot":55.73,"curve":3,"via":"A16","ritardo":7}
+    {"n":"Bilanciato","anche":"","min":194,"km":285,"A":55,"ped":2.3,"tot":35.6,"curve":22,"via":"A3","ritardo":42}
+    {"n":"Via SS16","anche":"","min":236,"km":283,"A":2,"ped":0,"tot":32.31,"curve":47,"via":"SS16","ritardo":54}
+    {"n":"No autostrade","anche":"","min":348,"km":313,"A":0,"ped":0,"tot":37.45,"curve":70,"via":"Via dei Dauni","ritardo":47}
 OK  con il traffico di adesso
-OK  itinerari: 4 strada in comune, a coppie: 0.05 0.54 0.08 0.04 0.03 0.17
+OK  itinerari: 4 strada in comune, a coppie: 0.05 0.09 0.08 0.05 0.03 0.4
 OK  ognuno con la sua spesa
 OK  quello in autostrada lo è davvero: 93 %
 OK  quello senza autostrade non ne ha, e non paga
-    Pedaggio circa 21,50 €, diesel circa 16,1 litri 93% autostrada, scorrevole, poche curve Perché: arrivi 42 min prima con 20,04 € in più.
-OK  in viaggio su «Consigliato»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":53,"restava":116,"mia":115,"ritardo":0,"altre":[139,177,184],"giri":[4],"s":1.6}
+    Pedaggio circa 21,50 €, diesel circa 16,1 litri 93% autostrada, scorrevole, poche curve Perché: arrivi 1 h 24 prima con 23,41 € in più.
+OK  in viaggio su «Consigliato»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":53,"restava":116,"mia":115,"ritardo":0,"altre":[139,175,183],"giri":[4],"s":1.8}
     proposta: nessuna proposta richieste [200,200]
-OK  toccando l’ora di arrivo: ["Consigliato 1 h 55 44,96 € 209 km, autostrada strada attuale *","Bilanciato 2 h 19 33,64 € 220 km, +24 min per la SS16","Via SS7 2 h 57 26,15 € 232 km, +1 h 02 per la SS7"] prime strade in 3146 ms, tutte in 6923 ms, richieste 3
-OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 15:18
-    prime strade dopo 3.2 s, tutte dopo 7.7 s, richieste [200,200,200]
-OK  in viaggio su «No autostrade»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":63,"restava":261,"mia":255,"ritardo":181,"code":[[5,181]],"altre":[272,295,315],"giri":[4],"s":2.2}
+OK  toccando l’ora di arrivo: ["Consigliato 1 h 55 44,92 € 209 km, autostrada strada attuale *","Bilanciato 2 h 19 33,62 € 220 km, +23 min per la SS16","Via SS7 2 h 55 26,19 € 232 km, +59 min per la SS7"] prime strade in 2983 ms, tutte in 6422 ms, richieste 3
+OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 15:32
+    prime strade dopo 4.5 s, tutte dopo 9.2 s, richieste [200,200,200]
+OK  in viaggio su «No autostrade»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":63,"restava":256,"mia":246,"ritardo":0,"altre":[263,283],"giri":[3],"s":2.4}
     proposta: nessuna proposta richieste [200,200]
-OK  toccando l’ora di arrivo: ["Consigliato 2 h 03 42,47 € 208 km, autostrada per l’A16","Bilanciato 2 h 27 31,16 € 219 km, +24 min per la SS16","Via A14 2 h 30 38,13 € 219 km, +27 min per l’A16","No autostrade 3 h 01 24,68 € 219 km, +58 min per la SP110"] prime strade in 4332 ms, tutte in 4335 ms, richieste 2
-OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 15:03
+OK  toccando l’ora di arrivo: ["Consigliato 1 h 58 42,07 € 205 km, autostrada per l’A14","Bilanciato 2 h 21 30,76 € 216 km, +23 min per la SS16","Via A14 2 h 24 37,74 € 216 km, +26 min per l’A16","La tua scelta 4 h 06 29,06 € 251 km, +2 h 09 strada attuale *"] prime strade in 2896 ms, tutte in 2898 ms, richieste 2
+OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 15:12
     prime strade dopo 2.8 s, tutte dopo 7.8 s, richieste [200,200,200,200]
-OK  da un altro punto si resta senza autostrade né pedaggi [[344,0,false,28129.13113695021],[388,0,false,33262.77770954103],[369,0,false,33588.52490253005]]
+OK  da un altro punto si resta senza autostrade né pedaggi [[341,0,false,27890.784888572893],[359,0,false,32748.582673118766],[385,0,false,32879.189298746]]
