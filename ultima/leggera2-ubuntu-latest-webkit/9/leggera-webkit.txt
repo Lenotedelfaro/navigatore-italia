@@ -1,0 +1,7 @@
+OK  fuori città, mappa semplice
+OK  il veicolo si disegna {"r":true,"fatte":7,"forme":18,"trame":12,"persa":false,"errore":0,"modelli":1}
+OK  grafica tolta e ridata, volta 1: mappa, percorso e veicolo tornano {"r":true,"fatte":2,"forme":18,"trame":12,"persa":false,"errore":0,"modelli":1} {"stile":"giorno","foto":false,"palazzi":"none","pannelli":"satellite","percorso":true,"veicolo":true,"nitida":2}
+OK  grafica tolta e ridata, volta 2: mappa, percorso e veicolo tornano {"r":true,"fatte":1,"forme":18,"trame":12,"persa":false,"errore":0,"modelli":1} {"stile":"giorno","foto":false,"palazzi":"none","pannelli":"satellite","percorso":true,"veicolo":true,"nitida":2}
+OK  poi in città tornano le foto e i palazzi [["in città",12750]] {"stile":"satellite","foto":true,"palazzi":"visible","pannelli":"satellite","percorso":true,"veicolo":true,"nitida":2} {"r":true,"fatte":7,"forme":18,"trame":12,"persa":false,"errore":0,"modelli":1}
+OK  in città senza rete resta la mappa semplice []
+OK  tornata la rete tornano le foto {"stile":"satellite","foto":true,"palazzi":"visible","pannelli":"satellite","percorso":true,"veicolo":true,"nitida":2}
