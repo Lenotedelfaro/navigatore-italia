@@ -17,10 +17,10 @@ OK   elenco UPS {"quanti":4,"primo":"UPS Access Point | 100 m, Negozio dove riti
 OK   elenco GLS {"quanti":6,"primo":"Sede GLS di Campobasso | 3,6 km, Sede GLS, Contrada San Giovanni In Golfo, 218, Ripalimosani","fondo":"ps e OpenStreetMap: potrebbe non essere aggiornato. |  | Di GLS conosco soprattutto le sedi. I negozi dove ritirare i pacchi li trovi sulla sua pagina. |  | Cerca sul sito di GLS"}
 OK   elenco BRT (Bartolini) {"quanti":0,"fondo":"BRT (Bartolini) |  | Nessun risultato nei dintorni. |  | Di BRT conosco soprattutto le sedi. I negozi dove ritirare i pacchi li trovi sulla sua pagina. |  | Cerca sul sito di BRT"}
 OK   elenco Ospedali {"quanti":7,"primo":"Casa di Cura Villa Maria | 800 m, Senza pronto soccorso, Viale Principe di Piemonte 4, Campobasso","fondo":"atese | Chiama | Presidio ospedaliero \"Caracciolo\" | 37 km, Agnone | Casa di Cura Gepos | 40 km, Via Roma 29, Telese Terme | Chiama |  | Da OpenStreetMap: potrebbe non essere aggiornato."}
-OK   elenco Bar {"quanti":25,"primo":"Bar L'Aperitivo | 40 m","fondo":"Geko Wine Pub | 210 m | AgriKairos | 220 m | Lupacchioli | 230 m, Piazza Gabriele Pepe, Campobasso | Anima Caffè | 240 m | Caldo Gel | 240 m | Gran Caffè Savoia | 250 m | Gran Caffè Crispi | 250 m"}
+OK   elenco Bar {"quanti":25,"primo":"Bar L'Aperitivo | 40 m","fondo":"B Cafe and Lounge | 200 m | Settembrini Caffe | 200 m | Geko Wine Pub | 210 m | AgriKairos | 220 m | Lupacchioli | 230 m | Bar | 230 m | Anima Caffè | 240 m | Caldo Gel | 240 m | Gran Caffè Savoia | 250 m"}
 OK   elenco Aree di servizio {"quanti":25,"primo":"Area di servizio | 10 km, Toro","fondo":" di servizio | 46 km, San Martino in Pensilis | Area di Servizio Pietravairano Ovest | 48 km, Pietravairano |  | Dall’elenco delle aree di servizio: potrebbe non essere aggiornato."}
 OK   gli elenchi non accendono niente sulla mappa
 OK   dall’elenco si sceglie dove andare {"meta":"InPost stazione di servizio IP","finale":null,"sosta":null,"dopo":0,"at":-1,"tot":-1,"bar":"Arrivo"}
 OK   nessun errore nella pagina []
-OK   la chiave non è mai chiesta dalla pagina 163
+OK   la chiave non è mai chiesta dalla pagina 141
 23 prove superate su 23
