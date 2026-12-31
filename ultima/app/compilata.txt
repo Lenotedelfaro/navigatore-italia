@@ -1,0 +1,6 @@
+total 118644
+-rw-r--r-- 1 runner runner 41768601 Dec 31 22:54 app-play-arm64-v8a-release.apk
+-rw-r--r-- 1 runner runner 36792323 Dec 31 22:54 app-play-armeabi-v7a-release.apk
+-rw-r--r-- 1 runner runner 42915234 Dec 31 22:54 app-play-x86_64-release.apk
+drwxr-xr-x 4 runner runner     4096 Dec 31 22:54 baselineProfiles
+-rw-r--r-- 1 runner runner     1658 Dec 31 22:54 output-metadata.json
