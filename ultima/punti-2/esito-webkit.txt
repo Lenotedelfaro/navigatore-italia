@@ -1,19 +1,9 @@
 motore webkit 27.2
 OK   regione salvata con i suoi punti Molise salvata: funziona anche senza internet
-OK   i punti della regione restano sul dispositivo 21
-OK   percorso con la sosta {"meta":"Arrivo di prova","finale":null,"sosta":"Fermata di prova","dopo":28115,"at":-1,"tot":-1,"bar":"Arrivo"} prima 51460
+OK   i punti della regione restano sul dispositivo 19
+OK   percorso con la sosta {"meta":"Arrivo di prova","finale":null,"sosta":"Fermata di prova","dopo":27638,"at":-1,"tot":-1,"bar":"Arrivo"} prima 51492
 OK   il foglio lo dice
-OK   la guida va prima alla sosta {"meta":"Fermata di prova","finale":"Arrivo di prova","sosta":"Fermata di prova","dopo":28115,"at":42,"tot":25228,"bar":"Alla sosta 12:12 tra 25 min"}
-OK   solo punti lungo il percorso {"n":29,"max":448}
+OK   la guida va prima alla sosta {"meta":"Fermata di prova","finale":"Arrivo di prova","sosta":"Fermata di prova","dopo":27638,"at":42,"tot":25294,"bar":"Alla sosta 12:32 tra 27 min"}
+OK   solo punti lungo il percorso {"n":32,"max":448}
 OK   in viaggio le altre categorie si nascondono
 OK   e tornano se si vuole vedere tutto
-OK   dopo la sosta si riparte per la destinazione {"meta":"Arrivo di prova","finale":null,"sosta":null,"dopo":0,"at":0,"tot":28115,"bar":"Arrivo 12:15 tra 26 min"}
-OK   la voce dice sosta, non destinazione
-OK   sosta aggiunta in viaggio {"meta":"Seconda fermata","finale":"Arrivo di prova","sosta":"Seconda fermata","dopo":51460,"at":56,"tot":25466,"bar":"Alla sosta 12:14 tra 25 min"}
-OK   la sosta si salta {"meta":"Arrivo di prova","finale":null,"sosta":null,"dopo":0,"at":97,"tot":25466,"bar":"Alla sosta 12:14 tra 25 min"}
-OK   si arriva
-OK   alla fine non resta niente
-OK   le altre categorie si rivedono
-OK   nessun errore nella pagina []
-OK   la chiave non è mai chiesta dalla pagina 3487
-17 prove superate su 17
