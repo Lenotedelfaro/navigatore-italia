@@ -1,2 +1,2 @@
-OK  cambiando aspetto tante volte la memoria grafica non cresce [{"trame":100,"forme":180,"disegnatori":1},{"trame":96,"forme":130,"disegnatori":1},{"trame":96,"forme":130,"disegnatori":1},{"trame":96,"forme":130,"disegnatori":1}]
+OK  cambiando aspetto tante volte la memoria grafica non cresce [{"trame":102,"forme":194,"disegnatori":1},{"trame":102,"forme":130,"disegnatori":1},{"trame":102,"forme":130,"disegnatori":1},{"trame":102,"forme":130,"disegnatori":1}]
 OK  e i colori del traffico non si riscaricano 0
