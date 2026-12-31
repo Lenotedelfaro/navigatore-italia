@@ -2,10 +2,11 @@ OK  il cruscotto ha le dimensioni di sempre: barra 320 214, tachi 56 63, arrivo 
 OK  toccando l’ora di arrivo si vedono le strade da qui, con quella di adesso segnata ["Consigliato 48 min 19,14 € 90 km, il più veloce strada attuale *","Via SS401 1 h 12,47 € 82 km, +11 min per la SS401","No autostrade 1 h 32 9,01 € 84 km, +44 min per la SP10"]
 OK  intanto la guida continua sulla sua strada
 OK  ci stanno senza scorrere e senza parole tagliate []
+OK  la strada di adesso, tagliata da qui, vale quanto quella del servizio {"s":1234,"resto":{"km":90.2,"e":19.1,"ped":7.1,"A":94,"curve":0,"ref":"A16","man":4},"vera":{"km":90.2,"e":19.1,"ped":7.1,"A":94,"curve":0,"ref":"A16","man":4},"lunghi":[904,904,904,904,904,904]}
 OK  toccare quella di adesso non cambia niente
-OK  toccarne un’altra cambia strada: Via SS401 1 h 12,47 € 82 km, +11 min per la SS401 {"m":82223,"at":0,"resta":3584,"ref":"SS401","ped":true} Nuovo percorso: arrivo alle 15:38
+OK  toccarne un’altra cambia strada: Via SS401 1 h 12,47 € 82 km, +11 min per la SS401 {"m":82223,"at":0,"resta":3584,"ref":"SS401","ped":true} Nuovo percorso: arrivo alle 15:51
 OK  dopo il cambio è segnata quella nuova ["Consigliato 48 min 19,13 € 90 km, il più veloce per l’A16","Via SS401 1 h 12,46 € 82 km, +11 min strada attuale *","No autostrade 1 h 32 9,00 € 84 km, +44 min per la SP10"]
-NO  senza il servizio lo dice e la guida resta: ItinerariConsigliato1 h 4520,85 €131 km, il più veloceper l’A16Da qui non trovo altre strade che abbiano senso.
+OK  senza il servizio lo dice e la guida resta: Itinerari Consigliato 1 h 12,46 € 82 km, il più veloce strada attuale Via A16 1 h 45 20,85 € 131 km, +46 min per l’A16 Tocca una strada per seguirla. Il traffico in tempo reale non è disponibile: i tempi delle altre strade sono quelli tipici di quest’ora.
 OK  chi viaggia senza autostrade ritrova la sua strada ["Consigliato 50 min 19,24 € 92 km, il più veloce per l’A16","Via SS401 1 h 01 12,58 € 84 km, +11 min per la SS401","No autostrade 1 h 15 9,23 € 87 km, +25 min strada attuale *","Senza pedaggio 1 h 34 9,14 € 86 km, +44 min per la SP10"] richieste 2
 OK  sulla mappa si legge quale si guida: Panda
 OK  e nella scheda, che non diventa più alta: Auto Panda Moto A piedi 52
@@ -15,4 +16,4 @@ OK  in guida il nome sta nel tasto del mezzo, grande come prima: 50x50
 OK  e si legge tutto
 OK  cambiato in viaggio: la guida continua e il nome è quello nuovo {"m":91510,"at":9070,"resta":2985,"ref":"A16","ped":true}
 OK  e il viaggio in corso si conta con i consumi del veicolo giusto {"Sorento":3.7,"Panda":2.11}
-SBAGLIATE 1 su 17
+TUTTO BENE 18
