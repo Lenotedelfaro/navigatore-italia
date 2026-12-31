@@ -1,17 +1,16 @@
     === Potenza
-    prime strade dopo 5.8 s, tutte dopo 5.8 s, richieste [200,200]
-    {"n":"Consigliato","anche":"Più veloce","min":72,"km":91,"A":0,"ped":0,"tot":10.06,"curve":25,"via":"SS655","ritardo":0}
-    {"n":"Meno curve","anche":"","min":75,"km":100,"A":0,"ped":0,"tot":10.85,"curve":15,"via":"SS407","ritardo":0}
-    {"n":"Via SS96bis","anche":"","min":77,"km":95,"A":0,"ped":0,"tot":10.51,"curve":27,"via":"SS96bis","ritardo":0}
-    {"n":"Via SS407","anche":"","min":81,"km":98,"A":0,"ped":0,"tot":10.7,"curve":47,"via":"SS407","ritardo":0}
+    prime strade dopo 4.7 s, tutte dopo 4.7 s, richieste [200,200]
+    {"n":"Consigliato","anche":"Più corto","min":72,"km":91,"A":0,"ped":0,"tot":10.06,"curve":25,"via":"SS655","ritardo":0}
+    {"n":"Meno curve","anche":"","min":73,"km":100,"A":0,"ped":0,"tot":10.88,"curve":15,"via":"SS407","ritardo":0}
+    {"n":"Via SS96bis","anche":"","min":77,"km":95,"A":0,"ped":0,"tot":10.53,"curve":27,"via":"SS96bis","ritardo":0}
+    {"n":"Via SS407","anche":"","min":80,"km":98,"A":0,"ped":0,"tot":10.71,"curve":47,"via":"SS407","ritardo":0}
 OK  con il traffico di adesso
 OK  itinerari: 4 strada in comune, a coppie: 0.17 0.72 0.17 0.17 0.76 0.17
 OK  ognuno con la sua spesa
 OK  senza autostrada nessun nome che la nomini: Consigliato, Meno curve, Via SS96bis, Via SS407
     Senza pedaggio, diesel circa 4,8 litri per SS655, scorrevole, 25 curve strette Perché: è la più veloce, e le altre non fanno spendere meno.
-OK  in viaggio su «Consigliato»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":18,"restava":57,"mia":58,"ritardo":0,"altre":[68,74,80],"giri":[4],"s":0.9}
+OK  in viaggio su «Consigliato»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":18,"restava":57,"mia":59,"ritardo":0,"altre":[67,73,80],"giri":[4],"s":0.9}
     proposta: nessuna proposta richieste [200,200]
-    prime strade dopo 3.8 s, tutte dopo 3.8 s, richieste [200]
-OK  in viaggio su «Via SS407»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":20,"restava":63,"mia":63,"ritardo":0,"altre":[60,68,74],"giri":[4],"s":1.8}
-      rifiutata a 42.1 s: 509 nginx/1.22.1 
-    proposta: C’è una strada più veloce Passando per la SP8 arrivi 3 minuti prima. Cambia strada Resto qui richieste [200,509,200]
+    prime strade dopo 3.4 s, tutte dopo 4.2 s, richieste [200,200]
+OK  in viaggio su «Via SS407»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":20,"restava":63,"mia":63,"ritardo":0,"altre":[60,68,74],"giri":[4],"s":0.9}
+    proposta: nessuna proposta richieste [200,200]
