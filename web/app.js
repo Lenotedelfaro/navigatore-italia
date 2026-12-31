@@ -1352,7 +1352,7 @@ async function postiDavanti(k, eco) {
   const sulla = (k, largo) => pezzi.flatMap((x) => {
     let i = 0, j; const q = x.r; while (i < q.pts.length - 2 && q.cum[i + 1] < x.da) i++; j = i + 1; while (j < q.pts.length - 1 && q.cum[j] < x.a) j++; const t = { pts: q.pts.slice(i, j + 1), cum: q.cum.slice(i, j + 1) }, lo = t.pts.map((p) => p[0]), la = t.pts.map((p) => p[1]), W = Math.min(...lo) - .04, E = Math.max(...lo) + .04, s = Math.min(...la) - .03, n = Math.max(...la) + .03;
     return strada.lungo(t, D[k].filter(({ p }) => p[0] > W && p[0] < E && p[1] > s && p[1] < n).map((z) => scritto(k, z)), largo).filter((v) => { const A = inA(q, v.at); return v.at >= x.da && (k === 'aree' ? A && v.lato > -25 && v.d < 400 : A ? v.x.x.autostrada && v.lato > -25 && v.d < 400 : !v.x.x.autostrada); }).map((v) => ({ ...v, at: v.at + x.o }));
-  }).filter((v) => !finale || dist(v.x.p, meta.p) > 30), dai = (l) => l.map((v) => ({ ...luogo(v.x), k: v.x.k, x: v.x.x }));
+  }).filter((v) => !finale || dist(v.x.p, meta.p) > 30), dai = (l) => l.map((v) => ({ ...luogo(v.x), k: v.x.k, x: v.x.x, at: v.at }));
   if (k === 'aree') return dai(sulla('aree', 400).slice(0, 1));
   if (k === 'benzinai') for (const largo of [400, 1500]) {
     let l = sulla(k, largo); if (eco) { l = l.filter((v) => prezzo(v.x)); const m = l.map((v) => prezzo(v.x)).sort((a, b) => a - b)[l.length >> 1]; l = l.filter((v) => prezzo(v.x) > m * .88).sort((a, b) => prezzo(a.x) - prezzo(b.x) || a.at - b.at).slice(0, 1); } if (l.length) return dai(l.slice(0, 2));
@@ -1366,7 +1366,7 @@ async function postiDavanti(k, eco) {
   }
   if (!l.length) l = (await postiQui(k, q.p)).slice(0, 8); if (l.length < 2 || navigator.onLine === false) return l.slice(0, 2);
   const t = await tempiSosta({ ...opzioni(), da: q.p, direzione: versoOra(q), a: lontano }, l.map((x) => x.p)).catch((e) => { console.warn('tempi delle soste', e.message); return null; }); if (!t?.some(Boolean)) return l.slice(0, urgente ? 3 : 2);
-  const costo = (x) => !x ? 1e9 : urgente ? x.va : x.piu + x.va * .3; return l.map((x, i) => [costo(t[i]), x]).sort((a, b) => a[0] - b[0]).slice(0, 1).map((x) => x[1]);
+  const costo = (x) => !x ? 1e9 : urgente ? x.va : x.piu + x.va * .3; return l.map((x, i) => [costo(x.k === 'aree' ? { va: (x.at - at) / 28, piu: 60 } : t[i]), x]).sort((a, b) => a[0] - b[0]).slice(0, 1).map((x) => x[1]);
 }
 /** Quanto si allunga il viaggio passando di lì, con la strada vera: { metri, va, piu }. */
 async function deviazione(x) {
