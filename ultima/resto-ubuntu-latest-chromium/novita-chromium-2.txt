@@ -1,7 +1,7 @@
 OK  senza versioni nuove nessun avviso
 OK  si apre subito la copia che c’è
-OK  la barra cresce e non torna indietro: 17 25 29 33 37 41 57 61 65 69 73 77 81 85 89 93 97
-OK  poi dice che è pronta: PartiOra 9.1 è pronta Si apre in un attimo, i tuoi dati restano. In viaggio, fuori città, la mappa diventa semplice da sola e il telefono fa meno fatica Se la pagina si chiude mentre guidi, riaprendola il viaggio riparte da solo Il Garage libera la memoria quando lo chiudi Più tardi Apri adesso
+OK  la barra cresce e non torna indietro: 17 21 26 29 33 41 54 57 61 65 69 73 77 81 85 89 93 97
+OK  poi dice che è pronta: PartiOra 9.1 è pronta Si apre in un attimo, i tuoi dati restano. Avviso per curve strette e tornanti, a voce solo se vai troppo forte Avviso per le discese ripide, con la pendenza stimata Il tratto giallo sulla strada mostra dove sono Più tardi Apri adesso
 OK  con l’icona di PartiOra
 OK  l’avviso sta nello schermo
 OK  nascosto con in-guida

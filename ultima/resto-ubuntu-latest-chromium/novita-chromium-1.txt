@@ -1,4 +1,4 @@
-OK  la 72 mostra l’avviso nuovo con la barra: 49 53 61 65 69 73
-OK  e poi dice: PartiOra 2.7 è pronta Si apre in un attimo, i tuoi dati restano. In viaggio, fuori città, la mappa diventa semplice da sola e il telefono fa meno fatica Se la pagina si chiude mentre guidi, riaprendola il viaggio riparte da solo Il Garage libera la memoria quando lo chiudi Più tardi Apri adesso
-OK  riaprendo c’è la 74
+OK  la 74 mostra l’avviso nuovo con la barra: 29 37 41 45 52 54 93 97
+OK  e poi dice: PartiOra 2.8 è pronta Si apre in un attimo, i tuoi dati restano. Avviso per curve strette e tornanti, a voce solo se vai troppo forte Avviso per le discese ripide, con la pendenza stimata Il tratto giallo sulla strada mostra dove sono Più tardi Apri adesso
+OK  riaprendo c’è la 76
 OK  e nessun avviso di troppo: 
