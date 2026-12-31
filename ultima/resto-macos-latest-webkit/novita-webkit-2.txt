@@ -1,8 +1,7 @@
 OK  senza versioni nuove nessun avviso
-NO  ERRORE NotReadableError: The I/O read operation failed.
 OK  si apre subito la copia che c’è
-OK  la barra cresce e non torna indietro: 16 17 24 27 32 36 40 44 48 52 56 60 64 68 72 76 80 84 88 92 96 99
-OK  poi dice che è pronta: PartiOra 9.1 è pronta Si apre in un attimo, i tuoi dati restano. Avviso per curve strette e tornanti, a voce solo se vai troppo forte Avviso per le discese ripide, con la pendenza stimata Il tratto giallo sulla strada mostra dove sono Più tardi Apri adesso
+OK  la barra cresce e non torna indietro: 16 24 28 32 33 40 44 48 52 56 60 64 67 72 73 80 84 88 90 94 98
+OK  poi dice che è pronta: PartiOra 9.1 è pronta Si apre in un attimo, i tuoi dati restano. Parla con PartiOra: chiedi una sosta in farmacia o dal benzinaio e ti dice quanto allunghi Puoi dire: evita le autostrade, quanto mi costerà, mostra i semafori, dov’è la prossima curva Prima di cambiare strada chiede: rispondi sì o no, a voce o con un tocco Più tardi Apri adesso
 OK  con l’icona di PartiOra
 OK  l’avviso sta nello schermo
 OK  nascosto con in-guida
