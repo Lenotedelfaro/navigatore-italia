@@ -3,19 +3,31 @@ on: { push: { branches: [prova-25] } }
 permissions: { contents: write }
 env: { PRIMA: '143022d' }
 jobs:
-  nome:
+  sito:
     if: ${{ contains(github.event.head_commit.message, 'mirata') }}
-    strategy: { fail-fast: false, matrix: { os: [macos-latest, ubuntu-latest] } }
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p "$RUNNER_TEMP/f"; python3 tools/prova/sito-vero.py 66 partiora.html=b235cf50cbdd34f0c3bca6a04b562287f3a5b52ed5c2e698ffe1e8a49f0728b8 privacy.html=d9b3ff23774065be6888e2b2f8033b43236c0adc0376c4badb0491108e9f1670 partiora-sw.js=ee5e1e8f1ebc146a579a69ebb518a02feab465a50b37253ed4ff1405b941fa2a > "$RUNNER_TEMP/f/sito.txt" 2>&1 || true; cat "$RUNNER_TEMP/f/sito.txt"
+      - if: always()
+        run: bash tools/consegna-esiti.sh "$RUNNER_TEMP/f" sito-1
+        env: { TOKEN: '${{ github.token }}' }
+  confronto:
+    if: ${{ contains(github.event.head_commit.message, 'mirata') }}
+    strategy: { fail-fast: false, max-parallel: 2, matrix: { v: ['0,1', '2,3', '4,5', '6,7'] } }
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: |
-          T="$RUNNER_TEMP"; mkdir -p "$T/e/lav" "$T/f"; (cd "$T/e" && npm i --silent esbuild playwright && for k in 1 2 3; do npx playwright install --with-deps webkit >/dev/null && break; done)
-          python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/e/partiora.html"; cp tools/prova/web/*.mjs "$T/e/lav/"; cd "$T/e/lav"
-          for s in 390x844 320x568 360x740 844x390; do mkdir -p "$T/f/$s"; SCHERMO=$s PARTI=8 node itinerari.mjs "$T/e/partiora.html" "$T/f/$s" webkit > "$T/f/nome-$s.log" 2>&1 || true; done
+          T="$RUNNER_TEMP"; mkdir -p "$T/e/lav" "$T/f" "$T/prima"; git fetch -q --unshallow origin; git archive "$PRIMA" | tar x -C "$T/prima"
+          (cd "$T/e" && npm i --silent esbuild playwright && for k in 1 2 3; do npx playwright install --with-deps chromium >/dev/null && break; done)
+          python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/e/ora.html"; (cd "$T/prima" && python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/e/prima.html"); cp tools/prova/web/*.mjs "$T/e/lav/"
+          cd "$T/e/lav"; SCRIVI=1 VIAGGI=${{ matrix.v }} node confronto-vero.mjs "$T/e/prima.html" "$T/e/ora.html" "$T/f" || true
       - if: always()
-        run: bash tools/consegna-esiti.sh "$RUNNER_TEMP/f" nome-${{ matrix.os }}
+        run: V='${{ matrix.v }}'; bash tools/consegna-esiti.sh "$RUNNER_TEMP/f" "confronto-${V//,/-}"
         env: { TOKEN: '${{ github.token }}' }
