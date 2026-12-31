@@ -1,0 +1,16 @@
+motore webkit 27.2
+OK   si parte dalla 2.4.2
+OK   la 2.5 arriva da sola 60
+OK   le voci scelte restano
+OK   i preferiti restano
+OK   la casella dei soldi non c’è se non si guida
+OK   il veicolo si ritrova riaprendo
+OK   in partenza le otto voci scelte {"on":"aree,autovelox,bar,benzinai,parcheggi,ps,semafori,stazioni","altre":0,"tasto":"8","tasti":1}
+OK   accanto a Punti non c’è altro
+OK   orari letti bene ["Risulta chiuso tutti i giorni","Aperto adesso. Sempre aperto","Chiuso adesso. Lun-ven 8:20-13:35, sab 8:20-12:35, dom chiuso","Chiuso adesso. Lun, mer, ven 8:20-13:45, mar, gio, sab-dom chiuso"]
+OK   la 2.4.2 torna da sola 61
+OK   con i preferiti e le voci di prima
+OK   le spese restano da parte per quando si ritorna alla 2.5
+OK   nessun errore nella pagina []
+OK   la chiave non è mai chiesta dalla 2.5 382
+14 prove superate su 14
