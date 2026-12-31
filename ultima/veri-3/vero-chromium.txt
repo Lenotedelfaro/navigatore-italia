@@ -1,2 +1,17 @@
     === Benevento
-NO  Benevento fermo: page.waitForFunction: Timeout 45000ms exceeded.
+      rifiutata a 9.2 s: 509 nginx/1.22.1 
+    prime strade dopo 3.4 s, tutte dopo 6.3 s, richieste [200,200,509,200]
+    {"n":"Consigliato","anche":"No autostrade","min":50,"km":34,"A":0,"ped":0,"tot":4.21,"curve":45,"via":"SP287","ritardo":0}
+    {"n":"Più autostrada","anche":"","min":48,"km":44,"A":58,"ped":1.7,"tot":7.11,"curve":6,"via":"RA9","ritardo":277}
+    {"n":"Alternativa","anche":"","min":52,"km":40,"A":0,"ped":0,"tot":4.73,"curve":61,"via":"SP287","ritardo":0}
+OK  con il traffico di adesso
+OK  itinerari: 3 strada in comune, a coppie: 0.07 0.82 0.07
+OK  ognuno con la sua spesa
+NO  senza autostrada nessun nome che la nomini: Consigliato, Più autostrada, Alternativa
+    Senza pedaggio, diesel circa 2,0 litri per SP287, scorrevole, 45 curve strette Perché: 2 min in più, ma spendi 2,90 € in meno.
+OK  in viaggio su «Consigliato»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":7,"restava":35,"mia":35,"ritardo":0,"altre":[43,37,53],"giri":[4],"s":0.8}
+    proposta: nessuna proposta richieste [200,200]
+      rifiutata a 37.5 s: 509 nginx/1.22.1 
+      rifiutata a 39.4 s: 509 nginx/1.22.1 
+    prime strade dopo 1.9 s, tutte dopo 11.8 s, richieste [509,200,509,200,200]
+OK  in viaggio su «Alternativa»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":8,"restava":39,"mia":39,"ritardo":0,"altre":[46,53,43],"giri":[4],"s":0.7}
