@@ -1,19 +1,24 @@
-OK  quattro itinerari: Consigliato, Autostrada, Via SP10, No autostrade
+OK  scelta la destinazione si vede solo la strada più adatta, del colore del tema {"mia":["tema"],"altre":[]}
+OK  con tempo, spesa, arrivo e perché: Consigliato, autostrada 50 min 19,24 € 92 km, arrivo alle 13:37 Pedaggio circa 7,10 €, diesel circa 5,7 litri 93% autostrada, scorrevole, poche curve Perché: arrivi 44 min prima con 10,11 € in più.
+OK  e non fa perdere troppo tempo: 50 61 94 75
+OK  Parti, Itinerari e Simula si vedono subito [["Parti",552,true],["Itinerari",552,true],["Simula",552,true]]
+OK  quattro itinerari: Consigliato, Bilanciato, Via SP10, No autostrade
 OK  il primo è il consigliato, c’è quello senza autostrade
-OK  sulla mappa quattro colori diversi {"mia":["#1450ff"],"altre":["#0a7d3c","#c2185b","#d96400"]}
-OK  ogni riquadro ha il colore della sua strada ["#1450ff","#0a7d3c","#c2185b","#d96400"]
-OK  tempo, spesa e chilometri in ogni riquadro: Consigliato 1 h 01 12,58 € 84 km, bilanciato Autostrada 50 min 19,24 € 92 km, il più veloce Via SP10 1 h 34 9,14 € 86 km, +44 min No autostrade 1 h 15 9,23 € 87 km, +25 min
+OK  sulla mappa quattro colori diversi {"mia":["#1450ff"],"altre":["#8a2bd0","#c2185b","#d96400"]}
+OK  ogni riquadro ha il colore della sua strada ["#1450ff","#8a2bd0","#c2185b","#d96400"]
+OK  tempo, spesa e chilometri in ogni riquadro: Consigliato 50 min 19,24 € 92 km, autostrada Bilanciato 1 h 01 12,58 € 84 km, +11 min Via SP10 1 h 34 9,14 € 86 km, +44 min No autostrade 1 h 15 9,23 € 87 km, +25 min
 OK  sulla mappa i cartellini con il tempo: 3
-OK  niente tagliato, Parti si vede senza scorrere {"largo":true,"tagliati":[],"parti":635,"alto":664,"mappa":186}
+OK  niente tagliato, Parti si vede senza scorrere {"largo":true,"tagliati":[],"parti":590,"alto":664,"mappa":205}
 OK  toccando il riquadro la strada passa in primo piano
 OK  e sotto c’è la spiegazione: Senza pedaggio, diesel circa 4,3 litri per SS7, scorrevole, poche curve
 OK  si sceglie anche dal cartellino sulla mappa
-OK  confronto: Confronto Consi­gliato Auto­strada Via SP10 No auto­strade Tempo 1 h 01 50 min 1 h 34 1 h 15 In più 11 min 0 44 min 25 min Strada 84 km 92 km 86 km 87 km Autostrada 39% 93% 0% 0% Pedaggio 3,00 € 7,10 € 0,00 € 0,00 € Diesel 9,58 € 12,14 € 9,14 € 9,23 € Spesa 12,58 € 19,24 € 9,14 € 9,23 € Traffico libero libero libero libero Curve strette 0 0 24 0 Per te conta di più Il tempo Equilibrio La spesa Da qui dipende la strad
+OK  Indietro: resta la strada scelta, da sola: Consigliato, autostrada 50 min 19,24 € 92 km, arrivo alle 13:37 Pedaggio circa 7,10 €, diesel circa 5,7 litri 93% autostrada, scorrevole, poche curve Perché: arrivi 44 min prima con 10,11 € in più.
+OK  confronto: Confronto Consi­gliato Bilan­ciato Via SP10 No auto­strade Tempo 50 min 1 h 01 1 h 34 1 h 15 In più 0 11 min 44 min 25 min Strada 92 km 84 km 86 km 87 km Autostrada 93% 39% 0% 0% Pedaggio 7,10 € 3,00 € 0,00 € 0,00 € Diesel 12,14 € 9,58 € 9,14 € 9,23 € Spesa 19,24 € 12,58 € 9,14 € 9,23 € Traffico libero libero libero libero Curve strette 0 0 24 0 Per te conta di più Il tempo Equilibrio La spesa Da qui dipende la strad
 OK  la tabella ci sta
-OK  tempo sceglie la più veloce, spesa la più economica {"tempo":{"s":2985,"e":19.24344805335638,"k":"tempo"},"spesa":{"s":4477,"e":9.23120475654314,"k":"spesa"},"equilibrio":{"s":3661,"e":12.57929428793561,"k":"equilibrio"}}
+OK  tempo sceglie la più veloce, spesa la più economica {"tempo":{"s":2985,"e":19.24344805335638,"k":"tempo"},"spesa":{"s":4477,"e":9.23120475654314,"k":"spesa"},"equilibrio":{"s":2985,"e":19.24344805335638,"k":"equilibrio"}}
 OK  senza chiedere niente alla rete
 OK  in guida una linea sola, del colore del tema {"mia":["tema"],"altre":[]}
 OK  i ricalcoli evitano autostrade e caselli, senza cambiare le impostazioni
 OK  a parità di resto si riprende la strada scelta
 OK  fuori strada si ricalcola senza autostrade {"chieste":2,"g":{"m":100650,"at":100,"resta":5490,"ref":"SS91","ped":false}}
-TUTTO BENE 18
+TUTTO BENE 23
