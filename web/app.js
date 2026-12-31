@@ -1346,7 +1346,7 @@ async function postiQui(k, p) {
 }
 /** I posti di quel tipo sulla strada ancora da fare, il più comodo per primo. Si guarda quanto si allunga davvero: in autostrada un posto vicino può essere lontano dall'uscita. Le urgenze si cercano attorno. */
 async function postiDavanti(k, eco) {
-  const r = guida.r, at = guida.at, D = strada.dati, d = new Date(), q = doveSono(), da = at + Math.max(300, S.vel * 20), fin = at + 45000, urgente = k === 'ps' || k === 'ospedali', prezzo = (x) => Math.abs(x.x?.prezzi?.[S.carburante] ?? 0);
+  const r = guida.r, at = guida.at, D = strada.dati, d = new Date(), q = doveSono(), da = at + Math.max(300, Math.min(40, S.vel) * 20), fin = at + 45000, urgente = k === 'ps' || k === 'ospedali', prezzo = (x) => Math.abs(x.x?.prezzi?.[S.carburante] ?? 0);
   const inA = (q, at) => { if (inAutostrada(q, at)) return true; let i = 0, j = q.cum.length - 1; while (i < j) { const m = i + j >> 1; if (q.cum[m] < at) i = m + 1; else j = m; } return !!q.casello?.[i]; }; // la Variante di Valico non ha una sigla da autostrada, ma si paga
   const pezzi = [{ r, da, a: fin, o: 0 }]; if (finale && tratto2 && r.metri < fin) pezzi.push({ r: tratto2.r, da: 0, a: fin - r.metri, o: r.metri }); // chi ha già una sosta può volerne un'altra più avanti
   const sulla = (k, largo) => pezzi.flatMap((x) => {
