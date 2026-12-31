@@ -1,0 +1,19 @@
+OK  senza versioni nuove nessun avviso
+OK  se la rete cade lo dice
+OK  e PartiOra continua a funzionare
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.tap: Timeout 15000ms exceeded.
+Call log:
+  - waiting for locator('#novita').getByRole('button', { name: 'Riprova', exact: true })
+
+    at /home/runner/work/_temp/e/lav/novita.mjs:34:503 {
+  log: [
+    "  - waiting for locator('#novita').getByRole('button', { name: 'Riprova', exact: true })"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.24.0
