@@ -1,0 +1,13 @@
+motore webkit 27.2
+OK   si parte dalla versione di prima
+OK   la nuova arriva da sola 62
+OK   le voci scelte restano
+OK   i preferiti restano
+OK   la casella dei soldi non c’è se non si guida
+OK   il veicolo si ritrova riaprendo
+OK   quella di prima torna da sola 63
+OK   con i preferiti e le voci di prima
+OK   le spese restano da parte per quando si ritorna alla nuova
+OK   nessun errore nella pagina []
+OK   la chiave non è mai chiesta dalla pagina 431
+11 prove superate su 11
