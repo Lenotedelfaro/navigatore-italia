@@ -1,3 +1,16 @@
 percorso 51 km
-3.6 km FUORI  Bologna  limite 50 dopo 3.6 km 0 ms
-fra le case 7% secondi 48
+4.9 km FUORI  Bologna  limite 50 dopo 4.9 km 2 ms
+5.7 km CITTÀ  Bologna  limite 50 dopo 0.8 km 0 ms
+6.6 km FUORI  Bologna SS64 limite 50 dopo 0.9 km 1 ms
+7.9 km CITTÀ  Castel Maggiore SS64 limite 70 dopo 1.3 km 0 ms
+10.4 km FUORI  Castel Maggiore SS64 limite 70 dopo 2.5 km 0 ms
+18.2 km CITTÀ  Minerbio SS64 limite 50 dopo 7.8 km 1 ms
+18.9 km FUORI  Bentivoglio SS64 limite 90 dopo 0.7 km 1 ms
+24.1 km CITTÀ  Malalbergo SS64 limite 50 dopo 5.2 km 1 ms
+29.3 km FUORI  Malalbergo SS64 limite 70 dopo 5.2 km 1 ms
+31.9 km CITTÀ  Malalbergo SS64 limite 50 dopo 2.6 km 1 ms
+35.4 km FUORI  Poggio Renatico SS64 limite 70 dopo 3.5 km 1 ms
+36.5 km CITTÀ  Ferrara SS64 limite 50 dopo 1.2 km 1 ms
+38.5 km FUORI  Ferrara SS64 limite 70 dopo 1.9 km 2 ms
+48.9 km CITTÀ  Ferrara  limite 50 dopo 10.4 km 1 ms
+fra le case 40% secondi 86
