@@ -4,7 +4,7 @@ permissions: { contents: write }
 jobs:
   disegni:
     if: ${{ contains(github.event.head_commit.message, 'mirata') }}
-    strategy: { fail-fast: false, matrix: { n: [1, 2], q: [futa, pordoi] } }
+    strategy: { fail-fast: false, matrix: { n: [3, 4], q: [futa] } }
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
