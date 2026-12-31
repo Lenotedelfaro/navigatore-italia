@@ -65,12 +65,12 @@ const casa = () => new URL(globalThis.SITO ?? 'api.php', location.href).href;
 export const riquadriTT = (via, chiave) => chiave === 'sito' ? `sito://${casa()}?tt=${via}` : `https://api.tomtom.com${via}?key=${encodeURIComponent(chiave)}`;
 // Il sito serve quattro richieste alla volta: oltre fa aspettare fino a otto secondi, poi rifiuta. Percorsi e ricerca passano subito; mappa del traffico, satellite e dati aspettano qui il loro turno.
 const fila = { dentro: 0, vie: 0, coda: [] }, RIFIUTI = [429, 502, 508, 509], attimo = (ms) => new Promise((r) => setTimeout(r, ms));
-function avanza() { while (fila.coda.length && fila.dentro < (fila.vie ? 1 : 3)) { const x = fila.coda.shift(); if (x.via?.aborted) { x.no(new DOMException('annullato', 'AbortError')); continue; } fila.dentro++; x.fai().then(x.si, x.no).finally(() => { fila.dentro--; avanza(); }); } }
+function avanza() { while (fila.coda.length && fila.dentro < (fila.vie ? 1 : 2)) { const x = fila.coda.shift(); if (x.via?.aborted) { x.no(new DOMException('annullato', 'AbortError')); continue; } fila.dentro++; x.fai().then(x.si, x.no).finally(() => { fila.dentro--; avanza(); }); } }
 export const conCalma = (fai, via) => new Promise((si, no) => { fila.coda.push({ fai, si, no, via }); avanza(); });
 const subito = (p) => { fila.vie++; return p.finally(() => { fila.vie--; avanza(); }); };
-/** Un riquadro della mappa preso dal sito, come lo vuole MapLibre. */
+/** Un riquadro della mappa preso dal sito, come lo vuole MapLibre. Quello già chiesto si lascia finire: fermarlo non libera il sito, che lo prepara lo stesso. */
 export async function riquadro(url, via) {
-  for (let k = 0; ; k++) { const x = await conCalma(async () => { const r = await fetch(url, { signal: via }); return r.ok ? { data: await r.arrayBuffer(), cacheControl: r.headers.get('cache-control'), expires: r.headers.get('expires') } : r.status; }, via); if (typeof x !== 'number') return x; if (k > 1 || !RIFIUTI.includes(x)) throw new Error('riquadro ' + x); await attimo(1500 * (k + 1)); }
+  for (let k = 0; ; k++) { const x = await conCalma(async () => { const r = await fetch(url); return r.ok ? { data: await r.arrayBuffer(), cacheControl: r.headers.get('cache-control'), expires: r.headers.get('expires') } : r.status; }, via); if (typeof x !== 'number') return x; if (k > 1 || !RIFIUTI.includes(x)) throw new Error('riquadro ' + x); await attimo(1500 * (k + 1)); }
 }
 /** Percorsi, ricerca e velocità: al sito le coordinate vanno nel corpo, così non restano scritte nei registri del server. */
 export const chiediTT = (via, chiave, u, { signal, corpo } = {}) => chiave === 'sito' ? subito(fetch(casa(), { signal, method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ azione: 'tt', via, u: String(u).replaceAll('+', '%20'), corpo }) }))
