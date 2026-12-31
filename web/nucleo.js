@@ -44,8 +44,9 @@ const mezzoV = (q) => ({ auto: 'auto', moto: 'motorcycle', piedi: 'pedestrian' }
 const verso1 = (q) => q.direzione >= 0 && q.modo !== 'piedi' ? { heading: Math.round(q.direzione) % 360, heading_tolerance: 60 } : {}, SV = 'https://valhalla1.openstreetmap.de';
 /** Per ognuno dei posti [l]: quanto ci vuole ad arrivarci da [q.da] e quanto si allunga per andare in [q.a], in secondi e senza traffico. Serve a scegliere il più comodo fra tanti con due domande sole. */
 export async function tempiSosta(q, l, attesa = 4500) {
-  const c = mezzoV(q), P = ([lon, lat]) => ({ lon, lat }), chiedi = async (sources, targets) => { const x = await fetch(SV + '/sources_to_targets', { method: 'POST', body: JSON.stringify({ sources, targets, costing: c, costing_options: { [c]: sceltaV(q) } }), signal: AbortSignal.timeout(attesa) }); if (!x.ok) throw new Error('tempi ' + x.status); return (await x.json()).sources_to_targets; };
-  const [[va], poi] = await Promise.all([chiedi([{ ...P(q.da), ...verso1(q) }], [...l.map(P), P(q.a)]), chiedi(l.map(P), [P(q.a)])]), dritto = va.at(-1).time;
+  const c = mezzoV(q), P = ([lon, lat]) => ({ lon, lat }), posti = l.map((p) => ({ ...P(p), search_filter: { max_road_class: 'primary', exclude_ramp: true } })), chiedi = async (sources, targets) => { const x = await fetch(SV + '/sources_to_targets', { method: 'POST', body: JSON.stringify({ sources, targets, costing: c, costing_options: { [c]: sceltaV(q) } }), signal: AbortSignal.timeout(attesa) }); if (!x.ok) throw new Error('tempi ' + x.status); return (await x.json()).sources_to_targets; };
+  // un bar accanto all'autostrada non si raggiunge dall'autostrada: vale la via da cui si entra
+  const [[va], poi] = await Promise.all([chiedi([{ ...P(q.da), ...verso1(q) }], [...posti, P(q.a)]), chiedi(posti, [P(q.a)])]), dritto = va.at(-1).time;
   return l.map((_, i) => va[i].time > 0 && poi[i][0].time >= 0 ? { va: va[i].time, piu: dritto > 0 ? Math.max(0, va[i].time + poi[i][0].time - dritto) : 0 } : null);
 }
 async function valhalla(q) {
