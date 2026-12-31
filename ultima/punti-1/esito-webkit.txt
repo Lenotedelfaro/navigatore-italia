@@ -9,5 +9,5 @@ OK   quella di prima torna da sola 73
 OK   con i preferiti e le voci di prima
 OK   le spese restano da parte per quando si ritorna alla nuova
 OK   nessun errore nella pagina []
-OK   la chiave non è mai chiesta dalla pagina 214
+OK   la chiave non è mai chiesta dalla pagina 290
 11 prove superate su 11
