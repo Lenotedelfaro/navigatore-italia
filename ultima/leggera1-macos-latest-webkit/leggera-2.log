@@ -1,8 +1,8 @@
 OK  la scelta c’è, e parte su Automatico [18s]
-OK  e ci sta tutta [18s]
+OK  e ci sta tutta [19s]
 OK  Sempre: foto e palazzi anche fuori {"stile":"satellite","foto":true,"palazzi":"visible","pannelli":"satellite","percorso":true,"veicolo":true,"nitida":2} [19s]
-OK  e restano [19s]
-OK  Spenti: mappa semplice anche in paese {"stile":"giorno","foto":false,"palazzi":"none","pannelli":"satellite","percorso":true,"veicolo":true,"nitida":2} [22s]
-OK  ma da fermi resta quello che si è scelto {"stile":"satellite","foto":true,"palazzi":"visible","pannelli":"satellite","percorso":false,"veicolo":true,"nitida":2.5} [22s]
-OK  la scelta si ricorda [22s]
+OK  e restano [20s]
+OK  Spenti: mappa semplice anche in paese {"stile":"giorno","foto":false,"palazzi":"none","pannelli":"satellite","percorso":true,"veicolo":true,"nitida":2} [23s]
+OK  ma da fermi resta quello che si è scelto {"stile":"satellite","foto":true,"palazzi":"visible","pannelli":"satellite","percorso":false,"veicolo":true,"nitida":2.5} [23s]
+OK  la scelta si ricorda [23s]
 TUTTO BENE 7
