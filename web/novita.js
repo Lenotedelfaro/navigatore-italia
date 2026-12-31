@@ -3,11 +3,11 @@ const el = (t, p = {}, ...c) => { const e = Object.assign(document.createElement
 const MIA = +(document.querySelector('meta[name=versione]')?.content ?? 0), sw = navigator.serviceWorker;
 let carta = null, stato = null, chiuso = false, attesa = 0;
 function disegna() {
-  const { fase, nome = '', note = [], parte = 0 } = stato, pronta = fase === 'pronta', persa = fase === 'persa', p = Math.round(parte * 100), icona = document.querySelector('link[rel=apple-touch-icon]')?.href, tasto = (t, c, f) => el('button', { type: 'button', className: c, textContent: t, onclick: f });
+  const { fase, nome = '', note = [], parte = 0 } = stato, pronta = fase === 'pronta', persa = fase === 'persa', p = Math.round(parte * 100), icona = document.querySelector('link[rel=icon]')?.href ?? '', tasto = (t, c, f) => el('button', { type: 'button', className: c, textContent: t, onclick: f });
   if (!carta) { carta = el('section', { id: 'novita' }); carta.setAttribute('role', 'status'); document.querySelector('#posizione').after(carta); }
   if (carta.dataset.fase !== fase + nome) {
-    const i = el('img', { src: icona, alt: '', width: 46, height: 46, onerror: () => { i.onerror = null; i.src = document.querySelector('link[rel=icon]')?.href ?? ''; } }); carta.dataset.fase = fase + nome;
-    carta.replaceChildren(el('div', { className: 'capo' }, i, el('div', {}, el('b', { textContent: pronta ? `PartiOra ${nome}`.trim() + ' è pronta' : persa ? 'Aggiornamento interrotto' : `Arriva PartiOra ${nome}`.trim() }), el('small', { textContent: pronta ? 'Si apre in un attimo, i tuoi dati restano.' : persa ? 'La connessione si è fermata. La versione che usi va bene.' : 'La scarico intanto che usi la mappa.' }))),
+    carta.dataset.fase = fase + nome; // l'icona è dentro la pagina: si vede anche se la rete cade
+    carta.replaceChildren(el('div', { className: 'capo' }, el('img', { src: icona, alt: '', width: 46, height: 46 }), el('div', {}, el('b', { textContent: pronta ? `PartiOra ${nome}`.trim() + ' è pronta' : persa ? 'Aggiornamento interrotto' : `Arriva PartiOra ${nome}`.trim() }), el('small', { textContent: pronta ? 'Si apre in un attimo, i tuoi dati restano.' : persa ? 'La connessione si è fermata. La versione che usi va bene.' : 'La scarico intanto che usi la mappa.' }))),
       ...(note.length ? [el('ul', {}, ...note.slice(0, 3).map((t) => el('li', { textContent: t })))] : []), ...(pronta || persa ? [] : [el('div', { className: 'avanza' }, el('div', { className: 'pista' }, el('i')), el('span'))]),
       el('div', { className: 'azioni' }, ...(pronta ? [tasto('Più tardi', 'mini', nascondi), tasto('Apri adesso', 'mini pieno', apri)] : persa ? [tasto('Chiudi', 'mini', nascondi), tasto('Riprova', 'mini pieno', scarica)] : [tasto('Nascondi', 'mini', nascondi)])));
   }
