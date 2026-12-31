@@ -1,0 +1,6 @@
+=== Napoli-Cosenza
+prima fermo: page.waitForFunction: Timeout 45000ms exceeded.
+ora fermo: page.waitForFunction: Timeout 45000ms exceeded.
+=== Benevento-Campobasso
+prima fermo: page.waitForFunction: Timeout 45000ms exceeded.
+ora fermo: page.waitForFunction: Timeout 45000ms exceeded.
