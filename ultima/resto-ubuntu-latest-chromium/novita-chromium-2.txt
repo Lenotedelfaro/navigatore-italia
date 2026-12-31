@@ -1,6 +1,6 @@
 OK  senza versioni nuove nessun avviso
 OK  si apre subito la copia che c’è
-OK  la barra cresce e non torna indietro: 21 25 29 33 39 41 81 85 89 93 97
+OK  la barra cresce e non torna indietro: 25 29 33 39 44 48 81 85 89 93 97
 OK  poi dice che è pronta: PartiOra 9.1 è pronta Si apre in un attimo, i tuoi dati restano. Ti propongo la strada più adatta: con Itinerari vedi le altre, con tempo e spesa Mentre guidi tocca l’ora di arrivo per cambiare strada Se in viaggio si forma una coda ti propone un’altra strada Più tardi Apri adesso
 OK  con l’icona di PartiOra
 OK  l’avviso sta nello schermo

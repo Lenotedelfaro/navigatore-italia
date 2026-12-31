@@ -1,0 +1,7 @@
+OK  senza versioni nuove nessun avviso
+OK  Cerca aggiornamenti: è già l’ultima
+OK  con una nuova si vede l’avviso
+OK  con la barra: 0 4 9 13 17 21 27 31 36 41 48 53 57 65 71 75 81 85 89 97
+OK  e si apre
+OK  Nascondi lo toglie e non ritorna
+OK  ma la nuova è arrivata
