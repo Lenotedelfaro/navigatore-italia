@@ -1,0 +1,9 @@
+OK  con la sosta ogni itinerario la fa [{"n":"Consigliato","due":2,"t":2985,"somma":2985,"vicino":6.000010173748454e-7}] [["Consigliato",3661],["Autostrada",2985],["Via SP10",5618],["No autostrade",4477]]
+OK  e c’è scritto
+OK  i due pezzi hanno lo stesso colore {"mia":["#1450ff","#1450ff"],"altre":[]}
+OK  in guida: la strada fino alla sosta, e il seguito più chiaro {"mia":["tema"],"altre":["tema"]} {"meta":"Sosta di prova","poi":"Arrivo di prova"}
+OK  le prime strade si vedono subito, le altre si cercano: Consigliato 1 h 01 12,58 € 84 km, bilanciato Autostrada 50 min 19,24 € 92 km, il più veloce Via SP10 1 h 34 9,14 € 86 km, +44 min No autostrade 1 h 15 9,23 € 87 km, +25 min
+OK  intanto il quarto posto resta libero ["Consigliato","Autostrada","Via SP10","No autostrade"]
+OK  la scelta resta anche quando ne arrivano altre ["Consigliato","Autostrada","Via SP10","No autostrade"]
+OK  partendo subito la guida resta pulita
+TUTTO BENE 8
