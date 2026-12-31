@@ -1,0 +1,9 @@
+=== Avellino-Bari
+  base: 1371 ms  2h04 212km com100 ped A16 | 2h27 223km com49 ped SS16 | 2h55 234km com7 SS7
+  prima meta: 611 ms  2h46 239km com47 ped A14
+  seconda meta: 637 ms  2h27 223km com49 ped SS16
+  tutto il mezzo: 676 ms  2h53 251km com30 ped SS16
+  insieme 679 ms
+  un punto a 30%: 1932 ms  2h36 221km com70 ped A14 | 2h55 234km com7 SS7
+  un punto a 70%: 3819 ms  2h17 219km com68 ped A16 | 2h24 224km com73 ped A16
+  meta strada larga: 3027 ms  2h26 229km com85 ped A16 | 2h34 236km com45 ped SS16
