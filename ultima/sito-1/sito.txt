@@ -1,9 +1,9 @@
-il sito risponde in 1.2 secondi
-OK   partiora.html 200 7723187 byte
+il sito risponde in 1.5 secondi
+OK   partiora.html 200 7721901 byte
 OK   privacy.html 200 13380 byte
 OK   partiora-sw.js 200 5545 byte
 OK   la pagina nuova non riceve la chiave 200 ['autore', 'pagina', 'traffico']
-OK   versione vista dal sito 66
+OK   versione vista dal sito 68
 OK   l'app 2.3 riceve ancora il traffico 200
 OK   riquadro del traffico 200 image/png 1241 
 OK   percorso con traffico Napoli-Caserta 200 35140
