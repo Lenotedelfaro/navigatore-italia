@@ -1,11 +1,9 @@
 name: Prova mirata
 on: { push: { branches: [prova-25] } }
 permissions: { contents: write }
-env: { PRIMA: '143022d' }
 jobs:
-  tempi:
+  copia:
     if: ${{ contains(github.event.head_commit.message, 'mirata') }}
-    strategy: { fail-fast: false, matrix: { rete: [2, 5] } }
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -13,11 +11,10 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: |
-          T="$RUNNER_TEMP"; mkdir -p "$T/e/lav" "$T/f" "$T/prima"; git fetch -q --unshallow origin; git archive "$PRIMA" | tar x -C "$T/prima"
-          (cd "$T/e" && npm i --silent esbuild playwright && for k in 1 2 3; do npx playwright install --with-deps chromium >/dev/null && break; done)
-          python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/e/ora.html"; (cd "$T/prima" && python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/e/prima.html"); cp tools/prova/web/*.mjs "$T/e/lav/"
-          for k in 1 2 3 4 5 6; do curl -sS -m 12 -o /dev/null https://www.lenotedelfaro.it/app/nav/privacy.html && break; sleep 15; done
-          cd "$T/e/lav"; RETE=${{ matrix.rete }} timeout 420 node tempi-veri.mjs "$T/f" "2.5.2=$T/e/prima.html" "ora=$T/e/ora.html" || true
+          T="$RUNNER_TEMP"; mkdir -p "$T/e/lav" "$T/f"
+          (cd "$T/e" && npm i --silent esbuild playwright && for k in 1 2 3; do npx playwright install --with-deps webkit >/dev/null && break; done)
+          python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/e/partiora.html"; cp tools/prova/web/*.mjs "$T/e/lav/"; cd "$T/e/lav"
+          PARTI=10 timeout 200 node itinerari.mjs "$T/e/partiora.html" "$T/f" webkit > "$T/f/itinerari-10.log" 2>&1 || true
       - if: always()
-        run: bash tools/consegna-esiti.sh "$RUNNER_TEMP/f" tempi-${{ matrix.rete }}
+        run: rm -rf "$RUNNER_TEMP/f"/profilo-*; bash tools/consegna-esiti.sh "$RUNNER_TEMP/f" copia-webkit
         env: { TOKEN: '${{ github.token }}' }
