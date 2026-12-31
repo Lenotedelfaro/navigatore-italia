@@ -1,0 +1,3 @@
+=== gardesana 28.2 km
+{"tornanti":0,"strette":0,"medie":1,"ms":67,"l":[]} altezze: 4 riquadri, 470 kB
+da 2000 per 3000 metri: 0 voci in 217 secondi, riquadro 0%
