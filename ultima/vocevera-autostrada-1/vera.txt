@@ -1,0 +1,16 @@
+=== autostrada [103,"traffico",{"sigla":"A 1","nome":"Autostrada del Sole"}]
+«voglio fare una sosta in farmacia» 2.2 s: Farmacia della Stazione Centrale, tra 49 chilometri, aperta adesso: un’ora e 5 minuti in più. Ci fermiamo?
+«sosta dal benzinaio» 1.2 s: Tamoil, tra 25 chilometri, Diesel a 2,159: un minuto in più. Ci fermiamo?
+«il benzinaio più economico» 0.9 s: Tamoil, tra 25 chilometri, Diesel a 2,159: un minuto in più. Ci fermiamo?
+«fermati al primo bar» 1.9 s: Vecchia Trattoria Monte Adone, tra 27 chilometri: 47 minuti in più. Ci fermiamo?
+«sosta in area di servizio» 0.8 s: Area di Servizio Badia Ovest, tra 25 chilometri: un minuto in più. Ci fermiamo?
+«dov’è il pronto soccorso» 2.8 s: Pronto Soccorso Ospedale Vergato, tra 28 chilometri: ci arrivi in 29 minuti. Ci fermiamo?
+«mi serve un bancomat» 1.0 s: Bancomat Poste Italiane, tra 35 chilometri: 41 minuti in più. Ci fermiamo?
+«evita le autostrade» 0.8 s: Da qui non trovo una strada senza autostrade
+«quanto mi costerà il viaggio» 0.1 s: Circa 10 euro e 40 di diesel e 9 euro e 70 di pedaggio. Finora hai speso 2 euro
+«quanto carburante consumerò» 0.1 s: Circa 4,9 litri di diesel in tutto. Finora 0,0 litri di diesel
+«quanto dista la prossima curva pericolosa» 0.1 s: Nei prossimi 19 chilometri non vedo curve strette
+«c’è traffico» 0.1 s: La strada è scorrevole
+«ripeti» 0.1 s: Tra 7,5 chilometri, prendi l'uscita a destra per A1var Variante di Valico
+«dove sono» 0.1 s: Sei in A 1, Autostrada del Sole, a Marzabotto
+«portami a Firenze piazza della Signoria» 0.9 s: Cambio destinazione: Piazza della Signoria, Piazza della Signoria, Firenze. Va bene?
