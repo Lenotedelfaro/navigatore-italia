@@ -1,0 +1,22 @@
+    === Foggia
+    prime strade dopo 5.9 s, tutte dopo 5.9 s, richieste [200,200]
+    {"n":"Consigliato","anche":"","min":83,"km":125,"A":62,"ped":7.7,"tot":22.65,"curve":2,"via":"A16","ritardo":0}
+    {"n":"Più corto","anche":"","min":102,"km":114,"A":28,"ped":3.5,"tot":16.72,"curve":19,"via":"SS90","ritardo":0}
+    {"n":"No autostrade","anche":"","min":116,"km":155,"A":0,"ped":0,"tot":17.08,"curve":9,"via":"SS7","ritardo":0}
+OK  con il traffico di adesso
+OK  itinerari: 3 strada in comune, a coppie: 0.35 0.34 0.05
+OK  ognuno con la sua spesa
+OK  la più veloce è in autostrada: 62 %
+OK  quella senza autostrade non ne ha, e non paga
+    Arrivo alle 17:10 Pedaggio circa 7,70 €, diesel circa 7,1 litri 62% autostrada, scorrevole, poche curve Perché: arrivi 19 min prima con 5,92 € in più.
+OK  in viaggio su «Consigliato»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":25,"restava":63,"mia":66,"ritardo":0,"altre":[83,70,111],"giri":[4],"s":1.7}
+    proposta: nessuna proposta richieste [200,200,200]
+OK  toccando l’ora di arrivo: ["Consigliato 1 h 02 18,02 € 100 km, il più veloce strada attuale *","Alternativa 1 h 07 18,03 € 101 km, +4 min per la SP119","Più corto 1 h 20 12,00 € 89 km, +18 min per la SS90","Alternativa 1 h 27 16,42 € 109 km, +25 min per la SP119"] prime strade in 3714 ms, tutte in 3718 ms, richieste 2
+OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 16:54
+    prime strade dopo 2.3 s, tutte dopo 2.3 s, richieste [200,200]
+OK  in viaggio su «No autostrade»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":31,"restava":88,"mia":92,"ritardo":0,"altre":[116,114,134],"giri":[4],"s":0.9}
+    proposta: nessuna proposta richieste [200,200,200]
+OK  toccando l’ora di arrivo: ["Consigliato 1 h 28 13,69 € 124 km, no autostrade strada attuale *","Più veloce 1 h 27 14,80 € 110 km, il più veloce per l’A16","Senza pedaggio 1 h 32 13,74 € 125 km, +5 min per la SP119","Via A16 1 h 46 19,70 € 127 km, +19 min per l’A16"] prime strade in 3187 ms, tutte in 3193 ms, richieste 4
+OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 17:15
+    prime strade dopo 2.3 s, tutte dopo 2.3 s, richieste [200,200]
+OK  da un altro punto si resta senza autostrade né pedaggi [[116,0,false,10224.561634070164],[114,0,false,10368.944653051687],[138,10,false,13544.944830111293]]
