@@ -1,0 +1,23 @@
+=== Benevento-Taranto
+prima fermo: page.waitForFunction: Timeout 45000ms exceeded.
+ora prima strada 3.8 s, tutte 9.8 s: Consigliato 2h59 276km 6€ | Autostrada 2h43 284km 21€ | Via SS407 3h24 323km 2€ | No autostrade 3h30 290km
+ora prima strada 2.5 s, tutte 8.7 s: Consigliato 2h58 276km 6€ | Autostrada 2h42 284km 21€ | Via SS16 3h37 302km | No autostrade 3h27 290km
+   chieste 2: 1169 ms  2h43 284km ped | 2h59 276km ped | 3h24 323km ped
+   chieste 3: 1640 ms  2h43 284km ped | 2h59 276km ped | 3h24 323km ped | 3h41 302km
+   chieste 5: 2587 ms  2h43 284km ped | 2h59 276km ped | 3h24 323km ped | 3h41 302km | 3h06 301km ped | 3h41 341km ped
+   chieste 5 di nuovo: 8596 ms  2h43 284km ped | 2h59 276km ped | 3h24 323km ped | 3h41 302km | 3h06 301km ped | 3h41 341km ped
+   chieste 2 di nuovo: 1205 ms  2h42 284km ped | 2h58 276km ped | 3h23 323km ped
+   chieste senza caselli: 2262 ms  3h27 290km | 3h32 322km | 3h38 303km | 3h48 340km
+   chieste senza autostrade: 3863 ms  5h14 364km | 5h48 344km | 5h45 372km
+=== Avellino-Bari
+prima prima strada 2.1 s, tutte 2.1 s: Più veloce 2h04 212km ped€ | Alternativa 2h28 223km ped€ | Senza pedaggio 2h59 234km
+prima prima strada 6.3 s, tutte 6.3 s: Più veloce 2h03 212km ped€ | Alternativa 2h26 223km ped€ | Senza pedaggio 2h56 230km
+ora prima strada 3.8 s, tutte 7.3 s: Consigliato 2h03 212km 17€ | Bilanciato 2h26 223km 8€ | Alternativa 3h08 238km | No autostrade 2h56 230km
+ora prima strada 5.5 s, tutte 9.7 s: Consigliato 2h03 212km 17€ | Bilanciato 2h27 223km 8€ | Alternativa 3h08 238km | No autostrade 2h56 230km
+   chieste 2: 1110 ms  2h03 212km ped | 2h26 223km ped | 2h56 230km
+   chieste 3: 1632 ms  2h03 212km ped | 2h26 223km ped | 2h56 230km | 3h02 260km
+   chieste 5: 2279 ms  2h03 212km ped | 2h26 223km ped | 2h56 230km | 3h02 260km | 2h51 236km ped | 2h43 227km ped
+   chieste 5 di nuovo: 2457 ms  2h03 212km ped | 2h26 223km ped | 2h56 230km | 3h02 260km | 2h51 236km ped | 2h43 227km ped
+   chieste 2 di nuovo: 1174 ms  2h03 212km ped | 2h27 223km ped | 2h56 230km
+   chieste senza caselli: 1877 ms  2h55 234km | 3h01 263km | 3h08 238km | 3h39 249km
+   chieste senza autostrade: 2108 ms  4h21 261km | 4h32 265km | 4h48 279km | 4h36 293km
