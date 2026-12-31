@@ -1,0 +1,10 @@
+motore webkit 27.2
+OK   regione salvata con i suoi punti Molise salvata: funziona anche senza internet
+OK   i punti della regione restano sul dispositivo 21
+NO   sosta si è fermata: page.waitForSelector: Timeout 90000ms exceeded.
+Call log:
+  - waiting for locator('.via') to be visible
+
+OK   nessun errore nella pagina []
+OK   la chiave non è mai chiesta dalla pagina 102
+4 prove superate su 5
