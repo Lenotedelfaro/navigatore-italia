@@ -31,7 +31,7 @@ function celle(r) { let s = dove.get(r); if (s) return s; s = new Set(); if (r.t
 /** Quanta strada hanno in comune due percorsi, da 0 a 1. */
 export function comune(a, b) { const x = celle(a), y = celle(b); if (!x.size || !y.size) return 0; let n = 0; for (const c of x) if (y.has(c)) n++; return n / Math.min(x.size, y.size); }
 /** Lo stesso viaggio con differenze che non si notano. */
-export const uguali = (a, b) => a === b || Math.abs(a.metri - b.metri) < Math.max(300, a.metri * .15) && comune(a, b) > .88;
+export const uguali = (a, b, quanto = .88) => a === b || Math.abs(a.metri - b.metri) < Math.max(300, a.metri * .15) && comune(a, b) > quanto;
 
 /** I numeri di un percorso. [costo] è quello di auto.js: { v, q, f, p, ped, senza, tot }, null a piedi. */
 export const voce = (r, costo) => ({ r, q: quota(r), curve: curve(r), ped: costo?.ped ?? 0, senza: !!costo?.senza, tot: costo?.v && costo.tot != null ? costo.tot : null, costo });
@@ -56,12 +56,13 @@ const min = (l, f) => l.reduce((a, b) => f(b) < f(a) ? b : a);
  */
 export function scegli(voci, peso = 'equilibrio') {
   const ora = PESI[peso] ?? PESI.equilibrio, v = []; if (!voci.length) return [];
-  for (const x of [...voci].sort((a, b) => punti(a, ora) - punti(b, ora))) if (!v.some((y) => uguali(y.r, x.r))) v.push(x);
-  const o = { c: v[0] }, nomi = {}, alte = v.filter((x) => x.q > .6), liberi = v.filter((x) => x.q < .01 && !x.r.pedaggio); let anche = '';
+  const fila = [...voci].sort((a, b) => punti(a, ora) - punti(b, ora)), nuove = (quanto) => { for (const x of fila) if (!v.includes(x) && !v.some((y) => uguali(y.r, x.r, quanto))) v.push(x); }; nuove(.8);
+  let alte = v.filter((x) => x.q > .6); const tutta = !!alte.length; if (!tutta) alte = v.filter((x) => x.q > .25); if (!alte.length && v.length < 4) nuove(.88); // senza autostrada vanno bene anche strade che si somigliano di più
+  const o = { c: v[0] }, nomi = {}, spesa = (x) => x.tot ?? x.ped, liberi = v.filter((x) => x.q < .01 && !x.r.pedaggio); let anche = '';
   if (alte.length) {
-    o.a = min(alte, (x) => x.r.secondi); if (liberi.length) o.n = min(liberi, (x) => punti(x, ora));
-    const presi = new Set(Object.values(o)), miste = v.filter((x) => !presi.has(x) && x.q >= .01 && x !== o.a); if (miste.length) o.b = miste[0]; else if (o.c !== o.a && o.c !== o.n) { /* la consigliata è già la via di mezzo */ anche = 'Bilanciato'; }
-    if (o.a === o.c) { delete o.a; anche = NOMI.a; } if (o.n === o.c) { delete o.n; anche = NOMI.n; }
+    o.a = tutta ? min(alte, (x) => x.r.secondi) : min(alte, (x) => -x.q); if (!tutta) nomi.a = 'Più autostrada'; const nomeA = nomi.a ?? NOMI.a; if (liberi.length) o.n = min(liberi, (x) => punti(x, ora));
+    const presi = new Set(Object.values(o)), miste = v.filter((x) => !presi.has(x) && x.q >= .1 && !Object.values(o).some((y) => y.r.secondi <= x.r.secondi && spesa(y) <= spesa(x))); if (miste.length) o.b = miste[0]; else if (o.c !== o.a && o.c !== o.n) { /* la consigliata è già la via di mezzo */ anche = 'Bilanciato'; }
+    if (o.a === o.c) { delete o.a; anche = nomeA; } if (o.n === o.c) { delete o.n; anche = NOMI.n; }
     const ora4 = new Set(Object.values(o)), altre = v.filter((x) => !ora4.has(x)); if (ora4.size < 4 && altre.length) { o.d = altre[0]; const s = o.d.r.ref; nomi.d = !o.d.r.pedaggio && [o.c, o.a, o.b, o.n].every((x) => !x || x.r.pedaggio) ? 'Senza pedaggio' : s && Object.values(o).every((x) => x === o.d || x.r.ref !== s) ? 'Via ' + s : 'Alternativa'; }
   } else {
     const tutti = v.slice(0, 4), k = ['c', 'a', 'b', 'd'], usati = new Set(); tutti.forEach((x, i) => { o[k[i]] = x; });
@@ -75,6 +76,6 @@ export const ritardo = (l, s) => s.x.r.secondi - Math.min(...l.map((v) => v.x.r.
 /** Perché è la consigliata, contro la più veloce o, se è lei, contro la più economica. { t: secondi in più, e: euro in meno } oppure null. */
 export function perche(l) {
   const c = l.find((v) => v.k === 'c')?.x, altre = l.filter((v) => v.k !== 'c').map((v) => v.x); if (!c || !altre.length) return null; const spesa = (x) => x.tot ?? x.ped, v = min(altre, (x) => x.r.secondi);
-  if (v.r.secondi < c.r.secondi - 60) return { contro: v, t: c.r.secondi - v.r.secondi, e: spesa(v) - spesa(c) }; const e = min(altre, spesa);
-  return spesa(e) < spesa(c) - .3 ? { contro: e, t: c.r.secondi - e.r.secondi, e: spesa(e) - spesa(c) } : { contro: null, t: 0, e: 0 };
+  const con = (x) => ({ contro: x, t: c.r.secondi - x.r.secondi, e: spesa(x) - spesa(c), curve: x.curve - c.curve });
+  if (v.r.secondi < c.r.secondi - 60) return con(v); const e = min(altre, spesa); return spesa(e) < spesa(c) - .3 ? con(e) : { contro: null, t: 0, e: 0, curve: 0 };
 }
