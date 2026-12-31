@@ -203,6 +203,7 @@ async function percorribili(q, chiave, vietate, risponde) {
   return { rs: primi, chiusa: chiusi[0].nome };
 }
 export async function calcola(q, chiave, vietate, locale) {
+  if (q.soloTraffico) { const x = await percorribili(q, chiave, vietate); if (x.chiusa || !x.rs.length) throw new Error('nessuna strada aperta'); return { rs: x.rs, fonte: 'traffico', nota: x.nota ?? '' }; } // la prima strada, mentre la richiesta intera è ancora in viaggio
   let rs, fonte, nota = '', dubbio = null; const piedi = q.modo === 'piedi'; // a piedi contano sentieri e scale, che OpenStreetMap conosce meglio
   let riserva = null; const senza = () => riserva ??= senzaTraffico(q, vietate, locale);
   if (chiave && !piedi && navigator.onLine !== false && !q.soloQui) try {

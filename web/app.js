@@ -100,7 +100,7 @@ let guasti = 0; mappa.on('error', (e) => { if (!riquadri && e.sourceId === 'mapp
 setTimeout(() => riquadri || window.mappaAssente?.(), 15000);
 const mezzo = window.mezzo = new Mezzo();
 const usato = () => S.opz.modo === 'auto' ? S.auto : S.opz.modo, tinta = () => S.colore[usato()] ?? '#c92f1f';
-let percorsi = [], scelto = 0, lista = [], tutte = null, cercaAltre = false, giroVie = 0, strategia = null; // [lista]: gli itinerari proposti, nello stesso ordine di [percorsi]; [tutte]: le strade fra cui si scelgono
+let percorsi = [], scelto = 0, lista = [], tutte = null, cercaAltre = false, mancano = false, giroVie = 0, strategia = null; // [lista]: gli itinerari proposti, nello stesso ordine di [percorsi]; [tutte]: le strade fra cui si scelgono; [mancano]: è arrivata solo la prima, le altre no
 let meta = null, fonte = '', guida = null, demo = null;
 const linea = (r, colore) => ({ type: 'Feature', properties: colore ? { colore } : {}, geometry: { type: 'LineString', coordinates: r?.pts ?? [] } });
 const PERCORSA = '#8b97a4';
@@ -259,7 +259,7 @@ function quiNonSiPassa() {
 function disegna() {
   if (!mappa.getSource('percorso')) return;
   // la strada dopo la sosta: intera mentre si sceglie, più chiara mentre si va alla sosta
-  const col = (i) => guida || lista.length < 2 || !lista[i] ? null : colori()[lista[i].k], tratti = (i) => { const t = !guida && lista[i]?.x.r.tratti; return t ? t.map((x) => linea(x, col(i))) : [linea(percorsi[i], col(i))]; };
+  const col = (i) => guida || lista.length < 2 && !cercaAltre || !lista[i] ? null : colori()[lista[i].k], tratti = (i) => { const t = !guida && lista[i]?.x.r.tratti; return t ? t.map((x) => linea(x, col(i))) : [linea(percorsi[i], col(i))]; };
   const mie = percorsi[scelto] ? [...tratti(scelto), ...(tratto2 && !(!guida && lista[scelto]?.x.r.tratti) ? [linea(tratto2.r)] : [])] : [linea(visto && !meta ? { pts: visto } : null)], tutte1 = { type: 'FeatureCollection', features: guida ? mie.slice(0, 1) : mie };
   mappa.getSource('percorso').setData(tutte1.features.length === 1 ? tutte1.features[0] : tutte1); mappa.getSource('alternative').setData({ type: 'FeatureCollection', features: guida ? [...mie.slice(1), ...(proposta ? [linea(proposta.r, colori().b)] : [])] : percorsi.flatMap((_, i) => i === scelto ? [] : tratti(i)) }); if (guida || !lista.length) etichette();
   mappa.getSource('meta').setData({ type: 'FeatureCollection', features: [sosta && punto(sosta.p, { icona: 'tappa' }), finale && punto(finale.p, { icona: 'arrivo' }), meta && meta !== sosta && punto(meta.p, { icona: 'arrivo' })].filter(Boolean) });
@@ -591,13 +591,17 @@ async function vaiA(l) {
   const da = S.partenza?.p ?? S.qui;
   if (!da) { gps(); mappa.flyTo({ center: l.p, zoom: 13, pitch: 0 }); disegna(); foglio('Attendo la tua posizione. Se il dispositivo non la fornisce, scegli tu la partenza.'); return; }
   foglio('Calcolo il percorso…'); disegna();
-  const io = ++giroVie, vivo = () => meta === l && !guida && io === giroVie, dirUna = S.vel > 2 && !S.partenza ? S.rotta : -1, x = sosta, k = chiaveT(); tutte = null; lista = []; aMano = null; cercaAltre = false;
+  const io = ++giroVie, vivo = () => meta === l && !guida && io === giroVie, dirUna = S.vel > 2 && !S.partenza ? S.rotta : -1, x = sosta, k = chiaveT(); tutte = null; lista = []; aMano = null; cercaAltre = mancano = false;
   try {
     const primo = x ? null : (r) => { if (vivo() && !percorsi.length) { tutte = { a: [r] }; fonte = 'offline'; nota = ''; cercaAltre = true; ordina(); inquadra(); } };
-    const v = chiuse(2500), reg = regioni.calcolo() ? regioni : null, r = await calcola({ ...S.opz, da, a: x ? x.p : l.p, direzione: dirUna, primo }, k, v, reg); if (!vivo()) return; // una richiesta sola: porta già le alternative
+    const v = chiuse(2500), reg = regioni.calcolo() ? regioni : null;
+    // il servizio dà la strada migliore in mezzo secondo, e le altre in uno o due: si chiedono insieme, e intanto si vede già la prima
+    if (!x && k && S.opz.modo !== 'piedi' && !S.opz.panoramiche && navigator.onLine !== false) calcola({ ...S.opz, da, a: l.p, direzione: dirUna, quanti: 0, attesa: 7000, soloTraffico: true }, k, chiuse(700), null).then((s) => { if (!vivo() || pronte) return; tutte = { a: s.rs.slice(0, 1) }; fonte = s.fonte; nota = s.nota; cercaAltre = true; ordina(); inquadra(); if (!strada.pronta()) ricontrolla(l); }, () => {}); // se l'elenco delle strade chiuse sta ancora arrivando non lo aspetta: si ricontrolla dopo, anche se si è già partiti
+    let pronte = false, r = await calcola({ ...S.opz, da, a: x ? x.p : l.p, direzione: dirUna, primo }, k, v, reg); if (io === giroVie) cercaAltre = false; if (!vivo()) return;
+    if (r.fonte !== 'traffico' && tutte && fonte === 'traffico') { r = { rs: tutte.a, fonte, nota }; mancano = true; } // la prima ha il traffico, le altre no: non si mescolano
     const r2 = x && await calcola({ ...S.opz, da: x.p, a: l.p, direzione: -1 }, k, v, reg); if (!vivo()) return;
-    setTimeout(stradeQui, 1500); tutte = { a: r.rs, b: r2?.rs, fonte2: r2?.fonte }; fonte = !r2 || r.fonte === r2.fonte ? r.fonte : 'offline'; nota = [r.nota, r2?.nota].filter(Boolean).join(' '); cercaAltre = false; ordina(); inquadra(); if (!strada.pronta()) ricontrolla(l);
-  } catch (e) { console.warn(e); cercaAltre = false; if (e.message === 'annullato' || !vivo()) return; foglio(regioni.attiva() || navigator.onLine === false ? e.message : x ? 'Con questa sosta non trovo un percorso. Prova a toglierla, o a togliere qualche divieto.' : 'Con queste opzioni non trovo un percorso. Prova a togliere qualche divieto.'); }
+    pronte = true; setTimeout(stradeQui, 1500); tutte = { a: r.rs, b: r2?.rs, fonte2: r2?.fonte }; fonte = !r2 || r.fonte === r2.fonte ? r.fonte : 'offline'; nota = [r.nota, r2?.nota].filter(Boolean).join(' '); cercaAltre = false; ordina(); inquadra(true); if (!strada.pronta()) ricontrolla(l);
+  } catch (e) { console.warn(e); cercaAltre = false; if (e.message === 'annullato' || !vivo()) return; if (tutte && lista.length) { mancano = true; ordina(); return; } foglio(regioni.attiva() || navigator.onLine === false ? e.message : x ? 'Con questa sosta non trovo un percorso. Prova a toglierla, o a togliere qualche divieto.' : 'Con queste opzioni non trovo un percorso. Prova a togliere qualche divieto.'); }
 }
 /** Su un telefono che non ha ancora l'elenco delle strade chiuse gli itinerari si mostrano lo stesso, e si ricontrollano appena l'elenco arriva. */
 async function ricontrolla(l) {
@@ -644,10 +648,13 @@ async function chiuse(attesa = 9000) { const [v, s] = await Promise.all([Promise
 /** Fa stare una zona nella parte libera dello schermo. Lo spazio che la mappa tiene quando segue chi guida va tolto prima: si sommerebbe, e su un telefono non resterebbe posto. */
 function abbraccia(b, o) {
   try {
-    const d = mappa.getContainer(); mappa.stop(); mappa.jumpTo({ center: mappa.getPitch() < 45 ? mappa.unproject([d.clientWidth / 2, d.clientHeight / 2]) : mappa.getCenter(), padding: { top: 0, bottom: 0, left: 0, right: 0 } }); mappa.fitBounds(b, { pitch: 0, bearing: 0, ...o });
+    const d = mappa.getContainer();
+    if (o.resta && !mappa.isMoving()) { const q = b.toArray().map((c) => mappa.project(c)), p = o.padding, c = mappa.cameraForBounds(b, { pitch: 0, bearing: 0, padding: p }); if (c && Math.abs(c.zoom - mappa.getZoom()) < .4 && q[0].x >= p.left - 12 && q[1].x <= d.clientWidth - p.right + 12 && q[1].y >= p.top - 12 && q[0].y <= d.clientHeight - p.bottom + 12) return; }
+    mappa.stop(); mappa.jumpTo({ center: mappa.getPitch() < 45 ? mappa.unproject([d.clientWidth / 2, d.clientHeight / 2]) : mappa.getCenter(), padding: { top: 0, bottom: 0, left: 0, right: 0 } }); mappa.fitBounds(b, { pitch: 0, bearing: 0, ...o });
   } catch (e) { console.warn('inquadratura', e); } // un percorso trovato si mostra anche se la mappa non riesce a spostarsi
 }
-function inquadra() { tocco(); crediti(); const b = new maplibregl.LngLatBounds(); (guida || !lista.length ? [...percorsi, ...(tratto2 ? [tratto2.r] : [])] : lista.flatMap((v) => v.x.r.tratti ?? [v.x.r])).forEach((r) => r.pts.forEach((p) => b.extend(p))); if (!b.isEmpty()) abbraccia(b, { duration: 600, padding: steso.matches ? { left: aSinistra() + 80, top: 40, right: 80, bottom: 24 } : innerWidth > 800 ? { left: 470, top: 60, right: 90, bottom: 60 } : { left: 44, right: 122, top: $('.cerca').offsetHeight ? 112 : 58, bottom: Math.min(innerHeight * .72, $('#itinerari').offsetHeight + 14) } }); etichette(true); }
+/** [resta]: se le strade ci stanno già tutte la mappa non si muove di nuovo. */
+function inquadra(resta) { tocco(); crediti(); const b = new maplibregl.LngLatBounds(); (guida || !lista.length ? [...percorsi, ...(tratto2 ? [tratto2.r] : [])] : lista.flatMap((v) => v.x.r.tratti ?? [v.x.r])).forEach((r) => r.pts.forEach((p) => b.extend(p))); if (!b.isEmpty()) abbraccia(b, { resta, duration: 500, padding: steso.matches ? { left: aSinistra() + 80, top: 40, right: 80, bottom: 24 } : innerWidth > 800 ? { left: 470, top: 60, right: 90, bottom: 60 } : { left: 44, right: 122, top: $('.cerca').offsetHeight ? 112 : 58, bottom: Math.min(innerHeight * .72, $('#itinerari').offsetHeight + 14) } }); etichette(true); }
 function scegli(i) { scelto = i; aMano = lista[i] ?? null; secondo(); disegna(); foglio(); etichette(); }
 /** Il tempo di ogni strada scritto sulla mappa, dove quella strada è più lontana dalle altre. Si tocca per sceglierla. */
 let cartellini = [], attesaCartellini = 0;
@@ -677,10 +684,10 @@ const CROCE = '<svg viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16"/></svg>';
 const panorama = (p) => `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${p[1].toFixed(6)},${p[0].toFixed(6)}`;
 /** Un itinerario da toccare: nome, tempo, spesa, strada. */
 function tessera(v, l, on, fn, ...sotto) {
-  const r = v.x.r, più = itinerari.ritardo(l, v), riga = (n, x) => el('span', { className: 'v' }, el('small', { textContent: n }), el('b', { textContent: typeof x === 'string' ? x : x < 100 ? auto.soldi(x) : `${Math.round(x)} €` })), casello = l.some((x) => x.x.ped > 0 || x.x.r.pedaggio);
+  const r = v.x.r, più = itinerari.ritardo(l, v), riga = (n, x) => el('span', { className: 'v' }, el('small', { textContent: n }), el('b', { textContent: typeof x === 'string' ? x : x < 100 ? auto.soldi(x) : `${Math.round(x)} €` })), casello = l.some((x) => x.x.ped > 0 || x.x.r.pedaggio), strade = itinerari.inBreve(r);
   // il carburante e il pedaggio sono due spese diverse: si leggono una sotto l'altra, e il totale sta nel confronto
   const b = el('button', { type: 'button', className: 'strada', onclick: fn }, el('span', { className: 'n' }, el('i'), v.nome), el('span', { className: 't' }, el('b', { textContent: tempo(r.secondi) }), el('small', {}, kmVia(r.metri), el('br'), più <= 0 ? 'più veloce' : più < 90 ? 'stesso tempo' : '+' + tempo(più))),
-    ...(v.x.tot != null ? [riga(auto.elettrico(v.x.costo) ? 'Corrente' : 'Carburante', v.x.tot - v.x.ped)] : []), ...(casello ? [riga('Pedaggio', v.x.ped > 0 ? v.x.ped : r.pedaggio ? 'non stimato' : '0 €')] : []), ...sotto.filter(Boolean).map((t) => el('small', { textContent: t })));
+    ...(strade ? [el('small', { className: 'dove', textContent: strade })] : []), ...(v.x.tot != null ? [riga(auto.elettrico(v.x.costo) ? 'Corrente' : 'Carburante', v.x.tot - v.x.ped)] : []), ...(casello ? [riga('Pedaggio', v.x.ped > 0 ? v.x.ped : r.pedaggio ? 'non stimato' : '0 €')] : []), ...sotto.filter(Boolean).map((t) => el('small', { textContent: t })));
   b.ariaPressed = !!on; b.style.setProperty('--c', colori()[v.k]); return b;
 }
 function foglio(msg) {
@@ -689,18 +696,18 @@ function foglio(msg) {
   const tre = el('div', { className: 'tre' }, ...Object.entries({ auto: 'Auto', moto: 'Moto', piedi: 'A piedi' }).map(([k, t]) => { const n = o.modo === k && auto.nomeBreve(k), b = el('button', { type: 'button', textContent: t, onclick: () => n ? auto.paginaVeicoli() : cambia('modo', k) }); if (n) { b.append(el('small', { textContent: n })); b.className = 'col-nome'; b.ariaLabel = `${t}, ${n}: cambia veicolo`; } b.ariaPressed = o.modo === k; return b; }));
   const gt = (t, on, fn) => { const b = el('button', { type: 'button', textContent: t, onclick: fn }); b.ariaPressed = !!on; return b; };
   const g = el('div', { className: 'gettoni' }, ...(o.modo === 'piedi' ? [] : [gt('Evita caselli', o.caselli, () => cambia('caselli', !o.caselli)), gt('Evita autostrade', o.autostrade, () => cambia('autostrade', !o.autostrade)), gt('Panoramiche', o.panoramiche, () => cambia('panoramiche', !o.panoramiche))]), gt(['Sterrate: evita', 'Sterrate: consenti', 'Sterrate: preferisci'][o.sterrate], o.sterrate, () => cambia('sterrate', (o.sterrate + 1) % 3)), gt('Evita traghetti', o.traghetti, () => cambia('traghetti', !o.traghetti)));
-  const chiudi = el('button', { type: 'button', ariaLabel: 'Chiudi', innerHTML: '<svg viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16"/></svg>', onclick: () => { f.hidden = true; S.partenza = null; document.body.classList.remove('con-percorso'); meta = sosta = tratto2 = tutte = null; percorsi = []; lista = []; giroVie++; $('#q').value = ''; disegna(); } });
+  const chiudi = el('button', { type: 'button', ariaLabel: 'Chiudi', innerHTML: '<svg viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16"/></svg>', onclick: () => { f.hidden = true; S.partenza = null; document.body.classList.remove('con-percorso'); meta = sosta = tratto2 = tutte = null; percorsi = []; lista = []; cercaAltre = false; giroVie++; $('#q').value = ''; disegna(); } });
   const ci = lista.length && !msg, L = lista[scelto], detto = ci ? auto.notaCosto(lista.map((v) => v.x.costo)) : null, sopra = ['benzinaio', 'farmacia'].includes(meta.tipo);
   const nota1 = (t, evidenza) => el('p', { className: 'nota' + (evidenza ? ' evidenza' : ''), textContent: t });
   // tutte le strade subito, una sotto l'altra con Parti; il resto si legge scorrendo
-  const tante = lista.length > 1, riquadri = !ci ? [] : [el('div', { className: 'strade', role: 'group', ariaLabel: 'Itinerari' }, ...lista.map((v, i) => tessera(v, lista, i === scelto, () => scegli(i))))];
+  const tante = lista.length > 1, riquadri = !ci ? [] : [el('div', { className: 'strade', role: 'group', ariaLabel: 'Itinerari' }, ...lista.map((v, i) => tessera(v, lista, i === scelto, () => scegli(i))), ...(cercaAltre ? ['Cerco altre strade…', ''].map((t) => el('div', { className: 'strada vuota' }, el('small', { textContent: t }))) : []))];
   const orari = fonte === 'traffico' ? `Traffico delle ${oraBreve()}, dati TomTom.` : fonte === 'offline' ? 'Calcolato sul dispositivo, con i tempi tipici di quest’ora.' : 'Tempi tipici per quest’ora: il traffico in tempo reale non è disponibile.';
   const note = !ci ? [] : detto?.invito ? [el('button', { type: 'button', className: 'link', textContent: detto.t, onclick: () => auto.paginaVeicoli() }), nota1(orari)] : [nota1((detto ? detto.t + ' ' : '') + orari)];
   const pronto = ci && S.partenza ? [el('button', { type: 'button', className: 'grande', textContent: 'Avvia la simulazione', onclick: () => parti(true) })] : [el('button', { type: 'button', className: 'grande', textContent: 'Parti', onclick: () => parti(false) })];
   f.replaceChildren(el('div', { className: 'testa' }, el('h2', { textContent: meta.nome }), stella(), chiudi), ...(S.partenza ? [el('p', { className: 'nota', style: 'margin:-8px 0 10px', textContent: 'Simulazione da ' + S.partenza.nome })] : []),
     ...(sosta ? [el('div', { className: 'tappa' }, el('span', { textContent: 'Con sosta: ' + sosta.nome }), el('button', { type: 'button', ariaLabel: 'Togli la sosta', innerHTML: CROCE, onclick: () => { sosta = null; vaiA(meta); } }))] : []), ...(sopra ? dettagli(meta) : []), tre,
-    ...(msg ? [nota1(msg)] : riquadri), ...(ci && nota ? [nota1(nota, true)] : []), ...(ci && lista.length === 1 && !cercaAltre && o.modo !== 'piedi' && !o.panoramiche ? [nota1('Qui non ho trovato altre strade che abbiano senso.')] : []),
-    ...(ci ? [el('div', { className: 'riga pronti' }, ...pronto, ...(tante && o.modo !== 'piedi' ? [el('button', { type: 'button', className: 'grande', textContent: 'Confronta', onclick: paginaConfronto })] : []), ...(S.partenza ? [] : [el('button', { type: 'button', className: 'grande', textContent: 'Simula', onclick: () => parti(true) })]))] : []),
+    ...(msg ? [nota1(msg)] : riquadri), ...(ci && nota ? [nota1(nota, true)] : []), ...(ci && lista.length === 1 && !cercaAltre && o.modo !== 'piedi' && !o.panoramiche ? [nota1(mancano ? 'Le altre strade non sono arrivate: questa è la più veloce adesso.' : 'Qui non ho trovato altre strade che abbiano senso.')] : []),
+    ...(ci ? [el('div', { className: 'riga pronti' }, ...pronto, ...((tante || cercaAltre) && o.modo !== 'piedi' ? [el('button', { type: 'button', className: 'grande', textContent: 'Confronta', disabled: !tante, onclick: paginaConfronto })] : []), ...(S.partenza ? [] : [el('button', { type: 'button', className: 'grande', textContent: 'Simula', onclick: () => parti(true) })]))] : []),
     g, ...(ci ? [spiega(L)] : []), ...note,
     ...(ci && gente.stato.io?.accordo && S.condividi && !S.partenza && gente.stato.amici.some((a) => a.mostro) ? [nota1('I tuoi amici vedranno questo viaggio.')] : []), ...(sopra ? [] : dettagli(meta)),
     ...(msg?.startsWith('Calcolo') ? [] : [el('div', { className: 'legami' }, el('button', { type: 'button', className: 'link', textContent: 'Partenza sulla mappa', onclick: () => { sceltaPartenza = true; mappa.getCanvas().style.cursor = 'crosshair'; f.hidden = true; etichette(); avviso('Tocca la mappa nel punto di partenza'); } }), el('a', { className: 'link', href: panorama(meta.p), target: '_blank', rel: 'noopener', textContent: 'Foto dell’arrivo' }))]));
@@ -711,8 +718,9 @@ const kmVia = (m) => m < 9950 ? (m / 1000).toLocaleString('it-IT', { maximumFrac
 function spiega(v) {
   const { r, q, curve, ped, senza, costo } = v.x, piedi = S.opz.modo === 'piedi', d = el('div', { className: 'spiega' }), riga = (...c) => d.append(el('div', {}, ...c));
   if (!S.partenza) riga(el('b', { textContent: `Arrivo alle ${oraBreve(Date.now() + r.secondi * 1000)}` }));
+  const strade = itinerari.strade(r); if (strade.length) riga('Strade: ' + strade.map((x) => `${x.nome} (${kmVia(x.metri)})`).join(', '));
   if (!piedi) riga(el('b', { textContent: r.pedaggio ? ped > 0 ? `Pedaggio circa ${auto.soldi(ped)}` : 'Con pedaggio' : 'Senza pedaggio' }), [senza && ped > 0 ? ', più un tratto che non so stimare' : '', costo?.v ? ', ' + auto.litri(costo) : ''].join(''));
-  riga(el('span', { className: 'm', textContent: [q >= .01 ? Math.round(q * 100) + '% autostrada' + (v.k === 'a' && q < .97 ? ', il resto su altre strade' : '') : r.ref || r.via ? 'per ' + (r.ref || r.via) : '', r.ritardo > 60 ? `traffico +${Math.round(r.ritardo / 60)} min` : r.ritardo >= 0 ? 'scorrevole' : '', piedi ? '' : curve > 3 ? curve + ' curve strette' : 'poche curve', r.sterrati > 50 ? metri(r.sterrati) + ' sterrati' : ''].filter(Boolean).join(', ') }));
+  riga(el('span', { className: 'm', textContent: [q >= .01 ? Math.round(q * 100) + '% autostrada' + (v.k === 'a' && q < .97 ? ', il resto su altre strade' : '') : '', r.ritardo > 60 ? `traffico +${Math.round(r.ritardo / 60)} min` : r.ritardo >= 0 ? 'scorrevole' : '', piedi ? '' : curve > 3 ? curve + ' curve strette' : 'poche curve', r.sterrati > 50 ? metri(r.sterrati) + ' sterrati' : ''].filter(Boolean).join(', ') }));
   const p = v.k === 'c' && !piedi && lista.length > 1 ? itinerari.perche(lista) : null, euro = (x) => auto.soldi(Math.abs(x)), minuti = p && tempo(Math.abs(p.t));
   if (p) riga(p.curve >= 15 && Math.abs(p.t) <= 240 ? `Perché: ${p.curve} curve strette in meno${p.t < -60 ? ` e arrivi ${minuti} prima` : p.t > 60 ? `, con ${minuti} in più` : ', nello stesso tempo'}.` : !p.contro ? 'Perché: è la più veloce, e nessuna costa meno.' : p.t > 60 && p.e > .3 ? `Perché: ${minuti} in più, ma spendi ${euro(p.e)} in meno.` : p.t > 60 ? 'Perché: fra tempo, spesa e curve è il compromesso migliore.' : p.t < -60 ? `Perché: arrivi ${minuti} prima con ${euro(p.e)} in più.` : 'Perché: fra tempo, spesa e curve è il compromesso migliore.');
   return d;
@@ -785,7 +793,7 @@ async function paginaStorico(amico = null, quanti = 40, altrui = null, altri = f
 }
 let visto = null;
 function guardaViaggio(v, amico) { // un viaggio passato, disegnato sulla mappa
-  const p = storico.punti(v); D.close(); visto = p.length > 1 ? p : null; meta = null; percorsi = []; lista = []; giroVie++; disegna(); const f = $('#itinerari'), chiudi = () => { f.hidden = true; visto = null; disegna(); }, X2 = el('button', { type: 'button', ariaLabel: 'Chiudi', innerHTML: '<svg viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16"/></svg>', onclick: chiudi }), via = el('button', { type: 'button', className: 'mini', textContent: 'Elimina' }); let si = false; via.onclick = () => { if (!si) { si = true; via.textContent = 'Conferma: elimina'; return; } storico.togli(v.id); chiudi(); paginaStorico(); };
+  const p = storico.punti(v); D.close(); visto = p.length > 1 ? p : null; meta = null; percorsi = []; lista = []; cercaAltre = false; giroVie++; disegna(); const f = $('#itinerari'), chiudi = () => { f.hidden = true; visto = null; disegna(); }, X2 = el('button', { type: 'button', ariaLabel: 'Chiudi', innerHTML: '<svg viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16"/></svg>', onclick: chiudi }), via = el('button', { type: 'button', className: 'mini', textContent: 'Elimina' }); let si = false; via.onclick = () => { if (!si) { si = true; via.textContent = 'Conferma: elimina'; return; } storico.togli(v.id); chiudi(); paginaStorico(); };
   f.replaceChildren(el('div', { className: 'testa' }, el('h2', { textContent: tratta(v) }), X2), el('p', { className: 'nota', style: 'margin-top:0', textContent: `${quando(v.i)}, ${tempo(v.s)}, ${km(v.k)}. In media ${Math.round(v.k / Math.max(1, v.s) * 3.6)} km/h${v.x ? `, al massimo ${v.x}` : ''}.` }), ...(amico ? [] : auto.rigaViaggio(v, () => { chiudi(); guardaViaggio(v); })), ...(p.length ? [el('button', { type: 'button', className: 'grande', textContent: 'Torna in questo posto', onclick: () => { visto = null; vaiA({ nome: v.a, dove: v.cb && v.cb !== v.a ? v.cb : '', p: p.at(-1) }); } })] : []), el('div', { className: 'azioni', style: 'margin-top:10px' }, el('button', { type: 'button', className: 'mini', textContent: 'Altri viaggi', onclick: () => { chiudi(); paginaStorico(amico); } }), ...(amico ? [] : [via]))); f.hidden = false;
   if (visto) { const b = new maplibregl.LngLatBounds(); p.forEach((q) => b.extend(q)); abbraccia(b, { duration: 900, padding: steso.matches ? { left: aSinistra() + 80, top: 40, right: 80, bottom: 24 } : innerWidth > 800 ? { left: 470, top: 60, right: 90, bottom: 60 } : { left: 40, right: 80, top: 90, bottom: Math.min(innerHeight * .45, 340) } }); }
 }
@@ -1042,7 +1050,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) sche
 async function parti(finta) {
   if (!finta) inviaKm();
   if (!finta && S.sensori && (!sensori.serveTocco() || S.moto)) sensori.accendi().then((si) => { if (guida) guida.preciso = si; }).catch(() => {}); if (!finta) regioni.scalda();
-  decidi(); lista = []; tutte = null; giroVie++; if (tratto2 && sosta) { finale = meta; meta = sosta; } else sosta = null; riparte = false; chiudiPunto(); firmaPunti = '';
+  decidi(); lista = []; tutte = null; cercaAltre = false; giroVie++; if (tratto2 && sosta) { finale = meta; meta = sosta; } else sosta = null; riparte = false; chiudiPunto(); firmaPunti = '';
   vigilato = fonte === 'traffico' ? Date.now() : 0; detto = 0; const r = percorsi[scelto]; guida = new Guida(r, S.opz.modo); guida.tappa = !!finale; mostraArrivo(); contaGiro(); auto.inizia(r); azzeraFatta(); aPiedi = null; mezzi(); S.segui = true; prima = null; zg = S.vista === 'strada' ? 19.5 : 17; $('#itinerari').hidden = true; $('#guida').hidden = false; document.body.classList.add('in-guida'); disegna(); nomiSimboli();
   if (S.vocePiu.pacchetto) pacchetti.carica(S.vocePiu.pacchetto).catch(console.warn); schermo(); canale();
   if (!finta) preparaRientri(); strada.sveglia(); $('#b-segnala').hidden = finta || S.opz.modo === 'piedi'; $('#volte').hidden = !finta; $('#b-mezzo').hidden = finta; S.extra = 0; if (!finta) diario.viaggio();
@@ -1153,7 +1161,7 @@ async function inViaggio() {
   const mostra = () => {
     if (!vivo()) return; l = itinerari.scegli(tutte.map((x) => itinerari.voce(x, auto.costo(...(x.tratti ?? [x])))), S.conta); let i = mia ? l.findIndex((v) => v.x.r === mia || itinerari.uguali(v.x.r, mia)) : -1;
     if (mia && i >= 0) l[i] = { ...l[i], x: itinerari.voce(mia, auto.costo(...(mia.tratti ?? [mia]))) }; else if (mia) { l = l.slice(0, 3); i = l.push({ k: ['d', 'b', 'a', 'n', 'c'].find((x) => !l.some((v) => v.k === x)), nome: 'La tua scelta', anche: '', x: itinerari.voce(mia, auto.costo(...(mia.tratti ?? [mia]))) }) - 1; }
-    const qui = coda.tra(r, at), nomi = l.map((v, j) => j === i ? 'strada attuale' : (n => n ? coda.perLa(n) : '')(coda.nome(v.x.r, coda.diverso(v.x.r, qui))));
+    const nomi = l.map((v, j) => j === i ? 'strada attuale' : '');
     finestra(T0, el('div', { className: 'strade', role: 'group', ariaLabel: T0 }, ...l.map((v, j) => tessera(v, l, j === i, () => prendi(v), nomi[j]))), nota1(l.length === 1 ? 'Da qui non trovo altre strade che abbiano senso.' : mia ? 'Tocca una strada per seguirla.' + (f === 'traffico' ? '' : ' Il traffico in tempo reale non è disponibile: i tempi delle altre strade sono quelli tipici di quest’ora.') : `Sulla strada di adesso arrivi alle ${oraBreve(Date.now() + quantoManca() * 1000)}. Toccane un’altra per seguirla.`));
   };
   finestra(T0, nota1('Cerco le strade da qui…')); vigilato = Date.now();

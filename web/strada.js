@@ -29,10 +29,16 @@ export const vietate = () => chiuse ??= (async () => {
 /** Vero se l'elenco c'è già. */
 export const pronta = () => aperto;
 /** Dopo l'avvio l'elenco si apre da solo, così il primo percorso non lo aspetta; se va scaricato si lascia finire prima la mappa. */
-export const prepara = async () => { setTimeout(vietate, await copia('vietate.bin') ? 0 : 10000); };
+export const prepara = async () => { segnalate(); setTimeout(vietate, await copia('vietate.bin') ? 0 : 10000); };
 /** Tratti dove gli iscritti hanno detto che non si passa. */
-let dette = [], quando = 0; export async function segnalate() {
-  if (Date.now() - quando > 6 * 36e5) { try { const x = await fetch(window.SITO ?? 'api.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"azione":"chiuse"}', signal: AbortSignal.timeout(6000) }), y = x.clone(), j = await x.json(); if (j.chiuse) { dette = j.chiuse; quando = Date.now(); conserva('chiuse.json', y); } } catch { /* si usa la copia */ } if (!quando) { quando = Date.now() - 5.8 * 36e5; dette = (await (await copia('chiuse.json'))?.json().catch(() => null))?.chiuse ?? []; } }
+let dette = [], quando = 0, chiedo = null;
+const nuove = () => chiedo ??= (async () => {
+  try { const x = await fetch(window.SITO ?? 'api.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"azione":"chiuse"}', signal: AbortSignal.timeout(6000) }), y = x.clone(), j = await x.json(); if (j.chiuse) { dette = j.chiuse; quando = Date.now(); conserva('chiuse.json', y); } } catch { /* si usa la copia */ }
+  chiedo = null; quando ||= Date.now() - 5.8 * 36e5;
+})();
+/** Si chiedono poco dopo l'avvio; un percorso cercato prima usa quelle dell'ultima volta e non aspetta. */
+export async function segnalate() {
+  if (Date.now() - quando > 6 * 36e5) { const rete = nuove(), c = quando ? null : await copia('chiuse.json').then((r) => r?.json()).catch(() => null); if (c?.chiuse && !quando) dette = c.chiuse; else await rete; }
   return dette;
 }
 /** Scarica tutto e avvisa ogni volta che arriva qualcosa. */
