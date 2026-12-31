@@ -1,0 +1,36 @@
+=== Napoli-Cosenza
+  base: 6565 ms  2h57 312km com100 ped A2 | 3h12 315km com92 ped A2 | 4h54 448km com15 ped A16
+  prima meta: 3225 ms  4h50 407km com41 ped A2
+  seconda meta: 2901 ms  4h23 396km com57 ped A2
+  tutto il mezzo: 3226 ms  4h52 453km com19 ped A16
+  insieme 3229 ms
+  un punto a 30%: 1694 ms  3h24 319km com92 ped A2 | 4h19 342km com62 ped A2
+  un punto a 70%: 1784 ms  4h13 404km com78 ped A2 | 4h36 410km com47 ped SS407
+  senza caselli: 1628 ms  3h48 323km com87 A2 | 4h07 358km com76 A2
+=== Benevento-Campobasso
+  base: 980 ms  0h54 64km com100 SS87 | 1h07 62km com61 SS87 | 1h25 73km com3 SS212
+  prima meta: 1878 ms  1h17 71km com66 SS87
+  seconda meta: 641 ms  1h10 69km com63 SS87
+  tutto il mezzo: 794 ms  1h27 89km com5 SS212
+  insieme 1878 ms
+  un punto a 30%: 965 ms  1h20 83km com78 SS87 | 1h25 73km com3 SS212
+  un punto a 70%: 962 ms  0h57 62km com78 SS87 | 1h03 61km com73 SS87
+  senza caselli: 801 ms  0h54 64km com100 SS87 | 1h07 62km com61 SS87
+=== Firenze-Bologna
+  base: 1192 ms  1h15 104km com100 ped A1var | 1h19 107km com73 ped A1 | 2h22 132km com2 ped SS64
+  prima meta: 732 ms  2h07 123km com55 ped SR325
+  seconda meta: 735 ms  1h59 130km com57 ped A1
+  tutto il mezzo: 734 ms  2h12 136km com33 ped SS64
+  insieme 736 ms
+  un punto a 30%: 703 ms  1h44 109km com58 ped A1var | 2h07 124km com49 ped A1
+  un punto a 70%: 856 ms  2h02 118km com44 ped SP7 | 2h05 121km com63 ped A1
+  senza caselli: 949 ms  2h24 117km com1 SP7 | 2h33 121km com19 SP325
+=== Milano-Genova
+  base: 1270 ms  1h45 144km com100 ped A7 | 1h49 161km com54 ped A26 | 2h17 212km com1 ped A26
+  prima meta: 775 ms  2h06 160km com72 ped A7
+  seconda meta: 623 ms  1h49 161km com54 ped A26
+  tutto il mezzo: 775 ms  2h17 193km com21 ped A26
+  insieme 777 ms
+  un punto a 30%: 899 ms  2h06 160km com72 ped A7 | 2h17 212km com1 ped A26
+  un punto a 70%: 1893 ms  1h49 161km com54 ped A26 | 1h58 179km com48 ped A26
+  senza caselli: 1171 ms  3h19 164km com15 SP35 | 3h42 186km com4 SP456
