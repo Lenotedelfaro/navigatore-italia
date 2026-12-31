@@ -1,0 +1,10 @@
+OK  otto veicoli disegnati [308,302,285,326,316,280,236,28] [7s]
+OK  il Garage aperto tiene la sua memoria grafica [{"persa":false,"trame":51,"forme":92},{"persa":false,"trame":73,"forme":428}] [7s]
+OK  chiuso il Garage si libera tutta, e la mappa non se ne accorge [{"persa":false,"trame":51,"forme":92},{"persa":true,"trame":5,"forme":5}] [7s]
+OK  riaperto si rivedono [308,302,285,326,316,280,236,28] [8s]
+OK  scegliendo un altro veicolo restano [308,302,285,326,316,280,236,28] [10s]
+OK  senza aprirne altri [{"persa":false,"trame":51,"forme":92},{"persa":true,"trame":5,"forme":5},{"persa":false,"trame":73,"forme":428}] [10s]
+OK  anche passando a un’altra pagina si libera [{"persa":false,"trame":51,"forme":92},{"persa":true,"trame":5,"forme":5},{"persa":true,"trame":5,"forme":5}] [10s]
+OK  aperto e chiuso di corsa: niente resta indietro [{"persa":false,"trame":51,"forme":92},{"persa":true,"trame":5,"forme":5},{"persa":true,"trame":5,"forme":5},{"persa":true,"trame":5,"forme":5}] [12s]
+OK  sulla mappa resta in memoria solo il veicolo in uso {"tieni":["suv","citycar","crossover","suv"],"forme":92} [14s]
+TUTTO BENE 9
