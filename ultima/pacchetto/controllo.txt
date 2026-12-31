@@ -1,0 +1,25 @@
+ok nome it.navigatore.italia
+   versione android:versionCode="1062" android:versionName="2.9" android:targetSdkVersion="36"
+ok non è una versione di prova
+ok senza REQUEST_INSTALL_PACKAGES
+ok senza UPDATE_PACKAGES_WITHOUT_USER_ACTION
+ok senza MANAGE_EXTERNAL_STORAGE
+ok senza ACCESS_BACKGROUND_LOCATION
+ok Android Auto dichiarato
+ok senza pezzi di prova
+   permessi: INTERNET ACCESS_NETWORK_STATE ACCESS_COARSE_LOCATION ACCESS_FINE_LOCATION FOREGROUND_SERVICE FOREGROUND_SERVICE_LOCATION POST_NOTIFICATIONS RECORD_AUDIO RECEIVE_BOOT_COMPLETED androidx.car.app.NAVIGATION_TEMPLATES androidx.car.app.ACCESS_SURFACE ACCESS_WIFI_STATE it.navigatore.italia.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION 
+   arm64-v8a: 5 librerie
+   armeabi-v7a: 5 librerie
+   x86: 5 librerie
+   x86_64: 5 librerie
+ok 16 KB: arm64-v8a/libandroidx.graphics.path.so
+ok 16 KB: arm64-v8a/libfilament-jni.so
+ok 16 KB: arm64-v8a/libfilament-utils-jni.so
+ok 16 KB: arm64-v8a/libgltfio-jni.so
+ok 16 KB: arm64-v8a/libmaplibre.so
+ok 16 KB: x86_64/libandroidx.graphics.path.so
+ok 16 KB: x86_64/libfilament-jni.so
+ok 16 KB: x86_64/libfilament-utils-jni.so
+ok 16 KB: x86_64/libgltfio-jni.so
+ok 16 KB: x86_64/libmaplibre.so
+TUTTO BENE

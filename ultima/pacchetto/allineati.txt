@@ -1,0 +1,2 @@
+/tmp/ap/splits/base-x86_64.apk allineato
+/tmp/ap/splits/base-arm64_v8a.apk allineato
