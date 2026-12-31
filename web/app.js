@@ -648,6 +648,7 @@ function scegli(i) { scelto = i; aMano = lista[i] ?? null; secondo(); disegna();
 let cartellini = [], attesaCartellini = 0;
 function etichette(aspetta) {
   clearTimeout(attesaCartellini); if (aspetta) { for (const c of cartellini) c.remove(); cartellini = []; attesaCartellini = setTimeout(etichette, 1000); return; }
+  if (mappa.isMoving() && !guida && lista.length > 1) { for (const c of cartellini) c.remove(); cartellini = []; attesaCartellini = setTimeout(etichette, 150); return; } // a mappa ferma, altrimenti finirebbero nel posto sbagliato
   for (const c of cartellini) c.remove(); cartellini = []; if (guida || lista.length < 2 || $('#itinerari').hidden) return;
   const f = $('#itinerari').getBoundingClientRect(), stretto = f.width > innerWidth * .8, giu = stretto ? f.top - 8 : innerHeight - 12, sx = stretto ? 44 : f.right + 44, dx = innerWidth - (stretto ? 158 : 110), su = stretto ? 104 : 44, posti = [];
   const P = lista.map((v) => (v.x.r.tratti ?? [v.x.r]).flatMap((r) => { const k = Math.max(1, Math.round(r.pts.length / 260)); return r.pts.filter((_, i) => i % k === 0).map((p) => ({ p, q: mappa.project(p) })); }).filter(({ q }) => q.x > -50 && q.x < innerWidth + 50 && q.y > -50 && q.y < innerHeight + 50)), C = colori();
