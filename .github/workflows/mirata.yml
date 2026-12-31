@@ -2,34 +2,14 @@ name: Prova mirata
 on: { push: { branches: [prova-25] } }
 permissions: { contents: write }
 jobs:
-  schermi:
+  sito:
     if: ${{ contains(github.event.head_commit.message, 'mirata') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
       - run: |
-          T="$RUNNER_TEMP"; mkdir -p "$T/e/lav" "$T/f"; (cd "$T/e" && npm i --silent esbuild playwright && for k in 1 2 3; do npx playwright install --with-deps webkit >/dev/null && break; done)
-          python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/e/partiora.html"; cp tools/prova/web/*.mjs "$T/e/lav/"; cd "$T/e/lav"
-          for s in 360x740 390x844 320x568 360x740; do mkdir -p "$T/f/$s"; SCHERMO=$s PARTI=7 node itinerari.mjs "$T/e/partiora.html" "$T/f/$s" webkit >> "$T/f/schermi-$s.log" 2>&1 || true; done
+          mkdir -p "$RUNNER_TEMP/f"; python3 tools/prova/sito-vero.py 68 partiora.html=733639bf662e9e368978afdd75a44ec799ab660a1c6c298ba872640089cb283e privacy.html=d9b3ff23774065be6888e2b2f8033b43236c0adc0376c4badb0491108e9f1670 partiora-sw.js=ee5e1e8f1ebc146a579a69ebb518a02feab465a50b37253ed4ff1405b941fa2a > "$RUNNER_TEMP/f/sito.txt" 2>&1 || true; cat "$RUNNER_TEMP/f/sito.txt"
       - if: always()
-        run: bash tools/consegna-esiti.sh "$RUNNER_TEMP/f" schermi
-        env: { TOKEN: '${{ github.token }}' }
-  veri:
-    if: ${{ contains(github.event.head_commit.message, 'mirata') }}
-    strategy: { fail-fast: false, max-parallel: 1, matrix: { n: [2, 3, 8] } }
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - run: |
-          T="$RUNNER_TEMP"; mkdir -p "$T/e/lav" "$T/f"; M=chromium; [ ${{ matrix.n }} -ge 8 ] && M=webkit
-          (cd "$T/e" && npm i --silent esbuild playwright && for k in 1 2 3; do npx playwright install --with-deps $M >/dev/null && break; done); python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/e/partiora.html"; cp tools/prova/web/*.mjs "$T/e/lav/"
-          cd "$T/e/lav"; SU=no; for k in 1 2 3 4 5 6; do curl -sS -m 12 -o /dev/null https://www.lenotedelfaro.it/app/nav/privacy.html && SU=si && break; sleep 20; done; echo "sito raggiungibile: $SU" | tee "$T/f/sito.txt"; [ $SU = si ] && N=${{ matrix.n }} node itinerari-vero.mjs "$T/e/partiora.html" "$T/f" $M || true
-      - if: always()
-        run: bash tools/consegna-esiti.sh "$RUNNER_TEMP/f" veri-${{ matrix.n }}
+        run: bash tools/consegna-esiti.sh "$RUNNER_TEMP/f" sito-1
         env: { TOKEN: '${{ github.token }}' }
