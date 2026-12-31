@@ -1,7 +1,7 @@
-name: Prova della 2.6.2
+name: Prova della 2.6.3
 on: { push: { branches: [prova-25] } }
 permissions: { contents: write }
-env: { PRIMA: 'aceb783' }
+env: { PRIMA: 'b6649d4d' }
 jobs:
   motori:
     if: ${{ !contains(github.event.head_commit.message, 'mirata') }}
@@ -35,9 +35,9 @@ jobs:
       - run: |
           T="$RUNNER_TEMP"; mkdir -p "$T/e" "$T/p" "$T/f" "$T/prima"; git fetch -q --unshallow origin; git archive "$PRIMA" | tar x -C "$T/prima"
           (cd "$T/e" && npm i --silent esbuild playwright && for k in 1 2 3; do timeout 150 npx playwright install --with-deps webkit >/dev/null && break; done)
-          python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/p/v25.html"; (cd "$T/prima" && python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/p/v24.html"); sed 's/\(name="versione" content="\)68/\171/' "$T/p/v24.html" > "$T/p/v24b.html"; sha256sum "$T/p"/* > "$T/f/file.txt"
+          python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/p/v25.html"; (cd "$T/prima" && python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/p/v24.html"); sed 's/\(name="versione" content="\)70/\173/' "$T/p/v24.html" > "$T/p/v24b.html"; sha256sum "$T/p"/* > "$T/f/file.txt"
           mkdir -p "$T/e/lav" && cp tools/prova/web/*.mjs "$T/e/lav/"
-          VERSIONI=68,70,71 SOLO="${{ matrix.solo }}" node "$T/e/lav/punti.mjs" "$T/p" "$T/f" webkit || true
+          VERSIONI=70,72,73 SOLO="${{ matrix.solo }}" node "$T/e/lav/punti.mjs" "$T/p" "$T/f" webkit || true
       - if: always()
         run: bash tools/consegna-esiti.sh "$RUNNER_TEMP/f" punti-${{ matrix.n }}
         env: { TOKEN: '${{ github.token }}' }
