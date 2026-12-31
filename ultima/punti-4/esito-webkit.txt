@@ -9,5 +9,5 @@ OK   la distanza si sceglie
 OK   il menu si chiude
 OK   le scelte restano
 OK   nessun errore nella pagina []
-OK   la chiave non è mai chiesta dalla pagina 174
+OK   la chiave non è mai chiesta dalla pagina 143
 11 prove superate su 11
