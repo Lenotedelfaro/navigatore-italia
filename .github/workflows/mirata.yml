@@ -2,19 +2,16 @@ name: Prova mirata
 on: { push: { branches: [prova-25] } }
 permissions: { contents: write }
 jobs:
-  leggera:
+  sito:
     if: ${{ contains(github.event.head_commit.message, 'mirata') }}
-    strategy: { fail-fast: false, matrix: { include: [ { os: ubuntu-latest, p: 'gps' }, { os: ubuntu-24.04, p: '8' }, { os: ubuntu-latest, p: '8 4' }, { os: macos-latest, p: '1 2 3' }, { os: macos-latest, p: '4 5 6' }, { os: macos-latest, p: '7 8 9' } ] } }
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    strategy: { fail-fast: false, matrix: { n: [1, 2, 3, 4, 5] } }
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
       - run: |
-          T="$RUNNER_TEMP"; mkdir -p "$T/e/lav" "$T/f"
-          (cd "$T/e" && npm i --silent esbuild playwright && for k in 1 2 3; do npx playwright install --with-deps webkit >/dev/null && break; done); python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/e/partiora.html"; cp tools/prova/web/*.mjs "$T/e/lav/"
-          cd "$T/e/lav"; if [ "${{ matrix.p }}" = gps ]; then node gps-safari.mjs "$T/e/partiora.html" > "$T/f/gps.txt" 2>&1 || true; exit 0; fi; for p in ${{ matrix.p }}; do mkdir -p "$T/f/$p"; PARTI=$p node leggera.mjs "$T/e/partiora.html" "$T/f/$p" webkit > "$T/f/leggera-$p.log" 2>&1 || true; done
+          mkdir -p "$RUNNER_TEMP/f"; curl -sS -m 12 -o /dev/null https://www.lenotedelfaro.it/app/nav/privacy.html || curl -sS -m 12 -o /dev/null https://www.lenotedelfaro.it/app/nav/privacy.html || { echo "da qui il sito non risponde"; exit 0; }
+          python3 tools/prova/sito-vero.py 74 partiora.html=bd75d250e2a926dc31c9b48346a8eee3a60765fced60a78f3e30313ac6f66318 privacy.html=d9b3ff23774065be6888e2b2f8033b43236c0adc0376c4badb0491108e9f1670 partiora-sw.js=ee5e1e8f1ebc146a579a69ebb518a02feab465a50b37253ed4ff1405b941fa2a > "$RUNNER_TEMP/f/sito.txt" 2>&1 || true; cat "$RUNNER_TEMP/f/sito.txt"
       - if: always()
-        run: bash tools/consegna-esiti.sh "$RUNNER_TEMP/f" safari-${{ matrix.os }}-$(echo ${{ matrix.p }} | tr -d ' ')
+        run: if [ -n "$(ls -A "$RUNNER_TEMP/f")" ]; then bash tools/consegna-esiti.sh "$RUNNER_TEMP/f" sito-${{ matrix.n }}; fi
         env: { TOKEN: '${{ github.token }}' }
