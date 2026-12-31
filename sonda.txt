@@ -1,0 +1,15 @@
+potenza 
+   90.7km 73' A 0% ped 0.00 10.04€ curve 32 SS655
+   99.3km 75' A 0% ped 0.00 10.84€ curve 18 SS407
+   91.9km 90' A 0% ped 0.00 10.11€ curve 100 SP8
+   93.5km 79' A 0% ped 0.00 10.40€ curve 29 SS96bis
+   97.5km 81' A 0% ped 0.00 10.69€ curve 55 SS407
+   108.0km 111' A 0% ped 0.00 11.96€ curve 148 SS169
+   90.7km 73' A 0% ped 0.00 10.04€ curve 32 SS655
+   99.3km 75' A 0% ped 0.00 10.84€ curve 18 SS407
+   91.9km 90' A 0% ped 0.00 10.11€ curve 100 SP8
+   93.5km 79' A 0% ped 0.00 10.40€ curve 29 SS96bis
+   96.8km 90' A 0% ped 0.00 10.90€ curve 64 SS96bis
+   92.6km 98' A 0% ped 0.00 10.34€ curve 127 SP8
+   100.9km 107' A 0% ped 0.00 11.35€ curve 111 SP8
+   >> Consigliato/Più veloce 1 h 13 | Meno curve 1 h 15 | Via SS96bis 1 h 19 | Via SS407 1 h 21 prezzo 2.089
