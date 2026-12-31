@@ -23,7 +23,7 @@ async function cerca(forza) {
 /** La pagina sa che c'è una versione nuova: se è già qui basta dirlo, altrimenti si scarica. */
 async function chiesta(e) {
   const qui = async () => scheda(await (await (await caches.open(COPIA)).match(PAGINA))?.text() ?? '');
-  try { await lavoro?.catch(() => {}); let c = await qui(); if (!(c.n > e.data.mia)) { await rinnova(true); c = await qui(); } e.source.postMessage(c.n > e.data.mia ? { novita: 'pronta', ...c } : { novita: 'niente' }); } catch { e.source.postMessage({ novita: 'persa' }); }
+  try { await lavoro; let c = await qui(); if (!(c.n > e.data.mia)) { await rinnova(true); c = await qui(); } e.source.postMessage(c.n > e.data.mia ? { novita: 'pronta', ...c } : { novita: 'niente' }); } catch { e.source.postMessage({ novita: 'persa' }); }
 }
 self.addEventListener('message', (e) => { if (e.data === 'rinnova') e.waitUntil(rinnova(true).then(() => e.source.postMessage('nuova')).catch(() => {})); // le pagine fino alla 2.5.1 lo chiedono solo quando sono vecchie
   else if (e.data?.chiedi === 'rinnova') e.waitUntil(chiesta(e)); });
