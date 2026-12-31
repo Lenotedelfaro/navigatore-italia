@@ -1,9 +1,0 @@
-traffico non pronto 0 {"nav":true,"qui":[14.2681,40.8518],"k":""}
-traffico non pronto 1 {"nav":true,"qui":[14.2681,40.8518],"k":""}
-traffico non pronto 2 {"nav":true,"qui":[14.2681,40.8518],"k":""}
-Bari ["online",1]
-foto itinerari
-fermo: locator.click: Timeout 40000ms exceeded.
-Call log:
-  - waiting for getByRole('button', { name: 'Confronta', exact: true })
-

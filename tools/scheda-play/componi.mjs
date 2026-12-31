@@ -1,0 +1,16 @@
+import fs from 'node:fs'; import { createRequire } from 'node:module'; const { chromium } = createRequire('/')('playwright');
+const F = '/home/user/navigatore-italia/tools/scheda-play/foto/', U = '/tmp/scheda/', R = '/home/user/navigatore-italia/app/src/main/res/font/', d = (p, t) => `data:${t};base64,` + fs.readFileSync(p).toString('base64');
+const font = ['bold', 'semibold', 'medium'].map((n, i) => `@font-face{font-family:O;font-weight:${[700, 600, 500][i]};src:url(${d(R + 'overpass_' + n + '.ttf', 'font/ttf')})}`).join('');
+export const L = [
+  ['guida-giorno', 'La strada davanti a te,<br>in 3D'], ['itinerari', 'Tempo, pedaggio e carburante<br>di ogni strada'],
+  ['autostrada', 'Autovelox e aree di servizio<br>prima di arrivarci'], ['benzinai', 'I prezzi<br>dei distributori vicini'],
+  ['guida-notte', 'Di notte<br>riposa gli occhi'], ['moto', 'In auto, in moto<br>o a piedi'], ['offline', 'Mappe salvate,<br>anche senza internet'], ['punti', 'Quello che ti serve<br>lungo la strada']];
+const b = await chromium.launch(), solo = process.argv[2]?.split(',');
+if (!solo || solo.includes('foto')) { const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
+  for (const [i, [n, t]] of L.entries()) { if (!fs.existsSync(F + n + '.jpg')) { console.log('manca', n); continue; }
+    await p.setContent(`<style>${font}*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:linear-gradient(168deg,#0a63d8 0%,#0b4ea2 30%,#061f52 100%);font-family:O}h1{height:330px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font:700 66px/1.18 O;padding-top:22px}img{position:absolute;left:138px;top:352px;width:804px;height:1524px;border-radius:44px;box-shadow:0 0 0 6px #ffffff2e,0 30px 80px #0008}</style><h1><span>${t}</span></h1><img src="${d(F + n + '.jpg', 'image/jpeg')}">`);
+    await p.evaluate(() => Promise.all([document.fonts.ready, document.querySelector('img').decode()])); await p.screenshot({ path: `${U}schermata-${i + 1}-${n}.png` }); } }
+if (!solo || solo.includes('copertina')) { const p = await b.newPage({ viewport: { width: 1024, height: 500 } });
+  await p.setContent(`<style>${font}*{margin:0;box-sizing:border-box}body{width:1024px;height:500px;overflow:hidden;background:#061f52;position:relative;font-family:O}.m{position:absolute;right:0;top:0;width:620px;height:500px;background:url(${d(F + 'copertina.jpg', 'image/jpeg')}) center/cover}.v{position:absolute;inset:0;background:linear-gradient(90deg,#0a3f92 0%,#0a3f92 40%,#0a3f92d0 52%,#0a3f9200 78%),linear-gradient(0deg,#061f5288,#061f5200 45%)}.t{position:absolute;left:64px;top:0;height:500px;display:flex;flex-direction:column;justify-content:center}.i{width:120px;height:120px;border-radius:30px;margin-bottom:22px;box-shadow:0 8px 28px #0007}b{font:700 100px/1 O;color:#fff;letter-spacing:-2px}b i{font-style:normal;color:#ffb000}p{font:600 34px/1.25 O;color:#fff;margin-top:12px}</style><div class="m"></div><div class="v"></div><div class="t"><img class="i" src="${d(U + 'icona-512.png', 'image/png')}"><b>Parti<i>Ora</i></b><p>Il navigatore 3D per l’Italia</p></div>`);
+  await p.evaluate(() => document.fonts.ready); await p.screenshot({ path: U + 'copertina-1024x500.jpg', type: 'jpeg', quality: 95 }); }
+await b.close();

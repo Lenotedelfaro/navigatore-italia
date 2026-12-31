@@ -1,8 +1,0 @@
-Roma ["traffico",2]
-{"V":19,"A":16,"x":[168755.85138742998,3265.205678112048],"da":[12.217098735584361,42.667206870322865]}
-Roma ["traffico",3]
-avviso dopo 5
-foto autostrada
-Roma ["traffico",3]
-avviso dopo 5
-foto autostrada-2
