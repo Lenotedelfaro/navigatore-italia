@@ -1,4 +1,4 @@
-OK  la 70 mostra l’avviso nuovo con la barra: 4 24 28 32 48 52 96
+OK  la 70 mostra l’avviso nuovo con la barra: 4 20 24 28 40 44 84 96
 OK  e poi dice: PartiOra 2.6.3 è pronta Si apre in un attimo, i tuoi dati restano. Itinerari più rapidi: prima si vede il più veloce, poi gli altri In ogni itinerario le strade principali, e carburante e pedaggio separati In guida il cruscotto conta solo il carburante consumato Più tardi Apri adesso
 OK  riaprendo c’è la 72
 OK  e nessun avviso di troppo: 
