@@ -32,7 +32,7 @@ class Conto(private val c: Context) {
     fun silenzioso(a: Activity, fatto: () -> Unit) = entra(a, {}, { if (it == null) fatto() })
 
     private fun usa(x: AuthorizationResult): String? { val t = x.accessToken; if (t.isNullOrEmpty()) return "Accesso Google non riuscito."; drive = dati in x.grantedScopes; gettone = t; preso = System.currentTimeMillis(); return null }
-    private fun errore(e: Exception): String = when ((e as? ApiException)?.statusCode) { 16, 12501 -> "Accesso annullato."; 7 -> "Per accedere serve internet."; 10 -> "Google non riconosce questa versione dell'app: installa quella firmata, da lenotedelfaro.it."; else -> "Accesso Google non riuscito." + ((e as? ApiException)?.let { " (${it.statusCode})" } ?: " Servono i Google Play Services.") }
+    private fun errore(e: Exception): String = when ((e as? ApiException)?.statusCode) { 16, 12501 -> "Accesso annullato."; 7 -> "Per accedere serve internet."; 10 -> "Google non riconosce questa versione dell'app: installa quella " + (if (BuildConfig.DA_SITO) "firmata, da lenotedelfaro.it." else "di Google Play."); else -> "Accesso Google non riuscito." + ((e as? ApiException)?.let { " (${it.statusCode})" } ?: " Servono i Google Play Services.") }
     fun esci() { gettone = "" }
     val attivo get() = gettone.isNotEmpty() && System.currentTimeMillis() - preso < 50 * 60_000L
 

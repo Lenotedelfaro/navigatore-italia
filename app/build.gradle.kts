@@ -29,7 +29,15 @@ android {
             signingConfig = signingConfigs.findByName("mia") ?: signingConfigs.getByName("debug")
         }
     }
-    splits { abi { isEnable = true; reset(); include("arm64-v8a", "armeabi-v7a", "x86_64"); isUniversalApk = false } }
+    // «sito» si aggiorna da sola con aggiornamento.zip; «play» la aggiorna Google Play, che vieta alle app di farlo da sé
+    flavorDimensions += "canale"
+    productFlavors {
+        create("sito") { dimension = "canale"; buildConfigField("boolean", "DA_SITO", "true") }
+        // i numeri del Play stanno sempre sopra quelli del sito: chi ha l'app del sito può passare a quella del Play
+        create("play") { dimension = "canale"; buildConfigField("boolean", "DA_SITO", "false"); versionCode = 1000 + numero }
+    }
+    // nel file per Google Play ci sono tutti i processori: è il Play che manda a ogni telefono solo il suo
+    splits { abi { isEnable = gradle.startParameter.taskNames.none { it.contains("bundle", true) }; reset(); include("arm64-v8a", "armeabi-v7a", "x86_64"); isUniversalApk = false } }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_11; targetCompatibility = JavaVersion.VERSION_11 }
     buildFeatures { compose = true; buildConfig = true }
     androidResources { noCompress += listOf("glb", "pbf") }

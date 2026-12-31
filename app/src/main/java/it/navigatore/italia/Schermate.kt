@@ -562,7 +562,7 @@ private fun chilometri(m: Double) = if (m < 1000) "${Math.round(m / 10) * 10} m"
     Scelte(listOf("auto" to "Automatico", "sempre" to "Risparmia", "mai" to "Normale"), o.batteria) { o.batteria = it }
     T("Il risparmio toglie i palazzi in 3D, rende la mappa meno fluida e abbassa lo schermo nei tratti lunghi senza svolte; un tocco lo riaccende. Guida, voce e avvisi restano uguali. In automatico parte sotto il 25% o con il risparmio energetico del telefono." + if (m.risparmia) " Adesso è attivo." else "", dim = 14.sp, col = k.tenue)
     T("Notifiche", Modifier.padding(top = 8.dp), 19.sp, Forte)
-    Riga("Nuove versioni", "Quando c'è un aggiornamento da installare", o.attiva("avviso-versioni")) { o.imposta("avviso-versioni", it) }
+    if (BuildConfig.DA_SITO) Riga("Nuove versioni", "Quando c'è un aggiornamento da installare", o.attiva("avviso-versioni")) { o.imposta("avviso-versioni", it) }
     Riga("Richieste di amicizia", if (m.amici.iscritto) "Controllate ogni tre ore, per non consumare batteria" else "Serve l'accesso con Google", o.attiva("avviso-amici") && m.amici.iscritto) { if (m.amici.iscritto) o.imposta("avviso-amici", it) else m.avviso = "Prima accedi con Google" }
     T("Quello che l'app impara", Modifier.padding(top = 8.dp), 19.sp, Forte)
     T(m.abitudini.let { a -> (if (a.miei == 0) "Guidando in tutta Italia l'app impara a che velocità si va davvero, ora per ora, e corregge tempi e percorsi." else "Dai tuoi viaggi conosco ${a.miei} tratti di strada.") + if (a.comuni > 0) " Dagli altri iscritti ne arrivano ${a.comuni}." else "" }, dim = 14.sp, col = k.tenue)
@@ -687,14 +687,17 @@ private const val PATTO = "accetti che gli iscritti ti trovino nell'elenco con i
 @Composable private fun SezioneAggiornamenti(m: Motore) { val k = LocalTinte.current; val a = m.aggiornamenti; val ctx = LocalContext.current; val nuova = a.pronta.ifEmpty { a.disponibile }
     Column(Modifier.fillMaxWidth().border(2.dp, k.riga, RoundedCornerShape(16.dp)).padding(14.dp), Arrangement.spacedBy(10.dp)) {
         Column { T("Versione installata", dim = 14.sp, col = k.tenue); T(BuildConfig.VERSION_NAME, dim = 26.sp, peso = Forte) }
-        if (nuova.isNotEmpty()) T("È uscita la versione $nuova", dim = 17.sp, peso = Forte); if (nuova.isNotEmpty() && a.novita.isNotEmpty()) T(a.novita, dim = 15.sp)
-        if (a.stato.isNotEmpty()) T(a.stato, dim = 14.sp, col = k.tenue); if (Aggiornamenti.ultimoEsito.isNotEmpty()) T(Aggiornamenti.ultimoEsito, dim = 14.sp, col = k.terra)
-        if (a.pronta.isNotEmpty()) Bottone("Installa la versione ${a.pronta}", Modifier.fillMaxWidth()) { a.installa() }
-        else Bottone(if (a.lavora) "Attendi…" else if (a.disponibile.isNotEmpty()) "Scarica la versione ${a.disponibile}" else "Cerca aggiornamenti", Modifier.fillMaxWidth()) { if (!a.lavora) m.manutenzione(true) }
-        Bottone("Scarica dal sito con il browser", Modifier.fillMaxWidth(), false) { try { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(a.sito + "api.php?app" + if (android.os.Build.SUPPORTED_ABIS.firstOrNull() == "armeabi-v7a") "=v7" else ""))) } catch (e: Exception) { m.avviso = "Non trovo un browser" } }
-        T("Usa il browser se l'aggiornamento qui sopra non parte: scarica l'app e aprila per installarla. Preferiti e mappe restano al loro posto.", dim = 13.sp, col = k.tenue)
+        if (!BuildConfig.DA_SITO) { T("Gli aggiornamenti dell'app arrivano da Google Play.", dim = 15.sp); Bottone("Apri Google Play", Modifier.fillMaxWidth()) { try { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=${ctx.packageName}"))) } catch (e: Exception) { m.avviso = "Non riesco ad aprire Google Play" } } }
+        else {
+            if (nuova.isNotEmpty()) T("È uscita la versione $nuova", dim = 17.sp, peso = Forte); if (nuova.isNotEmpty() && a.novita.isNotEmpty()) T(a.novita, dim = 15.sp)
+            if (a.stato.isNotEmpty()) T(a.stato, dim = 14.sp, col = k.tenue); if (Aggiornamenti.ultimoEsito.isNotEmpty()) T(Aggiornamenti.ultimoEsito, dim = 14.sp, col = k.terra)
+            if (a.pronta.isNotEmpty()) Bottone("Installa la versione ${a.pronta}", Modifier.fillMaxWidth()) { a.installa() }
+            else Bottone(if (a.lavora) "Attendi…" else if (a.disponibile.isNotEmpty()) "Scarica la versione ${a.disponibile}" else "Cerca aggiornamenti", Modifier.fillMaxWidth()) { if (!a.lavora) m.manutenzione(true) }
+            Bottone("Scarica dal sito con il browser", Modifier.fillMaxWidth(), false) { try { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(a.sito + "api.php?app" + if (android.os.Build.SUPPORTED_ABIS.firstOrNull() == "armeabi-v7a") "=v7" else ""))) } catch (e: Exception) { m.avviso = "Non trovo un browser" } }
+            T("Usa il browser se l'aggiornamento qui sopra non parte: scarica l'app e aprila per installarla. Preferiti e mappe restano al loro posto.", dim = 13.sp, col = k.tenue)
+        }
     }
-    T("Scarica da sola app e mappe", peso = Medio, dim = 15.sp); Scelte(listOf("wifi" to "Con Wi‑Fi", "sempre" to "Sempre", "mai" to "Mai"), m.memoria.rete) { m.memoria.rete = it }
+    T(if (BuildConfig.DA_SITO) "Scarica da sola app e mappe" else "Scarica da sola le mappe", peso = Medio, dim = 15.sp); Scelte(listOf("wifi" to "Con Wi‑Fi", "sempre" to "Sempre", "mai" to "Mai"), m.memoria.rete) { m.memoria.rete = it }
 }
 @Composable private fun Novita(m: Motore, chiudi: () -> Unit) = Pagina("Aggiornamenti", chiudi) { SezioneAggiornamenti(m) }
 
@@ -816,7 +819,7 @@ private fun quante(c: Int, p: Int) = (if (c == 1) "1 città" else "$c città") +
     Riga2(Ic.VOCE, "Voce della guida", "Scegli, prova e scarica le voci") { vai("voci") }
     Riga2(Ic.STRATI, "Aspetto della mappa", "Stile, notte, traffico e luoghi") { vai("stile") }
     Riga2(Ic.REGOLA, "Impostazioni", "Percorsi, avvisi, traffico e account") { vai("opzioni") }
-    if (a.pronta.isEmpty()) Riga2(Ic.AGGIORNA, "Aggiorna dal sito", "Versione installata: ${BuildConfig.VERSION_NAME}") { m.manutenzione(true); vai("app") }
+    if (!BuildConfig.DA_SITO) Riga2(Ic.AGGIORNA, "Versione e scaricamenti", "Versione installata: ${BuildConfig.VERSION_NAME}") { vai("app") } else if (a.pronta.isEmpty()) Riga2(Ic.AGGIORNA, "Aggiorna dal sito", "Versione installata: ${BuildConfig.VERSION_NAME}") { m.manutenzione(true); vai("app") }
     val ctx = LocalContext.current; Column(Modifier.fillMaxWidth().padding(top = 10.dp, bottom = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) { if (m.memoria.autore.isNotEmpty()) T(m.memoria.autore, dim = 15.sp, peso = Medio); T("lenotedelfaro.it", Modifier.clickable { try { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.lenotedelfaro.it"))) } catch (e: Exception) { m.avviso = "Non trovo un browser" } }.padding(8.dp, 6.dp), 15.sp, Medio, k.primo) }
 }
 

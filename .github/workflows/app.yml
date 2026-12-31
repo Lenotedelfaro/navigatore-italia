@@ -23,7 +23,7 @@ jobs:
       - name: Compila
         run: |
           set -o pipefail
-          ./gradlew :app:assembleRelease --stacktrace 2>&1 | tee compila.log
+          ./gradlew :app:assembleSitoRelease --stacktrace 2>&1 | tee compila.log
       - name: Riporta gli errori
         if: failure()
         run: |
@@ -33,14 +33,14 @@ jobs:
           git checkout --orphan diagnosi && git rm -rfq --cached . && git add -f errori.txt && git commit -qm "Errori di compilazione" && git push -fq origin diagnosi
       - name: Raccogli
         run: |
-          mkdir -p uscita && cd app/build/outputs/apk/release
+          mkdir -p uscita && cd app/build/outputs/apk/sito/release
           for f in *.apk; do case $f in *arm64*) n=Navigatore-Italia;; *armeabi*) n=Navigatore-Italia-telefoni-vecchi;; *) n=Navigatore-Italia-emulatore;; esac; cp "$f" "$GITHUB_WORKSPACE/uscita/$n.apk"; done
           cd "$GITHUB_WORKSPACE" && tools/prepara-web.sh && (cd dist-web && zip -qr ../uscita/Navigatore-Italia-HTML.zip .)
           ls -la uscita
       - name: Seconda versione per provare l'aggiornamento
         run: |
-          NUMERO=900000 ./gradlew :app:assembleRelease -q
-          mkdir -p nuova && cp app/build/outputs/apk/release/*x86_64*.apk nuova/nuova.apk
+          NUMERO=900000 ./gradlew :app:assembleSitoRelease -q
+          mkdir -p nuova && cp app/build/outputs/apk/sito/release/*x86_64*.apk nuova/nuova.apk
       - uses: actions/upload-artifact@v4
         with: { name: nuova, path: nuova, retention-days: 1 }
       - uses: actions/upload-artifact@v4

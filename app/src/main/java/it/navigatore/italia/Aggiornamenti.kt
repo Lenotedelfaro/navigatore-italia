@@ -50,7 +50,7 @@ class Aggiornamenti(private val c: Context) {
     private val apk = File(c.filesDir, "nuova.apk")
     var stato by mutableStateOf(""); private set
     var novita by mutableStateOf(p.getString("novita", "")!!); private set
-    var pronta by mutableStateOf(if (p.getInt("codice", 0) > BuildConfig.VERSION_CODE && apk.exists()) p.getString("nome", "")!! else ""); private set
+    var pronta by mutableStateOf(if (BuildConfig.DA_SITO && p.getInt("codice", 0) > BuildConfig.VERSION_CODE && apk.exists()) p.getString("nome", "")!! else ""); private set
     /** Versione vista sul sito ma non ancora scaricata, per non consumare dati. */
     var disponibile by mutableStateOf(""); private set
     /** Aumenta quando cambiano stili o modelli. */
@@ -61,9 +61,9 @@ class Aggiornamenti(private val c: Context) {
     /** Il controllo periodico può averla già scaricata mentre l'app era aperta: qui ce ne si accorge. */
     /** Solo per le prove: rimette la schermata com'era prima dello scaricamento fatto da altri. */
     fun dimenticaPronta() { pronta = "" }
-    fun rileggi() { if (pronta.isEmpty() && p.getInt("codice", 0) > BuildConfig.VERSION_CODE && apk.exists()) { novita = p.getString("novita", "")!!; disponibile = ""; pronta = p.getString("nome", "")!! } }
+    fun rileggi() { if (BuildConfig.DA_SITO && pronta.isEmpty() && p.getInt("codice", 0) > BuildConfig.VERSION_CODE && apk.exists()) { novita = p.getString("novita", "")!!; disponibile = ""; pronta = p.getString("nome", "")!! } }
 
-    fun daControllare() = System.currentTimeMillis() - p.getLong("quando", 0) > 10 * 60_000L
+    fun daControllare() = BuildConfig.DA_SITO && System.currentTimeMillis() - p.getLong("quando", 0) > 10 * 60_000L
 
     @Suppress("DEPRECATION")
     private fun chiave(): PublicKey {
@@ -83,7 +83,7 @@ class Aggiornamenti(private val c: Context) {
 
     /** Lettura lenta, fuori dal filo principale. Scarica solo ciò che serve a questo telefono. */
     fun controlla(scarica: Boolean, sempre: Boolean = false) {
-        if (lavora) return
+        if (!BuildConfig.DA_SITO || lavora) return
         lavora = true; stato = "Controllo gli aggiornamenti…"; rileggi()
         try {
             leggi { z ->
@@ -128,6 +128,7 @@ class Aggiornamenti(private val c: Context) {
 
     /** Installa la versione scaricata: Android chiede conferma la prima volta. */
     fun installa() {
+        if (!BuildConfig.DA_SITO) return
         if (!c.packageManager.canRequestPackageInstalls()) {
             stato = "Consenti al navigatore di installare aggiornamenti, poi torna qui e premi di nuovo Installa."
             try { c.startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${c.packageName}")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) { /* impostazione assente */ }
