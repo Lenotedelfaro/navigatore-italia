@@ -1,4 +1,4 @@
-OK  orizzontale {"largo":true,"tagliati":[],"parti":true,"cartellini":0,"coperti":0,"sovrapposti":0}
+OK  orizzontale {"largo":true,"tagliati":[],"parti":true,"cartellini":4,"coperti":0,"sovrapposti":0}
 OK  e il confronto ci sta
 OK  piccolo {"largo":true,"tagliati":[],"parti":true,"cartellini":0,"coperti":0,"sovrapposti":0}
 OK  e il confronto ci sta
