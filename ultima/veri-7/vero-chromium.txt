@@ -1,0 +1,16 @@
+    === Benevento
+    prime strade dopo 12.0 s, tutte dopo 12.0 s, richieste [200,200]
+    {"n":"Consigliato","anche":"Più veloce","min":51,"km":44,"A":58,"ped":1.7,"tot":7.1,"curve":6,"via":"RA9","ritardo":396}
+    {"n":"Meno curve","anche":"","min":52,"km":47,"A":54,"ped":1.7,"tot":7.45,"curve":5,"via":"RA9","ritardo":279}
+    {"n":"Più corto","anche":"","min":52,"km":40,"A":0,"ped":0,"tot":4.73,"curve":61,"via":"SP287","ritardo":0}
+    {"n":"Via SS90","anche":"","min":62,"km":50,"A":24,"ped":0,"tot":6.07,"curve":18,"via":"SS90","ritardo":279}
+NO  con il traffico di adesso
+OK  itinerari: 4 strada in comune, a coppie: 0.84 0.07 0.56 0.07 0.69 0.07
+OK  ognuno con la sua spesa
+OK  senza autostrada nessun nome che la nomini: Consigliato, Meno curve, Più corto, Via SS90
+    Pedaggio circa 1,70 €, diesel circa 2,5 litri 58% autostrada, traffico +7 min, 6 curve strette Perché: arrivi 1 min prima con 2,36 € in più.
+OK  in viaggio su «Consigliato»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":9,"restava":31,"mia":32,"ritardo":117,"code":[[2,117]],"altre":[42,53,55],"giri":[4],"s":0.7}
+    proposta: nessuna proposta richieste [200,509]
+    prime strade dopo 0.8 s, tutte dopo 1.2 s, richieste [502,502]
+NO  in viaggio su «Alternativa»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":10,"restava":53,"mia":41,"ritardo":0,"altre":[49,43,56],"giri":[4],"s":0.8}
+    proposta: nessuna proposta richieste [200,509]
