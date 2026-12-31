@@ -1,17 +1,17 @@
 === citta [41,"traffico",{"sigla":"","nome":"Viale Angelo Masini"}]
-«voglio fare una sosta in farmacia» 3.4 s: Farmacia della Stazione Centrale, tra 500 metri, aperta adesso: 5 minuti in più. Ci fermiamo?
-«sosta dal benzinaio» 1.8 s: Agip Eni, tra 300 metri, Diesel a 2,135: senza allungare. Ci fermiamo?
-«il benzinaio più economico» 0.6 s: Conad, tra 38 chilometri, Diesel a 2,038: senza allungare. Ci fermiamo?
-«fermati al primo bar» 0.9 s: Brio a Bologna, tra 1,2 chilometri: senza allungare. Ci fermiamo?
+«voglio fare una sosta in farmacia» 3.8 s: Farmacia della Stazione Centrale, tra 500 metri, aperta adesso: 4 minuti in più. Ci fermiamo?
+«sosta dal benzinaio» 1.9 s: Agip Eni, tra 300 metri, Diesel a 2,135: senza allungare. Ci fermiamo?
+«il benzinaio più economico» 0.7 s: Conad, tra 38 chilometri, Diesel a 2,038: senza allungare. Ci fermiamo?
+«fermati al primo bar» 1.1 s: Brio a Bologna, tra 1,2 chilometri: senza allungare. Ci fermiamo?
 «sosta in area di servizio» 0.1 s: Lungo la strada non trovo aree di servizio
-«dov’è il pronto soccorso» 0.9 s: Policlinico Sant'Orsola-Malpighi, tra 3,4 chilometri: ci arrivi in 8 minuti. Ci fermiamo?
-«mi serve un bancomat» 0.9 s: Bancomat Banca Popolare Etica, tra 150 metri: 2 minuti in più. Ci fermiamo?
-«evita le autostrade» 7.9 s: Senza autostrade arrivi alle 22:56, più o meno come adesso. Cambio strada?
+«dov’è il pronto soccorso» 1.2 s: Policlinico Sant'Orsola-Malpighi, tra 3,4 chilometri: ci arrivi in 8 minuti. Ci fermiamo?
+«mi serve un bancomat» 1.4 s: Bancomat Banca Popolare Etica, tra 150 metri: 2 minuti in più. Ci fermiamo?
+«evita le autostrade» 1.4 s: Senza autostrade arrivi alle 23:08, 6 minuti in più. Cambio strada?
     [{"km":35,"min":49,"autostrada":[0,0],"pagate":[0,0],"fonte":"traffico"}]
-«quanto mi costerà il viaggio» 0.1 s: Circa 4 euro e 70 di diesel, nessun pedaggio. Finora hai speso 10 centesimi
+«quanto mi costerà il viaggio» 0.1 s: Circa 4 euro e 60 di diesel, nessun pedaggio. Finora hai speso 10 centesimi
 «quanto carburante consumerò» 0.1 s: Circa 2,2 litri di diesel in tutto. Finora 0,1 litri di diesel
 «quanto dista la prossima curva pericolosa» 0.1 s: Nei prossimi 18 chilometri non vedo curve strette
 «c’è traffico» 0.1 s: La strada è scorrevole
 «ripeti» 0.1 s: Tra 600 metri, mantieni la sinistra per Viale Angelo Masini
 «dove sono» 0.1 s: Sei in Viale Angelo Masini, a Bologna
-«portami a Firenze piazza della Signoria» 0.6 s: Cambio destinazione: Piazza della Signoria, Firenze. Va bene?
+«portami a Firenze piazza della Signoria» 0.8 s: Cambio destinazione: Piazza della Signoria, Firenze. Va bene?
