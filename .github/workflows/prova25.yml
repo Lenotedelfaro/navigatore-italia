@@ -1,15 +1,15 @@
-name: Controllo del sito
+name: Sonda itinerari
 on: { push: { branches: [prova-25] } }
 permissions: { contents: write }
 jobs:
-  sito:
-    strategy: { fail-fast: false, matrix: { n: [1, 2] } }
+  sonda:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
       - run: |
-          mkdir -p "$RUNNER_TEMP/f"; python3 tools/prova/sito-vero.py 64 partiora.html=43891a9794cda0c371e67dd7d4066770a88064fc7f460256023760e2ed35ea85 partiora-sw.js=ee5e1e8f1ebc146a579a69ebb518a02feab465a50b37253ed4ff1405b941fa2a privacy.html=23700089056330a3db0140639279b82ab30b0d1a16e1cf7aa76c3011cc02b0ed | tee "$RUNNER_TEMP/f/sito.txt" || true
-          curl -sS --compressed -A NavigatoreItalia/1.0 -o /dev/null -D - -w 'scaricati %{size_download} byte in %{time_total} s\n' https://www.lenotedelfaro.it/app/nav/partiora.html | grep -i "content-encoding\|content-length\|etag\|last-mod\|cache-control\|vary\|accept-ranges\|scaricati\|^HTTP" | tee "$RUNNER_TEMP/f/peso.txt" || true
-          for f in "" "-H Accept-Encoding:gzip" "-H Accept-Encoding:br"; do curl -sS -A NavigatoreItalia/1.0 $f -o /dev/null -w "[$f] %{size_download} byte in %{time_total} s\n" https://www.lenotedelfaro.it/app/nav/partiora.html; done | tee -a "$RUNNER_TEMP/f/peso.txt"
-          cd "$RUNNER_TEMP/f" && git init -q -b prove-252-sito-${{ matrix.n }} && git add -A && git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Controllo del sito" && git push -fq "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" HEAD
+          T="$RUNNER_TEMP"; mkdir -p "$T/d" "$T/f" "$T/e"; (cd "$T/e" && npm i --silent esbuild playwright && for k in 1 2 3; do npx playwright install --with-deps chromium >/dev/null && break; sleep 15; done)
+          bash tools/sonda26/prepara.sh "$T/d" "$T/e/node_modules/.bin/esbuild"; cp tools/sonda26/sonda.mjs "$T/e/"; cd "$T/e"; node sonda.mjs "$T/d/pacco.js" "$T/f" 2>&1 | tee "$T/f/sonda.txt" || true
+          cd "$T/f" && git init -q -b prove-1 && git add -A && git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Sonda itinerari" && git push -fq "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" HEAD:refs/heads/prove-sonda
