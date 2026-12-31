@@ -1,5 +1,5 @@
 // Curve strette, tornanti e discese ripide nella pagina vera: che cosa si riconosce, che cosa si dice e quando si tace.
-// node curve.mjs partiora.html cartella [webkit|chromium]   PARTI=1…10   PORTA=8240   SCHERMO=320x480
+// node curve.mjs partiora.html cartella [webkit|chromium]   PARTI=1…11   PORTA=8240   SCHERMO=320x480
 // La strada, la mappa, le altezze e il servizio del traffico sono inventati: una curva stretta, sei tornanti, una curva larga, un incrocio, una discesa vera, una galleria e un'autostrada.
 import fs from 'fs'; import http from 'http'; import zlib from 'zlib'; import * as PW from 'playwright';
 const [, , html, dir, motore = 'webkit'] = process.argv, PORTA = +(process.env.PORTA ?? 8240); let male = 0, fatte = 0; const INIZIO = Date.now(), righe = [];
@@ -102,5 +102,20 @@ await parti(700); await guida(720, K.stretta.m - 100, 70); await E(() => { DETTE
 await parti(700); r = await E(async () => { const n = () => mappa.getSource('curve').serialize().data.features.length, prima = n(); NAV.S.stile = 'satellite'; NAV.cambiaStile(true); await new Promise((f) => setTimeout(f, 2500)); const x = [prima, n(), !!mappa.getLayer('curve')]; NAV.S.stile = 'giorno'; NAV.cambiaStile(true); await new Promise((f) => setTimeout(f, 1500)); return [...x, n()]; }); dici(r[0] > 5 && r[1] === r[0] && r[2] && r[3] === r[0], 'cambiando mappa il giallo resta', r);
 await E((p) => { NAV.strada.dati.velox = [{ p, limite: 70 }]; }, dove(K.stretta.m - 60)); await parti(700); r = await guida(720, K.stretta.m + 30, 70); await aspetta(1200); await E(() => { NAV.strada.dati.velox = []; }); const due = r.visto.filter((x) => x[1] && x[2]); dici(!due.length && r.visto.some((x) => x[2]) && r.visto.some((x) => x[1]), 'autovelox e curva: si vede quello più vicino, mai tutti e due', due); dici(await E(() => DETTE.some((t) => /Autovelox/.test(t)) && DETTE.some((t) => /curva stretta/.test(t))), 'a voce tutti e due', await E(() => DETTE.join(' | ')));
 await E(() => NAV.fine()); const dopo = await E(async () => { const t0 = performance.now(), via = () => [document.querySelector('#curva').hidden, mappa.getSource('curve')?.serialize().data.features?.length ?? -1]; const subito = via(); let x = subito; while (!(x[0] && x[1] === 0) && performance.now() - t0 < 5000) { await new Promise((f) => setTimeout(f, 20)); x = via(); } return { subito, poi: x, ms: Math.round(performance.now() - t0) }; }); await aspetta(1200); const fermo = await E(() => [document.querySelector('#curva').hidden, mappa.getSource('curve').serialize().data.features.length]); dici(dopo.poi[0] && dopo.poi[1] === 0 && dopo.ms < 3000 && fermo[0] && !fermo[1], 'finito il viaggio non resta niente', dopo, fermo); await c.setOffline(true).catch(() => {});
+}
+if (fai.includes('11')) {
+// 11. le scritte più lunghe su tutti gli schermi, anche con le barre di Safari: quanto si accavallano, in pixel, con cartello e tasti
+await parti(700); await guida(720, K.stretta.m - 60, 70);
+for (const [w, h] of [[375, 553], [320, 454], [320, 568], [360, 560], [375, 667], [360, 640], [412, 655], [390, 664], [393, 740], [430, 932], [667, 331], [844, 340]]) {
+  await pg.setViewportSize({ width: w, height: h }); await aspetta(500);
+  const l = await E(() => { const $ = (s) => document.querySelector(s), R = (e) => e.getBoundingClientRect(), C = $('#curva'), A = $('#allerta'), v = $('#cartello span'), via = v.textContent, out = [];
+    const tasti = () => [...document.querySelectorAll('button, [role=button]')].filter((e) => e.checkVisibility?.() && R(e).width > 0 && !$('#cartello').contains(e)), sopra = (b, t) => Math.max(0, Math.min(Math.min(b.right, t.right) - Math.max(b.left, t.left), Math.min(b.bottom, t.bottom) - Math.max(b.top, t.top)));
+    A.querySelector('path').setAttribute('d', 'M4 10h14v11H4zM18 13l7-3v11l-7-3');
+    for (const strada of [via, 'Strada Statale Tosco Romagnola della Futa e del Mugello']) for (const [B, a, b] of [[C, 'Curva stretta a sinistra', 'tra 120 m'], [C, 'Tornante a sinistra', 'tra 120 m, 10 di 12'], [C, 'Discesa ripida', 'tra 190 m, circa 10% per 2,4 km'], [A, 'Autovelox mobile segnalato', 'tra 750 m'], [A, 'Autovelox', 'tra 750 m, limite 110']]) {
+      C.hidden = B !== C; A.hidden = B !== A; v.textContent = strada; B.querySelector('b').textContent = a; B.querySelector('small').textContent = b; const r = R(B), t = tasti().map((e) => [e.id || e.className, Math.round(sopra(r, R(e)))]).filter((x) => x[1] > 0);
+      out.push({ chi: a.slice(0, 12), righe: strada === via ? 1 : 2, box: [r.left, r.top, r.right, r.bottom].map(Math.round), fuori: r.right > innerWidth + 1 || r.left < 0, cartello: Math.round(sopra(r, R($('#cartello')))), tasti: t }); }
+    v.textContent = via; A.hidden = true; C.hidden = false; return out; }), male1 = l.filter((x) => x.fuori || x.cartello > 1 || x.tasti.some((t) => t[1] > (x.righe > 1 ? 8 : 1)));
+  await foto(`11-${w}x${h}`); dici(!male1.length, `scritte lunghe su ${w}x${h}`, male1.length ? male1 : l[2].box);
+}
 }
 dici(!lamenti.length, 'nessuna lamentela della mappa', [...new Set(lamenti)].slice(0, 4)); console.log(male ? 'SBAGLIATE ' + male : 'TUTTO BENE ' + fatte); await b.close(); process.exit(male ? 1 : 0);
