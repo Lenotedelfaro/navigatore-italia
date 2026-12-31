@@ -1,0 +1,5 @@
+OK  senza versioni nuove nessun avviso
+OK  se la rete cade lo dice
+OK  e PartiOra continua a funzionare
+OK  Riprova la scarica
+OK  e si apre
