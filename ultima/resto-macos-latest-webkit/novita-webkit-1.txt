@@ -1,4 +1,4 @@
-OK  la 64 mostra l’avviso nuovo con la barra: 27 31 36 91
-OK  e poi dice: PartiOra 2.6 è pronta Si apre in un attimo, i tuoi dati restano. Ti propongo la strada più adatta: con Itinerari vedi le altre, con tempo e spesa Mentre guidi tocca l’ora di arrivo per cambiare strada; se c’è coda te lo propongo io Leggi sempre quale veicolo stai usando, e lo cambi con un tocco Più tardi Apri adesso
-OK  riaprendo c’è la 66
+OK  la 66 mostra l’avviso nuovo con la barra: 28 44 47 52 81 88 89 99
+OK  e poi dice: PartiOra 2.6.1 è pronta Si apre in un attimo, i tuoi dati restano. Il percorso arriva prima: una ricerca sola, come nella 2.5.2 In Itinerari ogni strada ha il suo colore, con tempo e spesa Se il traffico non risponde, il percorso arriva lo stesso dopo pochi secondi Più tardi Apri adesso
+OK  riaprendo c’è la 68
 OK  e nessun avviso di troppo: 
