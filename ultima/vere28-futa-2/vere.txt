@@ -1,0 +1,12 @@
+=== futa 40.8 km
+{"tornanti":5,"strette":90,"medie":89,"ms":85,"l":[{"da":13500,"lunga":1020,"pend":9},{"da":27760,"lunga":460,"pend":10},{"da":28540,"lunga":520,"pend":10},{"da":29740,"lunga":600,"pend":11},{"da":30580,"lunga":720,"pend":9},{"da":31760,"lunga":480,"pend":9}]} altezze: 4 riquadri, 408 kB
+  discesa {"da":13500,"lunga":1020,"pend":9} galleria o ponte: false detto: ["Discesa ripida tra 200 metri, per un chilometro. Usa una marcia bassa."]
+  discesa {"da":27760,"lunga":460,"pend":10} galleria o ponte: false detto: []
+  discesa {"da":28540,"lunga":520,"pend":10} galleria o ponte: false detto: []
+  discesa {"da":29740,"lunga":600,"pend":11} galleria o ponte: false detto: ["Discesa ripida tra 200 metri, per 600 metri. Usa una marcia bassa."]
+  discesa {"da":30580,"lunga":720,"pend":9} galleria o ponte: false detto: []
+  discesa {"da":31760,"lunga":480,"pend":9} galleria o ponte: false detto: []
+   17.19 80 km/h Attenzione, curve strette per 2 chilometri. La prima a destra tra 150 metri.
+   18.66 103 km/h Rallenta, curva stretta a sinistra.
+   19.57 80 km/h Rallenta, curva a sinistra tra 150 metri.
+da 17000 per 3500 metri: 3 voci in 217 secondi, riquadro 25%
