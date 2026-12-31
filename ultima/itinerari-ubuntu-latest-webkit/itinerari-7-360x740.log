@@ -1,7 +1,7 @@
 OK  la consigliata non fa perdere troppo tempo: 50 61 75
 OK  strade e tasti si vedono subito, senza scorrere {"strade":[true,true,true],"tasti":[["Parti",true],["Confronta",true],["Simula",true]],"scheda":58}
 OK  e alla mappa resta spazio: la scheda prende il 58%
-OK  arrivo e perché: Arrivo alle 16:37 Pedaggio circa 7,10 €, diesel circa 5,7 litri 93% autostrada, scorrevole, poche curve Perché: arrivi 25 min prima con 10,01 € in più.
+OK  arrivo e perché: Arrivo alle 16:47 Pedaggio circa 7,10 €, diesel circa 5,7 litri 93% autostrada, scorrevole, poche curve Perché: arrivi 25 min prima con 10,01 € in più.
 OK  tre itinerari con nomi diversi: Consigliato, Via SS401, No autostrade
 OK  il primo è il consigliato, quello senza autostrade si riconosce
 OK  sulla mappa tre colori diversi {"mia":["#1450ff"],"altre":["#0a7d3c","#d96400"]}
@@ -10,25 +10,25 @@ OK  tempo, spesa e chilometri in ogni riquadro: Consigliato 50 min 19,24 € 92 
 OK  sulla mappa i cartellini con il tempo: 3
 OK  niente tagliato, Parti si vede senza scorrere {"largo":true,"tagliati":[],"parti":679,"alto":740,"mappa":311}
 OK  toccando il riquadro la strada passa in primo piano
-OK  e sotto c’è la spiegazione: Arrivo alle 17:02 Senza pedaggio, diesel circa 4,3 litri per SS7, scorrevole, poche curve
+OK  e sotto c’è la spiegazione: Arrivo alle 17:12 Senza pedaggio, diesel circa 4,3 litri per SS7, scorrevole, poche curve
 OK  si sceglie anche dal cartellino sulla mappa
 OK  confronto: Confronto Consi­gliato Via SS401 No auto­strade Tempo 50 min 1 h 01 1 h 15 In più 0 11 min 25 min Strada 92 km 84 km 87 km Autostrada 93% 39% 0% Pedaggio 7,10 € 3,00 € 0,00 € Diesel 12,14 € 9,58 € 9,23 € Spesa 19,24 € 12,58 € 9,23 € Traffico libero libero libero Curve strette 0 0 0 Per te conta di più Il tempo Equilibrio La spesa Da qui dipende la strada che ti consiglio: adesso un’ora in meno vale 15 €. Pedaggi, car
-NO  la tabella ci sta
+OK  la tabella ci sta
 OK  tempo sceglie la più veloce, spesa la più economica {"tempo":{"s":2985,"e":19.24344805335638,"k":"tempo"},"spesa":{"s":4477,"e":9.23120475654314,"k":"spesa"},"equilibrio":{"s":2985,"e":19.24344805335638,"k":"equilibrio"}}
 OK  senza chiedere niente alla rete
 OK  in guida una linea sola, del colore del tema {"mia":["tema"],"altre":[]}
 OK  i ricalcoli evitano autostrade e caselli, senza cambiare le impostazioni
 OK  a parità di resto si riprende la strada scelta
-OK  fuori strada si ricalcola senza autostrade {"chieste":2,"g":{"m":100650,"at":0,"resta":5490,"ref":"SS91","ped":false}}
-OK  il cruscotto ha le dimensioni di sempre: barra 360 204, tachi 56 63, arrivo 73 37, resta 73 16, b-voce 44 48, b-fine 86 46
+OK  fuori strada si ricalcola senza autostrade {"chieste":2,"g":{"m":100650,"at":100,"resta":5490,"ref":"SS91","ped":false}}
+OK  il cruscotto ha le dimensioni di sempre: barra 360 159, tachi 56 63, arrivo 73 37, resta 73 16, b-voce 44 48, b-fine 86 46
 OK  toccando l’ora di arrivo si vedono le strade da qui, con quella di adesso segnata ["Consigliato 48 min 19,14 € 90 km, il più veloce strada attuale *","Via SS401 1 h 12,47 € 82 km, +11 min per la SS401","No autostrade 1 h 32 9,01 € 84 km, +44 min per la SP10"]
 OK  intanto la guida continua sulla sua strada
 OK  ci stanno senza scorrere e senza parole tagliate []
 OK  la strada di adesso, tagliata da qui, vale quanto quella del servizio {"s":1234,"resto":{"km":90.2,"e":19.1,"ped":7.1,"A":94,"curve":0,"ref":"A16","man":4},"vera":{"km":90.2,"e":19.1,"ped":7.1,"A":94,"curve":0,"ref":"A16","man":4},"lunghi":[904,904,904,904,904,904]}
 OK  toccare quella di adesso non cambia niente
-OK  toccarne un’altra cambia strada: Via SS401 1 h 12,47 € 82 km, +11 min per la SS401 {"m":82223,"at":0,"resta":3584,"ref":"SS401","ped":true} Nuovo percorso: arrivo alle 16:48
+OK  toccarne un’altra cambia strada: Via SS401 1 h 12,47 € 82 km, +11 min per la SS401 {"m":82223,"at":0,"resta":3584,"ref":"SS401","ped":true} Nuovo percorso: arrivo alle 16:58
 OK  dopo il cambio è segnata quella nuova ["Consigliato 48 min 19,13 € 90 km, il più veloce per l’A16","Via SS401 1 h 12,46 € 82 km, +11 min strada attuale *","No autostrade 1 h 32 9,00 € 84 km, +44 min per la SP10"]
-OK  senza il servizio lo dice e la guida resta: Itinerari Consigliato 1 h 12,46 € 82 km, il più veloce strada attuale Via A16 1 h 47 20,82 € 131 km, +48 min per l’A16 Tocca una strada per seguirla. Il traffico in tempo reale non è disponibile: i tempi delle altre strade sono quelli tipici di quest’ora.
+OK  senza il servizio lo dice e la guida resta: Itinerari Consigliato 1 h 12,46 € 82 km, il più veloce strada attuale Via A16 1 h 48 20,82 € 131 km, +48 min per l’A16 Tocca una strada per seguirla. Il traffico in tempo reale non è disponibile: i tempi delle altre strade sono quelli tipici di quest’ora.
 OK  chi viaggia senza autostrade ritrova la sua strada ["Consigliato 50 min 19,24 € 92 km, il più veloce per l’A16","Via SS401 1 h 01 12,58 € 84 km, +11 min per la SS401","No autostrade 1 h 15 9,23 € 87 km, +25 min strada attuale *","Senza pedaggio 1 h 34 9,14 € 86 km, +44 min per la SP10"] richieste 2
 OK  sulla mappa si legge quale si guida: Panda
 OK  e nella scheda, che non diventa più alta: Auto Panda Moto A piedi 52
@@ -38,4 +38,4 @@ OK  in guida il nome sta nel tasto del mezzo, grande come prima: 50x50
 OK  e si legge tutto
 OK  cambiato in viaggio: la guida continua e il nome è quello nuovo {"m":91510,"at":9070,"resta":2985,"ref":"A16","ped":true}
 OK  e il viaggio in corso si conta con i consumi del veicolo giusto {"Sorento":3.7,"Panda":2.11}
-SBAGLIATE 1 su 40
+TUTTO BENE 40
