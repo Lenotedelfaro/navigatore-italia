@@ -1,8 +1,8 @@
-OK  il riquadro ci sta e non copre né cartello né tasti {"curva":[12,114,271,172],"cartello":[12,12,378,106],"viste":[[328,170,378,220],[328,230,378,280],[328,290,378,340],[328,350,378,400],[328,410,378,460],[328,470,378,520],[328,530,378,580],[14,452,64,502],[14,512,64,562],[14,572,64,622],[179,697,277,766],[324,706,376,758],[290,784,376,830]],"w":390,"testo":"Curva stretta a sinistra tra 70 m"} [10s]
-OK  il percorso ricalcolato non ripete l’avviso [] [13s]
-OK  cambiando mappa il giallo resta [9,9,true,9] [18s]
-OK  autovelox e curva: si vede quello più vicino, mai tutti e due [] [22s]
-OK  a voce tutti e due Autovelox tra 400 metri. Limite 70. | Attenzione, curva stretta a sinistra tra 150 metri. [22s]
-NO  finito il viaggio non resta niente [22s]
-OK  nessuna lamentela della mappa [] [22s]
-SBAGLIATE 1
+OK  il riquadro ci sta e non copre né cartello né tasti {"curva":[12,114,271,172],"cartello":[12,12,378,106],"viste":[[328,170,378,220],[328,230,378,280],[328,290,378,340],[328,350,378,400],[328,410,378,460],[328,470,378,520],[328,530,378,580],[14,452,64,502],[14,512,64,562],[14,572,64,622],[179,697,277,766],[324,706,376,758],[290,784,376,830]],"w":390,"testo":"Curva stretta a sinistra tra 70 m"} [9s]
+OK  il percorso ricalcolato non ripete l’avviso [] [11s]
+OK  cambiando mappa il giallo resta [9,9,true,9] [16s]
+OK  autovelox e curva: si vede quello più vicino, mai tutti e due [] [19s]
+OK  a voce tutti e due Attenzione, curva stretta a sinistra tra 150 metri. | Autovelox tra 400 metri. Limite 70. [20s]
+OK  finito il viaggio non resta niente {"subito":[true,9],"poi":[true,0],"ms":26} [true,0] [21s]
+OK  nessuna lamentela della mappa [] [21s]
+TUTTO BENE 7
