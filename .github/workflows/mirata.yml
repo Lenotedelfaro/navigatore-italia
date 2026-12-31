@@ -3,9 +3,9 @@ on: { push: { branches: [prova-25] } }
 permissions: { contents: write }
 env: { PRIMA: '143022d' }
 jobs:
-  avviso:
+  nome:
     if: ${{ contains(github.event.head_commit.message, 'mirata') }}
-    strategy: { fail-fast: false, matrix: { include: [ { os: macos-latest, k: 1 }, { os: macos-latest, k: 2 }, { os: macos-latest, k: 3 }, { os: ubuntu-latest, k: 4 } ] } }
+    strategy: { fail-fast: false, matrix: { os: [macos-latest, ubuntu-latest] } }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
@@ -13,11 +13,9 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: |
-          T="$RUNNER_TEMP"; mkdir -p "$T/e/lav" "$T/f" "$T/prima"; git fetch -q --unshallow origin; git archive "$PRIMA" | tar x -C "$T/prima"
-          (cd "$T/e" && npm i --silent esbuild playwright && for k in 1 2 3; do npx playwright install --with-deps webkit >/dev/null && break; done)
-          python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/e/partiora.html"; (cd "$T/prima" && python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/e/prima.html"); cp tools/prova/web/*.mjs "$T/e/lav/"; cp -r web "$T/e/web"
-          cd "$T/e/lav"; export SW="$T/e/web/partiora-sw.js"
-          for g in 1 2 3; do for p in 1 4; do PARTE=$p node novita.mjs "$T/e/partiora.html" "$T/f" webkit "$T/e/prima.html" "$T/prima/web/partiora-sw.js" > "$T/f/giro$g-novita-$p.log" 2>&1 || true; done; done; rm -rf "$T"/f/profilo*
+          T="$RUNNER_TEMP"; mkdir -p "$T/e/lav" "$T/f"; (cd "$T/e" && npm i --silent esbuild playwright && for k in 1 2 3; do npx playwright install --with-deps webkit >/dev/null && break; done)
+          python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/e/partiora.html"; cp tools/prova/web/*.mjs "$T/e/lav/"; cd "$T/e/lav"
+          for s in 390x844 320x568 360x740 844x390; do mkdir -p "$T/f/$s"; SCHERMO=$s PARTI=8 node itinerari.mjs "$T/e/partiora.html" "$T/f/$s" webkit > "$T/f/nome-$s.log" 2>&1 || true; done
       - if: always()
-        run: bash tools/consegna-esiti.sh "$RUNNER_TEMP/f" avviso-${{ matrix.k }}
+        run: bash tools/consegna-esiti.sh "$RUNNER_TEMP/f" nome-${{ matrix.os }}
         env: { TOKEN: '${{ github.token }}' }
