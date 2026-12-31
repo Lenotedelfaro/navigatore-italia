@@ -1,20 +1,15 @@
     === Potenza
-    prime strade dopo 3.4 s, tutte dopo 3.4 s, richieste [200]
-    Consigliato 1 h 10 10,05 € 91 km, arrivo alle 15:59 Senza pedaggio, diesel circa 4,8 litri per SS655, scorrevole, 25 curve strette Perché: è la più veloce, e nessuna costa meno.
-    {"n":"Consigliato","anche":"","min":70,"km":91,"A":0,"ped":0,"tot":10.05,"curve":25,"via":"SS655","ritardo":0}
-    {"n":"Meno curve","anche":"","min":73,"km":100,"A":0,"ped":0,"tot":10.82,"curve":15,"via":"SS407","ritardo":0}
+    prime strade dopo 2.7 s, tutte dopo 2.7 s, richieste [200]
+    {"n":"Consigliato","anche":"","min":71,"km":91,"A":0,"ped":0,"tot":10.05,"curve":25,"via":"SS655","ritardo":0}
+    {"n":"Meno curve","anche":"","min":73,"km":99,"A":0,"ped":0,"tot":10.85,"curve":15,"via":"SS407","ritardo":0}
     {"n":"Via SP8","anche":"","min":86,"km":92,"A":0,"ped":0,"tot":10.12,"curve":79,"via":"SP8","ritardo":0}
 OK  con il traffico di adesso
-OK  itinerari: 3 strada in comune, a coppie: 0.17 0.35 0.18
+OK  itinerari: 3 strada in comune, a coppie: 0.17 0.34 0.17
 OK  ognuno con la sua spesa
 OK  senza autostrada nessun nome che la nomini: Consigliato, Meno curve, Via SP8
-    Senza pedaggio, diesel circa 4,8 litri per SS655, scorrevole, 25 curve strette Perché: è la più veloce, e nessuna costa meno.
-OK  in viaggio su «Consigliato»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":18,"restava":55,"mia":57,"ritardo":0,"altre":[66,70,77],"giri":[4],"s":1.8}
+    Arrivo alle 17:03 Senza pedaggio, diesel circa 4,8 litri per SS655, scorrevole, 25 curve strette Perché: è la più veloce, e nessuna costa meno.
+OK  in viaggio su «Consigliato»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":18,"restava":56,"mia":57,"ritardo":0,"altre":[66,71,77],"giri":[4],"s":0.8}
     proposta: nessuna proposta richieste [200,200]
-OK  toccando l’ora di arrivo: ["Consigliato 57 min 8,08 € 73 km, il più veloce strada attuale *","Meno curve 1 h 06 9,96 € 91 km, +9 min per la SS407","Alternativa 1 h 10 8,80 € 79 km, +13 min per la SS169","Via SS407 1 h 13 10,27 € 93 km, +16 min per la SS407"] prime strade in 2554 ms, tutte in 2561 ms, richieste 1
-OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 15:55
-    prime strade dopo 1.3 s, tutte dopo 1.3 s, richieste [200]
-OK  in viaggio su «Via SP8»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":19,"restava":70,"mia":69,"ritardo":0,"altre":[56,62,75],"giri":[4],"s":0.9}
-    proposta: nessuna proposta richieste [200,200]
-OK  toccando l’ora di arrivo: ["Consigliato 56 min 8,34 € 77 km, il più veloce per la SS407","Via SS96bis 1 h 02 8,91 € 80 km, +6 min per la SS96bis","Alternativa 1 h 03 8,66 € 79 km, +7 min per la SS407","Meno spesa 1 h 09 8,03 € 74 km, +13 min strada attuale *"] prime strade in 2473 ms, tutte in 2479 ms, richieste 1
-OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 15:46
+OK  toccando l’ora di arrivo: ["Consigliato 57 min 8,09 € 73 km, il più veloce strada attuale *","Meno curve 1 h 06 9,97 € 90 km, +9 min per la SS407","Via SS169 1 h 11 9,24 € 84 km, +13 min per la SS169","Via SS407 1 h 13 10,28 € 93 km, +16 min per la SS407"] prime strade in 2915 ms, tutte in 2920 ms, richieste 1
+OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 16:59
+    prime strade dopo 0.9 s, tutte dopo 0.9 s, richieste [200]
