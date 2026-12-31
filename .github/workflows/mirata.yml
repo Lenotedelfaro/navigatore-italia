@@ -4,7 +4,8 @@ permissions: { contents: write }
 jobs:
   copia:
     if: ${{ contains(github.event.head_commit.message, 'mirata') }}
-    runs-on: ubuntu-latest
+    strategy: { fail-fast: false, matrix: { os: [ubuntu-latest, macos-latest] } }
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
@@ -14,7 +15,7 @@ jobs:
           T="$RUNNER_TEMP"; mkdir -p "$T/e/lav" "$T/f"
           (cd "$T/e" && npm i --silent esbuild playwright && for k in 1 2 3; do npx playwright install --with-deps webkit >/dev/null && break; done)
           python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/e/partiora.html"; cp tools/prova/web/*.mjs "$T/e/lav/"; cd "$T/e/lav"
-          PARTI=10 timeout 200 node itinerari.mjs "$T/e/partiora.html" "$T/f" webkit > "$T/f/itinerari-10.log" 2>&1 || true
+          for p in 10 1 2 3 7 11; do mkdir -p "$T/f/$p"; PARTI=$p timeout 100 node itinerari.mjs "$T/e/partiora.html" "$T/f/$p" webkit > "$T/f/itinerari-$p.log" 2>&1 || true; done
       - if: always()
-        run: rm -rf "$RUNNER_TEMP/f"/profilo-*; bash tools/consegna-esiti.sh "$RUNNER_TEMP/f" copia-webkit
+        run: rm -rf "$RUNNER_TEMP/f"/profilo-* "$RUNNER_TEMP/f"/*/profilo-*; bash tools/consegna-esiti.sh "$RUNNER_TEMP/f" copia-${{ matrix.os }}
         env: { TOKEN: '${{ github.token }}' }
