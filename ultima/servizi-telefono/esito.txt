@@ -1,12 +1,12 @@
 OK   telefono-1-casa
      esiti: Piazza Maggiore Bologna | Bologna | Piazza Maggiore Bologna | Centro commerciale, Piazza Maggiore, Bologna | Radical - Luggage Storage Bologna Piazza Maggiore | 2 Via Caduti di Cefalonia, Bologna | 3 Store Bologna Via Indipendenza ang. Piazza Maggiore | Abbigliamento, Via dell'Indipendenza, 1, Bolog
 OK   telefono-2-cerca
-     esiti: Piazzale Michelangelo Chiesa San Miniato A Monte | Chiesa, Firenze 52, Firenze | Piazzale Michelangelo | Piazza, Piazzale Michelangelo, Firenze | Monte alle Croci - piazzale Michelangelo | Chiesa, Via San Salvatore Monte Alle Croci, Firenze | Piazzale Michelangelo | Luogo storico, Firenze 52, Firenz
-     percorsi: Piazzale Michelangelo Chiesa San Miniato A Monte | Auto | Moto | A piedi | Consigliato | 1 h 14 | 23,81 € | 112 km, autostrada | Cerco altre strade… | Pedaggio circa 9,90 €, diesel circa 6,5 litri | 88% autostrada, 4 curve strette | Parti | Simula |  | Costo stimato per l’Auto di prova, con il diesel a 2,129 €. Il pedaggio è compreso, ed è una stima anche quello. |  | Evita caselli | Evita autostrade | Panoramiche | Sterrate: evita | Evita traghetti |  | Tempi tipici per quest’ora: il traffico i
+     esiti: Monte alle Croci - piazzale Michelangelo | Chiesa, Via San Salvatore Monte Alle Croci, Firenze | Piazzale Michelangelo Chiesa San Miniato A Monte | Chiesa, Firenze 52, Firenze | Piazzale Michelangelo | Piazza, Piazzale Michelangelo, Firenze | Piazzale Michelangelo | Luogo storico, Firenze 52, Firenz
+     percorsi: Monte alle Croci - piazzale Michelangelo | Auto | Moto | A piedi | Consigliato | 1 h 17 | 22,77 € | 107 km, autostrada | Bilanciato | 1 h 37 | 20,34 € | 110 km, +20 min | Cerco altre strade… | Pedaggio circa 9,40 €, diesel circa 6,3 litri | 85% autostrada, 8 curve strette | Perché: arrivi 20 min prima con 2,42 € in più. | Parti | Confronta | Simula |  | Costo stimato per l’Auto di prova, con il diesel a 2,129 €. Il pedaggio è compreso, ed è una stima anche quello. |  | Evita caselli | Evita auto
 OK   telefono-3-firenze
-     percorsi: Piazzale Michelangelo Chiesa San Miniato A Monte | Auto | Moto | A piedi | Consigliato | 2 h 28 | 12,95 € | 113 km, meno spesa | Più veloce | 2 h 24 | 13,23 € | 113 km, il più veloce | Meno curve | 2 h 42 | 15,42 € | 137 km, +18 min | Via SP325 | 2 h 32 | 14,59 € | 127 km, +8 min | Senza pedaggio, diesel circa 6,1 litri | per SS65, 122 curve strette | Perché: fra tempo, spesa e curve è il compromesso migliore. | Parti | Confronta | Simula |  | Costo stimato per l’Auto di prova, con il diesel a 2
+     percorsi: Monte alle Croci - piazzale Michelangelo | Auto | Moto | A piedi | Consigliato | 2 h 22 | 13,23 € | 116 km, +2 min | Più veloce | 2 h 20 | 12,81 € | 109 km, il più veloce | Meno curve | 2 h 43 | 15,40 € | 136 km, +24 min | Senza pedaggio, diesel circa 6,2 litri | per SP325, 151 curve strette | Perché: 37 curve strette in meno, con 2 min in più. | Parti | Confronta | Simula |  | Costo stimato per l’Auto di prova, con il diesel a 2,129 €. |  | Evita caselli | Evita autostrade | Panoramiche | Sterr
 OK   telefono-4-senza-caselli
-     cartello: 4,8 km | Via Giuseppe Dozza
+     cartello: 350 m | Piazza Malpighi
 OK   telefono-5-guida
      dati: benzinai 21159, farmacie 16892, velox 5100, aree 2223
      Benzinai: Esso | 1,6 km, Benzina 1,829 | 2,099 | del 29/12 | Api-Ip | 2,7 km, Benzina 1,789 | 2,079 | del 28/12 | AF Petroli | 1,8 km, Benzina 1,845 servito | 2,097 | servito | Q8 | 1,1 km, Benzina 1,839 | 2,119 | del 29/12 | Q8 | 3,4 km, Benzina 1,817 | 2,077 | del 23/
@@ -32,3 +32,6 @@ OK   telefono-7-tabacchi
 OK   telefono-8-strada
 OK   telefono-9-strada-notte
 OK   telefono-10-alto
+     strada fatta, punti: 57
+OK   telefono-17-prezzi
+OK   accesso-resta
