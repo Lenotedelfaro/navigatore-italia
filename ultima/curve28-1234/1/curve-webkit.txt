@@ -1,0 +1,9 @@
+OK  la curva stretta: dove, da che parte, quanto [1190,"stretta","sinistra",27,96,"",0]
+OK  sei tornanti, uno a destra e uno a sinistra, contati [[2730,"tornante","destra",13,172,"1/6",6],[2905,"tornante","sinistra",13,172,"2/6",6],[3085,"tornante","destra",13,172,"3/6",6],[3260,"tornante","sinistra",13,172,"4/6",6],[3435,"tornante","destra",13,172,"5/6",6],[3615,"tornante","sinistra",13,172,"6/6",6]]
+OK  una curva media; le due larghe non contano [[5870,"ampia","sinistra",62,53,"",0]]
+OK  dove si svolta a un incrocio non è una curva
+OK  cercate un pezzo alla volta sono le stesse, e costa poco {"ms":0.8,"uguali":true,"a":8,"b":8}
+OK  la discesa: dove comincia, dove finisce, quanto scende [[9820,10700,9],[12260,13040,12]] [9767,10767]
+OK  in autostrada nessuna discesa
+OK  pochi riquadri di altezze 2
+OK  nessuna lamentela della mappa []

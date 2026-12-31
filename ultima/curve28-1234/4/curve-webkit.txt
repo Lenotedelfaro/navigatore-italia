@@ -1,0 +1,3 @@
+OK  la discesa si annuncia una volta ["Discesa ripida tra 100 metri, per 900 metri. Usa una marcia bassa."]
+OK  e si vede, con la pendenza Discesa ripida tra 120 m, circa 9% per 900 m
+OK  nessuna lamentela della mappa []
