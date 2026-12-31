@@ -1,5 +1,0 @@
-OK  prima volta con la rete lenta: gli itinerari non aspettano l’elenco delle strade chiuse, 2816 ms
-OK  appena l’elenco arriva la strada chiusa sparisce da sola: Consigliato, No autostrade
-OK  riaprendo la pagina l’elenco c’è già: 902 ms, scaricato 0 volte; copie: /dati/prezzi.json /dati/farmacie.json /dati/turni.json /dati/strada.json /dati/vietate.bin
-OK  una copia vecchia si rinnova da sola, e vale quella nuova: Consigliato, Più corto
-TUTTO BENE 4
