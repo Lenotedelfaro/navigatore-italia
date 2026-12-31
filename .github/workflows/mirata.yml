@@ -3,7 +3,7 @@ on: { push: { branches: [prova-25] } }
 permissions: { contents: write }
 jobs:
   compila:
-    if: ${{ contains(github.event.head_commit.message, 'mirata') }}
+    if: ${{ contains(github.event.head_commit.message, 'mirata') && !contains(github.event.head_commit.message, 'pacchetto') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env: { TOKEN: '${{ github.token }}', NUMERO: '62' }
@@ -50,3 +50,27 @@ jobs:
         with: { api-level: 34, target: google_apis, arch: x86_64, profile: pixel_6, ram-size: 6144M, cores: 4, disk-size: 9G, disable-animations: true, emulator-options: '-no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none', script: 'PARTE=d sh tools/prova-mirata.sh' }
       - if: always()
         run: cp -r schermate "$RUNNER_TEMP/s" && bash tools/consegna-esiti.sh "$RUNNER_TEMP/s" app-d
+  pacchetto:
+    if: ${{ contains(github.event.head_commit.message, 'pacchetto') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env: { TOKEN: '${{ github.token }}', GH_TOKEN: '${{ github.token }}', NUMERO: '62' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { cache-read-only: false }
+      - name: Compila il file per Google Play
+        run: |
+          set -o pipefail; F="$RUNNER_TEMP/f"; mkdir -p "$F" sito
+          ./gradlew :app:bundlePlayRelease --stacktrace 2>&1 | tee compila.log || { grep -E '^e: |error:|FAILURE|What went wrong|Could not|Execution failed|Missing class|ERROR' -A2 compila.log | cut -c1-400 | head -150 > "$F/errori.txt"; bash tools/consegna-esiti.sh "$F" pacchetto; exit 1; }
+          cp app/build/outputs/bundle/playRelease/app-play-release.aab sito/PartiOra.aab; ls -l sito | tee "$F/compilata.txt"; sha256sum sito/PartiOra.aab | tee -a "$F/compilata.txt"
+          curl -fsSL -o /tmp/bundletool.jar https://github.com/google/bundletool/releases/download/1.18.2/bundletool-all-1.18.2.jar
+          bash tools/controlla-pacchetto.sh sito/PartiOra.aab /tmp/bundletool.jar > "$F/controllo.txt" 2>&1 || true; cat "$F/controllo.txt"
+          java -jar /tmp/bundletool.jar build-apks --bundle=sito/PartiOra.aab --output=sito/PartiOra.apks; java -jar /tmp/bundletool.jar get-size total --apks=sito/PartiOra.apks --dimensions=ABI,SDK | sort -u | head -40 > "$F/pesi.txt"
+          unzip -q -o sito/PartiOra.apks -d /tmp/ap; Z=$(ls $ANDROID_HOME/build-tools/*/zipalign | tail -1); for a in $(find /tmp/ap -name '*x86_64*.apk' -o -name '*arm64*.apk' | head -4); do echo "$a $($Z -c -P 16 4 $a && echo allineato || echo NON-allineato)"; done > "$F/allineati.txt"
+          bash tools/consegna-esiti.sh "$F" pacchetto; cp /tmp/bundletool.jar sito/
+          gh release delete bozza-play --yes 2>/dev/null || true; gh release create bozza-play sito/PartiOra.aab --draft --target "$GITHUB_SHA" --title "Bozza del file per Google Play" --notes "Bozza di lavoro, non pubblicata."
+      - uses: actions/upload-artifact@v4
+        with: { name: pacchetto, path: sito, retention-days: 1 }

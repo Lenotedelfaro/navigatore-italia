@@ -35,6 +35,12 @@ adb shell input tap 100 1500; sleep 4; foto c5-tocco;;
 d) apri $G --es fase guida --ez lungo true --ez veicoli true; sleep 80; foto d1-guida
 apri --es stile plastico --es notte sempre --es fase guida; sleep 90; foto d2-guida-plastico
 apri $G --es fase guida --es vista strada --es modo moto; sleep 80; foto d3-moto;;
+e) adb reverse tcp:8099 tcp:8099; python3 tools/finto-sito.py > schermate/richieste-sito.txt & S=$!
+sleep 1; apri $G --es fase casa --es sito http://localhost:8099/; sleep 45; foto e1-dal-sito
+kill $S; apri $G --es fase casa; sleep 15; foto e2-senza-sito; adb shell input tap 360 1000; sleep 2
+adb shell am force-stop $A; adb shell pm clear $A > /dev/null; for p in ACCESS_FINE_LOCATION ACCESS_COARSE_LOCATION POST_NOTIFICATIONS; do adb shell pm grant $A android.permission.$p; done
+python3 tools/finto-sito.py rotto >> schermate/richieste-sito.txt & S=$!
+sleep 1; apri $G --es fase casa --es sito http://localhost:8099/; sleep 45; foto e3-sito-rotto; kill $S; apri $G --es fase itinerari; sleep 40; foto e4-dopo;;
 esac
 adb logcat -d | grep -iE "AndroidRuntime|FATAL|filament|Mbgl|navigatore" | tail -300 > schermate/registro.txt
 adb logcat -b crash -d | tail -80 > schermate/chiusura.txt; adb shell dumpsys gfxinfo $A | head -40 > schermate/grafica.txt
