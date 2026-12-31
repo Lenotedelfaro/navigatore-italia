@@ -1,12 +1,10 @@
 OK   pc-1-casa
      esiti: Piazza Maggiore Bologna | Bologna | Piazza Maggiore Bologna | Centro commerciale, Piazza Maggiore, Bologna | Radical - Luggage Storage Bologna Piazza Maggiore | 2 Via Caduti di Cefalonia, Bologna | 3 Store Bologna Via Indipendenza ang. Piazza Maggiore | Abbigliamento, Via dell'Indipendenza, 1, Bolog
 OK   pc-2-cerca
-     esiti: Piazzale Michelangelo | Piazza, Piazzale Michelangelo, Firenze | Monte alle Croci - piazzale Michelangelo | Chiesa, Via San Salvatore Monte Alle Croci, Firenze | Piazzale Michelangelo Chiesa San Miniato A Monte | Chiesa, Firenze 52, Firenze | Piazzale Michelangelo | Luogo storico, Firenze 52, Firenz
-     percorsi: Piazzale Michelangelo | Auto | Auto di prova | Moto | A piedi | Consigliato | 1 h 19 | 24,26 € | 115 km, arrivo alle 15:01 | Pedaggio circa 9,90 €, diesel circa 6,7 litri | 86% autostrada, 9 curve strette | Perché: arrivi 18 min prima con 3,73 € in più. | Parti | Itinerari | Simula | Evita caselli | Evita autostrade | Panoramiche | Sterrate: evita | Evita traghetti |  | Costo stimato per l’Auto di prova, con il diesel a 2,129 €, pedaggio compreso. Tempi tipici per quest’ora: il traffico in tempo
-OK   pc-3-firenze
-     percorsi: Piazzale Michelangelo | Auto | Auto di prova | Moto | A piedi | Consigliato | 2 h 17 | 12,94 € | 111 km, arrivo alle 16:00 | Senza pedaggio, diesel circa 6,1 litri | per SS65, 188 curve strette | Perché: è la più veloce, e nessuna costa meno. | Parti | Itinerari | Simula | Evita caselli | Evita autostrade | Panoramiche | Sterrate: evita | Evita traghetti |  | Costo stimato per l’Auto di prova, con il diesel a 2,129 €. Tempi tipici per quest’ora: il traffico in tempo reale non è disponibile. |  |
-OK   pc-4-senza-caselli
-     cartello: 1,3 km | Viale Giosuè Carducci
+     esiti: Monte alle Croci - piazzale Michelangelo | Chiesa, Via San Salvatore Monte Alle Croci, Firenze | Piazzale Michelangelo | Piazza, Piazzale Michelangelo, Firenze | Piazzale Michelangelo Chiesa San Miniato A Monte | Chiesa, Firenze 52, Firenze | Piazzale Michelangelo | Luogo storico, Firenze 52, Firenz
+NO   pc-3-firenze Page.wait_for_selector: Timeout 40000ms exceeded.
+NO   pc-4-senza-caselli Page.wait_for_selector: Timeout 40000ms exceeded.
+     cartello: 350 m | Piazza Malpighi
 OK   pc-5-guida
      dati: benzinai 21159, farmacie 16892, velox 5100, aree 2223
      Benzinai: Esso | 1,6 km, Benzina 1,829 | 2,099 | del 29/12 | Api-Ip | 2,7 km, Benzina 1,789 | 2,079 | del 28/12 | AF Petroli | 1,8 km, Benzina 1,845 servito | 2,097 | servito | Q8 | 1,1 km, Benzina 1,839 | 2,119 | del 29/12 | Q8 | 3,4 km, Benzina 1,817 | 2,077 | del 23/
@@ -29,13 +27,11 @@ OK   pc-7-centri
 OK   pc-7-fermate
      Tabacchi: La Nostra Bologna | 120 m | IQOS PREMIUM PARTNER BOLOGNA CENTRO - Tabaccheria riv.21 di | 140 m | Tabaccheria Riv. N1 | 160 m, Piazza Maggiore 5a | Tabaccheria Riv. 44 | 220 m | Tabaccheria Riv N 67 Marco Mancin | 250 m | Tabacchi | 300 m | Tabaccheria Ugo Bas
 OK   pc-7-tabacchi
-OK   pc-8-strada
+NO   pc-8-strada Page.wait_for_selector: Timeout 40000ms exceeded.
 OK   pc-9-strada-notte
 OK   pc-10-alto
-     strada fatta, punti: 54
-OK   pc-17-prezzi
+NO   pc-17-prezzi Locator.click: Timeout 30000ms exceeded.
 OK   pc-6-satellite
 OK   pc-11-rilievo
 OK   pc-12-rilievo-notte
 OK   pc-13-satellite-notte
-OK   accesso-resta
