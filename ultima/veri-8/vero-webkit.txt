@@ -1,0 +1,19 @@
+    === Bari
+    prime strade dopo 8.5 s, tutte dopo 8.5 s, richieste [200]
+    {"n":"Consigliato","anche":"","min":192,"km":285,"A":55,"ped":2.3,"tot":35.69,"curve":22,"via":"A3","ritardo":0}
+    {"n":"Autostrada","anche":"","min":151,"km":262,"A":93,"ped":21.5,"tot":55.72,"curve":3,"via":"A16","ritardo":0}
+    {"n":"Bilanciato","anche":"","min":175,"km":276,"A":50,"ped":13.1,"tot":45.53,"curve":4,"via":"A16","ritardo":0}
+    {"n":"No autostrade","anche":"","min":346,"km":316,"A":0,"ped":0,"tot":37.57,"curve":66,"via":"Via dei Dauni","ritardo":0}
+OK  con il traffico di adesso
+OK  itinerari: 4 strada in comune, a coppie: 0.05 0.05 0.03 0.55 0.08 0.16
+OK  ognuno con la sua spesa
+OK  quello in autostrada lo è davvero: 93 %
+OK  quello senza autostrade non ne ha, e non paga
+    Pedaggio circa 2,30 €, diesel circa 15,7 litri 55% autostrada, scorrevole, 22 curve strette Perché: 41 min in più, ma spendi 20,03 € in meno.
+OK  in viaggio su «Consigliato»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":57,"restava":152,"mia":152,"ritardo":0,"altre":[144,177,209],"giri":[4],"s":2.2}
+    proposta: nessuna proposta richieste [200,200]
+    prime strade dopo 3.8 s, tutte dopo 4.0 s, richieste [200]
+NO  in viaggio su «Via SS7»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":59,"restava":169,"mia":null,"altre":[116,140,172,179],"giri":[4,4,4],"s":6.9}
+    proposta: C’è una strada più veloce Passando per l’A16 arrivi 52 minuti prima. Cambia strada Resto qui richieste [200,200,200,200,200,200,200]
+    prime strade dopo 3.6 s, tutte dopo 3.6 s, richieste [200]
+NO  Bari fermo: page.evaluate: TypeError: undefined is not an object (evaluating 'i.x')
