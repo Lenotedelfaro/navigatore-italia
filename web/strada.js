@@ -11,14 +11,25 @@ async function prendi(n) {
     const c = await copia(n + '.json'); if (c) return c.json(); } // senza rete valgono i dati dell'ultima volta
   throw new Error(n + ' non disponibile');
 }
-let chiuse = null;
-/** Elenco delle strade dove auto e moto non passano; si scarica al primo percorso e se manca si va avanti senza. */
-export const vietate = () => chiuse ??= (async () => {
+let chiuse = null, aperto = false; const MEZZA_GIORNATA = 12 * 36e5;
+async function scaricaChiuse() {
   const casa = window.SITO ?? 'api.php', fonti = [...(/^https?:/.test(location.protocol) || window.SITO ? [`${casa}?dati=vietate.bin`] : []), ...RISERVE.map((r) => r + 'vietate.bin')];
-  for (const u of fonti) try { const x = await fetch(u, { signal: AbortSignal.timeout(20000) }); if (x.ok) { const y = x.clone(), v = new Vietate(await x.arrayBuffer()); conserva('vietate.bin', y); return v; } } catch { /* si prova l'altra copia */ }
-  try { const c = await copia('vietate.bin'); if (c) return new Vietate(await c.arrayBuffer()); } catch { /* copia rovinata */ }
-  chiuse = null; return null;
+  for (const u of fonti) try { const x = await fetch(u, { signal: AbortSignal.timeout(20000) }); if (x.ok) { const b = await x.arrayBuffer(), v = new Vietate(b); conserva('vietate.bin', new Response(b, { headers: { 'x-preso': String(Date.now()) } })); return v; } } catch { /* si prova l'altra copia */ }
+  return null;
+}
+/**
+ * Elenco delle strade dove auto e moto non passano. Cambia poco e pesa: se il telefono ne ha una copia
+ * il percorso usa quella, e l'elenco nuovo si scarica dopo, con calma.
+ */
+export const vietate = () => chiuse ??= (async () => {
+  let c = null, eta = Infinity; try { const r = await copia('vietate.bin'); if (r) { eta = Date.now() - +(r.headers.get('x-preso') ?? Date.parse(r.headers.get('date') ?? 0)); c = new Vietate(await r.arrayBuffer()); } } catch { /* copia rovinata */ }
+  if (c) { if (eta > MEZZA_GIORNATA) setTimeout(() => scaricaChiuse().then((v) => { if (v) chiuse = Promise.resolve(v); }), eta > 14 * 864e5 ? 0 : 20000); aperto = true; return c; }
+  const v = await scaricaChiuse(); aperto = !!v; if (!v) chiuse = null; return v;
 })();
+/** Vero se l'elenco c'è già. */
+export const pronta = () => aperto;
+/** Dopo l'avvio l'elenco si apre da solo, così il primo percorso non lo aspetta; se va scaricato si lascia finire prima la mappa. */
+export const prepara = async () => { setTimeout(vietate, await copia('vietate.bin') ? 0 : 10000); };
 /** Tratti dove gli iscritti hanno detto che non si passa. */
 let dette = [], quando = 0; export async function segnalate() {
   if (Date.now() - quando > 6 * 36e5) { try { const x = await fetch(window.SITO ?? 'api.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"azione":"chiuse"}', signal: AbortSignal.timeout(6000) }), y = x.clone(), j = await x.json(); if (j.chiuse) { dette = j.chiuse; quando = Date.now(); conserva('chiuse.json', y); } } catch { /* si usa la copia */ } if (!quando) { quando = Date.now() - 5.8 * 36e5; dette = (await (await copia('chiuse.json'))?.json().catch(() => null))?.chiuse ?? []; } }
