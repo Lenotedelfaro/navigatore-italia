@@ -2,16 +2,44 @@ name: Prova mirata
 on: { push: { branches: [prova-25] } }
 permissions: { contents: write }
 jobs:
-  sito:
+  firma:
     if: ${{ contains(github.event.head_commit.message, 'mirata') }}
-    strategy: { fail-fast: false, matrix: { n: [1, 2, 3, 4, 5] } }
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 20
+    strategy: { fail-fast: false, matrix: { api: [28, 30, 34] } }
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          mkdir -p "$RUNNER_TEMP/f"; curl -sS -m 12 -o /dev/null https://www.lenotedelfaro.it/app/nav/privacy.html || curl -sS -m 12 -o /dev/null https://www.lenotedelfaro.it/app/nav/privacy.html || { echo "da qui il sito non risponde"; exit 0; }
-          python3 tools/prova/sito-vero.py 78 partiora.html=22fe0788ea96f6ca7d84402be026140fd707744ccd8224812f838c9050612aa6 privacy.html=bc751f00441a78e4ca5faa94ce88b5bdcd2297f79f7d5332d75f63d52e25e6be partiora-sw.js=ee5e1e8f1ebc146a579a69ebb518a02feab465a50b37253ed4ff1405b941fa2a > "$RUNNER_TEMP/f/sito.txt" 2>&1 || true; cat "$RUNNER_TEMP/f/sito.txt"
+      - name: Tre firme usa e getta sulla stessa app
+        run: |
+          B=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1); mkdir -p f && cd f
+          curl -fsSL --retry 4 -o app.apk https://github.com/${GITHUB_REPOSITORY}/releases/download/app/Navigatore-Italia-emulatore.apk
+          keytool -genkeypair -keystore ec.p12 -storetype PKCS12 -storepass provaprova -alias a -keyalg EC -groupname secp256r1 -dname CN=Vecchia -validity 9000
+          keytool -genkeypair -keystore rsa.p12 -storetype PKCS12 -storepass provaprova -alias a -keyalg RSA -keysize 4096 -dname CN=Nuova -validity 11000
+          S="--ks-pass pass:provaprova"
+          $B/apksigner sign --ks ec.p12 $S --out oggi.apk app.apk
+          $B/apksigner sign --ks rsa.p12 $S --out play.apk app.apk
+          $B/apksigner rotate --out storia --old-signer --ks ec.p12 $S --new-signer --ks rsa.p12 $S
+          $B/apksigner sign --ks ec.p12 $S --next-signer --ks rsa.p12 $S --lineage storia --rotation-min-sdk-version 28 --out ponte.apk app.apk
+          for x in oggi ponte play; do echo "== $x"; $B/apksigner verify --verbose --print-certs --min-sdk-version 26 $x.apk | grep -i "verified using\|DN\|SHA-256 digest" | grep -v public | cut -c1-140; done | tee firme.txt
+          cat > prova.sh <<'P'
+          P=it.navigatore.italia; E=esito-$1.txt; cd f
+          m() { o=$(adb install -r $2 2>&1 | tr '\n' ' ' | cut -c1-260); c=$?; k=$(adb shell dumpsys package $P | grep -i -m1 'signatures=' | tr -d '\r' | cut -c1-200); echo "$1: $o || firma installata: $k" | tee -a $E; }
+          adb root >/dev/null 2>&1; sleep 3; adb wait-for-device
+          m "1 app di oggi" oggi.apk
+          adb shell "mkdir -p /data/data/$P/files && echo ricordo > /data/data/$P/files/prova-dati"
+          m "2 app Play sopra quella di oggi, senza ponte (deve rifiutare)" play.apk
+          m "3 aggiornamento ponte sopra quella di oggi" ponte.apk
+          m "4 app Play sopra il ponte" play.apk
+          echo "dati rimasti: $(adb shell cat /data/data/$P/files/prova-dati)" | tee -a $E
+          m "5 aggiornamento ponte sopra l'app Play" ponte.apk
+          adb uninstall $P >/dev/null; m "6 ponte su telefono pulito" ponte.apk
+          m "7 app di oggi sopra il ponte" oggi.apk
+          P
+          sed -i 's/^          //' prova.sh
+      - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with: { api-level: '${{ matrix.api }}', target: google_apis, arch: x86_64, ram-size: 3072M, cores: 4, disk-size: 4G, disable-animations: true, emulator-options: '-no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none', script: 'bash f/prova.sh ${{ matrix.api }}' }
       - if: always()
-        run: if [ -n "$(ls -A "$RUNNER_TEMP/f")" ]; then bash tools/consegna-esiti.sh "$RUNNER_TEMP/f" sito29-${{ matrix.n }}; fi
-        env: { TOKEN: '${{ github.token }}' }
+        run: |
+          mkdir -p "$RUNNER_TEMP/f" && cp f/esito-*.txt f/firme.txt "$RUNNER_TEMP/f/"; cat f/esito-*.txt; ls tools/consegna-esiti.sh
+          bash tools/consegna-esiti.sh "$RUNNER_TEMP/f" firma-${{ matrix.api }}
