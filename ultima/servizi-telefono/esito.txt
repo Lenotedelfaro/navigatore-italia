@@ -1,12 +1,12 @@
 OK   telefono-1-casa
      esiti: Piazza Maggiore Bologna | Bologna | Piazza Maggiore Bologna | Centro commerciale, Piazza Maggiore, Bologna | Radical - Luggage Storage Bologna Piazza Maggiore | 2 Via Caduti di Cefalonia, Bologna | 3 Store Bologna Via Indipendenza ang. Piazza Maggiore | Abbigliamento, Via dell'Indipendenza, 1, Bolog
 OK   telefono-2-cerca
-     esiti: Piazzale Michelangelo Chiesa San Miniato A Monte | Chiesa, Firenze 52, Firenze | Monte alle Croci - piazzale Michelangelo | Chiesa, Via San Salvatore Monte Alle Croci, Firenze | Piazzale Michelangelo | Piazza, Piazzale Michelangelo, Firenze | Piazzale Michelangelo | Luogo storico, Firenze 52, Firenz
-     percorsi: Piazzale Michelangelo Chiesa San Miniato A Monte | Auto | Auto di prova | Moto | A piedi | Consigliato | 1 h 14 | 23,83 € | 112 km, il più veloce |  | Qui non ho trovato altre strade che abbiano senso. |  | Parti | Simula | Evita caselli | Evita autostrade | Panoramiche | Sterrate: evita | Evita traghetti | Arrivo alle 16:06 | Pedaggio circa 9,90 €, diesel circa 6,5 litri | 88% autostrada, 4 curve strette |  | Costo stimato per l’Auto di prova, con il diesel a 2,129 €, pedaggio compreso. Tempi t
-OK   telefono-3-firenze
-     percorsi: Piazzale Michelangelo Chiesa San Miniato A Monte | Auto | Auto di prova | Moto | A piedi | Consigliato | 2 h 23 | 13,20 € | 113 km, il più veloce | Via SP325 | 2 h 31 | 14,55 € | 127 km, +8 min | Meno curve | 2 h 40 | 15,38 € | 137 km, +18 min | Parti | Confronta | Simula | Evita caselli | Evita autostrade | Panoramiche | Sterrate: evita | Evita traghetti | Arrivo alle 17:16 | Senza pedaggio, diesel circa 6,2 litri | per SS65, 188 curve strette | Perché: è la più veloce, e nessuna costa meno. | 
+     esiti: Monte alle Croci - piazzale Michelangelo | Chiesa, Via San Salvatore Monte Alle Croci, Firenze | Piazzale Michelangelo Chiesa San Miniato A Monte | Chiesa, Firenze 52, Firenze | Piazzale Michelangelo | Piazza, Piazzale Michelangelo, Firenze | Piazzale Michelangelo | Luogo storico, Firenze 52, Firenz
+RETE net::ERR_FAILED https://valhalla1.openstreetmap.de/route
+NO   telefono-3-firenze Page.wait_for_selector: Timeout 40000ms exceeded.
+     percorsi: Monte alle Croci - piazzale Michelangelo | Auto | Auto di prova | Moto | A piedi | Consigliato | 2 h 23 | 13,30 € | 116 km, +2 min | Più veloce | 2 h 21 | 12,86 € | 109 km, il più veloce | Meno curve | 2 h 45 | 15,44 € | 136 km, +24 min | Parti | Confronta | Simula | Evita caselli | Evita autostrade | Panoramiche | Sterrate: evita | Evita traghetti | Arrivo alle 17:45 | Senza pedaggio, diesel circa 6,2 litri | per SP325, 151 curve strette | Perché: 37 curve strette in meno, con 2 min in più. |  
 OK   telefono-4-senza-caselli
-     cartello: 1,3 km | Viale Giosuè Carducci
+     cartello: 350 m | Piazza Malpighi
 OK   telefono-5-guida
      dati: benzinai 21159, farmacie 16892, velox 5100, aree 2223
      Benzinai: Esso | 1,6 km, Benzina 1,829 | 2,099 | del 29/12 | Api-Ip | 2,7 km, Benzina 1,789 | 2,079 | del 28/12 | AF Petroli | 1,8 km, Benzina 1,845 servito | 2,097 | servito | Q8 | 1,1 km, Benzina 1,839 | 2,119 | del 29/12 | Q8 | 3,4 km, Benzina 1,817 | 2,077 | del 23/
@@ -32,6 +32,6 @@ OK   telefono-7-tabacchi
 OK   telefono-8-strada
 OK   telefono-9-strada-notte
 OK   telefono-10-alto
-     strada fatta, punti: 58
+     strada fatta, punti: 57
 OK   telefono-17-prezzi
 OK   accesso-resta
