@@ -1,0 +1,5 @@
+OK  con una sosta la sosta resta {"meta":"Bar di prova","finale":"Ferrara di prova","dopo":11987,"primo":3996,"dom":"Viaggio ripreso verso Ferrara di prova"}
+OK  una simulazione non si salva
+OK  dopo un’ora non si riprende
+OK  già arrivati non si riprende
+NO  chi aveva scelto senza autostrade ci resta {"no":["unpavedRoads"]}

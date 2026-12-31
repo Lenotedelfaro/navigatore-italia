@@ -1,0 +1,17 @@
+OK  con una sosta la sosta resta {"meta":"Bar di prova","finale":"Ferrara di prova","dopo":11987,"primo":3996,"dom":"Viaggio ripreso verso Ferrara di prova"} [12s]
+OK  una simulazione non si salva [14s]
+OK  dopo un’ora non si riprende [17s]
+OK  già arrivati non si riprende [21s]
+NO  chi aveva scelto senza autostrade ci resta {"no":["unpavedRoads"]} [24s]
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: Timeout 15000ms exceeded.
+    at parti (/home/runner/work/_temp/e/lav/leggera.mjs:53:82)
+    at async file:///home/runner/work/_temp/e/lav/leggera.mjs:120:1 {
+  log: [],
+  name: 'TimeoutError'
+}
+
+Node.js v22.24.0
