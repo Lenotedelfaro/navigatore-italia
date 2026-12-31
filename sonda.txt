@@ -1,0 +1,9 @@
+foggia v traffico 509
+   118.9km 123' A 0% ped 0.00 13.54€ curve 42 SS90
+   155.7km 123' A 0% ped 0.00 17.17€ curve 14 SS7
+   124.3km 126' A 0% ped 0.00 14.23€ curve 124 SS90
+   166.3km 150' A 10% ped 0.00 19.01€ curve 85 SS212
+   118.1km 124' A 0% ped 0.00 13.52€ curve 43 SS90
+   126.2km 133' A 0% ped 0.00 14.58€ curve 129 SS90
+   139.3km 151' A 0% ped 0.00 15.83€ curve 128 SP105
+   >> Consigliato/Più veloce 2 h 03 | Meno curve 2 h 03 | Via SS90 2 h 06 | Via SP105 2 h 31 prezzo 2.099
