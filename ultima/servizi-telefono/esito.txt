@@ -1,12 +1,12 @@
 OK   telefono-1-casa
      esiti: Piazza Maggiore Bologna | Bologna | Piazza Maggiore Bologna | Centro commerciale, Piazza Maggiore, Bologna | Radical - Luggage Storage Bologna Piazza Maggiore | 2 Via Caduti di Cefalonia, Bologna | 3 Store Bologna Via Indipendenza ang. Piazza Maggiore | Abbigliamento, Via dell'Indipendenza, 1, Bolog
 OK   telefono-2-cerca
-     esiti: Monte alle Croci - piazzale Michelangelo | Chiesa, Via San Salvatore Monte Alle Croci, Firenze | Piazzale Michelangelo | Piazza, Piazzale Michelangelo, Firenze | Piazzale Michelangelo Chiesa San Miniato A Monte | Chiesa, Firenze 52, Firenze | Piazzale Michelangelo | Luogo storico, Firenze 52, Firenz
-     percorsi: Monte alle Croci - piazzale Michelangelo | Auto | Auto di prova | Moto | A piedi | Consigliato, autostrada | 1 h 16 | 22,80 € | 107 km, arrivo alle 13:37 | Pedaggio circa 9,40 €, diesel circa 6,3 litri | 85% autostrada, 8 curve strette | Perché: arrivi 19 min prima con 2,47 € in più. | Parti | Itinerari | Simula | Evita caselli | Evita autostrade | Panoramiche | Sterrate: evita | Evita traghetti |  | Costo stimato per l’Auto di prova, con il diesel a 2,129 €, pedaggio compreso. Tempi tipici per 
+     esiti: Piazzale Michelangelo Chiesa San Miniato A Monte | Chiesa, Firenze 52, Firenze | Piazzale Michelangelo | Piazza, Piazzale Michelangelo, Firenze | Monte alle Croci - piazzale Michelangelo | Chiesa, Via San Salvatore Monte Alle Croci, Firenze | Piazzale Michelangelo | Luogo storico, Firenze 52, Firenz
+     percorsi: Piazzale Michelangelo Chiesa San Miniato A Monte | Auto | Auto di prova | Moto | A piedi | Consigliato | 1 h 13 | 23,87 € | 112 km, arrivo alle 14:32 | Pedaggio circa 9,90 €, diesel circa 6,6 litri | 88% autostrada, 4 curve strette |  | Qui non ho trovato altre strade che abbiano senso. |  | Parti | Simula | Evita caselli | Evita autostrade | Panoramiche | Sterrate: evita | Evita traghetti |  | Costo stimato per l’Auto di prova, con il diesel a 2,129 €, pedaggio compreso. Tempi tipici per quest’
 OK   telefono-3-firenze
-     percorsi: Monte alle Croci - piazzale Michelangelo | Auto | Auto di prova | Moto | A piedi | Consigliato | 2 h 19 | 13,16 € | 116 km, arrivo alle 14:40 | Senza pedaggio, diesel circa 6,2 litri | per SP325, 151 curve strette | Perché: 37 curve strette in meno, con 2 min in più. | Parti | Itinerari | Simula | Evita caselli | Evita autostrade | Panoramiche | Sterrate: evita | Evita traghetti |  | Costo stimato per l’Auto di prova, con il diesel a 2,129 €. Tempi tipici per quest’ora: il traffico in tempo real
+     percorsi: Piazzale Michelangelo Chiesa San Miniato A Monte | Auto | Auto di prova | Moto | A piedi | Consigliato | 2 h 19 | 13,14 € | 113 km, arrivo alle 15:39 | Senza pedaggio, diesel circa 6,2 litri | per SS65, 188 curve strette | Perché: è la più veloce, e nessuna costa meno. | Parti | Itinerari | Simula | Evita caselli | Evita autostrade | Panoramiche | Sterrate: evita | Evita traghetti |  | Costo stimato per l’Auto di prova, con il diesel a 2,129 €. Tempi tipici per quest’ora: il traffico in tempo re
 OK   telefono-4-senza-caselli
-     cartello: 350 m | Piazza Malpighi
+     cartello: 1,3 km | Viale Giosuè Carducci
 OK   telefono-5-guida
      dati: benzinai 21159, farmacie 16892, velox 5100, aree 2223
      Benzinai: Esso | 1,6 km, Benzina 1,829 | 2,099 | del 29/12 | Api-Ip | 2,7 km, Benzina 1,789 | 2,079 | del 28/12 | AF Petroli | 1,8 km, Benzina 1,845 servito | 2,097 | servito | Q8 | 1,1 km, Benzina 1,839 | 2,119 | del 29/12 | Q8 | 3,4 km, Benzina 1,817 | 2,077 | del 23/
@@ -17,7 +17,7 @@ OK   telefono-7-farmacie
 OK   telefono-7-stazioni
      Poste Italiane: Ufficio postale Bologna Centro | Aperto adesso | 350 m, Con Postamat, Via De' Foscherari 19/c, Bologna | Chiama | Ufficio postale Bologna 17 | Aperto adesso | 450 m, Con Postamat, Via Giovanni Battista Morgagni 6, Bologna | Chiama | Ufficio postale Bologna 6 |
 OK   telefono-7-poste
-     InPost: InPost Towerservice | Aperto adesso | 100 m, Negozio dove ritirare e spedire, Via Fossalta 4, Bologna | InPost Tabaccheria | Aperto adesso | 250 m, Negozio dove ritirare e spedire, Via Guglielmo Oberdan 11/f, Bologna | InPost Bo - 572388 | Aperto adesso | 350 
+     InPost: InPost Towerservice | Aperto adesso | 100 m, Negozio dove ritirare e spedire, Via Fossalta 4, Bologna | InPost Tabaccheria | Chiuso adesso | 250 m, Negozio dove ritirare e spedire, Via Guglielmo Oberdan 11/f, Bologna | InPost Bo - 572388 | Aperto adesso | 350 
 OK   telefono-7-inpost
      GLS: GLS City Depot | 750 m, Sede GLS, Bologna | GLS | 6,7 km, Sede GLS, Via 2, Bologna | Chiama | Sede GLS di Bologna | 7,6 km, Sede GLS, Via Marino Serenari, 12-14, Castel Maggiore | Chiama | Punto GLS di Calderara di Reno | 12 km, Punto GLS, Via Loredano Bizzarr
 OK   telefono-7-gls
@@ -32,6 +32,6 @@ OK   telefono-7-tabacchi
 OK   telefono-8-strada
 OK   telefono-9-strada-notte
 OK   telefono-10-alto
-     strada fatta, punti: 57
+     strada fatta, punti: 58
 OK   telefono-17-prezzi
 OK   accesso-resta
