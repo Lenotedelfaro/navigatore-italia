@@ -1,0 +1,16 @@
+percorso 53 km
+  mappa non finita
+  mappa non finita
+  mappa non finita
+  mappa non finita
+  mappa non finita
+  mappa non finita
+  mappa non finita
+  mappa non finita
+  mappa non finita
+satellite e palazzi: 10 km fuori città, scaricati 3204 kB
+  mappa non finita
+  mappa non finita
+  mappa non finita
+  mappa non finita
+mappa semplice: 10 km fuori città, scaricati 1298 kB
