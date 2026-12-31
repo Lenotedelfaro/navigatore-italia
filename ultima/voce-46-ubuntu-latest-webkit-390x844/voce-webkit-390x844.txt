@@ -1,0 +1,13 @@
+OK  già in autostrada: dice dove si esce, o che non si può Senza autostrade arrivi alle 22:51, 13 minuti in più. Cambio strada?
+OK  prima di cambiare dice a che ora si arriva Senza autostrade arrivi alle 23:06, 12 minuti in più. Cambio strada?
+OK  4-autostrade: sta nello schermo, si legge e si tocca {"dentro":true,"scorre":false,"tagliati":[],"piccoli":[],"alto":242}
+OK  detto sì, la strada nuova è senza autostrade, solo per questo viaggio {"meta":"Ferrara di prova","finale":"","opz":{"autostrade":true},"autostrada":false,"metri":52917}
+OK  detto due volte non ricalcola Sto già evitando le autostrade
+OK  si torna in autostrada Con le autostrade arrivi alle 22:50, 12 minuti in meno. Cambio strada?
+OK  e l’autostrada c’è di nuovo {"meta":"Ferrara di prova","finale":"","opz":{"autostrade":false,"caselli":false},"autostrada":true,"metri":47108}
+OK  i pedaggi Senza pedaggi arrivi alle 23:02, 12 minuti in più. Cambio strada?
+OK  detto no, resta l’autostrada
+OK  per un’altra destinazione chiede Cambio destinazione: Casa, Via di prova 1, Bologna. Va bene?
+OK  detto no, la destinazione resta
+OK  detto sì, si riparte verso casa {"meta":"Casa","finale":"","opz":{},"autostrada":false,"metri":23914}
+OK  un altro percorso apre gli itinerari
