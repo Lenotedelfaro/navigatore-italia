@@ -1,0 +1,5 @@
+OK  l’elenco delle frasi
+OK  a piedi A piedi le autostrade non si usano
+OK  per fermare chiede Fermo il percorso?
+OK  detto no, si continua
+OK  detto sì, il percorso si ferma
