@@ -1,11 +1,10 @@
-// I quattro itinerari: si scelgono fra percorsi già calcolati e percorribili, mai inventati. Nessun accesso alla pagina: si prova anche da solo.
+// Gli itinerari da proporre: percorsi già calcolati e percorribili, mai inventati. Nessun accesso alla pagina: si prova anche da solo.
 import { ang, dir } from './nucleo.js';
 
 /** Nome e ordine. Il colore sta in stile.css, uguale per la riga sulla mappa e per il riquadro. */
-export const NOMI = { c: 'Consigliato', a: 'Autostrada', b: 'Bilanciato', d: 'Alternativa', n: 'No autostrade' };
+export const NOMI = { c: 'Consigliato', d: 'Alternativa', n: 'No autostrade' };
 /** I colori delle strade mentre si sceglie: diversi anche per chi distingue male il rosso dal verde, perché cambia pure quanto sono chiari. */
 export const COLORI = { chiaro: { c: '#1450ff', a: '#0a7d3c', b: '#8a2bd0', n: '#d96400', d: '#c2185b' }, scuro: { c: '#5aa2ff', a: '#35c47c', b: '#c08bff', n: '#ff9d42', d: '#ff7aad' } };
-const ORDINE = ['c', 'a', 'b', 'd', 'n'];
 /** Che cosa conta di più per chi guida: quanti euro vale un'ora in meno. */
 export const PESI = { tempo: 40, equilibrio: 15, spesa: 5 };
 const A_SENZA_VEICOLO = .1; // euro al chilometro, solo per mettere in fila i percorsi: non si mostra mai
@@ -40,38 +39,29 @@ export function somma(a, b) {
   const lungo = a.metri >= b.metri ? a : b, metri = a.metri + b.metri;
   return { tratti: [a, b], metri, secondi: a.secondi + b.secondi, ritardo: a.ritardo >= 0 && b.ritardo >= 0 ? a.ritardo + b.ritardo : -1, pedaggio: a.pedaggio || b.pedaggio, autostrada: a.autostrada || b.autostrada, sterrati: (a.sterrati || 0) + (b.sterrati || 0), via: lungo.via, ref: lungo.ref, quotaA: metri ? (quota(a) * a.metri + quota(b) * b.metri) / metri : 0, nCurve: curve(a) + curve(b) };
 }
-/** Il viaggio con una fermata: ogni coppia di strade, prima e dopo la sosta, è una strada sola. [costo] riceve i due tratti. */
-export function coppie(la, lb, costo, peso) {
-  const buone = (l) => scegli(l.map((r) => voce(r, costo(r))), peso).map((v) => v.x.r), o = [];
-  for (const a of buone(la)) for (const b of buone(lb)) o.push(voce(somma(a, b), costo(a, b)));
-  return o;
-}
+/** Il viaggio con una fermata: ogni strada fino alla sosta, e da lì la più veloce. [costo] riceve i due tratti. */
+export function coppie(la, lb, costo) { const b = min(lb, (r) => r.secondi); return la.map((a) => voce(somma(a, b), costo(a, b))); }
 /** Quanto pesa un percorso: spesa, tempo e curve insieme. Il più basso è il migliore. */
 export const punti = (x, ora) => (x.tot ?? x.ped + x.r.metri / 1000 * A_SENZA_VEICOLO) + x.r.secondi / 3600 * ora + x.curve * .05 + (x.r.sterrati > 50 ? x.r.sterrati / 200 : 0);
 const min = (l, f) => l.reduce((a, b) => f(b) < f(a) ? b : a);
 
 /**
- * Sceglie fino a quattro strade diverse fra le voci date, dalla consigliata. Se l'autostrada non serve sono le quattro più funzionali, chiamate con il loro pregio.
- * Restituisce [{ k, nome, anche, x }]: [anche] dice in che cosa altro è la prima la consigliata.
+ * Mette in fila le strade trovate, fino a quattro: prima la consigliata, poi le altre dalla più veloce, ognuna con il suo pregio. Non se ne scarta nessuna,
+ * tranne i doppioni. Restituisce [{ k, nome, anche, x }]: [k] dà il colore, [anche] dice che cosa altro è la consigliata.
  */
 export function scegli(voci, peso = 'equilibrio') {
   const ora = PESI[peso] ?? PESI.equilibrio, v = []; if (!voci.length) return [];
-  const fila = [...voci].sort((a, b) => punti(a, ora) - punti(b, ora)), nuove = (quanto) => { for (const x of fila) if (!v.includes(x) && !v.some((y) => uguali(y.r, x.r, quanto))) v.push(x); }; nuove(.8);
-  if (peso === 'equilibrio') { // la strada che si propone da sola non può far perdere troppo tempo: al massimo il 15% in più della più veloce, mai oltre venti minuti
-    const t = min(v, (x) => x.r.secondi).r.secondi, i = v.findIndex((x) => x.r.secondi <= t + Math.min(1200, Math.max(300, t * .15))); v.unshift(...v.splice(i, 1)); }
-  let alte = v.filter((x) => x.q > .6); const tutta = !!alte.length; if (!tutta) alte = v.filter((x) => x.q > .25); if (!alte.length && v.length < 4) nuove(.88); // senza autostrada vanno bene anche strade che si somigliano di più
-  const o = { c: v[0] }, nomi = {}, spesa = (x) => x.tot ?? x.ped, liberi = v.filter((x) => x.q < .01 && !x.r.pedaggio); let anche = '';
-  if (alte.length) {
-    o.a = tutta ? min(alte, (x) => x.r.secondi) : min(alte, (x) => -x.q); if (!tutta) nomi.a = 'Più autostrada'; const nomeA = nomi.a ?? NOMI.a; if (liberi.length) o.n = min(liberi, (x) => punti(x, ora));
-    const presi = new Set(Object.values(o)), miste = v.filter((x) => !presi.has(x) && x.q >= .1 && !Object.values(o).some((y) => y.r.secondi <= x.r.secondi && spesa(y) <= spesa(x))); if (miste.length) o.b = miste[0]; else if (o.c !== o.a && o.c !== o.n) { /* la consigliata è già la via di mezzo */ anche = 'Bilanciato'; }
-    if (o.a === o.c) { delete o.a; anche = nomeA; } if (o.n === o.c) { delete o.n; anche = NOMI.n; }
-    const ora4 = new Set(Object.values(o)), altre = v.filter((x) => !ora4.has(x)); if (ora4.size < 4 && altre.length) { o.d = altre[0]; const s = o.d.r.ref; nomi.d = !o.d.r.pedaggio && [o.c, o.a, o.b, o.n].every((x) => !x || x.r.pedaggio) ? 'Senza pedaggio' : s && Object.values(o).every((x) => x === o.d || x.r.ref !== s) ? 'Via ' + s : 'Alternativa'; }
-  } else {
-    const tutti = v.slice(0, 4), k = ['c', 'a', 'b', 'd'], usati = new Set(); tutti.forEach((x, i) => { o[k[i]] = x; });
-    for (const [n, f] of [['Più veloce', (x) => x.r.secondi], ['Più corto', (x) => x.r.metri], ['Meno curve', (x) => x.curve], ['Meno spesa', (x) => x.tot ?? 1e9]]) { const x = min(tutti, f); if (usati.has(x) || tutti.length < 2 || tutti.some((y) => y !== x && f(y) <= f(x) * 1.005)) continue; usati.add(x); if (x === v[0]) anche = n; else nomi[k[tutti.indexOf(x)]] = n; }
-    const gia = new Set(); for (const c of ['a', 'b', 'd']) if (o[c] && !nomi[c]) { const s = o[c].r.ref || ''; nomi[c] = s && !gia.has(s) ? 'Via ' + s : 'Alternativa'; gia.add(s); }
-  }
-  return ORDINE.filter((k) => o[k]).map((k) => ({ k, nome: nomi[k] ?? NOMI[k], anche: k === 'c' ? anche : '', x: o[k] }));
+  for (const x of [...voci].sort((a, b) => punti(a, ora) - punti(b, ora))) if (!v.some((y) => uguali(y.r, x.r, .95))) v.push(x);
+  const veloce = min(v, (x) => x.r.secondi), t = veloce.r.secondi;
+  // la strada che si propone da sola non può far perdere troppo tempo: al massimo il 15% in più della più veloce, mai oltre venti minuti
+  const c = peso === 'equilibrio' ? v.find((x) => x.r.secondi <= t + Math.min(1200, Math.max(300, t * .15))) : v[0], l = [c, ...v.filter((x) => x !== c).sort((a, b) => a.r.secondi - b.r.secondi).slice(0, 3)];
+  const conA = l.some((x) => x.q > .25), conP = l.some((x) => x.r.pedaggio), sola = (x, f, meno = 1) => l.every((y) => y === x || f(x) < f(y) * meno), spesa = (x) => x.tot ?? 1e9, usati = new Set(), presi = new Set();
+  const pregi = (x) => [conA && x.q < .01 && !x.r.pedaggio && NOMI.n, conP && !x.r.pedaggio && 'Senza pedaggio', x === veloce && 'Più veloce', sola(x, (y) => y.r.metri, .95) && 'Più corto', sola(x, spesa, .97) && 'Meno spesa', !conA && sola(x, (y) => y.curve, .8) && 'Meno curve', x.r.ref && x.r.ref !== c.r.ref && 'Via ' + x.r.ref].filter(Boolean);
+  const anche = l.length > 1 ? pregi(c).find((n) => n !== 'Più veloce' && !n.startsWith('Via ')) ?? '' : ''; if (anche && c !== veloce) usati.add(anche);
+  return l.map((x, i) => {
+    if (!i) return { k: 'c', nome: NOMI.c, anche: c === veloce ? '' : anche, x };
+    const nome = pregi(x).find((n) => !usati.has(n)) ?? NOMI.d; usati.add(nome); const k = nome === NOMI.n ? 'n' : ['a', 'b', 'd'].find((k) => !presi.has(k)); presi.add(k); return { k, nome, anche: '', x };
+  });
 }
 /** Quanti secondi in più del più veloce. */
 export const ritardo = (l, s) => s.x.r.secondi - Math.min(...l.map((v) => v.x.r.secondi));
