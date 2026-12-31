@@ -1,17 +1,23 @@
 name: Prova mirata
 on: { push: { branches: [prova-25] } }
 permissions: { contents: write }
+env: { PRIMA: 'b6649d4d' }
 jobs:
-  servizio:
+  novita:
     if: ${{ contains(github.event.head_commit.message, 'mirata') }}
-    strategy: { fail-fast: false, matrix: { n: [1, 2, 3, 4, 5] } }
-    runs-on: ubuntu-latest
-    timeout-minutes: 8
+    strategy: { fail-fast: false, matrix: { n: [1, 2, 3] } }
+    runs-on: macos-latest
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
       - run: |
-          mkdir -p "$RUNNER_TEMP/f"; curl -sS -m 10 -o /dev/null https://www.lenotedelfaro.it/app/nav/privacy.html || curl -sS -m 10 -o /dev/null https://www.lenotedelfaro.it/app/nav/privacy.html || { echo "da qui il sito non risponde"; exit 0; }
-          timeout 240 node tools/prova/web/tempi-servizio.mjs "$RUNNER_TEMP/f" || true
+          T="$RUNNER_TEMP"; mkdir -p "$T/e/lav" "$T/f" "$T/prima"; git fetch -q --unshallow origin; git archive "$PRIMA" | tar x -C "$T/prima"
+          (cd "$T/e" && npm i --silent esbuild playwright && for k in 1 2 3; do npx playwright install webkit >/dev/null && break; done)
+          python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/e/partiora.html"; (cd "$T/prima" && python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/e/prima.html"); cp tools/prova/web/*.mjs "$T/e/lav/"; cp -r web "$T/e/web"
+          cd "$T/e/lav"; export SW="$T/e/web/partiora-sw.js"
+          for k in 1 2 3 4 5; do PARTE=3 node novita.mjs "$T/e/partiora.html" "$T/f" webkit "$T/e/prima.html" "$T/prima/web/partiora-sw.js" > "$T/f/novita-3-$k.log" 2>&1 || true; done
       - if: always()
-        run: if [ -n "$(ls -A "$RUNNER_TEMP/f")" ]; then bash tools/consegna-esiti.sh "$RUNNER_TEMP/f" servizio-${{ matrix.n }}; fi
+        run: rm -f "$RUNNER_TEMP"/f/*.jpg "$RUNNER_TEMP"/f/*.png; bash tools/consegna-esiti.sh "$RUNNER_TEMP/f" novita3-${{ matrix.n }}
         env: { TOKEN: '${{ github.token }}' }
