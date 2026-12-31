@@ -1,0 +1,2 @@
+come nella 2.6.3 {"immagini":41.8,"forme":43.5,"schermo":78.5,"tele":277,"stile":"satellite","vista":"dietro","zoom":17.3} in tutto MB 164
+2.7 in automatico {"immagini":28.5,"forme":1.4,"schermo":50.2,"tele":234,"stile":"giorno","vista":"dietro","zoom":17.4} in tutto MB 80
