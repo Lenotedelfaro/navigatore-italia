@@ -1,0 +1,57 @@
+OK  numero "12,5" = 12.5
+OK  numero "1.234,50" = 1234.5
+OK  numero "1.234" = 1234
+OK  numero "1.659" = 1.659
+OK  numero "1,659" = 1.659
+OK  numero "0,5" = 0.5
+OK  numero "50 €" = 50
+OK  numero "" = 
+OK  numero "abc" = 
+OK  numero "1,2,3" = 
+OK  numero "-5" = 
+OK  città: 10 km/h 13.5 a 28 8
+OK  autostrada: 100 5.8 130 7.6 150 9.1
+OK  extraurbana: 40 6.3 70 5.5 90 5.7 110 6.1
+OK  nessun consumo assurdo
+OK  100 km in un’ora: 5.84 litri
+OK  senza strada o senza dati zero litri
+OK  15 km a 90 all’ora: 5.7 l/100
+OK  un minuto fermi aggiunge 0.000 litri
+OK  il conto si riprende dopo aver chiuso la pagina
+OK  legge iGarage: Auto Prova 1.6 TDI 12, Scooter Prova 150 1
+OK  la targa non entra
+OK  niente codice nei testi
+OK  capisce bollo, tagliando e gomme
+OK  righe importate 13
+OK  importando di nuovo zero doppioni
+OK  chilometri sbagliati riconosciuti: {"ig:m3":{"prima":101950,"dopo":102600}}
+OK  consumo vero 5.77 su 4550 km
+OK  totale 1250.4 su 4550 km
+OK  un anno vuoto è vuoto
+OK  salvo e rileggo: spese identiche
+OK  e gli stessi veicoli
+OK  si salva solo quello che si sceglie
+OK  file rotto: Questo file non si legge: non è un JSON.
+OK  file di altri: Questo file non viene da iGarage né da PartiOra.
+OK  file vuoto: Questo file non viene da iGarage né da PartiOra.
+OK  file nullo: Questo file non viene da iGarage né da PartiOra.
+OK  un file manomesso non rompe niente
+OK  due copie si uniscono senza far tornare le cancellate
+OK  prezzo: il tuo, poi i vicini, poi l’Italia, altrimenti niente
+OK  autonomia dopo un pieno e 10 litri usati 604 km; senza un pieno non si dice
+OK  58 km di A1: 5.00 €
+OK  il pedaggio cresce lungo la strada fino al totale
+OK  ricalcolando in autostrada l’ingresso non si ripaga
+OK  senza caselli il pedaggio è zero
+OK  l’A2 è gratis
+OK  versioni in elenco 33514
+OK  fiat panda 2015: 21 versioni, la prima Fiat Panda 1.0 3.8
+OK  renault clio 2008 diesel: 38 versioni, la prima Renault Clio SW 1.5DCI 4.4
+OK  golf 2017: 29 versioni, la prima Volkswagen Golf 1.6 4
+OK  tesla model 3: 12 versioni, la prima Tesla Model 3 14.4
+OK  skoda octavia 2018: 8 versioni, la prima Škoda Octavia 1.4 5.4
+OK  clio gpl: 25 versioni, la prima Renault Clio 5.7
+OK  dal nome scritto a mano si riconosce il modello, da un nome qualunque no
+OK  una parola a caso non trova niente
+OK  consumi di partenza sensati in tutte le schede, fuori posto: 0
+TUTTO BENE
