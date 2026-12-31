@@ -2,36 +2,51 @@ name: Prova mirata
 on: { push: { branches: [prova-25] } }
 permissions: { contents: write }
 jobs:
-  libreria:
+  compila:
     if: ${{ contains(github.event.head_commit.message, 'mirata') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    env: { TOKEN: '${{ github.token }}' }
+    timeout-minutes: 30
+    env: { TOKEN: '${{ github.token }}', NUMERO: '62' }
+    strategy: { fail-fast: false, matrix: { v: [Play, Vettura] } }
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          F="$RUNNER_TEMP/f"; mkdir -p "$F"; M=https://dl.google.com/android/maven2/androidx/car/app
-          curl -fsSL $M/app/maven-metadata.xml | grep "<version>" | tail -4 | tee "$F/versioni.txt"
-          for a in app app-projected app-automotive app-testing; do curl -fsSL -o $a.aar $M/$a/1.8.0/$a-1.8.0.aar && mkdir -p x/$a && unzip -qo $a.aar -d x/$a && cp x/$a/classes.jar "$F/$a.jar"; cp x/$a/AndroidManifest.xml "$F/$a-manifest.xml"; curl -fsSL -o "$F/$a.pom" $M/$a/1.8.0/$a-1.8.0.pom; done
-          grep -A30 "hosts_allowlist" x/app/res/values/values.xml > "$F/ospiti.txt" || true; ls -l "$F"
-          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --list 2>/dev/null | grep -i "automotive\|auto;" | tee "$F/immagini.txt"
-          bash tools/consegna-esiti.sh "$F" car
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { cache-read-only: false }
+      - name: Compila
+        run: |
+          set -o pipefail; V=${{ matrix.v }}; v=$(echo $V | tr 'A-Z' 'a-z'); mkdir -p "$RUNNER_TEMP/f" sito
+          ./gradlew :app:assemble${V}Release --stacktrace 2>&1 | tee compila.log || { grep -E '^e: |^w: .*deprec|error:|FAILURE|What went wrong|Could not|Execution failed|Missing class|ERROR' -A2 compila.log | cut -c1-400 | head -150 > "$RUNNER_TEMP/f/errori.txt"; bash tools/consegna-esiti.sh "$RUNNER_TEMP/f" compila-$v; exit 1; }
+          cp app/build/outputs/apk/$v/release/*x86_64*.apk sito/$([ $V = Play ] && echo Navigatore-Italia-emulatore || echo PartiOra-vettura).apk; ls -l app/build/outputs/apk/$v/release | tee "$RUNNER_TEMP/f/compilata.txt"; bash tools/consegna-esiti.sh "$RUNNER_TEMP/f" compila-$v
+      - uses: actions/upload-artifact@v4
+        with: { name: 'app-${{ matrix.v }}', path: sito, retention-days: 1 }
   auto:
-    if: ${{ contains(github.event.head_commit.message, 'mirata') }}
+    needs: compila
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     env: { TOKEN: '${{ github.token }}' }
-    strategy: { fail-fast: false, matrix: { include: [ { api: 33, target: android-automotive, s: '33' }, { api: 33, target: android-automotive-playstore, s: '33' }, { api: 34, target: android-automotive, s: '34-ext9' } ] } }
+    strategy: { fail-fast: false, matrix: { parte: [casa, viaggio], s: ['33', '34-ext9'] } }
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: app-Vettura, path: sito }
       - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-      - run: |
-          mkdir -p f; cat > f/p.sh <<'P'
-          E=f/esito.txt; adb shell getprop ro.product.model > $E; adb shell pm list packages | sort >> $E; adb shell pm query-services --components -a android.car.template.host.RendererService >> $E 2>&1; adb shell wm size >> $E; adb exec-out screencap -p > f/casa.png
-          for p in $(adb shell pm list packages | tr -d '\r' | sed 's/package://' | grep -i "template"); do adb shell dumpsys package $p | grep -i "versionName\|versionCode" >> $E; done
-          P
-          sed -i 's/^          //' f/p.sh
       - uses: reactivecircus/android-emulator-runner@v2
-        with: { api-level: '${{ matrix.api }}', system-image-api-level: '${{ matrix.s }}', target: '${{ matrix.target }}', arch: x86_64, ram-size: 4096M, cores: 4, disable-animations: true, emulator-options: '-no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none', script: 'sh f/p.sh' }
+        with: { api-level: "${{ matrix.s == '33' && 33 || 34 }}", system-image-api-level: '${{ matrix.s }}', target: android-automotive, arch: x86_64, profile: automotive_1024p_landscape, ram-size: 6144M, cores: 4, disable-animations: true, emulator-options: '-no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none', script: 'PARTE=${{ matrix.parte }} sh tools/prova-auto.sh' }
       - if: always()
-        run: cp -r f "$RUNNER_TEMP/s"; bash tools/consegna-esiti.sh "$RUNNER_TEMP/s" aaos-${{ matrix.target }}-${{ matrix.s }}
+        run: cp -r schermate "$RUNNER_TEMP/s" && bash tools/consegna-esiti.sh "$RUNNER_TEMP/s" auto-${{ matrix.parte }}-${{ matrix.s }}
+  telefono:
+    needs: compila
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env: { TOKEN: '${{ github.token }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: app-Play, path: sito }
+      - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with: { api-level: 34, target: google_apis, arch: x86_64, profile: pixel_6, ram-size: 6144M, cores: 4, disk-size: 9G, disable-animations: true, emulator-options: '-no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none', script: 'PARTE=d sh tools/prova-mirata.sh' }
+      - if: always()
+        run: cp -r schermate "$RUNNER_TEMP/s" && bash tools/consegna-esiti.sh "$RUNNER_TEMP/s" app-d

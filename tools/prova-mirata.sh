@@ -32,6 +32,9 @@ apri $G --es fase vicini --es pagina benzinai; sleep 25; foto c2-vicini
 apri --es stile realistico --es notte mai --es fase guida; sleep 100; foto c3-guida-realistica
 apri --es stile plastico --es notte sempre --es fase guida; sleep 100; foto c4-guida-plastico-notte
 adb shell input tap 100 1500; sleep 4; foto c5-tocco;;
+d) apri $G --es fase guida --ez lungo true --ez veicoli true; sleep 80; foto d1-guida
+apri --es stile plastico --es notte sempre --es fase guida; sleep 90; foto d2-guida-plastico
+apri $G --es fase guida --es vista strada --es modo moto; sleep 80; foto d3-moto;;
 esac
 adb logcat -d | grep -iE "AndroidRuntime|FATAL|filament|Mbgl|navigatore" | tail -300 > schermate/registro.txt
 adb logcat -b crash -d | tail -80 > schermate/chiusura.txt; adb shell dumpsys gfxinfo $A | head -40 > schermate/grafica.txt
