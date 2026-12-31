@@ -1,0 +1,5 @@
+Applications Graphics Acceleration Info:
+Uptime: 364093 Realtime: 364093
+
+** Graphics info for pid 6934 [it.navigatore.italia] **
+Failure while dumping the app: ProcessRecord{632a579 6934:it.navigatore.italia/u0a192}
