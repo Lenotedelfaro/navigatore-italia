@@ -178,4 +178,4 @@ private object Pericolo { fun p(d: String) = PathParser().parsePathString(d).toP
             if (v.nota.isNotEmpty()) T(v.nota, dim = 13.5.sp, col = k.tenue)
             if (a.io == "ascolta" || a.io == "fermo") Link("Tutto quello che puoi dire") { a.lascia(); m.esempi = true }
         } }
-    if (m.esempi) Riquadro("Che cosa puoi dire", { m.esempi = false }) { Assistente.ESEMPI.forEach { (t, l) -> T(t, Modifier.padding(top = 4.dp), 18.sp, Forte); l.forEach { T("“$it”", dim = 16.sp) } }; T("Tocca il microfono e parla. La voce la capisce il servizio del telefono: senza internet funziona solo se hai scaricato l'italiano.", dim = 14.sp, col = k.tenue) } }
+    if (m.esempi && !m.auto) Riquadro("Che cosa puoi dire", { m.esempi = false }) { Assistente.ESEMPI.forEach { (t, l) -> T(t, Modifier.padding(top = 4.dp), 18.sp, Forte); l.forEach { T("“$it”", dim = 16.sp) } }; T("Tocca il microfono e parla. La voce la capisce il servizio del telefono: senza internet funziona solo se hai scaricato l'italiano.", dim = 14.sp, col = k.tenue) } }

@@ -259,7 +259,7 @@ internal val Verde = c(0x00703C); internal val Blu = c(0x0B4EA2); internal val B
 
 @Composable private fun BoxScope.Casa(m: Motore, apri: (String) -> Unit) {
     val k = LocalTinte.current; var t by remember { mutableStateOf("") }; var esiti by remember { mutableStateOf<List<Luogo>>(emptyList()) }; var attivo by remember { mutableStateOf(false) }; var cerca by remember { mutableStateOf(false) }; val f = LocalFocusManager.current
-    LaunchedEffect(m.cercaTesto) { if (m.cercaTesto.isNotEmpty()) { t = m.cercaTesto; m.cercaTesto = ""; attivo = true } }
+    LaunchedEffect(m.cercaTesto) { if (!m.auto && m.cercaTesto.isNotEmpty()) { t = m.cercaTesto; m.cercaTesto = ""; attivo = true } }
     LaunchedEffect(t) { if (t.isBlank()) { esiti = emptyList(); return@LaunchedEffect }
         val p = m.posizione; m.ricerca.suggerisci(t, p?.lat ?: 42.5, p?.lon ?: 12.5, m.memoria.preferiti + m.memoria.recenti, m.memoria.tomtom, { m.controllaRete(); m.online }, { cerca = it }) { esiti = it } }
     fun vai(l: Luogo) { f.clearFocus(); attivo = false; t = ""; m.vaiA(l) }
@@ -293,7 +293,7 @@ internal val Verde = c(0x00703C); internal val Blu = c(0x0B4EA2); internal val B
     var utile by remember { mutableStateOf<Utile?>(null) }
     var elenco by remember { mutableStateOf("") }; val chiuso = !attivo && utile == null && elenco.isEmpty() && !m.punti.menu && m.punti.gruppo == null && m.punti.scelto == null && m.parco.domanda == null
     fun vicini(q: String) { val id = q.substringBefore(':'); ordineBenzinai = if (q.endsWith(":e")) 2 else 0; m.punti.chiudi(); if (id !in Punti.CATEGORIE && id != "iscritti" || id == "benzinai" || id == "farmacie") utile = UTILI.find { it.id == id } else elenco = id }
-    LaunchedEffect(m.apriVicini) { if (m.apriVicini.isNotEmpty()) { vicini(m.apriVicini); m.apriVicini = "" } }
+    LaunchedEffect(m.apriVicini) { if (!m.auto && m.apriVicini.isNotEmpty()) { vicini(m.apriVicini); m.apriVicini = "" } }
     if (chiuso) Column(Modifier.align(Alignment.TopStart).safeDrawingPadding().padding(top = if (steso()) 62.dp else 74.dp, end = 72.dp, start = 12.dp)) { TastoPunti(m)
         m.sosta?.let { Row(Modifier.padding(top = 4.dp).widthIn(max = 320.dp).shadow(4.dp, RoundedCornerShape(12.dp)).background(k.su, RoundedCornerShape(12.dp))) { Tappa("Sosta: ${it.nome}") { m.togliSosta() } } } }
     utile?.let { Vicini(m, it) { utile = null } }; if (elenco.isNotEmpty()) ViciniPunti(m, elenco) { elenco = "" }
@@ -425,7 +425,7 @@ private val ORDINE = listOf("benzinai", "farmacie", "bar", "pizzerie", "ristoran
     Box(mod.clip(CircleShape).clickable { if (ctx.checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED) m.assistente.parte() else chiedi.launch(android.Manifest.permission.RECORD_AUDIO) }.semantics { contentDescription = "Comandi a voce" }, Alignment.Center) { Icona(Ic.MICROFONO) } }
 @Composable private fun BoxScope.Guida(m: Motore, apri: (String) -> Unit) {
     val k = LocalTinte.current; val ctx = LocalContext.current; val s = m.stato; var esci by remember { mutableStateOf(false) }; var segnala by remember { mutableStateOf(false) }; var chiusa by remember { mutableStateOf(false) }; var mezzo by remember { mutableStateOf(false) }; var audio by remember { mutableStateOf(m.apriAudio) }; LaunchedEffect(Unit) { while (true) { m.voci.guardaMusica(); delay(1500) } }; DisposableEffect(audio) { m.elenco = audio; onDispose { m.elenco = false } }; BackHandler { if (audio) audio = false else if (chiusa) chiusa = false else if (segnala) segnala = false else if (mezzo) mezzo = false else esci = !esci }
-    LaunchedEffect(m.chiediChiusa) { if (m.chiediChiusa) { m.chiediChiusa = false; chiusa = true; segnala = false; mezzo = false } }
+    LaunchedEffect(m.chiediChiusa) { if (!m.auto && m.chiediChiusa) { m.chiediChiusa = false; chiusa = true; segnala = false; mezzo = false } }
     val n = s?.next; val steso = steso(); val col = colonna(); val basso = m.memoria.stile == "plastico" && LocalConfiguration.current.screenWidthDp <= 700 && !steso
     val fondo = if (k.bordo == Color.Transparent) k.cartello else if (s?.unpaved == true) Bruno else if (n != null && autostrada(n.ref)) Verde else k.cartello
     if (n != null) Column(Modifier.align(if (basso) Alignment.BottomStart else Alignment.TopStart).then(if (basso) Modifier.padding(bottom = with(androidx.compose.ui.platform.LocalDensity.current) { m.pannello.toDp() } + 6.dp) else Modifier.safeDrawingPadding()).padding(if (steso) 8.dp else 12.dp).widthIn(max = if (steso) col else 420.dp)) {
