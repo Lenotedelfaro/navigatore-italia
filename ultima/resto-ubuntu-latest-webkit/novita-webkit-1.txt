@@ -1,4 +1,4 @@
-OK  la 64 mostra l’avviso nuovo con la barra: 4 16 20 24 48 52 72 76 80 84 92 96
+OK  la 64 mostra l’avviso nuovo con la barra: 4 16 20 24 36 40 78 88 94 96
 OK  e poi dice: PartiOra 2.6 è pronta Si apre in un attimo, i tuoi dati restano. Fino a quattro strade fra cui scegliere, ognuna con il suo colore e la sua spesa Se in viaggio si forma una coda ti propone un’altra strada Più tardi Apri adesso
 OK  riaprendo c’è la 66
 OK  e nessun avviso di troppo: 
