@@ -1,0 +1,6 @@
+OK  orizzontale {"largo":true,"tagliati":[],"parti":true,"cartellini":2,"coperti":0,"sovrapposti":0}
+OK  e il confronto ci sta
+OK  piccolo {"largo":true,"tagliati":[],"parti":true,"cartellini":0,"coperti":0,"sovrapposti":0}
+OK  e il confronto ci sta
+OK  computer {"largo":true,"tagliati":[],"parti":true,"cartellini":4,"coperti":0,"sovrapposti":0}
+OK  di notte i colori sono più chiari {"mia":["#5aa2ff"],"altre":["#35c47c","#ff7aad","#ff9d42"]}
