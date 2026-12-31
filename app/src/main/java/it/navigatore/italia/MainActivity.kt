@@ -9,7 +9,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.activity.viewModels
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -18,7 +17,7 @@ class MainActivity : ComponentActivity() {
     /** Le prove automatiche funzionano solo nell'emulatore: su un telefono questi comandi sono ignorati. */
     private val prova get() = intent.getBooleanExtra("prova", false) && Build.HARDWARE in setOf("ranchu", "goldfish")
 
-    private val m: Motore by viewModels()
+    private val m: Motore by lazy { (application as App).motore(this) }
     private val chiedi = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { m.ascolta(); if (!m.permesso()) m.avviso = "Senza la posizione precisa il navigatore non può guidarti." }
 
     override fun onCreate(b: Bundle?) {
@@ -39,17 +38,14 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onUserInteraction() { super.onUserInteraction(); if (m.risparmia) m.toccato++ }
-    override fun onStart() { super.onStart(); m.controllaRete(); m.zone.aggiorna(); m.manutenzione(); if (!prova) m.ascolta() }
-    override fun onStop() { super.onStop(); m.riposa() }
+    override fun onStart() { super.onStart(); m.telefono = true; m.controllaRete(); m.zone.aggiorna(); m.manutenzione(); if (!prova) m.ascolta() }
+    override fun onStop() { super.onStop(); m.telefono = false; m.riposa() }
+    override fun onDestroy() { super.onDestroy(); (application as App).lascia(this, isChangingConfigurations) }
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); apri(i) }
 
     /** Indirizzi aperti da altre app: geo:44.49,11.34?q=... */
     private fun apri(i: Intent) {
-        val u = i.data?.takeIf { it.scheme == "geo" } ?: return; val s = Uri.decode(u.schemeSpecificPart)
-        val t = s.substringAfter("q=", ""); val n = Regex("(-?\\d+\\.?\\d*),(-?\\d+\\.?\\d*)")
-        val p = n.find(if (n.find(t) != null) t else s)
-        val nome = Regex("\\((.+)\\)").find(t)?.groupValues?.get(1)
-        if (p != null && (p.groupValues[1].toDouble() != 0.0 || p.groupValues[2].toDouble() != 0.0)) m.vaiA(Luogo(nome ?: "Posizione ricevuta", "", p.groupValues[1].toDouble(), p.groupValues[2].toDouble())) else if (t.isNotBlank()) m.cercaTesto = t
+        val (l, t) = Luogo.daGeo(i.data?.takeIf { it.scheme == "geo" } ?: return); if (l != null) m.vaiA(l) else if (t.isNotBlank()) m.cercaTesto = t
     }
 
     /** Classifica, luoghi condivisi e pacchetti vocali, provati davvero con il sito di prova. */

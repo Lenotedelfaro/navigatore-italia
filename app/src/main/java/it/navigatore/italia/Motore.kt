@@ -157,7 +157,9 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     // --- aspetto ---
     private var minuto by mutableIntStateOf(0)
     val notte: Boolean get() { minuto; val p = posizione; return Stile.notte(memoria, p?.lat ?: 42.3, p?.lon ?: 12.5) }
-    val stile: String get() = Stile.nome(if (leggera && memoria.stile in setOf("satellite", "rilievo")) "giorno" else memoria.stile, notte)
+    val stile: String get() = stileDi(notte)
+    /** Lo schermo dell'auto passa da giorno a notte per conto suo. */
+    fun stileDi(notte: Boolean): String = Stile.nome(if (leggera && memoria.stile in setOf("satellite", "rilievo")) "giorno" else memoria.stile, notte)
 
     // --- aggiornamenti, mappe e account ---
     val diario = Diario(app)
@@ -271,7 +273,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
             leggiBase(); if (memoria.tomtom.isEmpty()) { delay(20_000); leggiBase() }
             inviaKm()
             try { abitudini.scambia(); posizione?.let { p -> abitudini.zona(listOf(p.lat to p.lon)) } } catch (e: Exception) { /* il sito non risponde: si riprova alla prossima apertura */ }
-            if (memoria.rete != "mai") { raccolte.aggiorna(); divieti() }
+            if (memoria.rete != "mai") { raccolte.aggiorna(); divieti(); DalSito.aggiorna(getApplication(), aggiornamenti.sito) }
             // le attività intorno a sé, e quelle delle regioni salvate, si trovano anche senza rete
             if (memoria.rete != "mai") try { posizione?.let { ricerca.attivita.porta("", it.lat, it.lon, true) }; if (puo()) { ricerca.attivita.conserva(zone.salvate(), true); punti.conserva(zone.salvate(), true) } } catch (e: CancellationException) { throw e } catch (e: Exception) { /* si riprova alla prossima apertura */ }
             try { storico.sincronizza() } catch (e: Exception) { /* si riprova alla prossima apertura */ }
@@ -342,7 +344,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
 
     fun apriZone() { viewModelScope.launch(Dispatchers.IO) { ricerca.apri(zone.indici()); planner.names = StreetNames(zone.mappe().mapNotNull { try { PmTiles(it) } catch (e: Exception) { null } }) } }
 
-    fun stileMappa() = Stile.crea(getApplication(), stile, zone.mappe(), online, memoria.tomtom, memoria.attiva("traffico"), modo == "piedi", ricerca.attivita.pronto, risparmia || leggera)
+    fun stileMappa(nome: String = stile) = Stile.crea(getApplication(), nome, zone.mappe(), online, memoria.tomtom, memoria.attiva("traffico"), modo == "piedi", ricerca.attivita.pronto, risparmia || leggera)
 
     /** Le strade da non fare: quelle della mappa, quelle dette dagli iscritti e le mie. */
     private fun divieti() { planner.vietate = raccolte.vietate; val l = raccolte.chiuse + memoria.chiuse.map { it.second }; planner.segnalate = if (l.isEmpty()) null else it.navigatore.core.Vietate.di(l) }
@@ -582,7 +584,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     fun viaDetta() = listOf(via.first, via.second).filter { it.isNotEmpty() }.joinToString(", ").ifEmpty { if (guida != null) stradaDa(false) else "" }
 
     /** Con il servizio attivo la guida continua a schermo spento o dietro un'altra app. */
-    fun sottofondo(si: Boolean) { if (guida == null || prova) return; if (si) GuidaService.avvia(getApplication()) else GuidaService.ferma(getApplication()) }
+    fun sottofondo(si: Boolean) { if (guida == null || prova) return; if (si || auto) GuidaService.avvia(getApplication(), telefono) else GuidaService.ferma(getApplication()) }
     private var giratoAlle = 0L
     private fun inizia(r: Route) {
         rinnova = true
@@ -642,7 +644,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
         if (finta2) vera?.let { v -> viewModelScope.launch { velocita = 0.0; posizione = Posizione(v.latitude, v.longitude, 0.0, System.nanoTime()) } }
         guida = null; stato = null; proposta = null; domanda = null; altreStrade = null; meta = null; finale = null; sosta = null; riparte = false; strategia = null; svuotaStrade(); velox = emptyList(); mobili = emptyList(); allerta = null; area = null; ancora = null; prova = false; calcola = false
         parco.finito(); pericoli.finito(); confine.riparti(); decidiAspetto(); if (!finta2) memoria.riprendi = ""; giro++
-        GuidaService.ferma(getApplication()); if (ascolto) ascolta(true)
+        GuidaService.ferma(getApplication()); if (ascolto) ascolta(true); if (!telefono && !auto) riposa()
     }
 
     // --- quanto vale una strada per chi guida ---
@@ -754,6 +756,8 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
             proponi(b, mia, r, at, (mia?.seconds ?: ora) - b.seconds)
         } catch (e: CancellationException) { throw e } catch (e: Exception) { android.util.Log.i("navigatore", "traffico in viaggio: ${e.message}"); vigilato = System.currentTimeMillis() - Coda.OGNI + 60_000 } finally { vigilo = false } }
     }
+    /** Solo per le prove: la proposta di un'altra strada, come quella del disegno approvato. */
+    fun provaProposta() { val r = guida?.route ?: return; proposta = Proposta(r, 9, "Coda di 14 min sulla A16", "Per la SS7 arrivi 9 minuti prima.", stato?.along ?: 0.0) }
     private suspend fun proponi(b: Route, mia: Route?, r: Route, at: Double, guadagno: Double) {
         val p = withContext(Dispatchers.Default) { val c = Coda.peggiore(mia, r, at); val min = Math.round(guadagno / 60).toInt(); val n = Coda.nome(b, Coda.diverso(b, Coda.tra(r, at, r.meters))); val cb = parco.costo(b); val cm = mia?.let(parco::costo)
             val e = if (mia == null) 0.0 else { val x = cb?.tot; val y = cm?.tot; if (x != null && y != null) y - x else (cm?.ped ?: 0.0) - (cb?.ped ?: 0.0) }; val casello = b.toll && mia != null && !mia.toll
@@ -823,6 +827,8 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
         cambia(r); annuncia(r, dir); android.util.Log.i("navigatore", "ricalcolo già pronto in 0 ms, ${r.meters.toInt()} m"); if (r.seconds > restava + 60 || muta(r)) { preparaPiano(); confronta(r, restava, altrove(lat, lon, dir, false), io) }; return true
     }
 
+    /** L'ultima svolta mostrata sullo schermo dell'auto quando davanti c'è un'altra app, per esempio la musica. */
+    private var annunciata: Any? = null
     private fun nuovaPosizione(lat: Double, lon: Double, dir: Double, v: Double, acc: Double) {
         velocita = v; if (!prova && acc < 40) scia.lascia(lat, lon)
         val g = guida
@@ -845,7 +851,8 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
             val motore = planner.offline; val a = meta; if (motore != null && a != null && motore.covers(lat, lon)) { val q = richiesta(lat, lon, a).apply { alternatives = 0; heading = dir }; val fatto = s.along
                 sospetto = viewModelScope.async(Dispatchers.Default) { runCatching { Rientro.cerca(planner, g.route, fatto, q) }.getOrNull() } }
         }
-        s.next?.let { n -> if (!prova && memoria.attiva("sottofondo")) GuidaService.scrivi(getApplication(), NavEngine.shortDistance(s.toNext) + ", " + n.phrase(), (if (finale != null) "Alla sosta tra " else "Arrivo tra ") + NavEngine.shortTime(s.remainingSeconds)) }
+        s.next?.let { n -> if (!prova && (auto || memoria.attiva("sottofondo"))) { val bussa = auto && s.toNext < 400 && annunciata !== n; if (bussa) annunciata = n
+            GuidaService.scrivi(getApplication(), NavEngine.shortDistance(s.toNext) + ", " + n.phrase(), (if (finale != null) "Alla sosta tra " else "Arrivo tra ") + NavEngine.shortTime(s.remainingSeconds), if (auto) n.type else null, bussa) } }
     }
 
     /** Dove sarà il veicolo in questo istante, prolungando il moto lungo la strada. */
@@ -883,7 +890,9 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
         for (n in scelti) { try { lm.getLastKnownLocation(n)?.let { if (posizione == null) onLocationChanged(it) }; lm.requestLocationUpdates(n, ogni, 0f, this) ; ascolto = true } catch (e: Exception) { /* sensore non disponibile */ } }
         regolaSensori()
     }
-    fun riposa() { if (guida == null) { lm.removeUpdates(this); ascolto = false; sensori.spegni() }; viewModelScope.launch(Dispatchers.IO) { storico.metti(); diario.salva(); if (!prova) inviaKm() } }
+    /** Chi sta mostrando PartiOra adesso: lo schermo del telefono, quello dell'auto, o tutti e due. */
+    var telefono = false; var auto by mutableStateOf(false)
+    fun riposa() { if (guida == null && !telefono && !auto) { lm.removeUpdates(this); ascolto = false; sensori.spegni() }; viewModelScope.launch(Dispatchers.IO) { storico.metti(); diario.salva(); if (!prova) inviaKm() } }
 
     private var vera: Location? = null; private var contata: Location? = null
     private var ultimaPrecisa = 0L; private var ultimoGps = 0L; private var declinato = 0L

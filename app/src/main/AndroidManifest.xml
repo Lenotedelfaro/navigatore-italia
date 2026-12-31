@@ -11,6 +11,9 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Android Auto: schermate da navigatore e mappa disegnata dall'app -->
+    <uses-permission android:name="androidx.car.app.NAVIGATION_TEMPLATES" />
+    <uses-permission android:name="androidx.car.app.ACCESS_SURFACE" />
     <uses-feature android:name="android.hardware.location.gps" android:required="false" />
     <uses-feature android:glEsVersion="0x00030000" android:required="true" />
     <queries>
@@ -47,6 +50,20 @@
         </activity>
         <receiver android:name=".Riapri" android:exported="false"><intent-filter><action android:name="android.intent.action.MY_PACKAGE_REPLACED" /></intent-filter></receiver>
         <service android:name=".Periodico" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
+        <meta-data android:name="com.google.android.gms.car.application" android:resource="@xml/auto" />
+        <meta-data android:name="com.google.android.gms.car.notification.SmallIcon" android:resource="@drawable/notifica" />
+        <meta-data android:name="androidx.car.app.minCarApiLevel" android:value="5" />
+        <service android:name=".AutoService" android:exported="true" android:foregroundServiceType="location" android:icon="@mipmap/icona" android:label="PartiOra">
+            <intent-filter>
+                <action android:name="androidx.car.app.CarAppService" />
+                <category android:name="androidx.car.app.category.NAVIGATION" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.car.app.action.NAVIGATE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="geo" />
+            </intent-filter>
+        </service>
         <service android:name=".GuidaService" android:exported="false" android:foregroundServiceType="location" />
     </application>
 </manifest>
