@@ -1,0 +1,16 @@
+// Confronto con i pedaggi 2026 pubblicati da Altroconsumo, Telepass e concessionarie: STRADE=cartella node tools/pedaggi/controlla.mjs
+const VAL = [
+ ['Agrate-Milano', [9.352, 45.577], [9.19, 45.50], 1.70], ['Dalmine-Milano', [9.605, 45.648], [9.19, 45.50], 3.50], ['Bergamo-Milano', [9.67, 45.69], [9.19, 45.50], 3.80], ['Trento N-Bolzano S', [11.10, 46.12], [11.32, 46.47], 3.90],
+ ['Valmontone-Roma', [12.92, 41.775], [12.62, 41.905], 4.20], ['Casalecchio-Firenze N', [11.28, 44.475], [11.17, 43.83], 8.90], ['Civitavecchia-Roma', [11.80, 42.09], [12.40, 41.87], 4.70], ['Verona E-Padova O', [11.07, 45.41], [11.82, 45.42], 5.30],
+ ['S.Lazzaro-Ravenna', [11.41, 44.47], [12.19, 44.41], 5.70], ['Rondissone-Novara O', [7.97, 45.25], [8.58, 45.46], 11.50], ['Trento-Verona N', [11.12, 46.04], [10.93, 45.45], 6.40], ['Firenze S-Roma N', [11.31, 43.755], [12.50, 41.99], 20.00],
+ ['Napoli-Benevento', [14.30, 40.87], [14.86, 41.08], 6.70], ['Novara E-Milano', [8.70, 45.475], [9.15, 45.50], 6.90], ['Napoli-Bari N', [14.30, 40.87], [16.76, 41.10], 21.60], ['S.Lazzaro-Ancona N', [11.41, 44.47], [13.36, 43.59], 15.70],
+ ['S.Lazzaro-Rimini N', [11.41, 44.47], [12.49, 44.07], 8.20], ['Napoli N-Roma E', [14.30, 41.00], [12.62, 41.905], 17.80], ['Bologna-Verona S', [11.28, 44.52], [10.95, 45.39], 9.60], ['Ancona S-Pescara N', [13.50, 43.55], [14.07, 42.52], 10.60],
+ ['Genova-Milano O', [8.90, 44.455], [9.13, 45.42], 10.70], ['Milano E-Mestre', [9.23, 45.50], [12.2, 45.48], 22.30], ['Varese-Milano N', [8.80, 45.80], [9.05, 45.53], 3.60], ['Malpensa-Milano', [8.71, 45.64], [9.12, 45.50], 1.90],
+ ['Napoli-Salerno', [14.30, 40.85], [14.75, 40.68], 2.30], ['Pavia-Milano', [9.11, 45.21], [9.13, 45.42], 2.80], ['Pescara N-Roma E', [14.07, 42.52], [12.62, 41.905], 21.40], ['Torino-Asti O', [7.68, 45.02], [8.15, 44.91], 5.20],
+ ['Teramo-L\'Aquila E', [13.67, 42.66], [13.47, 42.36], 5.40], ['Tivoli-Roma E', [12.73, 41.94], [12.62, 41.905], 2.20], ['Capriate-Milano', [9.53, 45.61], [9.23, 45.50], 2.80], ['Ponzano-Roma N', [12.57, 42.25], [12.50, 41.99], 2.90], ['Mestre-Padova E', [12.2, 45.48], [11.93, 45.41], 3.10],
+ ['A31 intera', [11.43, 45.74], [11.78, 45.06], 7.20], ['Messina-Buonfornello', [15.54, 38.19], [13.86, 37.97], 10.25], ['Messina-Catania', [15.52, 38.12], [15.09, 37.53], 3.75], ['Savona-Ventimiglia', [8.46, 44.31], [7.60, 43.79], 14.40], ['Torino-Altare', [7.68, 45.02], [8.34, 44.33], 11.60], ['Parma-La Spezia', [10.28, 44.82], [9.83, 44.11], 16.10],
+ ['Genova-Rosignano', [9.00, 44.41], [10.47, 43.41], 27.60], ['Torino-M.Bianco', [7.70, 45.12], [6.97, 45.80], 24.40], ['Brebemi', [10.21, 45.52], [9.40, 45.48], 14.40], ['Torino-Bardonecchia', [7.58, 45.07], [6.71, 45.08], 13.00], ['TEEM', [9.40, 45.58], [9.32, 45.35], 6.70],
+];
+import { calcola } from './motore.mjs'; const { pedaggio } = await import('../../web/pedaggi.js'); let entro = 0;
+for (const [nome, a, b, vero] of VAL) { const [r] = calcola(a, b), p = pedaggio(r), x = (p.tot / vero - 1) * 100; if (Math.abs(x) <= 10) entro++; console.log(nome.padEnd(22), vero.toFixed(2).padStart(6), p.tot.toFixed(2).padStart(6), ((x > 0 ? '+' : '') + x.toFixed(0) + '%').padStart(5)); }
+console.log(`entro il 10%: ${entro} su ${VAL.length}`);

@@ -1,6 +1,6 @@
 // Accesso facoltativo con Google: preferiti e recenti finiscono nello spazio privato dell'app su Google Drive.
 import { unisci } from './nucleo.js';
-const AMBITI = 'openid email profile https://www.googleapis.com/auth/drive.appdata', FILE = 'navigatore.json';
+const AMBITI = 'openid email profile https://www.googleapis.com/auth/drive.appdata';
 let gettone = null, scade = 0, senzaDrive = false;
 export const pass = () => gettone;
 // codice pubblico del progetto Google; funziona solo dai siti autorizzati nella console
@@ -17,13 +17,17 @@ export async function entra(email) {
 }
 export function esci() { gettone = null; }
 async function chiama(u, o = {}) { const r = await fetch(u, { ...o, headers: { ...o.headers, Authorization: 'Bearer ' + gettone } }); if (!r.ok) throw new Error('Google ha risposto con un errore (' + r.status + ').'); return r; }
-/** Unisce i luoghi di questo dispositivo con quelli salvati e restituisce l'elenco completo. */
-export async function sincronizza(locali) {
+/** Un documento dell'app su Drive: si legge, si unisce a quello che c'è qui e si riscrive. */
+async function documento(nome, fondi) {
   if (senzaDrive) throw new Error('Per salvare i preferiti consenti a Google lo spazio dell’app su Drive.');
-  const l = (await (await chiama(`https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&fields=files(id)&q=${encodeURIComponent(`name='${FILE}'`)}`)).json()).files ?? [];
-  let lontani = []; if (l[0]) try { lontani = (await (await chiama(`https://www.googleapis.com/drive/v3/files/${l[0].id}?alt=media`)).json()).luoghi ?? []; } catch (e) { if (!(e instanceof SyntaxError)) throw e; }
-  const tutti = unisci(locali, lontani), corpo = JSON.stringify({ versione: 1, luoghi: tutti });
+  const l = (await (await chiama(`https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&fields=files(id)&q=${encodeURIComponent(`name='${nome}'`)}`)).json()).files ?? [];
+  let lontano = null; if (l[0]) try { lontano = await (await chiama(`https://www.googleapis.com/drive/v3/files/${l[0].id}?alt=media`)).json(); } catch (e) { if (!(e instanceof SyntaxError)) throw e; }
+  const [tutto, dati] = fondi(lontano), corpo = JSON.stringify(dati);
   if (l[0]) await chiama(`https://www.googleapis.com/upload/drive/v3/files/${l[0].id}?uploadType=media`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: corpo });
-  else await chiama('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart', { method: 'POST', headers: { 'Content-Type': 'multipart/related; boundary=NAV' }, body: `--NAV\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({ name: FILE, parents: ['appDataFolder'] })}\r\n--NAV\r\nContent-Type: application/json\r\n\r\n${corpo}\r\n--NAV--` });
-  return tutti;
+  else await chiama('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart', { method: 'POST', headers: { 'Content-Type': 'multipart/related; boundary=NAV' }, body: `--NAV\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({ name: nome, parents: ['appDataFolder'] })}\r\n--NAV\r\nContent-Type: application/json\r\n\r\n${corpo}\r\n--NAV--` });
+  return tutto;
 }
+/** Unisce i luoghi di questo dispositivo con quelli salvati e restituisce l'elenco completo. */
+export const sincronizza = (locali) => documento('navigatore.json', (x) => { const luoghi = unisci(locali, x?.luoghi ?? []); return [luoghi, { versione: 1, luoghi }]; });
+/** Lo stesso per i veicoli e le spese, in un documento a parte; [fondi] mette insieme le due copie. */
+export const veicoli = (fondi) => documento('veicoli.json', (x) => { const g = fondi(x?.garage ?? null); return [g, { versione: 1, garage: g }]; });

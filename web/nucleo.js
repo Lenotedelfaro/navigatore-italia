@@ -16,7 +16,7 @@ export const voceMetri = (m) => { if (m >= 950) { const k = Math.round(m / 100) 
 export const tempo = (s) => { const m = Math.max(1, Math.round(s / 60)); return m < 60 ? m + ' min' : m < 1440 ? Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + String(m % 60).padStart(2, '0') : '') : (Math.round(m / 144) / 10 + '').replace('.', ',') + ' giorni'; };
 const isRef = (s) => /^(A|SS|SP|SR|RA|SC|E|T|NSA|D)\s?\d+/.test(s) && s.length <= 12;
 
-function crea(pts) { const r = { pts, cum: [0], time: new Array(pts.length).fill(0), limit: new Array(pts.length).fill(0), sterrato: new Array(pts.length).fill(false), man: [], ritardo: -1 }; for (let i = 1; i < pts.length; i++) r.cum[i] = r.cum[i - 1] + dist(pts[i - 1], pts[i]); r.metri = r.cum.at(-1); return r; }
+function crea(pts) { const r = { pts, cum: [0], time: new Array(pts.length).fill(0), limit: new Array(pts.length).fill(0), sterrato: new Array(pts.length).fill(false), man: [], ritardo: -1, casello: null }; for (let i = 1; i < pts.length; i++) r.cum[i] = r.cum[i - 1] + dist(pts[i - 1], pts[i]); r.metri = r.cum.at(-1); return r; }
 function chiudi(r) { const len = {}; r.man.forEach((m, i) => { m.at = r.cum[Math.min(m.idx, r.cum.length - 1)]; }); r.man.forEach((m, i) => { const k = m.ref || m.via; if (k) { len[k] ??= [0, m.ref]; len[k][0] += (r.man[i + 1]?.at ?? r.metri) - m.at; } }); const b = Object.entries(len).sort((a, c) => c[1][0] - a[1][0])[0]; r.via = b?.[0] ?? ''; r.ref = b?.[1][1] ?? ''; r.sterrati = r.sterrato.reduce((s, v, i) => s + (v && i ? r.cum[i] - r.cum[i - 1] : 0), 0); return r; }
 const riempi = (r, a, b, ta, tb) => { const l = r.cum[b] - r.cum[a]; for (let i = a; i <= b; i++) r.time[i] = ta + (l ? (tb - ta) * (r.cum[i] - r.cum[a]) / l : 0); };
 
@@ -51,9 +51,10 @@ async function valhalla(q) {
   const j = await post('/route', { locations: [da, { lon: q.a[0], lat: q.a[1], type: 'break' }], costing: c, costing_options: { [c]: o }, language: 'it-IT', units: 'kilometers', alternates: 2, ...q.aree });
   const rs = [j.trip, ...(j.alternates ?? []).map((a) => a.trip)].map(daValhalla);
   await Promise.all(rs.slice(0, 1).map(async (r) => { if (r.metri > 18e4 || r.pts.length > 15000) return; try {
-    const t = await post('/trace_attributes', { shape: r.pts.map((p) => ({ lon: p[0], lat: p[1] })), costing: c, shape_match: 'walk_or_snap', filters: { action: 'include', attributes: ['edge.speed_limit', 'edge.unpaved', 'edge.end_shape_index', 'shape'] } });
+    const t = await post('/trace_attributes', { shape: r.pts.map((p) => ({ lon: p[0], lat: p[1] })), costing: c, shape_match: 'walk_or_snap', filters: { action: 'include', attributes: ['edge.speed_limit', 'edge.unpaved', 'edge.toll', 'edge.end_shape_index', 'shape'] } });
     const sh = decode(t.shape), cu = [0]; for (let i = 1; i < sh.length; i++) cu[i] = cu[i - 1] + dist(sh[i - 1], sh[i]); const k = r.metri / cu.at(-1); let n = 1; if (k < .9 || k > 1.1) return;
-    for (const e of t.edges) { const f = cu[e.end_shape_index] * k + 1; while (n < r.cum.length && r.cum[n] <= f) { if (e.speed_limit > 0 && e.speed_limit <= 130) r.limit[n] = e.speed_limit; r.sterrato[n] = !!e.unpaved; n++; } } chiudi(r);
+    if (r.pedaggio && t.edges.some((e) => e.toll)) r.casello = new Array(r.pts.length).fill(false); // quali tratti si pagano
+    for (const e of t.edges) { const f = cu[e.end_shape_index] * k + 1; while (n < r.cum.length && r.cum[n] <= f) { if (e.speed_limit > 0 && e.speed_limit <= 130) r.limit[n] = e.speed_limit; r.sterrato[n] = !!e.unpaved; if (r.casello) r.casello[n] = !!e.toll; n++; } } chiudi(r);
   } catch { /* informazioni facoltative */ } }));
   return rs;
 }
@@ -78,7 +79,7 @@ async function tomtom(q, chiave, riquadri = []) {
     const r = crea(o.legs.flatMap((l) => l.points.map((p) => [p.longitude, p.latitude]))); let li = 0, lt = 0;
     for (const i of o.guidance?.instructions ?? []) { const idx = Math.min(i.pointIndex, r.pts.length - 1); riempi(r, li, idx, lt, i.travelTimeInSeconds); li = idx; lt = i.travelTimeInSeconds; r.man.push({ tipo: i.maneuver.startsWith('ROUNDABOUT') ? 'rotatoria' : TT[i.maneuver] ?? 'dritto', idx, exit: i.roundaboutExitNumber ?? 0, via: i.street ?? '', ref: i.roadNumbers?.[0] ?? '' }); }
     r.secondi = o.summary.travelTimeInSeconds; r.ritardo = o.summary.trafficDelayInSeconds; riempi(r, li, r.pts.length - 1, lt, r.secondi);
-    for (const s of o.sections ?? []) { if (s.sectionType.startsWith('TOLL')) r.pedaggio = true; if (s.sectionType === 'MOTORWAY') r.autostrada = true; if (s.sectionType === 'SPEED_LIMIT') r.limit.fill(s.maxSpeedLimitInKmh ?? 0, s.startPointIndex + 1, s.endPointIndex + 1); }
+    for (const s of o.sections ?? []) { if (s.sectionType.startsWith('TOLL')) { r.pedaggio = true; (r.casello ??= new Array(r.pts.length).fill(false)).fill(true, s.startPointIndex + 1, s.endPointIndex + 1); } if (s.sectionType === 'MOTORWAY') r.autostrada = true; if (s.sectionType === 'SPEED_LIMIT') r.limit.fill(s.maxSpeedLimitInKmh ?? 0, s.startPointIndex + 1, s.endPointIndex + 1); }
     return chiudi(r);
   });
 }
@@ -122,7 +123,7 @@ export class Vietate {
 export const divieti = (...v) => { const l = v.filter(Boolean); return l.length ? { lungo: (r, m) => l.flatMap((x) => x.lungo(r, m)) } : null; };
 /** Un percorso calcolato sul dispositivo, dal testo del motore dell'app. */
 export function daMotore(j) {
-  const r = crea(j.pts); r.time = j.t; r.limit = j.lim; r.sterrato = j.flag.map((f) => !!(f & 1)); r.man = j.man.map((m) => ({ tipo: m.tipo.toLowerCase(), idx: m.i, exit: m.uscita, via: m.via, ref: m.ref })); r.secondi = j.sec; r.pedaggio = j.flag.some((f) => f & 2); r.autostrada = j.flag.some((f) => f & 4); chiudi(r); if (j.via) { r.via = j.via; r.ref = j.ref ?? ''; } return r;
+  const r = crea(j.pts); r.time = j.t; r.limit = j.lim; r.sterrato = j.flag.map((f) => !!(f & 1)); r.man = j.man.map((m) => ({ tipo: m.tipo.toLowerCase(), idx: m.i, exit: m.uscita, via: m.via, ref: m.ref })); r.secondi = j.sec; r.casello = j.flag.map((f) => !!(f & 2)); r.pedaggio = r.casello.some(Boolean); r.autostrada = j.flag.some((f) => f & 4); chiudi(r); if (j.via) { r.via = j.via; r.ref = j.ref ?? ''; } return r;
 }
 /** Senza traffico: sul dispositivo se la regione è salvata, altrimenti in rete. Le scalinate che la mappa non conosce si evitano rifacendo il conto. */
 async function senzaTraffico(q, vietate, locale) {

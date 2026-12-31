@@ -106,7 +106,7 @@ const scelte = (q) => (q.modo === 'piedi' ? '' : (q.caselli ? 'c' : '') + (q.aut
 let seguito = null; // il percorso che il motore conosce già
 async function conosce(r, q) {
   await prepara(); const m = motore; if (seguito?.m === m && seguito.r === r) return m;
-  await m.chiedi('segui', { punti: Float64Array.from(r.pts.flatMap((p) => [p[1], p[0]])), tempi: Float64Array.from(r.time), limiti: Int32Array.from(r.limit), flag: Int32Array.from(r.sterrato, (s) => s ? 1 : 0), sec: r.secondi, a: q.a, modo: q.modo, scelte: scelte(q), sterrate: q.sterrate,
+  await m.chiedi('segui', { punti: Float64Array.from(r.pts.flatMap((p) => [p[1], p[0]])), tempi: Float64Array.from(r.time), limiti: Int32Array.from(r.limit), flag: Int32Array.from(r.sterrato, (s, i) => (s ? 1 : 0) | (r.casello?.[i] ? 2 : 0)), sec: r.secondi, a: q.a, modo: q.modo, scelte: scelte(q), sterrate: q.sterrate,
     manovre: r.man.map((x) => [x.tipo.toUpperCase(), x.idx, x.exit || 0, x.via ?? '', x.ref ?? ''].map((c) => String(c).replace(/[\t\n]/g, ' ')).join('\t')).join('\n') }); seguito = { m, r }; return m;
 }
 /** Lavora qualche decimo di secondo sui prossimi incroci: { altro, pronti: [{ at, r }] }; null se non si può. */

@@ -14,6 +14,7 @@ with sync_playwright() as p:
     for nome, dim in (('pc', (1200, 760)), ('telefono', (390, 800))): # FORMATO=pc oppure telefono ne prova uno solo
         if os.environ.get('FORMATO', nome) != nome: continue
         c = b.new_context(viewport={'width': dim[0], 'height': dim[1]}, locale='it-IT', geolocation={'latitude': 44.4949, 'longitude': 11.3426}, permissions=['geolocation'])
+        c.add_init_script("localStorage['nav.garage']??=JSON.stringify({veicoli:[{id:'a1',nome:'Auto di prova',al:1,moto:0,c:[7,5,6],serb:50,chiedi:1,m:1}],spese:[],costi:{},uso:{auto:'a1'}})")
         pg = c.new_page()
         pg.on('pageerror', lambda e: dici('ERR ', str(e)[:300]))
         pg.on('response', lambda r: dici('HTTP', r.status, r.url[:140]) if r.status >= 400 else None)
@@ -23,10 +24,10 @@ with sync_playwright() as p:
             pg.fill('#q', 'Piazza Maggiore Bologna'); pg.wait_for_selector('#esiti > *', timeout=20000); pg.wait_for_timeout(1500); dici('     esiti:', pg.inner_text('#esiti').replace('\n', ' | ')[:300])
         def firenze():
             pg.fill('#q', 'Piazzale Michelangelo Firenze'); pg.wait_for_timeout(4000); dici('     esiti:', pg.inner_text('#esiti').replace('\n', ' | ')[:300]); pg.locator('#esiti > *').first.click()
-            pg.wait_for_selector('.via', timeout=40000); dici('     percorsi:', pg.inner_text('#itinerari').replace('\n', ' | ')[:500])
+            pg.wait_for_selector('.via', timeout=40000); dici('     percorsi:', pg.inner_text('#itinerari').replace('\n', ' | ')[:500]); assert '€' in pg.inner_text('.via')
         def caselli():
             pg.get_by_role('button', name='Evita caselli').click(); pg.wait_for_timeout(1000); pg.wait_for_selector('.via', timeout=40000); pg.wait_for_timeout(3000); dici('     percorsi:', pg.inner_text('#itinerari').replace('\n', ' | ')[:500])
-        def guida(): pg.get_by_role('button', name='Simula', exact=True).click(); pg.wait_for_selector('#cartello', state='visible', timeout=10000); pg.wait_for_timeout(6000); dici('     cartello:', pg.inner_text('#cartello').replace('\n', ' | '))
+        def guida(): pg.get_by_role('button', name='Simula', exact=True).click(); pg.wait_for_selector('#cartello', state='visible', timeout=10000); pg.wait_for_selector('#spesi', state='visible', timeout=10000); pg.wait_for_timeout(6000); dici('     cartello:', pg.inner_text('#cartello').replace('\n', ' | '))
         def mezzi(): # auto, moto e omino dalla schermata principale; strada già fatta di un altro colore
             pg.evaluate("NAV.S.stile='giorno';NAV.S.vista='dietro';NAV.cambiaStile()"); pg.wait_for_timeout(5000)
             pg.locator('#mezzi').get_by_role('button', name='A piedi').click(); pg.wait_for_timeout(6000); pg.screenshot(path=f'{d}/{nome}-14-omino.png'); assert pg.evaluate('NAV.S.opz.modo') == 'piedi'
