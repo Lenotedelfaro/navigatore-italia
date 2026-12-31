@@ -1,5 +1,5 @@
 // Prezzi dei carburanti, farmacie aperte, autovelox e aree di servizio: gli stessi dati dell'app.
-import { dist, ang, dir, proj, puntoA, Vietate } from './nucleo.js';
+import { dist, ang, dir, proj, puntoA, Vietate, conCalma } from './nucleo.js';
 export const CARBURANTI = ['Benzina', 'Diesel', 'GPL', 'Metano'], euro = (x) => (Math.abs(x) / 1000).toLocaleString('it-IT', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
 export const dati = { benzinai: [], farmacie: [], velox: [], aree: [] };
 const RISERVE = ['https://raw.githubusercontent.com/Lenotedelfaro/navigatore-italia/dati/', 'https://cdn.jsdelivr.net/gh/Lenotedelfaro/navigatore-italia@dati/'], pausa = (s) => new Promise((r) => setTimeout(r, s * 1000));
@@ -7,7 +7,7 @@ const conserva = (n, r) => caches.open('partiora-dati').then((c) => c.put('/dati
 async function prendi(n) {
   const casa = window.SITO ?? 'api.php', fonti = [...(/^https?:/.test(location.protocol) || window.SITO ? [`${casa}?dati=${n}.json`] : []), ...RISERVE.map((r) => r + n + '.json')];
   // se nessuna copia risponde si riprova più tardi, senza disturbare
-  for (const attesa of [0, 15, 60, 300]) { if (attesa) await pausa(attesa); for (const u of fonti) try { const x = await fetch(u); if (x.ok) { const y = x.clone(), j = await x.json(); if (j.quando) { conserva(n + '.json', y); return j; } } } catch { /* si prova l'altra copia */ }
+  for (const attesa of [0, 15, 60, 300]) { if (attesa) await pausa(attesa); for (const u of fonti) try { const chiedi = async () => { const x = await fetch(u); if (!x.ok) return null; const y = x.clone(), j = await x.json(); return j.quando ? { y, j } : null; }, x = await (RISERVE.some((r) => u.startsWith(r)) ? chiedi() : conCalma(chiedi)); if (x) { conserva(n + '.json', x.y); return x.j; } } catch { /* si prova l'altra copia */ }
     const c = await copia(n + '.json'); if (c) return c.json(); } // senza rete valgono i dati dell'ultima volta
   throw new Error(n + ' non disponibile');
 }

@@ -62,9 +62,18 @@ const TT = { DEPART: 'parti', ARRIVE: 'arrivo', ARRIVE_LEFT: 'arrivo', ARRIVE_RI
 // Con una chiave personale si parla con TomTom direttamente; con 'sito' risponde il sito, che ci mette la sua chiave senza mostrarla.
 const casa = () => new URL(globalThis.SITO ?? 'api.php', location.href).href;
 /** Indirizzo dei riquadri di traffico e satellite. */
-export const riquadriTT = (via, chiave) => chiave === 'sito' ? `${casa()}?tt=${via}` : `https://api.tomtom.com${via}?key=${encodeURIComponent(chiave)}`;
+export const riquadriTT = (via, chiave) => chiave === 'sito' ? `sito://${casa()}?tt=${via}` : `https://api.tomtom.com${via}?key=${encodeURIComponent(chiave)}`;
+// Il sito serve quattro richieste alla volta: oltre fa aspettare fino a otto secondi, poi rifiuta. Percorsi e ricerca passano subito; mappa del traffico, satellite e dati aspettano qui il loro turno.
+const fila = { dentro: 0, vie: 0, coda: [] }, RIFIUTI = [429, 502, 508, 509], attimo = (ms) => new Promise((r) => setTimeout(r, ms));
+function avanza() { while (fila.coda.length && fila.dentro < (fila.vie ? 1 : 3)) { const x = fila.coda.shift(); if (x.via?.aborted) { x.no(new DOMException('annullato', 'AbortError')); continue; } fila.dentro++; x.fai().then(x.si, x.no).finally(() => { fila.dentro--; avanza(); }); } }
+export const conCalma = (fai, via) => new Promise((si, no) => { fila.coda.push({ fai, si, no, via }); avanza(); });
+const subito = (p) => { fila.vie++; return p.finally(() => { fila.vie--; avanza(); }); };
+/** Un riquadro della mappa preso dal sito, come lo vuole MapLibre. */
+export async function riquadro(url, via) {
+  for (let k = 0; ; k++) { const x = await conCalma(async () => { const r = await fetch(url, { signal: via }); return r.ok ? { data: await r.arrayBuffer(), cacheControl: r.headers.get('cache-control'), expires: r.headers.get('expires') } : r.status; }, via); if (typeof x !== 'number') return x; if (k > 1 || !RIFIUTI.includes(x)) throw new Error('riquadro ' + x); await attimo(1500 * (k + 1)); }
+}
 /** Percorsi, ricerca e velocità: al sito le coordinate vanno nel corpo, così non restano scritte nei registri del server. */
-export const chiediTT = (via, chiave, u, { signal, corpo } = {}) => chiave === 'sito' ? fetch(casa(), { signal, method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ azione: 'tt', via, u: String(u).replaceAll('+', '%20'), corpo }) })
+export const chiediTT = (via, chiave, u, { signal, corpo } = {}) => chiave === 'sito' ? subito(fetch(casa(), { signal, method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ azione: 'tt', via, u: String(u).replaceAll('+', '%20'), corpo }) }))
   : fetch(`https://api.tomtom.com${via}?key=${encodeURIComponent(chiave)}&${u}`, corpo ? { signal, method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) } : { signal });
 async function tomtom(q, chiave, riquadri = []) {
   riquadri = [...(q.dietro ?? []), ...riquadri];
@@ -75,8 +84,8 @@ async function tomtom(q, chiave, riquadri = []) {
   // senza la direzione di marcia il servizio propone volentieri di tornare indietro
   if (q.direzione >= 0 && q.modo !== 'piedi') u.set('vehicleHeading', String(Math.round(q.direzione) % 360));
   const chiedi = () => chiediTT(`/routing/1/calculateRoute/${f(q.da)}:${f(q.a)}/json`, chiave, u, { signal: AbortSignal.timeout(q.attesa ?? 25000), corpo: riquadri.length ? { avoidAreas: { rectangles: riquadri.slice(0, 10).map(([s, w, n, e]) => ({ southWestCorner: { latitude: s, longitude: w }, northEastCorner: { latitude: n, longitude: e } })) } } : undefined });
-  // il servizio e il sito ogni tanto rifiutano una richiesta arrivata troppo vicina a un'altra: si riprova una volta sola
-  let x = await chiedi(); if ([429, 502, 508, 509].includes(x.status)) { await new Promise((r) => setTimeout(r, 800)); x = await chiedi(); } if (!x.ok) throw new Error('traffico ' + x.status);
+  // il servizio e il sito ogni tanto rifiutano una richiesta arrivata troppo vicina a un'altra: si riprova dopo un attimo, e in viaggio al massimo una volta
+  let x = await chiedi(); for (const fra of (q.attesa ?? 25000) < 8000 ? [700] : [700, 1700]) { if (!RIFIUTI.includes(x.status)) break; await attimo(fra); x = await chiedi(); } if (!x.ok) throw new Error('traffico ' + x.status);
   return (await x.json()).routes.map((o) => {
     const r = crea(o.legs.flatMap((l) => l.points.map((p) => [p.longitude, p.latitude]))); let li = 0, lt = 0;
     for (const i of o.guidance?.instructions ?? []) { const idx = Math.min(i.pointIndex, r.pts.length - 1); riempi(r, li, idx, lt, i.travelTimeInSeconds); li = idx; lt = i.travelTimeInSeconds; r.man.push({ tipo: i.maneuver.startsWith('ROUNDABOUT') ? 'rotatoria' : TT[i.maneuver] ?? 'dritto', idx, exit: i.roundaboutExitNumber ?? 0, via: i.street ?? '', ref: i.roadNumbers?.[0] ?? '' }); }
