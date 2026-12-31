@@ -1,0 +1,7 @@
+OK  la scelta c’è, e parte su Automatico
+OK  e ci sta tutta
+OK  Sempre: foto e palazzi anche fuori {"stile":"satellite","foto":true,"palazzi":"visible","pannelli":"satellite","percorso":true,"veicolo":true,"nitida":1}
+OK  e restano
+OK  Spenti: mappa semplice anche in paese {"stile":"giorno","foto":false,"palazzi":"none","pannelli":"satellite","percorso":true,"veicolo":true,"nitida":1}
+OK  ma da fermi resta quello che si è scelto {"stile":"satellite","foto":true,"palazzi":"visible","pannelli":"satellite","percorso":false,"veicolo":true,"nitida":1}
+OK  la scelta si ricorda
