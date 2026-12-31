@@ -1,4 +1,89 @@
-2.5.2 fermo: page.waitForFunction: Timeout 60000ms exceeded.
-ora fermo: page.waitForFunction: Timeout 60000ms exceeded.
-2.5.2 fermo: page.waitForFunction: Timeout 60000ms exceeded.
-ora fermo: page.waitForFunction: Timeout 60000ms exceeded.
+=== 2.5.2, giro 1: pagina pronta in 10.9 s
+Roma: scheda completa 5.9 s, mappa ferma 6.1 s, strade 3, pagina bloccata 5.2 s, rete 2692 kB in 36 richieste
+     -12.0–… s  ? kB  lenotedelfaro.it/app/nav/api.php?dati=farmacie.json
+     1.6–2.7 s  0 kB  api luoghi
+     1.6–3.8 s  2049 kB  lenotedelfaro.it/app/nav/api.php?dati=vietate.bin
+     1.6–2.7 s  0 kB  api chiuse
+     3.5–… s  ? kB  lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow
+     3.5–… s  ? kB  lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow
+     3.5–… s  ? kB  lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow
+     3.5–… s  ? kB  lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow
+     4.1–7.0 s  105 kB  api tt percorso
+     4.3–… s  ? kB  lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow
+     4.3–… s  ? kB  lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow
+     4.3–… s  ? kB  lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow
+     4.3–4.5 s  135 kB  raw.githubusercontent.com/Lenotedelfaro/navigatore-italia/at
+     4.4–… s  ? kB  lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow
+Bari: scheda completa 1.1 s, mappa ferma 1.1 s, strade 3, pagina bloccata 0.6 s, rete 250 kB in 34 richieste
+     -21.2–… s  ? kB  lenotedelfaro.it/app/nav/api.php?dati=farmacie.json
+     -5.7–… s  ? kB  lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow
+     -5.7–… s  ? kB  lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow
+     -5.7–… s  ? kB  lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow
+     -5.7–… s  ? kB  lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow
+     -4.9–… s  ? kB  lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow
+     -4.9–… s  ? kB  lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow
+     -4.9–… s  ? kB  lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow
+     -4.8–… s  ? kB  lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow
+     -4.8–… s  ? kB  lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow
+     -1.7–… s  ? kB  lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow
+     -1.7–… s  ? kB  lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow
+     -1.7–… s  ? kB  lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow
+     -1.7–… s  ? kB  lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow
+=== ora, giro 1: pagina pronta in 2.2 s
+Roma: scheda completa 4.3 s, mappa ferma 5.3 s, strade 3, pagina bloccata 3.5 s, rete 472 kB in 7 richieste
+     -2.1–3.2 s  361 kB  lenotedelfaro.it/app/nav/api.php?dati=farmacie.json
+     3.0–4.7 s  0 kB  api luoghi
+     3.1–4.7 s  0 kB  api chiuse
+     3.1–5.0 s  105 kB  api tt percorso
+Bari: scheda completa 1.1 s, mappa ferma 1.9 s, strade 3, pagina bloccata 0.6 s, rete 289 kB in 6 richieste
+     -1.9–… s  ? kB  lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow
+     -0.7–… s  ? kB  lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow
+     0.0–0.9 s  72 kB  api tt percorso
+     0.1–0.3 s  100 kB  raw.githubusercontent.com/Lenotedelfaro/navigatore-italia/at
+     0.4–0.6 s  94 kB  raw.githubusercontent.com/Lenotedelfaro/navigatore-italia/at
+     0.7–0.8 s  23 kB  raw.githubusercontent.com/Lenotedelfaro/navigatore-italia/at
+=== 2.5.2, giro 2: pagina pronta in 8.5 s
+Roma: scheda completa 5.5 s, mappa ferma 5.6 s, strade 3, pagina bloccata 2.8 s, rete 4723 kB in 43 richieste
+     -9.7–… s  ? kB  lenotedelfaro.it/app/nav/api.php?dati=prezzi.json
+     -9.7–… s  ? kB  lenotedelfaro.it/app/nav/api.php?dati=strada.json
+     -9.7–… s  ? kB  lenotedelfaro.it/app/nav/api.php?dati=farmacie.json
+     -0.6–… s  ? kB  lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow
+     -0.6–… s  ? kB  lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow
+     0.1–… s  ? kB  api chiuse
+     0.2–0.4 s  135 kB  raw.githubusercontent.com/Lenotedelfaro/navigatore-italia/at
+     0.3–3.6 s  3301 kB  raw.githubusercontent.com/Lenotedelfaro/navigatore-italia/da
+     0.7–0.8 s  96 kB  raw.githubusercontent.com/Lenotedelfaro/navigatore-italia/at
+     0.8–1.0 s  96 kB  raw.githubusercontent.com/Lenotedelfaro/navigatore-italia/at
+     1.2–1.7 s  76 kB  raw.githubusercontent.com/Lenotedelfaro/navigatore-italia/at
+     1.8–3.7 s  47 kB  lenotedelfaro.it/app/nav/api.php?pezzo=offline.json
+     1.8–1.9 s  19 kB  raw.githubusercontent.com/Lenotedelfaro/navigatore-italia/at
+     2.3–2.5 s  39 kB  raw.githubusercontent.com/Lenotedelfaro/navigatore-italia/at
+Bari: scheda completa 1.0 s, mappa ferma 1.1 s, strade 3, pagina bloccata 0.5 s, rete 410 kB in 46 richieste
+     -16.9–… s  ? kB  lenotedelfaro.it/app/nav/api.php?dati=prezzi.json
+     -16.9–… s  ? kB  lenotedelfaro.it/app/nav/api.php?dati=strada.json
+     -16.9–… s  ? kB  lenotedelfaro.it/app/nav/api.php?dati=farmacie.json
+     -7.8–… s  ? kB  lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow
+     -7.8–… s  ? kB  lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow
+     -7.1–… s  ? kB  api chiuse
+     -1.6–… s  ? kB  lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow
+     -1.6–… s  ? kB  lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow
+     -1.6–… s  ? kB  lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow
+     -1.6–… s  ? kB  lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow
+     -1.6–… s  ? kB  lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow
+     -1.6–… s  ? kB  lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow
+     -1.6–… s  ? kB  lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow
+     -1.6–… s  ? kB  lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow
+=== ora, giro 2: pagina pronta in 2.3 s
+Roma: scheda completa 4.4 s, mappa ferma 5.0 s, strade 3, pagina bloccata 3.1 s, rete 609 kB in 10 richieste
+     -2.5–3.1 s  361 kB  lenotedelfaro.it/app/nav/api.php?dati=farmacie.json
+     3.0–… s  ? kB  api luoghi
+     3.0–4.9 s  0 kB  api chiuse
+     3.0–6.0 s  105 kB  api tt percorso
+     3.4–4.9 s  135 kB  raw.githubusercontent.com/Lenotedelfaro/navigatore-italia/at
+Bari: scheda completa 1.1 s, mappa ferma 1.9 s, strade 3, pagina bloccata 0.5 s, rete 441 kB in 10 richieste
+     -6.5–… s  ? kB  api luoghi
+     -0.0–0.2 s  120 kB  raw.githubusercontent.com/Lenotedelfaro/navigatore-italia/at
+     0.0–0.8 s  72 kB  api tt percorso
+     0.3–0.5 s  100 kB  raw.githubusercontent.com/Lenotedelfaro/navigatore-italia/at
+     0.5–1.1 s  19 kB  lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow
+     0.6–0.8 s  94 kB  raw.githubusercontent.com/Lenotedelfaro/navigatore-italia/at
