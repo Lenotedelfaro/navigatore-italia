@@ -24,14 +24,14 @@ with sync_playwright() as p:
             pg.fill('#q', 'Piazza Maggiore Bologna'); pg.wait_for_selector('#esiti > *', timeout=20000); pg.wait_for_timeout(1500); dici('     esiti:', pg.inner_text('#esiti').replace('\n', ' | ')[:300])
         def firenze():
             pg.fill('#q', 'Piazzale Michelangelo Firenze'); pg.wait_for_timeout(4000); dici('     esiti:', pg.inner_text('#esiti').replace('\n', ' | ')[:300]); pg.locator('#esiti > *').first.click()
-            pg.wait_for_selector('.via', timeout=40000); dici('     percorsi:', pg.inner_text('#itinerari').replace('\n', ' | ')[:500]); assert '€' in pg.inner_text('.via')
+            pg.wait_for_selector('.strada', timeout=40000); dici('     percorsi:', pg.inner_text('#itinerari').replace('\n', ' | ')[:500]); assert '€' in pg.inner_text('.strada')
         def caselli():
-            pg.get_by_role('button', name='Evita caselli').click(); pg.wait_for_timeout(1000); pg.wait_for_selector('.via', timeout=40000); pg.wait_for_timeout(3000); dici('     percorsi:', pg.inner_text('#itinerari').replace('\n', ' | ')[:500])
+            pg.get_by_role('button', name='Evita caselli').click(); pg.wait_for_timeout(1000); pg.wait_for_selector('.strada', timeout=40000); pg.wait_for_timeout(3000); dici('     percorsi:', pg.inner_text('#itinerari').replace('\n', ' | ')[:500])
         def guida(): pg.get_by_role('button', name='Simula', exact=True).click(); pg.wait_for_selector('#cartello', state='visible', timeout=10000); pg.wait_for_selector('#spesi', state='visible', timeout=10000); pg.wait_for_timeout(6000); dici('     cartello:', pg.inner_text('#cartello').replace('\n', ' | '))
         def mezzi(): # auto, moto e omino dalla schermata principale; strada già fatta di un altro colore
             pg.evaluate("NAV.S.stile='giorno';NAV.S.vista='dietro';NAV.cambiaStile()"); pg.wait_for_timeout(5000)
             pg.locator('#mezzi').get_by_role('button', name='A piedi').click(); pg.wait_for_timeout(6000); pg.screenshot(path=f'{d}/{nome}-14-omino.png'); assert pg.evaluate('NAV.S.opz.modo') == 'piedi'
-            pg.evaluate("NAV.vaiA({nome:'Giardini Margherita',dove:'',p:[11.3530,44.4830]})"); pg.wait_for_selector('.via', timeout=40000); pg.get_by_role('button', name='Simula', exact=True).click(); pg.evaluate('NAV.S.volte=20'); pg.wait_for_timeout(20000)
+            pg.evaluate("NAV.vaiA({nome:'Giardini Margherita',dove:'',p:[11.3530,44.4830]})"); pg.wait_for_selector('.strada', timeout=40000); pg.get_by_role('button', name='Simula', exact=True).click(); pg.evaluate('NAV.S.volte=20'); pg.wait_for_timeout(20000)
             n = pg.evaluate("mappa.getSource('fatta-ora').serialize().data.features[0]?.geometry.coordinates.length ?? 0"); dici('     strada fatta, punti:', n); assert n > 1; pg.screenshot(path=f'{d}/{nome}-15-fatta-piedi.png'); ferma(pg); pg.wait_for_timeout(1500)
             pg.locator('#mezzi').get_by_role('button', name='Moto').click(); pg.wait_for_timeout(5000); pg.screenshot(path=f'{d}/{nome}-16-moto.png'); pg.locator('#mezzi').get_by_role('button', name='Auto').click()
             pg.evaluate("mappa.jumpTo({center:[11.3695,44.4690],zoom:14.6,pitch:0})"); pg.wait_for_timeout(9000)
@@ -41,7 +41,7 @@ with sync_playwright() as p:
         def vicini(k):
             pg.click('#b-punti'); pg.get_by_role('button', name='Elenco dei vicini').click(); pg.locator('.tessera', has_text=k).first.click(); pg.wait_for_selector('.elenco .luogo', timeout=45000); dici('     ' + k + ':', pg.inner_text('.elenco').replace('\n', ' | ')[:260])
         def strada():
-            pg.keyboard.press('Escape'); pg.evaluate("NAV.S.notte.modo='mai';NAV.S.stile='realistico';NAV.S.vista='strada';NAV.cambiaStile()"); pg.evaluate("NAV.vaiA({nome:'Porta San Mamolo',dove:'',p:[11.3405,44.4853]})"); pg.wait_for_selector('.via', timeout=40000); pg.get_by_role('button', name='Simula', exact=True).click(); pg.wait_for_timeout(14000)
+            pg.keyboard.press('Escape'); pg.evaluate("NAV.S.notte.modo='mai';NAV.S.stile='realistico';NAV.S.vista='strada';NAV.cambiaStile()"); pg.evaluate("NAV.vaiA({nome:'Porta San Mamolo',dove:'',p:[11.3405,44.4853]})"); pg.wait_for_selector('.strada', timeout=40000); pg.get_by_role('button', name='Simula', exact=True).click(); pg.wait_for_timeout(14000)
         def notte(): pg.evaluate("NAV.S.notte.modo='sempre';NAV.cambiaStile()"); pg.wait_for_timeout(8000)
         def alto(): pg.evaluate("NAV.S.notte.modo='mai';NAV.S.vista='alto';NAV.cambiaStile()"); pg.wait_for_timeout(8000)
         ferma(pg)
