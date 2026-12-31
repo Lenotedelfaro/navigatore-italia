@@ -1,21 +1,13 @@
-name: Prova della 2.5
+name: Controllo del sito
 on: { push: { branches: [prova-25] } }
 permissions: { contents: write }
 jobs:
-  veicolo:
-    strategy: { fail-fast: false, matrix: { include: [ { os: ubuntu-latest, m: webkit }, { os: ubuntu-latest, m: chromium }, { os: macos-latest, m: webkit } ] } }
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 25
+  sito:
+    strategy: { fail-fast: false, matrix: { n: [1, 2] } }
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
       - run: |
-          T="$RUNNER_TEMP"; mkdir -p "$T/e/lav" "$T/f"; git fetch -q --depth 1 origin auto && git show FETCH_HEAD:auto.json.gz > "$T/auto.json.gz"
-          (cd "$T/e" && npm i --silent esbuild playwright && for k in 1 2 3; do npx playwright install --with-deps ${{ matrix.m }} >/dev/null && break; done)
-          python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/e/partiora.html"; cp tools/prova/web/*.mjs "$T/e/lav/"; cp -r web "$T/e/web"
-          node tools/prova/web/veicolo.mjs "$T/auto.json.gz" > "$T/f/conti.txt" 2>&1 || true
-          cd "$T/e/lav"; for p in auto; do echo "== $p"; node $p.mjs "$T/e/partiora.html" "$T/f" ${{ matrix.m }} 2>&1 | tee "$T/f/$p.log" || true; done
-      - if: always()
-        run: |
-          cd "$RUNNER_TEMP/f" && git init -q -b prove-250c-veicolo-${{ matrix.os }}-${{ matrix.m }} && git add -A && git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Prova 2.5" && git push -fq "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" HEAD
+          mkdir -p "$RUNNER_TEMP/f"; python3 tools/prova/sito-vero.py 60 partiora.html=198150cc12926cebbce62fbe604242b757a0f58eaef57e74e5d8b80b61303e10 privacy.html=f0c99d66084b285e0d813e45141c0d140ac982eda36e66172a15e096083d852c | tee "$RUNNER_TEMP/f/sito.txt" || true
+          cd "$RUNNER_TEMP/f" && git init -q -b prove-250-sito-${{ matrix.n }} && git add -A && git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Controllo del sito" && git push -fq "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" HEAD
