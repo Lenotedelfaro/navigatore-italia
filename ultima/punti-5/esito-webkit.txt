@@ -1,0 +1,25 @@
+motore webkit 27.2
+OK   regione salvata con i suoi punti Molise salvata: funziona anche senza internet
+OK   i punti della regione restano sul dispositivo 21
+OK   la mappa è disegnata 5199 colori
+OK   il veicolo 3D c’è
+OK   dopo una pausa della grafica la mappa torna 5199 colori
+OK   e torna anche il veicolo 3D
+OK   nell’elenco non ci sono semafori e autovelox
+OK   elenco Benzinai {"quanti":20,"primo":"Api-Ip | 500 m, Diesel 2,065 | 1,825 | del 27/12","fondo":"no per un pieno, contando la strada per arrivarci. Prezzi comunicati dai gestori al Ministero delle Imprese, self service dove c’è. Di solito sono quelli di ieri mattina."}
+OK   elenco Farmacie {"quanti":0,"fondo":" | Orari da OpenStreetMap, scritti da volontari: possono essere sbagliati o vecchi. Prima di andarci di notte telefona, oppure controlla i turni. |  | Controlla i turni di oggi"}
+OK   elenco Stazioni {"quanti":25,"primo":"Campobasso | 250 m, Campobasso","fondo":"tazione, Campolattaro | Pescolanciano-Chiauci | 30 km, Località Stazione FS, Pescolanciano | Campolattaro | 31 km, Campolattaro |  | Da OpenStreetMap: potrebbe non essere aggiornato."}
+OK   elenco Intesa Sanpaolo {"quanti":15,"primo":"Intesa Sanpaolo | Chiuso adesso | 220 m, Filiale con bancomat, Corso Bucci, 3, Campobasso","fondo":"esa Sanpaolo | Chiuso adesso | 39 km, Filiale con bancomat, Via Tanzillo, Snc, Telese Terme | Chiama |  | Dall’elenco pubblicato da Intesa Sanpaolo: potrebbe non essere aggiornato."}
+OK   elenco Poste Italiane {"quanti":25,"primo":"Ufficio postale Campobasso 2 | Chiuso adesso | 250 m, Con Postamat, Via Luigi D'amato 17, Campobasso","fondo":"lieto | Chiama | Ufficio postale Jelsi | Chiuso adesso | 12 km, Con Postamat, Via Roma 19, Jelsi | Chiama |  | Dall’elenco pubblicato da Poste Italiane: potrebbe non essere aggiornato."}
+OK   elenco InPost {"quanti":25,"primo":"InPost stazione di servizio IP | Aperto adesso | 650 m, Locker per ritirare e spedire, Via San Giovanni, 33, Campobasso","fondo":"0 km, Negozio dove ritirare e spedire, Viale Edoardo Minieri, 90, Telese Terme BN, Italy , Telese Terme |  | Dall’elenco pubblicato da InPost: potrebbe non essere aggiornato."}
+OK   elenco UPS {"quanti":4,"primo":"UPS Access Point | 100 m, Negozio dove ritirare e spedire, Vittorio Veneto 42, Campobasso","fondo":" Xxiii 82, Isernia | UPS Access Point | 40 km, Negozio dove ritirare e spedire, Viale Minieri, Telese Terme |  | Da Overture Maps e OpenStreetMap: potrebbe non essere aggiornato."}
+OK   elenco GLS {"quanti":6,"primo":"Sede GLS di Campobasso | 3,6 km, Sede GLS, Contrada San Giovanni In Golfo, 218, Ripalimosani","fondo":"ps e OpenStreetMap: potrebbe non essere aggiornato. |  | Di GLS conosco soprattutto le sedi. I negozi dove ritirare i pacchi li trovi sulla sua pagina. |  | Cerca sul sito di GLS"}
+OK   elenco BRT (Bartolini) {"quanti":0,"fondo":"BRT (Bartolini) |  | Nessun risultato nei dintorni. |  | Di BRT conosco soprattutto le sedi. I negozi dove ritirare i pacchi li trovi sulla sua pagina. |  | Cerca sul sito di BRT"}
+OK   elenco Ospedali {"quanti":7,"primo":"Casa di Cura Villa Maria | 800 m, Senza pronto soccorso, Viale Principe di Piemonte 4, Campobasso","fondo":"atese | Chiama | Presidio ospedaliero \"Caracciolo\" | 37 km, Agnone | Casa di Cura Gepos | 40 km, Via Roma 29, Telese Terme | Chiama |  | Da OpenStreetMap: potrebbe non essere aggiornato."}
+OK   elenco Bar {"quanti":25,"primo":"Bar L'Aperitivo | 40 m","fondo":"B Cafe and Lounge | 200 m | Settembrini Caffe | 200 m | Geko Wine Pub | 210 m | AgriKairos | 220 m | Lupacchioli | 230 m | Bar | 230 m | Anima Caffè | 240 m | Caldo Gel | 240 m | Gran Caffè Savoia | 250 m"}
+OK   elenco Aree di servizio {"quanti":25,"primo":"Area di servizio | 10 km, Toro","fondo":" di servizio | 46 km, San Martino in Pensilis | Area di Servizio Pietravairano Ovest | 48 km, Pietravairano |  | Dall’elenco delle aree di servizio: potrebbe non essere aggiornato."}
+OK   gli elenchi non accendono niente sulla mappa
+OK   dall’elenco si sceglie dove andare {"meta":"InPost stazione di servizio IP","finale":null,"sosta":null,"dopo":0,"at":-1,"tot":-1,"bar":"Arrivo"}
+OK   nessun errore nella pagina []
+OK   la chiave non è mai chiesta dalla pagina 135
+23 prove superate su 23
