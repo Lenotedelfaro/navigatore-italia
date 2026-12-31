@@ -38,15 +38,22 @@ function daValhalla(t) {
   r.secondi = t.summary.time; r.pedaggio = t.summary.has_toll; r.autostrada = t.summary.has_highway;
   return chiudi(r);
 }
-async function valhalla(q) {
-  const c = { auto: 'auto', moto: 'motorcycle', piedi: 'pedestrian' }[q.modo], o = q.modo === 'piedi'
+const mezzoV = (q) => ({ auto: 'auto', moto: 'motorcycle', piedi: 'pedestrian' })[q.modo], sceltaV = (q) => q.modo === 'piedi'
     ? { use_tracks: [.1, .5, 1][q.sterrate], max_hiking_difficulty: q.sterrate === 2 ? 3 : 1, use_ferry: q.traghetti ? 0 : .5 }
     : { use_tolls: q.caselli ? 0 : .6, ...(q.caselli ? { toll_booth_penalty: 3600 } : {}), use_highways: q.autostrade ? 0 : q.panoramiche ? .1 : 1, use_ferry: q.traghetti ? 0 : .5, use_tracks: [0, .3, 1][q.sterrate], ...(q.sterrate === 0 ? { exclude_unpaved: true } : {}), ...(q.modo === 'moto' ? { use_trails: q.sterrate === 2 ? .8 : 0 } : {}) };
+const verso1 = (q) => q.direzione >= 0 && q.modo !== 'piedi' ? { heading: Math.round(q.direzione) % 360, heading_tolerance: 60 } : {}, SV = 'https://valhalla1.openstreetmap.de';
+/** Per ognuno dei posti [l]: quanto ci vuole ad arrivarci da [q.da] e quanto si allunga per andare in [q.a], in secondi e senza traffico. Serve a scegliere il più comodo fra tanti con due domande sole. */
+export async function tempiSosta(q, l, attesa = 4500) {
+  const c = mezzoV(q), P = ([lon, lat]) => ({ lon, lat }), chiedi = async (sources, targets) => { const x = await fetch(SV + '/sources_to_targets', { method: 'POST', body: JSON.stringify({ sources, targets, costing: c, costing_options: { [c]: sceltaV(q) } }), signal: AbortSignal.timeout(attesa) }); if (!x.ok) throw new Error('tempi ' + x.status); return (await x.json()).sources_to_targets; };
+  const [[va], poi] = await Promise.all([chiedi([{ ...P(q.da), ...verso1(q) }], [...l.map(P), P(q.a)]), chiedi(l.map(P), [P(q.a)])]), dritto = va.at(-1).time;
+  return l.map((_, i) => va[i].time > 0 && poi[i][0].time >= 0 ? { va: va[i].time, piu: dritto > 0 ? Math.max(0, va[i].time + poi[i][0].time - dritto) : 0 } : null);
+}
+async function valhalla(q) {
+  const c = mezzoV(q), o = sceltaV(q);
   if (q.escludi?.length && q.modo !== 'piedi') { // i punti valgono anche sulla via in cui ci si trova, le aree no
     const u = q.punti ?? [], a = q.escludi.filter((r) => !u.some(([x, y]) => x >= r[0][0] && x <= r[2][0] && y >= r[0][1] && y <= r[2][1])); q = { ...q, aree: { ...(a.length ? { exclude_polygons: a } : {}), ...(u.length ? { exclude_locations: u.slice(0, 50).map(([lon, lat]) => ({ lon, lat })) } : {}) } };
   }
-  const da = { lon: q.da[0], lat: q.da[1], type: 'break' }; if (q.direzione >= 0 && q.modo !== 'piedi') Object.assign(da, { heading: Math.round(q.direzione) % 360, heading_tolerance: 60 });
-  const S = 'https://valhalla1.openstreetmap.de';
+  const da = { lon: q.da[0], lat: q.da[1], type: 'break', ...verso1(q) }, S = SV;
   const post = async (p, b) => { const x = await fetch(S + p, { method: 'POST', body: JSON.stringify(b), signal: AbortSignal.timeout(q.attesa ?? 25000) }); if (!x.ok) throw new Error((await x.json().catch(() => ({}))).error ?? 'errore ' + x.status); return x.json(); };
   const j = await post('/route', { locations: [da, { lon: q.a[0], lat: q.a[1], type: 'break' }], costing: c, costing_options: { [c]: o }, language: 'it-IT', units: 'kilometers', alternates: 2, ...q.aree });
   const rs = [j.trip, ...(j.alternates ?? []).map((a) => a.trip)].map(daValhalla);
