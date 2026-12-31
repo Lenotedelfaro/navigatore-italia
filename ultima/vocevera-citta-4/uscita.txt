@@ -1,0 +1,18 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.evaluate: TypeError: Cannot read properties of undefined (reading 'pts')
+    at Jm (https://www.lenotedelfaro.it/app/nav/partiora.html:432:21757)
+    at nf (https://www.lenotedelfaro.it/app/nav/partiora.html:432:26283)
+    at My (https://www.lenotedelfaro.it/app/nav/partiora.html:432:27345)
+    at Object.Rl [as parti] (https://www.lenotedelfaro.it/app/nav/partiora.html:4256:119824)
+    at eval (eval at evaluate (:377:30), <anonymous>:1:11)
+    at UtilityScript.evaluate (<anonymous>:379:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:47)
+    at E (/home/runner/work/_temp/e/lav/voce-vera.mjs:9:24)
+    at /home/runner/work/_temp/e/lav/voce-vera.mjs:11:223 {
+  log: []
+}
+
+Node.js v22.24.0
