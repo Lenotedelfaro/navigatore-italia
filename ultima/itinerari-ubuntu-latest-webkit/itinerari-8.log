@@ -1,20 +1,9 @@
-NO  sulla mappa si legge quale si guida: Auto di prova
-NO  e nella scheda, che non diventa più alta: Auto Auto di prova Moto A piedi 52
+OK  sulla mappa si legge quale si guida: Panda
+OK  e nella scheda, che non diventa più alta: Auto Panda Moto A piedi 52
 OK  toccandolo si cambia veicolo, o se ne aggiunge uno
-node:internal/modules/run_main:123
-    triggerUncaughtException(
-    ^
-
-locator.tap: Timeout 8000ms exceeded.
-Call log:
-  - waiting for locator('#finestra .versione-auto').filter({ hasText: 'SORENTO' })
-
-    at scegliAuto (/home/runner/work/_temp/e/lav/itinerari.mjs:124:627)
-    at /home/runner/work/_temp/e/lav/itinerari.mjs:126:229 {
-  log: [
-    "  - waiting for locator('#finestra .versione-auto').filter({ hasText: 'SORENTO' })"
-  ],
-  name: 'TimeoutError'
-}
-
-Node.js v22.24.0
+OK  con l’altra cambiano nome e spesa {"Panda":17.87,"Sorento":31.39}
+OK  in guida il nome sta nel tasto del mezzo, grande come prima: 50x50
+OK  e si legge tutto
+OK  cambiato in viaggio: la guida continua e il nome è quello nuovo {"m":91510,"at":9070,"resta":2985,"ref":"A16","ped":true}
+OK  e il viaggio in corso si conta con i consumi del veicolo giusto {"Sorento":3.7,"Panda":2.11}
+TUTTO BENE 8
