@@ -3,7 +3,10 @@ OK  toccando l’ora di arrivo si vedono le strade da qui, con quella di adesso 
 OK  intanto la guida continua sulla sua strada
 OK  ci stanno senza scorrere e senza parole tagliate []
 OK  toccare quella di adesso non cambia niente
-OK  toccarne un’altra cambia strada: Bilanciato 1 h 12,47 € 82 km, +11 min per la SS401 {"m":82223,"at":0,"resta":3584,"ref":"SS401","ped":true} Nuovo percorso: arrivo alle 14:10
+OK  toccarne un’altra cambia strada: Bilanciato 1 h 12,47 € 82 km, +11 min per la SS401 {"m":82223,"at":0,"resta":3584,"ref":"SS401","ped":true} Nuovo percorso: arrivo alle 14:29
 OK  dopo il cambio è segnata quella nuova ["Consigliato 48 min 19,13 € 90 km, autostrada per l’A16","Bilanciato 1 h 12,46 € 82 km, +11 min strada attuale *","No autostrade 1 h 32 9,00 € 84 km, +44 min per la SP10"]
-OK  senza il servizio lo dice e la guida resta: Itinerari Consigliato 1 h 44 20,86 € 131 km, più autostrada per l’A16 Cerco altre strade… Sulla strada di adesso arrivi alle 14:10. Toccane un’altra per seguirla.
+OK  senza il servizio lo dice e la guida resta: Itinerari Consigliato 1 h 44 20,86 € 131 km, più autostrada per l’A16 Cerco altre strade… Sulla strada di adesso arrivi alle 14:29. Toccane un’altra per seguirla.
 OK  chi viaggia senza autostrade ritrova la sua strada ["Consigliato 50 min 19,24 € 92 km, autostrada per l’A16","Bilanciato 1 h 01 12,58 € 84 km, +11 min per la SS401","Via SP10 1 h 34 9,14 € 86 km, +44 min per la SP10","No autostrade 1 h 15 9,23 € 87 km, +25 min strada attuale *"] richieste 4
+NO  sulla mappa si legge quale si guida: Auto di prova
+NO  e nella scheda, che non diventa più alta: Auto Auto di prova Moto A piedi 52
+OK  toccandolo si cambia veicolo, o se ne aggiunge uno
