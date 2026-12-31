@@ -15,6 +15,7 @@ import * as iscritti from './iscritti.js';
 import * as comandi from './comandi.js';
 import * as storico from './storico.js';
 import * as auto from './auto.js';
+import * as novita from './novita.js';
 import { Mezzo, THREE, GLTFLoader, ambiente } from './mezzo.js';
 const $ = (s) => document.querySelector(s), el = (t, p = {}, ...c) => { const e = Object.assign(document.createElement(t), p); e.append(...c); return e; };
 const QUI = /^(https?|file):/.test(location.href) ? location.href : 'https://www.lenotedelfaro.it/app/nav/partiora.html'; // un'anteprima non ha un indirizzo proprio
@@ -792,7 +793,7 @@ diario.pronto().catch(() => {}); mostraVolto(); $('#b-profilo').onclick = pagina
 /** Vero se sta per aprirsi una versione più nuova della pagina. */
 const cambioPagina = location.protocol === 'https:' || window.SITO ? gente.sito('base', { tt: 1 }).then((b) => {
   const mia = +(document.querySelector('meta[name=versione]')?.content ?? 0), v = new URLSearchParams(location.search); // il browser può tenere una copia vecchia della pagina
-  if (mia && b.pagina > mia && navigator.serviceWorker?.controller) navigator.serviceWorker.controller.postMessage('rinnova'); else if (mia && b.pagina > mia && !guida) { if (v.get('v') !== String(b.pagina)) { v.set('v', b.pagina); if (invito) v.set('amico', invito); location.replace(location.pathname + '?' + v); return true; } avviso('C’è una versione nuova: chiudi questa scheda e riaprila.'); }
+  if (mia && b.pagina > mia && navigator.serviceWorker?.controller) novita.controlla(); else if (mia && b.pagina > mia && !guida) { if (v.get('v') !== String(b.pagina)) { v.set('v', b.pagina); if (invito) v.set('amico', invito); location.replace(location.pathname + '?' + v); return true; } avviso('C’è una versione nuova: chiudi questa scheda e riaprila.'); }
   const k = b.traffico !== undefined ? b.traffico ? 'sito' : '' : b.tomtom ?? S.chiaveSito; // 'sito': il traffico lo chiede il sito con la sua chiave, che qui non arriva. Un api.php di prima la mandava ancora
   if (k !== S.chiaveSito) { S.chiaveSito = k; scrivi('trafficoSito', k === 'sito' ? k : ''); cambiaStile(); } return false; }).catch(() => false) : Promise.resolve(false);
 addEventListener('offline', () => avviso(guida && S.qui && regioni.copre(S.qui) ? 'Senza rete: la guida e il ricalcolo continuano' : regioni.attiva() ? 'Senza rete: uso le regioni salvate' : 'Senza rete. Per navigare lo stesso salva la tua regione da Mappe offline, quando torna.'));
@@ -896,7 +897,8 @@ function versioneUI() {
   const cerca = el('button', { type: 'button', className: 'grande', textContent: 'Cerca aggiornamenti', onclick: async () => {
     cerca.disabled = true; dillo('Controllo il sito…');
     try { const b = await gente.sito('base'); if (!b.pagina || b.pagina <= mia) { dillo('Hai già la versione più recente.'); return; }
-      dillo('C’è una versione nuova: la apro…'); const v = new URLSearchParams(location.search); v.set('v', b.pagina + '-' + Date.now() % 1e5); setTimeout(() => location.replace(location.pathname + '?' + v), 700);
+      const ricarica = () => { const v = new URLSearchParams(location.search); v.set('v', b.pagina + '-' + Date.now() % 1e5); location.replace(location.pathname + '?' + v); }; if (guida) { dillo(novita.scarica() ? 'C’è una versione nuova: la scarico e te la propongo a fine viaggio.' : 'C’è una versione nuova: aprila a fine viaggio.'); return; }
+      if (novita.scarica(ricarica)) { D.close(); return; } dillo('C’è una versione nuova: la apro…'); setTimeout(ricarica, 700);
     } catch { dillo('Il sito non è raggiungibile: controlla la connessione.'); } finally { cerca.disabled = false; } } });
   const android = /Android/i.test(navigator.userAgent); return el('section', { className: 'versione' }, el('small', { textContent: 'Versione installata' }), el('b', { textContent: VERSIONE || String(mia) }), cerca, esito, ...(IPHONE ? [] : [el('a', { className: 'link', href: new URL('api.php?app', window.SITO ?? QUI).href, textContent: android ? 'Scarica l’app per questo telefono' : 'Scarica l’app per telefoni Android' })]));
 }
@@ -1171,7 +1173,6 @@ $('#b-altro').onclick = () => {
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || window.PROVA_SW)) navigator.serviceWorker.register(window.BASE?.includes('interno.invalid') || window.PROVA_SW ? 'partiora-sw.js' : 'sw.js').catch(() => {});
 // un navigatore deve subito sapere dove sei. L'iPhone chiede il permesso a ogni caricamento: se sta per aprirsi una versione nuova lo si chiede solo su quella
 if (window.top === window && !window.PROVA) { if (IPHONE && !navigator.serviceWorker?.controller) Promise.race([cambioPagina, pausa(navigator.onLine === false ? 0 : 3000, false)]).then((via) => { if (!via) gps(); }); else gps(); }
-navigator.serviceWorker?.addEventListener('message', (e) => { if (e.data === 'nuova' && !guida) avviso('Versione nuova pronta: chiudi e riapri PartiOra per usarla'); });
 contaPunti(); addEventListener('keydown', (e) => { if (e.key === 'Escape' && !D.open) chiudiPunto(); });
 // quello che serve alle pagine del veicolo
 /** Vero se qui sotto c'è una strada e non un piazzale: fermi in coda davanti a un distributore non si sta facendo benzina. */

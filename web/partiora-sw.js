@@ -5,15 +5,28 @@ self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
 // La copia salvata si apre subito; intanto si chiede al sito se la pagina è cambiata, e quella nuova vale dalla volta dopo.
 // Con “v” nell'indirizzo (Cerca aggiornamenti) si passa dalla rete, e la copia resta di riserva.
 const segno = (r) => (r?.headers.get('ETag') ?? '').replace(/^W\/|-gzip|-br/g, '') || r?.headers.get('Last-Modified') || '', numero = (t) => /name="?versione"? content="?(\d+)/.exec(t.slice(0, 4000))?.[1];
+const scheda = (t) => { const m = (n) => RegExp(`<meta name="${n}" content="([^"]*)"`).exec(t.slice(0, 4000))?.[1] ?? ''; return { n: +numero(t) || 0, nome: m('nome-versione'), note: m('novita').split('|').filter(Boolean), peso: +m('peso') || 0 }; };
+const dillo = async (m) => { for (const c of await self.clients.matchAll({ type: 'window' })) c.postMessage(m); };
 let lavoro = null; const rinnova = (forza) => lavoro ??= cerca(forza).finally(() => { lavoro = null; });
 async function cerca(forza) {
   const k = await caches.open(COPIA), prima = await k.match(PAGINA), s = segno(prima);
-  if (s && !forza) { const t = await fetch(PAGINA, { method: 'HEAD', cache: 'no-cache' }); if (!t.ok || segno(t) === s) return; } // poche decine di byte invece di dieci megabyte
-  const r = await fetch(PAGINA, { cache: 'no-cache' }); if (!r.ok || !/html/.test(r.headers.get('Content-Type') ?? '')) return; const testo = await r.text(); if (!testo.includes('</html>')) return; // scaricata a metà: si tiene la vecchia
-  const vecchia = prima ? numero(await prima.text()) : null; await k.put(PAGINA, new Response(testo, { headers: { 'Content-Type': 'text/html; charset=utf-8', ...(r.headers.get('ETag') ? { ETag: r.headers.get('ETag') } : {}), ...(r.headers.get('Last-Modified') ? { 'Last-Modified': r.headers.get('Last-Modified') } : {}) } }));
-  if (vecchia && numero(testo) !== vecchia) for (const c of await self.clients.matchAll({ type: 'window' })) c.postMessage('nuova');
+  if (s && !forza) { const t = await fetch(PAGINA, { method: 'HEAD', cache: 'no-cache' }); if (!t.ok || segno(t) === s) return; } // poche decine di byte invece di tutta la pagina
+  const r = await fetch(PAGINA, { cache: 'no-cache' }); if (!r.ok || !/html/.test(r.headers.get('Content-Type') ?? '')) return; const vecchia = prima ? scheda(await prima.text()).n : 0, pezzi = []; let fatti = 0, nuova = null, detto = 0;
+  try {
+    // si legge a pezzi per dire a che punto è; quanto è grande lo dice la pagina stessa, nelle prime righe
+    for (const l = r.body.getReader(); ;) { const { done, value } = await l.read(); if (done) break; pezzi.push(value); fatti += value.length; if (!nuova && fatti >= 4000) nuova = scheda(await new Blob(pezzi).text()); if (vecchia && nuova && nuova.n !== vecchia && Date.now() - detto > 120) { detto = Date.now(); await dillo({ novita: 'scarica', ...nuova, fatti }); } }
+    const testo = await new Blob(pezzi).text(); if (!testo.includes('</html>')) throw Error('scaricata a metà'); nuova = scheda(testo); // a metà: si tiene la vecchia
+    await k.put(PAGINA, new Response(testo, { headers: { 'Content-Type': 'text/html; charset=utf-8', ...(r.headers.get('ETag') ? { ETag: r.headers.get('ETag') } : {}), ...(r.headers.get('Last-Modified') ? { 'Last-Modified': r.headers.get('Last-Modified') } : {}) } }));
+  } catch (e) { if (detto) await dillo({ novita: 'persa' }); throw e; }
+  if (vecchia && nuova.n !== vecchia) { await dillo({ novita: 'pronta', ...nuova }); await dillo('nuova'); } // “nuova” serve alle pagine fino alla 2.5.1
 }
-self.addEventListener('message', (e) => { if (e.data === 'rinnova') e.waitUntil(rinnova(true).catch(() => {})); });
+/** La pagina sa che c'è una versione nuova: se è già qui basta dirlo, altrimenti si scarica. */
+async function chiesta(e) {
+  const qui = async () => scheda(await (await (await caches.open(COPIA)).match(PAGINA))?.text() ?? '');
+  try { await lavoro?.catch(() => {}); let c = await qui(); if (!(c.n > e.data.mia)) { await rinnova(true); c = await qui(); } e.source.postMessage(c.n > e.data.mia ? { novita: 'pronta', ...c } : { novita: 'niente' }); } catch { e.source.postMessage({ novita: 'persa' }); }
+}
+self.addEventListener('message', (e) => { if (e.data === 'rinnova') e.waitUntil(rinnova(true).then(() => e.source.postMessage('nuova')).catch(() => {})); // le pagine fino alla 2.5.1 lo chiedono solo quando sono vecchie
+  else if (e.data?.chiedi === 'rinnova') e.waitUntil(chiesta(e)); });
 self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url); if (e.request.mode !== 'navigate' || !u.pathname.endsWith('/' + PAGINA)) return;
   const rete = () => fetch(e.request).then((r) => { if (r.ok) { const c = r.clone(); e.waitUntil(caches.open(COPIA).then((k) => k.put(PAGINA, c)).catch(() => {})); } return r; });

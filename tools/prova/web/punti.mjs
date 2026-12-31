@@ -1,8 +1,8 @@
 // Prova la pagina nuova in un browser vero (motore di Safari o di Chrome): menu Punti, simboli, schede, sosta, uso senza rete, passaggio dalla versione di prima e ritorno.
 // Uso: node punti.mjs cartella-pagine cartella-esito [webkit|chromium]   (nella prima: v25.html, la nuova; v24.html, quella di prima; v24b.html, la stessa con un numero più alto)
-// VERSIONI=60,62,63: i loro tre numeri
+// VERSIONI=62,64,65: i loro tre numeri
 import http from 'http'; import fs from 'fs'; import * as PW from 'playwright';
-const [N0, N1, N2] = (process.env.VERSIONI ?? '60,62,63').split(',').map(Number), [, , pagine, dir, motore = 'webkit'] = process.argv, GH = 'https://raw.githubusercontent.com/Lenotedelfaro/navigatore-italia/', REL = 'https://github.com/Lenotedelfaro/navigatore-italia/releases/download/mappe-web/', PORTA = +(process.env.PORTA ?? 8111), REG = process.env.REGIONE ?? 'molise', CASA = { molise: [14.6627, 41.5603], campania: [14.1915, 40.82572] }[REG], META = { molise: [14.2330, 41.5960], campania: [14.2315, 40.8437] }[REG], TAPPA = { molise: [14.4700, 41.4870], campania: [14.2010, 40.8262] }[REG];
+const [N0, N1, N2] = (process.env.VERSIONI ?? '62,64,65').split(',').map(Number), [, , pagine, dir, motore = 'webkit'] = process.argv, GH = 'https://raw.githubusercontent.com/Lenotedelfaro/navigatore-italia/', REL = 'https://github.com/Lenotedelfaro/navigatore-italia/releases/download/mappe-web/', PORTA = +(process.env.PORTA ?? 8111), REG = process.env.REGIONE ?? 'molise', CASA = { molise: [14.6627, 41.5603], campania: [14.1915, 40.82572] }[REG], META = { molise: [14.2330, 41.5960], campania: [14.2315, 40.8437] }[REG], TAPPA = { molise: [14.4700, 41.4870], campania: [14.2010, 40.8262] }[REG];
 let log = '', fatte = 0, rotte = 0, pagina = 'v24', numero = N0; const dici = (...a) => { const r = a.map((x) => typeof x === 'string' ? x : JSON.stringify(x)).join(' '); log += r + '\n'; console.log(r); fs.writeFileSync(`${dir}/esito-${motore}.txt`, log); }, dorme = (ms) => new Promise((r) => setTimeout(r, ms));
 const vero = (n, si, ...a) => { fatte++; if (!si) rotte++; dici(si ? 'OK  ' : 'NO  ', n, ...a); };
 const chieste = [];

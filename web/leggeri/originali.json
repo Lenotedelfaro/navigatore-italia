@@ -1,0 +1,17 @@
+{
+ "modelli/citycar.glb": "af081cbf558ae75430c7454083af1d7630f53fac5c16a8f0a6c5467e68c33b51",
+ "modelli/compatta.glb": "875fb516be53928127768e16e97630d57d0220592e3b23cffcceb3adb6e4294d",
+ "modelli/crossover.glb": "14a7def9519e6202326450042c133b82e2134a4e4facc362d4c4bda2a4dc7a7d",
+ "modelli/moto.glb": "a75ff0783b5c6e96aeb0496808fdcb825c102efa5ea6fe5b6c2e3ee237a6bb7d",
+ "modelli/piccola4x4.glb": "e47ffc26deb928cc0732da8212f410785b721ddaaa5eaad81de364faaa25c589",
+ "modelli/piedi.glb": "95d6c353dcdc0d42630add0ceec8d08fef29fbc501094f02533a7e1de2f61aae",
+ "modelli/suv.glb": "2f99bb9d97191141cea903d712eae4d5eae20497da88ea9ef63c8c18ff11dd04",
+ "modelli/utilitaria.glb": "f8316261b3d606af6508e9a0c6356cf609646eb49d47215ce979bfba5c130e23",
+ "sprite/icone.png": "a59f77b80f4aa65a59ec1ab3dac9175169c232fc8e84580a3c15784b29939a6e",
+ "sprite/icone@2x.png": "637513e812754e1a0509b26794ca83fc3f59c38f620949735d7f5afe85540c41",
+ "sprite/strada.png": "5e70a5ebbd417e866fca79d40aeaaeaf134eb0884fbca4a5ea0a3f4f1b8e18ae",
+ "sprite/strada@2x.png": "f94ae50f8a4407f4afd100e7bd7fcc4734917ca1d1c15e980a9cbac916221e42",
+ "font/overpass_bold.woff2": "325aa4b95fc03d8aae732dde02b560a4552aa5757954f880c0936a270e224147",
+ "font/overpass_medium.woff2": "a909a0f650bf5bf36a104be6c51f9b69a32c07caa63dbcb9c188858b794d724e",
+ "font/overpass_semibold.woff2": "d74a4f407abff1b31fa4506cd0623e64ba8a3d44aca2cf6b85cb1a6b19c04704"
+}
