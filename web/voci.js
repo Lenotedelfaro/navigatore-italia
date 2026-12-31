@@ -47,6 +47,7 @@ export function di(testo, altrimenti, fine) {
   if (altrimenti) setTimeout(async () => { if (c.state === 'running' && c.currentTime > prima + .1) return; zitto(); if (await scorre() && di(testo)) return; altrimenti(); }, 700);
   let t = Math.max(c.currentTime + .03, coda); for (const [i, k] of l.entries()) { const s = c.createBufferSource(); s.buffer = pronte.get(k); s.connect(uscita(c)); if (k === 'poi' && i) t += .12; s.start(t); suonano.add(s); s.onended = () => suonano.delete(s); t += s.buffer.duration + (PAUSA[k] ?? .1); } coda = t + .25; clearTimeout(finita); if (fine) finita = setTimeout(fine, (coda - c.currentTime) * 1000 + 300); return true;
 }
+export const suona = () => suonano.size > 0;
 export function zitto() { for (const s of suonano) try { s.stop(); } catch { /* già finita */ } suonano.clear(); coda = 0; }
 export async function ascolta(id, k) { const c = contesto(), r = await (await mazzo()).match(nome(id, k)); if (!c || !r) return; await c.resume(); const s = c.createBufferSource(); s.buffer = await c.decodeAudioData(await r.arrayBuffer()); s.connect(c.destination); zitto(); s.start(); suonano.add(s); return new Promise((f) => { s.onended = f; }); }
 

@@ -13,6 +13,7 @@ import { CATEGORIE, ALTRE, GRUPPI, ORDINE, ACCESE, RAGGI, MASSIMO, FERMI, raduna
 import * as pacchetti from './voci.js';
 import * as iscritti from './iscritti.js';
 import * as comandi from './comandi.js';
+import * as assistente from './assistente.js';
 import * as storico from './storico.js';
 import * as auto from './auto.js';
 import * as novita from './novita.js';
@@ -1303,27 +1304,108 @@ $('#b-3d').onclick = () => finestra('Da dove guardi', el('div', { className: 'du
 const zooma = (d) => { if (guida && S.segui) S.extra = Math.max(-5, Math.min(3, S.extra + d)); else if (libera) mappa.jumpTo({ zoom: Math.max(4, Math.min(20, mappa.getZoom() + d)) }); else mappa.easeTo({ zoom: mappa.getZoom() + d, duration: 250 }); };
 $('#b-piu').onclick = () => zooma(.8); $('#b-meno').onclick = () => zooma(-.8);
 $('#b-intero').onclick = () => { S.segui = false; tocco(); const b = new maplibregl.LngLatBounds(); (percorsi[scelto]?.pts ?? []).forEach((p) => b.extend(p)); if (!b.isEmpty()) abbraccia(b, { duration: 900, padding: steso.matches ? { left: aSinistra() + 80, top: 40, right: 80, bottom: 24 } : innerWidth > 800 ? { left: 470, top: 60, right: 90, bottom: 60 } : { left: 40, right: 80, top: 130, bottom: guida ? 130 : Math.min(innerHeight * .55, 430) } }); };
-// --- comandi a voce ---
-const dico = (t) => { avviso(t); zitti(); pronuncia(t); };
+// --- comandi a voce: che cosa fa ogni frase. Ascolto, domande e risposte sono in assistente.js ---
+const dico = (t) => assistente.rispondi(t), chiaro = (t) => t.replaceAll(' km', ' chilometri');
+const versoOra = (q) => S.vel > 2 || demo ? Math.round(q.dir + 360) % 360 : -1, doveSono = () => { const p = guida ? puntoA(guida.r, guida.at) : { p: S.qui, dir: S.rotta }; return demo || guida?.su || !S.qui ? p : { p: S.qui, dir: S.rotta }; };
 async function esegui(c) {
   const via = () => [viaOra.sigla, viaOra.nome].filter(Boolean).join(', ');
-  if (c.az === 'niente') return; if (c.az === 'aiuto') { finestra('Che cosa puoi dire', el('div', { className: 'elenco' }, ...comandi.ESEMPI.map((t) => el('p', { className: 'nota', textContent: '“' + t + '”' })))); return; }
-  if (c.az === 'ferma') { if (guida) { fine(); dico('Percorso fermato'); } else if (meta) { $('#itinerari button[aria-label="Chiudi"]')?.click(); dico('Va bene, annullato'); } else dico('Non c’è nessun percorso in corso'); return; }
+  if (c.az === 'niente') return; if (c.az === 'aiuto') { finestra('Che cosa puoi dire', ...Object.entries(comandi.ESEMPI).flatMap(([t, l]) => [el('h3', { textContent: t }), ...l.map((x) => el('p', { className: 'nota detta', textContent: '“' + x + '”' }))])); return; }
+  if (c.az === 'ferma') { if (guida && !demo) assistente.chiedi('Fermo il percorso?', () => { if (guida) fine(); avviso('Percorso fermato'); }); else if (guida) { fine(); dico('Percorso fermato'); } else if (meta) { $('#itinerari button[aria-label="Chiudi"]')?.click(); dico('Va bene, annullato'); } else dico('Non c’è nessun percorso in corso'); return; }
   if (c.az === 'parti') { if (guida) dico('La guida è già partita'); else if (percorsi.length) { zitti(); parti(!!S.partenza); } else dico(meta ? 'Sto ancora calcolando il percorso' : 'Dimmi prima dove vuoi andare'); return; }
   if (c.az === 'voce') { accendiVoce(c.si); if (c.si) dico('Voce attivata'); else avviso('Voce spenta'); return; }
   if (c.az === 'dove') { viaQui(); const n = S.qui ? diario.nomeComune(S.qui) : '', ad = /^a/i.test(n) ? 'ad' : 'a'; dico(!S.qui ? 'Non ho ancora la tua posizione' : via() ? `Sei in ${via()}${n ? `, ${ad} ${n}` : ''}` : n ? `Sei ${ad} ${n}` : 'Qui non conosco il nome della via'); return; }
-  if (c.az === 'quanto') { if (!guida) { dico(percorsi.length ? `${metri(percorsi[scelto].metri)}, ${tempo(percorsi[scelto].secondi)}` : 'Non c’è nessun percorso in corso'); return; } dico(`Mancano ${$('#q-resta').textContent}. ${finale ? 'Alla sosta' : 'Arrivo'} alle ${$('#arrivo').textContent}`); return; }
+  if (c.az === 'quanto') { if (!guida) { dico(percorsi.length ? `${chiaro(metri(percorsi[scelto].metri))}, ${assistente.minuti(percorsi[scelto].secondi)}` : 'Non c’è nessun percorso in corso'); return; } dico(`Mancano ${voceMetri(guida.r.metri - guida.at)}, ${assistente.minuti(quantoManca())}. ${finale ? 'Alla sosta' : 'Arrivo'} alle ${$('#arrivo').textContent}`); return; }
   if (c.az === 'velox') { if (guida) segnalaMobile(); else dico('Puoi segnalare mentre la guida è attiva'); return; } if (c.az === 'chiusa') { if (guida) quiNonSiPassa(); else dico('Puoi segnalare mentre la guida è attiva'); return; }
   if (c.az === 'mezzo') { cambiaMezzo(c.k); dico({ auto: 'Modalità auto', moto: 'Modalità moto', piedi: 'Modalità a piedi' }[c.k]); return; } if (c.az === 'zoom') { zooma(c.d); return; }
-  if (c.az === 'vicini') { if (!c.primo) { if (guida) dico('Ferma prima il percorso, oppure di’: portami al più vicino'); else cercaVicini(c.k); return; } if (!S.qui) { dico('Non ho ancora la tua posizione'); return; } avviso('Cerco il più vicino…'); try { const l = (await vicini(c.k, S.qui)).sort((a, b) => (a.km ?? dist(S.qui, a.p)) - (b.km ?? dist(S.qui, b.p)))[0]; if (l) verso(l); else dico('Non ho trovato niente qui vicino'); } catch (e) { dico(e.message); } return; }
-  if (c.a === 'casa' || c.a === 'lavoro') { const x = vivi([c.a])[0]; if (x) verso(daVoce(x)); else dico(c.a === 'casa' ? 'Non hai ancora salvato Casa. Cerca l’indirizzo e tocca la stella.' : 'Non hai ancora salvato Lavoro. Cerca l’indirizzo e tocca la stella.'); return; }
-  if (c.az === 'cerca' && guida) { dico('Per cambiare destinazione di’: portami a, e il nome del posto'); return; }
+  if (c.az === 'costo' || c.az === 'consumo' || c.az === 'autonomia') { dico(contiAVoce(c.az)); return; } if (c.az === 'curva') { dico(curvaAVoce()); return; } if (c.az === 'traffico') { dico(trafficoAVoce()); return; } if (c.az === 'ripeti') { dico(ripetiAVoce()); return; }
+  if (c.az === 'punti') { dico(puntiAVoce(c.k, c.si)); return; } if (c.az === 'evita') { await evitaAVoce(c.k, c.si); return; }
+  if (c.az === 'salta') { if (!guida) { if (sosta) { sosta = null; if (meta) vaiA(meta); else segnaTappa(); dico('Sosta tolta'); } else dico('Non c’è nessuna sosta'); } else if (finale) { await saltaSosta(); if (!finale) dico(`Sosta tolta: si va a ${meta.nome}`); } else dico('Non c’è nessuna sosta'); return; }
+  if (c.az === 'altro') { if (!guida) { dico(lista.length > 1 ? 'Sono i riquadri in basso: tocca quello che vuoi' : meta ? 'Per questo viaggio ho trovato una strada sola' : 'Dimmi prima dove vuoi andare'); return; } if (S.opz.modo === 'piedi') { dico('A piedi c’è un percorso solo'); return; } assistente.chiudi(); inViaggio(); parla('Ecco le altre strade: tocca quella che vuoi.'); return; }
+  if (c.az === 'vicini' && FERMI.includes(c.k)) { dico(puntiAVoce(c.k, true)); return; }
+  if (c.az === 'sosta' || c.az === 'vicini' && guida) { await sostaAVoce(c); return; }
+  if (c.az === 'vicini') { if (!c.primo) { if (c.eco && strada.dati.benzinai.length && S.qui) listaBenzinai(S.qui, 'e'); else cercaVicini(c.k); return; } if (!S.qui) { dico('Non ho ancora la tua posizione'); return; } avviso('Cerco il più vicino…'); try { const l = (await postiQui(c.k, S.qui))[0]; if (l) await verso(l, c.evita); else dico('Non ho trovato niente qui vicino'); } catch (e) { dico(e.message); } return; }
+  if (c.a === 'casa' || c.a === 'lavoro') { const x = vivi([c.a])[0]; if (x) await verso(daVoce(x), c.evita); else dico(c.a === 'casa' ? 'Non hai ancora salvato Casa. Cerca l’indirizzo e tocca la stella.' : 'Non hai ancora salvato Lavoro. Cerca l’indirizzo e tocca la stella.'); return; }
+  if (c.az === 'cerca' && guida) { dico('Non ho capito. Puoi dire: portami a, e il nome del posto. Oppure: che cosa posso dire?'); return; }
   if (c.az === 'cerca') { $('#q').value = c.a; box.hidden = false; $('#q').dispatchEvent(new Event('input')); return; }
-  avviso('Cerco ' + c.a + '…'); let l = []; try { await trova(c.a, new AbortController().signal, (x) => { l = x; }); } catch { /* si usa quello che è arrivato */ }
-  if (!l.length) { dico('Non ho trovato ' + c.a); return; } if (somiglia(c.a, l[0].nome + ' ' + (l[0].dove ?? ''))) { verso(l[0]); return; } if (guida) { dico(`Non sono sicuro di aver capito. Ho trovato ${l[0].nome}. Fermati e scegli dall’elenco.`); return; } $('#q').value = c.a; mostra(l); dico('Ho trovato questi: tocca quello giusto');
+  avviso('Cerco ' + c.a + '…'); const l = await luoghiDetti(c.a);
+  if (!l.length) { dico('Non ho trovato ' + c.a); return; } if (guida || somiglia(c.a, l[0].nome + ' ' + (l[0].dove ?? ''))) { await verso(l[0], c.evita); return; } $('#q').value = c.a; mostra(l); dico('Ho trovato questi: tocca quello giusto');
 }
-/** Destinazione detta a voce: a guida attiva si cambia percorso e si riparte, altrimenti si mostra e si aspetta "parti". */
-async function verso(l) { const inGuida = guida && !demo; if (guida) fine(); await vaiA(l); if (!percorsi.length) { dico('Non trovo un percorso per ' + l.nome); return; } if (inGuida) { parti(false); dico('Nuova destinazione: ' + l.nome); return; } dico(`${l.nome}, ${tempo(percorsi[scelto].secondi)}. Tocca Parti, oppure dillo al microfono.`); }
+const luoghiDetti = async (t) => { let l = []; try { await trova(t, new AbortController().signal, (x) => { l = x; }); } catch { /* si usa quello che è arrivato */ } return l; };
+/** Destinazione detta a voce: a guida attiva si chiede conferma e si riparte, altrimenti si mostra e si aspetta "parti". */
+async function verso(l, evita) {
+  const senza = evita ? `, senza ${evita === 'caselli' ? 'pedaggi' : 'autostrade'}` : '', vai = async (inGuida) => { if (evita) { S.opz[evita] = true; scrivi('opz', S.opz); } if (guida) fine(); await vaiA(l); if (!percorsi.length) { dico('Non trovo un percorso per ' + l.nome); return; } if (inGuida) { parti(false); dico('Nuova destinazione: ' + l.nome + senza); return; } dico(`${l.nome}, ${assistente.minuti(percorsi[scelto].secondi)}${senza}.${senza ? ' Vale anche per i prossimi viaggi.' : ''} Tocca Parti, oppure dillo al microfono.`); };
+  if (guida && !demo) { assistente.chiedi(`Cambio destinazione: ${[l.nome, l.dove].filter(Boolean).join(', ')}${senza}. Va bene?`, () => vai(true)); return; } await vai(false);
+}
+/** I posti di quel tipo attorno a un punto, dal più vicino. */
+async function postiQui(k, p) {
+  let l = []; if (CATEGORIE[k]) { if (!DI_CASA.includes(k)) await Promise.race([punti.attorno(p, 25000).catch(() => {}), pausa(8000)]); l = fonti(p, 25000, [k]); if (k === 'farmacie') { const d = new Date(), a = l.filter((x) => strada.aperta(x.x, d) === 1); if (a.length) l = a; } }
+  if (!l.length && k in UTILI) l = (await vicini(k, p)).map((x) => ({ ...x, k })); return l.sort((a, b) => dist(a.p, p) - dist(b.p, p)).map((x) => ({ ...luogo(x), k: x.k ?? k, x: x.x }));
+}
+/** I posti di quel tipo sulla strada ancora da fare: prima quelli lungo il percorso, poi quelli poco lontano. Le urgenze si cercano attorno. */
+async function postiDavanti(k, eco) {
+  const r = guida.r, at = guida.at, D = strada.dati, d = new Date(), q = doveSono().p, da = at + Math.max(300, S.vel * 20), prezzo = (x) => Math.abs(x.x?.prezzi?.[S.carburante] ?? 0);
+  if (k === 'ps' || k === 'ospedali' || !CATEGORIE[k]) return (await postiQui(k, q)).slice(0, 3);
+  const casa = { farmacie: D.farmacie, benzinai: D.benzinai, aree: D.aree }[k], pezzi = [{ r, da, a: at + 45000, o: 0 }]; if (finale && tratto2 && r.metri < at + 45000) pezzi.push({ r: tratto2.r, da: 0, a: at + 45000 - r.metri, o: r.metri }); // chi ha già una sosta può volerne un'altra più avanti
+  if (!casa) await Promise.race([punti.lungoStrada(r, at - 1500, at + 45000).catch(() => {}), pausa(8000)]);
+  const lungo = (x, largo) => {
+    let i = 0, j; const q = x.r; while (i < q.pts.length - 2 && q.cum[i + 1] < x.da) i++; j = i + 1; while (j < q.pts.length - 1 && q.cum[j] < x.a) j++; const t = { pts: q.pts.slice(i, j + 1), cum: q.cum.slice(i, j + 1) }, lo = t.pts.map((p) => p[0]), la = t.pts.map((p) => p[1]), W = Math.min(...lo) - .04, E = Math.max(...lo) + .04, s = Math.min(...la) - .03, n = Math.max(...la) + .03;
+    return strada.lungo(t, casa ? casa.filter(({ p }) => p[0] > W && p[0] < E && p[1] > s && p[1] < n).map((z) => scritto(k, z)) : punti.presiLungo([k]), largo).filter((v) => { const A = inAutostrada(q, v.at); if (v.at < x.da) return false; if (k === 'aree') return A && v.lato > -25 && v.d < 400; if (k === 'benzinai') return A ? v.x.x.autostrada && v.lato > -25 && v.d < 400 : !v.x.x.autostrada; if (k === 'farmacie' && strada.aperta(v.x.x, d) === 0) return false; return !A; }).map((v) => ({ ...v, at: v.at + x.o }));
+  };
+  for (const largo of [400, 3000]) {
+    let l = pezzi.flatMap((x) => lungo(x, largo)); if (finale) l = l.filter((v) => dist(v.x.p, meta.p) > 30);
+    if (eco) { l = l.filter((v) => prezzo(v.x)); const m = l.map((v) => prezzo(v.x)).sort((a, b) => a - b)[l.length >> 1]; l = l.filter((v) => prezzo(v.x) > m * .88).sort((a, b) => prezzo(a.x) - prezzo(b.x) || a.at - b.at).slice(0, 1); }
+    if (k === 'farmacie') l.sort((a, b) => (strada.aperta(b.x.x, d) === 1) - (strada.aperta(a.x.x, d) === 1) || a.at - b.at); if (l.length) return l.slice(0, 2).map((v) => ({ ...luogo(v.x), k, x: v.x.x }));
+  } return eco ? [] : (await postiQui(k, q)).slice(0, 2);
+}
+/** Quanto si allunga il viaggio passando di lì, con la strada vera: { metri, va, piu }. */
+async function deviazione(x) {
+  const arrivo = finale ?? meta, q = doveSono(), v = await chiuse(), reg = regioni.calcolo() ? regioni : null, ora = quantoManca() + (finale && tratto2 ? tratto2.r.secondi : 0);
+  const [a, b] = await Promise.all([daQui({ ...opzioni(), da: q.p, a: x.p, direzione: versoOra(q), alternative: 0 }, chiaveT(), v, reg, Scia, 480), secondoTratto(x, arrivo)]); return { metri: a.r.metri, va: a.r.secondi, piu: finale && !tratto2 ? null : a.r.secondi + b.r.secondi - ora };
+}
+async function sostaAVoce(c) {
+  if (!c.k && !c.a) { assistente.scegli('Dove vuoi fermarti?', [['Benzinaio', 'sosta dal benzinaio'], ['Bar', 'sosta al bar'], ['Area di servizio', 'sosta in area di servizio'], ['Farmacia', 'sosta in farmacia']]); return; }
+  if (!guida) { if (c.k && !meta) { cercaVicini(c.k); return; } const l = c.k ? await postiQui(c.k, S.qui ?? meta.p) : c.a === 'casa' ? vivi(['casa']).map(daVoce) : await luoghiDetti(c.a); if (!l.length) { dico(c.a === 'casa' ? 'Non hai ancora salvato Casa' : 'Non ho trovato niente'); return; } await aggiungiSosta(l[0]); dico(`Sosta a ${l[0].nome}`); return; }
+  const r = guida.r, nome = c.k ? (CATEGORIE[c.k]?.[0] ?? UTILI[c.k]?.[0] ?? '').replace(/^[A-Z](?=[a-z])/, (x) => ['poste', 'intesa', 'inpost'].includes(c.k) ? x : x.toLowerCase()) : '', l = c.k ? await postiDavanti(c.k, c.eco) : c.a === 'casa' ? vivi(['casa']).map(daVoce) : (await luoghiDetti(c.a)).slice(0, 1);
+  if (guida?.r !== r && !guida) return; if (!l.length) { dico(c.a === 'casa' ? 'Non hai ancora salvato Casa. Cerca l’indirizzo e tocca la stella.' : c.k ? `Lungo la strada non trovo ${nome}` : 'Non ho trovato ' + c.a); return; }
+  const g = await Promise.all(l.map((x) => Promise.race([deviazione(x).catch(() => null), pausa(10000)]))); if (!guida) return; const urgente = c.k === 'ps' || c.k === 'ospedali'; let i = 0; g.forEach((x, j) => { if (x && (!g[i] || (urgente ? x.va < g[i].va : x.piu < g[i].piu - 120))) i = j; });
+  const x = l[i], q = g[i], d = q ? q.metri : dist(doveSono().p, x.p), note = [c.k === 'benzinai' && x.x?.prezzi?.[S.carburante] ? strada.scritta(x.x, S.carburante).replace(' ', ' a ') : '', c.k === 'farmacie' && x.x ? { 1: 'aperta adesso' }[strada.aperta(x.x)] ?? 'non so se è aperta' : ''].filter(Boolean);
+  assistente.chiedi(`${[x.nome, ...(c.a && c.a !== 'casa' && x.dove ? [x.dove] : []), 'tra ' + voceMetri(d), ...note].join(', ')}${q ? `: ${urgente || q.piu === null ? `ci arrivi in ${assistente.minuti(q.va)}` : assistente.inPiu(q.piu)}` : ''}. ${finale ? `Ci fermiamo qui invece che a ${meta.nome}?` : 'Ci fermiamo?'}`, () => aggiungiSosta(x));
+}
+/** Autostrade e pedaggi: in viaggio si cerca prima la strada nuova, si dice quanto cambia e si aspetta il sì. */
+async function evitaAVoce(k, si) {
+  const nome = k === 'caselli' ? 'i pedaggi' : 'le autostrade', senza = k === 'caselli' ? 'Senza pedaggi' : 'Senza autostrade'; if (S.opz.modo === 'piedi') { dico('A piedi le autostrade non si usano'); return; }
+  if (!guida) { S.opz[k] = si; if (!si) S.opz.caselli = S.opz.autostrade = false; scrivi('opz', S.opz); if (meta) vaiA(meta); dico(si ? `Va bene, evito ${nome}. Vale anche per i prossimi viaggi.` : 'Va bene, uso anche le autostrade'); return; }
+  const o = opzioni(), r = guida.r, at = guida.at, resta = coda.resto(r, at, quantoManca()), ce = k === 'caselli' ? !!r.pedaggio : itinerari.quota(resta) >= .01; if (si && o[k] && !ce) { dico(`Sto già evitando ${nome}`); return; } if (!si && !o.autostrade && !o.caselli) { dico('Le autostrade le sto già usando, quando convengono'); return; }
+  const opz = si ? { ...strategia?.opz, [k]: true } : { autostrade: false, caselli: false }, tieni = (r2) => { strategia = { k: 'v', nome: 'La tua scelta', ritardo: 0, ...strategia, r: r2, veloce: !si, opz }; };
+  const dopoSosta = () => { if (finale) secondoTratto(meta, finale).then((b) => { if (finale) { tratto2 = b; disegna(); } }).catch(console.warn); }, davanti = k === 'caselli' ? 'non ci sono pedaggi' : 'non ci sono autostrade';
+  if (si && !ce) { tieni(r); const poi = finale && tratto2 && (k === 'caselli' ? tratto2.r.pedaggio : itinerari.quota(tratto2.r) >= .01); if (poi) dopoSosta(); dico(poi ? `Fino alla sosta ${davanti}. Dopo ${k === 'caselli' ? 'li' : 'le'} evito.` : `Davanti a te ${davanti}. Se la strada cambia, ${k === 'caselli' ? 'li' : 'le'} evito.`); return; }
+  const q = doveSono(), x = await daQui({ ...S.opz, ...opz, da: q.p, a: meta.p, direzione: versoOra(q), alternative: 0 }, chiaveT(), await chiuse(), regioni.calcolo() ? regioni : null, Scia, 480); if (!guida) return; const n = x.r;
+  if (si && (k === 'caselli' ? n.pedaggio : itinerari.quota(n) >= .01)) { dico(`Da qui non trovo una strada ${k === 'caselli' ? 'senza pedaggi' : 'senza autostrade'}`); return; }
+  assistente.chiedi(`${si ? senza : 'Con le autostrade'} arrivi ${finale ? 'alla sosta ' : ''}alle ${oraBreve(Date.now() + n.secondi * 1000)}, ${assistente.confronto(n.secondi - quantoManca())}. Cambio strada?`, async () => {
+    if (!guida) return; const era = strategia, p = doveSono(), v = guida.r; tieni(n); if (v === r && passaDa(n, p.p, n.metri) < 40) { turno++; cambia(n, x.fonte); avviso(`Nuovo percorso: arrivo alle ${$('#arrivo').textContent}`); dopoSosta(); return; }
+    await rifai(p.p, p.dir); if (guida?.r === v && !ricalcolo) { strategia = era; avviso('Non trovo la strada adesso: il viaggio resta com’era.'); return; } dopoSosta(); // il bivio è già passato: la strada si rifà da qui
+  });
+}
+/** Quanto si spende e quanto si consuma: sempre stime, come nella pagina dei consumi. */
+function contiAVoce(che) {
+  const E = assistente.euro, x = auto.conti(); if (S.opz.modo === 'piedi') return 'A piedi non si spende niente';
+  if (!guida || !x) { const c = percorsi[scelto] ? auto.costo(percorsi[scelto], tratto2?.r) : null; if (!percorsi[scelto]) return 'Dimmi prima dove vuoi andare'; if (!c?.v) return `${c?.ped ? `Circa ${E(c.ped)} di pedaggio. ` : ''}Per il carburante dimmi che veicolo hai, dal menu Il mio veicolo.`; if (che === 'autonomia') return 'L’autonomia te la dico durante il viaggio'; return che === 'consumo' ? `Circa ${auto.quantita(c.q, c.f)}` : c.p ? `Circa ${E(c.tot - c.ped)} di ${auto.nomeCarburante(c).toLowerCase()}${c.ped ? ` e ${E(c.ped)} di pedaggio` : c.senza ? '. Il pedaggio qui non riesco a stimarlo' : ', nessun pedaggio'}` : `Circa ${auto.quantita(c.q, c.f)}`; }
+  if (che === 'autonomia') { if (!x.au) return 'L’autonomia la so dopo un pieno segnato'; const a = x.au.km - x.resta / x.media * 100; return `Puoi fare ancora circa ${Math.round(Math.max(0, x.au.km) / 10) * 10} chilometri. ${a > 40 ? 'Bastano per arrivare' : 'Prima di arrivare conviene fare rifornimento'}`; }
+  if (che === 'consumo' || !x.p) return `Circa ${auto.quantita(x.q + x.resta, x.f)} in tutto. Finora ${auto.quantita(x.q, x.f)}`;
+  return `Circa ${E((x.q + x.resta) * x.p)} di ${auto.quantita(1, x.f).split(' di ')[1] ?? 'corrente'}${x.ped > 0 ? ` e ${E(x.ped)} di pedaggio` : ', nessun pedaggio'}. Finora hai speso ${E(x.q * x.p + x.pagato)}`;
+}
+function curvaAVoce() {
+  if (!guida) return 'Te lo dico durante il viaggio'; const r = guida.r, at = guida.at; if (S.opz.modo === 'piedi') return 'A piedi non guardo le curve'; const C9 = D3.r === r && D3.curve && !D3.curve.soloTornanti ? D3.curve : new tornanti.Curve(r); C9.avanti(at);
+  const c = C9.forti.find((x) => x.da > at), g = D3.r === r ? D3.pendii.find((x) => x.da > at && !x.no) : null; if (g && (!c || g.da < c.da)) return `${tornanti.frasePendio(g, g.da - at).split('. ')[0]}. È una stima dal terreno`;
+  if (!c) return C9.fin >= r.metri ? 'Fino all’arrivo non vedo curve strette' : `Nei prossimi ${Math.floor((C9.fin - at) / 1000)} chilometri non vedo curve strette`; return `${tornanti.nome(c)} tra ${voceMetri(c.da - at)}${c.serie && c.serie.indexOf(c) === 0 ? `, poi altre ${c.serie.length - 1} vicine` : ''}`;
+}
+function trafficoAVoce() { const r = percorsi[scelto]; if (!r) return 'Dimmi prima dove vuoi andare'; if (fonte !== 'traffico') return 'Adesso non ho il traffico in tempo reale'; return r.ritardo >= 60 ? `C’è traffico: circa ${assistente.minuti(r.ritardo)} di ritardo sul percorso` : 'La strada è scorrevole'; }
+function ripetiAVoce() { if (!guida) return 'Non c’è nessun percorso in corso'; const r = guida.r, m = r.man.find((x) => x.tipo !== 'parti' && x.at > guida.at + 1) ?? r.man.at(-1), f = frase(m); return m.tipo === 'arrivo' ? `Tra ${voceMetri(m.at - guida.at)} arrivi ${finale ? 'alla sosta' : 'a destinazione'}` : `Tra ${voceMetri(m.at - guida.at)}, ${f[0].toLowerCase()}${f.slice(1)}`; }
+/** Accende o spegne i simboli di una categoria, o tutti insieme. Riaccendendo tutto tornano quelli di prima. */
+function puntiAVoce(k, si) {
+  if (!k) { if (si) { const l = PUNTI.prima?.length ? PUNTI.prima : ACCESE; for (const x of l) PUNTI.on[x] = true; PUNTI.prima = null; } else { const l = Object.keys(CATEGORIE).filter((x) => PUNTI.on[x]); if (l.length) PUNTI.prima = l; for (const x of Object.keys(CATEGORIE)) PUNTI.on[x] = false; } salvaPunti(); return si ? 'Punti accesi sulla mappa' : 'Punti spenti. Per riaccenderli di’: mostra i punti'; }
+  const n = ALTRE[k] ?? CATEGORIE[k][0]; if (ALTRE[k]) { S.mostra[k] = si; scrivi('altri', S.mostra); accendi(k); contaPunti(); } else { PUNTI.on[k] = si; salvaPunti(); } return si ? `${n}: accesi sulla mappa${k === 'semafori' ? '. So dove sono, non se sono verdi o rossi' : ''}` : `${n}: spenti`;
+}
 /** Durante la guida: voce accesa o spenta e volume. La musica delle altre app una pagina non può comandarla. */
 function accendiVoce(si) { S.voce = si; scrivi('voce', si); $('#b-voce').ariaPressed = si; if (!si) zitti(); }
 const cursoreVoce = () => { const f = () => 'Volume della voce: ' + (S.forza > 105 ? 'più forte' : S.forza < 95 ? 'più bassa' : 'normale'), t = el('span', { textContent: f() }), i = el('input', { type: 'range', min: 20, max: S.vocePiu.pacchetto ? 200 : 100, step: 5, value: S.forza, ariaLabel: 'Volume della voce', oninput: () => { S.forza = +i.value; t.textContent = f(); }, onchange: () => { scrivi('forzaVoce', S.forza); pacchetti.volume(S.forza / 100); if (S.voce || !guida) { zitti(); pronuncia(PROVA); } } }); return el('label', { className: 'regola' }, t, i); };
@@ -1331,14 +1413,11 @@ function pannelloAudio() {
   const d = $('#domanda'); clearTimeout(domanda.t); d.dataset.che = 'audio'; d.replaceChildren(el('b', { textContent: 'Voce della guida' }), tab({ si: 'Accesa', no: 'Spenta' }, S.voce ? 'si' : 'no', (k) => { accendiVoce(k === 'si'); pannelloAudio(); }), cursoreVoce(), el('button', { type: 'button', className: 'mini', style: 'width:100%;margin-top:10px', textContent: 'Prova la voce', onclick: () => { zitti(); pronuncia(PROVA); } }), ...(navigator.audioSession ? [el('b', { textContent: 'Musica mentre parla', style: 'margin-top:10px' }), tab({ auto: 'Automatica', uguale: 'Uguale', pausa: 'In pausa' }, S.musica, (k) => { S.musica = k; scrivi('musica', k); canale(); pannelloAudio(); })] : []), el('button', { type: 'button', className: 'mini', style: 'width:100%;margin-top:10px', textContent: 'Chiudi', onclick: () => { d.hidden = true; } })); d.hidden = false;
 }
 pacchetti.volume(S.forza / 100);
-const NON_VA = { 'not-allowed': 'Il permesso per il microfono è spento: attivalo nelle impostazioni del browser.', 'no-speech': 'Non ho sentito niente. Riprova.', 'audio-capture': 'Non trovo il microfono.', network: 'Per i comandi a voce serve internet.', aborted: '' };
-async function microfono() {
-  const A = $('#ascolto'); if (!A.hidden) { comandi.basta(); A.hidden = true; return; } zitti(); D.close(); const tastiera = () => { avviso('Qui il riconoscimento della voce non c’è: tocca “Dove vai?” e usa il microfono della tastiera.'); if (!guida) $('#q').focus(); };
-  if (!comandi.possibile()) { tastiera(); return; } const s = navigator.audioSession; if (s) try { s.type = 'auto'; } catch { /* decide il sistema */ }
-  A.querySelector('b').textContent = 'Ti ascolto…'; A.querySelector('small').textContent = '“Portami a casa”, “Cerca un benzinaio”, “Ferma il percorso”'; A.hidden = false;
-  try { const t = await comandi.ascolta((x) => { A.querySelector('b').textContent = x; }); A.hidden = true; canale(); await esegui(comandi.capisci(t)); } catch (e) { A.hidden = true; canale(); if (e === 'service-not-allowed' || e === 'language-not-supported') tastiera(); else avviso(NON_VA[e] ?? 'Non ho capito. Riprova.'); if (e instanceof Error) console.warn(e); }
-}
-for (const b of document.querySelectorAll('.microfono')) b.onclick = microfono; $('#ascolto button').onclick = () => { comandi.basta(); $('#ascolto').hidden = true; };
+const esempi = () => guida ? [['Quanto manca?'], ['Sosta dal benzinaio'], S.opz.modo === 'piedi' ? ['Dove sono?'] : ['Evita le autostrade']] : meta ? [['Parti'], ['Quanto mi costerà?'], ['Altro percorso']] : [['Portami a casa'], ['Cerca un benzinaio'], ['Che cosa posso dire?']];
+const tastiVoce = () => guida ? [['Benzinaio vicino', 'sosta dal benzinaio'], ['Farmacia', 'sosta in farmacia'], ['Pronto soccorso', 'sosta al pronto soccorso'], ['Quanto manca?'], ...(S.opz.modo === 'piedi' ? [['Dove sono?'], ['Ripeti']] : [opzioni().autostrade ? ['Usa le autostrade'] : ['Evita autostrade', 'evita le autostrade'], ['Altro percorso']])] : [['Portami a casa'], ['Benzinaio vicino', 'cerca un benzinaio'], ['Farmacia', 'cerca una farmacia'], ['Pronto soccorso', 'cerca il pronto soccorso'], ['Dove sono?'], ['Che cosa posso dire?']];
+assistente.avvia({ canale, zitti, pronuncia, avviso, esegui, esempi, tasti: tastiVoce, nota: () => guida ? '' : 'Per un indirizzo tocca “Dove vai?”: sulla tastiera del telefono c’è il microfono.', libera: () => { const s = navigator.audioSession; if (s) try { s.type = 'auto'; } catch { /* decide il sistema */ } },
+  parlando: () => !!lettore.ora || lettore.coda.length > 0 || pacchetti.suona() || !!window.speechSynthesis?.speaking, cenno: async () => { zitti(); leggiVoce('Dimmi'); await pausa(250); for (let k = 0; k < 14 && (lettore.ora || window.speechSynthesis?.speaking); k++) await pausa(100); } });
+for (const b of document.querySelectorAll('.microfono')) b.onclick = () => { D.close(); assistente.parte(); };
 $('#b-qui').onclick = () => { S.segui = true; toccata = -1e9; S.extra = 0; S.manuale = false; gps(true); if (S.qui) mappa.easeTo({ center: S.qui, zoom: Math.max(vicino(), mappa.getZoom()), pitch: inclina() }); };
 const D = $('#finestra'), scrive = () => D.contains(document.activeElement) && document.activeElement.matches('input[type=text],input[type=search],input[type=email],textarea');
 // si chiude toccando fuori: lo spazio vuoto fra un campo e l'altro è ancora dentro, e con la tastiera aperta il primo tocco chiude solo quella

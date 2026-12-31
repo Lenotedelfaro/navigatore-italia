@@ -2,8 +2,8 @@
 <html lang="it" data-stile="giorno">
 <head>
 <meta charset="utf-8">
-<meta name="versione" content="76"><meta name="nome-versione" content="2.8"><meta name="autore" content="%AUTORE%"><meta name="peso" content="00000000">
-<meta name="novita" content="Avviso per curve strette e tornanti, a voce solo se vai troppo forte|Avviso per le discese ripide, con la pendenza stimata|Il tratto giallo sulla strada mostra dove sono">
+<meta name="versione" content="78"><meta name="nome-versione" content="2.9"><meta name="autore" content="%AUTORE%"><meta name="peso" content="00000000">
+<meta name="novita" content="Parla con PartiOra: chiedi una sosta in farmacia o dal benzinaio e ti dice quanto allunghi|Puoi dire: evita le autostrade, quanto mi costerà, mostra i semafori, dov’è la prossima curva|Prima di cambiare strada chiede: rispondi sì o no, a voce o con un tocco|Se il telefono non ti sente compaiono tasti grandi">
 <script>if (location.protocol === 'http:' && /(^|\.)lenotedelfaro\.it$/.test(location.hostname)) location.replace('https:' + location.href.slice(5));
 // dentro un'anteprima la pagina non ha un indirizzo proprio
 if (!/^(https?|file):/.test(location.href)) document.head.append(Object.assign(document.createElement('base'), { href: 'https://www.lenotedelfaro.it/app/nav/' }));</script>
@@ -126,7 +126,7 @@ if (!/^(https?|file):/.test(location.href)) document.head.append(Object.assign(d
 <dialog id="finestra"></dialog>
 <div id="posizione" role="alert" hidden></div>
 <div id="avviso" role="status" hidden></div>
-<div id="ascolto" role="status" hidden><span><svg viewBox="0 0 26 26"><path d="M13 3.500a3.500 3.500 0 0 1 3.500 3.500v6a3.500 3.500 0 0 1-7 0V7A3.500 3.500 0 0 1 13 3.500zM5.500 12.500a7.500 7.500 0 0 0 15 0M13 20v3"/></svg></span><div><b></b><small></small></div><button class="mini">Annulla</button></div>
+<div id="ascolto" role="group" aria-label="Assistente a voce" aria-live="polite" hidden></div>
 <script src="lib/maplibre-gl.js"></script>
 <script src="lib/pmtiles.js"></script>
 <script type="module" src="app.js"></script>

@@ -80,11 +80,18 @@ export function passo({ d, s, salto, at, limite, autostrada }) {
 const speso = () => { const p = T?.v?.c ? prezzo(T.v) : null; return p ? T.conta.totale(T.v) * p.p : null; };
 function mostraSpesi() { const n = $('#spesi'), e = speso(); n.hidden = e == null; document.body.classList.toggle('con-spesi', e != null); if (e == null) return; n.querySelector('b').textContent = e < 99.995 ? soldi(e) : `${Math.round(e)} €`; const c = V.elettrica(T.v) ? 'Corrente' : 'Carburante'; n.querySelector('.su').textContent = c; n.querySelector('.corta').textContent = c.toLowerCase(); }
 export const voceMenu = () => { const e = speso(); return e == null ? 'Quanto spendi in questo viaggio' : `${soldi(e)} di carburante${T.pagato > 0 ? ` e ${soldi(T.pagato)} di pedaggio` : ''}`; };
+/** Quello che si sa del viaggio in corso: { v, f, p, q, resta, ped, pagato, au, media }. Null senza un veicolo con i suoi consumi. */
+export function conti() {
+  if (!T?.v?.c) return null; const v = T.v, f = V.carbDi(v), q = T.conta.totale(v), x = lungo(v, T.r);
+  return { v, f, p: prezzo(v)?.p ?? 0, q, resta: Math.max(0, x.tot - V.finoA(x.q, T.r, T.at)) + (A.dopo ? lungo(v, A.dopo).tot : 0), ped: T.pagato + Math.max(0, T.ped.tot - pedaggi.finoA(T.ped, T.r, T.at)) + (A.dopo ? pedaggioDi(A.dopo).tot : 0), pagato: T.pagato, au: autonomia(v, q), media: V.media(v) };
+}
+/** «5,5 litri di diesel» */
+export const quantita = (q, f) => `${quanti(q, f)} di ${V.nomeCarb(f)}`.replace(/ di corrente$/, '');
 export function paginaConsumi() {
   if (!T?.v?.c) { finestra('Consumi del viaggio', nota(T?.v ? 'Manca il consumo del tuo veicolo: scrivilo e ti dico quanto spendi.' : 'Dimmi che veicolo hai: dal prossimo viaggio ti dico quanto spendi.'), grande(T?.v ? 'Completa i dati' : 'Scegli il veicolo', () => T?.v ? paginaDati(T.v) : paginaVeicoli())); return; }
   const v = T.v, f = V.carbDi(v), arrivo = (A.finale ?? A.meta)?.nome ?? 'arrivo', celle = {}, cella = (k, t) => el('div', {}, celle[k] = el('b'), celle[k + '2'] = el('small', { textContent: t })), T0 = 'Consumi del viaggio';
   const scrivi = () => {
-    if (!T || !A.D.open || A.D.dataset.pagina !== T0) { clearInterval(giro); return; } const p = prezzo(v)?.p ?? 0, q = T.conta.totale(v), x = lungo(v, T.r), resta = Math.max(0, x.tot - V.finoA(x.q, T.r, T.at)) + (A.dopo ? lungo(v, A.dopo).tot : 0), ped = T.pagato + Math.max(0, T.ped.tot - pedaggi.finoA(T.ped, T.r, T.at)) + (A.dopo ? pedaggioDi(A.dopo).tot : 0), m = T.conta.metri(), au = autonomia(v, q), u = V.unita(f);
+    if (!T || !A.D.open || A.D.dataset.pagina !== T0) { clearInterval(giro); return; } const { p, q, resta, ped, au } = conti(), m = T.conta.metri(), u = V.unita(f);
     celle.a.textContent = p ? soldi(q * p + T.pagato) : quanti(q, f); celle.a2.textContent = `spesi finora${T.pagato > 0 ? ' con il pedaggio' : ''}, ${quanti(q, f)}`; celle.b.textContent = p ? soldi((q + resta) * p + ped) : quanti(q + resta, f); celle.b2.textContent = `in tutto fino a ${arrivo}${ped > 0 ? ' con il pedaggio' : ''}, ${quanti(q + resta, f)}`;
     celle.c.textContent = T.conta.ora ? `${dec(T.conta.ora)} ${u}` : '–'; celle.d.textContent = m > 500 ? `${dec(q / m * 1e5)} ${u}` : '–'; celle.e.textContent = au ? `${intero(au.km)} km` : '–'; celle.f.textContent = au ? `${intero(Math.max(0, au.km - resta / V.media(v) * 100))} km` : '–';
     celle.e2.textContent = au ? 'autonomia adesso' : 'autonomia: la so dopo un pieno segnato'; celle.g.hidden = !(ped > 0); celle.g.textContent = `Pedaggio: ${soldi(T.pagato)} finora su ${soldi(ped)} stimati.`;
