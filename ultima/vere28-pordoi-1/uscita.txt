@@ -1,0 +1,10 @@
+=== pordoi 19.7 km
+{"tornanti":47,"strette":45,"medie":41,"ms":2,"l":[{"da":11420,"lunga":880,"pend":8},{"da":12860,"lunga":420,"pend":10},{"da":13960,"lunga":880,"pend":8},{"da":16720,"lunga":540,"pend":9},{"da":17420,"lunga":2260,"pend":8}]} altezze: 2 riquadri, 286 kB
+  discesa {"da":11420,"lunga":880,"pend":8} galleria o ponte: false detto: ["Discesa ripida tra 200 metri, per 900 metri. Usa una marcia bassa."]
+  discesa {"da":12860,"lunga":420,"pend":10} galleria o ponte: false detto: []
+  discesa {"da":13960,"lunga":880,"pend":8} galleria o ponte: false detto: []
+  discesa {"da":16720,"lunga":540,"pend":9} galleria o ponte: false detto: ["Discesa ripida tra 200 metri, per 500 metri. Usa una marcia bassa."]
+  discesa {"da":17420,"lunga":2260,"pend":8} galleria o ponte: false detto: []
+   11.69 50 km/h Attenzione, 10 tornanti in 2 chilometri. Il primo a sinistra tra 80 metri.
+   12.80 50 km/h Rallenta, curva stretta a sinistra.
+da 11500 per 2200 metri: 2 voci in 212 secondi, riquadro 61%
