@@ -57,6 +57,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import java.time.ZonedDateTime
 
 // Le schermate per l'auto. Le forme e le posizioni le decide Android Auto, uguali per tutti i navigatori: qui si dice che cosa scriverci.
@@ -74,7 +75,7 @@ internal fun passo(m: Motore, n: Maneuver): Step { val tipo = when (n.type) { Ma
     return Step.Builder(t).setManeuver(Manovra.Builder(tipo).setIcon(Segni.freccia(n.type)).apply { if (tipo == Manovra.TYPE_ROUNDABOUT_ENTER_AND_EXIT_CCW) setRoundaboutExitNumber(n.exit) }.build()).apply { if (via.isNotEmpty()) setRoad(via) }.build() }
 
 /** Una riga: titolo, fino a due righe sotto, e poi si tocca, si accende o si apre. */
-internal class Rigo(val t: CharSequence, vararg sotto: CharSequence?, val corto: String = "", val icona: CarIcon? = null, val pieno: Boolean = false, val leva: Boolean? = null, val apre: Boolean = false, val fai: (() -> Unit)? = null) { val sotto = sotto.filterNotNull().filter { it.isNotEmpty() }.take(2)
+internal class Rigo(val t: CharSequence, vararg sotto: CharSequence?, val corto: String = "", val icona: CarIcon? = null, val pieno: Boolean = false, val leva: Boolean? = null, var apre: Boolean = false, val fai: (() -> Unit)? = null) { val sotto = sotto.filterNotNull().filter { it.isNotEmpty() }.take(2)
     fun riga(scelta: Boolean = false): Row = Row.Builder().apply { if (corto.isNotEmpty()) setTitle(CarText.Builder(t).addVariant(corto).build()) else setTitle(if (t.isEmpty()) "–" else t);  sotto.forEach(::addText); icona?.let { setImage(it, if (pieno) Row.IMAGE_TYPE_SMALL else Row.IMAGE_TYPE_ICON) }; val f = fai; if (leva != null) setToggle(Toggle.Builder { f?.invoke() }.setChecked(leva).build()) else if (!scelta) { if (f != null) setOnClickListener { f() }; if (apre && f != null) setBrowsable(true) } }.build() }
 
 /** Una schermata per l'auto: si ridisegna da sola quando cambia una delle cose che ha letto, come le pagine del telefono. */
@@ -112,7 +113,8 @@ internal abstract class Schermata(protected val s: SessioneAuto, val chi: String
 /** Un elenco qualsiasi: menu, luoghi, interruttori. Se è lungo, "Mostra altro" ne apre il seguito. */
 internal class ListaAuto(s: SessioneAuto, private val titolo: String, chi: String = "", private val vuoto: String = "Qui non c'è ancora niente.", private val fine: List<Action> = emptyList(), private val alto: (() -> List<Action>)? = null, private val esce: (() -> Unit)? = null, private val prepara: (suspend () -> Unit)? = null, private val da: Int = 0, private val righe: () -> List<Rigo>?) : Schermata(s, chi) {
     init { prepara?.let { f -> ambito.launch { f() } }; esce?.let { f -> indietro { f() } } }
-    override fun disegna(): Template = elenco(titolo, righe(), vuoto, fine = fine, alto = alto?.invoke() ?: listOf(microfono), da = da, altro = { n -> s.schermi.push(ListaAuto(s, titolo, chi, vuoto, fine, alto, null, null, n, righe)) })
+    /* senza la freccetta a destra i nomi lunghi ci stanno interi */
+    override fun disegna(): Template = elenco(titolo, righe()?.onEach { it.apre = false }, vuoto, fine = fine, alto = alto?.invoke() ?: listOf(microfono), da = da, altro = { n -> s.schermi.push(ListaAuto(s, titolo, chi, vuoto, fine, alto, null, null, n, righe)) })
 }
 
 /** Senza la posizione non si può guidare: il permesso si dà sul telefono, da fermi. */
@@ -166,6 +168,8 @@ internal fun postiAuto(s: SessioneAuto, davanti: Boolean): Schermata { val tutte
 internal fun SessioneAuto.viciniAuto(k: String, eco: Boolean): Schermata { var l by mutableStateOf<List<Trovato>?>(null); var vuoto = "Nessun risultato nei dintorni."; val inGuida = m.guida != null; val carb = m.memoria.carburante
     fun prezzo(x: Trovato) = x.prezzi?.getOrNull(carb)?.takeIf { it > 0 } ?: 99.0
     return ListaAuto(this, if (k == "benzinai" && eco) "Benzinai più economici" else Punti.nome(k), "vicini", if (inGuida) "Lungo la strada non ne trovo." else vuoto, if (k == "benzinai") listOf(tasto(icona = Segni.icona(if (eco) Segni.STRADE else Segni.EURO)) { apri(viciniAuto(k, !eco)) }) else emptyList(), prepara = {
+        // appena installata l'app i prezzi stanno ancora arrivando dal sito
+        if (k == "benzinai" && m.online) withTimeoutOrNull(12_000) { while (m.raccolte.benzinai.isEmpty()) delay(300) }
         val p = m.posizione; l = try { if (inGuida) m.punti.postiDavanti(k, eco) else if (p == null) emptyList() else { var r = emptyList<Trovato>(); for (raggio in listOf(4000.0, 12_000.0, 40_000.0)) { r = m.punti.postiQui(k, p.lat, p.lon, raggio); if (r.size > 8) break }; if (eco) r.take(30).sortedBy(::prezzo) else r } } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) { emptyList() } }) {
         l?.let { t -> Snapshot.withoutReadObservation { val at = m.stato?.along ?: 0.0; t.take(20).map { x -> val b = x.x.x as? Benzinaio; val f = x.x.x as? Farmacia; val d = if (x.at > at) "tra " + NavEngine.shortDistance(x.at - at) else lontano(m, x.x); val dove = m.punti.indirizzo(x.x)
             Rigo(x.x.nome, b?.scritta(carb) ?: f?.detto(), listOf(d, dove).filter { it.isNotEmpty() }.joinToString(", "), icona = simbolo(k), pieno = true) { val y = m.punti.luogo(x.x); if (m.guida != null) { torna(); m.fermatiA(y) } else m.vaiA(y) } } } } } }
@@ -220,8 +224,9 @@ internal class GuidaAuto(s: SessioneAuto) : Schermata(s) {
         val b = NavigationTemplate.Builder().setBackgroundColor(tinta(if (x?.unpaved == true) 0xFF8A4B14 else if (n != null && autostrada(n.ref)) 0xFF00703C else 0xFF0B4EA2)).setMapActionStrip(sullaMappa())
             .setActionStrip(striscia(tasto(icona = Segni.icona(Ic.ALTRI, spesso = 4.5f)) { s.apri(menuAuto(s)) }, microfono, tasto(icona = Segni.icona(if (voce) Ic.VOCE else Ic.MUTO)) { o.imposta("voce", !voce); if (voce) m.voci.zitto() }, tasto("Ferma", principale = true, colore = CarColor.RED) { m.chiediFine() }))
         b.setNavigationInfo(if (n == null || m.calcola && !x.su) RoutingInfo.Builder().setLoading(true).build() else RoutingInfo.Builder().setCurrentStep(passo(m, n), distanza(x.toNext)).apply { if (a != null && a.at - n.at < 400 && x.toNext < 600) setNextStep(passo(m, a)) }.build())
-        if (x != null) b.setDestinationTravelEstimate(stima(x.remainingMeters, x.remainingSeconds) { val e = m.parco.spesi; val t = listOf(if (m.finale != null) "Alla sosta" else "", if (e != null) "Spesi finora ${euroCorti(e)}" else "").filter { it.isNotEmpty() }.joinToString(", ")
-            if (t.isNotEmpty()) { setTripText(CarText.create(SpannableString(t).apply { setSpan(ForegroundCarColorSpan.create(CarColor.GREEN), 0, length, Spanned.SPAN_INCLUSIVE_INCLUSIVE) })); if (e != null) setTripIcon(Segni.icona(Segni.EURO)) } })
+        if (x != null) b.setDestinationTravelEstimate(stima(x.remainingMeters, x.remainingSeconds) { val e = m.parco.spesi // sotto l'auto scrive l'ora di arrivo e i chilometri; i minuti e i soldi vanno in questa riga
+            val tempo = (if (m.finale != null) "Sosta tra " else "") + NavEngine.shortTime(x.remainingSeconds); fun riga(soldi: String) = SpannableString(tempo + soldi).apply { if (soldi.isNotEmpty()) setSpan(ForegroundCarColorSpan.create(CarColor.GREEN), tempo.length + 2, length, Spanned.SPAN_INCLUSIVE_INCLUSIVE) }
+            if (e == null) setTripText(CarText.create(riga(""))) else { setTripText(CarText.Builder(riga(", spesi finora ${euroCorti(e)}")).addVariant(riga(", spesi ${euroCorti(e)}")).build()); setTripIcon(Segni.icona(Segni.EURO)) } })
         return b.build() }
 }
 
@@ -265,7 +270,7 @@ internal fun puntiAuto(s: SessioneAuto): Schermata = ListaAuto(s, "Punti sulla m
 internal fun veicoliAuto(s: SessioneAuto): Schermata = ListaAuto(s, "Veicolo") { val m = s.m; val p = m.parco; val ora = p.inUso()?.let(Parco::id)
     p.veicoli.map { v -> val on = Parco.id(v) == ora; Rigo(Parco.nome(v), if (on) "In uso adesso" else Parco.descritto(v), icona = Segni.icona(if (Parco.moto(v)) Ic.MOTO else Ic.AUTO)) { if (!on) p.usa(v) } } + MEZZI.filter { it.first != m.modo }.map { (k, t, i) -> Rigo(when (k) { "piedi" -> "Vai a piedi"; "moto" -> "Vai in moto"; else -> "Vai in auto" }, icona = Segni.icona(i)) { m.cambiaMezzo(k) } } + if (p.veicoli.isEmpty()) listOf(Rigo("I tuoi veicoli", "Si aggiungono dal telefono, in Il mio veicolo")) else emptyList() }
 internal fun SessioneAuto.chiusaAuto(): Schermata { val qui = m.stradaDa(false); val poi = m.stradaDa(true); val vicina = m.svoltaVicina; return ListaAuto(this, "Quale strada non si può fare?", "chiusa") { listOfNotNull(Rigo(if (qui.isEmpty()) "Quella davanti a me" else "Davanti a me: $qui") { torna(); m.nonSiPassa(false) }, if (vicina) Rigo(if (poi.isEmpty()) "Quella dopo la svolta" else "Dopo la svolta: $poi") { torna(); m.nonSiPassa(true) } else null, Rigo("Annulla") { torna() }) } }
-internal fun SessioneAuto.esempiAuto(): Schermata = ListaAuto(this, "Che cosa puoi dire", "esempi") { Assistente.ESEMPI.map { (t, l) -> Rigo(t, l.take(3).joinToString(" ") { "“$it”" }, l.drop(3).joinToString(" ") { "“$it”" }) } }
+internal fun SessioneAuto.esempiAuto(): Schermata = ListaAuto(this, "Che cosa puoi dire", "esempi") { Assistente.ESEMPI.map { (t, l) -> Rigo(t, *l.take(2).map { "“$it”" }.toTypedArray()) } }
 internal fun SessioneAuto.domandaAuto(d: Motore.Domanda): Schermata = ListaAuto(this, d.titolo, "domanda", esce = { m.rispondi(d, null) }) { listOfNotNull(Rigo(d.si, d.testo) { m.rispondi(d, d.fsi) }, d.terzo?.let { (t, f) -> Rigo(t) { m.rispondi(d, f) } }, Rigo(d.no) { m.rispondi(d, d.fno) }) }
 
 /** Quanto si è messo al distributore: gli stessi tagli del telefono. */

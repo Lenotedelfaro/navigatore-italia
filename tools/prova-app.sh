@@ -4,7 +4,8 @@ mkdir -p schermate
 A=it.navigatore.italia
 # un comando che resta appeso non deve fermare tutta la prova
 ADB=$(command -v adb); adb() { timeout -k 5 150 "$ADB" "$@"; c=$?; [ $c = 124 ] && echo "::warning::Comando senza risposta: adb $1 $2" >&2; return $c; }
-adb install -r sito/Navigatore-Italia-emulatore.apk
+# PLAY=1: si prova il file per Google Play, installato come farebbe il Play; lì l'app non si aggiorna da sola
+if [ -n "$PLAY" ]; then java -jar sito/bundletool.jar install-apks --apks=sito/PartiOra.apks; else adb install -r sito/Navigatore-Italia-emulatore.apk; fi
 for p in ACCESS_FINE_LOCATION ACCESS_COARSE_LOCATION POST_NOTIFICATIONS; do adb shell pm grant $A android.permission.$p; done
 adb shell settings put system screen_off_timeout 1800000
 adb shell wm size 720x1600; adb shell wm density 280
@@ -73,7 +74,7 @@ acceso() { adb shell dumpsys power | grep "SCREEN_BRIGHT_WAKE_LOCK" | tee -a sch
 acceso || { echo "::error::La scelta di tenere lo schermo sempre acceso non funziona"; ERRORE=1; }
 apri --es stile giorno --es notte mai --es fase casa --es zoom 16 $L; sleep 30; foto 6-condivisi-mappa; echo -- >> schermate/schermo.txt; acceso && { echo "::error::Lo schermo resta acceso anche fuori dalla guida"; ERRORE=1; }
 for g in iscritti voci; do apri --es stile giorno --es notte mai --es fase pagina --es pagina $g $L; sleep 14; foto 6-$g-sito; done
-# popup automatico dell'aggiornamento
+if [ -z "$PLAY" ]; then # popup automatico dell'aggiornamento
 apri --es fase doppio $L; sleep 50; foto 7-doppio
 adb logcat -d | grep "doppio controllo" | tail -1 | tee schermate/doppio.txt; grep -qF "prima [] dopo [9.9]" schermate/doppio.txt || { echo "::error::L aggiornamento scaricato in sottofondo non compare"; ERRORE=1; }
 apri --es fase casa $L; sleep 45; foto 7-popup
@@ -89,7 +90,9 @@ print((int(m[-1][1])+int(m[-1][3]))//2,(int(m[-1][2])+int(m[-1][4]))//2) if m el
 [ -n "$P" ] && [ "$P" != None ] && adb shell input tap $P; sleep 30
 adb shell dumpsys package $A | grep versionCode >> schermate/aggiornamento.txt
 apri --es stile giorno --es fase pagina --es pagina app; sleep 15; foto 7-aggiornata
-# senza rete, con le mappe salvate
+fi
+fi
+if parte 4; then # senza rete, con le mappe salvate
 D=/sdcard/Android/data/$A/files/mappe
 adb shell mkdir -p $D
 for f in offline/*; do adb push $f $D/ > /dev/null; done

@@ -201,20 +201,23 @@ internal class SchermoAuto(private val s: SessioneAuto) : SurfaceCallback {
     private var finto: VirtualDisplay? = null; private var sopra: Presentation? = null; private var misure = ""; private var libera: Rect? = null
     override fun onSurfaceAvailable(c: SurfaceContainer) {
         val z = c.surface ?: return; if (c.width < 1 || c.height < 1) return; val q = "${c.width}x${c.height} ${c.dpi}"
-        finto?.let { if (q == misure) { it.surface = z; return } }; chiudi(); misure = q
+        finto?.let { if (q == misure) { it.surface = z; riaccendi(); return } }; chiudi(); misure = q
         val d = s.carContext.getSystemService(DisplayManager::class.java).createVirtualDisplay("PartiOra", c.width, c.height, c.dpi, z, DisplayManager.VIRTUAL_DISPLAY_FLAG_OWN_CONTENT_ONLY) ?: return; finto = d
-        val p = Presentation(s.carContext, d.display); val x = MappaView(p.context, s.m, true); val y = QuadroAuto(p.context, s.m); v = x; quadro = y; x.notteAuto = s.notte; y.scuro = s.notte
+        val p = Presentation(s.carContext, d.display); val x = MappaView(p.context, s.m, true, s.notte); val y = QuadroAuto(p.context, s.m); v = x; quadro = y; x.notteAuto = s.notte; y.scuro = s.notte
         p.setContentView(FrameLayout(p.context).apply { addView(x, FrameLayout.LayoutParams(-1, -1)); addView(y, FrameLayout.LayoutParams(-1, -1)) }); p.setCancelable(false); p.show(); sopra = p
         x.mappa.onStart(); x.mappa.onResume(); x.parti(); x.veicoloScelto(); libera?.let(::onVisibleAreaChanged); android.util.Log.i("navigatore", "auto: schermo $q")
         s.filo.postDelayed({ if (v === x) inquadra() }, 1500)
     }
     override fun onVisibleAreaChanged(r: Rect) { val nuova = libera != r; libera = Rect(r); v?.libera2 = libera; quadro?.libera = libera; if (nuova && s.m.guida == null) inquadra() }
     override fun onStableAreaChanged(r: Rect) {}
-    override fun onSurfaceDestroyed(c: SurfaceContainer) = chiudi()
+    /** Si guarda un'altra app, per esempio la musica: la mappa si ferma ma resta pronta, così quando si torna c'è già. Dopo cinque minuti si chiude davvero. */
+    override fun onSurfaceDestroyed(c: SurfaceContainer) { val x = v ?: return chiudi(); if (!ferma) try { ferma = true; x.ferma(); x.mappa.onPause(); x.mappa.onStop(); finto?.surface = null } catch (e: Exception) { chiudi() }; s.filo.removeCallbacks(basta); s.filo.postDelayed(basta, 300_000) }
+    private var ferma = false; private val basta = Runnable { if (ferma) chiudi() }
+    private fun riaccendi() { s.filo.removeCallbacks(basta); val x = v ?: return; if (ferma) { ferma = false; x.mappa.onStart(); x.mappa.onResume(); x.parti() } }
     override fun onScroll(dx: Float, dy: Float) { v?.scorri(dx, dy) }
     override fun onScale(fx: Float, fy: Float, f: Float) { v?.allarga(fx, fy, f) }
     override fun onClick(x: Float, y: Float) { v?.tocca(x, y) }
-    fun chiudi() { val x = v; v = null; quadro = null; if (x != null) try { x.ferma(); x.nonRispondo(); x.veicolo.chiudi(); x.mappa.onPause(); x.mappa.onStop(); x.mappa.onDestroy() } catch (e: Exception) { android.util.Log.w("navigatore", "auto: mappa", e) }
+    fun chiudi() { s.filo.removeCallbacks(basta); val x = v; v = null; quadro = null; val gia = ferma; ferma = false; if (x != null) try { x.ferma(); x.nonRispondo(); x.veicolo.chiudi(); if (!gia) { x.mappa.onPause(); x.mappa.onStop() }; x.mappa.onDestroy() } catch (e: Exception) { android.util.Log.w("navigatore", "auto: mappa", e) }
         try { sopra?.dismiss() } catch (e: Exception) { /* già chiusa */ }; sopra = null; finto?.release(); finto = null }
     fun aspetto() { v?.let { it.notteAuto = s.notte; it.aggiornaStile() }; quadro?.scuro = s.notte }
     private fun inquadra() { if (s.m.guida != null) return; if (s.m.percorsi.isNotEmpty()) v?.itinerari() else centra() }
