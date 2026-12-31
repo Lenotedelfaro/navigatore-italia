@@ -1,0 +1,19 @@
+=== autostrada [103,"traffico",{"sigla":"A 1","nome":"Autostrada del Sole"}]
+    aree [["Area di Servizio Badia Ovest",47,52,52,"A1var"],["Area di Aglio est",62,420,-420,"A1var"]]
+    benzinai [["Tamoil",47,56,56,"A1var"],["Api-Ip",62,413,-413,"A1var"]]
+«voglio fare una sosta in farmacia» 1.8 s: Farmacia Romani, tra 48 chilometri, non so se è aperta: 8 minuti in più. Ci fermiamo?
+«sosta dal benzinaio» 0.8 s: Tamoil, tra 25 chilometri, Diesel a 2,159: un minuto in più. Ci fermiamo?
+«il benzinaio più economico» 0.6 s: Tamoil, tra 25 chilometri, Diesel a 2,159: un minuto in più. Ci fermiamo?
+«fermati al primo bar» 6.2 s: Area di Servizio Badia Ovest, tra 25 chilometri: un minuto in più. Ci fermiamo?
+«sosta in area di servizio» 0.7 s: Area di Servizio Badia Ovest, tra 25 chilometri: un minuto in più. Ci fermiamo?
+«dov’è il pronto soccorso» 6.1 s: Ospedale Simiani di Loiano, tra 27 chilometri: ci arrivi in 32 minuti. Ci fermiamo?
+«mi serve un bancomat» 1.0 s: Bancomat Intesa Sanpaolo, tra 27 chilometri: 12 minuti in più. Ci fermiamo?
+«evita le autostrade» 0.8 s: Si esce tra 9,6 chilometri. Senza autostrade arrivi alle 23:54, 42 minuti in più. Cambio strada?
+    [{"km":83,"min":93,"autostrada":[9560,9560],"pagate":[9924,9924],"fonte":"traffico"}]
+«quanto mi costerà il viaggio» 0.1 s: Circa 10 euro e 40 di diesel e 9 euro e 70 di pedaggio. Finora hai speso 2 euro
+«quanto carburante consumerò» 0.1 s: Circa 4,9 litri di diesel in tutto. Finora quasi niente
+«quanto dista la prossima curva pericolosa» 0.1 s: Nei prossimi 19 chilometri non vedo curve strette
+«c’è traffico» 0.1 s: La strada è scorrevole
+«ripeti» 0.1 s: Tra 7,5 chilometri, prendi l'uscita a destra per A1var Variante di Valico
+«dove sono» 0.1 s: Sei in A 1, Autostrada del Sole, a Marzabotto
+«portami a Firenze piazza della Signoria» 0.8 s: Cambio destinazione: Piazza della Signoria, Firenze. Va bene?
