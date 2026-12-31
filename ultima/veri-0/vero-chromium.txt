@@ -1,7 +1,7 @@
     === Bari
-    prime strade dopo 5.4 s, tutte dopo 12.6 s, richieste [200,200,200]
-    {"n":"Consigliato","anche":"","min":193,"km":285,"A":55,"ped":2.3,"tot":35.61,"curve":22,"via":"A3","ritardo":30}
-    {"n":"Autostrada","anche":"","min":151,"km":262,"A":93,"ped":21.5,"tot":55.71,"curve":3,"via":"A16","ritardo":0}
+    prime strade dopo 4.1 s, tutte dopo 8.9 s, richieste [200,200,200]
+    {"n":"Consigliato","anche":"","min":193,"km":285,"A":55,"ped":2.3,"tot":35.62,"curve":22,"via":"A3","ritardo":32}
+    {"n":"Autostrada","anche":"","min":151,"km":262,"A":93,"ped":21.5,"tot":55.74,"curve":3,"via":"A16","ritardo":0}
     {"n":"Bilanciato","anche":"","min":175,"km":276,"A":50,"ped":13.1,"tot":45.52,"curve":4,"via":"A16","ritardo":0}
     {"n":"No autostrade","anche":"","min":347,"km":316,"A":0,"ped":0,"tot":37.58,"curve":66,"via":"Via dei Dauni","ritardo":0}
 OK  con il traffico di adesso
@@ -9,9 +9,11 @@ OK  itinerari: 4 strada in comune, a coppie: 0.05 0.05 0.03 0.55 0.08 0.16
 OK  ognuno con la sua spesa
 OK  quello in autostrada lo è davvero: 93 %
 OK  quello senza autostrade non ne ha, e non paga
-    Pedaggio circa 2,30 €, diesel circa 15,6 litri 55% autostrada, scorrevole, 22 curve strette Perché: 42 min in più, ma spendi 20,10 € in meno.
-OK  in viaggio su «Consigliato»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":57,"restava":153,"mia":152,"ritardo":30,"code":[[55,30]],"altre":[144,177,209],"giri":[4],"s":1.9}
+    Pedaggio circa 2,30 €, diesel circa 15,6 litri 55% autostrada, scorrevole, 22 curve strette Perché: 42 min in più, ma spendi 20,12 € in meno.
+OK  in viaggio su «Consigliato»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":57,"restava":153,"mia":153,"ritardo":32,"code":[[55,32]],"altre":[144,177,209],"giri":[4],"s":1.4}
     proposta: nessuna proposta richieste [200,200]
-    prime strade dopo 2.9 s, tutte dopo 8.4 s, richieste [200,200,200]
-OK  in viaggio su «No autostrade»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":63,"restava":256,"mia":259,"ritardo":649,"code":[[5,469],[6,180]],"altre":[275,304],"giri":[3],"s":3.3}
+    prime strade dopo 4.1 s, tutte dopo 8.3 s, richieste [200,200,200]
+OK  in viaggio su «No autostrade»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":63,"restava":256,"mia":259,"ritardo":628,"code":[[5,469],[6,159]],"altre":[275,304],"giri":[3],"s":2.3}
     proposta: nessuna proposta richieste [200,200]
+    prime strade dopo 3.3 s, tutte dopo 8.6 s, richieste [200,200,200]
+OK  da un altro punto si resta senza autostrade né pedaggi [[342,0,false,28024.845740727873],[387,0,false,33233.31554802232],[388,0,false,35094.943014715944]]
