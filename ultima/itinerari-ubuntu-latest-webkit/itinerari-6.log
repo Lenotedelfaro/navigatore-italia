@@ -1,4 +1,4 @@
 OK  la mappa del traffico si completa
-OK  mai più di due riquadri insieme: {"riquadri":14,"insieme":2,"percorso":"469 ms"}
+OK  mai più di due riquadri insieme: {"riquadri":14,"insieme":2,"percorso":"422 ms"}
 OK  i riquadri rifiutati si richiedono, senza buchi {"rifiutati":4,"stato":["loaded"],"quanti":9}
 TUTTO BENE 3
