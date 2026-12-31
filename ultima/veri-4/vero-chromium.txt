@@ -1,23 +1,22 @@
     === Bari
-    prime strade dopo 1.3 s, tutte dopo 1.4 s, richieste [200]
-    Consigliato 2 h 33 55,74 € 262 km, arrivo alle 17:20 Pedaggio circa 21,50 €, diesel circa 16,1 litri 93% autostrada, scorrevole, poche curve Perché: arrivi 41 min prima con 19,85 € in più.
-    {"n":"Consigliato","anche":"","min":153,"km":262,"A":93,"ped":21.5,"tot":55.74,"curve":3,"via":"A16","ritardo":0}
-    {"n":"Meno spesa","anche":"","min":194,"km":286,"A":57,"ped":2.3,"tot":35.89,"curve":24,"via":"A3","ritardo":0}
-    {"n":"Via SS7","anche":"","min":206,"km":296,"A":30,"ped":8.4,"tot":43.2,"curve":22,"via":"SS7","ritardo":0}
+    prime strade dopo 4.7 s, tutte dopo 4.7 s, richieste [200]
+    {"n":"Consigliato","anche":"","min":154,"km":262,"A":93,"ped":21.5,"tot":55.75,"curve":3,"via":"A16","ritardo":0}
+    {"n":"Meno spesa","anche":"","min":192,"km":282,"A":56,"ped":2.3,"tot":35.51,"curve":21,"via":"A3","ritardo":0}
+    {"n":"Via SS7","anche":"","min":206,"km":285,"A":17,"ped":5.2,"tot":37.57,"curve":15,"via":"SS7","ritardo":0}
 OK  con il traffico di adesso
-OK  itinerari: 3 strada in comune, a coppie: 0.07 0.39 0.05
+OK  itinerari: 3 strada in comune, a coppie: 0.03 0.24 0.06
 OK  ognuno con la sua spesa
 OK  la più veloce è in autostrada: 93 %
     fra queste nessuna è senza autostrade
-    Pedaggio circa 21,50 €, diesel circa 16,1 litri 93% autostrada, scorrevole, poche curve Perché: arrivi 41 min prima con 19,85 € in più.
-OK  in viaggio su «Consigliato»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":53,"restava":117,"mia":116,"ritardo":0,"altre":[140,174,183],"giri":[4],"s":1.4}
+    Arrivo alle 18:24 Pedaggio circa 21,50 €, diesel circa 16,1 litri 93% autostrada, scorrevole, poche curve Perché: arrivi 38 min prima con 20,24 € in più.
+OK  in viaggio su «Consigliato»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":53,"restava":118,"mia":117,"ritardo":0,"altre":[142,172,182],"giri":[4],"s":2.3}
     proposta: nessuna proposta richieste [200,200]
-OK  toccando l’ora di arrivo: ["Consigliato 1 h 56 44,94 € 209 km, il più veloce strada attuale *","Via SS16 2 h 19 33,61 € 220 km, +23 min per la SS16","Alternativa 2 h 35 33,42 € 220 km, +39 min per la SS655","Via A14 2 h 46 40,30 € 235 km, +50 min per la SS90"] prime strade in 2389 ms, tutte in 2394 ms, richieste 1
-OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 17:07
-    prime strade dopo 1.8 s, tutte dopo 1.8 s, richieste [200]
-    in viaggio su «Via SS7»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":59,"restava":165,"mia":null,"altre":[116,140,169,178],"giri":[4,4,4],"s":3}
-    proposta: nessuna proposta richieste [200,200,200,200,200,200]
-OK  toccando l’ora di arrivo: ["Consigliato 1 h 56 44,06 € 207 km, il più veloce per l’A16","Via SS16 2 h 20 32,72 € 218 km, +23 min per la SS16","Alternativa 2 h 35 32,53 € 217 km, +39 min per la SS655","Meno spesa 2 h 45 31,02 € 236 km, +49 min strada attuale *"] prime strade in 5349 ms, tutte in 5351 ms, richieste 3
-OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 16:44
+OK  toccando l’ora di arrivo: ["Consigliato 1 h 57 44,91 € 209 km, il più veloce strada attuale *","Via SS16 2 h 22 33,47 € 220 km, +25 min per la SS16","Alternativa 2 h 34 33,77 € 224 km, +37 min per la SS655","Via A14 2 h 46 40,27 € 235 km, +49 min per la SS90"] prime strade in 2855 ms, tutte in 2867 ms, richieste 1
+OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 18:12
+    prime strade dopo 1.4 s, tutte dopo 1.4 s, richieste [200]
+OK  in viaggio su «Via SS7»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":57,"restava":167,"mia":170,"ritardo":0,"altre":[114,139,180],"giri":[4],"s":2.1}
+    proposta: nessuna proposta richieste [200,200]
+OK  toccando l’ora di arrivo: ["Consigliato 1 h 54 43,85 € 205 km, il più veloce per l’A16","Via SS16 2 h 19 32,50 € 216 km, +25 min per la SS16","Alternativa 2 h 31 32,79 € 219 km, +37 min per l’A16","La tua scelta 2 h 50 25,33 € 228 km, +56 min strada attuale *"] prime strade in 3300 ms, tutte in 3307 ms, richieste 1
+OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 17:45
     prime strade dopo 2.3 s, tutte dopo 2.3 s, richieste [200]
-OK  da un altro punto si resta senza autostrade né pedaggi [[335,0,false,27557.423862462932],[365,0,false,33577.61532184507],[364,0,false,33614.85159253637]]
+OK  da un altro punto si resta senza autostrade né pedaggi [[329,0,false,27195.03910035948],[362,0,false,31442.575888374202],[358,0,false,33253.26096193391]]
