@@ -33,7 +33,7 @@ export class Confine {
   riparti() { this.fuori = null; this.metri = 0; this.conta = false; this.p = null; }
   /** [qui]: vero fra le case, falso fuori, null se non si sa. Dice se è cambiato qualcosa. */
   guarda(qui, p) {
-    const passo = this.p ? dist(this.p, p) : 0; this.p = p; if (qui === null) { if (this.conta) this.metri += passo; return false; }
+    const passo = this.p ? dist(this.p, p) : 0; this.p = p; if (qui === null) { if (this.conta) this.metri += passo; if (this.fuori === null) this.p = null; return false; } // alla partenza, se la mappa non è ancora arrivata, si riguarda anche da fermi
     if (this.fuori === null) { this.fuori = !qui; return true; }
     if (qui !== this.fuori) { this.metri = 0; this.conta = false; return false; }
     if (this.conta) this.metri += passo; this.conta = true; if (this.metri < (qui ? 600 : 500)) return false; this.fuori = !qui; this.metri = 0; this.conta = false; return true;
