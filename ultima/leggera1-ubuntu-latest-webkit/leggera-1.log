@@ -1,0 +1,9 @@
+OK  da fermi: satellite con i palazzi {"stile":"satellite","foto":true,"palazzi":"visible","pannelli":"satellite","percorso":false,"veicolo":true,"nitida":2.5} [7s]
+OK  in paese non cambia niente, nemmeno davanti a un parco di 300 metri [] {"stile":"satellite","foto":true,"palazzi":"visible","pannelli":"satellite","percorso":true,"veicolo":true,"nitida":2} [14s]
+OK  in viaggio la mappa è un po’ meno nitida 2 [14s]
+OK  usciti dal paese, dopo circa 500 metri, mappa semplice [["fuori",3750]] [20s]
+OK  niente foto e niente palazzi, percorso e veicolo ci sono {"stile":"giorno","foto":false,"palazzi":"none","pannelli":"satellite","percorso":true,"veicolo":true,"nitida":2} [20s]
+OK  cruscotto e riquadri restano del colore di prima [20s]
+OK  durante il cambio strade, percorso e veicolo non spariscono mai {"sparita":0,"vuota":0,"trame":0} [22s]
+OK  quattro case o una zona industriale non bastano a tornare indietro, e le foto non si scaricano più [] 0 [32s]
+TUTTO BENE 8
