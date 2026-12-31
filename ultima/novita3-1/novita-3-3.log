@@ -1,0 +1,5 @@
+OK  senza versioni nuove nessun avviso
+NO  ERRORE NotReadableError: The I/O read operation failed.
+OK  Più tardi lo chiude
+OK  alla riapertura c’è la nuova
+SBAGLIATE 1
