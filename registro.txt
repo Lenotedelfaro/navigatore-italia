@@ -1,0 +1,56 @@
+ADEME 2015 20822 
+ADEME 2014 54999 
+ADEME 2013 44803 
+ADEME 2012 39965 
+ADEME 2011 37687 
+ADEME 2010 25267 
+ADEME 2009 19411 
+ADEME 2008 15310 
+ADEME 2007 15095 
+ADEME 2006 8251 
+ADEME 2005 7975 
+ADEME 2004 4305 
+ADEME 2003 5386 
+ADEME 2002 5174 
+ADEME 2001 5916 
+ADEME oggi 3537 {'ESSENCE': 1514, 'ELECTRIC': 134, 'GAZOLE': 570, 'ELEC+ESSENC HR': 174, 'GAZ+ELEC HNR': 561, 'ESS+ELEC HNR': 557, 'SUPERETHANOL': 67, 'ESS+G.P.L.': 26, 'ELEC+GAZOLE HR': 1}
+RDW versioni {'ABARTH': 8, 'ALFA ROMEO': 182, 'ALPINE': 11, 'AUDI': 1993, 'BMW': 2387, 'BYD': 56, 'CHEVROLET': 28, 'CITROEN': 478, 'CUPRA': 123, 'DACIA': 226, 'DS': 96, 'FIAT': 413, 'FORD': 1240, 'HONDA': 211, 'HYUNDAI': 650, 'INFINITI': 8, 'JAGUAR': 118, 'JEEP': 119, 'KIA': 751, 'LANCIA': 29, 'LAND ROVER': 347, 'LEXUS': 122, 'LYNK&CO': 22, 'MASERATI': 27, 'MAZDA': 408, 'MERCEDES-BENZ': 2292, 'MG': 64, 'MINI': 512, 'MITSUBISHI': 161, 'NISSAN': 246, 'OPEL': 1185, 'PEUGEOT': 636, 'POLESTAR': 61, 'PORSCHE': 533, 'RENAULT': 837, 'SEAT': 664, 'SKODA': 704, 'SMART': 92, 'SSANGYONG': 6, 'SUBARU': 78, 'SUZUKI': 320, 'TESLA': 134, 'TOYOTA': 555, 'VOLKSWAGEN': 1989, 'VOLVO': 914}
+RDW 16269 {'elettrica senza consumo': 772, 'senza consumo': 4995} ['actie_radius_enkel_elektrisch_wltp', 'actie_radius_extern_opladen_wltp', 'actieradius', 'actieradius_extern_oplaadbaar', 'brandstof_omschrijving', 'brandstof_verbruik_gecombineerd_wltp', 'brandstof_verbruik_gewogen_gecombineerd_wltp', 'brandstof_volgnummer', 'brandstofverbruik_gecombineerd', 'brandstofverbruik_gewogen_gecombineerd', 'co2_uitstoot_gecombineerd', 'co2_uitstoot_gewogen', 'elektriciteitsverbruik_gewogen_gecombineerd', 'elektriciteitsverbruik_volledig_elektrisch', 'elektrisch_verbruik_enkel_elektrisch_wltp', 'elektrisch_verbruik_extern_opladen_wltp', 'emis_co2_gewogen_gecombineerd_wltp', 'emis_deeltjes_type1_wltp', 'emissie_co2_gecombineerd_wltp', 'emissiecode_omschrijving', 'geluidsniveau_rijdend', 'geluidsniveau_stationair', 'kenteken', 'klasse_hybride_elektrisch_voertuig', 'milieuklasse_eg_goedkeuring_licht', 'milieuklasse_eg_goedkeuring_zwaar', 'netto_max_vermogen_elektrisch', 'nettomaximumvermogen', 'nominaal_continu_maximumvermogen', 'toerental_geluidsniveau', 'uitlaatemissieniveau', 'uitstoot_deeltjes_licht']
+versioni 33514 marche 73 ['Abarth', 'Alfa Romeo', 'Alpine', 'Aston Martin', 'Audi', 'BMW', 'BYD', 'Bentley', 'Cadillac', 'Carbodies', 'Chevrolet', 'Chrysler', 'Citroën', 'Cupra', 'DS', 'Dacia', 'Daewoo', 'Daihatsu', 'Daimler', 'Dangel', 'Dodge', 'Ferrari', 'Fiat', 'Ford', 'Hommell', 'Honda', 'Hummer', 'Hyundai', 'Infiniti', 'Isuzu', 'Iveco', 'Jaguar', 'Jeep', 'Kia', 'LTI', 'Lada', 'Lamborghini', 'Lancia', 'Land Rover', 'Lexus', 'Lotus', 'Lynk & Co', 'MG', 'Maserati', 'Maybach', 'Mazda', 'Mega', 'Mercedes', 'Mini', 'Mitsubishi', 'Morgan', 'Nissan', 'Opel', 'PGO', 'Peugeot', 'Polestar', 'Porsche', 'Renault', 'Rolls-Royce', 'Rover', 'Saab', 'Seat', 'Smart', 'SsangYong', 'Subaru', 'Suzuki', 'THE London Taxi Company', 'TVR', 'Tesla', 'Toyota', 'Volkswagen', 'Volvo', 'Škoda'] byte 2208090 282236
+Counter({0: 15452, 1: 15237, 4: 784, 7: 711, 6: 557, 2: 389, 5: 196, 3: 188}) Counter({2011: 3388, 2013: 2955, 2015: 2694, 2014: 2260, 2001: 2252, 2007: 2207, 2008: 2009, 2010: 1926, 2012: 1814, 2002: 1805, 2006: 1466, 2005: 1317, 2009: 1081, 2004: 1048, 2026: 973, 2019: 886, 2024: 548, 2016: 463, 2017: 389, 2020: 370, 2018: 345, 2003: 344, 2025: 288, 2021: 285, 2022: 219, 2023: 182})
+== Renault Clio 2006 81
+   ['Clio 3 porte 1.2', 0, 43, 'M5', 7.9, 4.9, 6.0, 0, 0, 0, 2001, 2009]
+   ['Clio 3 porte 1.2 16V', 0, 55, 'M5', 7.7, 4.9, 5.9, 0, 0, 0, 2006, 2006]
+   ['Clio 3 porte 1.2 16v', 0, 48, 'M5', 7.6, 4.9, 5.9, 0, 0, 0, 2007, 2009]
+   ['Clio 3 porte 1.2 16v', 0, 55, 'M5', 7.8, 4.9, 5.9, 0, 0, 0, 2001, 2009]
+   ['Clio 3 porte 1.2 16v Eco2', 0, 55, 'M5', 7.6, 4.9, 5.9, 0, 0, 0, 2007, 2010]
+   ['Clio 3 porte 1.2 16v Quickchift Eco2', 0, 58, 'A5', 7.1, 4.7, 5.6, 0, 0, 0, 2007, 2007]
+   ['Clio 3 porte 1.2 16v Quickshift 5', 0, 55, 'A5', 7.6, 4.8, 5.8, 0, 0, 0, 2004, 2005]
+== Volkswagen Golf 2017 42
+   ['Golf 1.0', 0, 63, '', 0, 0, 4.8, 0, 0, 0, 2017, 2018]
+   ['Golf 1.0', 0, 81, '', 0, 0, 4.9, 0, 0, 0, 2017, 2019]
+   ['Golf 1.0', 0, 85, '', 0, 0, 4.3, 0, 0, 0, 2015, 2017]
+   ['Golf 1.2', 0, 63, '', 0, 0, 4.9, 0, 0, 0, 2013, 2017]
+   ['Golf 1.2', 0, 77, '', 0, 0, 4.9, 0, 0, 0, 2013, 2016]
+   ['Golf 1.2', 0, 77, '', 0, 0, 5.2, 0, 0, 0, 2013, 2016]
+   ['Golf 1.2', 0, 81, '', 0, 0, 5.0, 0, 0, 0, 2014, 2017]
+== Fiat Panda 2019 7
+   ['Panda 0.9', 0, 59, '', 0, 0, 3.8, 0, 0, 0, 2014, 2019]
+   ['Panda 0.9', 0, 62, '', 0, 0, 6.0, 0, 0, 1, 2020, 2020]
+   ['Panda 0.9', 0, 62, '', 0, 0, 7.3, 0, 0, 1, 2019, 2019]
+   ['Panda 0.9', 0, 66, '', 0, 0, 4.9, 0, 0, 0, 2017, 2018]
+   ['Panda 1.0', 0, 44, '', 0, 0, 3.8, 0, 0, 0, 2014, 2018]
+   ['Panda 1.2', 0, 51, '', 0, 0, 5.1, 0, 0, 0, 2013, 2018]
+   ['Panda 1.2', 0, 51, '', 0, 0, 5.7, 0, 0, 1, 2019, 2019]
+== Tesla Model 3 2021 3
+   ['Model 3', 7, 158, '', 0, 0, 0, 14.8, 0, 1, 2021, 2021]
+   ['Model 3', 7, 158, '', 0, 0, 0, 16.2, 0, 1, 2019, 2023]
+   ['Model 3', 7, 239, '', 0, 0, 0, 14.6, 0, 1, 2020, 2020]
+== Toyota Yaris 2021 7
+   ['GR Yaris 1.6', 0, 192, '', 0, 0, 8.2, 0, 0, 1, 2022, 2022]
+   ['Yaris 1.0', 0, 53, '', 0, 0, 5.8, 0, 0, 1, 2019, 2023]
+   ['Yaris 1.5', 0, 82, '', 0, 0, 5.6, 0, 0, 1, 2019, 2020]
+   ['Yaris 1.5', 0, 92, '', 0, 0, 5.0, 0, 0, 1, 2020, 2024]
+   ['Yaris Cross 1.5', 0, 92, '', 0, 0, 6.0, 0, 0, 1, 2021, 2024]
+   ['Yaris Cross 1.5', 4, 68, '', 0, 0, 5.0, 0, 0, 1, 2021, 2025]
+   ['Yaris Hybrid 1.5', 4, 54, '', 0, 0, 4.8, 0, 0, 1, 2019, 2020]
