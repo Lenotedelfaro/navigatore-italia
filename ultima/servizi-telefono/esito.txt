@@ -1,11 +1,9 @@
 OK   telefono-1-casa
      esiti: Piazza Maggiore Bologna | Bologna | Piazza Maggiore Bologna | Centro commerciale, Piazza Maggiore, Bologna | Radical - Luggage Storage Bologna Piazza Maggiore | 2 Via Caduti di Cefalonia, Bologna | 3 Store Bologna Via Indipendenza ang. Piazza Maggiore | Abbigliamento, Via dell'Indipendenza, 1, Bolog
 OK   telefono-2-cerca
-     esiti: Piazzale Michelangelo | Piazza, Piazzale Michelangelo, Firenze | Piazzale Michelangelo Chiesa San Miniato A Monte | Chiesa, Firenze 52, Firenze | Monte alle Croci - piazzale Michelangelo | Chiesa, Via San Salvatore Monte Alle Croci, Firenze | Piazzale Michelangelo | Luogo storico, Firenze 52, Firenz
-     percorsi: Piazzale Michelangelo | Auto | Auto di prova | Moto | A piedi | Consigliato | 1 h 19 | 24,26 € | 115 km, arrivo alle 15:01 | Pedaggio circa 9,90 €, diesel circa 6,7 litri | 86% autostrada, 9 curve strette | Perché: arrivi 18 min prima con 3,73 € in più. | Parti | Itinerari | Simula | Evita caselli | Evita autostrade | Panoramiche | Sterrate: evita | Evita traghetti |  | Costo stimato per l’Auto di prova, con il diesel a 2,129 €, pedaggio compreso. Tempi tipici per quest’ora: il traffico in tempo
-OK   telefono-3-firenze
-     percorsi: Piazzale Michelangelo | Auto | Auto di prova | Moto | A piedi | Consigliato | 2 h 17 | 12,94 € | 111 km, arrivo alle 16:00 | Senza pedaggio, diesel circa 6,1 litri | per SS65, 188 curve strette | Perché: è la più veloce, e nessuna costa meno. | Parti | Itinerari | Simula | Evita caselli | Evita autostrade | Panoramiche | Sterrate: evita | Evita traghetti |  | Costo stimato per l’Auto di prova, con il diesel a 2,129 €. Tempi tipici per quest’ora: il traffico in tempo reale non è disponibile. |  |
-OK   telefono-4-senza-caselli
+     esiti: Piazzale Michelangelo Chiesa San Miniato A Monte | Chiesa, Firenze 52, Firenze | Monte alle Croci - piazzale Michelangelo | Chiesa, Via San Salvatore Monte Alle Croci, Firenze | Piazzale Michelangelo | Piazza, Piazzale Michelangelo, Firenze | Piazzale Michelangelo | Luogo storico, Firenze 52, Firenz
+NO   telefono-3-firenze Page.wait_for_selector: Timeout 40000ms exceeded.
+NO   telefono-4-senza-caselli Page.wait_for_selector: Timeout 40000ms exceeded.
      cartello: 1,3 km | Viale Giosuè Carducci
 OK   telefono-5-guida
      dati: benzinai 21159, farmacie 16892, velox 5100, aree 2223
@@ -29,9 +27,8 @@ OK   telefono-7-centri
 OK   telefono-7-fermate
      Tabacchi: La Nostra Bologna | 120 m | IQOS PREMIUM PARTNER BOLOGNA CENTRO - Tabaccheria riv.21 di | 140 m | Tabaccheria Riv. N1 | 160 m, Piazza Maggiore 5a | Tabaccheria Riv. 44 | 220 m | Tabaccheria Riv N 67 Marco Mancin | 250 m | Tabacchi | 300 m | Tabaccheria Ugo Bas
 OK   telefono-7-tabacchi
-OK   telefono-8-strada
+NO   telefono-8-strada Page.wait_for_selector: Timeout 40000ms exceeded.
 OK   telefono-9-strada-notte
 OK   telefono-10-alto
-     strada fatta, punti: 58
-OK   telefono-17-prezzi
+NO   telefono-17-prezzi Locator.click: Timeout 30000ms exceeded.
 OK   accesso-resta
