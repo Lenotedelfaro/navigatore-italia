@@ -54,7 +54,7 @@ jobs:
         run: bash tools/consegna-esiti.sh "$RUNNER_TEMP/h" servizi-${{ matrix.formato }}
         env: { TOKEN: '${{ github.token }}' }
   veri:
-    strategy: { fail-fast: false, matrix: { n: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] } }
+    strategy: { fail-fast: false, max-parallel: 1, matrix: { n: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] } }
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
