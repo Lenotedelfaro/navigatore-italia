@@ -1,25 +1,25 @@
-OK  Bologna centro (paese) {"ms":2,"case1":25,"forse":0,"fuori":0}
-OK  Bologna Navile (paese) {"ms":1,"case1":19,"forse":3,"fuori":3}
-OK  Ferrara centro (paese) {"ms":0,"case1":25,"forse":0,"fuori":0}
-NO  Napoli centro (paese) {"ms":1,"case1":1,"forse":0,"fuori":24}
-OK  Roma Testaccio (paese) {"ms":2,"case1":25,"forse":0,"fuori":0}
-OK  Milano centro (paese) {"ms":2,"case1":25,"forse":0,"fuori":0}
-OK  Torino Crocetta (paese) {"ms":2,"case1":23,"forse":0,"fuori":2}
-OK  Bari centro (paese) {"ms":2,"case1":25,"forse":0,"fuori":0}
-NO  Palermo centro (paese) {"ms":2,"case1":1,"forse":0,"fuori":24}
-OK  Cagliari centro (paese) {"ms":2,"case1":25,"forse":0,"fuori":0}
-OK  Benevento centro (paese) {"ms":1,"case1":25,"forse":0,"fuori":0}
-OK  Foggia centro (paese) {"ms":1,"case1":25,"forse":0,"fuori":0}
-NO  Matera centro (paese) {"ms":1,"case1":5,"forse":0,"fuori":20}
-NO  Cento centro (paese) {"ms":1,"case1":2,"forse":0,"fuori":23}
-NO  Poggio Renatico (paese) {"ms":1,"case1":0,"forse":8,"fuori":17}
-OK  Altopascio (paese) {"ms":1,"case1":23,"forse":0,"fuori":2}
-OK  Norcia centro (paese) {"ms":1,"case1":24,"forse":0,"fuori":1}
-OK  Castelluccio, piana (campagna) {"ms":0,"case1":0,"forse":0,"fuori":25}
-OK  campagna di Cento (campagna) {"ms":0,"case1":0,"forse":0,"fuori":25}
-NO  campagna di Foggia (campagna) {"ms":0,"case1":0,"forse":20,"fuori":5}
-OK  Maremma (campagna) {"ms":1,"case1":0,"forse":0,"fuori":25}
-OK  Murge (campagna) {"ms":1,"case1":0,"forse":0,"fuori":25}
-OK  risaie di Vercelli (campagna) {"ms":0,"case1":0,"forse":0,"fuori":25}
-OK  Langhe (campagna) {"ms":1,"case1":0,"forse":0,"fuori":25}
+OK  Bologna centro (paese) {"ms":1.3,"edifici":"0%/0 13%/5 29%/13 14%/11 1%/3","case1":25,"forse":0,"fuori":0}
+OK  Bologna Navile (paese) {"ms":1.1,"edifici":"1%/3 0%/1 0%/0 0%/0 0%/0","case1":19,"forse":3,"fuori":3}
+OK  Ferrara centro (paese) {"ms":0.9,"edifici":"0%/0 0%/1 29%/12 28%/16 10%/5","case1":25,"forse":0,"fuori":0}
+NO  Napoli centro (paese) {"ms":3.1,"edifici":"29%/2 29%/2 0%/0 13%/1 0%/0","case1":9,"forse":0,"fuori":16}
+OK  Roma Testaccio (paese) {"ms":1.8,"edifici":"0%/0 0%/0 0%/0 8%/1 0%/0","case1":25,"forse":0,"fuori":0}
+OK  Milano centro (paese) {"ms":0.5,"edifici":"0%/0 0%/0 3%/10 75%/20 4%/1","case1":25,"forse":0,"fuori":0}
+OK  Torino Crocetta (paese) {"ms":0.7,"edifici":"0%/0 0%/0 0%/0 0%/0 0%/0","case1":23,"forse":0,"fuori":2}
+OK  Bari centro (paese) {"ms":0.6,"edifici":"0%/0 0%/0 1%/2 1%/2 0%/0","case1":25,"forse":0,"fuori":0}
+NO  Palermo centro (paese) {"ms":2.3,"edifici":"0%/0 0%/0 1%/1 0%/0 0%/0","case1":1,"forse":0,"fuori":24}
+OK  Cagliari centro (paese) {"ms":1.3,"edifici":"1%/1 0%/0 0%/0 0%/0 0%/0","case1":25,"forse":0,"fuori":0}
+OK  Benevento centro (paese) {"ms":0.9,"edifici":"0%/0 0%/0 0%/0 0%/0 0%/0","case1":25,"forse":0,"fuori":0}
+OK  Foggia centro (paese) {"ms":0.3,"edifici":"0%/0 0%/0 0%/0 0%/0 0%/0","case1":25,"forse":0,"fuori":0}
+NO  Matera centro (paese) {"ms":1.1,"edifici":"1%/1 5%/3 13%/3 0%/0 0%/0","case1":10,"forse":0,"fuori":15}
+NO  Cento centro (paese) {"ms":1.1,"edifici":"35%/1 0%/0 0%/0 3%/2 3%/1","case1":3,"forse":0,"fuori":22}
+NO  Poggio Renatico (paese) {"ms":0.4,"edifici":"0%/0 0%/0 1%/1 1%/1 0%/0","case1":2,"forse":8,"fuori":15}
+OK  Altopascio (paese) {"ms":0.3,"edifici":"0%/0 0%/0 0%/1 0%/0 0%/0","case1":23,"forse":0,"fuori":2}
+OK  Norcia centro (paese) {"ms":0.1,"edifici":"0%/0 0%/1 5%/1 0%/0 0%/0","case1":24,"forse":0,"fuori":1}
+OK  Castelluccio, piana (campagna) {"ms":0,"edifici":"0%/0 0%/0 0%/0 0%/0 0%/0","case1":0,"forse":0,"fuori":25}
+OK  campagna di Cento (campagna) {"ms":0,"edifici":"0%/0 0%/0 0%/0 0%/0 0%/0","case1":0,"forse":0,"fuori":25}
+NO  campagna di Foggia (campagna) {"ms":0,"edifici":"0%/0 0%/0 0%/0 0%/0 0%/0","case1":0,"forse":20,"fuori":5}
+OK  Maremma (campagna) {"ms":0.1,"edifici":"0%/0 0%/0 0%/0 0%/0 0%/0","case1":0,"forse":0,"fuori":25}
+OK  Murge (campagna) {"ms":0,"edifici":"0%/0 0%/0 0%/0 0%/0 0%/0","case1":0,"forse":0,"fuori":25}
+OK  risaie di Vercelli (campagna) {"ms":0,"edifici":"0%/0 0%/0 0%/0 0%/0 0%/0","case1":0,"forse":0,"fuori":25}
+OK  Langhe (campagna) {"ms":0.1,"edifici":"0%/0 0%/0 0%/0 0%/0 0%/0","case1":0,"forse":0,"fuori":25}
 giusti 18 su 24
