@@ -1,0 +1,3 @@
+OK  prima volta con la rete lenta: gli itinerari non aspettano l’elenco delle strade chiuse, 2724 ms
+OK  appena l’elenco arriva la strada chiusa sparisce da sola: Consigliato, No autostrade
+NO  riaprendo la pagina l’elenco c’è già: 2664 ms, scaricato 1 volte

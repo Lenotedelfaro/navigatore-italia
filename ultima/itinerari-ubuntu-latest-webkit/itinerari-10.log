@@ -1,0 +1,14 @@
+OK  prima volta con la rete lenta: gli itinerari non aspettano l’elenco delle strade chiuse, 2724 ms
+OK  appena l’elenco arriva la strada chiusa sparisce da sola: Consigliato, No autostrade
+NO  riaprendo la pagina l’elenco c’è già: 2664 ms, scaricato 1 volte
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.evaluate: TypeError: undefined is not an object (evaluating 'r.arrayBuffer')
+    at E (/home/runner/work/_temp/e/lav/itinerari.mjs:42:52)
+    at /home/runner/work/_temp/e/lav/itinerari.mjs:150:66 {
+  log: []
+}
+
+Node.js v22.24.0
