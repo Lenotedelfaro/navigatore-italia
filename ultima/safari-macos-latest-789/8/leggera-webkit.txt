@@ -1,0 +1,1 @@
+OK  con una sosta la sosta resta {"meta":"Bar di prova","finale":"Ferrara di prova","dopo":11987,"primo":3996,"dom":"Viaggio ripreso verso Ferrara di prova"}
