@@ -1,0 +1,4 @@
+OK  una curva media si annuncia solo a chi corre davvero ["Rallenta, curva a sinistra tra 200 metri."]
+OK  a 60 no []
+OK  all’incrocio parla solo la guida []
+OK  nessuna lamentela della mappa []
