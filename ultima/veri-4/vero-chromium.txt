@@ -1,0 +1,2 @@
+    === Bari
+NO  Bari fermo: page.waitForFunction: Timeout 45000ms exceeded.
