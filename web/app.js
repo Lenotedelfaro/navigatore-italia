@@ -289,7 +289,9 @@ function guardaCitta() {
   if (confine.guarda(qui, p)) decidiAspetto();
 }
 setInterval(guardaCitta, 2000);
-function decidiAspetto() { const si = !!guida && (S.palazzi === 'mai' || S.palazzi === 'auto' && confine.fuori === true); if (si === leggera) return; leggera = si; if (stileOra() !== mostrato) cambiaStile(true); else alleggerisci(); }
+// senza rete le foto dall'alto non arrivano: meglio la mappa semplice che uno sfondo scuro
+addEventListener('online', () => { if (guida) decidiAspetto(); });
+function decidiAspetto() { const si = !!guida && (S.palazzi === 'mai' || S.palazzi === 'auto' && (confine.fuori === true || S.stile === 'satellite' && navigator.onLine === false)); if (si === leggera) return; leggera = si; if (stileOra() !== mostrato) cambiaStile(true); else alleggerisci(); }
 // il telefono può togliere la grafica a una pagina rimasta sullo sfondo: quando la ridà, si ridisegna tutto, veicolo compreso
 mappa.on('webglcontextrestored', () => cambiaStile());
 mappa.on('load', () => { arreda(); mezzo.notte(notteOra()); mezzo.carica(usato(), tinta()); });
