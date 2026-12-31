@@ -1,13 +1,13 @@
-OK  già in autostrada: dice dove si esce, o che non si può Senza autostrade arrivi alle 22:51, 13 minuti in più. Cambio strada?
-OK  prima di cambiare dice a che ora si arriva Senza autostrade arrivi alle 23:06, 12 minuti in più. Cambio strada?
-OK  4-autostrade: sta nello schermo, si legge e si tocca {"dentro":true,"scorre":false,"tagliati":[],"piccoli":[],"alto":242}
-OK  detto sì, la strada nuova è senza autostrade, solo per questo viaggio {"meta":"Ferrara di prova","finale":"","opz":{"autostrade":true},"autostrada":false,"metri":52917}
-OK  detto due volte non ricalcola Sto già evitando le autostrade
-OK  si torna in autostrada Con le autostrade arrivi alle 22:50, 12 minuti in meno. Cambio strada?
-OK  e l’autostrada c’è di nuovo {"meta":"Ferrara di prova","finale":"","opz":{"autostrade":false,"caselli":false},"autostrada":true,"metri":47108}
-OK  i pedaggi Senza pedaggi arrivi alle 23:02, 12 minuti in più. Cambio strada?
-OK  detto no, resta l’autostrada
-OK  per un’altra destinazione chiede Cambio destinazione: Casa, Via di prova 1, Bologna. Va bene?
-OK  detto no, la destinazione resta
-OK  detto sì, si riparte verso casa {"meta":"Casa","finale":"","opz":{},"autostrada":false,"metri":23914}
-OK  un altro percorso apre gli itinerari
+OK  nessuno parla: tasti grandi {"io":"fermo","testo":"Non ti sento","detto":"Tocca quello che ti serve","tasti":["Benzinaio vicino","Farmacia","Pronto soccorso","Quanto manca?","Evita autostrade","Altro percorso"],"nota":""}
+OK  6-tasti: sta nello schermo, si legge e si tocca {"dentro":true,"scorre":false,"tagliati":[],"piccoli":[],"alto":278}
+OK  un tasto vale come la frase Farmacia Aperta, tra 7,1 chilometri, aperta adesso: senza allungare. Ci fermiamo?
+OK  dopo un ascolto muto il telefono dice «Dimmi» e poi riascolta [["Dimmi","Mancano 51 chilometri, 35 minuti. Arrivo alle 23:00"],[{"mentre":false,"fermato":false}]]
+OK  network: lo dice e restano i tasti Per la voce serve internet
+OK  not-allowed: lo dice e restano i tasti Il microfono è spento
+OK  6-spento: sta nello schermo, si legge e si tocca {"dentro":true,"scorre":false,"tagliati":[],"piccoli":[],"alto":295}
+OK  audio-capture: lo dice e restano i tasti Non trovo il microfono
+OK  service-not-allowed: lo dice e restano i tasti Qui non posso ascoltarti
+OK  se alla domanda il microfono non va, restano Sì e No {"io":"fermo","testo":"Farmacia Aperta, tra 7,1 chilometri, aperta adesso: senza allungare. Ci fermiamo?","detto":"“sosta in farmacia”","tasti":["Sì","No"],"nota":"Rispondi a voce o tocca. Se non rispondi, non cambia niente."}
+OK  chi chiude mentre cerca non viene più disturbato []
+OK  fuori dal viaggio altri tasti, e dove scrivere un indirizzo {"io":"fermo","testo":"Non ti sento","detto":"Tocca quello che ti serve","tasti":["Portami a casa","Benzinaio vicino","Farmacia","Pronto soccorso","Dove sono?","Che cosa posso dire?"],"nota":"Per un indirizzo tocca “Dove vai?”: sulla tastiera del telefono c’è il microfono."}
+OK  6-fuori: sta nello schermo, si legge e si tocca {"dentro":true,"scorre":false,"tagliati":[],"piccoli":[],"alto":325}
