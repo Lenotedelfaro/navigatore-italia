@@ -1,19 +1,18 @@
     === Benevento
-    prime strade dopo 1.9 s, tutte dopo 1.9 s, richieste [200]
-    Consigliato 43 min 6,93 € 44 km, arrivo alle 15:43 Pedaggio circa 1,70 €, diesel circa 2,5 litri 58% autostrada, scorrevole, 6 curve strette Perché: arrivi 5 min prima con 2,25 € in più.
-    {"n":"Consigliato","anche":"","min":43,"km":44,"A":58,"ped":1.7,"tot":6.93,"curve":6,"via":"RA9","ritardo":0}
+    prime strade dopo 2.4 s, tutte dopo 2.4 s, richieste [200]
+    {"n":"Consigliato","anche":"","min":44,"km":44,"A":58,"ped":1.7,"tot":7.02,"curve":6,"via":"RA9","ritardo":101}
     {"n":"No autostrade","anche":"","min":48,"km":40,"A":0,"ped":0,"tot":4.68,"curve":61,"via":"SP287","ritardo":0}
     {"n":"Senza pedaggio","anche":"","min":52,"km":48,"A":0,"ped":0,"tot":5.8,"curve":52,"via":"SS90bis","ritardo":0}
 OK  con il traffico di adesso
 OK  itinerari: 3 strada in comune, a coppie: 0.07 0.06 0.13
 OK  ognuno con la sua spesa
-    Pedaggio circa 1,70 €, diesel circa 2,5 litri 58% autostrada, scorrevole, 6 curve strette Perché: arrivi 5 min prima con 2,25 € in più.
-OK  in viaggio su «Consigliato»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":9,"restava":29,"mia":30,"ritardo":0,"altre":[39,47,50],"giri":[4],"s":0.8}
+    Arrivo alle 16:33 Pedaggio circa 1,70 €, diesel circa 2,5 litri 58% autostrada, traffico +2 min, 6 curve strette Perché: arrivi 4 min prima con 2,34 € in più.
+OK  in viaggio su «Consigliato»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":9,"restava":30,"mia":30,"ritardo":101,"code":[[2,101]],"altre":[39,49,52],"giri":[4],"s":0.7}
     proposta: nessuna proposta richieste [200,200]
-OK  toccando l’ora di arrivo: ["Consigliato 30 min 5,81 € 35 km, il più veloce strada attuale *","No autostrade 39 min 4,07 € 34 km, +9 min per la SP27","Senza pedaggio 47 min 4,76 € 41 km, +17 min per la SS90","Via SP49 50 min 4,73 € 40 km, +20 min per la SP49"] prime strade in 2776 ms, tutte in 2780 ms, richieste 1
-OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 15:40
+OK  toccando l’ora di arrivo: ["Consigliato 30 min 5,93 € 35 km, il più veloce strada attuale *","No autostrade 39 min 4,07 € 34 km, +8 min per la SP27","Senza pedaggio 49 min 4,78 € 41 km, +19 min per la SS90","Via SP49 52 min 4,77 € 40 km, +21 min per la SP49"] prime strade in 2715 ms, tutte in 2724 ms, richieste 1
+OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 16:28
     prime strade dopo 0.8 s, tutte dopo 0.8 s, richieste [200]
-OK  in viaggio su «Senza pedaggio»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":10,"restava":38,"mia":38,"ritardo":0,"altre":[45,39,51],"giri":[4],"s":0.9}
+OK  in viaggio su «Senza pedaggio»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":10,"restava":38,"mia":38,"ritardo":0,"altre":[45,39,52],"giri":[4],"s":0.7}
     proposta: nessuna proposta richieste [200,200]
-OK  toccando l’ora di arrivo: ["Consigliato 39 min 4,43 € 37 km, stesso tempo per Via San Pietro","Più veloce 38 min 4,59 € 38 km, il più veloce strada attuale *","Via SP287 45 min 4,39 € 37 km, +7 min per la SP287","Via SP27 51 min 4,74 € 39 km, +14 min per la SP27"] prime strade in 2289 ms, tutte in 2296 ms, richieste 2
-OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 15:40
+OK  toccando l’ora di arrivo: ["Consigliato 39 min 4,43 € 37 km, stesso tempo per Via San Pietro","Più veloce 38 min 4,59 € 38 km, il più veloce strada attuale *","Via SP287 45 min 4,39 € 37 km, +7 min per la SP287","Via SP27 52 min 4,75 € 39 km, +14 min per la SP27"] prime strade in 2614 ms, tutte in 2620 ms, richieste 2
+OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 16:28
