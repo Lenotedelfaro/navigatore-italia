@@ -1,0 +1,9 @@
+=== Benevento-Roma
+  base: 1380 ms  2h30 232km com100 ped A1 | 3h16 254km com64 ped SS372 | 2h52 291km com59 ped A1
+  prima meta: 878 ms  3h15 263km com60 ped A1
+  seconda meta: 875 ms  3h21 263km com65 ped SS372
+  tutto il mezzo: 878 ms  3h55 309km com14 ped A24
+  insieme 881 ms
+  un punto a 30%: 1266 ms  3h15 263km com60 ped A1 | 4h13 311km com1 ped SS148
+  un punto a 70%: 1085 ms  3h22 288km com54 ped A24 | 3h31 271km com63 ped A1
+  meta strada larga: 1263 ms  3h07 259km com79 ped A1 | 4h05 339km com14 ped SS17
