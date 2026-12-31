@@ -24,10 +24,10 @@ export function fraLeCase(mappa, p) {
   const t = riquadro(mappa, p); if (!t) return null; const y = 50 / 111320, x = y / Math.cos(p[1] * Math.PI / 180), punti = [p]; for (let i = 0; i < 8; i++) punti.push([p[0] + x * Math.cos(i * Math.PI / 4), p[1] + y * Math.sin(i * Math.PI / 4)]);
   const case1 = new Set(), altro = new Set();
   for (const z of leggi(t).zone) { if (p[0] < z.w - x || p[0] > z.e + x || p[1] < z.s - y || p[1] > z.n + y) continue; const s = z.casa ? case1 : altro; for (let i = 0; i < 9; i++) if (!s.has(i) && dentro(punti[i], z.anelli)) s.add(i); }
-  if (case1.size >= 3) return true; if (case1.size + altro.size >= 3) return null; return t.r.tileID.canonical.z >= 14 && coperto(t, p[1]) >= .12;
+  if (case1.size >= 3) return true; if (case1.size + altro.size >= 3) return null; return t.r.tileID.canonical.z >= 14 && coperto(t, p[1]) >= .08; // sulla mappa vera: centri dal 25 al 75%, paesi radi dall'8%, campagna fra 0 e 1%
 }
 export const misura = (mappa, p) => { const t = riquadro(mappa, p); return t && { z: t.r.tileID.canonical.z, parte: coperto(t, p[1]) }; };
-/** Ricorda da che parte del confine si è. Per cambiare idea servono 300 metri di seguito fra le case, o 500 fuori: fermi al semaforo o davanti a un parco non cambia niente. */
+/** Ricorda da che parte del confine si è. Per cambiare idea servono 600 metri di seguito fra le case, o 500 fuori: i paesini che si passano in un minuto restano con la mappa semplice, e fermi al semaforo o davanti a un parco non cambia niente. */
 export class Confine {
   constructor() { this.riparti(); }
   riparti() { this.fuori = null; this.metri = 0; this.conta = false; this.p = null; }
@@ -36,6 +36,6 @@ export class Confine {
     const passo = this.p ? dist(this.p, p) : 0; this.p = p; if (qui === null) { if (this.conta) this.metri += passo; return false; }
     if (this.fuori === null) { this.fuori = !qui; return true; }
     if (qui !== this.fuori) { this.metri = 0; this.conta = false; return false; }
-    if (this.conta) this.metri += passo; this.conta = true; if (this.metri < (qui ? 300 : 500)) return false; this.fuori = !qui; this.metri = 0; this.conta = false; return true;
+    if (this.conta) this.metri += passo; this.conta = true; if (this.metri < (qui ? 600 : 500)) return false; this.fuori = !qui; this.metri = 0; this.conta = false; return true;
   }
 }
