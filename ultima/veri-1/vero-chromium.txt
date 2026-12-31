@@ -1,19 +1,19 @@
     === Potenza
-    prime strade dopo 1.1 s, tutte dopo 2.7 s, richieste [200,200]
-    {"n":"Consigliato","anche":"","min":73,"km":91,"A":0,"ped":0,"tot":10.09,"curve":25,"via":"SS655","ritardo":0}
-    {"n":"Meno curve","anche":"","min":75,"km":99,"A":0,"ped":0,"tot":10.86,"curve":15,"via":"SS407","ritardo":0}
-    {"n":"Via SP8","anche":"","min":89,"km":92,"A":0,"ped":0,"tot":10.15,"curve":79,"via":"SP8","ritardo":0}
+    prime strade dopo 1.4 s, tutte dopo 4.8 s, richieste [200,200]
+    {"n":"Consigliato","anche":"","min":70,"km":91,"A":0,"ped":0,"tot":10.07,"curve":25,"via":"SS655","ritardo":0}
+    {"n":"Meno curve","anche":"","min":72,"km":100,"A":0,"ped":0,"tot":10.83,"curve":15,"via":"SS407","ritardo":0}
+    {"n":"Via SP8","anche":"","min":87,"km":92,"A":0,"ped":0,"tot":10.11,"curve":79,"via":"SP8","ritardo":0}
 OK  con il traffico di adesso
-OK  itinerari: 3 strada in comune, a coppie: 0.17 0.34 0.17
+OK  itinerari: 3 strada in comune, a coppie: 0.17 0.35 0.18
 OK  ognuno con la sua spesa
 OK  senza autostrada nessun nome che la nomini: Consigliato, Meno curve, Via SP8
-    Arrivo alle 18:57 Strade: SS655 (32 km), SS96bis (24 km), SP123bis (8,8 km), Contrada Pazzano (5,9 km), SPexSS7 (4 km), SS407 (8,1 km) Senza pedaggio, diesel circa 4,8 litri scorrevole, 25 curve strette Perché: è la più veloce, e nessuna costa meno.
-OK  in viaggio su «Consigliato»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":18,"restava":57,"mia":59,"ritardo":0,"altre":[68,73,81],"giri":[4],"s":0.9}
+    Arrivo alle 21:09 Strade: SS655 (32 km), SS96bis (24 km), SP123bis (8,8 km), Contrada Pazzano (5,9 km), SPexSS7 (4,7 km), SS407 (8,1 km) Senza pedaggio, diesel circa 4,8 litri scorrevole, 25 curve strette Perché: è la più veloce, e nessuna costa meno.
+OK  in viaggio su «Consigliato»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":18,"restava":55,"mia":57,"ritardo":0,"altre":[66,71,79],"giri":[4],"s":0.9}
     proposta: nessuna proposta richieste [200,200]
-OK  toccando l’ora di arrivo: ["Consigliato 59 min 73 km più veloce SS655, SS96bis Carburante 8,12 € strada attuale *","Meno curve 1 h 08 91 km +9 min SP65, SP8, SP4, SS407 Carburante 9,99 €","Alternativa 1 h 13 84 km +14 min SS655, SS96bis, SS169 Carburante 9,22 €","Via SS407 1 h 15 93 km +16 min SP65, SS407 Carburante 10,31 €"] prime strade in 1942 ms, tutte in 1946 ms, richieste 1
-OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 18:53
-    prime strade dopo 0.8 s, tutte dopo 2.2 s, richieste [200,200]
-OK  in viaggio su «Via SP8»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":18,"restava":73,"mia":73,"ritardo":0,"altre":[58,64,65],"giri":[4],"s":0.9}
+OK  toccando l’ora di arrivo: ["Consigliato 57 min 73 km più veloce SS655, SS96bis Carburante 8,08 € strada attuale *","Meno curve 1 h 06 91 km +9 min SP65, SP8, SP4, SS407 Carburante 9,94 €","Alternativa 1 h 11 79 km +14 min SS655, SS96bis, SS169 Carburante 8,78 €","Via SS407 1 h 13 93 km +16 min SP65, SS407 Carburante 10,26 €"] prime strade in 2282 ms, tutte in 2291 ms, richieste 1
+OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 21:05
+    prime strade dopo 2.3 s, tutte dopo 2.3 s, richieste [200,200]
+OK  in viaggio su «Via SP8»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":19,"restava":71,"mia":71,"ritardo":0,"altre":[57,63,63],"giri":[4],"s":0.9}
     proposta: nessuna proposta richieste [200,200]
-OK  toccando l’ora di arrivo: ["Consigliato 58 min 77 km più veloce SP8, SP4, SS407 Carburante 8,38 €","Via SS96bis 1 h 05 80 km +6 min SP65, SS655, SS96bis Carburante 8,95 €","Alternativa 1 h 05 79 km +7 min SS407 Carburante 8,71 €","Meno spesa 1 h 13 74 km +14 min SP8, SPexSS7 Carburante 8,08 € strada attuale *"] prime strade in 1934 ms, tutte in 1943 ms, richieste 1
-OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 18:44
+OK  toccando l’ora di arrivo: ["Consigliato 57 min 77 km più veloce SP8, SP4, SS407 Carburante 8,32 €","Via SS96bis 1 h 03 80 km +6 min SP65, SS655, SS96bis Carburante 8,90 €","Alternativa 1 h 03 79 km +6 min SS407 Carburante 8,65 €","Meno spesa 1 h 11 74 km +14 min SP8, SPexSS7 Carburante 8,01 € strada attuale *"] prime strade in 1963 ms, tutte in 1967 ms, richieste 1
+OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 20:56
