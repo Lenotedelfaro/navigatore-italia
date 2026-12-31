@@ -1,0 +1,6 @@
+OK  a 70 all’ora: un avviso solo, prima della curva ["Attenzione, curva stretta a sinistra tra 150 metri."] [9s]
+OK  il riquadro giallo c’è dall’avviso alla curva, poi sparisce [1067,"Curva stretta a sinistra tra 130 m",false,9] [1223,"Curva stretta a sinistra tra 10 m",false,9] [9s]
+OK  il giallo sulla strada già fatta si toglie 9 8 [9s]
+OK  a 38 all’ora: nessun avviso [] [] [11s]
+OK  nessuna lamentela della mappa [] [11s]
+TUTTO BENE 5
