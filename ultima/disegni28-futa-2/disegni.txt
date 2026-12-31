@@ -1,0 +1,2 @@
+curva {"at":20644,"lontano":1}
+discesa {"at":13503,"lontano":3}
