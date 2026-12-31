@@ -1,0 +1,27 @@
+motore webkit 27.2
+OK   regione salvata con i suoi punti Molise salvata: funziona anche senza internet
+OK   i punti della regione restano sul dispositivo 21
+OK   categoria farmacie {"n":14,"t":"Farmacia San Giuseppe Moscati | Farmacia, a 86 km in linea d’aria | Napoli | Orari non indicati | Da OpenStreetMap: di notte telefona prima di andare | Imposta come desti","meta":true,"sosta":true}
+OK   categoria ospedali {"n":1,"t":"Ospedale Santa Maria del Popolo degli Incurabili | Ospedale, a 86 km in linea d’aria | Via Maria Longo 50, Napoli | In un’emergenza chiama il 112. | Da OpenStreetMap: pot","meta":true,"sosta":true}
+OK   categoria ps {"n":1,"t":"Azienda Ospedaliera Universitaria “Luigi Vanvitelli” | Pronto soccorso, a 86 km in linea d’aria | Napoli | In un’emergenza chiama il 112. | Da OpenStreetMap: potrebbe non","meta":true,"sosta":true}
+OK   categoria benzinai {"n":1,"t":"Pompe Bianche | Distributore, a 86 km in linea d’aria | Napoli | Benzina servito | 1,819 | Diesel servito | 2,069 | Prezzi comunicati al Ministero il 28/12 | Imposta come","meta":true,"sosta":true}
+OK   categoria ricarica {"n":2,"t":"Enel X | Ricarica elettrica, a 84 km in linea d’aria | Napoli | Tipo 2 fino a 22 kW | Da OpenStreetMap: potrebbe non essere aggiornato. | Imposta come destinazione | Aggi","meta":true,"sosta":true}
+OK   categoria autovelox {"n":2,"t":"Autovelox | A 447 km in linea d’aria | Sant'Agata li Battiati | Limite 50 km/h","meta":false,"sosta":false}
+OK   categoria semafori {"n":13,"t":"Semaforo | A 86 km in linea d’aria | Napoli | Mostro solo dove si trova. Non so se è verde o rosso.","meta":false,"sosta":false}
+OK   categoria parcheggi {"n":5,"t":"Parcheggio | A 86 km in linea d’aria | Napoli | Da OpenStreetMap: potrebbe non essere aggiornato. | Imposta come destinazione | Aggiungi come sosta","meta":true,"sosta":true}
+OK   categoria aree {"n":3,"t":"Area di servizio | A 522 km in linea d’aria | Noto | Dall’elenco delle aree di servizio: potrebbe non essere aggiornato. | Imposta come destinazione | Aggiungi come sosta","meta":true,"sosta":true}
+OK   categoria ristoranti {"n":26,"t":"Pizzeria del Portico | Ristorante, a 86 km in linea d’aria | Via dei Tribunali, Napoli | Da OpenStreetMap: potrebbe non essere aggiornato. | Imposta come destinazione | A","meta":true,"sosta":true}
+OK   categoria bar {"n":26,"t":"Enjoy Caffe' | Bar, a 86 km in linea d’aria | Napoli | Da OpenStreetMap: potrebbe non essere aggiornato. | Imposta come destinazione | Aggiungi come sosta","meta":true,"sosta":true}
+OK   categoria supermercati {"n":8,"t":"Decò | Supermercato, a 86 km in linea d’aria | Napoli | Chiuso adesso. Lun-sab 8:00-20:30, dom 8:30-14:00 | Da OpenStreetMap: potrebbe non essere aggiornato. | Imposta co","meta":true,"sosta":true}
+OK   categoria bancomat {"n":5,"t":"Bancomat Euronet | Bancomat, a 86 km in linea d’aria | Via San Sebastiano 63, Napoli | Aperto adesso. Sempre aperto | Da OpenStreetMap: potrebbe non essere aggiornato. | ","meta":true,"sosta":true}
+OK   categoria poste {"n":3,"t":"Ufficio postale Napoli 9 | Ufficio postale, a 86 km in linea d’aria | Via Giuseppe De Blasiis 9/a, Napoli | Con Postamat | Chiuso adesso. Lun-ven 8:20-13:35, sab 8:20-12:","meta":true,"sosta":true}
+OK   categoria chiese {"n":26,"t":"Chiesa di Palazzo Troiano Spinelli di Laurino | Chiesa, a 86 km in linea d’aria | Napoli | Da OpenStreetMap: potrebbe non essere aggiornato. | Imposta come destinazione |","meta":true,"sosta":true}
+OK   categoria stazioni {"n":1,"t":"Campobasso | Stazione, a 250 m in linea d’aria | Campobasso | Da OpenStreetMap: potrebbe non essere aggiornato. | Imposta come destinazione | Aggiungi come sosta","meta":true,"sosta":true}
+OK   categoria intesa {"n":3,"t":"Intesa Sanpaolo | A 220 m in linea d’aria | Corso Bucci, 3, Campobasso | Filiale con bancomat | Chiuso adesso. Lun-gio 8:30-16:55, ven 8:30-16:25 | Dall’elenco pubblicato","meta":true,"sosta":true}
+OK   categoria inpost {"n":3,"t":"InPost stazione di servizio IP | Punto InPost, a 650 m in linea d’aria | Via San Giovanni, 33, Campobasso | Locker per ritirare e spedire | Aperto adesso. Sempre aperto |","meta":true,"sosta":true}
+OK   categoria ups {"n":1,"t":"UPS Access Point | Punto UPS, a 100 m in linea d’aria | Vittorio Veneto 42, Campobasso | Negozio dove ritirare e spedire | Da Overture Maps e OpenStreetMap: potrebbe non ","meta":true,"sosta":true}
+OK   categoria gls {"n":1,"t":"Sede GLS di Campobasso | GLS, a 3,6 km in linea d’aria | Contrada San Giovanni In Golfo, 218, Ripalimosani | Sede GLS | Tel. +390874484649 | Da Overture Maps e OpenStreet","meta":true,"sosta":true}
+OK   categoria brt {"n":1,"t":"Fermopoint | BRT (Bartolini), a 427 km in linea d’aria | Bologna | Negozio dove ritirare e spedire | Da Overture Maps e OpenStreetMap: potrebbe non essere aggiornato. | I","meta":true,"sosta":true}
+OK   nessun errore nella pagina []
+OK   la chiave non è mai chiesta dalla 2.5 698
+25 prove superate su 25
