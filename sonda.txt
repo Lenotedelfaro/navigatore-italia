@@ -1,0 +1,15 @@
+bari 
+   262.0km 151' A 93% ped 21.50 55.70€ curve 3 A16
+   284.8km 191' A 55% ped 2.30 35.70€ curve 25 A3
+   284.7km 211' A 17% ped 5.20 37.37€ curve 20 SS7
+   276.0km 175' A 50% ped 13.10 45.49€ curve 5 A16
+   283.4km 232' A 33% ped 7.00 42.05€ curve 68 A14
+   332.4km 216' A 42% ped 2.30 41.32€ curve 10 A2
+   282.6km 238' A 2% ped 0.00 32.34€ curve 68 SS16
+   297.7km 246' A 2% ped 0.00 33.42€ curve 30 SS7
+   293.1km 247' A 38% ped 0.00 34.91€ curve 37 RA5
+   362.7km 282' A 4% ped 0.00 40.48€ curve 21 SS645
+   315.9km 341' A 0% ped 0.00 37.38€ curve 90 Via dei Dauni
+   322.7km 365' A 0% ped 0.00 37.44€ curve 278 SS7dir c
+   326.4km 384' A 0% ped 0.00 39.15€ curve 122 SS90
+   >> Consigliato 3 h 11 | Autostrada 2 h 31 | Bilanciato 2 h 55 | No autostrade 5 h 41 prezzo 2.129
