@@ -1,11 +1,11 @@
-name: Prova della 2.6.3
+name: Prova della 2.7
 on: { push: { branches: [prova-25] } }
 permissions: { contents: write }
-env: { PRIMA: 'b6649d4d' }
+env: { PRIMA: 'dc117544' }
 jobs:
   motori:
     if: ${{ !contains(github.event.head_commit.message, 'mirata') }}
-    strategy: { fail-fast: false, matrix: { os: [ubuntu-latest, macos-latest], m: [webkit, chromium], che: [itinerari, schermi, resto], exclude: [ { os: macos-latest, m: chromium } ] } }
+    strategy: { fail-fast: false, matrix: { os: [ubuntu-latest, macos-latest], m: [webkit, chromium], che: [itinerari, schermi, resto, leggera1, leggera2], exclude: [ { os: macos-latest, m: chromium } ] } }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     steps:
@@ -17,7 +17,7 @@ jobs:
           (cd "$T/e" && npm i --silent esbuild playwright && for k in 1 2 3; do npx playwright install --with-deps ${{ matrix.m }} >/dev/null && break; done)
           python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/e/partiora.html"; (cd "$T/prima" && python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/e/prima.html"); cp tools/prova/web/*.mjs "$T/e/lav/"; cp -r web "$T/e/web"
           cd "$T/e/lav"; export SW="$T/e/web/partiora-sw.js"
-          if [ ${{ matrix.che }} = itinerari ]; then for p in 1 2 3 4 5 6 7 8 9 10 11 12; do mkdir -p "$T/f/$p"; PARTI=$p node itinerari.mjs "$T/e/partiora.html" "$T/f/$p" ${{ matrix.m }} > "$T/f/itinerari-$p.log" 2>&1 || true; done; elif [ ${{ matrix.che }} = schermi ]; then for s in 320x568 360x740 844x390; do mkdir -p "$T/f/$s"; SCHERMO=$s PARTI=1,7,8 node itinerari.mjs "$T/e/partiora.html" "$T/f/$s" ${{ matrix.m }} > "$T/f/itinerari-7-$s.log" 2>&1 || true; done
+          if [ ${{ matrix.che }} = leggera1 ] || [ ${{ matrix.che }} = leggera2 ]; then for p in $([ ${{ matrix.che }} = leggera1 ] && echo 1 2 3 4 5 || echo 6 7 8 9); do mkdir -p "$T/f/$p"; PARTI=$p timeout 280 node leggera.mjs "$T/e/partiora.html" "$T/f/$p" ${{ matrix.m }} > "$T/f/leggera-$p.log" 2>&1 || true; done; elif [ ${{ matrix.che }} = itinerari ]; then for p in 1 2 3 4 5 6 7 8 9 10 11 12; do mkdir -p "$T/f/$p"; PARTI=$p node itinerari.mjs "$T/e/partiora.html" "$T/f/$p" ${{ matrix.m }} > "$T/f/itinerari-$p.log" 2>&1 || true; done; elif [ ${{ matrix.che }} = schermi ]; then for s in 320x568 360x740 844x390; do mkdir -p "$T/f/$s"; SCHERMO=$s PARTI=1,7,8 node itinerari.mjs "$T/e/partiora.html" "$T/f/$s" ${{ matrix.m }} > "$T/f/itinerari-7-$s.log" 2>&1 || true; done
           else for p in 1 2 3 4 5; do PARTE=$p node novita.mjs "$T/e/partiora.html" "$T/f" ${{ matrix.m }} "$T/e/prima.html" "$T/prima/web/partiora-sw.js" > "$T/f/novita-$p.log" 2>&1 || true; done
           node ritorno.mjs "$T/e/partiora.html" "$GITHUB_WORKSPACE/server/privacy.html" "$T/f" ${{ matrix.m }} > "$T/f/ritorno.log" 2>&1 || true; for p in auto campi; do node $p.mjs "$T/e/partiora.html" "$T/f" ${{ matrix.m }} > "$T/f/$p.log" 2>&1 || true; done; fi
       - if: always()
@@ -35,9 +35,9 @@ jobs:
       - run: |
           T="$RUNNER_TEMP"; mkdir -p "$T/e" "$T/p" "$T/f" "$T/prima"; git fetch -q --unshallow origin; git archive "$PRIMA" | tar x -C "$T/prima"
           (cd "$T/e" && npm i --silent esbuild playwright && for k in 1 2 3; do timeout 150 npx playwright install --with-deps webkit >/dev/null && break; done)
-          python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/p/v25.html"; (cd "$T/prima" && python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/p/v24.html"); sed 's/\(name="versione" content="\)70/\173/' "$T/p/v24.html" > "$T/p/v24b.html"; sha256sum "$T/p"/* > "$T/f/file.txt"
+          python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/p/v25.html"; (cd "$T/prima" && python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/p/v24.html"); sed 's/\(name="versione" content="\)72/\175/' "$T/p/v24.html" > "$T/p/v24b.html"; sha256sum "$T/p"/* > "$T/f/file.txt"
           mkdir -p "$T/e/lav" && cp tools/prova/web/*.mjs "$T/e/lav/"
-          VERSIONI=70,72,73 SOLO="${{ matrix.solo }}" node "$T/e/lav/punti.mjs" "$T/p" "$T/f" webkit || true
+          VERSIONI=72,74,75 SOLO="${{ matrix.solo }}" node "$T/e/lav/punti.mjs" "$T/p" "$T/f" webkit || true
       - if: always()
         run: bash tools/consegna-esiti.sh "$RUNNER_TEMP/f" punti-${{ matrix.n }}
         env: { TOKEN: '${{ github.token }}' }
@@ -68,7 +68,7 @@ jobs:
       - run: |
           T="$RUNNER_TEMP"; mkdir -p "$T/e/lav" "$T/f" "$T/prima"; curl -sS -m 12 -o /dev/null https://www.lenotedelfaro.it/app/nav/privacy.html || { echo "il sito non risponde da qui"; exit 0; }; git fetch -q --unshallow origin; git archive "$PRIMA" | tar x -C "$T/prima"
           (cd "$T/e" && npm i --silent esbuild playwright && for k in 1 2 3; do npx playwright install --with-deps chromium >/dev/null && break; done); python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/e/partiora.html"; (cd "$T/prima" && python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/e/prima.html"); cp tools/prova/web/*.mjs "$T/e/lav/"
-          cd "$T/e/lav"; RETE=3 node tempi-veri.mjs "$T/f" 2.6.2="$T/e/prima.html" 2.6.3="$T/e/partiora.html" || true
+          cd "$T/e/lav"; RETE=3 node tempi-veri.mjs "$T/f" 2.6.3="$T/e/prima.html" 2.7="$T/e/partiora.html" || true
       - if: always()
         run: if [ -n "$(ls -A "$RUNNER_TEMP/f")" ]; then bash tools/consegna-esiti.sh "$RUNNER_TEMP/f" tempi-${{ matrix.n }}; fi
         env: { TOKEN: '${{ github.token }}' }
