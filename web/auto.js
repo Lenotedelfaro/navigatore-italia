@@ -42,13 +42,15 @@ function prezzo(v, f = V.carbDi(v)) {
 }
 const lunghi = new WeakMap(), caselli = new WeakMap(), pedaggioDi = (r) => { let p = caselli.get(r); if (!p) caselli.set(r, p = pedaggi.pedaggio(r)); return p; };
 function lungo(v, r) { const c = lunghi.get(r), k = v.id + (v.m ?? 0); if (c?.k === k) return c.x; const x = V.lungo(v, r); lunghi.set(r, { k, x }); return x; }
+export { soldi };
 /** Stima di un percorso, con la strada dopo la sosta se c'è: { v, q, ped, tot, senza }. Senza un veicolo c'è solo il pedaggio. */
 export function costo(r, dopo) {
   if (S.opz.modo === 'piedi') return null; const l = [r, ...(dopo ? [dopo] : [])], v = inUso(), ped = l.reduce((s, x) => s + pedaggioDi(x).tot, 0), senza = l.some((x) => x.pedaggio && !pedaggioDi(x).tot);
   if (!v?.c) return { v: null, ped, senza }; const q = l.reduce((s, x) => s + lungo(v, x).tot, 0), p = prezzo(v); return { v, q, f: V.carbDi(v), p, ped, senza, tot: p ? q * p.p + ped : null };
 }
-export const circa = (c) => c.ped > 0 ? `pedaggio circa ${soldi(c.ped)}` : 'pedaggio';
-export const rigaCosto = (c) => c?.v ? [`${maiuscola(V.nomeCarb(c.f))}, circa ${quanti(c.q, c.f)}`, c.tot != null ? soldi(c.tot) : ''] : null;
+/** «diesel circa 5,5 litri» */
+export const litri = (c) => `${V.nomeCarb(c.f)} circa ${quanti(c.q, c.f)}`;
+export const nomeCarburante = (c) => maiuscola(V.nomeCarb(c.f));
 /** Le parole sotto gli itinerari: da dove viene la stima. */
 export function notaCosto(l) {
   const c = l.find((x) => x?.v); if (!c) return S.opz.modo === 'piedi' ? null : { t: 'Dimmi che veicolo hai e ti dico quanto spendi per ogni viaggio.', invito: true };

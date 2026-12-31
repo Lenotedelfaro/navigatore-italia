@@ -69,9 +69,9 @@ export const chiediTT = (via, chiave, u, { signal, corpo } = {}) => chiave === '
 async function tomtom(q, chiave, riquadri = []) {
   riquadri = [...(q.dietro ?? []), ...riquadri];
   const f = (p) => p[1].toFixed(6) + ',' + p[0].toFixed(6), u = new URLSearchParams({ traffic: 'true', instructionsType: 'text', language: 'it-IT', travelMode: { auto: 'car', moto: 'motorcycle', piedi: 'pedestrian' }[q.modo], routeType: q.panoramiche && q.modo !== 'piedi' ? 'thrilling' : 'fastest' });
-  for (const s of ['motorway', 'tollRoad', 'speedLimit']) u.append('sectionType', s);
+  for (const s of ['motorway', 'tollRoad', 'speedLimit', ...(q.code ? ['traffic'] : [])]) u.append('sectionType', s);
   if (q.modo !== 'piedi') { if (q.caselli) u.append('avoid', 'tollRoads'); if (q.autostrade) u.append('avoid', 'motorways'); if (!q.sterrate) u.append('avoid', 'unpavedRoads'); }
-  if (q.traghetti) u.append('avoid', 'ferries'); if (!q.panoramiche) u.append('maxAlternatives', '2');
+  if (q.traghetti) u.append('avoid', 'ferries'); if (!q.panoramiche) u.append('maxAlternatives', String(q.quanti ?? 2));
   // senza la direzione di marcia il servizio propone volentieri di tornare indietro
   if (q.direzione >= 0 && q.modo !== 'piedi') u.set('vehicleHeading', String(Math.round(q.direzione) % 360));
   const x = await chiediTT(`/routing/1/calculateRoute/${f(q.da)}:${f(q.a)}/json`, chiave, u, { signal: AbortSignal.timeout(q.attesa ?? 25000), corpo: riquadri.length ? { avoidAreas: { rectangles: riquadri.slice(0, 10).map(([s, w, n, e]) => ({ southWestCorner: { latitude: s, longitude: w }, northEastCorner: { latitude: n, longitude: e } })) } } : undefined }); if (!x.ok) throw new Error('traffico ' + x.status);
@@ -79,8 +79,8 @@ async function tomtom(q, chiave, riquadri = []) {
     const r = crea(o.legs.flatMap((l) => l.points.map((p) => [p.longitude, p.latitude]))); let li = 0, lt = 0;
     for (const i of o.guidance?.instructions ?? []) { const idx = Math.min(i.pointIndex, r.pts.length - 1); riempi(r, li, idx, lt, i.travelTimeInSeconds); li = idx; lt = i.travelTimeInSeconds; r.man.push({ tipo: i.maneuver.startsWith('ROUNDABOUT') ? 'rotatoria' : TT[i.maneuver] ?? 'dritto', idx, exit: i.roundaboutExitNumber ?? 0, via: i.street ?? '', ref: i.roadNumbers?.[0] ?? '' }); }
     r.secondi = o.summary.travelTimeInSeconds; r.ritardo = o.summary.trafficDelayInSeconds; riempi(r, li, r.pts.length - 1, lt, r.secondi);
-    for (const s of o.sections ?? []) { if (s.sectionType.startsWith('TOLL')) { r.pedaggio = true; (r.casello ??= new Array(r.pts.length).fill(false)).fill(true, s.startPointIndex + 1, s.endPointIndex + 1); } if (s.sectionType === 'MOTORWAY') r.autostrada = true; if (s.sectionType === 'SPEED_LIMIT') r.limit.fill(s.maxSpeedLimitInKmh ?? 0, s.startPointIndex + 1, s.endPointIndex + 1); }
-    return chiudi(r);
+    for (const s of o.sections ?? []) { if (s.sectionType.startsWith('TOLL')) { r.pedaggio = true; (r.casello ??= new Array(r.pts.length).fill(false)).fill(true, s.startPointIndex + 1, s.endPointIndex + 1); } if (s.sectionType === 'MOTORWAY') { r.autostrada = true; (r.mot ??= new Uint8Array(r.pts.length)).fill(1, s.startPointIndex + 1, s.endPointIndex + 1); } if (s.sectionType === 'TRAFFIC' && s.delayInSeconds > 0) (r.code ??= []).push({ i: s.startPointIndex, ritardo: s.delayInSeconds }); if (s.sectionType === 'SPEED_LIMIT') r.limit.fill(s.maxSpeedLimitInKmh ?? 0, s.startPointIndex + 1, s.endPointIndex + 1); }
+    chiudi(r); for (const c of r.code ?? []) c.at = r.cum[c.i] ?? 0; return r;
   });
 }
 // senza traffico vero i tempi seguono l'ora e il giorno: coefficienti ricavati dal confronto di 400 percorsi (come nell'app)
@@ -123,7 +123,7 @@ export class Vietate {
 export const divieti = (...v) => { const l = v.filter(Boolean); return l.length ? { lungo: (r, m) => l.flatMap((x) => x.lungo(r, m)) } : null; };
 /** Un percorso calcolato sul dispositivo, dal testo del motore dell'app. */
 export function daMotore(j) {
-  const r = crea(j.pts); r.time = j.t; r.limit = j.lim; r.sterrato = j.flag.map((f) => !!(f & 1)); r.man = j.man.map((m) => ({ tipo: m.tipo.toLowerCase(), idx: m.i, exit: m.uscita, via: m.via, ref: m.ref })); r.secondi = j.sec; r.casello = j.flag.map((f) => !!(f & 2)); r.pedaggio = r.casello.some(Boolean); r.autostrada = j.flag.some((f) => f & 4); chiudi(r); if (j.via) { r.via = j.via; r.ref = j.ref ?? ''; } return r;
+  const r = crea(j.pts); r.time = j.t; r.limit = j.lim; r.sterrato = j.flag.map((f) => !!(f & 1)); r.man = j.man.map((m) => ({ tipo: m.tipo.toLowerCase(), idx: m.i, exit: m.uscita, via: m.via, ref: m.ref })); r.secondi = j.sec; r.casello = j.flag.map((f) => !!(f & 2)); r.pedaggio = r.casello.some(Boolean); r.autostrada = j.flag.some((f) => f & 4); r.mot = Uint8Array.from(j.flag, (f) => f & 4 ? 1 : 0); r.motVero = true; chiudi(r); if (j.via) { r.via = j.via; r.ref = j.ref ?? ''; } return r;
 }
 /** Senza traffico: sul dispositivo se la regione è salvata, altrimenti in rete. Le scalinate che la mappa non conosce si evitano rifacendo il conto. */
 async function senzaTraffico(q, vietate, locale) {
@@ -161,19 +161,21 @@ export function tornaIndietro(r, rotta, scia = []) {
   if (!(rotta >= 0) || r.metri < 60) return false; const q = puntoA(r, Math.min(30, r.metri / 2)).p; if (dist(r.pts[0], q) > 8 && Math.abs(ang(rotta, dir(r.pts[0], q))) > 125) return true;
   return r.man.some((m) => m.tipo === 'inversione' && m.at < 60) || ripassa(r, scia) >= 90;
 }
+/** Quanto vale un percorso, in secondi: il tempo, oppure quello che conta per la strada scelta se chi chiede l'ha pesato. */
+const vale = (r) => r.peso ?? r.secondi;
 /** Fra più percorsi quello più veloce che va avanti, se non fa perdere più di [concessi] secondi rispetto a girarsi. */
-export function avanti(rs, rotta, scia, concessi) { const v = rs.reduce((a, b) => b.secondi < a.secondi ? b : a); if (!tornaIndietro(v, rotta, scia)) return v; const l = rs.filter((r) => !tornaIndietro(r, rotta, scia)); if (!l.length) return v; const a = l.reduce((x, y) => y.secondi < x.secondi ? y : x); return a.secondi <= v.secondi + concessi ? a : v; }
+export function avanti(rs, rotta, scia, concessi) { const v = rs.reduce((a, b) => vale(b) < vale(a) ? b : a); if (!tornaIndietro(v, rotta, scia)) return v; const l = rs.filter((r) => !tornaIndietro(r, rotta, scia)); if (!l.length) return v; const a = l.reduce((x, y) => vale(y) < vale(x) ? y : x); return vale(a) <= vale(v) + concessi ? a : v; }
 /**
  * Percorso nuovo a viaggio iniziato: si prosegue nella direzione di marcia finché costa poco più che girarsi. Se le proposte tornano tutte indietro
  * si chiede di nuovo chiudendo la strada alle spalle; se non c'è altro, ci si gira.
  */
 export async function daQui(q, chiave, vietate, locale, scia = [], concessi = 480) {
-  const x = await calcola(q, chiave, vietate, locale); if (!(q.direzione >= 0) || q.modo === 'piedi') return { ...x, r: x.rs.reduce((a, b) => b.secondi < a.secondi ? b : a) };
+  const pesa = (x) => { if (q.pesa) for (const r of x.rs) r.peso = q.pesa(r); return x; }, x = pesa(await calcola(q, chiave, vietate, locale)); if (!(q.direzione >= 0) || q.modo === 'piedi') return { ...x, r: x.rs.reduce((a, b) => vale(b) < vale(a) ? b : a) };
   const r = avanti(x.rs, q.direzione, scia, concessi); if (!tornaIndietro(r, q.direzione, scia) || /Torna indietro/.test(x.nota)) return { ...x, r };
   const g = q.direzione * K, p = q.da, c = Math.cos(p[1] * K), dietro = [18, 45].map((m) => { const o = p[0] - m * Math.sin(g) / (111320 * c), a = p[1] - m * Math.cos(g) / 111320, h = 9 / 111320; return [a - h, o - h / c, a + h, o + h / c]; });
   try { // le aree chiuse valgono per il servizio con il traffico; gli altri le ricevono come poligoni
-    const y = await calcola({ ...q, attesa: Math.min(q.attesa ?? 5000, 5000), dietro, escludi: [...(q.escludi ?? []), ...dietro.map(([s, w, n, e]) => [[w, s], [e, s], [e, n], [w, n], [w, s]])] }, chiave, vietate, locale), a = avanti(y.rs, q.direzione, scia, 0);
-    if (!tornaIndietro(a, q.direzione, scia) && a.secondi <= r.secondi + concessi) return { ...y, r: a };
+    const y = pesa(await calcola({ ...q, attesa: Math.min(q.attesa ?? 5000, 5000), dietro, escludi: [...(q.escludi ?? []), ...dietro.map(([s, w, n, e]) => [[w, s], [e, s], [e, n], [w, n], [w, s]])] }, chiave, vietate, locale)), a = avanti(y.rs, q.direzione, scia, 0);
+    if (!tornaIndietro(a, q.direzione, scia) && vale(a) <= vale(r) + concessi) return { ...y, r: a };
   } catch (e) { if (e.message === 'annullato') throw e; }
   return { ...x, r, gira: true };
 }
@@ -190,8 +192,8 @@ async function percorribili(q, chiave, vietate) {
 }
 export async function calcola(q, chiave, vietate, locale) {
   let rs, fonte, nota = '', dubbio = null; const piedi = q.modo === 'piedi'; // a piedi contano sentieri e scale, che OpenStreetMap conosce meglio
-  if (chiave && !piedi && navigator.onLine !== false && !q.soloQui) try { const x = await percorribili(locale?.copre(q.da) && locale.copre(q.a) ? { attesa: 9000, ...q } : q, chiave, vietate); if (x.chiusa) dubbio = x; else { rs = x.rs; fonte = 'traffico'; nota = x.nota ?? ''; } } catch (e) { console.warn(e); }
-  if (!rs?.length) try { ({ rs, fonte, nota } = await senzaTraffico(q, vietate, locale));
+  if (chiave && !piedi && navigator.onLine !== false && !q.soloQui) try { const x = await percorribili(locale?.copre(q.da) && locale.copre(q.a) ? { attesa: 9000, ...q } : q, chiave, vietate); if (x.chiusa) dubbio = x; else { rs = x.rs; fonte = 'traffico'; nota = x.nota ?? ''; } } catch (e) { if (q.soloTraffico) throw e; console.warn(e); }
+  if (q.soloTraffico && !rs) throw new Error('traffico'); if (!rs?.length) try { ({ rs, fonte, nota } = await senzaTraffico(q, vietate, locale));
     if (dubbio) { // partenza o arrivo dove le auto non entrano: stesso viaggio dalla prima strada aperta, di nuovo con il traffico
       // se bisogna girarsi, o se nemmeno questo la evita, l'avviso di chi lo ha calcolato deve arrivare com'è
       const gira = nota.includes('Torna indietro'); if (!gira && !nota.startsWith('Attenzione')) nota = `Il percorso con il traffico passava per ${dubbio.chiusa}: questo la evita, ma i tempi sono senza traffico.`; const da = rs[0].pts[0], a = rs[0].pts.at(-1), lontano = dist(da, q.da);
@@ -202,6 +204,15 @@ export async function calcola(q, chiave, vietate, locale) {
   const v = rs.reduce((a, b) => b.secondi < a.secondi ? b : a), c = rs.reduce((a, b) => b.metri < a.metri ? b : a);
   for (const r of rs) r.nome = r === v ? 'Più veloce' : !r.pedaggio && v.pedaggio ? 'Senza pedaggio' : r === c && r.metri < v.metri * .95 ? 'Più corto' : 'Alternativa';
   return { rs, fonte, nota };
+}
+/**
+ * Le altre strade da mettere accanto alle prime: senza pedaggi, e senza pedaggi né autostrade. Si chiedono una alla volta, perché il servizio con il traffico
+ * accetta poche richieste al secondo e il motore del dispositivo ne fa una sola. [arrivano] riceve ogni gruppo di percorsi appena c'è.
+ */
+export async function altre(q, chiave, vietate, locale, primi, arrivano, vivo = () => true) {
+  if (q.modo === 'piedi' || q.panoramiche) return; const l = [];
+  if (!q.caselli && primi.some((r) => r.pedaggio)) l.push({ caselli: true }); if (!q.autostrade && primi.some((r) => r.autostrada || r.pedaggio)) l.push({ caselli: true, autostrade: true });
+  for (const x of l) for (let volta = 0; volta < 2 && vivo(); volta++) try { const { rs, fonte } = await calcola({ ...q, ...x, quanti: 3, alternative: 0, primo: null }, chiave, vietate, locale); if (vivo()) arrivano(rs, fonte, x); break; } catch (e) { if (e.message === 'annullato' || !vivo()) return; console.warn('altre strade', e); await new Promise((f) => setTimeout(f, 1200)); }
 }
 export const puntoA = (r, at) => { let i = 1; while (i < r.pts.length - 1 && r.cum[i] < at) i++; const a = r.pts[i - 1], b = r.pts[i], l = r.cum[i] - r.cum[i - 1], t = l ? Math.max(0, Math.min(1, (at - r.cum[i - 1]) / l)) : 0; return { p: [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], dir: dir(a, b) }; };
 
