@@ -4,7 +4,7 @@ permissions: { contents: write }
 jobs:
   leggera:
     if: ${{ contains(github.event.head_commit.message, 'mirata') }}
-    strategy: { fail-fast: false, matrix: { include: [ { os: ubuntu-latest, p: 'gps' }, { os: ubuntu-24.04, p: 'gps' } ] } }
+    strategy: { fail-fast: false, matrix: { include: [ { os: ubuntu-latest, p: 'gps' }, { os: ubuntu-24.04, p: '8' }, { os: ubuntu-latest, p: '8 4' }, { os: macos-latest, p: '1 2 3' }, { os: macos-latest, p: '4 5 6' }, { os: macos-latest, p: '7 8 9' } ] } }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
