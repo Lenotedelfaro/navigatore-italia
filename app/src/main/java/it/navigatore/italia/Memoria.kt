@@ -93,6 +93,15 @@ class Memoria(c: Context) {
     private var _carb by mutableStateOf(p.getInt("carburante", 0))
     /** Il carburante dell'auto: 0 benzina, 1 diesel, 2 GPL, 3 metano. */
     var carburante: Int get() = _carb; set(v) { _carb = v; put("carburante", v) }
+    private var _conta by mutableStateOf(p.getString("conta", "equilibrio")!!); private var _palazzi by mutableStateOf(p.getString("palazzi", "auto")!!); private var _curve by mutableStateOf(p.getString("curve", "normale")!!)
+    /** Che cosa conta di più nella scelta della strada: tempo, equilibrio oppure spesa. */
+    var conta: String get() = _conta; set(v) { _conta = v; put("conta", v) }
+    /** Palazzi 3D e satellite in viaggio: auto (solo in città), sempre oppure mai. */
+    var palazzi: String get() = _palazzi; set(v) { _palazzi = v; put("palazzi", v) }
+    /** Avvisi per curve e discese: normale, tornanti oppure spenti. */
+    var curve: String get() = _curve; set(v) { _curve = v; put("curve", v) }
+    /** Il viaggio in corso, per riprenderlo se il telefono chiude l'app; vuoto se non ce n'è. */
+    var riprendi: String get() = p.getString("riprendi", "")!!; set(v) { put("riprendi", v) }
     private var _batt by mutableStateOf(p.getString("batteria", "auto")!!)
     /** Risparmio di batteria: auto, sempre oppure mai. */
     var batteria: String get() = _batt; set(v) { _batt = v; put("batteria", v) }

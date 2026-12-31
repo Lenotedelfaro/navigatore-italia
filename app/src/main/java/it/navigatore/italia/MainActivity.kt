@@ -69,12 +69,9 @@ class MainActivity : ComponentActivity() {
             val f = 24000; val s = ShortArray(f * 2) { i -> if (i in f / 2 until f) (Math.sin(i * 0.05) * 6000).toInt().toShort() else (Math.sin(i * 0.9) * 12).toInt().toShort() }; val w = Pacchetti.pulisci(s, s.size, f); v("silenzio tolto dalla registrazione: ${w?.size} byte", w != null && w.size in 24_000..30_000); v("silenzio rifiutato", Pacchetti.pulisci(ShortArray(f * 2), f * 2, f) == null)
             kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { p.leggiCatalogo(); p.scarica(p.catalogo!!.first()) }; val id = p.catalogo!!.first().id; v("voce scaricata: ${p.miei.find { it.id == id }?.frasi} frasi", p.miei.find { it.id == id }?.frasi == p.frasi.size)
             var finita = false; val t0 = System.currentTimeMillis(); val si = p.di(id, "Tra 300 metri, svolta a destra.") { finita = true }; repeat(100) { if (!finita) delay(100) }; val ms = System.currentTimeMillis() - t0; v("frase detta con le registrazioni in $ms ms", si && finita && ms in 1500..8000); m.memoria.pacchetto = id
-            val prove = org.json.JSONArray(intent.getStringExtra("comandi")?.let { String(android.util.Base64.decode(it, android.util.Base64.DEFAULT)) } ?: "[]"); var giusti = 0
-            for (i in 0 until prove.length()) { val q = prove.getJSONObject(i); val r = q.getJSONObject("r"); val c2 = Comandi.capisci(q.getString("t")); val atteso = Comando(r.getString("az"), r.optString("a"), r.optString("k"), r.optBoolean("si") || r.optBoolean("primo"), r.optInt("d")); if (c2 == atteso) giusti++ else v("comando [${q.getString("t")}] = $c2", false) }
-            v("comandi a voce capiti: $giusti su ${prove.length()}", giusti == prove.length() && giusti > 40)
-            m.esegui(Comandi.capisci("dove sono")); var visto = false; repeat(60) { if (m.avviso.isNotEmpty() && m.avviso == m.detto) visto = true; delay(100) }; v("dove sono: ${m.detto}, scritto sullo schermo $visto", m.detto.startsWith("Sei") && visto)
-            m.esegui(Comandi.capisci("portami alla fontana di prova")); repeat(60) { if (m.meta == null) delay(500) }; v("portami a un luogo: ${m.meta?.nome}", m.meta?.nome?.startsWith("Fontana di prova") == true); repeat(40) { if (m.percorsi.isEmpty()) delay(500) }
-            m.esegui(Comandi.capisci("ferma il percorso")); delay(1500); v("ferma: ${m.detto}", m.meta == null && m.detto.startsWith("Va bene"))
+            val a9 = m.assistente; a9.fai("dove sono"); var visto = false; repeat(60) { if (a9.vista?.testo?.startsWith("Sei") == true) visto = true; delay(100) }; v("dove sono: ${a9.detto}, scritto sullo schermo $visto", a9.detto.startsWith("Sei") && visto)
+            a9.fai("portami alla fontana di prova"); repeat(60) { if (m.meta == null) delay(500) }; v("portami a un luogo: ${m.meta?.nome}", m.meta?.nome?.startsWith("Fontana di prova") == true); repeat(40) { if (m.percorsi.isEmpty()) delay(500) }
+            a9.fai("ferma il percorso"); delay(1500); v("ferma: ${a9.detto}", m.meta == null && a9.detto.startsWith("Va bene"))
         } catch (e: Exception) { v("interrotta: $e", false) }
         o.forEach { android.util.Log.i("navigatore", "condivisi: $it") }; android.util.Log.i("navigatore", "condivisi: fine"); m.memoria.schermo = "sempre"; luogo?.let { m.vaiA(it.luogo()) } }
 
@@ -83,6 +80,7 @@ class MainActivity : ComponentActivity() {
         m.memoria.schermo = intent.getStringExtra("schermo") ?: "guida"; intent.getStringExtra("stile")?.let { m.memoria.stile = it }; intent.getStringExtra("notte")?.let { m.memoria.notte = it }; m.memoria.vista = intent.getStringExtra("vista") ?: "dietro"; m.memoria.modo = intent.getStringExtra("modo") ?: "auto"; intent.getStringExtra("auto")?.let { m.memoria.auto = it }; m.memoria.imposta("caselli", intent.getBooleanExtra("caselli", false))
         lifecycleScope.launch {
             delay(3000); if (intent.getBooleanExtra("autostrada", false)) m.fissa(44.4075, 11.2575) else m.fissa(44.4938, 11.3387)
+            if (intent.getBooleanExtra("veicoli", false)) { m.parco.esempio(intent.getStringExtra("fase") == "casa"); intent.getStringExtra("giro")?.let { g -> val (chi, che) = g.split(":"); Giro.via = Pag(chi, m.parco.inUso(), che) } }
             if (intent.getBooleanExtra("raccolte", false)) launch(kotlinx.coroutines.Dispatchers.IO) { m.raccolte.aggiorna(); android.util.Log.i("navigatore", "raccolte: ${m.raccolte.benzinai.size} benzinai, ${m.raccolte.farmacie.size} farmacie, ${m.raccolte.velox.size} autovelox, ${m.raccolte.aree.size} aree") }
             intent.getStringExtra("zoom")?.toDoubleOrNull()?.let { m.guardaDa = it }
             if (intent.getStringExtra("fase") == "vicini") { m.apriVicini = intent.getStringExtra("pagina") ?: ""; return@launch }

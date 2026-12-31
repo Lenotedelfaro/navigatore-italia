@@ -64,8 +64,12 @@ public final class Planner {
 
   /** Solo il servizio con il traffico, e solo strade che si possono fare: errore se non risponde o se non ce ne sono. */
   public Result soloTraffico(RouteRequest q) throws Exception {
-    Result r = new Result(); r.routes = TomTomRouter.route(conDietro(q), tomtomKey); r.source = "TRAFFICO"; if (r.routes.isEmpty() || q.mode != RouteRequest.Mode.PIEDI && (vietate != null || segnalate != null) && !percorribili(q, r)) throw new Exception("Nessuna strada aperta."); label(r.routes); return r;
+    Result r = new Result(); r.routes = TomTomRouter.route(conDietro(q), tomtomKey); r.source = "TRAFFICO"; if (r.routes.isEmpty() || q.mode != RouteRequest.Mode.PIEDI && (vietate != null || segnalate != null) && !percorribili(q, r)) throw new Exception("Nessuna strada aperta.");
+    if (q.avoidZtl && q.mode != RouteRequest.Mode.PIEDI && ztl != null) { List<Route> l = new ArrayList<>(); for (Route x : r.routes) if (!inZtl(q, x)) l.add(x); r.routes = l; if (l.isEmpty()) throw new Exception("Passano tutte da una ZTL."); }
+    label(r.routes); return r;
   }
+  /** Attraversa una ZTL che non è quella della partenza o dell'arrivo. */
+  private boolean inZtl(RouteRequest q, Route x) { for (double[] p : ztl.near(min(x.lat), min(x.lon), max(x.lat), max(x.lon))) if (!Geo.inside(q.toLat, q.toLon, p) && !Geo.inside(q.fromLat, q.fromLon, p) && crosses(x, p)) return true; return false; }
   private static RouteRequest conDietro(RouteRequest q) { if (q.dietro.isEmpty()) return q; RouteRequest c = q.copy(); c.riquadri = new ArrayList<>(q.dietro); c.riquadri.addAll(q.riquadri); return c; }
   private static RouteRequest conAree(RouteRequest q) { if (q.dietro.isEmpty()) return q; RouteRequest c = q.copy(); for (double[] d : q.dietro) c.exclude.add(new double[]{d[1], d[0], d[3], d[0], d[3], d[2], d[1], d[2], d[1], d[0]}); return c; }
 

@@ -33,7 +33,6 @@ android {
     flavorDimensions += "canale"
     productFlavors {
         create("sito") { dimension = "canale"; buildConfigField("boolean", "DA_SITO", "true") }
-        // i numeri del Play stanno sempre sopra quelli del sito: chi ha l'app del sito può passare a quella del Play
         create("play") { dimension = "canale"; buildConfigField("boolean", "DA_SITO", "false"); versionCode = 1000 + numero }
     }
     // nel file per Google Play ci sono tutti i processori: è il Play che manda a ogni telefono solo il suo

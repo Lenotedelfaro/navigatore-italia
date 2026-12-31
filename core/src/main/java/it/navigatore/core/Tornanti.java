@@ -81,6 +81,8 @@ public final class Tornanti {
     }
     public List<Curva> tutte() { return tutte; }
     public List<Curva> forti() { return forti; }
+    /** Fin dove si è guardato, in metri. */
+    public double fino() { return fin; }
     /** Tre o più curve forti, a meno di 400 metri una dall'altra, sono una serie: si annuncia una volta sola. */
     private static void raduna(List<Curva> l) {
       for (int i = 0; i < l.size();) { int j = i + 1; while (j < l.size() && l.get(j).da - l.get(j - 1).a <= 400) j++; List<Curva> g = new ArrayList<>(l.subList(i, j)); int t = 0, nt = 0; for (Curva c : g) if (c.tipo.equals("tornante")) nt++;

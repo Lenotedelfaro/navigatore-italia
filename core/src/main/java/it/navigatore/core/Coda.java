@@ -27,6 +27,13 @@ public final class Coda {
     Maneuver prima = null; for (Maneuver m : r.maneuvers) if (m.at <= at) prima = m; if (prima != null) x.maneuvers.add(copia(prima, 0)); for (Maneuver m : r.maneuvers) if (m.at > at) x.maneuvers.add(copia(m, m.index - k + 1));
     x.offline = r.offline; x.finish(); if (!segni) x.toll = r.toll; x.seconds = secondi; x.delay = -1; x.label = r.label; return x;
   }
+  /** Secondi che mancano da quel punto, secondo il percorso. */
+  public static double manca(Route r, double at) { int k = tratto(r, at); double l = r.cum[k] - r.cum[k - 1]; return Math.max(0, r.seconds - r.time[k - 1] - (l > 0 ? (r.time[k] - r.time[k - 1]) * (at - r.cum[k - 1]) / l : 0)); }
+  private static int tratto(Route r, double at) { int k = 1; while (k < r.size() - 1 && r.cum[k] <= at) k++; return k; }
+  /** Il tempo che manca diventa quello di adesso, senza toccare la strada né le indicazioni. */
+  public static boolean correggi(Route r, double at, double secondi) {
+    double m = manca(r, at), k = secondi / m; if (!(m > 60) || !(k > .4 && k < 4)) return false; double t0 = r.seconds - m; for (int i = tratto(r, at); i < r.size(); i++) if (r.time[i] > t0) r.time[i] = t0 + (r.time[i] - t0) * k; r.seconds = t0 + secondi; return true;
+  }
   private static Maneuver copia(Maneuver m, int i) { Maneuver k = new Maneuver(m.type, i); k.exit = m.exit; k.street = m.street; k.ref = m.ref; return k; }
   /** La stessa strada, quasi metro per metro. */
   public static boolean stessa(Route a, Route b) { return Math.abs(a.meters - b.meters) < Math.max(150, a.meters * .02) && Itinerari.comune(a, b) > .95; }

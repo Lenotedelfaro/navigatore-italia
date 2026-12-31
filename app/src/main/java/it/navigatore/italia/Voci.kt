@@ -93,6 +93,8 @@ class Voci(private val app: Application, private val m: Memoria) {
     /** Risposta a un comando: si dice anche con la voce della guida spenta. */
     fun rispondi(t: String) { zitto(); di(t) }
     private fun di(t: String) { regola(); if (m.pacchetto.isNotEmpty()) { prendi(); if (pacchetti.di(m.pacchetto, t) { molla() }) return }; if (!ok) return; prendi(); tts?.speak(t, TextToSpeech.QUEUE_ADD, android.os.Bundle().apply { putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, volume); putInt(TextToSpeech.Engine.KEY_PARAM_SESSION_ID, canale) }, "g${SystemClock.elapsedRealtime()}") }
+    /** Vero mentre sta parlando. */
+    val parlando get() = tts?.isSpeaking == true || pacchetti.parla
     fun zitto() { tts?.stop(); pacchetti.zitto(); molla() }
     fun usa(id: String) { m.pacchetto = id; prova() }
     fun chiudi() { tts?.shutdown() }

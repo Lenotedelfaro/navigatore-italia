@@ -25,6 +25,9 @@ public final class NavEngine {
   /** Percorso rifatto mentre si guida: niente "Parti da", solo le svolte e, se serve, l'invito a girarsi. */
   public NavEngine ripresa() { ripresa = true; return this; }
   private boolean ripresa;
+  /** Il percorso finisce a una sosta: non si dice “a destinazione”. */
+  public boolean tappa;
+  private String allaSosta(String t) { return !tappa || t == null ? t : t.replace("arriverai a destinazione", "arriverai alla sosta").replaceFirst("ei arrivato( a destinazione)?", "ei arrivato alla sosta"); }
   /** La direzione viene anche dal giroscopio: una svolta sbagliata si riconosce prima. */
   public boolean preciso;
 
@@ -75,7 +78,7 @@ public final class NavEngine {
       s.next = r.maneuvers.get(k);
       s.toNext = Math.max(0, s.next.at - along);
       if (k + 1 < r.maneuvers.size()) s.after = r.maneuvers.get(k + 1);
-      if (!s.offRoute && offCount == 0) s.say = speech(k, s, speed);
+      if (!s.offRoute && offCount == 0) s.say = allaSosta(speech(k, s, speed));
     }
     s.arrived = s.remainingMeters < (mode == RouteRequest.Mode.PIEDI ? 12 : 25);
     return s;

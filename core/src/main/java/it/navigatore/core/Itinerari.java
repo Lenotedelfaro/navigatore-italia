@@ -23,7 +23,7 @@ public final class Itinerari {
   public static final class Voce { public Route r; public double q, tot = Double.NaN, ped; public int curve; public boolean senza;
     public Voce(Route r, double tot, double ped, boolean senza) { this.r = r; this.tot = tot; this.ped = ped; this.senza = senza; q = quota(r)[0]; if (r.tratti == null) curve = curve(r); else for (Route t : r.tratti) curve += curve(t); } }
   /** Una strada proposta: [k] dà il colore, [anche] dice che cosa altro è la consigliata. */
-  public static final class Scelta { public String k, nome, anche; public Voce x; Scelta(String k, String nome, String anche, Voce x) { this.k = k; this.nome = nome; this.anche = anche; this.x = x; } }
+  public static final class Scelta { public String k, nome, anche; public Voce x; public Scelta(String k, String nome, String anche, Voce x) { this.k = k; this.nome = nome; this.anche = anche; this.x = x; } }
 
   private static final Pattern A = Pattern.compile("^(A|RA)\\s?\\d.*"), E = Pattern.compile("^(E|T)\\s?\\d.*");
   private static final Map<Route, double[]> quote = java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());

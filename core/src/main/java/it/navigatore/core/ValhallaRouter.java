@@ -20,6 +20,19 @@ public final class ValhallaRouter {
     return parse(Http.post(server + "/route", request(q), Math.min(20000, q.attesa + 5000)), q.mode);
   }
 
+  /** Per ogni posto {lat, lon}: secondi per arrivarci e quanto si allunga il viaggio passando di lì, null se non ci si arriva. */
+  public static double[][] tempi(RouteRequest q, List<double[]> l, int attesa) throws IOException {
+    Map<String, Object> f = new LinkedHashMap<>(); f.put("max_road_class", "primary"); f.put("exclude_ramp", true); List<Object> posti = new ArrayList<>(), a = new ArrayList<>(), da = new ArrayList<>(); // un bar accanto all'autostrada non si raggiunge dall'autostrada: vale la via da cui si entra
+    for (double[] p : l) { Map<String, Object> m = punto(p[0], p[1]); m.put("search_filter", f); posti.add(m); } a.add(punto(q.toLat, q.toLon)); Map<String, Object> qui = punto(q.fromLat, q.fromLon); if (q.heading >= 0 && q.mode != RouteRequest.Mode.PIEDI) { qui.put("heading", Math.round(q.heading) % 360); qui.put("heading_tolerance", 60); } da.add(qui);
+    List<Object> mete = new ArrayList<>(posti); mete.addAll(a); Map<String, Object> scelta = Json.obj(Json.parse(request(q))); List<Object> va = Json.arr(matrice(scelta, da, mete, attesa).get(0)), poi = matrice(scelta, posti, a, attesa); double dritto = tempo(va.get(l.size())); double[][] o = new double[l.size()][];
+    for (int i = 0; i < l.size(); i++) { double x = tempo(va.get(i)), y = tempo(Json.arr(poi.get(i)).get(0)); if (x > 0 && y >= 0) o[i] = new double[]{x, dritto > 0 ? Math.max(0, x + y - dritto) : 0}; } return o;
+  }
+  private static Map<String, Object> punto(double la, double lo) { Map<String, Object> m = new LinkedHashMap<>(); m.put("lat", la); m.put("lon", lo); return m; }
+  private static double tempo(Object x) { return Json.num(Json.obj(x).get("time"), -1); }
+  private static List<Object> matrice(Map<String, Object> scelta, List<Object> da, List<Object> a, int attesa) throws IOException {
+    Map<String, Object> m = new LinkedHashMap<>(); m.put("sources", da); m.put("targets", a); m.put("costing", scelta.get("costing")); m.put("costing_options", scelta.get("costing_options")); return Json.arr(Json.obj(Json.parse(Http.post(server + "/sources_to_targets", Json.write(m), attesa))).get("sources_to_targets"));
+  }
+
   static String request(RouteRequest q) {
     Map<String, Object> r = new LinkedHashMap<>();
     List<Object> loc = new ArrayList<>();
