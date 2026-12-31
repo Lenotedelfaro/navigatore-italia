@@ -1,7 +1,7 @@
 OK   telefono-1-casa
      esiti: Piazza Maggiore Bologna | Bologna | Piazza Maggiore Bologna | Centro commerciale, Piazza Maggiore, Bologna | Radical - Luggage Storage Bologna Piazza Maggiore | 2 Via Caduti di Cefalonia, Bologna | 3 Store Bologna Via Indipendenza ang. Piazza Maggiore | Abbigliamento, Via dell'Indipendenza, 1, Bolog
 OK   telefono-2-cerca
-     esiti: Monte alle Croci - piazzale Michelangelo | Chiesa, Via San Salvatore Monte Alle Croci, Firenze | Piazzale Michelangelo Chiesa San Miniato A Monte | Chiesa, Firenze 52, Firenze | Piazzale Michelangelo | Piazza, Piazzale Michelangelo, Firenze | Piazzale Michelangelo | Luogo storico, Firenze 52, Firenz
+     esiti: Monte alle Croci - piazzale Michelangelo | Chiesa, Via San Salvatore Monte Alle Croci, Firenze | Piazzale Michelangelo | Piazza, Piazzale Michelangelo, Firenze | Piazzale Michelangelo Chiesa San Miniato A Monte | Chiesa, Firenze 52, Firenze | Piazzale Michelangelo | Luogo storico, Firenze 52, Firenz
      percorsi: Monte alle Croci - piazzale Michelangelo | Auto | Moto | A piedi | Consigliato | 1 h 17 | 22,77 € | 107 km, autostrada | Bilanciato | 1 h 37 | 20,34 € | 110 km, +20 min | Cerco altre strade… | Pedaggio circa 9,40 €, diesel circa 6,3 litri | 85% autostrada, 8 curve strette | Perché: arrivi 20 min prima con 2,43 € in più. | Parti | Confronta | Simula |  | Costo stimato per l’Auto di prova, con il diesel a 2,129 €. Il pedaggio è compreso, ed è una stima anche quello. |  | Evita caselli | Evita auto
 OK   telefono-3-firenze
      percorsi: Monte alle Croci - piazzale Michelangelo | Auto | Moto | A piedi | Consigliato | 2 h 21 | 13,22 € | 116 km, +2 min | Più veloce | 2 h 19 | 12,80 € | 109 km, il più veloce | Meno curve | 2 h 43 | 15,39 € | 136 km, +24 min | Senza pedaggio, diesel circa 6,2 litri | per SP325, 151 curve strette | Perché: 37 curve strette in meno, con 2 min in più. | Parti | Confronta | Simula |  | Costo stimato per l’Auto di prova, con il diesel a 2,129 €. |  | Evita caselli | Evita autostrade | Panoramiche | Sterr
@@ -31,3 +31,5 @@ OK   telefono-7-fermate
 OK   telefono-7-tabacchi
 OK   telefono-8-strada
 OK   telefono-9-strada-notte
+OK   telefono-10-alto
+     strada fatta, punti: 58
