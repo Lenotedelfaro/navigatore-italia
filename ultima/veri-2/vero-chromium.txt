@@ -1,22 +1,22 @@
     === Foggia
-    prime strade dopo 3.6 s, tutte dopo 3.8 s, richieste [200,200]
-    {"n":"Consigliato","anche":"","min":82,"km":123,"A":63,"ped":7.7,"tot":22.45,"curve":1,"via":"A16","ritardo":0}
-    {"n":"Più corto","anche":"","min":99,"km":114,"A":28,"ped":3.5,"tot":16.62,"curve":19,"via":"SS90","ritardo":78}
-    {"n":"No autostrade","anche":"","min":113,"km":153,"A":0,"ped":0,"tot":16.93,"curve":8,"via":"SS7","ritardo":0}
+    prime strade dopo 1.6 s, tutte dopo 2.6 s, richieste [200,200]
+    {"n":"Consigliato","anche":"","min":81,"km":123,"A":63,"ped":7.7,"tot":22.17,"curve":1,"via":"A16","ritardo":0}
+    {"n":"Più corto","anche":"","min":95,"km":114,"A":28,"ped":3.5,"tot":16.28,"curve":19,"via":"SS90","ritardo":61}
+    {"n":"No autostrade","anche":"","min":109,"km":153,"A":0,"ped":0,"tot":16.97,"curve":8,"via":"SS7","ritardo":0}
 OK  con il traffico di adesso
 OK  itinerari: 3 strada in comune, a coppie: 0.35 0.33 0.05
 OK  ognuno con la sua spesa
 OK  la più veloce è in autostrada: 63 %
 OK  quella senza autostrade non ne ha, e non paga
-    Arrivo alle 21:23 Strade: A16 (78 km), SS655 (34 km) Pedaggio circa 7,70 €, diesel circa 7,0 litri 63% autostrada, scorrevole, poche curve Perché: arrivi 17 min prima con 5,83 € in più.
-OK  in viaggio su «Consigliato»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":25,"restava":62,"mia":63,"ritardo":0,"altre":[80,67,111],"giri":[4],"s":0.9}
+    Arrivo alle 22:44 Strade: A16 (78 km), SS655 (34 km) Pedaggio circa 7,70 €, diesel circa 6,9 litri 63% autostrada, scorrevole, poche curve Perché: arrivi 14 min prima con 5,90 € in più.
+OK  in viaggio su «Consigliato»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":25,"restava":61,"mia":61,"ritardo":0,"altre":[75,66,109],"giri":[4],"s":0.7}
     proposta: nessuna proposta richieste [200,200]
-OK  toccando l’ora di arrivo: ["Consigliato 1 h 03 98 km più veloce A16, SS655 Carburante 11,75 € Pedaggio 6,10 € strada attuale *","Alternativa 1 h 07 100 km +5 min A16, SP105, SS655 Carburante 11,75 € Pedaggio 6,10 €","Più corto 1 h 20 90 km +17 min A16, SS90 Carburante 10,19 € Pedaggio 1,90 €","Alternativa 1 h 27 107 km +25 min A16, SP119, SS655 Carburante 12,40 € Pedaggio 3,90 €"] prime strade in 2490 ms, tutte in 2494 ms, richieste 1
-OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 21:08
-    prime strade dopo 0.8 s, tutte dopo 1.2 s, richieste [200,200]
-OK  in viaggio su «No autostrade»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":31,"restava":86,"mia":87,"ritardo":0,"altre":[109,108,129],"giri":[4],"s":1}
+OK  toccando l’ora di arrivo: ["Consigliato 1 h 01 98 km più veloce A16, SS655 Carburante 11,55 € Pedaggio 6,10 € strada attuale *","Alternativa 1 h 06 100 km +4 min A16, SP105, SS655 Carburante 11,56 € Pedaggio 6,10 €","Più corto 1 h 15 90 km +14 min A16, SS90 Carburante 9,96 € Pedaggio 1,90 €","Alternativa 1 h 26 107 km +25 min A16, SP119, SS655 Carburante 12,21 € Pedaggio 3,90 €"] prime strade in 1589 ms, tutte in 1592 ms, richieste 1
+OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 22:29
+    prime strade dopo 0.8 s, tutte dopo 1.5 s, richieste [200,200]
+OK  in viaggio su «No autostrade»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":31,"restava":84,"mia":84,"ritardo":0,"altre":[104,106,127],"giri":[4],"s":1}
     proposta: nessuna proposta richieste [200,200]
-OK  toccando l’ora di arrivo: ["Consigliato 1 h 27 122 km stesso tempo SS7, SS7dir c, SS655 Carburante 13,57 € Pedaggio 0 € strada attuale *","Più veloce 1 h 26 109 km più veloce SS7, SS303, A16, SS655 Carburante 12,67 € Pedaggio 2,00 €","Alternativa 1 h 48 121 km +22 min SS7, SS303, SS655 Carburante 13,74 € Pedaggio 0 €","Via SS90 1 h 49 117 km +22 min SS7, SPexSS91, SS90 Carburante 13,29 € Pedaggio 0 €"] prime strade in 2238 ms, tutte in 2242 ms, richieste 2
-OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 21:27
-    prime strade dopo 1.1 s, tutte dopo 1.1 s, richieste [200,200]
-OK  da un altro punto si resta senza autostrade né pedaggi [[108,0,false,9733.182360533523],[106,0,false,9755.695079734487],[115,11,false,11146.51012295466]]
+OK  toccando l’ora di arrivo: ["Consigliato 1 h 24 122 km stesso tempo SS7, SS7dir c, SS655 Carburante 13,60 € Pedaggio 0 € strada attuale *","Più veloce 1 h 24 109 km più veloce SS7, SS303, A16, SS655 Carburante 12,67 € Pedaggio 2,00 €","Via SS90 1 h 44 117 km +20 min SS7, SPexSS91, SS90 Carburante 13,25 € Pedaggio 0 €","Alternativa 1 h 46 121 km +22 min SS7, SS303, SS655 Carburante 13,74 € Pedaggio 0 €"] prime strade in 3890 ms, tutte in 3894 ms, richieste 2
+OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 22:47
+    prime strade dopo 0.8 s, tutte dopo 1.5 s, richieste [200,200]
+OK  da un altro punto si resta senza autostrade né pedaggi [[101,0,false,9455.905480040112],[106,0,false,9583.584375482904],[112,11,false,10918.625541849455]]
