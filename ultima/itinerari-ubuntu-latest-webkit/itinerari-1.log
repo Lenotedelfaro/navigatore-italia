@@ -3,7 +3,7 @@ OK  il primo è il consigliato, c’è quello senza autostrade
 OK  sulla mappa quattro colori diversi {"mia":["#1450ff"],"altre":["#0a7d3c","#c2185b","#d96400"]}
 OK  ogni riquadro ha il colore della sua strada ["#1450ff","#0a7d3c","#c2185b","#d96400"]
 OK  tempo, spesa e chilometri in ogni riquadro: Consigliato 1 h 01 12,58 € 84 km, bilanciato Autostrada 50 min 19,24 € 92 km, il più veloce Via SP10 1 h 34 9,14 € 86 km, +44 min No autostrade 1 h 15 9,23 € 87 km, +25 min
-OK  sulla mappa i cartellini con il tempo: 3
+NO  sulla mappa i cartellini con il tempo: 0
 OK  niente tagliato, Parti si vede senza scorrere {"largo":true,"tagliati":[],"parti":635,"alto":664,"mappa":186}
 OK  toccando il riquadro la strada passa in primo piano
 OK  e sotto c’è la spiegazione: Senza pedaggio, diesel circa 4,3 litri per SS7, scorrevole, poche curve
@@ -16,4 +16,4 @@ OK  in guida una linea sola, del colore del tema {"mia":["tema"],"altre":[]}
 OK  i ricalcoli evitano autostrade e caselli, senza cambiare le impostazioni
 OK  a parità di resto si riprende la strada scelta
 OK  fuori strada si ricalcola senza autostrade {"chieste":2,"g":{"m":100650,"at":100,"resta":5490,"ref":"SS91","ped":false}}
-TUTTO BENE 18
+SBAGLIATE 1 su 18
