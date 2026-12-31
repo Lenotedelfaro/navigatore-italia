@@ -1,0 +1,14 @@
+/api.php?dati=prezzi.json
+/api.php?dati=turni.json
+/api.php?dati=strada.json
+/api.php?dati=farmacie.json
+/api.php?dati=vietate.bin
+/api.php?dati=impostazioni.json
+/api.php?dati=tariffe.json
+/api.php?dati=prezzi.json
+/api.php?dati=turni.json
+/api.php?dati=strada.json
+/api.php?dati=farmacie.json
+/api.php?dati=vietate.bin
+/api.php?dati=impostazioni.json
+/api.php?dati=tariffe.json
