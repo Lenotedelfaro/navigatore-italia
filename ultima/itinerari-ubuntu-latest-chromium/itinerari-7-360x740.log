@@ -1,0 +1,10 @@
+OK  il cruscotto ha le dimensioni di sempre: barra 360 204, tachi 56 63, arrivo 75 37, resta 75 16, b-voce 44 48, b-fine 87 46
+OK  toccando l’ora di arrivo si vedono le strade da qui, con quella di adesso segnata ["Consigliato 48 min 19,13 € 90 km, autostrada strada attuale *","Bilanciato 1 h 12,46 € 82 km, +11 min per la SS401","No autostrade 1 h 32 9,00 € 84 km, +44 min per la SP10"]
+OK  intanto la guida continua sulla sua strada
+OK  ci stanno senza scorrere e senza parole tagliate []
+OK  toccare quella di adesso non cambia niente
+OK  toccarne un’altra cambia strada: Bilanciato 1 h 12,46 € 82 km, +11 min per la SS401 {"m":82124,"at":0,"resta":3578,"ref":"SS401","ped":true} Nuovo percorso: arrivo alle 14:13
+OK  dopo il cambio è segnata quella nuova ["Consigliato 48 min 19,12 € 90 km, autostrada per l’A16","Bilanciato 1 h 12,45 € 82 km, +11 min strada attuale *","No autostrade 1 h 32 8,99 € 84 km, +44 min per la SP10"]
+OK  senza il servizio lo dice e la guida resta: Itinerari Consigliato 1 h 44 20,85 € 131 km, più autostrada per l’A16 Cerco altre strade… Sulla strada di adesso arrivi alle 14:13. Toccane un’altra per seguirla.
+OK  chi viaggia senza autostrade ritrova la sua strada ["Consigliato 50 min 19,24 € 92 km, autostrada per l’A16","Bilanciato 1 h 01 12,58 € 84 km, +11 min per la SS401","Via SP10 1 h 34 9,14 € 86 km, +44 min per la SP10","No autostrade 1 h 15 9,23 € 87 km, +25 min strada attuale *"] richieste 4
+TUTTO BENE 9
