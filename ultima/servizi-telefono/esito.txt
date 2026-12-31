@@ -1,17 +1,17 @@
 OK   telefono-1-casa
      esiti: Piazza Maggiore Bologna | Bologna | Piazza Maggiore Bologna | Centro commerciale, Piazza Maggiore, Bologna | Radical - Luggage Storage Bologna Piazza Maggiore | 2 Via Caduti di Cefalonia, Bologna | 3 Store Bologna Via Indipendenza ang. Piazza Maggiore | Abbigliamento, Via dell'Indipendenza, 1, Bolog
 OK   telefono-2-cerca
-     esiti: Piazzale Michelangelo Chiesa San Miniato A Monte | Chiesa, Firenze 52, Firenze | Monte alle Croci - piazzale Michelangelo | Chiesa, Via San Salvatore Monte Alle Croci, Firenze | Piazzale Michelangelo | Piazza, Piazzale Michelangelo, Firenze | Piazzale Michelangelo | Luogo storico, Firenze 52, Firenz
-     percorsi: Piazzale Michelangelo Chiesa San Miniato A Monte | Auto | Auto di prova | Moto | A piedi | Consigliato | 1 h 11 | 112 km | più veloce | A1 | Carburante | 14,14 € | Pedaggio | 9,90 € |  | Qui non ho trovato altre strade che abbiano senso. |  | Parti | Simula | Evita caselli | Evita autostrade | Panoramiche | Sterrate: evita | Evita traghetti | Arrivo alle 21:25 | Strade: Viale Sandro Pertini (4,1 km), A1 (97 km), Via Senese (4 km) | Pedaggio circa 9,90 €, diesel circa 6,6 litri | 88% autostrada, 
+     esiti: Piazzale Michelangelo | Piazza, Piazzale Michelangelo, Firenze | Monte alle Croci - piazzale Michelangelo | Chiesa, Via San Salvatore Monte Alle Croci, Firenze | Piazzale Michelangelo Chiesa San Miniato A Monte | Chiesa, Firenze 52, Firenze | Piazzale Michelangelo | Luogo storico, Firenze 52, Firenz
+     percorsi: Piazzale Michelangelo | Auto | Auto di prova | Moto | A piedi | Consigliato | 1 h 14 | 115 km | più veloce | A1 | Carburante | 14,64 € | Pedaggio | 9,90 € | Meno spesa | 1 h 27 | 112 km | +13 min | A1, SP131, SS65 | Carburante | 13,62 € | Pedaggio | 6,90 € | Parti | Confronta | Simula | Evita caselli | Evita autostrade | Panoramiche | Sterrate: evita | Evita traghetti | Arrivo alle 22:36 | Strade: Viale Sandro Pertini (4,1 km), A1 (97 km), Via Senese (4 km) | Pedaggio circa 9,90 €, diesel circa 
 OK   telefono-3-firenze
-     percorsi: Piazzale Michelangelo Chiesa San Miniato A Monte | Auto | Auto di prova | Moto | A piedi | Consigliato | 2 h 07 | 113 km | più veloce | SS65bis, SS65 | Carburante | 12,96 € | Via SP325 | 2 h 16 | 127 km | +9 min | SP325, SR325, SS719 | Carburante | 14,20 € | Meno curve | 2 h 24 | 137 km | +17 min | SS64var, SS64, SR66 | Carburante | 15,03 € | Parti | Confronta | Simula | Evita caselli | Evita autostrade | Panoramiche | Sterrate: evita | Evita traghetti | Arrivo alle 22:22 | Strade: SS65bis (10 k
+     percorsi: Piazzale Michelangelo | Auto | Auto di prova | Moto | A piedi | Consigliato | 1 h 56 | 111 km | più veloce | SS65bis, SS65 | Carburante | 12,71 € | Via SP325 | 2 h 12 | 130 km | +15 min | SP325, SR325, SS719 | Carburante | 14,33 € | Meno curve | 2 h 19 | 139 km | +23 min | SS64var, SS64, SR66 | Carburante | 15,19 € | Parti | Confronta | Simula | Evita caselli | Evita autostrade | Panoramiche | Sterrate: evita | Evita traghetti | Arrivo alle 23:19 | Strade: SS65bis (10 km), SS65 (84 km), Via Bolo
 OK   telefono-4-senza-caselli
      cartello: 1,3 km | Viale Giosuè Carducci
 OK   telefono-5-guida
      dati: benzinai 21184, farmacie 16892, velox 5100, aree 2223
      Benzinai: Esso | 1,6 km, Benzina 1,839 | 2,099 | del 30/12 | Api-Ip | 2,7 km, Benzina 1,789 | 2,079 | del 29/12 | AF Petroli | 1,8 km, Benzina 1,845 servito | 2,097 | servito | Q8 | 1,1 km, Benzina 1,839 | 2,119 | del 29/12 | Q8 | 3,4 km, Benzina 1,817 | 2,077 | del 30/
 OK   telefono-7-benzinai
-     Farmacie: Farmacia della Stazione Centrale | Aperta fino alle 23:00 | 1,2 km, Viale Pietro Pietramellara 20/2b | Chiama | Carracci | Aperta 24 ore | 1,6 km, Via de' Carracci 2/10b | Chiama | Comunale | Aperta fino alle 20:30 | 2,4 km, Via Andrea Costa 156 | Comunale Mur
+     Farmacie: Farmacia della Stazione Centrale | Aperta fino alle 23:00 | 1,2 km, Viale Pietro Pietramellara 20/2b | Chiama | Carracci | Aperta 24 ore | 1,6 km, Via de' Carracci 2/10b | Chiama | Dr. Max | Aperta fino alle 22:30 | 2,7 km, Via degli Orti 16 | Farmacia della S
 OK   telefono-7-farmacie
      Stazioni: Bologna Centrale | 1,2 km, Bologna | Bologna Centrale | 1,4 km, Bologna | Bologna Zanolini | 1,4 km, Bologna | Bologna San Vitale | 2,4 km, Bologna | Bologna Rimesse | 2,5 km, Bologna | Bologna San Vitale | 2,5 km, Via Anna Grassetti, Bologna | Bologna Fiere |
 OK   telefono-7-stazioni
@@ -32,6 +32,6 @@ OK   telefono-7-tabacchi
 OK   telefono-8-strada
 OK   telefono-9-strada-notte
 OK   telefono-10-alto
-     strada fatta, punti: 58
+     strada fatta, punti: 57
 OK   telefono-17-prezzi
 OK   accesso-resta
