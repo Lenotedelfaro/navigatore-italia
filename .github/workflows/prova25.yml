@@ -16,38 +16,6 @@ jobs:
           python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/e/partiora.html"; (cd "$T/prima" && python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/e/prima.html"); cp tools/prova/web/*.mjs "$T/e/lav/"; cp -r web "$T/e/web"
           cd "$T/e/lav"; export SW="$T/e/web/partiora-sw.js"
           for p in 1 2 3 4 5; do (PARTE=$p node novita.mjs "$T/e/partiora.html" "$T/f" ${{ matrix.m }} "$T/e/prima.html" "$T/prima/web/partiora-sw.js" > "$T/f/novita-$p.log" 2>&1 || true); done
-          (node ritorno.mjs "$T/e/partiora.html" "$GITHUB_WORKSPACE/server/privacy.html" "$T/f" ${{ matrix.m }} > "$T/f/ritorno.log" 2>&1 || true); for p in auto campi; do node $p.mjs "$T/e/partiora.html" "$T/f" ${{ matrix.m }} > "$T/f/$p.log" 2>&1 || true; done
       - if: always()
         run: |
-          cd "$RUNNER_TEMP/f" && rm -rf profilo-* && git init -q -b prove-252-avviso-${{ matrix.os }}-${{ matrix.m }} && git add -A && git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Prova 2.5.2" && git push -fq "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" HEAD
-  punti:
-    strategy: { fail-fast: false, matrix: { include: [ { n: 1, solo: 'passaggio dalla versione di prima,ritorno alla versione di prima' }, { n: 2, solo: 'regione,sosta' }, { n: 3, solo: 'regione,senza rete' }, { n: 4, solo: 'regione,menu,riapertura' }, { n: 5, solo: 'regione,grafica,elenco' } ] } }
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - run: |
-          T="$RUNNER_TEMP"; mkdir -p "$T/e" "$T/p" "$T/f" "$T/prima"; git fetch -q --unshallow origin; git archive 'e490b5d' | tar x -C "$T/prima"
-          (cd "$T/e" && npm i --silent esbuild playwright && for k in 1 2 3; do timeout 150 npx playwright install --with-deps webkit >/dev/null && break; done)
-          python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/p/v25.html"; (cd "$T/prima" && python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/p/v24.html"); sed 's/\(name="versione" content="\)62/\165/' "$T/p/v24.html" > "$T/p/v24b.html"; sha256sum "$T/p"/* > "$T/f/file.txt"
-          mkdir -p "$T/e/lav" && cp tools/prova/web/*.mjs "$T/e/lav/"
-          SOLO="${{ matrix.solo }}" node "$T/e/lav/punti.mjs" "$T/p" "$T/f" webkit || true
-      - if: always()
-        run: |
-          cd "$RUNNER_TEMP/f" && rm -rf profilo-* && git init -q -b prove-252-punti-${{ matrix.n }} && git add -A && git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Prova 2.5.2" && git push -fq "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" HEAD
-  servizi:
-    strategy: { fail-fast: false, matrix: { formato: [pc, telefono] } }
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - run: |
-          T="$RUNNER_TEMP"; mkdir -p "$T/h" "$T/e" && (cd "$T/e" && npm i --silent esbuild)
-          python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/e/partiora.html"
-          pip install -q playwright && playwright install --with-deps chromium >/dev/null
-          FORMATO=${{ matrix.formato }} python3 tools/prova-html.py "$T/e/partiora.html" "$T/h"
-      - if: always()
-        run: |
-          cd "$RUNNER_TEMP/h" && git init -q -b prove-252-servizi-${{ matrix.formato }} && git add -A && git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Prova 2.5.2" && git push -fq "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" HEAD
+          cd "$RUNNER_TEMP/f" && rm -rf profilo-* && git init -q -b prove-252b-avviso-${{ matrix.os }}-${{ matrix.m }} && git add -A && git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Prova 2.5.2" && git push -fq "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" HEAD
