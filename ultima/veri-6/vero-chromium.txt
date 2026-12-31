@@ -1,0 +1,19 @@
+    === Foggia
+    prime strade dopo 3.6 s, tutte dopo 3.6 s, richieste [200]
+    {"n":"Consigliato","anche":"Bilanciato","min":106,"km":116,"A":27,"ped":3.5,"tot":16.89,"curve":19,"via":"SS90","ritardo":54}
+    {"n":"Autostrada","anche":"","min":86,"km":127,"A":61,"ped":7.7,"tot":22.8,"curve":2,"via":"A16","ritardo":14}
+    {"n":"Via SS7","anche":"","min":121,"km":156,"A":0,"ped":0,"tot":17.18,"curve":14,"via":"SS7","ritardo":3}
+    {"n":"No autostrade","anche":"","min":119,"km":119,"A":0,"ped":0,"tot":13.5,"curve":25,"via":"SS90","ritardo":14}
+OK  con il traffico di adesso
+OK  itinerari: 4 strada in comune, a coppie: 0.37 0.03 0.71 0.3 0.15 0.03
+OK  ognuno con la sua spesa
+OK  quello in autostrada lo è davvero: 61 %
+OK  quello senza autostrade non ne ha, e non paga
+    Pedaggio circa 3,50 €, diesel circa 6,4 litri 27% autostrada, scorrevole, 19 curve strette Perché: 20 min in più, ma spendi 5,91 € in meno.
+OK  in viaggio su «Consigliato»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":23,"restava":84,"mia":85,"ritardo":40,"code":[[22,40]],"altre":[65,69,114],"giri":[4],"s":1.2}
+    proposta: nessuna proposta richieste [200,200]
+    prime strade dopo 2.3 s, tutte dopo 2.3 s, richieste [200]
+OK  in viaggio su «No autostrade»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":31,"restava":90,"mia":93,"ritardo":145,"code":[[13,145]],"altre":[116,113,135],"giri":[4],"s":1}
+    proposta: nessuna proposta richieste [200,200]
+    prime strade dopo 2.3 s, tutte dopo 2.3 s, richieste [200]
+OK  da un altro punto si resta senza autostrade né pedaggi [[114,0,false,10045.754553842893],[112,0,false,10158.111347963319],[120,11,false,11443.510495988747]]
