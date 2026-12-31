@@ -1,12 +1,12 @@
 === paese [58,"traffico",{"sigla":"","nome":"Strada Statale 16"}]
-«voglio fare una sosta in farmacia» 1.6 s: Farmacia a Occhiobello, tra 3,6 chilometri, non so se è aperta: 7 minuti in più. Ci fermiamo?
-«sosta dal benzinaio» 1.7 s: Energas, tra 4,3 chilometri, Diesel a 2,094 servito: senza allungare. Ci fermiamo?
-«il benzinaio più economico» 0.7 s: Energas, tra 4,3 chilometri, Diesel a 2,094 servito: senza allungare. Ci fermiamo?
-«fermati al primo bar» 0.8 s: Caffetteria Panta Rei, tra 14 chilometri: senza allungare. Ci fermiamo?
+«voglio fare una sosta in farmacia» 5.1 s: Farmacia a Guarda Veneta, tra 18 chilometri, non so se è aperta: un minuto in più. Ci fermiamo?
+«sosta dal benzinaio» 2.6 s: Energas, tra 4,3 chilometri, Diesel a 2,094 servito: senza allungare. Ci fermiamo?
+«il benzinaio più economico» 1.9 s: Energas, tra 4,3 chilometri, Diesel a 2,094 servito: senza allungare. Ci fermiamo?
+«fermati al primo bar» 2.1 s: Caffetteria Panta Rei, tra 14 chilometri: senza allungare. Ci fermiamo?
 «sosta in area di servizio» 0.1 s: Lungo la strada non trovo aree di servizio
-«dov’è il pronto soccorso» 2.0 s: Città della Salute "Cittadella San Rocco", tra 12 chilometri: ci arrivi in 14 minuti. Ci fermiamo?
-«mi serve un bancomat» 1.9 s: Bancomat Banca Popolare di Vicenza, tra 3,6 chilometri: 6 minuti in più. Ci fermiamo?
-«evita le autostrade» 0.1 s: Davanti a te non ci sono autostrade. Se la strada cambia, le evito.
+«dov’è il pronto soccorso» 2.4 s: Città della Salute "Cittadella San Rocco", tra 12 chilometri: ci arrivi in 14 minuti. Ci fermiamo?
+«mi serve un bancomat» 1.4 s: Bancomat Intesa Sanpaolo, tra 18 chilometri: un minuto in più. Ci fermiamo?
+«evita le autostrade» 0.6 s: Davanti a te non ci sono autostrade. Se la strada cambia, le evito.
     [{"km":49,"min":40,"autostrada":[0,0],"pagate":[0,0],"fonte":"traffico"}]
 «quanto mi costerà il viaggio» 0.1 s: Circa 5 euro e 30 di diesel, nessun pedaggio. Finora hai speso quasi niente
 «quanto carburante consumerò» 0.1 s: Circa 2,5 litri di diesel in tutto. Finora quasi niente
@@ -14,4 +14,4 @@
 «c’è traffico» 0.1 s: La strada è scorrevole
 «ripeti» 0.1 s: Tra 250 metri, alla rotatoria prendi la prima uscita per SS16 Via Nazionale
 «dove sono» 0.1 s: Sei in Strada Statale 16, a Occhiobello
-«portami a Firenze piazza della Signoria» 0.6 s: Cambio destinazione: Piazza della Signoria, Firenze. Va bene?
+«portami a Firenze piazza della Signoria» 0.7 s: Cambio destinazione: Piazza della Signoria, Firenze. Va bene?
