@@ -16,7 +16,7 @@ OK  rifornimento salvato {"e":50,"p":1.689,"l":29.6,"dove":"Distributore Prova, 
 OK  per la stessa sosta non lo richiede
 OK  a un altro distributore chiede di nuovo
 OK  ripartendo la domanda sparisce
-OK  e torna quando ci si ferma: Hai fatto benzina? Alle 15:58 ti sei fermato da Altro Prova, Ariano Irpino. Diesel a 1,699
+OK  e torna quando ci si ferma: Hai fatto benzina? Alle 16:31 ti sei fermato da Altro Prova, Ariano Irpino. Diesel a 1,699
 OK  No la chiude
 OK  dopo due No nello stesso posto non chiede più
 OK  importo e prezzo a mano: Salva, 20,3 litri
@@ -30,14 +30,23 @@ OK  propone di unire la Panda a quella che c’è già
 OK  mostra i chilometri che non tornano
 OK  da guardare: niente esce dai bordi 
 OK  importati: niente esce dai bordi 
-OK  importati 13 righe in 2 veicoli, il furgone resta fuori [[["Fiat Panda 4x4 1.3 MultiJet",0],["Scooter Prova 150",1]],{"auto":"ef8af44be528","dal":{"auto":1798728655},"m":1798728655168},101200]
+OK  importati 13 righe in 2 veicoli, il furgone resta fuori [[["Fiat Panda 4x4 1.3 MultiJet",0],["Scooter Prova 150",1]],{"auto":"ae8f8eee2779","dal":{"auto":1798730639},"m":1798730639297},101200]
 OK  lo stesso file un’altra volta non fa doppioni
 OK  totale del 2026: 1.044,75 €
 OK  riepilogo: niente esce dai bordi 
 OK  file salvato PartiOra-veicoli-2026-12-31.json con 13 righe e senza viaggi
 OK  riletto su un telefono vuoto: tutto come prima
 OK  dopo aver ricaricato ci sono ancora i veicoli
-OK  percorso con il costo: Consigliato 1 h 16 21,48 € 107 km, il più veloce
-OK  percorso con il costo: Meno spesa 1 h 37 19,14 € 110 km, +21 min
-OK  con i litri: Arrivo alle 17:07 Pedaggio circa 9,40 €, diesel circa 7,2 litri 85% autostrada, 7 curve strette Perché: arrivi 21 min prima con 2,33 € in più. | Arrivo alle 17:28 Pedaggio circa 6,90 €, diesel circa 7,2 litri 59% autostrada, il resto su altre strade, 20 curve strette
+OK  percorso con il costo: Consigliato 1 h 17 21,45 € 107 km, il più veloce
+OK  percorso con il costo: Meno spesa 1 h 39 19,15 € 110 km, +22 min
+OK  con i litri: Arrivo alle 17:41 Pedaggio circa 9,40 €, diesel circa 7,1 litri 85% autostrada, 7 curve strette Perché: arrivi 22 min prima con 2,29 € in più. | Arrivo alle 18:02 Pedaggio circa 6,90 €, diesel circa 7,3 litri 59% autostrada, il resto su altre strade, 20 curve strette
 OK  e con il pedaggio stimato
+OK  si dice che è una stima
+OK  i soldi spesi crescono e non calano mai: 0 0.02 0.09 0.14 0.23 0.28 0.36 0.41 0.49 0.55
+OK  con scritto pedaggio incluso
+OK  pagina dei consumi: Consumi del viaggio Verso Firenze, con la Fiat Panda 4x4 1.3 MultiJet 0,59 € spesi finora, 0,3 litri 21,38 € in tutto fino a Firenze, 7,1 litri 7,0 litri ogni 100 km, adesso 7,9 litri ogni 100 km, media del viaggio 635 km autonomia adesso 540 km autonomia a Fi
+OK  consumi: niente esce dai bordi 
+OK  finita la guida la casella sparisce
+OK  la simulazione non entra nei conti veri
+OK  in città niente pedaggio: Consigliato 7 min 0,39 € 2,3 km, il più veloce
+OK  a piedi nessun costo: Più veloce 20 min 1,6 km, il più veloce
