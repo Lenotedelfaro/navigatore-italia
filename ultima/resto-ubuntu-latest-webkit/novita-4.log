@@ -1,0 +1,7 @@
+OK  senza versioni nuove nessun avviso
+NO  ERRORE NotReadableError: The I/O read operation failed.
+OK  se la rete cade lo dice
+OK  e PartiOra continua a funzionare
+OK  Riprova la scarica
+OK  e si apre
+SBAGLIATE 1
