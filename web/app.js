@@ -1136,9 +1136,9 @@ function proponi(b, mia, at, guadagno, costoMio) {
   domanda(titolo, 'Cambia strada', () => { if (!guida) return; if (S.qui && passaDa(b, S.qui, b.metri) < 40 && !(guida.at - at > 5000)) { turno++; cambia(b, 'traffico'); avviso(`Nuovo percorso: arrivo alle ${oraBreve(Date.now() + b.secondi * 1000)}`); } else rifai(S.qui, S.rotta); }, 'Resto qui', null, 25, testo); proposta = { r: b, nodo: $('#domanda').firstChild }; disegna(); parla(`${titolo}. ${testo}`);
 }
 setInterval(() => vigila(), 15000);
-/** Gli itinerari anche mentre si guida, da dove si è adesso: si apre toccando l'ora di arrivo, così il cruscotto resta com'è. Toccarne uno cambia strada. */
+/** Gli itinerari anche mentre si guida, da dove si è adesso (qui si chiedono più alternative, perché fra loro ci sia anche la strada che si sta facendo): si apre toccando l'ora di arrivo, così il cruscotto resta com'è. Toccarne uno cambia strada. */
 async function inViaggio() {
-  const r = guida?.r; if (!r || S.opz.modo === 'piedi') return; const T0 = 'Itinerari', at = guida.at, lungo = puntoA(r, at), su = demo || guida.su || !S.qui, p = su ? lungo.p : S.qui, dir = Math.round((su ? lungo.dir : S.rotta) + 360) % 360, o = { ...S.opz, attesa: 12000 }, k = chiaveT(), reg = regioni.calcolo() ? regioni : null;
+  const r = guida?.r; if (!r || S.opz.modo === 'piedi') return; const T0 = 'Itinerari', at = guida.at, lungo = puntoA(r, at), su = demo || guida.su || !S.qui, p = su ? lungo.p : S.qui, dir = Math.round((su ? lungo.dir : S.rotta) + 360) % 360, o = { ...S.opz, quanti: 5, attesa: 12000 }, k = chiaveT(), reg = regioni.calcolo() ? regioni : null;
   const vivo = () => guida?.r === r && D.open && D.dataset.pagina === T0, nota1 = (t) => el('p', { className: 'nota', textContent: t }); let mia = null, tutte = [], f = fonte, l = [];
   const prendi = (v) => { D.close(); if (v.x.r === mia || !guida) return; const b = v.x.r; if (guida.r !== r) { avviso('Nel frattempo il percorso è cambiato: riapri gli itinerari.'); return; } if (!demo && !(S.qui && passaDa(b, S.qui, b.metri) < 40)) { avviso('Il bivio è già passato: resti sulla strada di prima.'); return; } turno++; decidi(v, l, b); cambia(b, f); avviso(`Nuovo percorso: arrivo alle ${oraBreve(Date.now() + b.secondi * 1000)}`); };
   const mostra = () => {
