@@ -1,0 +1,14 @@
+solo il sito (base): 216 ms (da 209 a 488), 0 kB (0 in rete), stato 200
+strade chiuse segnalate: 519 ms (da 219 a 1489), 0 kB (0 in rete), stato 200
+lungo, com’è (3 strade): 2321 ms (da 1626 a 3580), 652 kB (0 in rete), stato 200
+lungo, una strada sola: 476 ms (da 350 a 621), 130 kB (0 in rete), stato 200,429
+lungo, due strade: 1056 ms (da 1020 a 1075), 353 kB (0 in rete), stato 200
+lungo, 3 strade senza istruzioni: 1577 ms (da 1559 a 1586), 569 kB (0 in rete), stato 200
+medio, com’è (3 strade): 1177 ms (da 1151 a 1203), 528 kB (0 in rete), stato 200
+medio, una strada sola: 474 ms (da 426 a 604), 132 kB (0 in rete), stato 200
+medio, due strade: 972 ms (da 927 a 992), 360 kB (0 in rete), stato 200
+medio, 3 strade senza istruzioni: 1108 ms (da 1093 a 1127), 465 kB (0 in rete), stato 200
+corto, com’è (3 strade): 450 ms (da 433 a 467), 64 kB (0 in rete), stato 200
+corto, una strada sola: 380 ms (da 346 a 392), 18 kB (0 in rete), stato 200
+corto, due strade: 1419 ms (da 402 a 3404), 34 kB (0 in rete), stato 200
+corto, 3 strade senza istruzioni: 435 ms (da 426 a 458), 42 kB (0 in rete), stato 200
