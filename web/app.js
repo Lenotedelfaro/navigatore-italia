@@ -1366,7 +1366,7 @@ async function postiDavanti(k, eco) {
   }
   if (!l.length) l = (await postiQui(k, q.p)).slice(0, 8); if (l.length < 2 || navigator.onLine === false) return l.slice(0, 2);
   const t = await tempiSosta({ ...opzioni(), da: q.p, direzione: versoOra(q), a: lontano }, l.map((x) => x.p)).catch((e) => { console.warn('tempi delle soste', e.message); return null; }); if (!t?.some(Boolean)) return l.slice(0, urgente ? 3 : 2);
-  const costo = (x) => !x ? 1e9 : urgente ? x.va : x.piu + x.va * .3; return l.map((x, i) => [costo(x.k === 'aree' ? { va: (x.at - at) / 28, piu: 60 } : t[i]), x]).sort((a, b) => a[0] - b[0]).slice(0, 1).map((x) => x[1]);
+  const costo = (x) => !x ? 1e9 : urgente ? x.va : x.piu + x.va * .3; return l.map((x, i) => [costo(x.k === 'aree' ? { va: (x.at - at) / 28, piu: 60 } : t[i]), x]).sort((a, b) => a[0] - b[0]).slice(0, 2).map((x) => x[1]); // fra i due migliori decide la strada vera, con il traffico
 }
 /** Quanto si allunga il viaggio passando di lì, con la strada vera: { metri, va, piu }. */
 async function deviazione(x) {
