@@ -33,6 +33,12 @@ private const val VUOTO = """{"type":"FeatureCollection","features":[]}"""
 class MappaView(ctx: Context, private val m: Motore, /** Vero sullo schermo dell'auto: lì l'inquadratura è sua e i margini li dice Android Auto. */ private val inAuto: Boolean = false) : FrameLayout(ctx), Choreographer.FrameCallback {
     /** La parte libera da schede e tasti, in pixel; sul telefono non serve. */
     var libera2: android.graphics.Rect? = null
+    /** Sullo schermo dell'auto giorno e notte li decide l'auto; null sul telefono. */
+    var notteAuto: Boolean? = null
+    private val notte get() = notteAuto ?: m.notte
+    private val nomeStile get() = m.stileDi(notte)
+    /** I margini in pixel quando la mappa segue l'auto sul suo schermo: sinistra, alto, destra, basso. */
+    private fun bordi(quota: Double): DoubleArray? { val r = libera2?.takeIf { inAuto && it.width() > 40 && it.height() > 40 } ?: return null; return doubleArrayOf(r.left.toDouble(), r.top + r.height() * quota, (width - r.right).coerceAtLeast(0).toDouble(), (height - r.bottom).coerceAtLeast(0).toDouble()) }
     private var segueSua = true
     /** La mappa segue l'auto. */
     var segue: Boolean get() = if (inAuto) segueSua else m.segue; set(v) { if (inAuto) segueSua = v else m.segue = v }
@@ -60,13 +66,13 @@ class MappaView(ctx: Context, private val m: Motore, /** Vero sullo schermo dell
         mappa.getMapAsync { x ->
             map = x; mappa.addOnDidFinishRenderingFrameListener { intera, _, _ -> disegnati++; if (intera) completa = System.nanoTime() }
             x.setMaxPitchPreference(60.0)
-            x.uiSettings.apply { isCompassEnabled = false; isLogoEnabled = false; attributionGravity = Gravity.BOTTOM or Gravity.START; setAttributionMargins(12, 0, 0, 12) }
+            x.uiSettings.apply { isCompassEnabled = false; isLogoEnabled = false; isAttributionEnabled = !inAuto /* in auto la scritta è nel quadro */; attributionGravity = Gravity.BOTTOM or Gravity.START; setAttributionMargins(12, 0, 0, 12) }
             x.moveCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng(42.3, 12.5)).zoom(4.8).build()))
             x.addOnCameraMoveStartedListener { r -> if (r == MapLibreMap.OnCameraMoveStartedListener.REASON_API_GESTURE) { segue = false; tocco() } }
             x.addOnCameraMoveListener { if (!segue && !libera && mossa) toccata = System.nanoTime() }; x.addOnCameraIdleListener { mossa = false; cartellini() }
             x.addOnMapLongClickListener { p -> m.vaiA(Luogo("Punto sulla mappa", "", p.latitude, p.longitude)); true }
             x.addOnMapClickListener { p -> if (!toccaPunto(x, p) && (m.guida != null || !toccaLuogo(x, p))) { if (m.punti.menu.not()) m.punti.chiudi(); m.toccaMappa(p.latitude, p.longitude) }; true }
-            aggiornaStile(); if (!inAuto) chiediAllaMappa(x)
+            aggiornaStile(); if (inAuto || !m.auto) domande()
             m.contaCartelli = { prima -> stile?.let { s -> val l = s.layers.filterIsInstance<org.maplibre.android.style.layers.SymbolLayer>().filter { it.id.startsWith("sigle-strade") }; if (prima) l.forEach { it.setProperties(org.maplibre.android.style.layers.PropertyFactory.symbolSpacing(420f)) }
                 postDelayed({ val v = try { x.queryRenderedFeatures(android.graphics.RectF(0f, 0f, width.toFloat(), height.toFloat()), *l.map { it.id }.toTypedArray()) } catch (e: Exception) { emptyList() }; android.util.Log.i("navigatore", "cartelli ${if (prima) "prima" else "adesso"}: " + v.groupingBy { it.getStringProperty("ref") }.eachCount() + " zoom %.1f".format(java.util.Locale.ROOT, x.cameraPosition.zoom)) }, if (prima) 9000 else 100) } }
         }
@@ -117,11 +123,11 @@ class MappaView(ctx: Context, private val m: Motore, /** Vero sullo schermo dell
     /** Ricarica lo stile se è cambiato qualcosa. */
     fun aggiornaStile() {
         val x = map ?: return
-        val json = m.stileMappa()
+        val json = m.stileMappa(nomeStile)
         if (json == caricato) return
         caricato = json; stile = null
         x.setStyle(Style.Builder().fromJson(json)) { s -> stile = s; inviati.clear(); m.mappaPronta = true; dati() }
-        veicolo.notte(m.notte)
+        veicolo.notte(notte)
     }
 
     /** Percorso, alternative e segnalini. */
@@ -148,7 +154,7 @@ class MappaView(ctx: Context, private val m: Motore, /** Vero sullo schermo dell
     }
 
     /** La mappa sotto è scura: di notte o con le foto dal satellite. */
-    private val scura get() = m.notte || m.stile.startsWith("satellite")
+    private val scura get() = notte || nomeStile.startsWith("satellite")
     /** Le categorie che la mappa disegna da sé non sanno stare lungo il percorso: in viaggio si vedono solo se si è chiesto di vedere tutto attorno. */
     private fun altri(s: Style) { val tutto = !(m.guida != null && m.punti.strada); for (y in s.layers) { val id = y.id; if (!id.startsWith("utile-")) continue; val k = id.removePrefix("utile-").substringBefore('-'); val si = m.punti.acceso(k) && (tutto || k == "iscritti"); y.setProperties(PropertyFactory.visibility(if (si) Property.VISIBLE else Property.NONE)) } }
 
@@ -230,7 +236,7 @@ class MappaView(ctx: Context, private val m: Motore, /** Vero sullo schermo dell
         x.animateCamera(CameraUpdateFactory.newCameraPosition(dietro(alto)), 1200)
     }
     private fun dietro(z: Double): CameraPosition { val largo = width > height; val sotto = if (m.meta != null && !largo) m.foglio.toDouble() else 0.0; val vista = m.memoria.vista
-        return CameraPosition.Builder().target(LatLng(pLat, pLon)).zoom(z).bearing(if (vista == "nord") 0.0 else pDir).tilt(if (!m.tre) 0.0 else if (vista == "ampia") 45.0 else 55.0).padding(if (largo && (m.meta != null || height > 500 * resources.displayMetrics.density)) width * 0.3 else 0.0, if (sotto > 0) 0.0 else height * 0.25, 0.0, sotto).build() }
+        return CameraPosition.Builder().target(LatLng(pLat, pLon)).zoom(z).bearing(if (vista == "nord") 0.0 else pDir).tilt(if (!m.tre) 0.0 else if (vista == "ampia") 45.0 else 55.0).apply { val b = bordi(.25); if (b != null) padding(b) else padding(if (largo && (m.meta != null || height > 500 * resources.displayMetrics.density)) width * 0.3 else 0.0, if (sotto > 0) 0.0 else height * 0.25, 0.0, sotto) }.build() }
 
     // il nome della via in cui si è: quella più vicina che va nella direzione dell'auto
     private var vie: Array<String> = emptyArray(); private var vieDi: Style? = null; private var senzaVia = 0; private var vistaAlle = 0L
@@ -270,6 +276,7 @@ class MappaView(ctx: Context, private val m: Motore, /** Vero sullo schermo dell
         rs.forEach { r -> for (i in 0 until r.size() step maxOf(1, r.size() / 200)) b.include(LatLng(r.lat[i], r.lon[i])); b.include(LatLng(r.lat.last(), r.lon.last())) }
         val d = resources.displayMetrics.density; val largo = width > height
         segue = false; toccata = System.nanoTime(); libera = false
+        bordi(0.0)?.let { z -> val o = 34 * d; x.animateCamera(CameraUpdateFactory.newLatLngBounds(b.build(), 0.0, 0.0, (z[0] + o).toInt(), (z[1] + o).toInt(), (z[2] + o).toInt(), (z[3] + o).toInt()), 900); return }
         x.animateCamera(CameraUpdateFactory.newLatLngBounds(b.build(), 0.0, 0.0, if (largo) minOf(440 * d, width * 0.5f).toInt() else (44 * d).toInt(), (if (largo && height < 500 * d) 36 * d else 100 * d).toInt(), (84 * d).toInt(), if (largo) (40 * d).toInt() else (height * 0.56).toInt()), 900)
     }
 
@@ -283,14 +290,25 @@ class MappaView(ctx: Context, private val m: Motore, /** Vero sullo schermo dell
         x.animateCamera(CameraUpdateFactory.newLatLngBounds(b.build(), 0.0, 0.0, (48 * d).toInt(), (140 * d).toInt(), (84 * d).toInt(), (80 * d).toInt()), 900)
     }
 
+    /** Da qui in poi è questa mappa a dire al motore dove sono case e strade: quella del telefono, o quella dell'auto quando è collegata. */
+    fun domande() { map?.let(::chiediAllaMappa) }
+    /** Una mappa che si chiude non può più rispondere. */
+    fun nonRispondo() { m.pericoli.sospeso = { null }; m.fraLeCase = { _, _ -> null }; m.inStradaMappa = null; m.contaCartelli = {} }
+    // --- gesti sullo schermo dell'auto, che arrivano come numeri e non come tocchi ---
+    fun scorri(dx: Float, dy: Float) { segue = false; tocco(); map?.scrollBy(-dx, -dy) }
+    fun allarga(fx: Float, fy: Float, f: Float) { if (f <= 0) return; if (m.guida != null && segue) { zooma(Math.log(f.toDouble()) / Math.log(2.0)); return }; tocco(); val c = if (fx < 0 || fy < 0) android.graphics.Point(width / 2, height / 2) else android.graphics.Point(fx.toInt(), fy.toInt()); map?.moveCamera(CameraUpdateFactory.zoomBy(Math.log(f.toDouble()) / Math.log(2.0), c)) }
+    fun tocca(px: Float, py: Float) { val x = map ?: return; val p = x.projection.fromScreenLocation(android.graphics.PointF(px, py)); if (!toccaPunto(x, p)) m.toccaMappa(p.latitude, p.longitude) }
     fun zooma(d: Double) { if (m.guida != null && segue) extra = (extra + d).coerceIn(-5.0, 3.0) else if (libera && m.guida == null) zoom = (zoom + d).coerceIn(4.0, 20.0) else map?.animateCamera(CameraUpdateFactory.zoomBy(d), 250) }
     val zoomOra: Double get() = map?.cameraPosition?.zoom ?: 14.0
     fun zoomNormale() { extra = 0.0; toccata = -20_000_000_000L }
     /** Allarga fino a vedere tutto il percorso. */
-    fun intero() { val r = m.guida?.route ?: m.percorsi.getOrNull(m.scelto) ?: return; inquadra(listOf(r)) }
+    fun intero() { val r = m.guida?.route; if (r != null) inquadra(listOf(r) + listOfNotNull(m.dopo)) else m.lista.getOrNull(m.scelto)?.let { inquadra(tratti(it.x.r)) } ?: m.percorsi.getOrNull(m.scelto)?.let { inquadra(listOf(it)) } }
+    /** Tutti gli itinerari proposti, soste comprese. */
+    fun itinerari() { inquadra(m.lista.flatMap { tratti(it.x.r) }.ifEmpty { m.percorsi }) }
+    private fun tratti(r: Route): List<Route> = r.tratti?.toList() ?: listOf(r)
 
     fun centra(lat: Double, lon: Double, z: Double = when (m.memoria.vista) { "strada", "cofano" -> 18.6; "alto" -> 17.8; "ampia" -> 14.6; else -> if (m.guardaDa > 0) m.guardaDa else 16.2 }, inclina: Double = if (!m.tre) 0.0 else if (m.memoria.vista == "ampia") 45.0 else 58.0) {
-        map?.animateCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng(lat, lon)).zoom(z).tilt(inclina).padding(0.0, 0.0, 0.0, 0.0).build()), 1100)
+        map?.animateCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng(lat, lon)).zoom(z).tilt(inclina).padding(bordi(0.0) ?: DoubleArray(4)).build()), 1100)
     }
 
     // distributori e farmacie intorno a quello che si guarda: si rifanno quando la mappa si sposta, non a ogni fotogramma
@@ -361,15 +379,16 @@ class MappaView(ctx: Context, private val m: Motore, /** Vero sullo schermo dell
             val z = when (vista) { "strada" -> when { m.modo == "piedi" -> 21.6; v > 80 -> 19.3; v > 45 -> 20.1; else -> 20.9 }; "alto" -> base + 1.1; "ampia" -> base - 1.5; else -> base }
             val zz = (z + extra).coerceIn(12.0, 22.0)
             zoom += (zz - zoom) * (1 - exp(-dt * if (Math.abs(zz - zoom) > 0.6) 2.4 else 0.7))
-            val alto = height * when (vista) { "strada" -> 0.56; "alto" -> 0.28; "nord" -> 0.0; else -> if (width < height && m.memoria.stile == "plastico") 0.12 else 0.32 }; val lato = if (width > height) width * 0.3 else 0.0
+            val auto = bordi(when (vista) { "alto" -> .2; "nord" -> 0.0; "strada" -> .45; else -> .34 })
+            val alto = height * when (vista) { "strada" -> 0.56; "alto" -> 0.28; "nord" -> 0.0; else -> if (width < height && m.memoria.stile == "plastico") 0.12 else 0.32 }; val lato = auto?.get(0) ?: if (width > height) width * 0.3 else 0.0; val destro = auto?.get(2) ?: 0.0; val sotto = auto?.get(3) ?: 0.0
             // l'auto sta a metà fra il margine alto e il fondo: non deve finire sotto il pannello
-            val libero = if (width > height) alto else minOf(alto, 2.0 * (height - m.pannello - 96 * resources.displayMetrics.density) - height).coerceAtLeast(0.0)
+            val libero = auto?.get(1) ?: if (width > height) alto else minOf(alto, 2.0 * (height - m.pannello - 96 * resources.displayMetrics.density) - height).coerceAtLeast(0.0)
             margine = if (margine < 0) libero else margine + (libero - margine) * (1 - exp(-dt * 4.0))
             if (vista == "cofano") { // come dal posto di guida: l'occhio sta sopra l'auto e il centro cade più avanti sulla strada
                 val quota = (if (m.modo == "piedi") 6.0 else 11.0) * Math.pow(2.0, -extra); val coseno = Math.cos(Math.toRadians(pLat)); val lontano = quota / 0.5; val avanti = lontano * 0.866; val a = Math.toRadians(pDir); val alta = height / resources.displayMetrics.density
                 zoom = minOf(22.0, Math.log(40075016.7 * coseno * 1.5 * alta / (512 * lontano)) / Math.log(2.0))
-                x.moveCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng(pLat + avanti * Math.cos(a) / 111320, pLon + avanti * Math.sin(a) / (111320 * coseno))).zoom(zoom).bearing(pDir).tilt(60.0).padding(lato, height * 0.55, 0.0, 0.0).build()))
-            } else x.moveCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng(pLat, pLon)).zoom(zoom).bearing(if (vista == "nord") 0.0 else pDir).tilt(if (!m.tre) 0.0 else if (vista == "ampia") 48.0 else 60.0).padding(lato, margine, 0.0, 0.0).build()))
+                x.moveCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng(pLat + avanti * Math.cos(a) / 111320, pLon + avanti * Math.sin(a) / (111320 * coseno))).zoom(zoom).bearing(pDir).tilt(60.0).padding(lato, height * 0.55, destro, 0.0).build()))
+            } else x.moveCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng(pLat, pLon)).zoom(zoom).bearing(if (vista == "nord") 0.0 else pDir).tilt(if (!m.tre) 0.0 else if (vista == "ampia") 48.0 else 60.0).padding(lato, margine, destro, sotto).build()))
         }
         else if (libera && m.guida == null && pronta && t > liberaDa) x.moveCamera(CameraUpdateFactory.newCameraPosition(dietro(zoom)))
         riprendi(x, t); viaQui(t, x)

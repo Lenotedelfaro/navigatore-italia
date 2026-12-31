@@ -107,7 +107,7 @@ val LocalTinte = staticCompositionLocalOf { tinte("giorno") }
 
 // --- elementi comuni ---
 @Composable fun T(t: String, mod: Modifier = Modifier, dim: TextUnit = 16.sp, peso: FontWeight = FontWeight.Medium, col: Color = Color.Unspecified, righe: Int = Int.MAX_VALUE, al: TextAlign? = null) =
-    Text(t, mod, color = if (col == Color.Unspecified) LocalContentColor.current else col, fontSize = dim, lineHeight = dim * 1.25f, fontWeight = peso, fontFamily = Overpass, maxLines = righe, overflow = TextOverflow.Ellipsis, textAlign = al)
+    Text(DalSito.testo(t), mod, color = if (col == Color.Unspecified) LocalContentColor.current else col, fontSize = dim, lineHeight = dim * 1.25f, fontWeight = peso, fontFamily = Overpass, maxLines = righe, overflow = TextOverflow.Ellipsis, textAlign = al)
 
 val Forte = FontWeight.ExtraBold; val Medio = FontWeight.Bold
 
@@ -133,7 +133,7 @@ object Ic {
     const val STELLA = "M10 1.8l2.5 5.3 5.7 0.7-4.2 4 1.1 5.700L10 14.700l-5.100 2.800 1.100-5.700-4.200-4 5.700-0.700z"
     const val GIU = "M13 4v13M7 12l6 6 6-6M5 22h16"
 }
-private val FRECCE = mapOf(
+internal val FRECCE = mapOf(
     Maneuver.Type.DX to "M14 48V28a8 8 0 0 1 8-8h20M32 9l11 11-11 11", Maneuver.Type.SX to "M38 48V28a8 8 0 0 0-8-8H10M20 9L9 20l11 11",
     Maneuver.Type.LEGG_DX to "M18 48V32L38 12M24 11h15v15", Maneuver.Type.LEGG_SX to "M34 48V32L14 12M28 11H13v15", Maneuver.Type.USCITA_DX to "M18 48V32L38 12M24 11h15v15", Maneuver.Type.USCITA_SX to "M34 48V32L14 12M28 11H13v15",
     Maneuver.Type.STR_DX to "M16 48V14l22 22M38 20v17H22", Maneuver.Type.STR_SX to "M36 48V14L14 36M14 20v17h16",
@@ -142,7 +142,7 @@ private val FRECCE = mapOf(
     Maneuver.Type.ARRIVO to "M16 48V8M16 9h22l-6 8 6 8H16", Maneuver.Type.IMMISSIONE to "M30 48V8M20 18L30 7l10 11M12 44c0-12 18-10 18-22"
 )
 private const val CAMERA = "M4 10h14v11H4zM18 13l7-3v11l-7-3"; private const val CAVALLETTO = "M5 6h12v9H5zM17 8.500l7-3v10l-7-3M9 15l-4 10M13 15l4 10M11 15v7"; private const val POMPA = "M8 21V7.500A1.500 1.500 0 0 1 9.500 6h4A1.500 1.500 0 0 1 15 7.500V21M6 21h11M8 12h7M15 12h1.500a1.500 1.500 0 0 1 1.500 1.500V17a1.200 1.200 0 0 0 2.400 0V9.500L18 7"
-private const val DRITTO = "M26 48V8M14 20L26 7l12 13"
+internal const val DRITTO = "M26 48V8M14 20L26 7l12 13"
 
 @Composable fun Bottone(t: String, mod: Modifier = Modifier, pieno: Boolean = true, fai: () -> Unit) { val k = LocalTinte.current
     Box(mod.height(54.dp).clip(RoundedCornerShape(14.dp)).background(if (pieno) k.primo else k.campo).clickable(onClick = fai).padding(horizontal = 18.dp), Alignment.Center) { T(t, Modifier.padding(top = 3.dp), 18.sp, Forte, if (pieno) k.suPrimo else k.testo, 1) } }
@@ -187,11 +187,12 @@ internal val Verde = c(0x00703C); internal val Blu = c(0x0B4EA2); internal val B
                 DisposableEffect(Unit) { onDispose { v.ferma(); v.veicolo.chiudi(); v.mappa.onDestroy() } }
                 LaunchedEffect(nome, m.zone.versione, m.memoria.traffico, m.memoria.tomtom, m.modo == "piedi", m.online, m.risparmia, m.leggera, m.ricerca.attivita.pronto, m.aggiornamenti.contenuti) { v.aggiornaStile() }
                 LaunchedEffect(m.giro, m.punti.giro, m.pericoli.disegno, m.proposta, m.cercaAltre) { v.dati() }; LaunchedEffect(m.punti.scelto, m.punti.gruppo) { v.segnaScelto() }
+                LaunchedEffect(m.auto) { if (!m.auto) v.domande() }
                 LaunchedEffect(m.apri) { if (m.apri.isNotEmpty()) { pagina = if (m.apri == "chiudi") "" else m.apri; m.apri = "" } }
                 LaunchedEffect(pagina) { if (pagina.isEmpty() || pagina == "vista") v.parti() else v.ferma() } // la mappa coperta non consuma GPU
                 LaunchedEffect(m.veicolo.id, m.memoria.colore(m.veicolo.id), m.memoria.giro, m.giro, m.aggiornamenti.contenuti) { v.veicoloScelto() }
                 LaunchedEffect(m.visto) { v.dati(); m.visto?.let { v.guarda(it) } }
-                LaunchedEffect(m.percorsi) { if (m.guida == null && m.percorsi.isNotEmpty()) v.inquadra(m.percorsi) }
+                LaunchedEffect(m.percorsi) { if (m.guida == null && m.percorsi.isNotEmpty()) v.itinerari() }
                 val vista = m.posizione != null
                 LaunchedEffect(vista) { if (vista && m.meta == null) m.posizione?.let { v.centra(it.lat, it.lon) } }
                 LaunchedEffect(m.guida == null) { if (m.guida == null && m.percorsi.isEmpty()) m.posizione?.let { v.centra(it.lat, it.lon) } }
@@ -233,6 +234,9 @@ internal val Verde = c(0x00703C); internal val Blu = c(0x0B4EA2); internal val B
                 // lo schermo resta acceso solo durante la guida; se si risparmia, nei tratti lunghi senza novità si abbassa da solo
                 val finestra = (ctx as? android.app.Activity)?.window; val calmo = m.risparmia && g != null && m.allerta == null && m.ancora == null && m.proposta == null && !m.calcola && (m.stato?.toNext ?: 0.0) > 1200
                 val acceso = when (m.memoria.schermo) { "sempre" -> true; "mai" -> false; else -> g != null }; DisposableEffect(acceso) { if (acceso) finestra?.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) else finestra?.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); onDispose { } }
+                // gli schermi veloci lavorano al massimo dei fotogrammi, a parità di risoluzione; se si risparmia decide il telefono
+                LaunchedEffect(m.risparmia) { finestra?.let { w -> val s = radice.display; val ora = s?.mode; val meglio = if (m.risparmia || ora == null) null else s.supportedModes.filter { it.physicalWidth == ora.physicalWidth && it.physicalHeight == ora.physicalHeight && it.refreshRate < 125 }.maxByOrNull { it.refreshRate }
+                    w.attributes = w.attributes.apply { preferredDisplayModeId = meglio?.modeId ?: 0 } } }
                 LaunchedEffect(calmo, m.toccato) { fun luce(x: Float) { finestra?.let { w -> w.attributes = w.attributes.apply { screenBrightness = x } } }; luce(-1f); if (calmo) { delay(20_000); luce(0.12f) } }
                 val ciclo = androidx.lifecycle.compose.LocalLifecycleOwner.current
                 LaunchedEffect(m.amici.iscritto) { ciclo.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { var giro = 0; while (m.amici.iscritto) {
@@ -240,7 +244,7 @@ internal val Verde = c(0x00703C); internal val Blu = c(0x0B4EA2); internal val B
                     val qualcuno = m.amici.amici.any { it.viaggio != null }; if (qualcuno && giro % 5 != 0) m.seguiAmici() else m.aggiornaAmici(); giro++
                     delay(if (qualcuno) (if (m.risparmia) 10_000L else 5_000L) else if (m.risparmia) 120_000L else 30_000L) } } }
                 if (g != null) StradeInViaggio(m); SchedaPunti(m) { v.zoomOra }; if (m.meta == null || g != null) DomandaPieno(m); Voce(m); LaunchedEffect(m.zoomDetto) { if (m.zoomDetto != 0) { v.zooma(m.zoomDetto * 0.8); m.zoomDetto = 0 } }
-                Popup(m, g == null && pagina.isEmpty() && m.meta == null)
+                Popup(m, g == null && pagina.isEmpty() && m.meta == null); if (g == null && pagina.isEmpty() && m.meta == null && !m.prova && m.aggiornamenti.pronta.isEmpty() && m.aggiornamenti.disponibile.isEmpty()) DalSito.avviso?.let { AvvisoDalSito(it) }
                 FattiTrovare(m, g == null && pagina.isEmpty() && m.meta == null && m.visto == null && m.aggiornamenti.pronta.isEmpty() && m.aggiornamenti.disponibile.isEmpty()) { pagina = "amici" }
                 Richiesta(m, g == null && pagina.isEmpty() && m.meta == null && m.visto == null && m.aggiornamenti.pronta.isEmpty() && m.aggiornamenti.disponibile.isEmpty()) { pagina = "amici" }
                 Impara(m, m.amici.let { a -> !a.iscritto || a.letto && a.arrivate.all { "${it.id}" in a.viste } && if (a.accordo) a.scelte || m.memoria.attiva("chieste-scelte") else m.memoria.attiva("chiesto-accordo") } && g == null && pagina.isEmpty() && m.meta == null && m.aggiornamenti.pronta.isEmpty() && m.aggiornamenti.disponibile.isEmpty())
@@ -424,7 +428,7 @@ private val ORDINE = listOf("benzinai", "farmacie", "bar", "pizzerie", "ristoran
     LaunchedEffect(m.chiediChiusa) { if (m.chiediChiusa) { m.chiediChiusa = false; chiusa = true; segnala = false; mezzo = false } }
     val n = s?.next; val steso = steso(); val col = colonna(); val basso = m.memoria.stile == "plastico" && LocalConfiguration.current.screenWidthDp <= 700 && !steso
     val fondo = if (k.bordo == Color.Transparent) k.cartello else if (s?.unpaved == true) Bruno else if (n != null && autostrada(n.ref)) Verde else k.cartello
-    if (n != null) Column(Modifier.align(if (basso) Alignment.BottomStart else Alignment.TopStart).then(if (basso) Modifier.navigationBarsPadding().padding(bottom = 92.dp) else Modifier.safeDrawingPadding()).padding(if (steso) 8.dp else 12.dp).widthIn(max = if (steso) col else 420.dp)) {
+    if (n != null) Column(Modifier.align(if (basso) Alignment.BottomStart else Alignment.TopStart).then(if (basso) Modifier.padding(bottom = with(androidx.compose.ui.platform.LocalDensity.current) { m.pannello.toDp() } + 6.dp) else Modifier.safeDrawingPadding()).padding(if (steso) 8.dp else 12.dp).widthIn(max = if (steso) col else 420.dp)) {
         CompositionLocalProvider(LocalContentColor provides k.suCartello) {
             Row(Modifier.fillMaxWidth().shadow(8.dp, RoundedCornerShape(14.dp)).background(fondo, RoundedCornerShape(14.dp)).then(if (steso) Modifier.padding(3.dp).border(2.dp, k.bordo, RoundedCornerShape(11.dp)).padding(10.dp, 6.dp, 10.dp, 3.dp) else Modifier.padding(5.dp).border(2.5.dp, k.bordo, RoundedCornerShape(10.dp)).padding(14.dp, 11.dp, 14.dp, 8.dp)), Arrangement.spacedBy(if (steso) 10.dp else 14.dp), Alignment.CenterVertically) {
                 Icona(FRECCE[n.type] ?: DRITTO, Modifier.size(if (steso) 34.dp else 52.dp), 52f, 5.2f, if (k.scura && m.stile.contains("notte")) k.primo else k.suCartello)
@@ -447,7 +451,7 @@ private val ORDINE = listOf("benzinai", "farmacie", "bar", "pizzerie", "ristoran
             Tondo("Comandi a voce", lato = 44, fai = {}) { Microfono(m, Modifier.matchParentSize()) }
             if (!m.prova && m.modo != "piedi") Tondo("Segnala", lato = 44, fai = { segnala = !segnala; chiusa = false; mezzo = false; audio = false }) { Icona(Ic.SEGNALA, Modifier.size(25.dp), 26f, 2.4f, c(0xC8171E)) }
         }
-    } else Column(Modifier.align(Alignment.BottomStart).then(if (basso) Modifier.navigationBarsPadding() else Modifier).padding(start = 14.dp, bottom = if (basso) 230.dp else with(androidx.compose.ui.platform.LocalDensity.current) { m.pannello.toDp() } + 10.dp), Arrangement.spacedBy(4.dp), Alignment.CenterHorizontally) {
+    } else Column(Modifier.align(Alignment.BottomStart).padding(start = 14.dp, bottom = with(androidx.compose.ui.platform.LocalDensity.current) { m.pannello.toDp() } + if (basso) 118.dp else 10.dp), Arrangement.spacedBy(4.dp), Alignment.CenterHorizontally) {
         if (m.voci.musicaVista) { Tondo(if (m.voci.musicaAccesa) "Metti in pausa la musica" else "Fai ripartire la musica", fai = { m.voci.musica() }) { Icona(if (m.voci.musicaAccesa) Ic.PAUSA else Ic.SUONA) }; Spacer(Modifier.height(6.dp)) }
         Tondo("Comandi a voce", fai = {}) { Microfono(m, Modifier.matchParentSize()) }; Spacer(Modifier.height(6.dp))
         if (!m.prova) { Tondo("Cambia mezzo", fai = { mezzo = !mezzo; segnala = false }) { Icona(MEZZI.first { it.first == m.modo }.third) }; Spacer(Modifier.height(6.dp)) }
@@ -680,14 +684,15 @@ private const val PATTO = "accetti che gli iscritti ti trovino nell'elenco con i
         if (figura != 0) Image(androidx.compose.ui.res.painterResource(figura), null, Modifier.fillMaxWidth().padding(3.dp).aspectRatio(240f / 130f).clip(RoundedCornerShape(topStart = 11.dp, topEnd = 11.dp, bottomStart = 4.dp, bottomEnd = 4.dp)), contentScale = ContentScale.Crop)
         Column(Modifier.padding(14.dp, if (figura != 0) 7.dp else 12.dp, 12.dp, 10.dp)) { T(t, peso = Forte, dim = 17.sp); T(n, dim = 14.sp, col = k.tenue) } } }
 
+internal val VISTE = listOf(Triple("dietro", "Da dietro", "L'auto davanti a te, in 3D"), Triple("strada", "Da strada", "Bassa, fra i palazzi"), Triple("alto", "Dall'alto", "L'auto vista da sopra"), Triple("nord", "Mappa ferma", "Dall'alto, con il nord in su"), Triple("ampia", "Panoramica", "Più lontana, vedi le prossime svolte"), Triple("cofano", "Dal parabrezza", "Senza auto, come al volante"))
 @Composable private fun BoxScope.Vista(m: Motore, centra: () -> Unit, chiudi: () -> Unit) { BackHandler(onBack = chiudi)
     Foglio { Testata("Da dove guardi", chiudi = chiudi)
-        listOf(Triple("dietro", "Da dietro", "L'auto davanti a te, in 3D"), Triple("strada", "Da strada", "Bassa, fra i palazzi"), Triple("alto", "Dall'alto", "L'auto vista da sopra"), Triple("nord", "Mappa ferma", "Dall'alto, con il nord in su"), Triple("ampia", "Panoramica", "Più lontana, vedi le prossime svolte"), Triple("cofano", "Dal parabrezza", "Senza auto, come al volante")).chunked(2).forEach { r -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { r.forEach { (id, t, n) -> Scheda(t, n, m.memoria.vista == id, Modifier.weight(1f)) { m.memoria.vista = id; m.segue = true; centra(); chiudi() } } } }
+        VISTE.chunked(2).forEach { r -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { r.forEach { (id, t, n) -> Scheda(t, n, m.memoria.vista == id, Modifier.weight(1f)) { m.memoria.vista = id; m.segue = true; centra(); chiudi() } } } }
         m.posizione?.let { FotoStrada("Foto reale della strada in cui ti trovi", it.lat, it.lon) }
     } }
 
-private class Aspettostile(val id: String, val nome: String, val nota: String, val figura: Int)
-private val STILI = listOf(
+internal class Aspettostile(val id: String, val nome: String, val nota: String, val figura: Int)
+internal val STILI = listOf(
     Aspettostile("giorno", "Cartello", "Colori chiari e cartelli stradali", R.drawable.stile_giorno), Aspettostile("realistico", "Realistica", "Facciate con finestre e asfalto", R.drawable.stile_realistico),
     Aspettostile("satellite", "Satellite", "Foto dall'alto, serve internet", R.drawable.stile_satellite), Aspettostile("rilievo", "Rilievo", "Monti e valli, serve internet", R.drawable.stile_rilievo),
     Aspettostile("plastico", "Plastico", "Città bianca, istruzioni in basso", R.drawable.stile_plastico), Aspettostile("essenziale", "Essenziale", "Solo strade e nomi, poca batteria", R.drawable.stile_essenziale),
@@ -880,6 +885,10 @@ internal fun quando(t: Long): String { val f = java.text.SimpleDateFormat("EEE d
 }
 
 /** Una volta sola, a chi è iscritto: che cosa impara l'app e come non partecipare. */
+/** Un avviso scritto dal sito: si legge una volta e non torna più. */
+@Composable private fun AvvisoDalSito(a: AvvisoSito) { val k = LocalTinte.current; val ctx = LocalContext.current; BackHandler { DalSito.letto(ctx) }
+    Box(Modifier.fillMaxSize().background(Color(0x8C0C1E3C)).clickable(enabled = false) {}, Alignment.Center) { Column(Modifier.padding(20.dp).widthIn(max = 420.dp).shadow(16.dp, RoundedCornerShape(22.dp)).background(k.su, RoundedCornerShape(22.dp)).padding(20.dp), Arrangement.spacedBy(12.dp)) {
+        if (a.titolo.isNotBlank()) T(a.titolo, dim = 23.sp, peso = Forte); T(a.testo, dim = 16.sp); Bottone("Ho capito", Modifier.fillMaxWidth()) { DalSito.letto(ctx) } } } }
 @Composable private fun BoxScope.Impara(m: Motore, libero: Boolean) { val k = LocalTinte.current; val o = m.memoria; val ctx = LocalContext.current
     if (!libero || !m.amici.iscritto || o.attiva("chiesto-impara2")) return
     fun fatto(si: Boolean) { o.imposta("impara", si); o.imposta("chiesto-impara2", true) }

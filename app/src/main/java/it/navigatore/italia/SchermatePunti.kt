@@ -71,7 +71,7 @@ private fun tinta(s: String): Color { val h = s.removePrefix("#"); return Color(
         T(if (elenco) "Tocca una voce: si apre l'elenco dei più vicini, anche se sulla mappa è spenta." else "I simboli vicini si uniscono in uno solo col numero. Si separano avvicinando la mappa.", dim = 14.sp, col = k.tenue)
     } }
 
-private fun lontano(m: Motore, x: Punto) = m.posizione?.let { NavEngine.shortDistance(Geo.dist(it.lat, it.lon, x.lat, x.lon)) } ?: ""
+internal fun lontano(m: Motore, x: Punto) = m.posizione?.let { NavEngine.shortDistance(Geo.dist(it.lat, it.lon, x.lat, x.lon)) } ?: ""
 @Composable private fun NotiziePunto(m: Motore, x: Punto) { val k = LocalTinte.current; val l = remember(x) { m.punti.notizie(x) }; if (x.x != null) Dettagli(m, m.punti.luogo(x)) else { l.forEach { T(it, dim = 15.5.sp, peso = Medio) }; if (x.k !in Punti.FERMI) T(m.punti.fonte(x), dim = 13.sp, col = k.tenue); if (x.altro.startsWith("Sede")) Ritiro(x.k) } }
 /** Dei negozi dove GLS e BRT consegnano i pacchi non c'è un elenco libero: si dice, e si manda alla loro pagina. */
 @Composable private fun Ritiro(q: String) { val (n, u) = when (q) { "gls" -> "GLS" to "https://gls-group.com/IT/it/trova-sede-glspoint/"; "brt" -> "BRT" to "https://www.mybrt.it/it/mybrt/parcel-shops/search"; else -> return }; val ctx = LocalContext.current; T("Di $n conosco soprattutto le sedi. I negozi dove ritirare i pacchi li trovi sulla sua pagina.", dim = 13.sp, col = LocalTinte.current.tenue)

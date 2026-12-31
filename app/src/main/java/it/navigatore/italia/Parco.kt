@@ -42,7 +42,7 @@ class Parco(private val app: Application, private val m: Motore) {
     // --- dati ---
     /** Lento: legge quello che c'è sul telefono e le tariffe dei pedaggi. */
     fun apri() {
-        try { Pedaggi.leggi(Risorse.byte(app, "tariffe.json").toString(Charsets.UTF_8)) } catch (e: Exception) { android.util.Log.w("navigatore", "tariffe", e) }
+        try { Pedaggi.leggi(Risorse.byte(app, "tariffe.json").toString(Charsets.UTF_8)); DalSito.tariffe(app) } catch (e: Exception) { android.util.Log.w("navigatore", "tariffe", e) }
         val x = try { Json.obj(Json.parse(file.readText())) } catch (e: Exception) { null }
         val w = try { JSONObject(inCorso.readText()).let { j -> Tratta(j.getLong("i"), j.getString("v"), j.optDouble("ped", 0.0), Veicoli.Conta(Json.obj(Json.parse(j.getJSONObject("conta").toString())))) } } catch (e: Exception) { null }
         synchronized(this) { if (x != null) g = intero(x); if (tratta == null) tratta = w }

@@ -7,7 +7,10 @@ import androidx.compose.runtime.setValue
 import org.json.JSONArray
 import org.json.JSONObject
 
-data class Luogo(val nome: String, val dove: String, val lat: Double, val lon: Double, val tipo: String = "")
+data class Luogo(val nome: String, val dove: String, val lat: Double, val lon: Double, val tipo: String = "") { companion object {
+    /** Un indirizzo arrivato da un'altra app, geo:44.49,11.34?q=...: il luogo, oppure le parole da cercare. */
+    fun daGeo(u: android.net.Uri): Pair<Luogo?, String> { val s = android.net.Uri.decode(u.schemeSpecificPart).replace('+', ' '); val t = s.substringAfter("q=", ""); val n = Regex("(-?\\d+\\.?\\d*),\\s*(-?\\d+\\.?\\d*)"); val p = n.find(t.substringBefore('(')) ?: n.find(s.substringBefore('?')); val nome = Regex("\\((.+)\\)").find(t)?.groupValues?.get(1)
+        val la = p?.groupValues?.get(1)?.toDoubleOrNull() ?: 0.0; val lo = p?.groupValues?.get(2)?.toDoubleOrNull() ?: 0.0; val si = (la != 0.0 || lo != 0.0) && la in -90.0..90.0 && lo in -180.0..180.0; return (if (si) Luogo(nome ?: "Posizione ricevuta", "", la, lo) else null) to (if (si) "" else t.substringBefore('&').trim()) } } }
 
 data class Veicolo(val id: String, val nome: String, val nota: String, val lungo: Float)
 
@@ -65,7 +68,7 @@ class Memoria(c: Context) {
     /** Nome della persona, come lo dà Google. */
     var profilo: String get() = _nomeP; set(v) { _nomeP = v; put("profiloNome", v) }
     var motoreVoce: String get() = p.getString("motoreVoce", "")!!; set(v) { put("motoreVoce", v) }
-    private var _pacchetto by mutableStateOf(p.getString("pacchettoVoce", "")!!); private var _musica by mutableStateOf(p.getString("musica", "abbassa")!!); private var _schermo by mutableStateOf(p.getString("schermo", "guida")!!)
+    private var _pacchetto by mutableStateOf(p.getString("pacchettoVoce", "")!!); private var _musica by mutableStateOf(p.getString("musica", null) ?: DalSito.scelta("musica", "abbassa", "uguale", "pausa")); private var _schermo by mutableStateOf(p.getString("schermo", null) ?: DalSito.scelta("schermo", "guida", "sempre", "mai"))
     /** Pacchetto vocale in uso, vuoto per le voci del telefono. */
     var pacchetto: String get() = _pacchetto; set(v) { _pacchetto = v; put("pacchettoVoce", v) }
     /** Che cosa fa la musica mentre la guida parla: abbassa, uguale oppure pausa. */
@@ -93,7 +96,7 @@ class Memoria(c: Context) {
     private var _carb by mutableStateOf(p.getInt("carburante", 0))
     /** Il carburante dell'auto: 0 benzina, 1 diesel, 2 GPL, 3 metano. */
     var carburante: Int get() = _carb; set(v) { _carb = v; put("carburante", v) }
-    private var _conta by mutableStateOf(p.getString("conta", "equilibrio")!!); private var _palazzi by mutableStateOf(p.getString("palazzi", "auto")!!); private var _curve by mutableStateOf(p.getString("curve", "normale")!!)
+    private var _conta by mutableStateOf(p.getString("conta", null) ?: DalSito.scelta("conta", "equilibrio", "tempo", "spesa")); private var _palazzi by mutableStateOf(p.getString("palazzi", null) ?: DalSito.scelta("palazzi", "auto", "sempre", "mai")); private var _curve by mutableStateOf(p.getString("curve", null) ?: DalSito.scelta("curve", "normale", "tornanti", "spenti"))
     /** Che cosa conta di più nella scelta della strada: tempo, equilibrio oppure spesa. */
     var conta: String get() = _conta; set(v) { _conta = v; put("conta", v) }
     /** Palazzi 3D e satellite in viaggio: auto (solo in città), sempre oppure mai. */
@@ -120,7 +123,9 @@ class Memoria(c: Context) {
     var giro: Int get() = _giro; set(v) { _giro = v % 4; put("giro", v % 4) }
 
     private var _opz by mutableStateOf(p.getString("opzioni", """{"ztl":true,"limiti":true,"meteo":true,"velox":true,"voce":true}""")!!)
-    fun attiva(k: String): Boolean = JSONObject(_opz).optBoolean(k, k.startsWith("utile-") || k == "suono-velox" || k == "avviso-versioni" || k == "avviso-amici" || k == "traffico" || k == "condividi-sempre" || k == "sensori" || k == "sottofondo")
+    private var opzDi = ""; private var opz = JSONObject()
+    /** Si chiede molte volte al secondo: il testo si legge solo quando cambia. */
+    @Synchronized fun attiva(k: String): Boolean { val t = _opz; if (t != opzDi) { opz = JSONObject(t); opzDi = t }; return opz.optBoolean(k, k.startsWith("utile-") || k == "suono-velox" || k == "avviso-versioni" || k == "avviso-amici" || k == "traffico" || k == "condividi-sempre" || k == "sensori" || k == "sottofondo") }
     fun imposta(k: String, v: Boolean) { _opz = JSONObject(_opz).put(k, v).toString(); put("opzioni", _opz) }
     private var _chiuse by mutableStateOf(p.getString("chiuse", "[]")!!)
     /** Tratti dove la persona ha detto che non si passa: nome e sei coordinate, mezzo, inizio e fine. */
