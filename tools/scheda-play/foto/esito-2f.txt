@@ -1,0 +1,2 @@
+traffico non pronto 0 {"nav":true,"qui":[14.2681,40.8518],"k":""}
+fermo: senza traffico
