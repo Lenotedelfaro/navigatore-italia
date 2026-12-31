@@ -7,5 +7,5 @@ OK   elenco senza rete Ufficio postale Campobasso 2 | Aperto adesso | 250 m, Con
 OK   ristoranti senza rete dai punti salvati
 OK   percorso con sosta senza rete {"meta":"Arrivo di prova","finale":null,"sosta":"Fermata di prova","dopo":28115,"at":-1,"tot":-1,"bar":"Arrivo"}
 OK   nessun errore nella pagina []
-OK   la chiave non è mai chiesta dalla pagina 55
+OK   la chiave non è mai chiesta dalla pagina 64
 9 prove superate su 9
