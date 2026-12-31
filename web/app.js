@@ -863,7 +863,7 @@ function classifica() {
   let ultima = ''; const carica = async (zitta) => { const mio = zitta ? n : ++n; if (!zitta) { ultima = ''; mostra([], null); } try { await inviaKm(); const r = await gente.sito('classifica', Q.chi === 'tutti' ? { tutti: 1, mese: Q.tot ? 0 : 1 } : {}); if (mio !== n) return; const l = Q.chi === 'tutti' ? r.classifica : [...r.classifica].sort((a, b) => Q.tot ? b.totale - a.totale : b.mese - a.mese), foto = JSON.stringify(r); if (zitta && foto === ultima) return; ultima = foto; mostra(l, r); } catch (e) { if (mio === n && !zitta) d.append(el('p', { className: 'nota', textContent: e.message })); } };
   carica(); return d;
 }
-const condizioni = (t) => { const p = el('p', { className: 'postilla' }); p.append(t + ' ', el('a', { href: 'privacy.html', target: '_blank', rel: 'noopener', textContent: 'Leggi le condizioni' })); return p; };
+const condizioni = (t) => { const p = el('p', { className: 'postilla' }); p.append(t + ' ', el('a', { href: 'privacy.html', target: '_blank', rel: 'noopener', textContent: 'Leggi le condizioni', onclick: leggiCondizioni })); return p; };
 const PATTO = 'accetti che gli iscritti ti trovino nell’elenco con il nome e l’email abbreviata, e che gli amici vedano destinazione, percorso e posizione dei tuoi viaggi finché dura l’amicizia, e tu i loro. Confermi di avere almeno 14 anni. Puoi cambiare idea quando vuoi.';
 // foto e classifica sono facoltative: partono spente e si scelgono una per una
 const VOGLIO = { foto: false, gara: 0 }, SI = () => ({ accordo: 1, foto: VOGLIO.foto ? 1 : 0, gara: VOGLIO.gara, scelte: 1 });
@@ -1101,7 +1101,7 @@ for (const b of document.querySelectorAll('.microfono')) b.onclick = microfono; 
 $('#b-qui').onclick = () => { S.segui = true; toccata = -1e9; S.extra = 0; S.manuale = false; gps(true); if (S.qui) mappa.easeTo({ center: S.qui, zoom: Math.max(vicino(), mappa.getZoom()), pitch: inclina() }); };
 const D = $('#finestra'), scrive = () => D.contains(document.activeElement) && document.activeElement.matches('input[type=text],input[type=search],input[type=email],textarea');
 // si chiude toccando fuori: lo spazio vuoto fra un campo e l'altro è ancora dentro, e con la tastiera aperta il primo tocco chiude solo quella
-let giuFuori = false, mossa = 0; const fuori = (e) => { const r = D.getBoundingClientRect(); return e.target === D && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom); };
+let giuFuori = false, mossa = 0; const fuori = (e, f = D) => { const r = f.getBoundingClientRect(); return e.target === f && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom); };
 D.addEventListener('pointerdown', (e) => { giuFuori = fuori(e) && !scrive(); }); D.addEventListener('click', (e) => { if (giuFuori && fuori(e) && Date.now() - mossa > 500) D.close(); giuFuori = false; });
 // con la tastiera del telefono la finestra sale in cima e si accorcia: il campo e i risultati restano visibili
 const conTastiera = () => { const v = window.visualViewport, si = !!v && matchMedia('(pointer:coarse)').matches && D.open && scrive(); if (si || D.classList.contains('tastiera')) mossa = Date.now(); D.classList.toggle('tastiera', si); D.style.top = si ? Math.round(v.offsetTop + 8) + 'px' : ''; D.style.maxHeight = si ? Math.round(v.height - 16) + 'px' : ''; };
@@ -1132,7 +1132,17 @@ $('#b-garage').onclick = function garage() {
   const nome = el('input', { type: 'text', value: S.nomi[att] || lista[att], ariaLabel: 'Nome del veicolo', maxLength: 30, onchange: () => { S.nomi[att] = nome.value.trim(); scrivi('nomi', S.nomi); garage(); } });
   finestra('Garage', auto.schedaGarage(), nome, el('div', { className: 'colori' }, ...COLORI.map((c) => { const b = el('button', { type: 'button', ariaLabel: 'Colore ' + c, onclick: () => { dai(c); garage(); } }); b.style.background = c; b.ariaPressed = tinta() === c; return b; }), libero), g); anteprime(celle);
 };
-const privacyUI = () => el('a', { className: 'link', href: 'privacy.html', target: '_blank', rel: 'noopener', textContent: 'Privacy e condizioni' });
+const privacyUI = () => el('a', { className: 'link', href: 'privacy.html', target: '_blank', rel: 'noopener', textContent: 'Privacy e condizioni', onclick: leggiCondizioni });
+/** Le condizioni si leggono sopra la finestra aperta: chiudendole si torna dov'eri, con le scelte già fatte. Dall'app sulla schermata Home di iPhone una scheda nuova non ha il tasto per tornare. */
+async function leggiCondizioni(e) {
+  if (!/^https?:$/.test(location.protocol)) return; e.preventDefault(); // dal file sul computer resta la scheda nuova
+  const testo = el('div', { className: 'testo' }, el('p', { className: 'nota', textContent: 'Carico…' })), P = el('dialog', { className: 'legge', onclose: () => P.remove(), onclick: (t) => { if (fuori(t, P)) P.close(); } }, el('h2', { textContent: 'Privacy e condizioni' }), testo, el('div', { className: 'torna' }, el('button', { type: 'button', className: 'grande', textContent: 'Torna indietro', onclick: () => P.close() })));
+  P.ariaLabel = 'Privacy e condizioni'; document.body.append(P); P.showModal(); P.scrollTop = 0;
+  try {
+    const r = await fetch('privacy.html', { cache: 'no-cache', signal: AbortSignal.timeout(12000) }), m = r.ok ? new DOMParser().parseFromString(await r.text(), 'text/html').querySelector('main') : null; if (!m) throw Error('condizioni non trovate');
+    for (const x of m.querySelectorAll('script,h1,.torna')) x.remove(); for (const x of m.querySelectorAll('h2')) { const h = el('h3'); h.append(...x.childNodes); x.replaceWith(h); } for (const x of m.querySelectorAll('a[href^=http]')) { x.target = '_blank'; x.rel = 'noopener'; } testo.replaceChildren(...m.childNodes);
+  } catch { testo.replaceChildren(el('p', { className: 'nota', textContent: 'Per leggerle serve internet. Riprova quando sei collegato.' })); }
+}
 /** Dà un file alla persona: su iPhone con il foglio di condivisione, altrove lo scarica. */
 async function consegna(f) { if (IPHONE && navigator.canShare?.({ files: [f] })) await navigator.share({ files: [f] }); else { const u = URL.createObjectURL(f); el('a', { href: u, download: f.name }).click(); setTimeout(() => URL.revokeObjectURL(u), 30000); } }
 /** Un file con quello che c'è su questo dispositivo e, per chi è iscritto, sul sito. */

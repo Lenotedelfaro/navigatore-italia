@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="it"><head><meta charset="utf-8"><script>if (location.protocol === "http:" && /(^|\.)lenotedelfaro\.it$/.test(location.hostname)) location.replace("https:" + location.href.slice(5));</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy di PartiOra</title>
-<style>body{margin:0;font:400 18px/1.6 Georgia,serif;color:#14202b;background:#fff}main{max-width:660px;margin:0 auto;padding:40px 20px 80px}h1{font-size:32px;line-height:1.2}h2{font-size:22px;margin:32px 0 6px}a{color:#0b4ea2}ul{padding-left:22px}li{margin:6px 0}</style></head><body><main>
+<style>body{margin:0;font:400 18px/1.6 Georgia,serif;color:#14202b;background:#fff}main{max-width:660px;margin:0 auto;padding:40px 20px 80px}h1{font-size:32px;line-height:1.2}h2{font-size:22px;margin:32px 0 6px}a{color:#0b4ea2}ul{padding-left:22px}li{margin:6px 0}.torna{position:sticky;top:0;margin:-24px 0 24px;padding:max(12px,env(safe-area-inset-top)) 0 12px;background:#fff}.torna a{display:inline-block;padding:11px 20px 10px;border-radius:12px;background:#0b4ea2;color:#fff;font:700 17px/1.4 system-ui,sans-serif;text-decoration:none}</style></head><body><main>
+<p class="torna"><a href="partiora.html">Torna a PartiOra</a></p>
 <h1>Privacy di PartiOra</h1>
 <p>Informativa ai sensi dell'articolo 13 del Regolamento europeo 2016/679 (GDPR). Aggiornata al 31 dicembre 2026, versione 2.5.</p>
 <p><strong>In breve:</strong> puoi usare tutto il navigatore senza registrarti. Se ti iscrivi, scegli tu che cosa mostrare. Non ci sono pubblicità né strumenti di tracciamento, e i dati non vengono venduti.</p>
@@ -73,4 +74,10 @@
 <p>Per tutto il resto scrivi all'indirizzo qui sopra: la risposta arriva entro un mese. Se pensi che i tuoi dati siano usati male puoi fare reclamo al <a href="https://www.garanteprivacy.it">Garante per la protezione dei dati personali</a>.</p>
 <h2>Cookie e modifiche</h2>
 <p>Non usiamo cookie di profilazione. La pagina conserva nel browser solo quello che le serve per funzionare. Se questa informativa cambia in modo importante, lo scriviamo nelle novità della versione.</p>
-</main></body></html>
+</main><script>
+// aperta in una scheda sua la si chiude e sotto c'è PartiOra; se è nella stessa scheda si torna alla pagina di prima; altrimenti vale il collegamento
+document.querySelector('.torna a').onclick = function (e) {
+  if (history.length > 1) { if (document.referrer.indexOf(location.origin + '/') === 0) { e.preventDefault(); history.back(); } return; }
+  e.preventDefault(); window.close(); setTimeout(function () { location.href = 'partiora.html'; }, 400);
+};
+</script></body></html>
