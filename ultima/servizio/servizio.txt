@@ -1,0 +1,56 @@
+solo il sito (base) fetch failed
+strade chiuse segnalate fetch failed
+lungocom’è (3 strade) fetch failed
+lungouna strada sola fetch failed
+lungodue strade fetch failed
+lungo3 strade senza istruzioni fetch failed
+mediocom’è (3 strade) fetch failed
+mediouna strada sola fetch failed
+mediodue strade fetch failed
+medio3 strade senza istruzioni fetch failed
+cortocom’è (3 strade) fetch failed
+cortouna strada sola fetch failed
+cortodue strade fetch failed
+corto3 strade senza istruzioni fetch failed
+solo il sito (base) fetch failed
+strade chiuse segnalate fetch failed
+lungocom’è (3 strade) fetch failed
+lungouna strada sola fetch failed
+lungodue strade fetch failed
+lungo3 strade senza istruzioni fetch failed
+mediocom’è (3 strade) fetch failed
+mediouna strada sola fetch failed
+mediodue strade fetch failed
+medio3 strade senza istruzioni fetch failed
+cortocom’è (3 strade) fetch failed
+cortouna strada sola fetch failed
+cortodue strade fetch failed
+corto3 strade senza istruzioni fetch failed
+solo il sito (base) fetch failed
+strade chiuse segnalate fetch failed
+lungocom’è (3 strade) fetch failed
+lungouna strada sola fetch failed
+lungodue strade fetch failed
+lungo3 strade senza istruzioni fetch failed
+mediocom’è (3 strade) fetch failed
+mediouna strada sola fetch failed
+mediodue strade fetch failed
+medio3 strade senza istruzioni fetch failed
+cortocom’è (3 strade) fetch failed
+cortouna strada sola fetch failed
+cortodue strade fetch failed
+corto3 strade senza istruzioni fetch failed
+solo il sito (base) fetch failed
+strade chiuse segnalate fetch failed
+lungocom’è (3 strade) fetch failed
+lungouna strada sola fetch failed
+lungodue strade fetch failed
+lungo3 strade senza istruzioni fetch failed
+mediocom’è (3 strade) fetch failed
+mediouna strada sola fetch failed
+mediodue strade fetch failed
+medio3 strade senza istruzioni fetch failed
+cortocom’è (3 strade) fetch failed
+cortouna strada sola fetch failed
+cortodue strade fetch failed
+corto3 strade senza istruzioni fetch failed
