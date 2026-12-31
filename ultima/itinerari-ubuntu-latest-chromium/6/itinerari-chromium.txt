@@ -1,3 +1,0 @@
-OK  la mappa del traffico si completa
-NO  mai più di tre riquadri insieme: {"riquadri":23,"insieme":6,"percorso":"997 ms"}
-OK  i riquadri rifiutati si richiedono, senza buchi {"rifiutati":4,"stato":["loaded"],"quanti":9}
