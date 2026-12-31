@@ -14,4 +14,5 @@ OK  tempo sceglie la più veloce, spesa la più economica {"tempo":{"s":2985,"e"
 OK  senza chiedere niente alla rete
 OK  in guida una linea sola, del colore del tema {"mia":["tema"],"altre":[]}
 OK  i ricalcoli evitano autostrade e caselli, senza cambiare le impostazioni
+OK  a parità di resto si riprende la strada scelta
 OK  fuori strada si ricalcola senza autostrade {"chieste":2,"g":{"m":100650,"at":0,"resta":5490,"ref":"SS91","ped":false}}
