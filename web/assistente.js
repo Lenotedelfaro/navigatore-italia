@@ -38,9 +38,9 @@ async function zitta(io, t) { const fine = performance.now() + 3000 + t.length *
 /** Una risposta: si legge, si sente, e se ne va da sola. */
 export function rispondi(t) { if (ora?.no) return; const io = ++giro; comandi.basta(); mostra({ io: 'parla', detto: frase, testo: t }); A.zitti(); A.pronuncia(t); zitta(io, t).then(() => { if (io === giro) sveglia = setTimeout(() => { if (io === giro) chiudi(); }, 3500); }); }
 /** Una domanda da sì o no: si risponde a voce o con un tocco. Senza risposta resta tutto com'era. */
-export function chiedi(t, si) {
+export function chiedi(t, si, nota = '') {
   if (ora?.no) return; const io = ++giro, mio = () => io === giro, scegli = (v) => { if (!mio()) return; A.zitti(); chiudi(); if (v) si(); else A.avviso(v === false ? 'Va bene, non cambio niente' : 'Non hai risposto: non cambio niente'); };
-  comandi.basta(); mostra({ io: 'parla', detto: frase, testo: t, tasti: [['Sì', () => scegli(true), 'si'], ['No', () => scegli(false)]], nota: 'Rispondi a voce o tocca. Se non rispondi, non cambia niente.', croce: false }); A.zitti(); A.pronuncia(t);
+  comandi.basta(); mostra({ io: 'parla', detto: frase, testo: t, tasti: [['Sì', () => scegli(true), 'si'], ['No', () => scegli(false)]], nota: nota || 'Rispondi a voce o tocca. Se non rispondi, non cambia niente.', croce: false }); A.zitti(); A.pronuncia(t);
   (async () => {
     await zitta(io, t); if (!mio()) return; sveglia = setTimeout(() => scegli(null), 16000); if (!comandi.possibile()) { stato('fermo'); return; }
     for (let k = 0; k < 2 && mio(); k++) {

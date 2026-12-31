@@ -33,7 +33,7 @@ async function elenco() {
 }
 function apriTesto(t) {
   const l = t.split('\n'), [, s, w] = l[0].split('|').map(Number), comuni = l[1].split('|'), o = [];
-  for (let i = 2; i < l.length; i++) { const d = l[i].split('\t'); if (d[0] === 'semafori') { for (const x of d[1].split(';')) { const [a, b] = x.split(',').map(Number); o.push({ k: 'semafori', p: [w + b / 1e5, s + a / 1e5], nome: 'Semaforo' }); } continue; } if (!CATEGORIE[d[0]]) continue; o.push({ k: d[0], p: [w + d[2] / 1e5, s + d[1] / 1e5], nome: d[3], via: d[4] ?? '', comune: comuni[+d[5]] ?? '', telefono: d[6] ?? '', orari: d[7] ?? '', altro: d[8] ?? '' }); }
+  for (let i = 2; i < l.length; i++) { const d = l[i].split('\t'); if (d[0] === 'semafori') { for (const x of d[1].split(';')) { const [a, b] = x.split(',').map(Number); o.push({ k: 'semafori', p: [w + b / 1e5, s + a / 1e5], nome: 'Semaforo' }); } continue; } if (!CATEGORIE[d[0]] || d[0] === 'ps' && /social|veterin/i.test(d[3])) continue; o.push({ k: d[0], p: [w + d[2] / 1e5, s + d[1] / 1e5], nome: d[3], via: d[4] ?? '', comune: comuni[+d[5]] ?? '', telefono: d[6] ?? '', orari: d[7] ?? '', altro: d[8] ?? '' }); }
   return o;
 }
 /** Porta in memoria un quadrato; vero se è arrivato adesso. */
