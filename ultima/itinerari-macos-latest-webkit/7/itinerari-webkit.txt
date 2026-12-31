@@ -1,0 +1,12 @@
+OK  in guida il tasto del percorso intero lo mostra tutto {"x":[40,310],"y":[239,425],"schermo":[390,664]}
+OK  dopo un viaggio il percorso nuovo si vede intero {"si":true,"x":[65,247],"y":[58,186],"libera":[0,0,390,186],"margini":{"top":0,"bottom":0,"left":0,"right":0}}
+OK  il cruscotto ha le dimensioni di sempre: barra 390 204, tachi 118 63, arrivo 76 37, resta 76 16, b-voce 52 52, b-fine 86 46
+OK  toccando l’ora di arrivo si vedono le strade da qui, con quella di adesso segnata ["Consigliato 48 min 19,14 € 90 km, il più veloce strada attuale *","Via SS401 1 h 12,47 € 82 km, +11 min per la SS401","No autostrade 1 h 32 9,01 € 84 km, +44 min per la SP10"]
+OK  intanto la guida continua sulla sua strada
+OK  ci stanno senza scorrere e senza parole tagliate []
+OK  la strada di adesso, tagliata da qui, vale quanto quella del servizio {"s":1234,"resto":{"km":90.2,"e":19.1,"ped":7.1,"A":94,"curve":0,"ref":"A16","man":4},"vera":{"km":90.2,"e":19.1,"ped":7.1,"A":94,"curve":0,"ref":"A16","man":4},"lunghi":[904,904,904,904,904,904]}
+OK  toccare quella di adesso non cambia niente
+OK  toccarne un’altra cambia strada: Via SS401 1 h 12,47 € 82 km, +11 min per la SS401 {"m":82223,"at":0,"resta":3584,"ref":"SS401","ped":true} Nuovo percorso: arrivo alle 17:23
+OK  dopo il cambio è segnata quella nuova ["Consigliato 48 min 19,13 € 90 km, il più veloce per l’A16","Via SS401 1 h 12,46 € 82 km, +11 min strada attuale *","No autostrade 1 h 32 9,00 € 84 km, +44 min per la SP10"]
+OK  senza il servizio lo dice e la guida resta: Itinerari Consigliato 1 h 12,46 € 82 km, il più veloce strada attuale Via A16 1 h 49 20,80 € 131 km, +49 min per l’A16 Tocca una strada per seguirla. Il traffico in tempo reale non è disponibile: i tempi delle altre strade sono quelli tipici di quest’ora.
+OK  chi viaggia senza autostrade ritrova la sua strada ["Consigliato 50 min 19,24 € 92 km, il più veloce per l’A16","Via SS401 1 h 01 12,58 € 84 km, +11 min per la SS401","No autostrade 1 h 15 9,23 € 87 km, +25 min strada attuale *","Senza pedaggio 1 h 34 9,14 € 86 km, +44 min per la SP10"] richieste 2
