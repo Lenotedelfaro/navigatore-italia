@@ -1,0 +1,11 @@
+OK  propone la farmacia aperta sulla strada, con la distanza e i minuti veri Farmacia Aperta, tra 7,1 chilometri, aperta adesso: senza allungare. Ci fermiamo? [6s]
+OK  con i tasti Sì e No ["Sì","No"] [6s]
+OK  3-domanda: sta nello schermo, si legge e si tocca {"dentro":true,"scorre":false,"tagliati":[],"piccoli":[],"alto":208} [6s]
+OK  detto sì, la sosta c’è {"meta":"Farmacia Aperta","finale":"Ferrara di prova","opz":{},"autostrada":true,"metri":56105} [7s]
+OK  il microfono si è riacceso da solo, ma solo a domanda finita [{"mentre":false,"fermato":false},{"mentre":false,"fermato":false}] [7s]
+OK  togli la sosta {"meta":"Ferrara di prova","finale":"","opz":{},"autostrada":true,"metri":51107} [7s]
+OK  detto no, resta tutto com’era [9s]
+OK  il tasto Sì vale come la voce [9s]
+OK  con una sosta già scelta lo dice, e il più economico è quello giusto Blu, tra 10 chilometri, Diesel a 1,619: senza allungare. Ci fermiamo qui invece che a Farmacia Aperta? [9s]
+OK  il tasto No lascia la prima [9s]
+10 su 10
