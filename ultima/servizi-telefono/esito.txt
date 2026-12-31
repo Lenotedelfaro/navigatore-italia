@@ -1,15 +1,15 @@
 OK   telefono-1-casa
      esiti: Piazza Maggiore Bologna | Bologna | Piazza Maggiore Bologna | Centro commerciale, Piazza Maggiore, Bologna | Radical - Luggage Storage Bologna Piazza Maggiore | 2 Via Caduti di Cefalonia, Bologna | 3 Store Bologna Via Indipendenza ang. Piazza Maggiore | Abbigliamento, Via dell'Indipendenza, 1, Bolog
 OK   telefono-2-cerca
-     esiti: Monte alle Croci - piazzale Michelangelo | Chiesa, Via San Salvatore Monte Alle Croci, Firenze | Piazzale Michelangelo Chiesa San Miniato A Monte | Chiesa, Firenze 52, Firenze | Piazzale Michelangelo | Piazza, Piazzale Michelangelo, Firenze | Piazzale Michelangelo | Luogo storico, Firenze 52, Firenz
-     percorsi: Monte alle Croci - piazzale Michelangelo | Auto | Auto di prova | Moto | A piedi | Consigliato | 1 h 18 | 107 km | più veloce | Carburante | 13,30 € | Pedaggio | 9,40 € | Meno spesa | 1 h 40 | 110 km | +21 min | Carburante | 13,51 € | Pedaggio | 6,90 € | Parti | Confronta | Simula | Evita caselli | Evita autostrade | Panoramiche | Sterrate: evita | Evita traghetti | Arrivo alle 17:35 | Pedaggio circa 9,40 €, diesel circa 6,2 litri | 85% autostrada, 8 curve strette | Perché: arrivi 21 min prima c
+     esiti: Piazzale Michelangelo Chiesa San Miniato A Monte | Chiesa, Firenze 52, Firenze | Monte alle Croci - piazzale Michelangelo | Chiesa, Via San Salvatore Monte Alle Croci, Firenze | Piazzale Michelangelo | Piazza, Piazzale Michelangelo, Firenze | Piazzale Michelangelo | Luogo storico, Firenze 52, Firenz
+     percorsi: Piazzale Michelangelo Chiesa San Miniato A Monte | Auto | Auto di prova | Moto | A piedi | Consigliato | 1 h 15 | 112 km | più veloce | A1 | Carburante | 13,80 € | Pedaggio | 9,90 € |  | Qui non ho trovato altre strade che abbiano senso. |  | Parti | Simula | Evita caselli | Evita autostrade | Panoramiche | Sterrate: evita | Evita traghetti | Arrivo alle 17:50 | Strade: Viale Sandro Pertini (4,1 km), A1 (97 km), Via Senese (4 km) | Pedaggio circa 9,90 €, diesel circa 6,5 litri | 88% autostrada, 
 OK   telefono-3-firenze
-     percorsi: Monte alle Croci - piazzale Michelangelo | Auto | Auto di prova | Moto | A piedi | Consigliato | 2 h 28 | 116 km | +2 min | Carburante | 13,43 € | Più veloce | 2 h 26 | 109 km | più veloce | Carburante | 12,97 € | Meno curve | 2 h 51 | 136 km | +24 min | Carburante | 15,59 € | Parti | Confronta | Simula | Evita caselli | Evita autostrade | Panoramiche | Sterrate: evita | Evita traghetti | Arrivo alle 18:45 | Senza pedaggio, diesel circa 6,3 litri | per SP325, 151 curve strette | Perché: 37 curve
+     percorsi: Piazzale Michelangelo Chiesa San Miniato A Monte | Auto | Auto di prova | Moto | A piedi | Consigliato | 2 h 33 | 113 km | più veloce | SS65bis, SS65 | Carburante | 13,43 € | Via SP325 | 2 h 41 | 127 km | +8 min | SP325, SR325, SS719 | Carburante | 14,80 € | Meno curve | 2 h 51 | 137 km | +18 min | SS64var, SS64, SR66 | Carburante | 15,66 € | Parti | Confronta | Simula | Evita caselli | Evita autostrade | Panoramiche | Sterrate: evita | Evita traghetti | Arrivo alle 19:08 | Strade: SS65bis (10 k
 OK   telefono-4-senza-caselli
-     cartello: 350 m | Piazza Malpighi
+     cartello: 1,3 km | Viale Giosuè Carducci
 OK   telefono-5-guida
-     dati: benzinai 21159, farmacie 16892, velox 5100, aree 2223
-     Benzinai: Esso | 1,6 km, Benzina 1,829 | 2,099 | del 29/12 | Api-Ip | 2,7 km, Benzina 1,789 | 2,079 | del 28/12 | AF Petroli | 1,8 km, Benzina 1,845 servito | 2,097 | servito | Q8 | 1,1 km, Benzina 1,839 | 2,119 | del 29/12 | Q8 | 3,4 km, Benzina 1,817 | 2,077 | del 23/
+     dati: benzinai 21184, farmacie 16892, velox 5100, aree 2223
+     Benzinai: Esso | 1,6 km, Benzina 1,839 | 2,099 | del 30/12 | Api-Ip | 2,7 km, Benzina 1,789 | 2,079 | del 29/12 | AF Petroli | 1,8 km, Benzina 1,845 servito | 2,097 | servito | Q8 | 1,1 km, Benzina 1,839 | 2,119 | del 29/12 | Q8 | 3,4 km, Benzina 1,817 | 2,077 | del 30/
 OK   telefono-7-benzinai
      Farmacie: Zarri | Orari non indicati | 50 m, Via Ugo Bassi 1 | Farmacia Comunale | Orari non indicati | 120 m | Medi-Market | Aperta fino alle 19:30 | 220 m, Via Ugo Bassi 11b | Chiama | Ss. Annunziata | Orari non indicati | 220 m, Via degli Orefici 17b | Speranza | Ora
 OK   telefono-7-farmacie
@@ -29,3 +29,4 @@ OK   telefono-7-centri
 OK   telefono-7-fermate
      Tabacchi: La Nostra Bologna | 120 m | IQOS PREMIUM PARTNER BOLOGNA CENTRO - Tabaccheria riv.21 di | 140 m | Tabaccheria Riv. N1 | 160 m, Piazza Maggiore 5a | Tabaccheria Riv. 44 | 220 m | Tabaccheria Riv N 67 Marco Mancin | 250 m | Tabacchi | 300 m | Tabaccheria Ugo Bas
 OK   telefono-7-tabacchi
+OK   telefono-8-strada
