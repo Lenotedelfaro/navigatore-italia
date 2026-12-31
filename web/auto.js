@@ -15,9 +15,11 @@ const dataLunga = (d) => new Date(d + 'T12:00:00').toLocaleDateString('it-IT', {
 const nomeAl = (v) => { const t = V.ALIMENTAZIONI[v.al] ?? ''; return t === 'GPL' ? t : t.toLowerCase(); }, a100 = (v) => V.elettrica(v) ? 'kWh ogni 100 km' : V.pompa(v.al) === 3 ? 'kg ogni 100 km' : 'litri ogni 100 km', quanti = (q, f) => `${dec(q)} ${V.unita(f)}`;
 
 // --- dati: in questo browser e, per chi entra con Google, in una copia sul suo Drive ---
+/** Il nome corto di quello che si sta guidando; se due si chiamano uguale c'è anche l'anno. */
+export function nomeBreve(modo) { const v = inUso(modo); if (!v) return ''; const b = V.breve(v.nome); return v.anno && veicoli().some((x) => x.id !== v.id && V.breve(x.nome) === b) ? `${b} ’${String(v.anno).slice(-2)}` : b; }
 function salva(tocca = true) {
   modifiche++; try { localStorage['nav.garage'] = JSON.stringify(G); } catch { avviso('La memoria del browser è piena: questi dati non sono stati salvati. Usa “Salva dati” per tenerne una copia.'); }
-  if (tocca && conto.dentro()) { clearTimeout(salva.t); salva.t = setTimeout(() => sincronizza().catch(console.warn), 2500); }
+  A?.nomeCambiato?.(); if (tocca && conto.dentro()) { clearTimeout(salva.t); salva.t = setTimeout(() => sincronizza().catch(console.warn), 2500); }
 }
 /** Due copie diventano una sola: vince la riga cambiata per ultima. */
 export async function sincronizza() { const prima = modifiche; const g = await conto.veicoli((x) => V.unisci(G, x)); G = prima === modifiche ? g : V.unisci(G, g); salva(false); segueCarburante(); }
@@ -30,7 +32,10 @@ function segueCarburante() { const v = inUso(), f = v ? V.pompa(v.al) : -1; if (
 function usa(v, strade = true) {
   const modo = v.moto ? 'moto' : 'auto', prima = inUso(modo), ora = Math.round(Date.now() / 1000), dal = G.uso.dal?.[modo] ?? 0;
   if (prima && prima.id !== v.id) for (const x of storico.viaggi) if (x.m === modo && !G.costi[x.id] && (ora - dal > 86400 || x.i >= dal)) G.costi[x.id] = [prima.id];
-  if (prima?.id !== v.id || G.uso[modo] !== v.id) G.uso = { ...G.uso, [modo]: v.id, dal: { ...G.uso.dal, [modo]: ora }, m: Date.now() }; salva(); if (strade && S.opz.modo !== modo) A.cambiaMezzo(modo); segueCarburante(); A.rifaiFoglio();
+  if (prima?.id !== v.id || G.uso[modo] !== v.id) G.uso = { ...G.uso, [modo]: v.id, dal: { ...G.uso.dal, [modo]: ora }, m: Date.now() };
+  // chi si accorge in viaggio di aver lasciato un altro veicolo: tutto il viaggio in corso è di quello giusto
+  if (T && S.opz.modo === modo && T.v?.id !== v.id) { T.conta.passa(T.v, v); T.v = v; } if (W && storico.inizio() === W.i && W.v !== v.id && !!veicolo(W.v)?.moto === !!v.moto) { W.conta.passa(veicolo(W.v), v); W.v = v.id; tieniW(); }
+  salva(); mostraSpesi(); if (strade && S.opz.modo !== modo) A.cambiaMezzo(modo); segueCarburante(); A.rifaiFoglio();
 }
 export function mezzoCambiato() { segueCarburante(); if (T && !T.v && inUso()) T.v = inUso(); }
 
@@ -54,7 +59,7 @@ export const nomeCarburante = (c) => maiuscola(V.nomeCarb(c.f));
 /** Le parole sotto gli itinerari: da dove viene la stima. */
 export function notaCosto(l) {
   const c = l.find((x) => x?.v); if (!c) return S.opz.modo === 'piedi' ? null : { t: 'Dimmi che veicolo hai e ti dico quanto spendi per ogni viaggio.', invito: true };
-  return { t: `Costo stimato ${per(c.v)}${c.p ? `, con ${V.nomeCarb(c.f) === 'corrente' ? 'la corrente' : 'il ' + V.nomeCarb(c.f).replace('benzina', 'prezzo della benzina')} a ${prezzoTxt(c.p.p)}` : ''}${l.some((x) => x?.senza) ? '. Il pedaggio non è compreso: qui non riesco a stimarlo.' : l.some((x) => x?.ped > 0) ? ', pedaggio compreso.' : '.'}` };
+  return { t: `Costo stimato ${per({ nome: V.breve(c.v.nome) })}${c.p ? `, con ${V.nomeCarb(c.f) === 'corrente' ? 'la corrente' : 'il ' + V.nomeCarb(c.f).replace('benzina', 'prezzo della benzina')} a ${prezzoTxt(c.p.p)}` : ''}${l.some((x) => x?.senza) ? '. Il pedaggio non è compreso: qui non riesco a stimarlo.' : l.some((x) => x?.ped > 0) ? ', pedaggio compreso.' : '.'}` };
 }
 
 // --- in viaggio: i soldi spesi finora ---
@@ -168,7 +173,7 @@ function paginaDati(v0, { nuovo = false, elenco: daElenco = false } = {}) {
   disegna(); finestra(T0, corpo);
 }
 export function paginaVeicoli() {
-  const l = veicoli(), ora = inUso(); if (!l.length) { finestra('I miei veicoli', invito()); return; } let scelto = ora ?? l[0]; const vai = grande('Usa questo', () => { usa(scelto); avviso(`Adesso usi ${CHI(scelto)}${scelto.nome}`); A.D.close(); }), righe = el('div', { className: 'versioni' });
+  const l = veicoli(), ora = inUso(); if (!l.length) { finestra('I miei veicoli', invito()); return; } let scelto = ora ?? l[0]; const vai = grande('Usa questo', () => { usa(scelto); const n = { nome: V.breve(scelto.nome) }; avviso(`Adesso usi ${CHI(n)}${n.nome}`); A.D.close(); }), righe = el('div', { className: 'versioni' });
   const disegna = () => righe.replaceChildren(...l.map((v) => { const b = el('button', { type: 'button', className: 'versione-auto', onclick: () => { scelto = v; disegna(); } }, el('span', {}, el('b', { textContent: v.nome }), el('small', { textContent: descritto(v) })), el('em', { textContent: v === ora ? 'In uso' : '' })); b.ariaPressed = v === scelto; return b; })); disegna();
   finestra('I miei veicoli', righe, nota('Il veicolo in uso decide consumi, prezzo del carburante sulla mappa e a chi vanno viaggi e rifornimenti. Con una moto anche le strade sono quelle da moto.'), vai, el('div', { className: 'azioni' }, mini('Km e spese', () => paginaVeicolo(scelto)), mini('Dati', () => paginaDati(scelto))), link('Aggiungi un veicolo', () => paginaCerca()));
 }
