@@ -54,7 +54,7 @@ export const nomeCarburante = (c) => maiuscola(V.nomeCarb(c.f));
 /** Le parole sotto gli itinerari: da dove viene la stima. */
 export function notaCosto(l) {
   const c = l.find((x) => x?.v); if (!c) return S.opz.modo === 'piedi' ? null : { t: 'Dimmi che veicolo hai e ti dico quanto spendi per ogni viaggio.', invito: true };
-  return { t: `Costo stimato ${per(c.v)}${c.p ? `, con ${V.nomeCarb(c.f) === 'corrente' ? 'la corrente' : 'il ' + V.nomeCarb(c.f).replace('benzina', 'prezzo della benzina')} a ${prezzoTxt(c.p.p)}` : ''}.${l.some((x) => x?.senza) ? ' Il pedaggio non è compreso: qui non riesco a stimarlo.' : l.some((x) => x?.ped > 0) ? ' Il pedaggio è compreso, ed è una stima anche quello.' : ''}` };
+  return { t: `Costo stimato ${per(c.v)}${c.p ? `, con ${V.nomeCarb(c.f) === 'corrente' ? 'la corrente' : 'il ' + V.nomeCarb(c.f).replace('benzina', 'prezzo della benzina')} a ${prezzoTxt(c.p.p)}` : ''}${l.some((x) => x?.senza) ? '. Il pedaggio non è compreso: qui non riesco a stimarlo.' : l.some((x) => x?.ped > 0) ? ', pedaggio compreso.' : '.'}` };
 }
 
 // --- in viaggio: i soldi spesi finora ---

@@ -57,6 +57,8 @@ const min = (l, f) => l.reduce((a, b) => f(b) < f(a) ? b : a);
 export function scegli(voci, peso = 'equilibrio') {
   const ora = PESI[peso] ?? PESI.equilibrio, v = []; if (!voci.length) return [];
   const fila = [...voci].sort((a, b) => punti(a, ora) - punti(b, ora)), nuove = (quanto) => { for (const x of fila) if (!v.includes(x) && !v.some((y) => uguali(y.r, x.r, quanto))) v.push(x); }; nuove(.8);
+  if (peso === 'equilibrio') { // la strada che si propone da sola non può far perdere troppo tempo: al massimo il 15% in più della più veloce, mai oltre venti minuti
+    const t = min(v, (x) => x.r.secondi).r.secondi, i = v.findIndex((x) => x.r.secondi <= t + Math.min(1200, Math.max(300, t * .15))); v.unshift(...v.splice(i, 1)); }
   let alte = v.filter((x) => x.q > .6); const tutta = !!alte.length; if (!tutta) alte = v.filter((x) => x.q > .25); if (!alte.length && v.length < 4) nuove(.88); // senza autostrada vanno bene anche strade che si somigliano di più
   const o = { c: v[0] }, nomi = {}, spesa = (x) => x.tot ?? x.ped, liberi = v.filter((x) => x.q < .01 && !x.r.pedaggio); let anche = '';
   if (alte.length) {
