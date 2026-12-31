@@ -1,10 +1,10 @@
 OK   pc-1-casa
      esiti: Piazza Maggiore Bologna | Bologna | Piazza Maggiore Bologna | Centro commerciale, Piazza Maggiore, Bologna | Radical - Luggage Storage Bologna Piazza Maggiore | 2 Via Caduti di Cefalonia, Bologna | 3 Store Bologna Via Indipendenza ang. Piazza Maggiore | Abbigliamento, Via dell'Indipendenza, 1, Bolog
 OK   pc-2-cerca
-     esiti: Piazzale Michelangelo | Piazza, Piazzale Michelangelo, Firenze | Piazzale Michelangelo Chiesa San Miniato A Monte | Chiesa, Firenze 52, Firenze | Monte alle Croci - piazzale Michelangelo | Chiesa, Via San Salvatore Monte Alle Croci, Firenze | Piazzale Michelangelo | Luogo storico, Firenze 52, Firenz
-     percorsi: Piazzale Michelangelo | Auto | Moto | A piedi | Consigliato | 1 h 19 | 24,21 € | 115 km, autostrada | Bilanciato | 1 h 38 | 20,55 € | 112 km, +19 min | Cerco altre strade… | Pedaggio circa 9,90 €, diesel circa 6,7 litri | 86% autostrada, 9 curve strette | Perché: arrivi 19 min prima con 3,67 € in più. | Parti | Confronta | Simula |  | Costo stimato per l’Auto di prova, con il diesel a 2,129 €. Il pedaggio è compreso, ed è una stima anche quello. |  | Evita caselli | Evita autostrade | Panoramich
+     esiti: Piazzale Michelangelo Chiesa San Miniato A Monte | Chiesa, Firenze 52, Firenze | Monte alle Croci - piazzale Michelangelo | Chiesa, Via San Salvatore Monte Alle Croci, Firenze | Piazzale Michelangelo | Piazza, Piazzale Michelangelo, Firenze | Piazzale Michelangelo | Luogo storico, Firenze 52, Firenz
+     percorsi: Piazzale Michelangelo Chiesa San Miniato A Monte | Auto | Moto | A piedi | Consigliato | 1 h 14 | 23,81 € | 112 km, autostrada | Cerco altre strade… | Pedaggio circa 9,90 €, diesel circa 6,5 litri | 88% autostrada, 4 curve strette | Parti | Simula |  | Costo stimato per l’Auto di prova, con il diesel a 2,129 €. Il pedaggio è compreso, ed è una stima anche quello. |  | Evita caselli | Evita autostrade | Panoramiche | Sterrate: evita | Evita traghetti |  | Tempi tipici per quest’ora: il traffico i
 OK   pc-3-firenze
-     percorsi: Piazzale Michelangelo | Auto | Moto | A piedi | Consigliato | 2 h 25 | 12,74 € | 111 km, meno spesa | Più veloce | 2 h 21 | 13,02 € | 111 km, il più veloce | Via SS65 | 2 h 33 | 13,69 € | 122 km, +12 min | Meno curve | 2 h 46 | 15,78 € | 139 km, +25 min | Senza pedaggio, diesel circa 6,0 litri | per SS65, 122 curve strette | Perché: fra tempo, spesa e curve è il compromesso migliore. | Parti | Confronta | Simula |  | Costo stimato per l’Auto di prova, con il diesel a 2,129 €. |  | Evita caselli 
+     percorsi: Piazzale Michelangelo Chiesa San Miniato A Monte | Auto | Moto | A piedi | Consigliato | 2 h 28 | 12,93 € | 113 km, meno spesa | Più veloce | 2 h 24 | 13,23 € | 113 km, il più veloce | Meno curve | 2 h 42 | 15,41 € | 137 km, +18 min | Via SP325 | 2 h 32 | 14,58 € | 127 km, +8 min | Senza pedaggio, diesel circa 6,1 litri | per SS65, 122 curve strette | Perché: fra tempo, spesa e curve è il compromesso migliore. | Parti | Confronta | Simula |  | Costo stimato per l’Auto di prova, con il diesel a 2
 OK   pc-4-senza-caselli
      cartello: 4,8 km | Via Giuseppe Dozza
 OK   pc-5-guida
@@ -32,3 +32,7 @@ OK   pc-7-tabacchi
 OK   pc-8-strada
 OK   pc-9-strada-notte
 OK   pc-10-alto
+     strada fatta, punti: 55
+OK   pc-17-prezzi
+OK   pc-6-satellite
+OK   pc-11-rilievo
