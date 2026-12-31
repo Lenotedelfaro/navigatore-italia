@@ -1147,7 +1147,7 @@ setInterval(() => vigila(), 15000);
 async function inViaggio() {
   const r = guida?.r; if (!r || S.opz.modo === 'piedi') return; const T0 = 'Itinerari', at = guida.at, lungo = puntoA(r, at), su = demo || guida.su || !S.qui, p = su ? lungo.p : S.qui, dir = Math.round((su ? lungo.dir : S.rotta) + 360) % 360, o = { ...S.opz, quanti: 5, attesa: 12000 }, k = chiaveT(), reg = regioni.calcolo() ? regioni : null;
   const vivo = () => guida?.r === r && D.open && D.dataset.pagina === T0, nota1 = (t) => el('p', { className: 'nota', textContent: t }); let mia = null, tutte = [], f = fonte, cerca = true, l = [];
-  const prendi = (v) => { D.close(); if (v.x.r === mia || guida?.r !== r) return; const b = v.x.r; if (!demo && !(S.qui && passaDa(b, S.qui, b.metri) < 40)) { avviso('Il bivio è già passato: resti sulla strada di prima.'); return; } turno++; decidi(v, l, b); cambia(b, f); avviso(`Nuovo percorso: arrivo alle ${oraBreve(Date.now() + b.secondi * 1000)}`); };
+  const prendi = (v) => { D.close(); if (v.x.r === mia || !guida) return; const b = v.x.r; if (guida.r !== r) { avviso('Nel frattempo il percorso è cambiato: riapri gli itinerari.'); return; } if (!demo && !(S.qui && passaDa(b, S.qui, b.metri) < 40)) { avviso('Il bivio è già passato: resti sulla strada di prima.'); return; } turno++; decidi(v, l, b); cambia(b, f); avviso(`Nuovo percorso: arrivo alle ${oraBreve(Date.now() + b.secondi * 1000)}`); };
   const mostra = () => {
     if (!vivo()) return; l = itinerari.scegli(tutte.map((x) => itinerari.voce(x, auto.costo(...(x.tratti ?? [x])))), S.conta); let i = mia ? l.findIndex((v) => v.x.r === mia || itinerari.uguali(v.x.r, mia)) : -1;
     if (mia && i >= 0) l[i] = { ...l[i], x: itinerari.voce(mia, auto.costo(...(mia.tratti ?? [mia]))) }; else if (mia) { l = l.slice(0, 3); i = l.push({ k: ['d', 'b', 'a', 'n', 'c'].find((x) => !l.some((v) => v.k === x)), nome: 'La tua scelta', anche: '', x: itinerari.voce(mia, auto.costo(...(mia.tratti ?? [mia]))) }) - 1; }
@@ -1158,7 +1158,7 @@ async function inViaggio() {
   try {
     const v = await chiuse(), chiedi = async (da, a, d) => { const x = await calcola({ ...o, da, a, direzione: S.vel > 2 || demo || da !== p ? d : -1 }, k, v, reg); f = x.fonte; return x.rs; }, g = await coda.guarda(r, at, p, dir, chiedi); if (!vivo()) return; if (!g) throw new Error('nessuna strada');
     mia = g.mia; tutte = [...(mia ? [mia] : []), ...g.altre]; if (mia && f === 'traffico') correggi(mia.secondi - Math.max(0, (guida.at - at) / Math.max(5, S.vel))); mostra();
-    if (!S.opz.panoramiche) await altre({ ...o, da: p, a: r.pts.at(-1), direzione: S.vel > 2 || demo ? dir : -1 }, k, v, reg, tutte, (rs) => { tutte.push(...rs); mostra(); }, vivo); cerca = false; mostra();
+    if (!S.opz.panoramiche) await altre({ ...o, da: p, a: r.pts.at(-1), direzione: S.vel > 2 || demo ? dir : -1 }, k, v, reg, tutte, (rs) => { tutte.push(...rs); mostra(); }, vivo); cerca = false; mostra(); setTimeout(() => { if (vivo() && S.vel > 2) D.close(); }, 30000); // aperto per sbaglio mentre si guida, non deve restare davanti alla mappa
   } catch (e) { cerca = false; if (e.message !== 'annullato') console.warn('itinerari in viaggio', e); if (vivo()) { if (tutte.length) mostra(); else finestra(T0, nota1('Adesso non riesco a cercare altre strade. La guida continua su quella che hai scelto.')); } }
 }
 $('.ora-arrivo').onclick = inViaggio; $('.ora-arrivo').onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); inViaggio(); } };
