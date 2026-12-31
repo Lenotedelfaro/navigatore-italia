@@ -1,0 +1,13 @@
+OK  di notte la mappa semplice è scura {"stile":"notte","foto":false,"palazzi":"none","pannelli":"satellite","percorso":true,"veicolo":true,"nitida":2} [17s]
+OK  poi torna il satellite di notte [20s]
+OK  plastico: fuori resta plastico, senza palazzi {"stile":"plastico","foto":false,"palazzi":"none","pannelli":"plastico","percorso":true,"veicolo":true,"nitida":2} [21s]
+OK  e poi tornano {"stile":"plastico","foto":false,"palazzi":"visible","pannelli":"plastico","percorso":false,"veicolo":true,"nitida":2.5} [21s]
+OK  realistico: fuori resta realistico, senza palazzi {"stile":"realistico","foto":false,"palazzi":"none","pannelli":"giorno","percorso":true,"veicolo":true,"nitida":2} [23s]
+OK  e poi tornano {"stile":"realistico","foto":false,"palazzi":"visible","pannelli":"giorno","percorso":false,"veicolo":true,"nitida":2.5} [23s]
+OK  rilievo: fuori resta giorno, senza palazzi {"stile":"giorno","foto":false,"palazzi":"none","pannelli":"giorno","percorso":true,"veicolo":true,"nitida":2} [25s]
+OK  e poi tornano {"stile":"rilievo","foto":false,"palazzi":"visible","pannelli":"giorno","percorso":false,"veicolo":true,"nitida":2.5} [25s]
+OK  giorno: fuori resta giorno, senza palazzi {"stile":"giorno","foto":false,"palazzi":"none","pannelli":"giorno","percorso":true,"veicolo":true,"nitida":2} [27s]
+OK  e poi tornano {"stile":"giorno","foto":false,"palazzi":"visible","pannelli":"giorno","percorso":false,"veicolo":true,"nitida":2.5} [27s]
+OK  essenziale: fuori resta essenziale, senza palazzi {"stile":"essenziale","foto":false,"palazzi":"manca","pannelli":"giorno","percorso":true,"veicolo":true,"nitida":2} [28s]
+OK  e poi tornano {"stile":"essenziale","foto":false,"palazzi":"manca","pannelli":"giorno","percorso":false,"veicolo":true,"nitida":2.5} [29s]
+TUTTO BENE 12
