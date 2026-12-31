@@ -1,0 +1,19 @@
+name: Consumi ufficiali delle auto
+on:
+  workflow_dispatch:
+  schedule: [{ cron: '40 3 2 1,4,7,10 *' }]
+  push: { branches: [main, v2.4], paths: ['tools/consumi.py', '.github/workflows/auto.yml'] }
+permissions: { contents: write }
+concurrency: { group: auto }
+jobs:
+  prepara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q xlrd; mkdir uscita
+          python -u tools/consumi.py uscita/auto.json.gz 2>&1 | tee uscita/registro.txt; test "${PIPESTATUS[0]}" = 0
+      - run: |
+          cd uscita && git init -q -b auto && git add -A && git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Consumi delle auto del $(date +%F)"
+          git push -fq https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY auto
