@@ -1,0 +1,4 @@
+OK  il primo telefono scrive su Drive: navigatore.json, veicoli.json
+OK  il secondo telefono ritrova veicolo e spese
+OK  una riga cancellata sul secondo sparisce anche dal primo, e quella nuova arriva: s1,s3
+TUTTO BENE
