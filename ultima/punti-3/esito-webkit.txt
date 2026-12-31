@@ -1,0 +1,11 @@
+motore webkit 27.2
+OK   regione salvata con i suoi punti Molise salvata: funziona anche senza internet
+OK   i punti della regione restano sul dispositivo 21
+OK   senza rete i punti ci sono benzinai1 benzinai1 stazioni1 parcheggi1 parcheggi2 parcheggi1 parcheggi2 parcheggi1 parcheggi1 bar13 bar4 bar2 bar2 bar1 bar4 parcheggi1 parcheggi1 parcheggi1 parcheggi1 bar4 bar1 bar1 bar1
+OK   la sosta aspetta la destinazione
+OK   elenco senza rete Ufficio postale Campobasso 2 | Chiuso adesso | 250 m, Con Postamat, Via Luigi D'amato 17, Campobasso
+OK   ristoranti senza rete dai punti salvati
+OK   percorso con sosta senza rete {"meta":"Arrivo di prova","finale":null,"sosta":"Fermata di prova","dopo":28115,"at":-1,"tot":-1,"bar":"Arrivo"}
+OK   nessun errore nella pagina []
+OK   la chiave non è mai chiesta dalla pagina 60
+9 prove superate su 9
