@@ -1,0 +1,2 @@
+=== galleria 9.6 km
+{"tornanti":1,"strette":3,"medie":6,"ms":11,"l":[]} altezze: 2 riquadri, 286 kB
