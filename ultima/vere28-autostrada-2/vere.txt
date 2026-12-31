@@ -1,0 +1,4 @@
+=== autostrada 78.7 km
+{"tornanti":3,"strette":6,"medie":21,"ms":142,"l":[{"da":71680,"lunga":2400,"pend":8}]} altezze: 5 riquadri, 521 kB
+  discesa {"da":71680,"lunga":2400,"pend":8} galleria o ponte: false detto: ["Discesa ripida tra 200 metri, per 2,4 chilometri. Usa una marcia bassa."]
+da 30000 per 9000 metri: 0 voci in 250 secondi, riquadro 0%
