@@ -58,7 +58,7 @@ def parcheggio(t):
 def sistema(s): return s[:1].upper() + s[1:]
 CORRIERI = {'brt': r'\b(brt|bartolini)\b|fermo ?point', 'gls': r'\bgls\b', 'ups': r'\bups\b'}
 CHIUSI = {'private', 'no', 'customers', 'employees', 'residents', 'permit', 'delivery', 'members'}
-PRONTO = re.compile(r'pronto\s+soccorso|dipartimento (di |d.)?emergenza', re.I); NON_PRONTO = re.compile(r'veterin|animal|dentist|odonto|informatic|auto|pc\b|computer', re.I)
+PRONTO = re.compile(r'pronto\s+soccorso|dipartimento (di |d.)?emergenza', re.I); NON_PRONTO = re.compile(r'social|veterin|animal|dentist|odonto|informatic|auto|pc\b|computer', re.I)
 def genere(t, lati=0):
     """Il genere di un oggetto della mappa e che cosa se ne dice in più; None se non interessa."""
     a = t.get('amenity', '')
