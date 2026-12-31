@@ -1,5 +1,5 @@
 // Code in viaggio: ogni tanto si chiede di nuovo il traffico e si guarda se la strada scelta conviene ancora. Nessun accesso alla pagina: si prova anche da solo.
-import { puntoA, dist, nomeVia } from './nucleo.js';
+import { puntoA, dist, nomeVia, chiudi } from './nucleo.js';
 import { comune, somma } from './itinerari.js';
 
 export const OGNI = 270000, MINIMO = 8000; // ogni quattro minuti e mezzo, finché mancano almeno otto chilometri
@@ -8,6 +8,12 @@ export const OGNI = 270000, MINIMO = 8000; // ogni quattro minuti e mezzo, finch
 export function tra(r, da, a = r.metri) {
   const pts = [puntoA(r, da).p]; for (let i = 1; i < r.pts.length; i++) if (r.cum[i] > da && r.cum[i] < a) pts.push(r.pts[i]); pts.push(puntoA(r, a).p);
   const cum = [0]; for (let k = 1; k < pts.length; k++) cum.push(cum[k - 1] + dist(pts[k - 1], pts[k])); return { pts, cum, metri: cum.at(-1) };
+}
+/** Quello che resta del percorso che si sta seguendo, come una strada intera: [secondi] sono quelli che mancano secondo la guida. */
+export function resto(r, at, secondi) {
+  let k = 1; while (k < r.pts.length - 1 && r.cum[k] <= at) k++; const l = r.cum[k] - r.cum[k - 1], t = r.time[k - 1] + (l ? (r.time[k] - r.time[k - 1]) * Math.max(0, at - r.cum[k - 1]) / l : 0), da = (a) => a && [a[k], ...Array.from(a).slice(k)], casello = da(r.casello), mot = da(r.mot), prima = r.man.filter((m) => m.at <= at).at(-1);
+  return chiudi({ pts: [puntoA(r, at).p, ...r.pts.slice(k)], cum: [0, ...r.cum.slice(k).map((c) => c - at)], time: [0, ...r.time.slice(k).map((x) => x - t)], limit: da(r.limit), sterrato: da(r.sterrato), casello, mot, motVero: r.motVero, metri: r.metri - at, secondi, ritardo: -1, pedaggio: casello ? casello.some(Boolean) : r.pedaggio, autostrada: mot ? mot.some(Boolean) : r.autostrada,
+    man: [...(prima ? [{ ...prima, idx: 0 }] : []), ...r.man.filter((m) => m.at > at).map((m) => ({ ...m, idx: m.idx - k + 1 }))] });
 }
 /** La stessa strada, quasi metro per metro. */
 export const stessa = (a, b) => Math.abs(a.metri - b.metri) < Math.max(150, a.metri * .02) && comune(a, b) > .95;
