@@ -1,0 +1,4 @@
+OK  sopra una galleria il terreno scende, la strada no: nessun avviso [] [] [[1200,12,true]] [15s]
+OK  senza altezze del terreno le curve si annunciano lo stesso ["Attenzione, curva stretta a sinistra tra 100 metri."] [21s]
+OK  nessuna lamentela della mappa [] [21s]
+TUTTO BENE 3
