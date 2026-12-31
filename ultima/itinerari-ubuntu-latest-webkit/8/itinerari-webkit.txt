@@ -1,0 +1,3 @@
+NO  sulla mappa si legge quale si guida: Auto di prova
+NO  e nella scheda, che non diventa più alta: Auto Auto di prova Moto A piedi 52
+OK  toccandolo si cambia veicolo, o se ne aggiunge uno
