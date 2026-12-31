@@ -1153,7 +1153,7 @@ async function inViaggio() {
       const q = { ...o, da, a, direzione: S.vel > 2 || demo || da !== p ? d : -1 }, sue = da === p && a === r.pts.at(-1) && Object.keys(strategia?.opz ?? {}).length ? calcola({ ...q, ...strategia.opz, quanti: 3 }, k, v, reg).catch(() => null) : null; // chi viaggia senza autostrade o senza pedaggi: la sua strada è fra queste
       const x = await calcola(q, k, v, reg), y = await sue; f = x.fonte; return [...x.rs, ...(y && y.fonte === f ? y.rs : [])];
     }, g = await coda.guarda(r, at, p, dir, chiedi); if (!vivo()) return; if (!g) throw new Error('nessuna strada');
-    mia = g.mia; tutte = [...(mia ? [mia] : []), ...g.altre]; if (mia && f === 'traffico') correggi(mia.secondi - Math.max(0, (guida.at - at) / Math.max(5, S.vel))); mostra(); setTimeout(() => { if (vivo() && S.vel > 2) D.close(); }, 30000); // aperto per sbaglio mentre si guida, non deve restare davanti alla mappa
+    mia = g.mia ?? (su ? coda.resto(r, at, quantoManca()) : null); tutte = [...(mia ? [mia] : []), ...g.altre]; if (g.mia && f === 'traffico') correggi(mia.secondi - Math.max(0, (guida.at - at) / Math.max(5, S.vel))); mostra(); setTimeout(() => { if (vivo() && S.vel > 2) D.close(); }, 30000); // aperto per sbaglio mentre si guida, non deve restare davanti alla mappa
   } catch (e) { if (e.message !== 'annullato') console.warn('itinerari in viaggio', e); if (vivo()) { if (tutte.length) mostra(); else finestra(T0, nota1('Adesso non riesco a cercare altre strade. La guida continua su quella che hai scelto.')); } }
 }
 $('.ora-arrivo').onclick = inViaggio; $('.ora-arrivo').onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); inViaggio(); } };
