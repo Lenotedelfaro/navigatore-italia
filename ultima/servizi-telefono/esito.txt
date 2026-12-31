@@ -1,10 +1,10 @@
 OK   telefono-1-casa
      esiti: Piazza Maggiore Bologna | Bologna | Piazza Maggiore Bologna | Centro commerciale, Piazza Maggiore, Bologna | Radical - Luggage Storage Bologna Piazza Maggiore | 2 Via Caduti di Cefalonia, Bologna | 3 Store Bologna Via Indipendenza ang. Piazza Maggiore | Abbigliamento, Via dell'Indipendenza, 1, Bolog
 OK   telefono-2-cerca
-     esiti: Piazzale Michelangelo Chiesa San Miniato A Monte | Chiesa, Firenze 52, Firenze | Monte alle Croci - piazzale Michelangelo | Chiesa, Via San Salvatore Monte Alle Croci, Firenze | Piazzale Michelangelo | Piazza, Piazzale Michelangelo, Firenze | Piazzale Michelangelo | Luogo storico, Firenze 52, Firenz
-     percorsi: Piazzale Michelangelo Chiesa San Miniato A Monte | Auto | Auto di prova | Moto | A piedi | Consigliato | 1 h 14 | 112 km | più veloce | A1 | Carburante | 13,88 € | Pedaggio | 9,90 € |  | Qui non ho trovato altre strade che abbiano senso. |  | Parti | Simula | Evita caselli | Evita autostrade | Panoramiche | Sterrate: evita | Evita traghetti | Arrivo alle 20:05 | Strade: Viale Sandro Pertini (4,1 km), A1 (97 km), Via Senese (4 km) | Pedaggio circa 9,90 €, diesel circa 6,5 litri | 88% autostrada, 
+     esiti: Piazzale Michelangelo | Piazza, Piazzale Michelangelo, Firenze | Piazzale Michelangelo Chiesa San Miniato A Monte | Chiesa, Firenze 52, Firenze | Monte alle Croci - piazzale Michelangelo | Chiesa, Via San Salvatore Monte Alle Croci, Firenze | Piazzale Michelangelo | Luogo storico, Firenze 52, Firenz
+     percorsi: Piazzale Michelangelo | Auto | Auto di prova | Moto | A piedi | Consigliato | 1 h 20 | 115 km | più veloce | A1 | Carburante | 14,29 € | Pedaggio | 9,90 € | Meno spesa | 1 h 39 | 112 km | +19 min | A1, SP131, SS65 | Carburante | 13,70 € | Pedaggio | 6,90 € | Parti | Confronta | Simula | Evita caselli | Evita autostrade | Panoramiche | Sterrate: evita | Evita traghetti | Arrivo alle 20:13 | Strade: Viale Sandro Pertini (4,1 km), A1 (97 km), Via Senese (4 km) | Pedaggio circa 9,90 €, diesel circa 
 OK   telefono-3-firenze
-     percorsi: Piazzale Michelangelo Chiesa San Miniato A Monte | Auto | Auto di prova | Moto | A piedi | Consigliato | 2 h 27 | 113 km | più veloce | SS65bis, SS65 | Carburante | 13,31 € | Via SP325 | 2 h 35 | 127 km | +8 min | SP325, SR325, SS719 | Carburante | 14,65 € | Meno curve | 2 h 45 | 137 km | +18 min | SS64var, SS64, SR66 | Carburante | 15,50 € | Parti | Confronta | Simula | Evita caselli | Evita autostrade | Panoramiche | Sterrate: evita | Evita traghetti | Arrivo alle 21:18 | Strade: SS65bis (10 k
+     percorsi: Piazzale Michelangelo | Auto | Auto di prova | Moto | A piedi | Consigliato | 2 h 23 | 111 km | più veloce | SS65bis, SS65 | Carburante | 13,09 € | Via SP325 | 2 h 39 | 130 km | +15 min | SP325, SR325, SS719 | Carburante | 15,00 € | Meno curve | 2 h 48 | 139 km | +25 min | SS64var, SS64, SR66 | Carburante | 15,85 € | Parti | Confronta | Simula | Evita caselli | Evita autostrade | Panoramiche | Sterrate: evita | Evita traghetti | Arrivo alle 21:16 | Strade: SS65bis (10 km), SS65 (84 km), Via Bolo
 OK   telefono-4-senza-caselli
      cartello: 1,3 km | Viale Giosuè Carducci
 OK   telefono-5-guida
@@ -27,3 +27,11 @@ OK   telefono-7-ristoranti
 OK   telefono-7-centri
      Fermate bus: Piazza Maggiore | 120 m | Piazza Roosevelt | 170 m | Rizzoli | 180 m | Piazza Roosevelt | 190 m | Rizzoli | 200 m | Ugo Bassi | 210 m | Rizzoli | 300 m | Piazza Galvani | 300 m | Ugo Bassi | 350 m | Farini | 400 m | Farini | 400 m | Piazza San Martino | 400 m 
 OK   telefono-7-fermate
+     Tabacchi: La Nostra Bologna | 120 m | IQOS PREMIUM PARTNER BOLOGNA CENTRO - Tabaccheria riv.21 di | 140 m | Tabaccheria Riv. N1 | 160 m, Piazza Maggiore 5a | Tabaccheria Riv. 44 | 220 m | Tabaccheria Riv N 67 Marco Mancin | 250 m | Tabacchi | 300 m | Tabaccheria Ugo Bas
+OK   telefono-7-tabacchi
+OK   telefono-8-strada
+OK   telefono-9-strada-notte
+OK   telefono-10-alto
+     strada fatta, punti: 55
+OK   telefono-17-prezzi
+OK   accesso-resta
