@@ -4,15 +4,14 @@ permissions: { contents: write }
 jobs:
   servizio:
     if: ${{ contains(github.event.head_commit.message, 'mirata') }}
+    strategy: { fail-fast: false, matrix: { n: [1, 2, 3, 4, 5] } }
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
       - run: |
-          mkdir -p "$RUNNER_TEMP/f"; for k in 1 2 3 4 5 6; do curl -sS -m 12 -o /dev/null https://www.lenotedelfaro.it/app/nav/privacy.html && break; sleep 10; done
-          node tools/prova/web/tempi-servizio.mjs "$RUNNER_TEMP/f" || true
+          mkdir -p "$RUNNER_TEMP/f"; curl -sS -m 10 -o /dev/null https://www.lenotedelfaro.it/app/nav/privacy.html || curl -sS -m 10 -o /dev/null https://www.lenotedelfaro.it/app/nav/privacy.html || { echo "da qui il sito non risponde"; exit 0; }
+          timeout 240 node tools/prova/web/tempi-servizio.mjs "$RUNNER_TEMP/f" || true
       - if: always()
-        run: bash tools/consegna-esiti.sh "$RUNNER_TEMP/f" servizio
+        run: if [ -n "$(ls -A "$RUNNER_TEMP/f")" ]; then bash tools/consegna-esiti.sh "$RUNNER_TEMP/f" servizio-${{ matrix.n }}; fi
         env: { TOKEN: '${{ github.token }}' }
