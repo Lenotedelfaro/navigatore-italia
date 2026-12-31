@@ -1,0 +1,10 @@
+OK  la prima strada arriva senza aspettare le altre: 50 ms {"strade":1,"vuote":2,"scheda":321,"parti":735,"tasti":"Parti,Confronta fermo,Simula","scelta":0}
+OK  e si vede subito sulla mappa {"si":true,"x":[44,268],"y":[133,286],"libera":[0,0,390,321],"margini":{"top":0,"bottom":0,"left":0,"right":0}}
+OK  si guadagna quasi tutto il tempo delle altre {"prima":50,"tutte":3568}
+OK  poi arrivano le altre, e niente si sposta {"strade":3,"vuote":0,"scheda":321,"parti":735,"tasti":"Parti,Confronta,Simula","scelta":0}
+OK  e stanno tutte sulla mappa {"si":true,"x":[44,268],"y":[133,290],"libera":[0,0,390,321],"margini":{"top":0,"bottom":0,"left":0,"right":0}}
+OK  la strada toccata resta quella
+OK  partendo subito la guida non cambia 91510
+OK  chiudendo la scheda le altre strade non la riaprono
+OK  se la prima viene rifiutata si aspetta la risposta intera: 2553 ms
+OK  se le altre non arrivano resta la prima, e lo si dice {"strade":1,"vuote":0,"scheda":321,"parti":644,"tasti":"Parti,Simula","scelta":0}
