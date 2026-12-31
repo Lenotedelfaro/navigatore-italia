@@ -1,0 +1,24 @@
+=== Benevento-Roma
+prima prima strada 3.5 s, tutte 3.5 s: Più veloce 2h31 232km ped€ | Alternativa 3h55 311km ped€ | Alternativa 4h21 311km ped€
+prima prima strada 6.8 s, tutte 6.8 s: Più veloce 2h31 232km ped€ | Alternativa 3h55 311km ped€ | Alternativa 4h21 311km ped€
+ora prima strada 4.3 s, tutte 9.3 s: Consigliato 2h31 232km 14€ | Bilanciato 4h12 271km 10€ | Alternativa 4h13 257km | No autostrade 4h14 274km
+ora prima strada 3.4 s, tutte 8.9 s: Consigliato 2h31 232km 14€ | Bilanciato 4h13 271km 10€ | Alternativa 4h13 257km | No autostrade 4h14 274km
+   chieste 2: 1754 ms  2h30 232km ped | 3h55 311km ped | 4h21 311km ped
+   chieste 3: 2407 ms  2h30 232km ped | 3h55 311km ped | 4h21 311km ped | 4h12 271km ped
+   chieste 5: 3280 ms  2h30 232km ped | 3h55 311km ped | 4h21 311km ped | 4h12 271km ped | 4h49 438km ped | 5h16 358km ped
+   chieste 5 di nuovo: 3302 ms  2h30 232km ped | 3h55 311km ped | 4h21 311km ped | 4h12 271km ped | 4h49 438km ped | 5h16 358km ped
+   chieste 2 di nuovo: 1622 ms  2h30 232km ped | 3h55 311km ped | 4h21 311km ped
+   chieste senza caselli: 3549 ms  4h13 257km | 4h14 274km | 4h47 281km | 5h27 360km
+   chieste senza autostrade: 2899 ms  5h44 269km | 7h03 365km | 6h10 317km | 5h57 310km
+=== Benevento-Pescara
+prima prima strada 2.2 s, tutte 2.2 s: Più veloce 2h36 231km ped€ | Alternativa 3h16 247km ped€
+prima prima strada 4.7 s, tutte 4.7 s: Più veloce 2h36 231km ped€ | Alternativa 3h16 247km ped€
+ora prima strada 3.6 s, tutte 7.4 s: Consigliato 2h34 231km 7€ | Più autostrada 3h27 304km 14€ | Bilanciato 2h56 224km 4€ | No autostrade 3h15 221km
+ora prima strada 2.6 s, tutte 9.3 s: Consigliato 2h36 231km 7€ | Autostrada 3h17 301km 15€ | Bilanciato 2h44 231km 5€ | No autostrade 3h15 221km
+   chieste 2: 1458 ms  2h36 231km ped | 2h53 230km ped | 3h16 247km ped
+   chieste 3: 2789 ms  2h34 231km ped | 2h56 224km ped | 3h10 246km ped | 2h46 227km ped
+   chieste 5: 3007 ms  2h34 231km ped | 2h56 224km ped | 3h10 246km ped | 2h46 227km ped | 3h15 301km ped | 3h27 304km ped
+   chieste 5 di nuovo: 2416 ms  2h34 231km ped | 2h56 224km ped | 3h10 246km ped | 2h46 227km ped | 3h15 301km ped | 3h27 304km ped
+   chieste 2 di nuovo: 1380 ms  2h34 231km ped | 2h56 224km ped | 3h10 246km ped
+   chieste senza caselli: 1926 ms  3h08 226km | 3h15 221km | 3h31 248km | 3h26 243km
+   chieste senza autostrade: 2249 ms  4h32 254km | 4h37 251km
