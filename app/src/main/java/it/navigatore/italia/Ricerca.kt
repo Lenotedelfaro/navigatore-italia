@@ -3,6 +3,7 @@ package it.navigatore.italia
 import android.database.sqlite.SQLiteDatabase
 import it.navigatore.core.Geo
 import it.navigatore.core.Http
+import it.navigatore.core.TomTomRouter
 import it.navigatore.core.Planner
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -82,13 +83,16 @@ class Ricerca(val attivita: Attivita) : Planner.Ztl {
         if (chiave.isEmpty()) return if (via.isEmpty()) null else online("$via $comune", l.lat, l.lon, false).firstOrNull { vicino(it.lat, it.lon) }?.let { l.copy(lat = it.lat, lon = it.lon, tipo = "") }
         tomtom(l.nome + " " + comune, l.lat, l.lon, chiave).firstOrNull { it.tipo == "negozio" && vicino(it.lat, it.lon) && Attivita.somiglia(l.nome, it.nome) }?.let { return l.copy(dove = it.dove.ifEmpty { l.dove }, lat = it.lat, lon = it.lon, tipo = "") }
         if (via.isEmpty()) return null
-        val a = JSONObject(Http.get("https://api.tomtom.com/search/2/geocode/" + URLEncoder.encode("$via, $comune", "UTF-8").replace("+", "%20") + java.lang.String.format(java.util.Locale.ROOT, ".json?key=%s&countrySet=IT&limit=1&lat=%.4f&lon=%.4f", chiave, l.lat, l.lon), 5000)).getJSONArray("results"); if (a.length() == 0) return null
+        val a = tt("geocode", "$via, $comune", java.lang.String.format(java.util.Locale.ROOT, "countrySet=IT&limit=1&lat=%.4f&lon=%.4f", l.lat, l.lon), chiave); if (a.length() == 0) return null
         val o = a.getJSONObject(0); if (!Regex("Address|Street|Cross").containsMatchIn(o.optString("type"))) return null; val p = ingresso(o); return if (vicino(p.getDouble("lat"), p.getDouble("lon"))) l.copy(lat = p.getDouble("lat"), lon = p.getDouble("lon"), tipo = "") else null }
     /** Di un negozio conta l'ingresso, non il centro dell'edificio. */
     private fun ingresso(o: JSONObject): JSONObject { var p = o.getJSONObject("position"); o.optJSONArray("entryPoints")?.let { e -> for (k in 0 until e.length()) if (e.getJSONObject(k).optString("type") == "main") p = e.getJSONObject(k).getJSONObject("position") }; return p }
+    /** Una ricerca di TomTom, direttamente o tramite il sito che ha la chiave. */
+    private fun tt(quale: String, testo: String, u: String, chiave: String): JSONArray = JSONObject(if (chiave == TomTomRouter.SITO) TomTomRouter.sito("/search/2/$quale/${testo.replace(Regex("[/?#]"), " ").take(100)}.json", u, null, 6000)
+        else Http.get("https://api.tomtom.com/search/2/$quale/${URLEncoder.encode(testo, "UTF-8").replace("+", "%20")}.json?key=$chiave&$u", 5000)).getJSONArray("results")
     /** Lento. Negozi, vie, numeri civici e paesi da TomTom, che conosce molte attività assenti in OpenStreetMap. */
     fun tomtom(t: String, lat: Double, lon: Double, chiave: String): List<Luogo> {
-        val a = JSONObject(Http.get("https://api.tomtom.com/search/2/search/" + URLEncoder.encode(t, "UTF-8").replace("+", "%20") + java.lang.String.format(java.util.Locale.ROOT, ".json?key=%s&typeahead=true&countrySet=IT&language=it-IT&limit=8&lat=%.4f&lon=%.4f", chiave, lat, lon), 5000)).getJSONArray("results")
+        val a = tt("search", t, java.lang.String.format(java.util.Locale.ROOT, "typeahead=true&countrySet=IT&language=it-IT&limit=8&lat=%.4f&lon=%.4f", lat, lon), chiave)
         return (0 until a.length()).mapNotNull { i -> val o = a.getJSONObject(i); val d = o.getJSONObject("address"); val poi = o.optJSONObject("poi")?.optString("name") ?: ""
             val via = listOf(d.optString("streetName"), d.optString("streetNumber")).filter { it.isNotEmpty() }.joinToString(" "); val comune = d.optString("municipality"); val prov = d.optString("countrySecondarySubdivision").takeIf { it != comune } ?: ""
             val paese = o.optString("type") == "Geography"; val nome = if (poi.isNotEmpty()) poi else if (paese || via.isEmpty()) d.optString("freeformAddress").replace(Regex("^\\d{5} "), "").substringBefore(",") else via
@@ -132,12 +136,12 @@ class Ricerca(val attivita: Attivita) : Planner.Ztl {
     }
 
     /** Luoghi utili intorno a un punto, dal telefono. */
-    @Synchronized fun vicini(u: Utile, lat: Double, lon: Double): List<Luogo> {
-        val out = ArrayList<Luogo>(); val r = u.raggio * 4 / 111_000.0; val ro = r / Math.cos(Math.toRadians(lat))
+    @Synchronized fun vicini(u: Utile, lat: Double, lon: Double, raggio: Double = u.raggio * 4.0, max: Int = 15): List<Luogo> {
+        val out = ArrayList<Luogo>(); val r = raggio / 111_000.0; val ro = r / Math.cos(Math.toRadians(lat))
         for (d in db) try {
             d.rawQuery("SELECT nome,dove,lat,lon FROM luoghi WHERE (${u.sql}) AND lat BETWEEN ? AND ? AND lon BETWEEN ? AND ?", arrayOf("${lat - r}", "${lat + r}", "${lon - ro}", "${lon + ro}")).use { c -> while (c.moveToNext()) out += Luogo(c.getString(0), c.getString(1) ?: "", c.getDouble(2), c.getDouble(3)) }
         } catch (x: Exception) { /* indice assente */ }
-        return out.sortedBy { Geo.dist(lat, lon, it.lat, it.lon) }.distinctBy { it.nome + "%.4f%.4f".format(it.lat, it.lon) }.take(15)
+        return out.sortedBy { Geo.dist(lat, lon, it.lat, it.lon) }.distinctBy { it.nome + "%.4f%.4f".format(it.lat, it.lon) }.take(max)
     }
 
     /** Gli stessi luoghi, presi da OpenStreetMap in rete. */

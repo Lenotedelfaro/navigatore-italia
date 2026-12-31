@@ -30,13 +30,17 @@ public final class RouteRequest {
   public java.util.function.Consumer<Route> prima;
   /** Attesa massima della rete in millisecondi: poca quando si sta guidando. */
   public int attesa = 15000;
+  /** Riquadri {sud, ovest, nord, est} appena dietro chi guida: chiudendoli il servizio cerca una strada in avanti. */
+  public List<double[]> dietro = new ArrayList<>();
+  /** Si vogliono anche i punti in cui c'è coda. */
+  public boolean code;
 
   public RouteRequest copy() {
     RouteRequest r = new RouteRequest();
     r.mode = mode; r.fromLat = fromLat; r.fromLon = fromLon; r.toLat = toLat; r.toLon = toLon;
     r.via = new ArrayList<>(via); r.heading = heading; r.avoidTolls = avoidTolls; r.avoidMotorways = avoidMotorways;
     r.avoidFerries = avoidFerries; r.scenic = scenic; r.avoidZtl = avoidZtl; r.unpaved = unpaved;
-    r.alternatives = alternatives; r.exclude = new ArrayList<>(exclude); r.riquadri = new ArrayList<>(riquadri); r.punti = new ArrayList<>(punti); r.attesa = attesa; r.suStrada = suStrada; r.massimo = massimo; r.prima = prima;
+    r.alternatives = alternatives; r.exclude = new ArrayList<>(exclude); r.riquadri = new ArrayList<>(riquadri); r.punti = new ArrayList<>(punti); r.attesa = attesa; r.suStrada = suStrada; r.massimo = massimo; r.prima = prima; r.code = code; r.dietro = new ArrayList<>(dietro);
     return r;
   }
 }

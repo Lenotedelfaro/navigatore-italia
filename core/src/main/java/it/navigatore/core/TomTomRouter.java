@@ -6,34 +6,35 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-/** Percorsi con traffico in tempo reale. Serve una chiave TomTom personale (gratuita). */
+/** Percorsi con traffico in tempo reale. La chiave sta sul sito, che inoltra le richieste senza mostrarla; chi ne ha una propria parla con TomTom direttamente. */
 public final class TomTomRouter {
   private TomTomRouter() {}
+  /** Al posto della chiave: le richieste passano dal sito, a questo indirizzo. */
+  public static final String SITO = "sito"; public static volatile String casa = "";
+  private static final int[] RIFIUTI = {429, 502, 508, 509};
 
-  public static String url(RouteRequest q, String key) {
-    StringBuilder b = new StringBuilder("https://api.tomtom.com/routing/1/calculateRoute/");
-    b.append(pt(q.fromLat, q.fromLon));
-    for (double[] v : q.via) b.append(':').append(pt(v[0], v[1]));
-    b.append(':').append(pt(q.toLat, q.toLon)).append("/json?key=").append(key)
-      .append("&traffic=true&instructionsType=text&language=it-IT&computeTravelTimeFor=all&routeRepresentation=polyline")
-      .append("&sectionType=motorway&sectionType=tollRoad&sectionType=ferry&sectionType=speedLimit");
-    b.append("&travelMode=").append(q.mode == RouteRequest.Mode.PIEDI ? "pedestrian" : q.mode == RouteRequest.Mode.MOTO ? "motorcycle" : "car");
-    if (q.scenic && q.mode != RouteRequest.Mode.PIEDI) b.append("&routeType=thrilling&hilliness=normal&windingness=normal"); else b.append("&routeType=fastest");
-    if (q.mode != RouteRequest.Mode.PIEDI) {
-      if (q.avoidTolls) b.append("&avoid=tollRoads");
-      if (q.avoidMotorways) b.append("&avoid=motorways");
-      if (q.unpaved == 0) b.append("&avoid=unpavedRoads");
-      if (q.heading >= 0) b.append("&vehicleHeading=").append(Math.round(q.heading) % 360);
-    }
-    if (q.avoidFerries) b.append("&avoid=ferries");
-    if (q.alternatives > 0 && q.via.isEmpty() && !q.scenic) b.append("&maxAlternatives=").append(q.alternatives);
-    return b.toString();
+  static String via(RouteRequest q) { StringBuilder b = new StringBuilder("/routing/1/calculateRoute/").append(pt(q.fromLat, q.fromLon)); for (double[] v : q.via) b.append(':').append(pt(v[0], v[1])); return b.append(':').append(pt(q.toLat, q.toLon)).append("/json").toString(); }
+  /** Solo i parametri che il sito lascia passare. */
+  static String domande(RouteRequest q) {
+    boolean piedi = q.mode == RouteRequest.Mode.PIEDI; StringBuilder b = new StringBuilder("traffic=true&instructionsType=text&language=it-IT&sectionType=motorway&sectionType=tollRoad&sectionType=ferry&sectionType=speedLimit"); if (q.code) b.append("&sectionType=traffic");
+    b.append("&travelMode=").append(piedi ? "pedestrian" : q.mode == RouteRequest.Mode.MOTO ? "motorcycle" : "car").append("&routeType=").append(q.scenic && !piedi ? "thrilling" : "fastest");
+    if (!piedi) { if (q.avoidTolls) b.append("&avoid=tollRoads"); if (q.avoidMotorways) b.append("&avoid=motorways"); if (q.unpaved == 0) b.append("&avoid=unpavedRoads"); if (q.heading >= 0) b.append("&vehicleHeading=").append(Math.round(q.heading) % 360); }
+    if (q.avoidFerries) b.append("&avoid=ferries"); if (q.alternatives > 0 && q.via.isEmpty() && !q.scenic) b.append("&maxAlternatives=").append(q.alternatives); return b.toString();
   }
+  public static String url(RouteRequest q, String key) { return "https://api.tomtom.com" + via(q) + "?key=" + key + "&" + domande(q); }
 
   private static String pt(double la, double lo) { return String.format(Locale.US, "%.6f,%.6f", la, lo); }
 
   public static List<Route> route(RouteRequest q, String key) throws IOException {
-    return parse(q.riquadri.isEmpty() ? Http.get(url(q, key), q.attesa) : Http.post(url(q, key), evita(q.riquadri), q.attesa));
+    String aree = q.riquadri.isEmpty() ? null : evita(q.riquadri);
+    // il servizio e il sito ogni tanto rifiutano una richiesta arrivata troppo vicina a un'altra: si riprova dopo un attimo, e in viaggio al massimo una volta
+    int[] fra = q.attesa < 8000 ? new int[]{700} : new int[]{700, 1700};
+    for (int k = 0; ; k++) try { return parse(SITO.equals(key) ? sito(via(q), domande(q), aree, q.attesa) : aree == null ? Http.get(url(q, key), q.attesa) : Http.post(url(q, key), aree, q.attesa)); }
+      catch (IOException e) { boolean ancora = false; for (int r : RIFIUTI) if (String.valueOf(e.getMessage()).startsWith("HTTP " + r)) ancora = true; if (!ancora || k >= fra.length) throw e; try { Thread.sleep(fra[k]); } catch (InterruptedException x) { throw new IOException("annullato"); } }
+  }
+  /** Una richiesta inoltrata dal sito: le coordinate vanno nel corpo, così non restano scritte nei registri del server. */
+  public static String sito(String via, String domande, String aree, int attesa) throws IOException {
+    java.util.LinkedHashMap<String, Object> m = new java.util.LinkedHashMap<>(); m.put("azione", "tt"); m.put("via", via); m.put("u", domande); String j = Json.write(m); if (aree != null) j = j.substring(0, j.length() - 1) + ",\"corpo\":" + aree + "}"; return Http.post(casa, j, attesa);
   }
 
   /** Il corpo della richiesta con le aree da evitare. */
@@ -83,6 +84,7 @@ public final class TomTomRouter {
           else if (t.equals("FERRY")) r.flags[i] |= Route.TRAGHETTO;
           else if (t.equals("SPEED_LIMIT")) r.limit[i] = (short) Json.num(e.get("maxSpeedLimitInKmh"), 0);
         }
+        double perso = Json.num(e.get("delayInSeconds"), 0); if (t.equals("TRAFFIC") && perso > 0) r.code.add(new double[]{a < r.size() ? r.cum[a] : 0, perso});
       }
       r.finish();
       out.add(r);

@@ -24,6 +24,8 @@ class Storico(c: Context, private val memoria: Memoria, private val diario: Diar
     private val file = File(c.filesDir, "storico.json"); private val inCorso = File(c.filesDir, "viaggio.json")
     var viaggi by mutableStateOf<List<Fatto>>(emptyList()); private set
     private val registro = Registro(); private var salvato = 0L
+    /** Quando è cominciato il viaggio in corso, in secondi; null se si è fermi. */
+    val inizio: Long? get() = registro.ora?.inizio
     /** Viaggi cancellati quando il sito non rispondeva. */
     private var daTogliere = HashSet<String>()
 
@@ -43,10 +45,10 @@ class Storico(c: Context, private val memoria: Memoria, private val diario: Diar
     @Synchronized fun controlla(): Registro.Traccia? = if (registro.scaduto(System.currentTimeMillis() / 1000)) chiudi() else null
 
     /** Lento: cerca il nome dei luoghi e conserva il viaggio. */
-    fun aggiungi(t: Registro.Traccia, meta: Luogo?) {
+    fun aggiungi(t: Registro.Traccia, meta: Luogo?, fatto: (Fatto) -> Unit = {}) {
         val s = Registro.semplifica(t.punti, 200); val p = s.first(); val q = s.last(); val c1 = diario.nomeComune(p[0], p[1]); val c2 = diario.nomeComune(q[0], q[1])
         val f = Fatto(ByteArray(6).also { java.security.SecureRandom().nextBytes(it) }.joinToString("") { "%02x".format(it) }, t.modo, t.inizio, t.fine, t.metri, t.secondi, (t.massima * 3.6).toInt(), noto(p[0], p[1], null).ifEmpty { c1.ifEmpty { IGNOTO } }, noto(q[0], q[1], meta).ifEmpty { c2.ifEmpty { IGNOTO } }, c1, c2, Registro.comprimi(s))
-        synchronized(this) { viaggi = (listOf(f) + viaggi).sortedByDescending { it.inizio }.take(1000); salva() }
+        synchronized(this) { viaggi = (listOf(f) + viaggi).sortedByDescending { it.inizio }.take(1000); salva() }; fatto(f)
         // il viaggio è già al sicuro: la via arriva dopo, se c'è rete
         fun via(la: Double, lo: Double, c: String) = try { ricerca.via(la, lo).let { v -> if (v.isEmpty()) "" else listOf(v, c).filter { it.isNotEmpty() }.joinToString(", ") } } catch (e: Exception) { "" }
         val da = if (noto(p[0], p[1], null).isEmpty()) via(p[0], p[1], c1) else ""; val a = if (noto(q[0], q[1], meta).isEmpty()) via(q[0], q[1], c2) else ""
@@ -57,6 +59,8 @@ class Storico(c: Context, private val memoria: Memoria, private val diario: Diar
         memoria.preferiti.firstOrNull { Geo.dist(la, lo, it.a, it.o) < 150 }?.let { return it.luogo().nome }
         return if (meta != null && Geo.dist(la, lo, meta.lat, meta.lon) < 400 && meta.nome != IGNOTO) meta.nome else ""
     }
+    /** Viaggi arrivati da un file: si aggiungono quelli che non ci sono. Dice quanti sono. */
+    fun riprendi(l: List<JSONObject>): Int = synchronized(this) { val ho = viaggi.map { it.id }.toHashSet(); val nuovi = l.mapNotNull { try { Fatto.leggi(it, false) } catch (e: Exception) { null } }.filter { it.id.isNotEmpty() && ho.add(it.id) }; if (nuovi.isNotEmpty()) { viaggi = (viaggi + nuovi).sortedByDescending { it.inizio }.take(1000); salva() }; nuovi.size }
     fun togli(f: Fatto) { synchronized(this) { viaggi = viaggi.filter { it.id != f.id }; if (f.inviato) daTogliere += f.id; salva() } }
     fun svuota() { synchronized(this) { daTogliere += viaggi.filter { it.inviato }.map { it.id }; viaggi = emptyList(); salva() } }
 

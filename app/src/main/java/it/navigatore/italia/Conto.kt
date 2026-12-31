@@ -32,7 +32,7 @@ class Conto(private val c: Context) {
     fun silenzioso(a: Activity, fatto: () -> Unit) = entra(a, {}, { if (it == null) fatto() })
 
     private fun usa(x: AuthorizationResult): String? { val t = x.accessToken; if (t.isNullOrEmpty()) return "Accesso Google non riuscito."; drive = dati in x.grantedScopes; gettone = t; preso = System.currentTimeMillis(); return null }
-    private fun errore(e: Exception): String = when ((e as? ApiException)?.statusCode) { 16, 12501 -> "Accesso annullato."; 7 -> "Per accedere serve internet."; 10 -> "Google non riconosce questa versione dell'app: installa quella firmata, da lenotedelfaro.it."; else -> "Accesso Google non riuscito." + ((e as? ApiException)?.let { " (${it.statusCode})" } ?: " Servono i Google Play Services.") }
+    private fun errore(e: Exception): String = when ((e as? ApiException)?.statusCode) { 16, 12501 -> "Accesso annullato."; 7 -> "Per accedere serve internet."; 10 -> "Google non riconosce questa versione dell'app: installa quella " + (if (BuildConfig.DA_SITO) "firmata, da lenotedelfaro.it." else "di Google Play."); else -> "Accesso Google non riuscito." + ((e as? ApiException)?.let { " (${it.statusCode})" } ?: " Servono i Google Play Services.") }
     fun esci() { gettone = "" }
     val attivo get() = gettone.isNotEmpty() && System.currentTimeMillis() - preso < 50 * 60_000L
 
@@ -51,15 +51,16 @@ class Conto(private val c: Context) {
     fun profilo(): JSONObject = JSONObject(chiama("https://www.googleapis.com/oauth2/v3/userinfo"))
     fun foto(u: String): ByteArray { val h = URL(u).openConnection() as HttpURLConnection; try { h.connectTimeout = 8000; h.readTimeout = 10000; return h.inputStream.use { it.readBytes() } } finally { h.disconnect() } }
 
-    /** Unisce i luoghi del telefono con quelli già salvati e restituisce l'elenco completo. */
-    fun sincronizza(locali: List<Voce>): List<Voce> {
+    /** Un documento dell'app su Drive: si legge, si unisce a quello che c'è qui e si riscrive. */
+    private fun documento(nome: String, fondi: (JSONObject?) -> JSONObject) {
         if (!drive) throw IOException("Per salvare i preferiti consenti a Google lo spazio dell'app su Drive.")
-        val f = JSONObject(chiama("https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&fields=files(id)&q=" + URLEncoder.encode("name='navigatore.json'", "UTF-8"))).optJSONArray("files") ?: JSONArray()
-        val id = f.optJSONObject(0)?.optString("id") ?: ""
-        val lontani = if (id.isEmpty()) emptyList() else Voce.elenco(try { JSONObject(chiama("https://www.googleapis.com/drive/v3/files/$id?alt=media")).optJSONArray("luoghi") } catch (e: org.json.JSONException) { null })
-        val tutti = Voce.unisci(locali + lontani); val corpo = JSONObject().put("versione", 1).put("luoghi", Voce.scrivi(tutti)).toString()
+        val f = JSONObject(chiama("https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&fields=files(id)&q=" + URLEncoder.encode("name='$nome'", "UTF-8"))).optJSONArray("files") ?: JSONArray(); val id = f.optJSONObject(0)?.optString("id") ?: ""
+        val lontano = if (id.isEmpty()) null else try { JSONObject(chiama("https://www.googleapis.com/drive/v3/files/$id?alt=media")) } catch (e: org.json.JSONException) { null }; val corpo = fondi(lontano).put("versione", 1).toString()
         if (id.isNotEmpty()) chiama("https://www.googleapis.com/upload/drive/v3/files/$id?uploadType=media", "PATCH", "application/json", corpo)
-        else chiama("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart", "POST", "multipart/related; boundary=NAV", "--NAV\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{\"name\":\"navigatore.json\",\"parents\":[\"appDataFolder\"]}\r\n--NAV\r\nContent-Type: application/json\r\n\r\n$corpo\r\n--NAV--")
-        return tutti
+        else chiama("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart", "POST", "multipart/related; boundary=NAV", "--NAV\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{\"name\":\"$nome\",\"parents\":[\"appDataFolder\"]}\r\n--NAV\r\nContent-Type: application/json\r\n\r\n$corpo\r\n--NAV--")
     }
+    /** Unisce i luoghi del telefono con quelli già salvati e restituisce l'elenco completo. */
+    fun sincronizza(locali: List<Voce>): List<Voce> { var tutti = locali; documento("navigatore.json") { x -> tutti = Voce.unisci(locali + Voce.elenco(x?.optJSONArray("luoghi"))); JSONObject().put("luoghi", Voce.scrivi(tutti)) }; return tutti }
+    /** Lo stesso per i veicoli e le spese, in un documento a parte; [fondi] mette insieme le due copie. */
+    fun veicoli(fondi: (JSONObject?) -> JSONObject) = documento("veicoli.json") { x -> JSONObject().put("garage", fondi(x?.optJSONObject("garage"))) }
 }

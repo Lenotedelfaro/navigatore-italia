@@ -18,7 +18,7 @@ class Periodico : JobService() {
         val m = Memoria(applicationContext)
         Thread {
             // aggiornamenti: solo se la persona li vuole automatici
-            if (m.rete != "mai") try { val q = getSharedPreferences("aggiornamenti", MODE_PRIVATE); val a = Aggiornamenti(applicationContext); val prima = a.pronta
+            if (BuildConfig.DA_SITO && m.rete != "mai") try { val q = getSharedPreferences("aggiornamenti", MODE_PRIVATE); val a = Aggiornamenti(applicationContext); val prima = a.pronta
                 a.controlla(m.rete == "sempre" || a.wifi()); val v = a.pronta.ifEmpty { a.disponibile }
                 if (m.attiva("avviso-versioni") && v.isNotEmpty() && v != prima && v != q.getString("avvisato", "")) { q.edit().putString("avvisato", v).apply(); avvisa(this, "Nuova versione $v di PartiOra", "Tocca per aggiornare") } } catch (e: Exception) { /* si riprova al prossimo giro */ }
             // richieste di amicizia arrivate da quando si è guardato l'ultima volta

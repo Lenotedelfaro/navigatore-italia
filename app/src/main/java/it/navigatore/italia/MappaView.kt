@@ -5,7 +5,11 @@ import android.content.Context
 import android.view.Choreographer
 import android.view.Gravity
 import android.widget.FrameLayout
+import it.navigatore.core.Citta
 import it.navigatore.core.Geo
+import it.navigatore.core.Itinerari
+import it.navigatore.core.NavEngine
+import it.navigatore.core.Punti
 import it.navigatore.core.Route
 import org.json.JSONArray
 import org.json.JSONObject
@@ -16,6 +20,9 @@ import org.maplibre.android.geometry.LatLngBounds
 import org.maplibre.android.maps.MapLibreMap
 import org.maplibre.android.maps.MapView
 import org.maplibre.android.maps.Style
+import org.maplibre.android.style.expressions.Expression
+import org.maplibre.android.style.layers.Property
+import org.maplibre.android.style.layers.PropertyFactory
 import org.maplibre.android.style.sources.GeoJsonSource
 import kotlin.math.exp
 
@@ -23,7 +30,13 @@ private const val VUOTO = """{"type":"FeatureCollection","features":[]}"""
 
 /** Mappa e veicolo, tenuti allineati fotogramma per fotogramma. */
 @SuppressLint("ViewConstructor")
-class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreographer.FrameCallback {
+class MappaView(ctx: Context, private val m: Motore, /** Vero sullo schermo dell'auto: lì l'inquadratura è sua e i margini li dice Android Auto. */ private val inAuto: Boolean = false) : FrameLayout(ctx), Choreographer.FrameCallback {
+    /** La parte libera da schede e tasti, in pixel; sul telefono non serve. */
+    var libera2: android.graphics.Rect? = null
+    private var segueSua = true
+    /** La mappa segue l'auto. */
+    var segue: Boolean get() = if (inAuto) segueSua else m.segue; set(v) { if (inAuto) segueSua = v else m.segue = v }
+    private val densita get() = resources.displayMetrics.density
     val mappa = MapView(ctx)
     val veicolo = VeicoloView(ctx)
     private var map: MapLibreMap? = null
@@ -45,21 +58,52 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         addView(mappa, LayoutParams(-1, -1)); addView(veicolo, LayoutParams(-1, -1))
         veicolo.isClickable = false
         mappa.getMapAsync { x ->
-            map = x; mappa.addOnDidFinishRenderingFrameListener { _, _, _ -> disegnati++ }
+            map = x; mappa.addOnDidFinishRenderingFrameListener { intera, _, _ -> disegnati++; if (intera) completa = System.nanoTime() }
             x.setMaxPitchPreference(60.0)
             x.uiSettings.apply { isCompassEnabled = false; isLogoEnabled = false; attributionGravity = Gravity.BOTTOM or Gravity.START; setAttributionMargins(12, 0, 0, 12) }
             x.moveCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng(42.3, 12.5)).zoom(4.8).build()))
-            x.addOnCameraMoveStartedListener { r -> if (r == MapLibreMap.OnCameraMoveStartedListener.REASON_API_GESTURE) { m.segue = false; tocco() } }
-            x.addOnCameraMoveListener { if (!m.segue && !libera && mossa) toccata = System.nanoTime() }; x.addOnCameraIdleListener { mossa = false }
+            x.addOnCameraMoveStartedListener { r -> if (r == MapLibreMap.OnCameraMoveStartedListener.REASON_API_GESTURE) { segue = false; tocco() } }
+            x.addOnCameraMoveListener { if (!segue && !libera && mossa) toccata = System.nanoTime() }; x.addOnCameraIdleListener { mossa = false; cartellini() }
             x.addOnMapLongClickListener { p -> m.vaiA(Luogo("Punto sulla mappa", "", p.latitude, p.longitude)); true }
-            x.addOnMapClickListener { p -> if (m.guida != null || !toccaLuogo(x, p)) m.toccaMappa(p.latitude, p.longitude); true }
-            aggiornaStile()
+            x.addOnMapClickListener { p -> if (!toccaPunto(x, p) && (m.guida != null || !toccaLuogo(x, p))) { if (m.punti.menu.not()) m.punti.chiudi(); m.toccaMappa(p.latitude, p.longitude) }; true }
+            aggiornaStile(); if (!inAuto) chiediAllaMappa(x)
             m.contaCartelli = { prima -> stile?.let { s -> val l = s.layers.filterIsInstance<org.maplibre.android.style.layers.SymbolLayer>().filter { it.id.startsWith("sigle-strade") }; if (prima) l.forEach { it.setProperties(org.maplibre.android.style.layers.PropertyFactory.symbolSpacing(420f)) }
                 postDelayed({ val v = try { x.queryRenderedFeatures(android.graphics.RectF(0f, 0f, width.toFloat(), height.toFloat()), *l.map { it.id }.toTypedArray()) } catch (e: Exception) { emptyList() }; android.util.Log.i("navigatore", "cartelli ${if (prima) "prima" else "adesso"}: " + v.groupingBy { it.getStringProperty("ref") }.eachCount() + " zoom %.1f".format(java.util.Locale.ROOT, x.cameraPosition.zoom)) }, if (prima) 9000 else 100) } }
         }
     }
 
-    /** Tocco su un benzinaio, una pizzeria o un centro commerciale: diventa la destinazione. */
+    // --- punti di interesse ---
+    private var gruppi: List<List<Punti.Punto>> = emptyList()
+    /** Un tocco vale anche poco fuori dal simbolo: guidando non si prende la mira. */
+    private fun toccaPunto(x: MapLibreMap, p: LatLng): Boolean { if (stile == null) return false; val c = x.projection.toScreenLocation(p); val r = 16 * densita
+        val g = try { x.queryRenderedFeatures(android.graphics.RectF(c.x - r, c.y - r, c.x + r, c.y + r), "punti") } catch (e: Exception) { return false }.mapNotNull { f -> gruppi.getOrNull(f.getNumberProperty("i").toInt()) }.minByOrNull { val z = x.projection.toScreenLocation(LatLng(it[0].lat, it[0].lon)); Math.hypot((z.x - c.x).toDouble(), (z.y - c.y).toDouble()) } ?: return false
+        m.punti.tocca(if (m.guida != null) g.take(1) else g); return true }
+    /** Le domande che il motore fa alla mappa già arrivata: niente rete in più e nessuna posizione inviata. */
+    private fun chiediAllaMappa(x: MapLibreMap) {
+        fun vettori(s: Style) = s.sources.filterIsInstance<org.maplibre.android.style.sources.VectorSource>()
+        fun linee(g: org.maplibre.geojson.Geometry?) = when (g) { is org.maplibre.geojson.LineString -> listOf(g.coordinates()); is org.maplibre.geojson.MultiLineString -> g.coordinates(); else -> emptyList() }
+        fun anelli(g: org.maplibre.geojson.Geometry?) = when (g) { is org.maplibre.geojson.Polygon -> listOf(g.coordinates()); is org.maplibre.geojson.MultiPolygon -> g.coordinates(); else -> emptyList() }
+        fun piatto(a: List<org.maplibre.geojson.Point>) = DoubleArray(a.size * 2) { if (it % 2 == 0) a[it / 2].latitude() else a[it / 2].longitude() }
+        m.pericoli.sospeso = f@{ punti -> val s = stile ?: return@f null; val b = x.projection.visibleRegion.latLngBounds; val dentro = punti.filter { b.contains(LatLng(it[0], it[1])) }; if (dentro.size < 4) return@f null
+            val l = vettori(s).flatMap { it.querySourceFeatures(arrayOf("transportation"), Expression.any(Expression.eq(Expression.get("brunnel"), "tunnel"), Expression.eq(Expression.get("brunnel"), "bridge"))) }.flatMap { linee(it.geometry()) }
+            dentro.count { p -> l.any { g -> (1 until g.size).any { Geo.project(p[0], p[1], g[it - 1].latitude(), g[it - 1].longitude(), g[it].latitude(), g[it].longitude())[1] < 12 } } } > dentro.size / 3 }
+        var chiesto: DoubleArray? = null; var risposta: Boolean? = null
+        m.fraLeCase = c@{ la, lo -> chiesto?.let { if (risposta != null && Geo.dist(it[0], it[1], la, lo) < 70) return@c risposta }; val s = stile ?: return@c null; if (x.cameraPosition.zoom < 12.5) return@c null
+            val zone = vettori(s).flatMap { it.querySourceFeatures(arrayOf("landuse"), null) }.mapNotNull { f -> val c = f.getStringProperty("class") ?: return@mapNotNull null; val casa = c in Citta.CASE; if (!casa && c !in Citta.FABBRICHE) null else casa to anelli(f.geometry()) }.flatMap { (casa, l) -> l.map { Citta.Zona(casa, it.map(::piatto)) } }
+            var r = Citta.fraLeCase(zone, -1.0, la, lo)
+            if (r == false) { // molti centri storici sulla mappa non hanno un contorno: lì si contano gli edifici, in un quadrato di circa duecento metri
+                val y = 100 / 111_320.0; val z = y / Math.cos(Math.toRadians(la)); var area = 0.0; var viste = 0
+                for (g in vettori(s).flatMap { it.querySourceFeatures(arrayOf("building"), null) }) { viste++; for (p in anelli(g.geometry())) for (a in p) { var sa = 0.0; var so = 0.0; for (q in a) { sa += q.latitude(); so += q.longitude() }; if (Math.abs(sa / a.size - la) < y && Math.abs(so / a.size - lo) < z) area += Citta.area(piatto(a)) } }
+                if (viste == 0 && zone.isEmpty() && System.nanoTime() - completa > 6_000_000_000L) return@c null; r = Math.abs(area) / 40_000 >= .08 }
+            chiesto = doubleArrayOf(la, lo); risposta = r; r }
+        // fermi sulla carreggiata, per esempio in coda: lo dice la strada disegnata sotto l'auto
+        m.inStradaMappa = i@{ la, lo -> val s = stile ?: return@i true; val c = x.projection.toScreenLocation(LatLng(la, lo)); if (c.x < 0 || c.y < 0 || c.x > width || c.y > height || x.cameraPosition.zoom < 12) return@i true
+            val k = maxOf(4 * densita, (12 / x.projection.getMetersPerPixelAtLatitude(la)).toFloat()); val strati = s.layers.filterIsInstance<org.maplibre.android.style.layers.LineLayer>().filter { it.sourceLayer == "transportation" }.map { it.id }.toTypedArray()
+            try { x.queryRenderedFeatures(android.graphics.RectF(c.x - k, c.y - k, c.x + k, c.y + k), *strati).any { f -> !(if (f.hasNonNullValueForProperty("class")) f.getStringProperty("class") else "").contains(Regex("service|track|path|pier|rail|transit|ferry")) && linee(f.geometry()).any { g -> (1 until g.size).any { Geo.project(la, lo, g[it - 1].latitude(), g[it - 1].longitude(), g[it].latitude(), g[it].longitude())[1] < 9 } } } } catch (e: Exception) { true } }
+    }
+    private var completa = 0L
+
+    /** Tocco su una pizzeria, un tabacchi o un luogo degli iscritti: diventa la destinazione. */
     private fun toccaLuogo(x: MapLibreMap, p: LatLng): Boolean {
         val ids = stile?.layers?.map { it.id }?.filter { it.startsWith("utile-") } ?: return false; if (ids.isEmpty()) return false
         val c = x.projection.toScreenLocation(p); val r = 18 * resources.displayMetrics.density
@@ -87,14 +131,45 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         fun metti(id: String, g: String) { if (inviati[id] != g) { inviati[id] = g; s.getSourceAs<GeoJsonSource>(id)?.setGeoJson(g) } }
         fun insieme(f: List<String>) = """{"type":"FeatureCollection","features":[${f.joinToString(",")}]}"""
         fun punto(la: Double, lo: Double, i: String) = """{"type":"Feature","properties":{"icona":"$i"},"geometry":{"type":"Point","coordinates":[$lo,$la]}}"""
-        val r = m.guida?.route ?: m.percorsi.getOrNull(m.scelto)
+        fun linea(r: Route, colore: Int? = null) = if (colore == null) r.toGeoJson() else r.toGeoJson().replaceFirst("\"properties\":{}", "\"properties\":{\"colore\":\"#%06x\"}".format(colore and 0xffffff))
+        // la strada dopo la sosta: intera mentre si sceglie, più chiara mentre si va alla sosta. Mentre si sceglie ogni strada ha il colore del suo riquadro
+        val g = m.guida; val l = m.lista; val colorate = g == null && (l.size > 1 || m.cercaAltre); fun colore(i: Int) = if (colorate) l.getOrNull(i)?.let { Itinerari.colore(it.k, scura) } else null
+        fun tratti(i: Int): List<String> { val t = if (g == null) l.getOrNull(i)?.x?.r?.tratti else null; return t?.map { linea(it, colore(i)) } ?: listOfNotNull(m.percorsi.getOrNull(i)?.let { linea(it, colore(i)) }) }
+        val r = g?.route ?: m.percorsi.getOrNull(m.scelto); val dopo = m.dopo
         val visto = m.visto.takeIf { r == null }; val lv = visto?.punti?.takeIf { it.size > 1 }
-        metti("percorso", insieme(listOfNotNull(r?.toGeoJson() ?: lv?.joinToString(",", """{"type":"Feature","properties":{},"geometry":{"type":"LineString","coordinates":[""", "]}}") { "[${it[1]},${it[0]}]" })))
-        metti("alternative", insieme(if (m.guida != null) emptyList() else m.percorsi.filter { it !== r }.map(Route::toGeoJson)))
-        metti("segni", insieme(listOfNotNull(m.meta?.let { punto(it.lat, it.lon, "arrivo") } ?: lv?.last()?.let { punto(it[0], it[1], "arrivo") }, m.memoria.sosta?.let { punto(it.lat, it.lon, "sosta") })))
+        metti("percorso", insieme(if (g != null) listOf(linea(g.route)) else if (r != null) tratti(m.scelto) + (if (dopo != null && l.getOrNull(m.scelto)?.x?.r?.tratti == null) listOf(linea(dopo)) else emptyList()) else listOfNotNull(lv?.joinToString(",", """{"type":"Feature","properties":{},"geometry":{"type":"LineString","coordinates":[""", "]}}") { "[${it[1]},${it[0]}]" })))
+        metti("alternative", insieme(if (g != null) listOfNotNull(dopo?.let { linea(it) }, m.proposta?.let { linea(it.route, Itinerari.colore("b", scura)) }) else m.percorsi.indices.filter { it != m.scelto }.flatMap(::tratti)))
+        metti("segni", insieme(listOfNotNull(m.sosta?.let { punto(it.lat, it.lon, "tappa") }, m.finale?.let { punto(it.lat, it.lon, "arrivo") }, m.meta?.takeIf { it !== m.sosta }?.let { punto(it.lat, it.lon, "arrivo") } ?: lv?.last()?.let { punto(it[0], it[1], "arrivo") }, m.memoria.sosta?.takeIf { m.sosta == null }?.let { punto(it.lat, it.lon, "sosta") })))
+        metti("curve", insieme(if (g == null) emptyList() else m.pericoli.tratti(m.stato?.along ?: 0.0).map { t -> t.joinToString(",", """{"type":"Feature","properties":{},"geometry":{"type":"LineString","coordinates":[""", "]}}") { "[${it[1]},${it[0]}]" } }))
+        altri(s); cartellini()
         metti("amici", amici())
         metti("mobili", insieme(m.mobili.map { punto(it.lat, it.lon, "velox-mobile") }))
         metti("velox", insieme(m.velox.map { punto(it[0], it[1], "autovelox") }))
+    }
+
+    /** La mappa sotto è scura: di notte o con le foto dal satellite. */
+    private val scura get() = m.notte || m.stile.startsWith("satellite")
+    /** Le categorie che la mappa disegna da sé non sanno stare lungo il percorso: in viaggio si vedono solo se si è chiesto di vedere tutto attorno. */
+    private fun altri(s: Style) { val tutto = !(m.guida != null && m.punti.strada); for (y in s.layers) { val id = y.id; if (!id.startsWith("utile-")) continue; val k = id.removePrefix("utile-").substringBefore('-'); val si = m.punti.acceso(k) && (tutto || k == "iscritti"); y.setProperties(PropertyFactory.visibility(if (si) Property.VISIBLE else Property.NONE)) } }
+
+    // --- il tempo di ogni itinerario, scritto sulla sua strada ---
+    private fun cartellino(t: String, colore: Int, piu: Boolean): android.graphics.Bitmap { val d = densita; val p = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { textSize = 15 * d; typeface = try { context.resources.getFont(R.font.overpass_bold) } catch (e: Exception) { android.graphics.Typeface.DEFAULT_BOLD } }
+        val w = p.measureText(t) + 20 * d; val h = 30 * d; val b = android.graphics.Bitmap.createBitmap(w.toInt() + 2, h.toInt() + 2, android.graphics.Bitmap.Config.ARGB_8888); val c = android.graphics.Canvas(b); val f = android.graphics.RectF(1.5f * d, 1.5f * d, w - 1.5f * d, h - 1.5f * d)
+        val segno = if (scura) 0xff10141a.toInt() else 0xffffffff.toInt(); p.color = colore; c.drawRoundRect(f, 9 * d, 9 * d, p); p.style = android.graphics.Paint.Style.STROKE; p.strokeWidth = (if (piu) 3f else 2f) * d; p.color = segno; c.drawRoundRect(f, 9 * d, 9 * d, p); p.style = android.graphics.Paint.Style.FILL
+        c.drawText(t, 10 * d, h / 2 - (p.ascent() + p.descent()) / 2 + d, p); b.density = resources.displayMetrics.densityDpi; return b }
+    /** A mappa ferma sceglie per ogni strada il punto più libero dalle altre, dentro la parte che si vede. */
+    private fun cartellini() {
+        val s = stile ?: return; val x = map ?: return; val l = m.lista; fun metti(g: String) { if (inviati["cartellini"] != g) { inviati["cartellini"] = g; s.getSourceAs<GeoJsonSource>("cartellini")?.setGeoJson(g) } }
+        if (m.guida != null || l.size < 2 || width == 0) { metti(VUOTO); return }; val d = densita; val z = libera2; val largo = width > height
+        val sx = z?.left?.toFloat() ?: if (largo) minOf(440 * d, width * .5f) + 40 * d else 44 * d; val dx = z?.right?.toFloat() ?: (width - (if (largo) 70 else 130) * d); val su = z?.top?.toFloat() ?: if (largo) 40 * d else 100 * d; val giu = z?.bottom?.toFloat() ?: if (largo) height - 14 * d else height - m.foglio - 10 * d
+        class Q(val la: Double, val lo: Double, val x: Float, val y: Float); val tutte = l.map { v -> (v.x.r.tratti?.toList() ?: listOf(v.x.r)).flatMap { r -> val k = maxOf(1, r.size() / 160); (0 until r.size() step k).map { val c = x.projection.toScreenLocation(LatLng(r.lat[it], r.lon[it])); Q(r.lat[it], r.lon[it], c.x, c.y) } }.filter { it.x > -50 * d && it.x < width + 50 * d && it.y > -50 * d && it.y < height + 50 * d } }
+        val messi = ArrayList<Pair<Float, Float>>(); val f = ArrayList<String>()
+        l.forEachIndexed { k, v -> var voto = -400.0; var q: Q? = null; for (p in tutte[k]) { val y = p.y - 8 * d; if (p.x < sx + 34 * d || p.x > dx - 34 * d || y - 30 * d < su || y > giu) continue
+                var copre = 0; var lontano = 45.0; for ((j, o) in tutte.withIndex()) for (w in o) { if (Math.abs(w.x - p.x) < 36 * d && w.y > y - 32 * d && w.y < y + 2 * d) copre++; if (j != k) lontano = minOf(lontano, Math.hypot((w.x - p.x).toDouble(), (w.y - p.y).toDouble()) / d) }
+                val t = lontano - copre * 2 - if (messi.any { Math.abs(it.first - p.x) < 82 * d && Math.abs(it.second - y) < 35 * d }) 500 else 0; if (t > voto) { voto = t; q = p } }
+            val p = q ?: return@forEachIndexed; messi += p.x to p.y - 8 * d; val id = "tempo-$k-${v.k}-${Math.round(v.x.r.seconds / 60)}-${k == m.scelto}-$scura"; if (s.getImage(id) == null) s.addImage(id, cartellino(NavEngine.shortTime(v.x.r.seconds), Itinerari.colore(v.k, scura), k == m.scelto))
+            f += """{"type":"Feature","properties":{"icona":"$id"},"geometry":{"type":"Point","coordinates":[${p.lo},${p.la}]}}""" }
+        metti(f.joinToString(",", """{"type":"FeatureCollection","features":[""", "]}"))
     }
 
     private fun amici() = m.amici.amici.flatMap { a -> val v = a.viaggio; if (v == null) emptyList() else { val p = v.adesso(); listOf("""{"type":"Feature","properties":{},"geometry":{"type":"LineString","coordinates":${v.linea}}}""", """{"type":"Feature","properties":{"nome":${JSONObject.quote(a.nome)}},"geometry":{"type":"Point","coordinates":[${p[1]},${p[0]}]}}""") } }.joinToString(",", """{"type":"FeatureCollection","features":[""", "]}")
@@ -149,7 +224,7 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
     /** In guida si torna a seguire; senza guida si segue quando l'auto si muove, anche con un percorso tracciato e non ancora avviato. */
     private fun riprendi(x: MapLibreMap, t: Long) {
         if (t - controllata < 500_000_000L) return; controllata = t; val quieta = System.nanoTime() - toccata > 10_000_000_000L
-        if (m.guida != null) { libera = false; if (!m.segue && quieta) m.segue = true; return }
+        if (m.guida != null) { libera = false; if (!segue && quieta) segue = true; return }
         if (libera || !quieta || m.velocita < 2.5 || !pronta || m.visto != null || m.elenco || m.partenza != null || m.prova) return
         val c = x.cameraPosition; val alto = if (c.zoom >= if (m.meta != null) 15.0 else 13.0) minOf(c.zoom, 19.0) else 16.4; zoom = alto; libera = true; android.util.Log.i("navigatore", "inquadratura: segue l'auto senza guida, zoom %.1f, percorso ${m.meta != null}".format(java.util.Locale.ROOT, alto)); liberaDa = t + 1_250_000_000L
         x.animateCamera(CameraUpdateFactory.newCameraPosition(dietro(alto)), 1200)
@@ -194,21 +269,22 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         val b = LatLngBounds.Builder()
         rs.forEach { r -> for (i in 0 until r.size() step maxOf(1, r.size() / 200)) b.include(LatLng(r.lat[i], r.lon[i])); b.include(LatLng(r.lat.last(), r.lon.last())) }
         val d = resources.displayMetrics.density; val largo = width > height
-        m.segue = false; toccata = System.nanoTime(); libera = false
+        segue = false; toccata = System.nanoTime(); libera = false
         x.animateCamera(CameraUpdateFactory.newLatLngBounds(b.build(), 0.0, 0.0, if (largo) minOf(440 * d, width * 0.5f).toInt() else (44 * d).toInt(), (if (largo && height < 500 * d) 36 * d else 100 * d).toInt(), (84 * d).toInt(), if (largo) (40 * d).toInt() else (height * 0.56).toInt()), 900)
     }
 
     /** Mostra un viaggio passato. */
-    fun guarda(f: Fatto) { val x = map ?: return; if (f.punti.size < 2) return; val b = LatLngBounds.Builder(); f.punti.forEach { b.include(LatLng(it[0], it[1])) }; val d = resources.displayMetrics.density; m.segue = false
+    fun guarda(f: Fatto) { val x = map ?: return; if (f.punti.size < 2) return; val b = LatLngBounds.Builder(); f.punti.forEach { b.include(LatLng(it[0], it[1])) }; val d = resources.displayMetrics.density; segue = false
         x.animateCamera(CameraUpdateFactory.newLatLngBounds(b.build(), 0.0, 0.0, (48 * d).toInt(), (110 * d).toInt(), (84 * d).toInt(), (300 * d).toInt()), 900) }
     /** Mostra per intero il viaggio di un amico. */
     fun guarda(v: Viaggio) {
         val x = map ?: return; val b = LatLngBounds.Builder(); val g = Geo.decode(v.percorso, 1e6); if (g.size < 2) { centra(v.lat, v.lon); return }
-        g.forEach { b.include(LatLng(it[0], it[1])) }; b.include(LatLng(v.lat, v.lon)); val d = resources.displayMetrics.density; m.segue = false
+        g.forEach { b.include(LatLng(it[0], it[1])) }; b.include(LatLng(v.lat, v.lon)); val d = resources.displayMetrics.density; segue = false
         x.animateCamera(CameraUpdateFactory.newLatLngBounds(b.build(), 0.0, 0.0, (48 * d).toInt(), (140 * d).toInt(), (84 * d).toInt(), (80 * d).toInt()), 900)
     }
 
-    fun zooma(d: Double) { if (m.guida != null && m.segue) extra = (extra + d).coerceIn(-5.0, 3.0) else if (libera && m.guida == null) zoom = (zoom + d).coerceIn(4.0, 20.0) else map?.animateCamera(CameraUpdateFactory.zoomBy(d), 250) }
+    fun zooma(d: Double) { if (m.guida != null && segue) extra = (extra + d).coerceIn(-5.0, 3.0) else if (libera && m.guida == null) zoom = (zoom + d).coerceIn(4.0, 20.0) else map?.animateCamera(CameraUpdateFactory.zoomBy(d), 250) }
+    val zoomOra: Double get() = map?.cameraPosition?.zoom ?: 14.0
     fun zoomNormale() { extra = 0.0; toccata = -20_000_000_000L }
     /** Allarga fino a vedere tutto il percorso. */
     fun intero() { val r = m.guida?.route ?: m.percorsi.getOrNull(m.scelto) ?: return; inquadra(listOf(r)) }
@@ -221,34 +297,51 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
     private var portati = ""; private var comuni = -1; private var comuniDi: Style? = null
     /** I luoghi aggiunti dagli iscritti: si chiedono al sito quando si guarda una zona nuova, e ogni dieci minuti. */
     private fun iscritti(x: MapLibreMap, s: Style, z: Double) {
-        if (!m.memoria.attiva("utile-iscritti")) return; val v = m.iscritti.versione
+        if (!m.punti.acceso("iscritti")) return; val v = m.iscritti.versione
         if (v != comuni || comuniDi !== s) { comuni = v; comuniDi = s; s.getSourceAs<GeoJsonSource>("iscritti")?.setGeoJson(m.iscritti.tutti.joinToString(",", "{\"type\":\"FeatureCollection\",\"features\":[", "]}") { "{\"type\":\"Feature\",\"properties\":{\"iscritto\":${it.id},\"name\":${JSONObject.quote(it.nome)}},\"geometry\":{\"type\":\"Point\",\"coordinates\":[${it.lon},${it.lat}]}}" }) }
         if (z < 8) return; val b = x.projection.visibleRegion.latLngBounds; val sud = b.latitudeSouth; val ov = b.longitudeWest; val no = minOf(b.latitudeNorth, sud + 3); val es = minOf(b.longitudeEast, ov + 3)
         val chi = "${Math.floor(sud)} ${Math.floor(ov)} ${Math.floor(no)} ${Math.floor(es)} ${System.currentTimeMillis() / 300_000}"; if (chi == portati) return; portati = chi; m.portaIscritti(sud, ov, no, es)
     }
     private var visti = ""; private var guardati = 0L; private val fuori = java.util.concurrent.Executors.newSingleThreadExecutor(); private var alLavoro = false
+    /** I punti di interesse e le attività intorno a quello che si guarda. Si leggono fuori dal filo dello schermo; qui si decide solo dove stanno. */
     private fun intorno(t: Long, x: MapLibreMap) {
-        if (alLavoro || t - guardati < 700_000_000L) return; guardati = t; val s = stile ?: return; val c = x.cameraPosition; val p = c.target ?: return; val z = c.zoom; val r = m.raccolte; iscritti(x, s, z)
-        val b = m.memoria.attiva("utile-benzinai") && r.benzinai.isNotEmpty() && z > 11.2; val f = m.memoria.attiva("utile-farmacie") && r.farmacie.isNotEmpty() && z > 9.8
-        val raggio = (width.coerceAtLeast(height) / resources.displayMetrics.density * 40075016.7 / 512 / Math.pow(2.0, z) * Math.cos(Math.toRadians(p.latitude)) * 1.1).coerceIn(900.0, 40_000.0); val q = raggio / 111_000 * 0.3
-        val quali = if (z < 14.4) emptySet() else setOf("bar", "tabacchi", "negozi").filter { m.memoria.attiva("utile-$it") && (it != "negozi" || z >= 14.9) }.toSet()
-        val chi = "${Math.round(p.latitude / q)} ${Math.round(p.longitude / q)} ${Math.round(Math.log(raggio) * 3)} $b $f $quali ${m.memoria.carburante} ${r.versione} ${System.currentTimeMillis() / 300_000} ${System.identityHashCode(s)}"
-        if (chi == visti) return; visti = chi; alLavoro = true; val la = p.latitude; val lo = p.longitude; val k = m.memoria.carburante
-        fuori.execute { val vuoto = """{"type":"FeatureCollection","features":[]}"""; val a = if (b) r.disegnaBenzinai(la, lo, raggio, k) else vuoto; val d = if (f) r.disegnaFarmacie(la, lo, raggio) else vuoto
-            val v = m.ricerca.attivita; val t0 = System.currentTimeMillis(); val n = if (quali.isEmpty()) vuoto else { try { v.attorno(la, lo, raggio, m.online) } catch (e: Exception) { /* si mostrano quelle che ci sono */ }
-                v.sullaMappa(la, lo, raggio.coerceAtMost(2500.0), quali).withIndex().joinToString(",", "{\"type\":\"FeatureCollection\",\"features\":[", "]}") { (i, y) -> "{\"type\":\"Feature\",\"properties\":{\"name\":${JSONObject.quote(y.nome)},\"tipo\":\"${y.tipo}\",\"ordine\":$i},\"geometry\":{\"type\":\"Point\",\"coordinates\":[${y.lon},${y.lat}]}}" } }
-            if (quali.isNotEmpty()) android.util.Log.i("navigatore", "simboli: ${n.split("Feature\"").size - 1} attività entro ${raggio.toInt()} m in ${System.currentTimeMillis() - t0} ms")
-            post { alLavoro = false; if (stile === s) { for ((id, g) in listOf("prezzi" to a, "farmacie" to d, "attivita" to n)) if (inviati[id] != g) { inviati[id] = g; s.getSourceAs<GeoJsonSource>(id)?.setGeoJson(g) } } } }
+        if (alLavoro || t - guardati < (if (m.risparmia) 2_500_000_000L else if (m.guida != null || libera) 1_500_000_000L else 350_000_000L)) return; guardati = t; val s = stile ?: return; val c = x.cameraPosition; val p = c.target ?: return; val z = c.zoom; val u = m.punti; if (!inAuto) iscritti(x, s, z)
+        val g = m.guida; val at = m.stato?.along ?: 0.0; val metri = maxOf(width, height) / densita * 40075016.7 / 512 / Math.pow(2.0, z) * Math.cos(Math.toRadians(p.latitude)); val raggio = metri.coerceIn(500.0, 2500.0); val k = raggio / 111_000 * 0.3; val lungo = g != null && u.strada
+        val quali = if (z < 13.4 || lungo) emptySet() else setOf("tabacchi", "negozi").filter { u.acceso(it) && (it != "negozi" || z >= 13.9) }.toSet()
+        val b = "${u.giro} ${m.memoria.carburante} ${m.raccolte.versione} ${m.ricerca.attivita.quante} ${System.currentTimeMillis() / 300_000} ${System.identityHashCode(s)} $quali "
+        val chi = b + if (lungo) "via ${System.identityHashCode(g!!.route)} ${(at / 8000).toInt()}" else "%.1f %.5f %.5f %.0f %.0f".format(java.util.Locale.ROOT, z, p.latitude, p.longitude, c.bearing / 3, c.tilt)
+        if (chi == visti) return; visti = chi; alLavoro = true; val la = p.latitude; val lo = p.longitude; val qui = m.posizione?.let { if (x.projection.visibleRegion.latLngBounds.contains(LatLng(it.lat, it.lon))) it.lat to it.lon else null } ?: (la to lo)
+        val zona = "${Math.round(la / k)} ${Math.round(lo / k)} ${Math.round(Math.log(raggio) * 2)} $b"; val rifai = zona != vistaAttivita; vistaAttivita = zona
+        fuori.execute { val l = try { if (lungo) u.lungoVia(g!!.route, at) else u.daDisegnare(la, lo, z, metri, qui) } catch (e: Exception) { android.util.Log.w("navigatore", "punti", e); emptyList() }
+            val v = m.ricerca.attivita; val n = if (!rifai) null else if (quali.isEmpty()) VUOTO else { try { v.attorno(la, lo, raggio, m.online) } catch (e: Exception) { /* si mostrano quelle che ci sono */ }
+                v.sullaMappa(la, lo, raggio, quali).withIndex().joinToString(",", "{\"type\":\"FeatureCollection\",\"features\":[", "]}") { (i, y) -> "{\"type\":\"Feature\",\"properties\":{\"name\":${JSONObject.quote(y.nome)},\"tipo\":\"${y.tipo}\",\"ordine\":$i},\"geometry\":{\"type\":\"Point\",\"coordinates\":[${y.lon},${y.lat}]}}" } }
+            post { alLavoro = false; if (stile !== s) return@post; fun metti(id: String, q: String) { if (inviati[id] != q) { inviati[id] = q; s.getSourceAs<GeoJsonSource>(id)?.setGeoJson(q) } }; n?.let { metti("attivita", it) }
+                // quelli attorno si uniscono quando si coprono: serve sapere dove cadono sullo schermo
+                if (lungo) gruppi = l.map { listOf(it) } else { val d = densita; for (y in l) { val o = x.projection.toScreenLocation(LatLng(y.lat, y.lon)); y.x0 = (o.x / d).toDouble(); y.y0 = (o.y / d).toDouble() }; val w = width / d; val h = height / d
+                    gruppi = Punti.raduna(l.filter { it.x0 > -12 && it.y0 > -12 && it.x0 < w + 12 && it.y0 < h + 12 }, Math.round((Punti.MASSIMO * w * h / 330_000).coerceIn(Punti.MASSIMO.toFloat(), 70f)), 42.0).map { it.tutti } }
+                metti("punti", PuntiMappa.disegno(gruppi, g != null)); segnaScelto() } }
     }
+    private var vistaAttivita = ""
+    /** Il cerchio attorno al punto toccato. */
+    fun segnaScelto() { val s = stile ?: return; val p = m.punti.scelto ?: m.punti.gruppo?.firstOrNull(); val g = if (p == null) VUOTO else """{"type":"Feature","properties":{},"geometry":{"type":"Point","coordinates":[${p.lon},${p.lat}]}}"""; if (inviati["punto-scelto"] != g) { inviati["punto-scelto"] = g; s.getSourceAs<GeoJsonSource>("punto-scelto")?.setGeoJson(g) } }
 
     fun parti() { if (!attiva) { attiva = true; ultimo = 0; Choreographer.getInstance().postFrameCallback(this) } }
     fun ferma() { attiva = false; Choreographer.getInstance().removeFrameCallback(this) }
 
+    /**
+     * Il ritmo del disegno. Sugli schermi veloci si parte dal massimo; se per due secondi di fila il telefono non sta dietro si scende a sessanta,
+     * così il movimento resta regolare e il processore non si scalda per niente.
+     */
+    private var passo = 0L; private var scatto = 0L; private var lenti = 0; private var contati = 0; private var corto = 16_000_000L
+    private fun misura(d: Long) { if (passo > 0 || d <= 0) return; val hz = display?.refreshRate ?: 60f; corto = (1e9 / hz).toLong(); if (hz < 75) { passo = 13_000_000L; return }
+        contati++; if (d > corto * 1.6) lenti++; if (contati >= hz * 2) { if (lenti > contati * .3) { passo = 13_000_000L; android.util.Log.i("navigatore", "disegno a 60 fotogrammi: $lenti lenti su $contati a ${hz.toInt()} Hz") }; contati = 0; lenti = 0 } }
+
     override fun doFrame(t: Long) {
         if (!attiva) return
         Choreographer.getInstance().postFrameCallback(this)
-        // mai più di 60 fotogrammi al secondo, anche sugli schermi più veloci; 20 quando si risparmia
-        if (ultimo != 0L && t - ultimo < (if (m.risparmia) 46_000_000L else 13_000_000L)) return
+        // tutti i fotogrammi che lo schermo sa mostrare, fino a 120 al secondo, se il telefono li regge; 20 quando si risparmia
+        if (scatto != 0L && !m.risparmia) misura(t - scatto); scatto = t
+        if (ultimo != 0L && t - ultimo < (if (m.risparmia) 46_000_000L else passo)) return
         val x = map ?: return
         val vero = if (ultimo == 0L) 0.016 else ((t - ultimo) / 1e9).coerceIn(0.0, 2.0); val dt = vero.coerceAtMost(0.1); ultimo = t
         val p = m.posizione
@@ -262,7 +355,7 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
             if (Geo.dist(pLat, pLon, tLat, tLon) < 0.02) { pLat = tLat; pLon = tLon }
             if (Math.abs(Geo.angle(pDir, tDir)) < 0.05) pDir = tDir else pDir = (pDir + Geo.angle(pDir, tDir) * (1 - exp(-vero * 4.0)) + 360) % 360
         }
-        if (m.guida != null && m.segue && pronta) {
+        if (m.guida != null && segue && pronta) {
             val v = m.velocita * 3.6; val base = when { m.modo == "piedi" -> 18.2; v > 100 -> 15.4; v > 70 -> 16.0; v > 45 -> 16.6; else -> 17.2 }; val vista = m.memoria.vista
             // da strada: molto vicino e con l'auto in basso, così l'orizzonte entra nello schermo
             val z = when (vista) { "strada" -> when { m.modo == "piedi" -> 21.6; v > 80 -> 19.3; v > 45 -> 20.1; else -> 20.9 }; "alto" -> base + 1.1; "ampia" -> base - 1.5; else -> base }
@@ -285,7 +378,7 @@ class MappaView(ctx: Context, private val m: Motore) : FrameLayout(ctx), Choreog
         c.target?.let { q.lat = it.latitude; q.lon = it.longitude }
         q.zoom = c.zoom; q.rotta = c.bearing; q.inclina = c.tilt
         if (pad != null && pad.size == 4) { q.sx = pad[0]; q.su = pad[1]; q.dx = pad[2]; q.giu = pad[3] }
-        veicolo.visibile = pronta && !(m.guida != null && m.segue && m.memoria.vista == "cofano")
+        veicolo.visibile = pronta && !(m.guida != null && segue && m.memoria.vista == "cofano")
         veicolo.misura = (when (m.memoria.vista) { "strada" -> 1.4; "alto" -> 1.3; else -> 1.0 }) * (34.0 + 42.0 * ((q.zoom - 12.5) / 3.5).coerceIn(0.0, 1.0)) // più piccolo quando si guarda da lontano
         veicolo.disegna(q, pLat, pLon, pDir, t)
     }
