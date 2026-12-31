@@ -1,4 +1,4 @@
-import { calcola, Guida, frase, nomeVia, metri, tempo, cerca, riquadriTT, chiediTT, cercaTomTom, unisciLuoghi, intreccia, esatta, somiglia, puntoA, dist, sole, unisci, chiaveVoce, vicini, UTILI, voceMetri, proj, dir, ang, daQui, tornaIndietro, altre, riquadro } from './nucleo.js';
+import { calcola, Guida, frase, nomeVia, metri, tempo, cerca, riquadriTT, chiediTT, cercaTomTom, unisciLuoghi, intreccia, esatta, somiglia, puntoA, dist, sole, unisci, chiaveVoce, vicini, UTILI, voceMetri, proj, dir, ang, daQui, tornaIndietro, riquadro } from './nucleo.js';
 import * as conto from './conto.js';
 import * as gente from './amici.js';
 import * as diario from './diario.js';
@@ -560,7 +560,7 @@ async function trova(t, segnale, fai) {
   await nuove; if (segnale.aborted) return; const l = unisciLuoghi(m, intreccia(t, tt, att), casa, osm); if (!l.length && (guasto || !rete)) throw guasto ?? new Error('niente'); dai();
 }
 $('#q').oninput = (e) => { clearTimeout(rit); att?.abort(); const t = e.target.value.trim(); if (!t) { iniziale(); return; } mostra(miei(t)); if (t.length < 2) return; rit = setTimeout(async () => { att = new AbortController(); try { await trova(t, att.signal, mostra); } catch (x) { if (x.name !== 'AbortError') avviso(regioni.attiva() ? 'Niente con questo nome nelle regioni salvate.' : 'Senza internet cerco solo fra quello che è già salvato qui.'); } }, 250); };
-$('#q').onfocus = (e) => { if (!e.target.value) iniziale(); attivita.scalda(S.qui ?? mappa.getCenter().toArray()); }; $('#q').onkeydown = (e) => { if (e.key !== 'Enter') return; const c = comandi.capisci(e.target.value); if (['cerca', 'niente'].includes(c.az) || box.querySelector('.luogo') && !['vai', 'vicini'].includes(c.az)) { box.querySelector('.luogo')?.click(); return; } e.target.value = ''; e.target.blur(); box.hidden = true; esegui(c); }; // anche dettato con la tastiera
+$('#q').onfocus = (e) => { strada.vietate(); /* serve al primo calcolo: intanto che si scrive arriva */ if (!e.target.value) iniziale(); attivita.scalda(S.qui ?? mappa.getCenter().toArray()); }; $('#q').onkeydown = (e) => { if (e.key !== 'Enter') return; const c = comandi.capisci(e.target.value); if (['cerca', 'niente'].includes(c.az) || box.querySelector('.luogo') && !['vai', 'vicini'].includes(c.az)) { box.querySelector('.luogo')?.click(); return; } e.target.value = ''; e.target.blur(); box.hidden = true; esegui(c); }; // anche dettato con la tastiera
 document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.cerca')) box.hidden = true; });
 
 // --- auto, moto o a piedi: si vede sempre quale mezzo è in uso ---
@@ -593,15 +593,10 @@ async function vaiA(l) {
   const io = ++giroVie, vivo = () => meta === l && !guida && io === giroVie, dirUna = S.vel > 2 && !S.partenza ? S.rotta : -1, x = sosta, k = chiaveT(); tutte = null; lista = []; aMano = null; cercaAltre = aperti = false;
   try {
     const primo = x ? null : (r) => { if (vivo() && !percorsi.length) { tutte = { a: [r] }; fonte = 'offline'; nota = ''; cercaAltre = true; ordina(); inquadra(); } };
-    const v = await chiuse(), reg = regioni.calcolo() ? regioni : null, q = { ...S.opz, da, a: x ? x.p : l.p, direzione: dirUna, primo, quanti: 5 }, r = await calcola(q, k, v, reg); if (!vivo()) return;
-    const q2 = x && { ...S.opz, da: x.p, a: l.p, direzione: -1, quanti: 3 }, r2 = x && await calcola(q2, k, v, reg); if (!vivo()) return;
-    setTimeout(stradeQui, 1500); tutte = { a: r.rs, b: r2?.rs, fonte2: r2?.fonte }; fonte = !r2 || r.fonte === r2.fonte ? r.fonte : 'offline'; nota = [r.nota, r2?.nota].filter(Boolean).join(' '); cercaAltre = S.opz.modo !== 'piedi' && !S.opz.panoramiche; ordina(); inquadra();
-    // le prime strade si vedono subito; le altre si aggiungono quando arrivano, senza far aspettare
-    if (cercaAltre) (async () => {
-      const arrivano = (dove) => (rs, f) => { tutte[dove].push(...rs); ordina(); if (aMano) etichette(true); else inquadra(); };
-      await altre(q, k, v, reg, r.rs, arrivano('a'), vivo); if (r2 && vivo()) await altre(q2, k, v, reg, r2.rs, arrivano('b'), vivo);
-    })().catch(console.warn).finally(() => { if (vivo()) { cercaAltre = false; ordina(); etichette(true); } });
-  } catch (e) { console.warn(e); if (e.message === 'annullato' || !vivo()) return; foglio(regioni.attiva() || navigator.onLine === false ? e.message : x ? 'Con questa sosta non trovo un percorso. Prova a toglierla, o a togliere qualche divieto.' : 'Con queste opzioni non trovo un percorso. Prova a togliere qualche divieto.'); }
+    const v = chiuse(), reg = regioni.calcolo() ? regioni : null, r = await calcola({ ...S.opz, da, a: x ? x.p : l.p, direzione: dirUna, primo }, k, v, reg); if (!vivo()) return; // una richiesta sola: porta già le alternative
+    const r2 = x && await calcola({ ...S.opz, da: x.p, a: l.p, direzione: -1 }, k, v, reg); if (!vivo()) return;
+    setTimeout(stradeQui, 1500); tutte = { a: r.rs, b: r2?.rs, fonte2: r2?.fonte }; fonte = !r2 || r.fonte === r2.fonte ? r.fonte : 'offline'; nota = [r.nota, r2?.nota].filter(Boolean).join(' '); cercaAltre = false; ordina(); inquadra();
+  } catch (e) { console.warn(e); cercaAltre = false; if (e.message === 'annullato' || !vivo()) return; foglio(regioni.attiva() || navigator.onLine === false ? e.message : x ? 'Con questa sosta non trovo un percorso. Prova a toglierla, o a togliere qualche divieto.' : 'Con queste opzioni non trovo un percorso. Prova a togliere qualche divieto.'); }
 }
 let aperti = false; // gli itinerari si vedono tutti solo se si chiedono: prima c'è quello più adatto
 const apri = (si) => { aperti = si; disegna(); foglio(); inquadra(); };
@@ -610,10 +605,8 @@ let aMano = null; // l'itinerario toccato da chi guida: resta quello anche quand
 function ordina() {
   if (!tutte || guida) return; const piedi = S.opz.modo === 'piedi', costo = (a, b) => auto.costo(a, b);
   if (piedi) { const nomi = ['c', 'a', 'b', 'd']; const l = tutte.b ? [{ ...itinerari.somma(tutte.a.find((r) => r.nome === 'Più veloce') ?? tutte.a[0], tutte.b.find((r) => r.nome === 'Più veloce') ?? tutte.b[0]), nome: 'Più veloce' }] : [...tutte.a].sort((a, b) => a.secondi - b.secondi).slice(0, 4); lista = l.map((r, i) => ({ k: nomi[i], nome: r.nome ?? 'Alternativa', anche: '', x: { r, q: 0, curve: 0, ped: 0, senza: false, tot: null, costo: null } })); }
-  else lista = itinerari.scegli(tutte.b ? itinerari.coppie(tutte.a, tutte.b, costo, S.conta) : tutte.a.map((r) => itinerari.voce(r, costo(r))), S.conta);
+  else lista = itinerari.scegli(tutte.b ? itinerari.coppie(tutte.a, tutte.b, costo) : tutte.a.map((r) => itinerari.voce(r, costo(r))), S.conta);
   if (S.opz.panoramiche && lista.length === 1) lista[0].nome = 'Panoramico';
-  // finché si cerca quella senza autostrade il suo posto resta libero: una strada già in vista non deve sparire mentre la si tocca
-  if (cercaAltre && lista.length > 3 && !lista.some((v) => v.k === 'n' || v.anche === itinerari.NOMI.n) && tutte.a.some((r) => r.autostrada || r.pedaggio)) lista.pop();
   scelto = aMano ? lista.findIndex((v) => v.x.r === aMano.x.r || itinerari.uguali(v.x.r, aMano.x.r)) : 0;
   if (scelto < 0) { scelto = lista.findIndex((v) => v.k === aMano.k && v.k !== 'c'); if (scelto < 0) scelto = lista.length < 4 ? lista.length : 3; lista[scelto] = lista.some((v, i) => i !== scelto && v.k === aMano.k) ? { ...aMano, k: 'd', nome: 'La tua scelta', anche: '' } : aMano; }
   percorsi = lista.map((v) => v.x.r.tratti?.[0] ?? v.x.r); secondo(); disegna(); foglio();
@@ -685,11 +678,11 @@ function foglio(msg) {
   const g = el('div', { className: 'gettoni' }, ...(o.modo === 'piedi' ? [] : [gt('Evita caselli', o.caselli, () => cambia('caselli', !o.caselli)), gt('Evita autostrade', o.autostrade, () => cambia('autostrade', !o.autostrade)), gt('Panoramiche', o.panoramiche, () => cambia('panoramiche', !o.panoramiche))]), gt(['Sterrate: evita', 'Sterrate: consenti', 'Sterrate: preferisci'][o.sterrate], o.sterrate, () => cambia('sterrate', (o.sterrate + 1) % 3)), gt('Evita traghetti', o.traghetti, () => cambia('traghetti', !o.traghetti)));
   const chiudi = el('button', { type: 'button', ariaLabel: 'Chiudi', innerHTML: '<svg viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16"/></svg>', onclick: () => { f.hidden = true; S.partenza = null; document.body.classList.remove('con-percorso'); meta = sosta = tratto2 = tutte = null; percorsi = []; lista = []; giroVie++; $('#q').value = ''; disegna(); } });
   const ci = lista.length && !msg, L = lista[scelto], detto = ci ? auto.notaCosto(lista.map((v) => v.x.costo)) : null, sopra = ['benzinaio', 'farmacia'].includes(meta.tipo);
-  const senza = lista.filter((v) => (v.x.r.tratti ?? [v.x.r]).some((r) => r.senzaTraffico)).map((v) => '«' + v.nome + '»'), nota1 = (t, evidenza) => el('p', { className: 'nota' + (evidenza ? ' evidenza' : ''), textContent: t });
+  const nota1 = (t, evidenza) => el('p', { className: 'nota' + (evidenza ? ' evidenza' : ''), textContent: t });
   const riquadri = !ci ? [] : [el('div', { className: 'strade', role: 'group', ariaLabel: 'Itinerari' }, ...lista.map((v, i) => tessera(v, lista, i === scelto, () => scegli(i))), ...(cercaAltre && lista.length < 4 ? [el('div', { className: 'strada vuota' }, el('small', { textContent: 'Cerco altre strade…' }))] : [])), spiega(L)];
   // prima la strada più adatta, da sola; le altre si aprono con Itinerari
   const tante = lista.length > 1, scheda = !ci ? [] : [el('div', { className: 'scelta' }, el('small', { textContent: L.nome + (L.anche ? ', ' + L.anche.toLowerCase() : '') }), el('div', { className: 't' }, el('b', { textContent: tempo(L.x.r.secondi) }), ...(L.x.tot != null ? [el('span', { textContent: auto.soldi(L.x.tot) })] : [])), el('small', { textContent: kmVia(L.x.r.metri) + (S.partenza ? '' : `, arrivo alle ${oraBreve(Date.now() + L.x.r.secondi * 1000)}`) }), spiega(L))];
-  const orari = fonte === 'traffico' ? `Traffico delle ${oraBreve()}, dati TomTom${senza.length ? `, tranne ${senza.join(' e ')}: lì è il tempo tipico` : ''}.` : fonte === 'offline' ? 'Calcolato sul dispositivo, con i tempi tipici di quest’ora.' : 'Tempi tipici per quest’ora: il traffico in tempo reale non è disponibile.';
+  const orari = fonte === 'traffico' ? `Traffico delle ${oraBreve()}, dati TomTom.` : fonte === 'offline' ? 'Calcolato sul dispositivo, con i tempi tipici di quest’ora.' : 'Tempi tipici per quest’ora: il traffico in tempo reale non è disponibile.';
   const note = !ci ? [] : detto?.invito ? [el('button', { type: 'button', className: 'link', textContent: detto.t, onclick: () => auto.paginaVeicoli() }), nota1(orari)] : [nota1((detto ? detto.t + ' ' : '') + orari)];
   const pronto = ci && S.partenza ? [el('button', { type: 'button', className: 'grande', textContent: 'Avvia la simulazione', onclick: () => parti(true) })] : [el('button', { type: 'button', className: 'grande', textContent: 'Parti', onclick: () => parti(false) })];
   if (aperti && ci && tante) {
@@ -1145,14 +1138,14 @@ function proponi(b, mia, at, guadagno, costoMio) {
 setInterval(() => vigila(), 15000);
 /** Gli itinerari anche mentre si guida, da dove si è adesso: si apre toccando l'ora di arrivo, così il cruscotto resta com'è. Toccarne uno cambia strada. */
 async function inViaggio() {
-  const r = guida?.r; if (!r || S.opz.modo === 'piedi') return; const T0 = 'Itinerari', at = guida.at, lungo = puntoA(r, at), su = demo || guida.su || !S.qui, p = su ? lungo.p : S.qui, dir = Math.round((su ? lungo.dir : S.rotta) + 360) % 360, o = { ...S.opz, quanti: 5, attesa: 12000 }, k = chiaveT(), reg = regioni.calcolo() ? regioni : null;
-  const vivo = () => guida?.r === r && D.open && D.dataset.pagina === T0, nota1 = (t) => el('p', { className: 'nota', textContent: t }); let mia = null, tutte = [], f = fonte, cerca = true, l = [];
+  const r = guida?.r; if (!r || S.opz.modo === 'piedi') return; const T0 = 'Itinerari', at = guida.at, lungo = puntoA(r, at), su = demo || guida.su || !S.qui, p = su ? lungo.p : S.qui, dir = Math.round((su ? lungo.dir : S.rotta) + 360) % 360, o = { ...S.opz, attesa: 12000 }, k = chiaveT(), reg = regioni.calcolo() ? regioni : null;
+  const vivo = () => guida?.r === r && D.open && D.dataset.pagina === T0, nota1 = (t) => el('p', { className: 'nota', textContent: t }); let mia = null, tutte = [], f = fonte, l = [];
   const prendi = (v) => { D.close(); if (v.x.r === mia || !guida) return; const b = v.x.r; if (guida.r !== r) { avviso('Nel frattempo il percorso è cambiato: riapri gli itinerari.'); return; } if (!demo && !(S.qui && passaDa(b, S.qui, b.metri) < 40)) { avviso('Il bivio è già passato: resti sulla strada di prima.'); return; } turno++; decidi(v, l, b); cambia(b, f); avviso(`Nuovo percorso: arrivo alle ${oraBreve(Date.now() + b.secondi * 1000)}`); };
   const mostra = () => {
     if (!vivo()) return; l = itinerari.scegli(tutte.map((x) => itinerari.voce(x, auto.costo(...(x.tratti ?? [x])))), S.conta); let i = mia ? l.findIndex((v) => v.x.r === mia || itinerari.uguali(v.x.r, mia)) : -1;
     if (mia && i >= 0) l[i] = { ...l[i], x: itinerari.voce(mia, auto.costo(...(mia.tratti ?? [mia]))) }; else if (mia) { l = l.slice(0, 3); i = l.push({ k: ['d', 'b', 'a', 'n', 'c'].find((x) => !l.some((v) => v.k === x)), nome: 'La tua scelta', anche: '', x: itinerari.voce(mia, auto.costo(...(mia.tratti ?? [mia]))) }) - 1; }
     const qui = coda.tra(r, at), nomi = l.map((v, j) => j === i ? 'strada attuale' : (n => n ? coda.perLa(n) : '')(coda.nome(v.x.r, coda.diverso(v.x.r, qui))));
-    finestra(T0, el('div', { className: 'strade', role: 'group', ariaLabel: T0 }, ...l.map((v, j) => tessera(v, l, j === i, () => prendi(v), nomi[j])), ...(cerca && l.length < 4 ? [el('div', { className: 'strada vuota' }, el('small', { textContent: 'Cerco altre strade…' }))] : [])), nota1(l.length === 1 && !cerca ? 'Da qui non trovo altre strade che abbiano senso.' : mia ? 'Tocca una strada per seguirla.' : `Sulla strada di adesso arrivi alle ${oraBreve(Date.now() + quantoManca() * 1000)}. Toccane un’altra per seguirla.`));
+    finestra(T0, el('div', { className: 'strade', role: 'group', ariaLabel: T0 }, ...l.map((v, j) => tessera(v, l, j === i, () => prendi(v), nomi[j]))), nota1(l.length === 1 ? 'Da qui non trovo altre strade che abbiano senso.' : mia ? 'Tocca una strada per seguirla.' : `Sulla strada di adesso arrivi alle ${oraBreve(Date.now() + quantoManca() * 1000)}. Toccane un’altra per seguirla.`));
   };
   finestra(T0, nota1('Cerco le strade da qui…')); vigilato = Date.now();
   try {
@@ -1160,9 +1153,8 @@ async function inViaggio() {
       const q = { ...o, da, a, direzione: S.vel > 2 || demo || da !== p ? d : -1 }, sue = da === p && a === r.pts.at(-1) && Object.keys(strategia?.opz ?? {}).length ? calcola({ ...q, ...strategia.opz, quanti: 3 }, k, v, reg).catch(() => null) : null; // chi viaggia senza autostrade o senza pedaggi: la sua strada è fra queste
       const x = await calcola(q, k, v, reg), y = await sue; f = x.fonte; return [...x.rs, ...(y && y.fonte === f ? y.rs : [])];
     }, g = await coda.guarda(r, at, p, dir, chiedi); if (!vivo()) return; if (!g) throw new Error('nessuna strada');
-    mia = g.mia; tutte = [...(mia ? [mia] : []), ...g.altre]; if (mia && f === 'traffico') correggi(mia.secondi - Math.max(0, (guida.at - at) / Math.max(5, S.vel))); mostra();
-    if (!S.opz.panoramiche) await altre({ ...o, da: p, a: r.pts.at(-1), direzione: S.vel > 2 || demo ? dir : -1 }, k, v, reg, tutte, (rs) => { tutte.push(...rs); mostra(); }, vivo); cerca = false; mostra(); setTimeout(() => { if (vivo() && S.vel > 2) D.close(); }, 30000); // aperto per sbaglio mentre si guida, non deve restare davanti alla mappa
-  } catch (e) { cerca = false; if (e.message !== 'annullato') console.warn('itinerari in viaggio', e); if (vivo()) { if (tutte.length) mostra(); else finestra(T0, nota1('Adesso non riesco a cercare altre strade. La guida continua su quella che hai scelto.')); } }
+    mia = g.mia; tutte = [...(mia ? [mia] : []), ...g.altre]; if (mia && f === 'traffico') correggi(mia.secondi - Math.max(0, (guida.at - at) / Math.max(5, S.vel))); mostra(); setTimeout(() => { if (vivo() && S.vel > 2) D.close(); }, 30000); // aperto per sbaglio mentre si guida, non deve restare davanti alla mappa
+  } catch (e) { if (e.message !== 'annullato') console.warn('itinerari in viaggio', e); if (vivo()) { if (tutte.length) mostra(); else finestra(T0, nota1('Adesso non riesco a cercare altre strade. La guida continua su quella che hai scelto.')); } }
 }
 $('.ora-arrivo').onclick = inViaggio; $('.ora-arrivo').onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); inViaggio(); } };
 // la strada proposta resta sulla mappa finché c'è la domanda

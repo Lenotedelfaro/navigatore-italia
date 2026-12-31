@@ -138,6 +138,7 @@ export function daMotore(j) {
 }
 /** Senza traffico: sul dispositivo se la regione è salvata, altrimenti in rete. Le scalinate che la mappa non conosce si evitano rifacendo il conto. */
 async function senzaTraffico(q, vietate, locale) {
+  vietate = await vietate; // l'elenco può essere ancora in arrivo
   const qui = !!locale?.copre(q.da) && locale.copre(q.a), rete = navigator.onLine !== false && !q.soloQui, corto = dist(q.da, q.a) < 40000; let c = q, cosa = '';
   const grezzi = async (c) => {
     if (qui && (corto && locale.nomi?.(q.da) !== false || !rete)) try { return ['offline', await locale.calcola(c)]; } catch (e) { if (!rete) throw e; console.warn(e); }
@@ -191,8 +192,8 @@ export async function daQui(q, chiave, vietate, locale, scia = [], concessi = 48
   return { ...x, r, gira: true };
 }
 /** Percorsi con il traffico solo su strade che auto e moto possono fare; se passano da un tratto chiuso si richiedono evitandolo. */
-async function percorribili(q, chiave, vietate) {
-  let rs = await tomtom(q, chiave), chiusi = []; const primi = rs; if (!vietate) return { rs };
+async function percorribili(q, chiave, vietate, risponde) {
+  let rs = await tomtom(q, chiave), chiusi = []; risponde?.(); const primi = rs; vietate = await vietate; if (!vietate) return { rs }; // l'elenco delle strade chiuse si scarica mentre il servizio calcola
   for (let giro = 0; ; giro++) {
     const buoni = [], nuovi = []; for (const r of rs) { const t = vietate.lungo(r, q.modo); if (t.length) nuovi.push(...t); else buoni.push(r); }
     if (buoni.length) return { rs: buoni, nota: giro ? `Ho cambiato strada: la più veloce passava per ${chiusi[0].nome}.` : '' };
@@ -203,8 +204,14 @@ async function percorribili(q, chiave, vietate) {
 }
 export async function calcola(q, chiave, vietate, locale) {
   let rs, fonte, nota = '', dubbio = null; const piedi = q.modo === 'piedi'; // a piedi contano sentieri e scale, che OpenStreetMap conosce meglio
-  if (chiave && !piedi && navigator.onLine !== false && !q.soloQui) try { const x = await percorribili(locale?.copre(q.da) && locale.copre(q.a) ? { attesa: 9000, ...q } : q, chiave, vietate); if (x.chiusa) dubbio = x; else { rs = x.rs; fonte = 'traffico'; nota = x.nota ?? ''; } } catch (e) { if (q.soloTraffico) throw e; console.warn(e); }
-  if (q.soloTraffico && !rs) throw new Error('traffico'); if (!rs?.length) try { ({ rs, fonte, nota } = await senzaTraffico(q, vietate, locale));
+  let riserva = null; const senza = () => riserva ??= senzaTraffico(q, vietate, locale);
+  if (chiave && !piedi && navigator.onLine !== false && !q.soloQui) try {
+    // se il servizio con il traffico non risponde per qualche secondo si calcola anche senza, e vale quello che arriva prima
+    let zitto = true; const parla = () => { zitto = false; }, tt = percorribili(q, chiave, vietate, parla); tt.catch(parla);
+    const x = await (q.attesa ? tt : Promise.race([tt, attimo(locale?.copre(q.da) && locale.copre(q.a) ? 6000 : 8000).then(() => zitto ? senza().then((y) => ({ senza: y }), () => tt) : tt)]));
+    if (x.senza) ({ rs, fonte, nota } = x.senza); else if (x.chiusa) dubbio = x; else { rs = x.rs; fonte = 'traffico'; nota = x.nota ?? ''; }
+  } catch (e) { console.warn(e); }
+  if (!rs?.length) try { ({ rs, fonte, nota } = await senza());
     if (dubbio) { // partenza o arrivo dove le auto non entrano: stesso viaggio dalla prima strada aperta, di nuovo con il traffico
       // se bisogna girarsi, o se nemmeno questo la evita, l'avviso di chi lo ha calcolato deve arrivare com'è
       const gira = nota.includes('Torna indietro'); if (!gira && !nota.startsWith('Attenzione')) nota = `Il percorso con il traffico passava per ${dubbio.chiusa}: questo la evita, ma i tempi sono senza traffico.`; const da = rs[0].pts[0], a = rs[0].pts.at(-1), lontano = dist(da, q.da);
@@ -215,18 +222,6 @@ export async function calcola(q, chiave, vietate, locale) {
   const v = rs.reduce((a, b) => b.secondi < a.secondi ? b : a), c = rs.reduce((a, b) => b.metri < a.metri ? b : a);
   for (const r of rs) r.nome = r === v ? 'Più veloce' : !r.pedaggio && v.pedaggio ? 'Senza pedaggio' : r === c && r.metri < v.metri * .95 ? 'Più corto' : 'Alternativa';
   return { rs, fonte, nota };
-}
-/**
- * Le altre strade da mettere accanto alle prime: senza pedaggi, e senza pedaggi né autostrade. Si chiedono una alla volta, perché il servizio con il traffico
- * accetta poche richieste al secondo e il motore del dispositivo ne fa una sola. [arrivano] riceve ogni gruppo di percorsi appena c'è.
- */
-export async function altre(q, chiave, vietate, locale, primi, arrivano, vivo = () => true) {
-  if (q.modo === 'piedi' || q.panoramiche) return; const l = [];
-  if (!q.caselli && primi.some((r) => r.pedaggio)) l.push({ caselli: true }); if (!q.autostrade && primi.some((r) => r.autostrada || r.pedaggio)) l.push({ caselli: true, autostrade: true });
-  for (const x of l) for (let volta = 0; volta < 3 && vivo(); volta++) try {
-    const traffico = primi.some((r) => r.ritardo >= 0) && volta < 2, y = await calcola({ ...q, ...x, quanti: 3, alternative: 0, primo: null, soloTraffico: traffico }, chiave, vietate, locale); if (!vivo()) return;
-    if (y.fonte !== 'traffico' && primi.some((r) => r.ritardo >= 0)) for (const r of y.rs) r.senzaTraffico = true; arrivano(y.rs, y.fonte, x); break;
-  } catch (e) { if (e.message === 'annullato' || !vivo()) return; console.warn('altre strade', e); await new Promise((f) => setTimeout(f, 1500)); }
 }
 export const puntoA = (r, at) => { let i = 1; while (i < r.pts.length - 1 && r.cum[i] < at) i++; const a = r.pts[i - 1], b = r.pts[i], l = r.cum[i] - r.cum[i - 1], t = l ? Math.max(0, Math.min(1, (at - r.cum[i - 1]) / l)) : 0; return { p: [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], dir: dir(a, b) }; };
 
