@@ -1,0 +1,9 @@
+OK  da fermi la mappa è nitida come prima 2.5
+OK  pagina chiusa e riaperta: la guida riparte da sola da dove si è {"da":17380,"meta":"Ferrara di prova","dom":"Viaggio ripreso verso Ferrara di prova La pagina si era chiusa. Riparto da dove sei adesso. Va bene Ferma il viaggio","spesi":"Carburante 0,34 €","tot":"20,0 km","viaggi":{"2026-12":{"v":1,"m":668.7,"s":604,"u":668.7,"x":3.9}},"scheda":true,"stile":"satellite","nitida":2}
+OK  e lo dice, con il tasto per fermarlo
+OK  i soldi già spesi restano contati Carburante 0,26 € Carburante 0,34 €
+OK  nel diario resta un viaggio solo 1 1
+OK  anche qui la mappa è alleggerita
+OK  Va bene: si continua
+OK  Ferma il viaggio: finito
+OK  fermato, non riparte più
