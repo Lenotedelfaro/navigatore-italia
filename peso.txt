@@ -1,0 +1,11 @@
+HTTP/2 200 
+last-modified: Thu, 31 Dec 2026 08:54:29 GMT
+etag: "a18172-663ea2bdfee60-gzip"
+accept-ranges: bytes
+vary: Accept-Encoding
+content-encoding: gzip
+cache-control: no-cache, must-revalidate
+scaricati 6100960 byte in 1.836798 s
+[] 10584434 byte in 2.027160 s
+[-H Accept-Encoding:gzip] 6100960 byte in 1.861410 s
+[-H Accept-Encoding:br] 10584434 byte in 2.163337 s
