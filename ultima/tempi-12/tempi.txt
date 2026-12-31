@@ -1,0 +1,4 @@
+2.5.2 fermo: page.waitForFunction: Timeout 60000ms exceeded.
+ora fermo: page.waitForFunction: Timeout 60000ms exceeded.
+2.5.2 fermo: page.waitForFunction: Timeout 60000ms exceeded.
+ora fermo: page.waitForFunction: Timeout 60000ms exceeded.
