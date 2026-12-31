@@ -68,6 +68,9 @@ export function inizia(r) { const v = inUso(); T = S.opz.modo === 'piedi' ? null
 /** Il percorso è cambiato: quello che si è già speso resta. */
 export function cambiato(r) { if (!T || T.r === r) return; let i = T.r.cum.findIndex((c) => c > T.at); if (i < 0) i = T.r.cum.length - 1; const dentro = !!T.r.casello?.[i] && T.pagato > 0; T.base = T.pagato; T.ped = pedaggi.pedaggio(r, dentro); T.r = r; T.at = 0; T.vera = false; mostraSpesi(); }
 export function finito() { T = null; mostraSpesi(); }
+/** I soldi già contati, per riprendere un viaggio interrotto dalla chiusura della pagina senza ripartire da zero. */
+export function spesaOra() { if (!T) return null; let i = T.r.cum.findIndex((c) => c > T.at); if (i < 0) i = T.r.cum.length - 1; return { v: T.v?.id, conta: { ...T.conta }, pagato: T.pagato, dentro: !!T.r.casello?.[i] && T.pagato > 0 }; }
+export function riprendi(x) { if (!T || !x || x.v !== T.v?.id) return; T.conta = new V.Conta(x.conta); T.pagato = T.base = x.pagato; T.ped = pedaggi.pedaggio(T.r, x.dentro); mostraSpesi(); }
 /** Un passo della guida: [d] metri in [s] secondi. Se il segnale è mancato ([salto]) vale la strada fra i due punti del percorso. */
 export function passo({ d, s, salto, at, limite, autostrada }) {
   if (!T) return; if (T.v?.c) { if (!salto) T.conta.passo(T.v, d, s, limite, autostrada); else if (T.vera && at > T.at + 50) { const { q } = lungo(T.v, T.r); T.conta.q += V.finoA(q, T.r, at) - V.finoA(q, T.r, T.at); T.conta.km += (at - T.at) / 1000; } }
