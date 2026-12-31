@@ -30,7 +30,7 @@ private const val VUOTO = """{"type":"FeatureCollection","features":[]}"""
 
 /** Mappa e veicolo, tenuti allineati fotogramma per fotogramma. */
 @SuppressLint("ViewConstructor")
-class MappaView(ctx: Context, private val m: Motore, /** Vero sullo schermo dell'auto: lì l'inquadratura è sua e i margini li dice Android Auto. */ private val inAuto: Boolean = false) : FrameLayout(ctx), Choreographer.FrameCallback {
+class MappaView(ctx: Context, private val m: Motore, /** Vero sullo schermo dell'auto: lì l'inquadratura è sua e i margini li dice Android Auto. */ private val inAuto: Boolean = false, /** Di notte lo schermo resta scuro anche mentre la mappa si carica. */ buio: Boolean = m.notte) : FrameLayout(ctx), Choreographer.FrameCallback {
     /** La parte libera da schede e tasti, in pixel; sul telefono non serve. */
     var libera2: android.graphics.Rect? = null
     /** Sullo schermo dell'auto giorno e notte li decide l'auto; null sul telefono. */
@@ -43,10 +43,12 @@ class MappaView(ctx: Context, private val m: Motore, /** Vero sullo schermo dell
     /** La mappa segue l'auto. */
     var segue: Boolean get() = if (inAuto) segueSua else m.segue; set(v) { if (inAuto) segueSua = v else m.segue = v }
     private val densita get() = resources.displayMetrics.density
-    val mappa = MapView(ctx)
+    val mappa = MapView(ctx, org.maplibre.android.maps.MapLibreMapOptions.createFromAttributes(ctx).foregroundLoadColor(if (buio) 0xff14181f.toInt() else 0xffeeefe5.toInt()))
     val veicolo = VeicoloView(ctx)
     private var map: MapLibreMap? = null
+    /** Nullo finché la mappa non è pronta, e anche dopo che è stata chiusa. */
     private var stile: Style? = null
+        get() = field?.takeIf { it.isFullyLoaded }
     private val q = Inquadratura()
     private var caricato = ""
     private val inviati = HashMap<String, String>()
@@ -56,7 +58,9 @@ class MappaView(ctx: Context, private val m: Motore, /** Vero sullo schermo dell
     private var pLat = 0.0; private var pLon = 0.0; private var pDir = 0.0; private var pronta = false; private var ultimo = 0L
     private var zoom = 17.2
     /** Quanto la persona ha ingrandito o rimpicciolito durante la guida. */
-    private var margine = -1.0
+    private var margine = -1.0; private val lati = DoubleArray(3)
+    /** Quando i tasti dell'auto compaiono o spariscono la mappa si sposta piano, non a scatti. */
+    private fun piano(k: Int, x: Double, dt: Double): Double { lati[k] = if (margine < 0 || Math.abs(x - lati[k]) < .5) x else lati[k] + (x - lati[k]) * (1 - exp(-dt * 4.0)); return lati[k] }
     private var extra = 0.0
 
     init {
@@ -380,10 +384,10 @@ class MappaView(ctx: Context, private val m: Motore, /** Vero sullo schermo dell
             val zz = (z + extra).coerceIn(12.0, 22.0)
             zoom += (zz - zoom) * (1 - exp(-dt * if (Math.abs(zz - zoom) > 0.6) 2.4 else 0.7))
             val auto = bordi(when (vista) { "alto" -> .2; "nord" -> 0.0; "strada" -> .45; else -> .34 })
-            val alto = height * when (vista) { "strada" -> 0.56; "alto" -> 0.28; "nord" -> 0.0; else -> if (width < height && m.memoria.stile == "plastico") 0.12 else 0.32 }; val lato = auto?.get(0) ?: if (width > height) width * 0.3 else 0.0; val destro = auto?.get(2) ?: 0.0; val dens = resources.displayMetrics.density
+            val alto = height * when (vista) { "strada" -> 0.56; "alto" -> 0.28; "nord" -> 0.0; else -> if (width < height && m.memoria.stile == "plastico") 0.12 else 0.32 }; val lato = auto?.let { piano(0, it[0], dt) } ?: if (width > height) width * 0.3 else 0.0; val destro = auto?.let { piano(1, it[2], dt) } ?: 0.0; val dens = resources.displayMetrics.density
             // nello stile plastico le istruzioni stanno in basso, sopra il pannello: l'auto deve restare più su
             val scheda = if (auto == null && width < height && width <= 700 * dens && m.memoria.stile == "plastico") 104 else 0
-            val posto = 2.0 * (height - m.pannello - (96 + scheda) * dens) - height; val sotto = auto?.get(3) ?: if (scheda > 0 && vista != "nord") (-posto).coerceIn(0.0, height * 0.3) else 0.0
+            val posto = 2.0 * (height - m.pannello - (96 + scheda) * dens) - height; val sotto = auto?.let { piano(2, it[3], dt) } ?: if (scheda > 0 && vista != "nord") (-posto).coerceIn(0.0, height * 0.3) else 0.0
             // l'auto sta a metà fra il margine alto e il fondo: non deve finire sotto il pannello
             val libero = auto?.get(1) ?: if (width > height) alto else minOf(alto, posto).coerceAtLeast(0.0)
             margine = if (margine < 0) libero else margine + (libero - margine) * (1 - exp(-dt * 4.0))

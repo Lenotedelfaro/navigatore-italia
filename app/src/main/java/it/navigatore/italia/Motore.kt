@@ -269,11 +269,12 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
         aggiornamenti.rileggi()
         controllaRete(); if (!online || controllo?.isActive == true || guida != null) return
         controllo = viewModelScope.launch(Dispatchers.IO) {
-            if (!subito) delay(6000)
-            leggiBase(); if (memoria.tomtom.isEmpty()) { delay(20_000); leggiBase() }
+            // la prima volta i prezzi dei benzinai e gli autovelox servono subito
+            if (!subito) delay(if (raccolte.benzinai.isEmpty()) 1500 else 6000)
+            leggiBase(); if (memoria.rete != "mai") { raccolte.aggiorna(); divieti(); DalSito.aggiorna(getApplication(), aggiornamenti.sito) }
+            if (memoria.tomtom.isEmpty()) { delay(20_000); leggiBase() }
             inviaKm()
             try { abitudini.scambia(); posizione?.let { p -> abitudini.zona(listOf(p.lat to p.lon)) } } catch (e: Exception) { /* il sito non risponde: si riprova alla prossima apertura */ }
-            if (memoria.rete != "mai") { raccolte.aggiorna(); divieti(); DalSito.aggiorna(getApplication(), aggiornamenti.sito) }
             // le attività intorno a sé, e quelle delle regioni salvate, si trovano anche senza rete
             if (memoria.rete != "mai") try { posizione?.let { ricerca.attivita.porta("", it.lat, it.lon, true) }; if (puo()) { ricerca.attivita.conserva(zone.salvate(), true); punti.conserva(zone.salvate(), true) } } catch (e: CancellationException) { throw e } catch (e: Exception) { /* si riprova alla prossima apertura */ }
             try { storico.sincronizza() } catch (e: Exception) { /* si riprova alla prossima apertura */ }
