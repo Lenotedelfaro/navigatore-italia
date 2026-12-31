@@ -1,11 +1,11 @@
 OK  con il tempo al primo posto si parte in autostrada: Consigliato, Via SS401, No autostrade
 OK  senza code una sola richiesta e nessuna domanda
-OK  una coda che non conviene evitare cambia solo l’orario {"prima":2985,"poi":3384,"avviso":"Traffico più avanti: arrivo alle 18:31"}
+OK  una coda che non conviene evitare cambia solo l’orario {"prima":2985,"poi":3384,"avviso":"Traffico più avanti: arrivo alle 18:36"}
 OK  la coda propone un’altra strada: Coda sull’A16: 40 minuti in più Passando per la SS401 arrivi 24 minuti prima e spendi 3,63 € in meno. Cambia strada Resto qui richieste 1
 OK  la strada proposta si vede in un altro colore {"mia":["tema"],"altre":["#c08bff"]}
 OK  i minuti detti sono quelli veri {"detti":24,"veri":24}
 OK  Resto qui: la strada non cambia e la proposta sparisce {"m":91510,"at":1288,"resta":5380,"ref":"A16","ped":true}
 OK  e per un po’ non chiede più
-OK  Cambia strada: si segue quella nuova {"m":82223,"at":0,"resta":3884,"ref":"SS401","ped":true} Nuovo percorso: arrivo alle 18:41
+OK  Cambia strada: si segue quella nuova {"m":82223,"at":0,"resta":3884,"ref":"SS401","ped":true} Nuovo percorso: arrivo alle 18:45
 OK  scelta una strada più lenta, senza code non insiste
 OK  ma se lì si forma una coda lo dice: Coda sull’A16: 25 minuti in più Cambiando strada arrivi 36 minuti prima e spendi 6,88 € in più. Cambia strada Resto qui

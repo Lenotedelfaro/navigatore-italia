@@ -1,0 +1,12 @@
+OK  in guida il tasto del percorso intero lo mostra tutto {"x":[40,310],"y":[239,425],"schermo":[390,664]}
+OK  dopo un viaggio il percorso nuovo si vede intero {"si":true,"x":[65,247],"y":[58,186],"libera":[0,0,390,186],"margini":{"top":0,"bottom":0,"left":0,"right":0}}
+OK  il cruscotto ha le dimensioni di sempre: barra 390 204, tachi 118 63, arrivo 76 37, resta 76 16, b-voce 52 52, b-fine 86 46
+OK  toccando l’ora di arrivo si vedono le strade da qui, con quella di adesso segnata ["Consigliato 48 min 90 km più veloce A16, SS658 Carburante 12,04 € Pedaggio 7,10 € strada attuale *","Via SS401 1 h 82 km +11 min A16, SS401, SS658 Carburante 9,47 € Pedaggio 3,00 €","No autostrade 1 h 32 84 km +44 min SP10 Carburante 9,01 € Pedaggio 0 €"]
+OK  intanto la guida continua sulla sua strada
+OK  ci stanno senza scorrere e senza parole tagliate []
+OK  la strada di adesso, tagliata da qui, vale quanto quella del servizio {"s":1234,"resto":{"km":90.2,"e":19.1,"ped":7.1,"A":94,"curve":0,"ref":"A16","man":4},"vera":{"km":90.2,"e":19.1,"ped":7.1,"A":94,"curve":0,"ref":"A16","man":4},"lunghi":[904,904,904,904,904,904]}
+OK  toccare quella di adesso non cambia niente
+OK  toccarne un’altra cambia strada: Via SS401 1 h 82 km +11 min A16, SS401, SS658 Carburante 9,47 € Pedaggio 3,00 € {"m":82223,"at":0,"resta":3584,"ref":"SS401","ped":true} Nuovo percorso: arrivo alle 18:42
+OK  dopo il cambio è segnata quella nuova ["Consigliato 48 min 90 km più veloce A16, SS658 Carburante 12,03 € Pedaggio 7,10 €","Via SS401 1 h 82 km +11 min A16, SS401, SS658 Carburante 9,46 € Pedaggio 3,00 € strada attuale *","No autostrade 1 h 32 84 km +44 min SP10 Carburante 9,00 € Pedaggio 0 €"]
+OK  senza il servizio lo dice e la guida resta: Itinerari Consigliato 1 h 82 km più veloce A16, SS401, SS658 Carburante 9,46 € Pedaggio 3,00 € strada attuale Via A16 1 h 50 131 km +51 min A16 Carburante 16,08 € Pedaggio 4,70 € Tocca una strada per seguirla. Il traffico in tempo reale non è disponibile: i tempi delle altre strade sono quelli tipici di quest’ora.
+OK  chi viaggia senza autostrade ritrova la sua strada ["Consigliato 50 min 92 km più veloce SS90, A16, SS658 Carburante 12,14 € Pedaggio 7,10 €","Via SS401 1 h 01 84 km +11 min SS90, A16, SS401 Carburante 9,58 € Pedaggio 3,00 €","No autostrade 1 h 15 87 km +25 min SS7 Carburante 9,23 € Pedaggio 0 € strada attuale *","Senza pedaggio 1 h 34 86 km +44 min SP10 Carburante 9,14 € Pedaggio 0 €"] richieste 2
