@@ -1,24 +1,10 @@
 === Firenze-Bologna
-prima prima strada 7.3 s, tutte 7.3 s: Più veloce 1h20 118km ped€ | Più corto 1h35 108km ped€
-prima prima strada 10.8 s, tutte 10.8 s: Più veloce 1h20 118km ped€ | Più corto 1h35 108km ped€
-ora prima strada 7.0 s, tutte 18.8 s: Consigliato 1h20 118km 10€ | Via E 35 1h35 108km ped€ | No autostrade 2h25 114km
-ora prima strada 7.3 s, tutte 19.1 s: Consigliato 1h20 118km 10€ | Via E 35 1h35 108km ped€ | No autostrade 2h25 114km
-   chieste 2: 1073 ms  1h15 104km ped | 1h19 107km ped | 2h22 132km ped
-   chieste 3: 1419 ms  1h15 104km ped | 1h19 107km ped | 2h22 132km ped | 2h24 117km
-   chieste 5: 2075 ms  1h15 104km ped | 1h19 107km ped | 2h22 132km ped | 2h24 117km | 2h29 120km ped | 3h04 150km ped
-   chieste 5 di nuovo: 1925 ms  1h15 104km ped | 1h19 107km ped | 2h22 132km ped | 2h24 117km | 2h29 120km ped | 3h04 150km ped
-   chieste 2 di nuovo: 1094 ms  1h15 104km ped | 1h19 107km ped | 2h22 132km ped
-   chieste senza caselli: 1507 ms  2h24 117km | 2h33 121km | 2h41 133km | 2h36 118km
-   chieste senza autostrade: 1604 ms  2h13 113km | 2h34 115km | 2h35 122km | 2h54 131km
+prima prima strada 7.7 s, tutte 7.7 s: Più veloce 1h20 118km ped€ | Più corto 1h36 108km ped€
+prima prima strada 15.0 s, tutte 15.0 s: Più veloce 1h20 118km ped€ | Più corto 1h36 108km ped€
+ora prima strada 8.2 s, tutte 8.2 s: Consigliato 1h20 118km 10€ | Più corto 1h36 108km ped€
+ora prima strada 5.9 s, tutte 5.9 s: Consigliato 1h20 118km 10€ | Più corto 1h36 108km ped€
 === Milano-Genova
 prima prima strada 2.1 s, tutte 2.1 s: Più veloce 1h45 144km ped€ | Alternativa 1h49 161km ped€
-prima prima strada 1.1 s, tutte 1.1 s: Più veloce 1h45 144km ped€ | Alternativa 1h49 161km ped€
-ora prima strada 3.7 s, tutte 9.2 s: Consigliato 1h45 144km 12€ | Bilanciato 2h34 164km 8€ | Via A26 1h49 161km 13€ | No autostrade 3h38 161km
-ora prima strada 2.5 s, tutte 8.2 s: Consigliato 1h45 144km 12€ | Bilanciato 2h34 164km 8€ | Via A26 1h49 161km 13€ | No autostrade 3h38 161km
-   chieste 2: 1310 ms  1h45 144km ped | 1h49 161km ped | 2h18 212km ped
-   chieste 3: 1553 ms  1h45 144km ped | 1h49 161km ped | 2h17 212km ped | 2h34 164km ped
-   chieste 5: 2540 ms  1h45 144km ped | 1h49 161km ped | 2h17 212km ped | 2h34 164km ped | 2h05 146km ped | 3h11 300km ped
-   chieste 5 di nuovo: 2603 ms  1h45 144km ped | 1h49 161km ped | 2h17 212km ped | 2h34 164km ped | 2h05 146km ped | 3h11 300km ped
-   chieste 2 di nuovo: 1208 ms  1h45 144km ped | 1h49 161km ped | 2h17 212km ped
-   chieste senza caselli: 2449 ms  3h19 164km | 3h42 186km | 4h04 212km | 3h37 187km
-   chieste senza autostrade: 2930 ms  3h38 161km | 3h39 176km | 3h50 179km | 4h01 192km
+prima prima strada 1.3 s, tutte 1.3 s: Più veloce 1h36 146km ped€ | Alternativa 1h55 179km ped€
+ora prima strada 4.1 s, tutte 4.1 s: Consigliato 1h45 144km 12€ | Via A26 1h49 161km 13€
+ora prima strada 7.2 s, tutte 7.2 s: Consigliato 1h45 144km 12€ | Via A26 1h49 161km 13€
