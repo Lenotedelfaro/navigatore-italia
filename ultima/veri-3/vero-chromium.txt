@@ -1,19 +1,19 @@
     === Benevento
-    prime strade dopo 3.3 s, tutte dopo 4.6 s, richieste [200,200,200]
-    Consigliato, più autostrada 45 min 7,04 € 44 km, arrivo alle 13:42 Pedaggio circa 1,70 €, diesel circa 2,5 litri 58% autostrada, traffico +1 min, 6 curve strette Perché: arrivi 4 min prima con 2,84 € in più.
-    {"n":"Consigliato","anche":"Più autostrada","min":45,"km":44,"A":58,"ped":1.7,"tot":7.04,"curve":6,"via":"RA9","ritardo":64}
-    {"n":"Alternativa","anche":"","min":51,"km":40,"A":0,"ped":0,"tot":4.72,"curve":61,"via":"SP287","ritardo":0}
-    {"n":"No autostrade","anche":"","min":50,"km":34,"A":0,"ped":0,"tot":4.2,"curve":45,"via":"SP287","ritardo":0}
+    prime strade dopo 2.5 s, tutte dopo 5.6 s, richieste [200,200,200]
+    Consigliato, no autostrade 48 min 4,18 € 34 km, arrivo alle 14:11 Senza pedaggio, diesel circa 2,0 litri per SP287, scorrevole, 45 curve strette Perché: 3 min in più, ma spendi 2,77 € in meno.
+    {"n":"Consigliato","anche":"No autostrade","min":48,"km":34,"A":0,"ped":0,"tot":4.18,"curve":45,"via":"SP287","ritardo":0}
+    {"n":"Più autostrada","anche":"","min":45,"km":44,"A":58,"ped":1.7,"tot":6.95,"curve":6,"via":"RA9","ritardo":88}
+    {"n":"Alternativa","anche":"","min":50,"km":40,"A":0,"ped":0,"tot":4.7,"curve":61,"via":"SP287","ritardo":0}
 OK  con il traffico di adesso
-OK  itinerari: 3 strada in comune, a coppie: 0.07 0.08 0.82
+OK  itinerari: 3 strada in comune, a coppie: 0.08 0.82 0.07
 OK  ognuno con la sua spesa
-    Pedaggio circa 1,70 €, diesel circa 2,5 litri 58% autostrada, traffico +1 min, 6 curve strette Perché: arrivi 4 min prima con 2,84 € in più.
-OK  in viaggio su «Consigliato»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":9,"restava":30,"mia":31,"ritardo":64,"code":[[2,64]],"altre":[41,51,54],"giri":[4],"s":0.8}
+    Senza pedaggio, diesel circa 2,0 litri per SP287, scorrevole, 45 curve strette Perché: 3 min in più, ma spendi 2,77 € in meno.
+OK  in viaggio su «Consigliato»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":7,"restava":34,"mia":34,"ritardo":0,"altre":[42,35,50],"giri":[4],"s":2.9}
     proposta: nessuna proposta richieste [200,200]
-OK  toccando l’ora di arrivo: ["Consigliato 31 min 5,92 € 35 km, autostrada strada attuale *","Via SS90 43 min 4,56 € 39 km, +12 min per la SS90","No autostrade 41 min 4,08 € 34 km, +10 min per la SP27"] prime strade in 1647 ms, tutte in 3010 ms, richieste 3
-OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 13:40
-    prime strade dopo 1.3 s, tutte dopo 2.6 s, richieste [200,200,200]
-OK  in viaggio su «No autostrade»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":7,"restava":35,"mia":35,"ritardo":0,"altre":[42,36,52],"giri":[4],"s":0.8}
+OK  toccando l’ora di arrivo: ["Consigliato 34 min 3,26 € 27 km, no autostrade strada attuale *","Più autostrada 42 min 4,31 € 37 km, +8 min per il RA9","Alternativa 35 min 3,32 € 28 km, +2 min per la SP27"] prime strade in 3192 ms, tutte in 3720 ms, richieste 3
+OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 14:05
+    prime strade dopo 2.3 s, tutte dopo 3.9 s, richieste [200,200,200]
+OK  in viaggio su «Alternativa»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":8,"restava":37,"mia":37,"ritardo":0,"altre":[44,51,41],"giri":[4],"s":0.7}
     proposta: nessuna proposta richieste [200,200]
-OK  toccando l’ora di arrivo: ["Consigliato 35 min 3,26 € 27 km, no autostrade strada attuale *","Più autostrada 42 min 4,40 € 37 km, +8 min per il RA9","Alternativa 36 min 3,34 € 28 km, +2 min per la SP27"] prime strade in 1737 ms, tutte in 2003 ms, richieste 2
-OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 13:40
+OK  toccando l’ora di arrivo: ["Consigliato 37 min 3,73 € 32 km, no autostrade strada attuale *","Più autostrada 55 min 8,03 € 53 km, +18 min per la SS90","Via SP27 41 min 3,80 € 32 km, +4 min per la SP27"] prime strade in 1572 ms, tutte in 2485 ms, richieste 4
+OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 14:19
