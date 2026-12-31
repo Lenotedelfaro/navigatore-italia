@@ -1,0 +1,2 @@
+    === Benevento
+NO  Benevento fermo: page.waitForFunction: Timeout 45000ms exceeded.
