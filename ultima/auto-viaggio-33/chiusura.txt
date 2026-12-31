@@ -1,0 +1,35 @@
+--------- beginning of crash
+12-31 23:39:01.241  4424  4424 E AndroidRuntime: FATAL EXCEPTION: main
+12-31 23:39:01.241  4424  4424 E AndroidRuntime: Process: it.navigatore.italia, PID: 4424
+12-31 23:39:01.241  4424  4424 E AndroidRuntime: java.lang.IllegalStateException: Calling getSourceAs when a newer style is loading/has loaded.
+12-31 23:39:01.241  4424  4424 E AndroidRuntime: 	at org.maplibre.android.maps.Style.validateState(r8-map-id-a40215f8af4a6f4693e6cb20d16d602ff186c50cf15f8f7a2b33dcc7d2bced5b:16)
+12-31 23:39:01.241  4424  4424 E AndroidRuntime: 	at org.maplibre.android.maps.Style.getSourceAs(r8-map-id-a40215f8af4a6f4693e6cb20d16d602ff186c50cf15f8f7a2b33dcc7d2bced5b:3)
+12-31 23:39:01.241  4424  4424 E AndroidRuntime: 	at z5.x3.b(r8-map-id-a40215f8af4a6f4693e6cb20d16d602ff186c50cf15f8f7a2b33dcc7d2bced5b:34)
+12-31 23:39:01.241  4424  4424 E AndroidRuntime: 	at z5.r3.run(r8-map-id-a40215f8af4a6f4693e6cb20d16d602ff186c50cf15f8f7a2b33dcc7d2bced5b:15)
+12-31 23:39:01.241  4424  4424 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:942)
+12-31 23:39:01.241  4424  4424 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-31 23:39:01.241  4424  4424 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:201)
+12-31 23:39:01.241  4424  4424 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:288)
+12-31 23:39:01.241  4424  4424 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7924)
+12-31 23:39:01.241  4424  4424 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-31 23:39:01.241  4424  4424 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+12-31 23:39:01.241  4424  4424 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+12-31 23:39:02.293  5764  5764 E AndroidRuntime: FATAL EXCEPTION: main
+12-31 23:39:02.293  5764  5764 E AndroidRuntime: Process: com.google.android.apps.automotive.templates.host:renderer_service, PID: 5764
+12-31 23:39:02.293  5764  5764 E AndroidRuntime: java.lang.IllegalStateException: Accessed the car host after it became invalidated
+12-31 23:39:02.293  5764  5764 E AndroidRuntime: 	at com.google.common.base.Preconditions.checkState(Preconditions.java:546)
+12-31 23:39:02.293  5764  5764 E AndroidRuntime: 	at com.android.car.libraries.apphost.CarHost.assertIsValid(CarHost.java:365)
+12-31 23:39:02.293  5764  5764 E AndroidRuntime: 	at com.android.car.libraries.apphost.CarHost.getHostOrThrow(CarHost.java:158)
+12-31 23:39:02.293  5764  5764 E AndroidRuntime: 	at com.android.car.libraries.templates.host.statusbar.TemplateAppStatusBarManager.setStatusBarState(TemplateAppStatusBarManager.kt:56)
+12-31 23:39:02.293  5764  5764 E AndroidRuntime: 	at com.android.car.libraries.apphost.view.AbstractTemplatePresenter.applyWindowInsets(AbstractTemplatePresenter.java:347)
+12-31 23:39:02.293  5764  5764 E AndroidRuntime: 	at com.android.car.libraries.apphost.view.AbstractTemplateView.createPresenter(AbstractTemplateView.java:490)
+12-31 23:39:02.293  5764  5764 E AndroidRuntime: 	at com.android.car.libraries.apphost.view.AbstractTemplateView.setTemplate(AbstractTemplateView.java:330)
+12-31 23:39:02.293  5764  5764 E AndroidRuntime: 	at com.android.car.libraries.templates.host.view.TemplateView.setTemplate(TemplateView.java:244)
+12-31 23:39:02.293  5764  5764 E AndroidRuntime: 	at com.android.car.libraries.templates.host.renderer.ScreenRenderer$HandlerCallback.handleMessage(ScreenRenderer.kt:382)
+12-31 23:39:02.293  5764  5764 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:102)
+12-31 23:39:02.293  5764  5764 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:201)
+12-31 23:39:02.293  5764  5764 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:288)
+12-31 23:39:02.293  5764  5764 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7924)
+12-31 23:39:02.293  5764  5764 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-31 23:39:02.293  5764  5764 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+12-31 23:39:02.293  5764  5764 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
