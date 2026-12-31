@@ -1,0 +1,18 @@
+base insieme 1 {200: 1} lento 0.42
+base insieme 2 {200: 2} lento 0.40
+base insieme 4 {200: 4} lento 0.41
+base insieme 6 {200: 6} lento 1.41
+base insieme 8 {200: 8} lento 3.42
+base insieme 12 {502: 1, 509: 11} lento 0.37
+base insieme 16 {509: 4, 200: 12} lento 7.44
+riquadri insieme 1 {200: 1} lento 0.55
+riquadri insieme 2 {200: 2} lento 0.56
+riquadri insieme 4 {200: 4} lento 0.63
+riquadri insieme 6 {200: 6} lento 1.55
+riquadri insieme 8 {200: 8} lento 3.56
+riquadri insieme 12 {200: 12} lento 7.59
+riquadri insieme 16 {200: 15, 509: 1} lento 7.61
+in fila 24 in 12.2 s {200: 24} lento 0.44 []
+24 riquadri a 3 per volta in 7.2 s {200: 24} lento 1.95
+24 riquadri a 4 per volta in 8.6 s {200: 24} lento 4.52
+24 riquadri a 6 per volta in 6.7 s {200: 24} lento 5.57
