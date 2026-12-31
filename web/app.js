@@ -649,7 +649,7 @@ async function chiuse(attesa = 9000) { const [v, s] = await Promise.all([Promise
 function abbraccia(b, o) {
   try {
     const d = mappa.getContainer();
-    if (o.resta && !mappa.isMoving()) { const q = b.toArray().map((c) => mappa.project(c)), p = o.padding, c = mappa.cameraForBounds(b, { pitch: 0, bearing: 0, padding: p }); if (c && Math.abs(c.zoom - mappa.getZoom()) < .4 && q[0].x >= p.left - 12 && q[1].x <= d.clientWidth - p.right + 12 && q[1].y >= p.top - 12 && q[0].y <= d.clientHeight - p.bottom + 12) return; }
+    if (o.resta && !mappa.isMoving()) { const q = b.toArray().map((c) => mappa.project(c)), p = o.padding, c = mappa.cameraForBounds(b, { pitch: 0, bearing: 0, padding: p }); if (c && Math.abs(c.zoom - mappa.getZoom()) < .4 && q[0].x >= p.left - 12 && q[1].x <= d.clientWidth - p.right + 12 && q[1].y >= p.top - 12 && q[0].y <= d.clientHeight - p.bottom + (p.bottom < d.clientHeight * .7 ? 12 : 0)) return; } // sui telefoni piccoli sotto non c'è margine: la scheda comincia proprio lì
     mappa.stop(); mappa.jumpTo({ center: mappa.getPitch() < 45 ? mappa.unproject([d.clientWidth / 2, d.clientHeight / 2]) : mappa.getCenter(), padding: { top: 0, bottom: 0, left: 0, right: 0 } }); mappa.fitBounds(b, { pitch: 0, bearing: 0, ...o });
   } catch (e) { console.warn('inquadratura', e); } // un percorso trovato si mostra anche se la mappa non riesce a spostarsi
 }
