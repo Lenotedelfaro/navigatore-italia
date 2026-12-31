@@ -1,12 +1,12 @@
 === citta [41,"traffico",{"sigla":"","nome":"Viale Angelo Masini"}]
-«voglio fare una sosta in farmacia» 1.3 s: Farmacia della Stazione Centrale, tra 500 metri, aperta adesso: 5 minuti in più. Ci fermiamo?
-«sosta dal benzinaio» 0.9 s: Esso, tra 1,9 chilometri, Diesel a 2,129: senza allungare. Ci fermiamo?
-«il benzinaio più economico» 1.5 s: Conad, tra 38 chilometri, Diesel a 2,038: senza allungare. Ci fermiamo?
-«fermati al primo bar» 1.1 s: Caffetteria Ambaradam, tra 1,6 chilometri: 2 minuti in più. Ci fermiamo?
+«voglio fare una sosta in farmacia» 4.9 s: Farmacia della Stazione Centrale, tra 500 metri, aperta adesso: 5 minuti in più. Ci fermiamo?
+«sosta dal benzinaio» 2.7 s: Agip Eni, tra 300 metri, Diesel a 2,135: senza allungare. Ci fermiamo?
+«il benzinaio più economico» 3.5 s: Conad, tra 38 chilometri, Diesel a 2,038: senza allungare. Ci fermiamo?
+«fermati al primo bar» 1.1 s: Brio a Bologna, tra 1,2 chilometri: senza allungare. Ci fermiamo?
 «sosta in area di servizio» 0.1 s: Lungo la strada non trovo aree di servizio
-«dov’è il pronto soccorso» 1.6 s: Pronto soccorso sociale, tra 1,8 chilometri: ci arrivi in 4 minuti. Ci fermiamo?
-«mi serve un bancomat» 1.1 s: Bancomat Intesa Sanpaolo, tra 1,6 chilometri: 3 minuti in più. Ci fermiamo?
-«evita le autostrade» 0.9 s: Senza autostrade arrivi alle 22:58, 6 minuti in più. Cambio strada?
+«dov’è il pronto soccorso» 1.3 s: Policlinico Sant'Orsola-Malpighi, tra 3,4 chilometri: ci arrivi in 8 minuti. Ci fermiamo?
+«mi serve un bancomat» 1.9 s: Bancomat Banca Popolare Etica, tra 150 metri: 2 minuti in più. Ci fermiamo?
+«evita le autostrade» 6.8 s: Senza autostrade arrivi alle 23:04, 7 minuti in più. Cambio strada?
     [{"km":35,"min":49,"autostrada":[0,0],"pagate":[0,0],"fonte":"traffico"}]
 «quanto mi costerà il viaggio» 0.1 s: Circa 4 euro e 60 di diesel, nessun pedaggio. Finora hai speso 10 centesimi
 «quanto carburante consumerò» 0.1 s: Circa 2,2 litri di diesel in tutto. Finora 0,1 litri di diesel
@@ -14,4 +14,4 @@
 «c’è traffico» 0.1 s: La strada è scorrevole
 «ripeti» 0.1 s: Tra 600 metri, mantieni la sinistra per Viale Angelo Masini
 «dove sono» 0.1 s: Sei in Viale Angelo Masini, a Bologna
-«portami a Firenze piazza della Signoria» 1.0 s: Cambio destinazione: Piazza della Signoria, Firenze. Va bene?
+«portami a Firenze piazza della Signoria» 6.1 s: Cambio destinazione: Piazza della Signoria, Firenze. Va bene?
