@@ -1,7 +1,7 @@
 OK  nessuno parla: tasti grandi {"io":"fermo","testo":"Non ti sento","detto":"Tocca quello che ti serve","tasti":["Benzinaio vicino","Farmacia","Pronto soccorso","Quanto manca?","Evita autostrade","Altro percorso"],"nota":""}
 OK  6-tasti: sta nello schermo, si legge e si tocca {"dentro":true,"scorre":false,"tagliati":[],"piccoli":[],"alto":295}
 OK  un tasto vale come la frase Farmacia Aperta, tra 7,1 chilometri, aperta adesso: senza allungare. Ci fermiamo?
-OK  dopo un ascolto muto il telefono dice «Dimmi» e poi riascolta [["Dimmi","Mancano 51 chilometri, 35 minuti. Arrivo alle 23:00"],[{"mentre":false,"fermato":false}]]
+OK  dopo un ascolto muto il telefono dice «Dimmi» e poi riascolta [["Dimmi","Mancano 51 chilometri, 35 minuti. Arrivo alle 23:12"],[{"mentre":false,"fermato":false}]]
 OK  network: lo dice e restano i tasti Per la voce serve internet
 OK  not-allowed: lo dice e restano i tasti Il microfono è spento
 OK  6-spento: sta nello schermo, si legge e si tocca {"dentro":true,"scorre":false,"tagliati":[],"piccoli":[],"alto":340}
