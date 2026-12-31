@@ -1,0 +1,24 @@
+    === Potenza
+    prime strade dopo 3.8 s, tutte dopo 3.8 s, richieste [200]
+    {"n":"Consigliato","anche":"Più veloce","min":72,"km":91,"A":0,"ped":0,"tot":10.06,"curve":25,"via":"SS655","ritardo":0}
+    {"n":"Meno curve","anche":"","min":74,"km":100,"A":0,"ped":0,"tot":10.84,"curve":15,"via":"SS407","ritardo":0}
+    {"n":"Via SS96bis","anche":"","min":79,"km":94,"A":0,"ped":0,"tot":10.37,"curve":20,"via":"SS96bis","ritardo":0}
+    {"n":"Via SS407","anche":"","min":81,"km":98,"A":0,"ped":0,"tot":10.71,"curve":47,"via":"SS407","ritardo":0}
+OK  con il traffico di adesso
+OK  itinerari: 4 strada in comune, a coppie: 0.17 0.63 0.17 0.14 0.76 0.14
+OK  ognuno con la sua spesa
+OK  senza autostrada nessun nome che la nomini: Consigliato, Meno curve, Via SS96bis, Via SS407
+    Senza pedaggio, diesel circa 4,8 litri per SS655, scorrevole, 25 curve strette Perché: è la più veloce, e le altre non fanno spendere meno.
+      rifiutata a 21.9 s: 509 nginx/1.22.1 
+OK  in viaggio su «Consigliato»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":18,"restava":57,"mia":59,"ritardo":0,"altre":[68,74,81],"giri":[4],"s":1.8}
+      rifiutata a 24.9 s: 509 nginx/1.22.1 
+    proposta: nessuna proposta richieste [509,200,509,200]
+    prime strade dopo 1.8 s, tutte dopo 1.8 s, richieste [200]
+      rifiutata a 35.5 s: 509 nginx/1.22.1 
+NO  Potenza fermo: page.evaluate: Error: traffico 509
+    at T0 (https://www.lenotedelfaro.it/app/nav/partiora.html:408:8938)
+    at async fw (https://www.lenotedelfaro.it/app/nav/partiora.html:408:17502)
+    at async Object.ka [as calcola] (https://www.lenotedelfaro.it/app/nav/partiora.html:408:18083)
+    at async chiedi (eval at evaluate (:377:30), <anonymous>:1:153)
+    at async Object.Ey (https://www.lenotedelfa
+      rifiutata a 36.5 s: 509 nginx/1.22.1 
