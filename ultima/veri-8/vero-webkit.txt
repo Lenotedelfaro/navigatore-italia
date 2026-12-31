@@ -1,35 +1,22 @@
     === Bari
-    prime strade dopo 4.2 s, tutte dopo 4.2 s, richieste [200,200]
-    {"n":"Consigliato","anche":"","min":147,"km":262,"A":93,"ped":21.5,"tot":55.61,"curve":3,"via":"A16","ritardo":0}
-    {"n":"Via A2","anche":"","min":193,"km":300,"A":47,"ped":2.3,"tot":37.87,"curve":22,"via":"A2","ritardo":0}
-    {"n":"Via SS7","anche":"","min":194,"km":284,"A":15,"ped":5.2,"tot":37.33,"curve":14,"via":"SS7","ritardo":0}
+    prime strade dopo 2.6 s, tutte dopo 2.6 s, richieste [200,200]
+    {"n":"Consigliato","anche":"","min":146,"km":262,"A":93,"ped":21.5,"tot":55.5,"curve":3,"via":"A16","ritardo":44}
+    {"n":"Meno spesa","anche":"","min":189,"km":285,"A":12,"ped":4.5,"tot":36.91,"curve":14,"via":"SS7","ritardo":0}
+    {"n":"Via A2","anche":"","min":190,"km":303,"A":47,"ped":2.3,"tot":38.28,"curve":23,"via":"A2","ritardo":0}
 OK  con il traffico di adesso
-OK  itinerari: 3 strada in comune, a coppie: 0.03 0.21 0.04
+OK  itinerari: 3 strada in comune, a coppie: 0.18 0.05 0.03
 OK  ognuno con la sua spesa
 OK  la più veloce è in autostrada: 93 %
     fra queste nessuna è senza autostrade
-    Arrivo alle 23:55 Strade: SS162dir (8,4 km), A16 (165 km), A14 (74 km) Pedaggio circa 21,50 €, diesel circa 16,0 litri 93% autostrada, scorrevole, poche curve Perché: arrivi 47 min prima con 18,28 € in più.
-OK  in viaggio su «Consigliato»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":53,"restava":113,"mia":116,"ritardo":0,"altre":[137,161,159],"giri":[4],"s":5.7}
+    Arrivo alle 1:01 Strade: SS162dir (8,4 km), A16 (165 km), A14 (74 km) Pedaggio circa 21,50 €, diesel circa 16,0 litri 93% autostrada, scorrevole, poche curve Perché: arrivi 43 min prima con 18,59 € in più.
+OK  in viaggio su «Consigliato»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":53,"restava":113,"mia":114,"ritardo":44,"code":[[74,44]],"altre":[154,134,151],"giri":[4],"s":1.8}
     proposta: nessuna proposta richieste [200,200]
-OK  toccando l’ora di arrivo: ["Consigliato 1 h 56 209 km più veloce A16, A14 Carburante 27,09 € Pedaggio 17,20 € strada attuale *","Via SS16 2 h 17 215 km +21 min A16, SP95, SS16 Carburante 24,36 € Pedaggio 8,20 €","Alternativa 2 h 27 220 km +31 min A16, SS655, SP231 Carburante 24,73 € Pedaggio 8,20 €","Via A14 2 h 39 231 km +43 min A16, SS90, SP110, A14 Carburante 28,10 € Pedaggio 10,50 €"] prime strade in 3112 ms, tutte in 3285 ms, richieste 1
-OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 23:46
-      rifiutata a 48.4 s: 502 nginx/1.22.1  502 Bad Gateway 502 Bad Gateway nginx/1.22.1 
-    prime strade dopo 5.6 s, tutte dopo 5.6 s, richieste [509,509,502,509,509]
-      rifiutata a 47.2 s: 509 nginx/1.22.1 
-      rifiutata a 47.2 s: 509 nginx/1.22.1 
-      rifiutata a 48.4 s: 509 nginx/1.22.1 
-      rifiutata a 50.7 s: 509 nginx/1.22.1 
-OK  in viaggio su «Consigliato»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":54,"restava":111,"mia":120,"ritardo":0,"code":[],"altre":[117,138,162,160],"giri":[4,4,4],"s":20.7}
-      rifiutata a 56.4 s: 509 nginx/1.22.1 
-    proposta: nessuna proposta richieste [509,200,509,200,509,200,509,509,509]
-      rifiutata a 60.7 s: 509 nginx/1.22.1 
-      rifiutata a 78.2 s: 509 nginx/1.22.1 
-      rifiutata a 79.5 s: 509 nginx/1.22.1 
-      rifiutata a 81.6 s: 509 nginx/1.22.1 
-      rifiutata a 84.6 s: 509 nginx/1.22.1 
-OK  toccando l’ora di arrivo: ["Consigliato 2 h 214 km più veloce A16, A14 Carburante 27,62 € Pedaggio 17,40 € strada attuale *","Via SS16 2 h 18 217 km +18 min A16, SP95, SS16 Carburante 24,61 € Pedaggio 8,40 €","Alternativa 2 h 28 222 km +28 min A16, SS655, SP231 Carburante 24,97 € Pedaggio 8,40 €","Via A14 2 h 40 234 km +40 min A16, SS90, SP110, A14 Carburante 28,34 € Pedaggio 10,70 €"] prime strade in 12910 ms, tutte in 12914 ms, richieste 5
-OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 23:48
-      rifiutata a 73.7 s: 509 nginx/1.22.1 
-    prime strade dopo 1.7 s, tutte dopo 2.8 s, richieste [200,200]
-      rifiutata a 89.6 s: 509 nginx/1.22.1 
-OK  da un altro punto si resta senza autostrade né pedaggi [[284,0,false,24214.62493393307],[318,0,false,29078.984423358324],[318,0,false,30214.063261307427]]
+OK  toccando l’ora di arrivo: ["Consigliato 1 h 54 209 km più veloce A16, A14 Carburante 27,22 € Pedaggio 17,20 € strada attuale *","Via SS16 2 h 14 215 km +20 min A16, SP95, SS16 Carburante 24,52 € Pedaggio 8,20 €","Alternativa 2 h 24 221 km +30 min A16, SS655, SP231 Carburante 25,03 € Pedaggio 8,20 €","Via A14 2 h 31 231 km +37 min A16, SS90, SP110, A14 Carburante 28,37 € Pedaggio 10,50 €"] prime strade in 3421 ms, tutte in 3430 ms, richieste 1
+OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 0:50
+    prime strade dopo 1.7 s, tutte dopo 2.0 s, richieste [200,200]
+OK  in viaggio su «Via A2»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":61,"restava":151,"mia":157,"ritardo":0,"code":[],"altre":[145,151,182,173],"giri":[4,4,4],"s":5.1}
+    proposta: nessuna proposta richieste [200,200,200,200,200,200]
+OK  toccando l’ora di arrivo: ["Consigliato 2 h 31 233 km +6 min A2, RA5, SS96bis Carburante 27,60 € Pedaggio 0 €","Più veloce 2 h 25 256 km più veloce A2, RA2, A16, A14 Carburante 32,62 € Pedaggio 16,70 €","Alternativa 2 h 37 242 km +12 min A2, SS96bis, SS99racc Carburante 28,08 € Pedaggio 0 € strada attuale *","Via SS407 2 h 53 261 km +27 min A2, SS407, SS99racc Carburante 30,67 € Pedaggio 0 €"] prime strade in 7885 ms, tutte in 7888 ms, richieste 3
+OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 1:07
+    prime strade dopo 1.6 s, tutte dopo 2.9 s, richieste [200,200]
+OK  da un altro punto si resta senza autostrade né pedaggi [[270,0,false,23543.409524291743],[301,0,false,27898.369366286537],[309,0,false,30152.687672825832]]
