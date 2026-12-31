@@ -1,0 +1,389 @@
+0 Bologna 30  true 8% 9 
+130 Bologna 30  true 10% 5 
+260 Bologna 30  true 10% 2 
+390 Bologna 30  true 7% 4 
+520 Bologna 30  true 7% 4 
+650 Bologna 30  true 3% 2 
+780 Bologna 30  true 1% 2 
+910 Bologna 30  true 0% 1 
+1040 Bologna 30  true 0% 0 
+1170 Bologna 30  true 0% 0 
+1300 Bologna 30  true 0% 0 
+1430 Bologna 30  true 0% 0 
+1560 Bologna 50  true 1% 3 
+1690 Bologna 50  true 0% 0 
+1820 Bologna 50  true 3% 2 
+1950 Bologna 50  null 10% 3 
+2080 Bologna 50  true 0% 0 
+2210 Bologna 50  true 0% 0 
+2340 Bologna 50  true 3% 1 
+2470 Bologna 50  true 0% 0 
+2600 Bologna 50  true 3% 2 
+2730 Bologna 50  true 3% 2 
+2860 Bologna 50  true 0% 0 
+2990 Bologna 50  true 0% 0 
+3120 Bologna 50  false 0% 0 
+3250 Bologna 50  false 0% 0 
+3380 Bologna 50  false 0% 0 
+3510 Bologna 50  true 0% 0 
+3640 Bologna 50  null 0% 0 
+3770 Bologna 50  null 0% 0 
+3900 Bologna 50  null 0% 0 
+4030 Bologna 50  true 3% 2 
+4160 Bologna 50  true 2% 2 
+4290 Bologna 50  true 0% 0 
+4420 Bologna 50  false 0% 0 
+4550 Bologna 50  false 0% 0 
+4680 Bologna 50  false 0% 0 
+4810 Bologna 50  false 0% 0 
+4940 Bologna 50  false 0% 0 fuori
+5070 Bologna 50  false 0% 0 fuori
+5200 Bologna 50  true 0% 0 fuori
+5330 Bologna 50  true 0% 0 fuori
+5460 Bologna 50  null 0% 0 fuori
+5590 Bologna 50  null 0% 0 fuori
+5720 Bologna 50  true 0% 0 
+5850 Bologna 50  true 0% 0 
+5980 Bologna 50 SS64 true 0% 0 
+6110 Bologna 50 SS64 false 0% 0 
+6240 Bologna 50 SS64 false 0% 1 
+6370 Bologna 50 SS64 false 0% 1 
+6500 Bologna 50 SS64 false 0% 0 
+6630 Bologna 50 SS64 false 0% 0 fuori
+6760 Bologna 50 SS64 false 0% 0 fuori
+6890 Bologna 50 SS64 false 0% 0 fuori
+7020 Bologna 50 SS64 false 0% 0 fuori
+7150 Bologna 70 SS64 true 0% 0 fuori
+7280 Bologna 70 SS64 true 0% 0 fuori
+7410 Castel Maggiore 70 SS64 false 0% 0 fuori
+7540 Castel Maggiore 70 SS64 true 0% 0 fuori
+7670 Castel Maggiore 70 SS64 true 0% 0 fuori
+7800 Castel Maggiore 70 SS64 true 0% 0 fuori
+7930 Castel Maggiore 70 SS64 true 0% 0 
+8060 Castel Maggiore 70 SS64 false 0% 0 
+8190 Castel Maggiore 70 SS64 true 0% 0 
+8320 Castel Maggiore 70 SS64 true 0% 0 
+8450 Castel Maggiore 70 SS64 true 0% 0 
+8580 Castel Maggiore 70 SS64 null 0% 0 
+8710 Castel Maggiore 70 SS64 null 0% 0 
+8840 Castel Maggiore 70 SS64 null 0% 0 
+8970 Castel Maggiore 70 SS64 null 0% 0 
+9100 Castel Maggiore 70 SS64 null 0% 0 
+9230 Castel Maggiore 70 SS64 null 0% 0 
+9360 Castel Maggiore 70 SS64 false 0% 0 
+9490 Castel Maggiore 70 SS64 false 0% 0 
+9620 Castel Maggiore 70 SS64 true 0% 0 
+9750 Castel Maggiore 70 SS64 true 0% 0 
+9880 Castel Maggiore 70 SS64 false 0% 0 
+10010 Castel Maggiore 70 SS64 false 0% 0 
+10140 Castel Maggiore 70 SS64 false 0% 0 
+10270 Castel Maggiore 70 SS64 false 0% 0 
+10400 Castel Maggiore 70 SS64 false 0% 0 fuori
+10530 Castel Maggiore 70 SS64 true 0% 0 fuori
+10660 Castel Maggiore 70 SS64 false 0% 0 fuori
+10790 Castel Maggiore 70 SS64 false 0% 0 fuori
+10920 Castel Maggiore 70 SS64 false 0% 0 fuori
+11050 Castel Maggiore 70 SS64 false 0% 0 fuori
+11180 Castel Maggiore 70 SS64 false 0% 0 fuori
+11310 Castel Maggiore 70 SS64 false 0% 0 fuori
+11440 Castel Maggiore 70 SS64 false 0% 0 fuori
+11570 Castel Maggiore 70 SS64 false 0% 0 fuori
+11700 Castel Maggiore 70 SS64 false 0% 0 fuori
+11830 Castel Maggiore 70 SS64 true 0% 0 fuori
+11960 Castel Maggiore 70 SS64 false 0% 0 fuori
+12090 Castel Maggiore 70 SS64 false 0% 0 fuori
+12220 Granarolo dell'Emilia 70 SS64 false 0% 0 fuori
+12350 Granarolo dell'Emilia 70 SS64 false 0% 0 fuori
+12480 Granarolo dell'Emilia 70 SS64 true 0% 0 fuori
+12610 Granarolo dell'Emilia 70 SS64 true 0% 0 fuori
+12740 Granarolo dell'Emilia 70 SS64 false 0% 0 fuori
+12870 Granarolo dell'Emilia 70 SS64 false 0% 0 fuori
+13000 Granarolo dell'Emilia 70 SS64 true 0% 0 fuori
+13130 Granarolo dell'Emilia 70 SS64 true 0% 0 fuori
+13260 Granarolo dell'Emilia 70 SS64 false 0% 0 fuori
+13390 Granarolo dell'Emilia 70 SS64 false 0% 0 fuori
+13520 Granarolo dell'Emilia 50 SS64 true 0% 0 fuori
+13650 Granarolo dell'Emilia 50 SS64 true 0% 0 fuori
+13780 Granarolo dell'Emilia 50 SS64 true 0% 0 fuori
+13910 Granarolo dell'Emilia 90 SS64 true 0% 0 fuori
+14040 Granarolo dell'Emilia 70 SS64 true 0% 0 fuori
+14170 Granarolo dell'Emilia 70 SS64 true 0% 0 fuori
+14300 Granarolo dell'Emilia 70 SS64 false 0% 0 fuori
+14430 Granarolo dell'Emilia 70 SS64 false 0% 0 fuori
+14560 Granarolo dell'Emilia 70 SS64 false 0% 0 fuori
+14690 Granarolo dell'Emilia 70 SS64 false 0% 0 fuori
+14820 Granarolo dell'Emilia 70 SS64 false 0% 0 fuori
+14950 Granarolo dell'Emilia 60 SS64 false 0% 0 fuori
+15080 Granarolo dell'Emilia 60 SS64 false 0% 0 fuori
+15210 Granarolo dell'Emilia 60 SS64 false 0% 0 fuori
+15340 Granarolo dell'Emilia 60 SS64 true 79% 1 fuori
+15470 Granarolo dell'Emilia 60 SS64 true 0% 0 fuori
+15600 Minerbio 60 SS64 true 0% 0 fuori
+15730 Minerbio 60 SS64 true 0% 0 
+15860 Minerbio 90 SS64 false 0% 0 
+15990 Minerbio 70 SS64 false 0% 0 
+16120 Minerbio 70 SS64 false 0% 0 
+16250 Minerbio 70 SS64 false 0% 0 
+16380 Minerbio 70 SS64 false 0% 0 fuori
+16510 Minerbio 70 SS64 false 0% 0 fuori
+16640 Minerbio 70 SS64 false 0% 0 fuori
+16770 Minerbio 70 SS64 false 0% 0 fuori
+16900 Minerbio 90 SS64 false 0% 0 fuori
+17030 Minerbio 90 SS64 false 0% 0 fuori
+17160 Minerbio 90 SS64 false 0% 0 fuori
+17290 Minerbio 90 SS64 false 0% 0 fuori
+17420 Minerbio 90 SS64 false 0% 0 fuori
+17550 Minerbio 90 SS64 false 0% 0 fuori
+17680 Minerbio 90 SS64 false 0% 0 fuori
+17810 Minerbio 50 SS64 true 0% 0 fuori
+17940 Minerbio 50 SS64 true 2% 2 fuori
+18070 Minerbio 50 SS64 true 2% 2 fuori
+18200 Minerbio 50 SS64 true 0% 0 
+18330 Minerbio 90 SS64 false 0% 0 
+18460 Minerbio 90 SS64 false 0% 0 
+18590 Minerbio 90 SS64 false 0% 0 
+18720 Minerbio 90 SS64 false 0% 0 
+18850 Bentivoglio 90 SS64 false 0% 0 fuori
+18980 Malalbergo 50 SS64 false 0% 0 fuori
+19110 Malalbergo 50 SS64 true 0% 0 fuori
+19240 Malalbergo 50 SS64 true 0% 0 fuori
+19370 Malalbergo 50 SS64 true 0% 0 fuori
+19500 Malalbergo 90 SS64 false 0% 0 fuori
+19630 Malalbergo 90 SS64 false 0% 0 fuori
+19760 Malalbergo 90 SS64 false 0% 0 fuori
+19890 Malalbergo 70 SS64 false 0% 0 fuori
+20020 Malalbergo 70 SS64 false 0% 0 fuori
+20150 Malalbergo 70 SS64 false 0% 0 fuori
+20280 Malalbergo 70 SS64 false 0% 0 fuori
+20410 Malalbergo 50 SS64 false 0% 0 fuori
+20540 Malalbergo 50 SS64 false 0% 0 fuori
+20670 Malalbergo 50 SS64 false 0% 0 fuori
+20800 Malalbergo 90 SS64 false 0% 0 fuori
+20930 Malalbergo 90 SS64 false 0% 0 fuori
+21060 Malalbergo 70 SS64 false 0% 0 fuori
+21190 Malalbergo 70 SS64 false 0% 0 fuori
+21320 Malalbergo 70 SS64 false 0% 0 fuori
+21450 Malalbergo 70 SS64 false 0% 0 fuori
+21580 Malalbergo 70 SS64 false 0% 0 fuori
+21710 Malalbergo 70 SS64 false 0% 0 fuori
+21840 Malalbergo 90 SS64 false 0% 0 fuori
+21970 Malalbergo 90 SS64 false 0% 0 fuori
+22100 Malalbergo 90 SS64 false 0% 0 fuori
+22230 Malalbergo 90 SS64 false 0% 0 fuori
+22360 Malalbergo 90 SS64 false 0% 0 fuori
+22490 Malalbergo 90 SS64 false 0% 0 fuori
+22620 Malalbergo 90 SS64 false 0% 0 fuori
+22750 Malalbergo 70 SS64 false 0% 0 fuori
+22880 Malalbergo 70 SS64 false 0% 0 fuori
+23010 Malalbergo 70 SS64 false 0% 0 fuori
+23140 Malalbergo 70 SS64 false 0% 0 fuori
+23270 Malalbergo 70 SS64 false 0% 0 fuori
+23400 Malalbergo 50 SS64 false 0% 0 fuori
+23530 Malalbergo 50 SS64 false 0% 0 fuori
+23660 Malalbergo 50 SS64 true 0% 0 fuori
+23790 Malalbergo 50 SS64 true 0% 0 fuori
+23920 Malalbergo 50 SS64 true 0% 0 fuori
+24050 Malalbergo 50 SS64 true 0% 0 
+24180 Malalbergo 50 SS64 true 0% 0 
+24310 Malalbergo 50 SS64 true 0% 0 
+24440 Malalbergo 50 SS64 true 19% 1 
+24570 Malalbergo 50 SS64 true 19% 1 
+24700 Malalbergo 50 SS64 true 0% 0 
+24830 Malalbergo 50 SS64 true 0% 0 
+24960 Malalbergo 50 SS64 true 0% 0 
+25090 Malalbergo 50 SS64 null 0% 0 
+25220 Malalbergo 50 SS64 null 0% 0 
+25350 Malalbergo 50 SS64 null 0% 0 
+25480 Malalbergo 50 SS64 true 0% 0 
+25610 Malalbergo 50 SS64 null 0% 0 
+25740 Malalbergo 50 SS64 false 0% 0 
+25870 Malalbergo 50 SS64 true 0% 0 
+26000 Malalbergo 50 SS64 true 0% 0 
+26130 Malalbergo 50 SS64 true 0% 0 
+26260 Malalbergo 50 SS64 null 0% 0 
+26390 Malalbergo 50 SS64 null 0% 0 
+26520 Malalbergo 50 SS64 null 0% 0 
+26650 Malalbergo 50 SS64 false 0% 0 
+26780 Malalbergo 50 SS64 true 0% 0 
+26910 Malalbergo 50 SS64 true 0% 0 
+27040 Malalbergo 50 SS64 true 0% 0 
+27170 Malalbergo 50 SS64 true 0% 0 
+27300 Malalbergo 50 SS64 true 0% 0 
+27430 Malalbergo 50 SS64 true 0% 0 
+27560 Malalbergo 50 SS64 true 0% 0 
+27690 Malalbergo 50 SS64 true 0% 0 
+27820 Malalbergo 50 SS64 true 0% 0 
+27950 Malalbergo 50 SS64 true 0% 0 
+28080 Malalbergo 50 SS64 true 0% 0 
+28210 Malalbergo 70 SS64 false 0% 0 
+28340 Malalbergo 70 SS64 true 0% 0 
+28470 Malalbergo 70 SS64 true 0% 0 
+28600 Malalbergo 70 SS64 true 0% 0 
+28730 Malalbergo 70 SS64 false 0% 0 
+28860 Malalbergo 70 SS64 false 11% 1 
+28990 Malalbergo 70 SS64 false 0% 0 
+29120 Malalbergo 70 SS64 false 0% 0 
+29250 Malalbergo 70 SS64 false 0% 0 fuori
+29380 Malalbergo 70 SS64 false 0% 0 fuori
+29510 Malalbergo 70 SS64 false 0% 0 fuori
+29640 Malalbergo 70 SS64 false 0% 0 fuori
+29770 Malalbergo 70 SS64 false 0% 0 fuori
+29900 Malalbergo 70 SS64 false 0% 0 fuori
+30030 Malalbergo 70 SS64 false 0% 0 fuori
+30160 Malalbergo 70 SS64 false 0% 0 fuori
+30290 Malalbergo 70 SS64 true 0% 0 fuori
+30420 Malalbergo 70 SS64 true 0% 0 fuori
+30550 Malalbergo 70 SS64 true 0% 0 fuori
+30680 Malalbergo 70 SS64 false 0% 0 fuori
+30810 Malalbergo 70 SS64 false 0% 0 fuori
+30940 Malalbergo 70 SS64 false 0% 0 fuori
+31070 Malalbergo 50 SS64 null 0% 0 fuori
+31200 Malalbergo 50 SS64 null 0% 0 fuori
+31330 Malalbergo 50 SS64 false 0% 0 fuori
+31460 Malalbergo 50 SS64 true 0% 0 fuori
+31590 Malalbergo 50 SS64 true 0% 0 fuori
+31720 Malalbergo 50 SS64 true 0% 0 fuori
+31850 Malalbergo 50 SS64 true 0% 0 
+31980 Malalbergo 50 SS64 true 0% 0 
+32110 Malalbergo 50 SS64 true 0% 0 
+32240 Malalbergo 70 SS64 true 0% 0 
+32370 Malalbergo 70 SS64 true 0% 0 
+32500 Malalbergo 70 SS64 false 0% 0 
+32630 Malalbergo 70 SS64 false 0% 0 
+32760 Malalbergo 70 SS64 true 0% 0 
+32890 Malalbergo 70 SS64 false 0% 0 
+33020 Malalbergo 50 SS64 false 0% 0 
+33150 Poggio Renatico 50 SS64 true 0% 0 
+33280 Poggio Renatico 50 SS64 null 0% 0 
+33410 Poggio Renatico 50 SS64 null 0% 0 
+33540 Poggio Renatico 50 SS64 true 0% 0 
+33670 Poggio Renatico 50 SS64 true 0% 0 
+33800 Poggio Renatico 50 SS64 true 0% 0 
+33930 Poggio Renatico 50 SS64 true 0% 0 
+34060 Poggio Renatico 50 SS64 true 0% 0 
+34190 Poggio Renatico 50 SS64 true 0% 0 
+34320 Poggio Renatico 50 SS64 true 0% 0 
+34450 Poggio Renatico 70 SS64 true 0% 0 
+34580 Poggio Renatico 70 SS64 true 0% 0 
+34710 Poggio Renatico 70 SS64 true 0% 0 
+34840 Poggio Renatico 70 SS64 false 0% 0 
+34970 Poggio Renatico 70 SS64 false 0% 0 
+35100 Poggio Renatico 70 SS64 false 0% 0 
+35230 Poggio Renatico 70 SS64 false 0% 0 
+35360 Poggio Renatico 70 SS64 false 0% 0 fuori
+35490 Poggio Renatico 70 SS64 false 0% 0 fuori
+35620 Ferrara 70 SS64 false 0% 0 fuori
+35750 Ferrara 70 SS64 false 0% 0 fuori
+35880 Ferrara 70 SS64 false 0% 0 fuori
+36010 Ferrara 70 SS64 false 0% 0 fuori
+36140 Ferrara 50 SS64 true 0% 0 fuori
+36270 Ferrara 50 SS64 true 0% 0 fuori
+36400 Ferrara 50 SS64 true 0% 0 fuori
+36530 Ferrara 50 SS64 true 0% 0 
+36660 Ferrara 50 SS64 true 0% 0 
+36790 Ferrara 50 SS64 true 0% 0 
+36920 Ferrara 50 SS64 true 0% 0 
+37050 Ferrara 50 SS64 true 0% 0 
+37180 Ferrara 50 SS64 true 0% 0 
+37310 Ferrara 50 SS64 true 0% 0 
+37440 Ferrara 50 SS64 true 0% 0 
+37570 Ferrara 50 SS64 true 0% 0 
+37700 Ferrara 50 SS64 true 0% 0 
+37830 Ferrara 70 SS64 true 0% 0 
+37960 Ferrara 70 SS64 false 0% 0 
+38090 Ferrara 70 SS64 false 0% 0 
+38220 Ferrara 70 SS64 false 0% 0 
+38350 Ferrara 70 SS64 false 0% 0 
+38480 Ferrara 70 SS64 false 0% 0 fuori
+38610 Ferrara 70 SS64 false 0% 0 fuori
+38740 Ferrara 70 SS64 false 0% 0 fuori
+38870 Ferrara 70 SS64 null 0% 0 fuori
+39000 Ferrara 70 SS64 null 0% 0 fuori
+39130 Ferrara 70 SS64 null 0% 0 fuori
+39260 Ferrara 70 SS64 null 0% 0 fuori
+39390 Ferrara 70 SS64 null 0% 0 fuori
+39520 Ferrara 50 SS64 false 0% 0 fuori
+39650 Ferrara 50 SS64 false 0% 0 fuori
+39780 Ferrara 50 SS64 false 0% 0 fuori
+39910 Ferrara 50 SS64 false 0% 0 fuori
+40040 Ferrara 50 SS64 false 0% 0 fuori
+40170 Ferrara 50 SS64 false 0% 0 fuori
+40300 Ferrara 50 SS64 false 0% 0 fuori
+40430 Ferrara 50 SS64 false 0% 0 fuori
+40560 Ferrara 50 SS64 false 0% 0 fuori
+40690 Ferrara 50 SS64 false 0% 0 fuori
+40820 Ferrara 50 SS64 false 0% 0 fuori
+40950 Ferrara 50 SS64 false 0% 0 fuori
+41080 Ferrara 90 SS64 false 0% 0 fuori
+41210 Ferrara 90 SS64 false 0% 0 fuori
+41340 Ferrara 50 SS64 false 0% 0 fuori
+41470 Ferrara 50 SS64 false 0% 0 fuori
+41600 Ferrara 50 SS64 false 0% 0 fuori
+41730 Ferrara 50 SS64 false 0% 0 fuori
+41860 Ferrara 50 SS64 false 0% 0 fuori
+41990 Ferrara 0  false 0% 0 fuori
+42120 Ferrara 0  false 0% 0 fuori
+42250 Ferrara 40  false 0% 0 fuori
+42380 Ferrara 40  false 0% 0 fuori
+42510 Ferrara 40  false 0% 0 fuori
+42640 Ferrara 40  false 0% 0 fuori
+42770 Ferrara 90  false 0% 0 fuori
+42900 Ferrara 90  false 0% 0 fuori
+43030 Ferrara 90  false 0% 0 fuori
+43160 Ferrara 90  false 0% 0 fuori
+43290 Ferrara 90  true 350% 1 fuori
+43420 Ferrara 90  true 350% 1 fuori
+43550 Ferrara 90  null 0% 0 fuori
+43680 Ferrara 90  false 0% 0 fuori
+43810 Ferrara 90  false 0% 0 fuori
+43940 Ferrara 90  false 0% 0 fuori
+44070 Ferrara 70  false 0% 0 fuori
+44200 Ferrara 90  false 0% 0 fuori
+44330 Ferrara 90  false 0% 0 fuori
+44460 Ferrara 90  false 0% 0 fuori
+44590 Ferrara 90  false 0% 0 fuori
+44720 Ferrara 70  false 0% 0 fuori
+44850 Ferrara 40  false 0% 0 fuori
+44980 Ferrara 40  false 0% 0 fuori
+45110 Ferrara 40  false 0% 0 fuori
+45240 Ferrara 40  false 0% 0 fuori
+45370 Ferrara 50  false 0% 0 fuori
+45500 Ferrara 50  false 0% 0 fuori
+45630 Ferrara 50  false 0% 0 fuori
+45760 Ferrara 50  false 0% 0 fuori
+45890 Ferrara 50  false 0% 0 fuori
+46020 Ferrara 90  false 0% 0 fuori
+46150 Ferrara 90  false 0% 0 fuori
+46280 Ferrara 90  false 0% 0 fuori
+46410 Ferrara 0  false 0% 0 fuori
+46540 Ferrara 0  false 0% 0 fuori
+46670 Ferrara 50  false 0% 0 fuori
+46800 Ferrara 50  false 0% 0 fuori
+46930 Ferrara 0  false 0% 0 fuori
+47060 Ferrara 50  false 0% 0 fuori
+47190 Ferrara 50  false 0% 0 fuori
+47320 Ferrara 50  false 0% 0 fuori
+47450 Ferrara 50  false 0% 0 fuori
+47580 Ferrara 50  false 0% 0 fuori
+47710 Ferrara 50  null 3% 1 fuori
+47840 Ferrara 50  false 9% 2 fuori
+47970 Ferrara 50  false 0% 0 fuori
+48100 Ferrara 0  false 0% 0 fuori
+48230 Ferrara 50  false 0% 0 fuori
+48360 Ferrara 50  false 2% 1 fuori
+48490 Ferrara 50  true 49% 11 fuori
+48620 Ferrara 50  true 9% 5 fuori
+48750 Ferrara 50  true 0% 0 fuori
+48880 Ferrara 50  true 0% 0 fuori
+49010 Ferrara 50  true 0% 0 
+49140 Ferrara 50  true 3% 1 
+49270 Ferrara 50  true 3% 1 
+49400 Ferrara 50  true 9% 8 
+49530 Ferrara 50  true 0% 0 
+49660 Ferrara 50  true 0% 0 
+49790 Ferrara 50  true 6% 5 
+49920 Ferrara 30  true 13% 12 
+50050 Ferrara 50  true 9% 8 
+50180 Ferrara 50  true 3% 2 
+50310 Ferrara 50  true 1% 3 
+50440 Ferrara 50  true 6% 9 
