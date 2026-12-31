@@ -380,9 +380,12 @@ class MappaView(ctx: Context, private val m: Motore, /** Vero sullo schermo dell
             val zz = (z + extra).coerceIn(12.0, 22.0)
             zoom += (zz - zoom) * (1 - exp(-dt * if (Math.abs(zz - zoom) > 0.6) 2.4 else 0.7))
             val auto = bordi(when (vista) { "alto" -> .2; "nord" -> 0.0; "strada" -> .45; else -> .34 })
-            val alto = height * when (vista) { "strada" -> 0.56; "alto" -> 0.28; "nord" -> 0.0; else -> if (width < height && m.memoria.stile == "plastico") 0.12 else 0.32 }; val lato = auto?.get(0) ?: if (width > height) width * 0.3 else 0.0; val destro = auto?.get(2) ?: 0.0; val sotto = auto?.get(3) ?: 0.0
+            val alto = height * when (vista) { "strada" -> 0.56; "alto" -> 0.28; "nord" -> 0.0; else -> if (width < height && m.memoria.stile == "plastico") 0.12 else 0.32 }; val lato = auto?.get(0) ?: if (width > height) width * 0.3 else 0.0; val destro = auto?.get(2) ?: 0.0; val dens = resources.displayMetrics.density
+            // nello stile plastico le istruzioni stanno in basso, sopra il pannello: l'auto deve restare più su
+            val scheda = if (auto == null && width < height && width <= 700 * dens && m.memoria.stile == "plastico") 104 else 0
+            val posto = 2.0 * (height - m.pannello - (96 + scheda) * dens) - height; val sotto = auto?.get(3) ?: if (scheda > 0 && vista != "nord") (-posto).coerceIn(0.0, height * 0.3) else 0.0
             // l'auto sta a metà fra il margine alto e il fondo: non deve finire sotto il pannello
-            val libero = auto?.get(1) ?: if (width > height) alto else minOf(alto, 2.0 * (height - m.pannello - 96 * resources.displayMetrics.density) - height).coerceAtLeast(0.0)
+            val libero = auto?.get(1) ?: if (width > height) alto else minOf(alto, posto).coerceAtLeast(0.0)
             margine = if (margine < 0) libero else margine + (libero - margine) * (1 - exp(-dt * 4.0))
             if (vista == "cofano") { // come dal posto di guida: l'occhio sta sopra l'auto e il centro cade più avanti sulla strada
                 val quota = (if (m.modo == "piedi") 6.0 else 11.0) * Math.pow(2.0, -extra); val coseno = Math.cos(Math.toRadians(pLat)); val lontano = quota / 0.5; val avanti = lontano * 0.866; val a = Math.toRadians(pDir); val alta = height / resources.displayMetrics.density
