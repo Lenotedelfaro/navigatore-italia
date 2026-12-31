@@ -1,0 +1,6 @@
+// Le pendenze scritte su OpenStreetMap (quasi sempre dal cartello) nelle strade principali italiane: servono a misurare quanto sbaglia la stima dalle altezze del terreno.
+// node pendenze28.mjs cartella
+import fs from 'node:fs'; const dir = process.argv[2];
+const q = '[out:json][timeout:90];area["ISO3166-1"="IT"][admin_level=2]->.i;way["highway"~"^(trunk|primary|secondary|tertiary)$"]["incline"~"^-?[0-9]"](area.i);out tags geom 6000;';
+for (const s of ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass-api.de/api/interpreter']) { try { const x = await fetch(s, { method: 'POST', headers: { 'User-Agent': 'NavigatoreItalia/1.0' }, body: 'data=' + encodeURIComponent(q), signal: AbortSignal.timeout(100000) }); console.log(s, x.status); if (!x.ok) continue; const l = (await x.json()).elements.map((w) => ({ id: w.id, h: w.tags.highway, i: w.tags.incline, t: w.tags.tunnel && w.tags.tunnel !== 'no' ? 1 : 0, b: w.tags.bridge && w.tags.bridge !== 'no' ? 1 : 0, g: w.geometry.map((p) => [p.lon, p.lat]) })); console.log(l.length); fs.writeFileSync(dir + '/pendenze.json', JSON.stringify(l)); break; } catch (e) { console.log(String(e).slice(0, 200)); } }
+process.exit(0);
