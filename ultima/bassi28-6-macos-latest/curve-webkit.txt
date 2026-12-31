@@ -1,0 +1,7 @@
+OK  il riquadro ci sta e non copre né cartello né tasti {"curva":[12,111,283,142],"cartello":[12,12,363,106],"viste":[[253,170,303,220],[313,170,363,220],[253,230,303,280],[14,161,64,211],[14,221,64,271],[14,281,64,331],[177,406,264,475],[309,415,361,467],[275,493,361,539]],"w":375,"testo":"Curva stretta a sinistra tra 70 m"}
+OK  il percorso ricalcolato non ripete l’avviso []
+OK  cambiando mappa il giallo resta [9,9,true,9]
+OK  autovelox e curva: si vede quello più vicino, mai tutti e due []
+OK  a voce tutti e due Attenzione, curva stretta a sinistra tra 150 metri. | Autovelox tra 400 metri. Limite 70.
+OK  finito il viaggio non resta niente {"subito":[true,0],"poi":[true,0],"ms":0} [true,0]
+OK  nessuna lamentela della mappa []
