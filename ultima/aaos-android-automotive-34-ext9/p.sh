@@ -1,0 +1,2 @@
+E=f/esito.txt; adb shell getprop ro.product.model > $E; adb shell pm list packages | sort >> $E; adb shell pm query-services --components -a android.car.template.host.RendererService >> $E 2>&1; adb shell wm size >> $E; adb exec-out screencap -p > f/casa.png
+for p in $(adb shell pm list packages | tr -d '\r' | sed 's/package://' | grep -i "template"); do adb shell dumpsys package $p | grep -i "versionName\|versionCode" >> $E; done
