@@ -5,3 +5,9 @@ OK   le voci scelte restano
 OK   i preferiti restano
 OK   la casella dei soldi non c’è se non si guida
 OK   il veicolo si ritrova riaprendo
+OK   quella di prima torna da sola 67
+OK   con i preferiti e le voci di prima
+OK   le spese restano da parte per quando si ritorna alla nuova
+OK   nessun errore nella pagina []
+OK   la chiave non è mai chiesta dalla pagina 312
+11 prove superate su 11
