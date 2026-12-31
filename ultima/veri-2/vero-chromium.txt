@@ -1,24 +1,30 @@
     === Foggia
-    prime strade dopo 7.3 s, tutte dopo 11.4 s, richieste [200,200,200]
-    Consigliato, autostrada 1 h 24 22,64 € 125 km, arrivo alle 14:19 Pedaggio circa 7,70 €, diesel circa 7,1 litri 62% autostrada, scorrevole, poche curve Perché: arrivi 32 min prima con 9,35 € in più.
-    {"n":"Consigliato","anche":"Autostrada","min":84,"km":125,"A":62,"ped":7.7,"tot":22.64,"curve":2,"via":"A16","ritardo":0}
-    {"n":"Bilanciato","anche":"","min":104,"km":114,"A":28,"ped":3.5,"tot":16.69,"curve":19,"via":"SS90","ritardo":104}
-    {"n":"Alternativa","anche":"","min":91,"km":124,"A":63,"ped":7.7,"tot":22.36,"curve":1,"via":"A16","ritardo":0}
-    {"n":"No autostrade","anche":"","min":116,"km":117,"A":0,"ped":0,"tot":13.29,"curve":25,"via":"SS90","ritardo":0}
+    prime strade dopo 6.0 s, tutte dopo 7.6 s, richieste [200,200,200]
+    Consigliato, autostrada 1 h 23 22,64 € 125 km, arrivo alle 14:33 Pedaggio circa 7,70 €, diesel circa 7,1 litri 62% autostrada, scorrevole, poche curve Perché: arrivi 31 min prima con 9,36 € in più.
+    {"n":"Consigliato","anche":"Autostrada","min":83,"km":125,"A":62,"ped":7.7,"tot":22.64,"curve":2,"via":"A16","ritardo":0}
+    {"n":"Bilanciato","anche":"","min":102,"km":114,"A":28,"ped":3.5,"tot":16.67,"curve":19,"via":"SS90","ritardo":97}
+    {"n":"Via SS7","anche":"","min":117,"km":155,"A":0,"ped":0,"tot":17.01,"curve":9,"via":"SS7","ritardo":0}
+    {"n":"No autostrade","anche":"","min":113,"km":117,"A":0,"ped":0,"tot":13.28,"curve":25,"via":"SS90","ritardo":0}
 OK  con il traffico di adesso
-OK  itinerari: 4 strada in comune, a coppie: 0.36 0.78 0.14 0.35 0.71 0.13
+OK  itinerari: 4 strada in comune, a coppie: 0.36 0.33 0.14 0.05 0.71 0.05
 OK  ognuno con la sua spesa
 OK  quello in autostrada lo è davvero: 62 %
 OK  quello senza autostrade non ne ha, e non paga
-    Pedaggio circa 7,70 €, diesel circa 7,1 litri 62% autostrada, scorrevole, poche curve Perché: arrivi 32 min prima con 9,35 € in più.
-OK  in viaggio su «Consigliato»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":25,"restava":62,"mia":61,"ritardo":0,"altre":[82,66,111],"giri":[4],"s":1}
+    Pedaggio circa 7,70 €, diesel circa 7,1 litri 62% autostrada, scorrevole, poche curve Perché: arrivi 31 min prima con 9,36 € in più.
+OK  in viaggio su «Consigliato»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":25,"restava":61,"mia":61,"ritardo":0,"altre":[81,65,110],"giri":[4],"s":1.4}
     proposta: nessuna proposta richieste [200,200]
-OK  toccando l’ora di arrivo: ["Consigliato 1 h 01 18,00 € 100 km, autostrada strada attuale *","Bilanciato 1 h 22 11,95 € 89 km, +21 min per la SS90","Alternativa 1 h 33 10,95 € 96 km, +32 min per la SS90"] prime strade in 2325 ms, tutte in 4228 ms, richieste 3
-OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 14:18
-    prime strade dopo 4.4 s, tutte dopo 6.6 s, richieste [200,200,200]
-OK  in viaggio su «No autostrade»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":23,"restava":89,"mia":90,"ritardo":0,"altre":[116,96,121],"giri":[4],"s":2}
-    proposta: nessuna proposta richieste [200,200]
-OK  toccando l’ora di arrivo: ["Consigliato 1 h 07 18,41 € 104 km, più autostrada per l’A16","Alternativa 1 h 36 12,69 € 111 km, +28 min per la SS90bis","No autostrade 1 h 30 10,58 € 94 km, +22 min strada attuale *"] prime strade in 1762 ms, tutte in 3957 ms, richieste 3
-OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 14:03
-    prime strade dopo 1.8 s, tutte dopo 4.4 s, richieste [200,200,200]
-OK  da un altro punto si resta senza autostrade né pedaggi [[111,0,false,9291.943726601625],[114,0,false,10879.078772576047],[120,11,false,11027.298069073051]]
+OK  toccando l’ora di arrivo: ["Consigliato 1 h 01 17,99 € 100 km, autostrada strada attuale *","Bilanciato 1 h 21 11,94 € 89 km, +19 min per la SS90","Alternativa 1 h 31 10,94 € 96 km, +30 min per la SS90"] prime strade in 2803 ms, tutte in 4942 ms, richieste 3
+OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 14:32
+    prime strade dopo 2.3 s, tutte dopo 4.7 s, richieste [200,200,200]
+OK  in viaggio su «No autostrade»: la strada in corso è riconosciuta e il tempo torna {"su":true,"at":23,"restava":88,"mia":88,"ritardo":0,"altre":[115,94,120],"giri":[4],"s":1.4}
+      rifiutata a 52.2 s: 502 nginx/1.22.1  502 Bad Gateway 502 Bad Gateway nginx/1.22.1 
+    proposta: nessuna proposta richieste [200,502,200]
+      rifiutata a 58.3 s: 509 nginx/1.22.1 
+      rifiutata a 58.3 s: 509 nginx/1.22.1 
+      rifiutata a 59.2 s: 509 nginx/1.22.1 
+      rifiutata a 59.2 s: 509 nginx/1.22.1 
+      rifiutata a 61.1 s: 509 nginx/1.22.1 
+OK  toccando l’ora di arrivo: ["Consigliato 1 h 09 18,77 € 103 km, bilanciato per l’A16","Autostrada 1 h 33 36,59 € 165 km, +24 min per l’A16","Alternativa 1 h 34 12,69 € 111 km, +25 min per la SS90bis","No autostrade 1 h 28 10,58 € 94 km, +19 min strada attuale *"] prime strade in 8640 ms, tutte in 9803 ms, richieste 9
+OK  toccarne un’altra cambia strada: Nuovo percorso: arrivo alle 14:21
+    prime strade dopo 2.3 s, tutte dopo 4.7 s, richieste [200,200,200,200]
+OK  da un altro punto si resta senza autostrade né pedaggi [[109,0,false,9185.48992507991],[112,0,false,10809.770392459828],[118,11,false,10907.729653456467]]
