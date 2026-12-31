@@ -2,20 +2,20 @@ name: Prova della 2.5.2
 on: { push: { branches: [prova-25] } }
 permissions: { contents: write }
 jobs:
-  avviso:
-    strategy: { fail-fast: false, matrix: { include: [ { os: ubuntu-latest, m: webkit }, { os: ubuntu-latest, m: chromium }, { os: macos-latest, m: webkit } ] } }
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 25
+  punti:
+    strategy: { fail-fast: false, matrix: { include: [ { n: 3, solo: 'regione,senza rete' }, { n: 5, solo: 'regione,grafica,elenco' } ] } }
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: |
-          T="$RUNNER_TEMP"; mkdir -p "$T/e/lav" "$T/f" "$T/prima"; git fetch -q --unshallow origin; git archive 'e490b5d' | tar x -C "$T/prima"; git fetch -q --depth 1 origin auto && git show FETCH_HEAD:auto.json.gz > "$T/auto.json.gz"
-          (cd "$T/e" && npm i --silent esbuild playwright && for k in 1 2 3; do npx playwright install --with-deps ${{ matrix.m }} >/dev/null && break; done)
-          python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/e/partiora.html"; (cd "$T/prima" && python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/e/prima.html"); cp tools/prova/web/*.mjs "$T/e/lav/"; cp -r web "$T/e/web"
-          cd "$T/e/lav"; export SW="$T/e/web/partiora-sw.js"
-          for p in 1 2 3 4 5; do (PARTE=$p node novita.mjs "$T/e/partiora.html" "$T/f" ${{ matrix.m }} "$T/e/prima.html" "$T/prima/web/partiora-sw.js" > "$T/f/novita-$p.log" 2>&1 || true); done
+          T="$RUNNER_TEMP"; mkdir -p "$T/e" "$T/p" "$T/f" "$T/prima"; git fetch -q --unshallow origin; git archive 'e490b5d' | tar x -C "$T/prima"
+          (cd "$T/e" && npm i --silent esbuild playwright && for k in 1 2 3; do npx playwright install --with-deps webkit >/dev/null && break; sleep 20; done)
+          python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/p/v25.html"; (cd "$T/prima" && python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/p/v24.html"); sed 's/\(name="versione" content="\)62/\165/' "$T/p/v24.html" > "$T/p/v24b.html"; sha256sum "$T/p"/* > "$T/f/file.txt"
+          mkdir -p "$T/e/lav" && cp tools/prova/web/*.mjs "$T/e/lav/"
+          SOLO="${{ matrix.solo }}" node "$T/e/lav/punti.mjs" "$T/p" "$T/f" webkit || true
       - if: always()
         run: |
-          cd "$RUNNER_TEMP/f" && rm -rf profilo-* && git init -q -b prove-252b-avviso-${{ matrix.os }}-${{ matrix.m }} && git add -A && git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Prova 2.5.2" && git push -fq "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" HEAD
+          cd "$RUNNER_TEMP/f" && rm -rf profilo-* && git init -q -b prove-252-punti-${{ matrix.n }} && git add -A && git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Prova 2.5.2" && git push -fq "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" HEAD
