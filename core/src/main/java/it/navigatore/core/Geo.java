@@ -55,6 +55,12 @@ public final class Geo {
     return out;
   }
 
+  /** Valore di [v] a [at] metri dall'inizio, dove [cum] sono i metri di ogni punto. */
+  public static double lungo(double[] cum, double[] v, double at) {
+    int a = 0, b = cum.length - 1; while (a < b) { int m = (a + b + 1) >> 1; if (cum[m] <= at) a = m; else b = m - 1; }
+    if (a + 1 >= cum.length) return v[a]; double q = cum[a + 1] - cum[a], t = q > 0 ? Math.max(0, Math.min(1, (at - cum[a]) / q)) : 0; return v[a] + (v[a + 1] - v[a]) * t;
+  }
+
   /** Punto dentro un poligono dato come {lon, lat, lon, lat, ...}. */
   public static boolean inside(double lat, double lon, double[] poly) {
     boolean in = false; int n = poly.length / 2;
