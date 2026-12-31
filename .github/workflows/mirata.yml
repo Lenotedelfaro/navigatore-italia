@@ -3,7 +3,7 @@ on: { push: { branches: [prova-25] } }
 permissions: { contents: write }
 jobs:
   compila:
-    if: ${{ contains(github.event.head_commit.message, 'mirata') && !contains(github.event.head_commit.message, 'pacchetto') }}
+    if: ${{ contains(github.event.head_commit.message, 'mirata') && (!contains(github.event.head_commit.message, 'pacchetto') || contains(github.event.head_commit.message, 'tutto')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env: { TOKEN: '${{ github.token }}', NUMERO: '62' }
@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env: { TOKEN: '${{ github.token }}' }
-    strategy: { fail-fast: false, matrix: { parte: [casa, itinerari, viaggio], s: ['33'] } }
+    strategy: { fail-fast: false, matrix: { parte: [casa, itinerari, viaggio], s: ['33'], include: [{ parte: viaggio, s: '34-ext9' }] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -75,3 +75,29 @@ jobs:
           gh release delete bozza-play --yes 2>/dev/null || true; gh release create bozza-play sito/PartiOra.aab --draft --target "$GITHUB_SHA" --title "Bozza del file per Google Play" --notes "Bozza di lavoro, non pubblicata."
       - uses: actions/upload-artifact@v4
         with: { name: pacchetto, path: sito, retention-days: 1 }
+  completa:
+    needs: pacchetto
+    if: ${{ contains(github.event.head_commit.message, 'completa') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env: { TOKEN: '${{ github.token }}', PLAY: '1' }
+    strategy: { fail-fast: false, matrix: { parte: [1, 2, 3, 4] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: pacchetto, path: sito }
+      - if: ${{ matrix.parte == 2 }}
+        run: pip install -q cryptography; sh tools/prova/sito.sh
+      - name: Mappe per la prova senza rete
+        if: ${{ matrix.parte == 4 }}
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          mkdir -p offline && cd offline
+          for n in nord-est.pmtiles nord-est.db; do curl -fsSL --retry 5 -O https://github.com/${GITHUB_REPOSITORY_OWNER}/navigatore-mappe/releases/download/mappe/$n || gh release download mappe -R $GITHUB_REPOSITORY -p $n || true; done
+          curl -fsSL --retry 5 --retry-all-errors -O https://brouter.de/brouter/segments4/E10_N40.rd5 || true
+          ls -la
+      - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with: { api-level: 34, target: google_apis, arch: x86_64, profile: pixel_6, ram-size: 6144M, cores: 4, disk-size: 9G, disable-animations: true, emulator-options: '-no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none', script: "PARTE=${{ matrix.parte }} sh tools/prova-app.sh" }
+      - if: always()
+        run: cp -r schermate "$RUNNER_TEMP/s" && bash tools/consegna-esiti.sh "$RUNNER_TEMP/s" completa-${{ matrix.parte }}
