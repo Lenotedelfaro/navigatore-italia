@@ -7,14 +7,18 @@ public class Confronta {
   static List<String> out = new ArrayList<>();
   static void riga(Object... x) { StringJoiner j = new StringJoiner(" | "); for (Object o : x) j.add(String.valueOf(o)); out.add(j.toString()); }
   static String n(double x) { double v = Math.round(x * 1000) / 1000.0; return v == Math.rint(v) ? String.valueOf((long) v) : String.valueOf(v); }
-  public static void main(String[] a) throws Exception {
-    Path d = Paths.get(a[0]); Pedaggi.leggi(new String(Files.readAllBytes(d.resolve("tariffe.json")), "UTF-8")); List<Route> l = new ArrayList<>();
+  /** I percorsi inventati da confronta.mjs. */
+  static List<Route> percorsi(Path d) throws Exception { List<Route> l = new ArrayList<>();
     for (Object o : Json.arr(Json.parse(new String(Files.readAllBytes(d.resolve("percorsi.json")), "UTF-8")))) {
       Map<String, Object> j = Json.obj(o); List<double[]> p = new ArrayList<>(); for (Object x : Json.arr(j.get("pts"))) p.add(new double[]{Json.num(Json.arr(x).get(1), 0), Json.num(Json.arr(x).get(0), 0)}); Route r = new Route(p); List<Object> t = Json.arr(j.get("time")), li = Json.arr(j.get("limit")), mo = Json.arr(j.get("mot")), ca = Json.arr(j.get("casello"));
       for (int i = 0; i < r.size(); i++) { r.time[i] = Json.num(t.get(i), 0); r.limit[i] = (short) Json.num(li.get(i), 0); if (!mo.isEmpty() && Json.num(mo.get(i), 0) != 0) r.flags[i] |= Route.AUTOSTRADA; if (!ca.isEmpty() && Json.bool(ca.get(i))) r.flags[i] |= Route.PEDAGGIO; }
       for (Object x : Json.arr(j.get("man"))) { Map<String, Object> m = Json.obj(x); Maneuver k = new Maneuver(Maneuver.Type.valueOf(Json.str(m.get("tipo"), "").toUpperCase()), (int) Json.num(m.get("idx"), 0)); k.at = Json.num(m.get("at"), 0); k.ref = Json.str(m.get("ref"), ""); k.street = Json.str(m.get("via"), ""); r.maneuvers.add(k); }
       r.motorway = !mo.isEmpty(); r.toll = Json.bool(j.get("pedaggio")); r.meters = Json.num(j.get("metri"), 0); r.seconds = Json.num(j.get("secondi"), 0); r.ref = Json.str(j.get("ref"), ""); l.add(r);
     }
+    return l;
+  }
+  public static void main(String[] a) throws Exception {
+    Path d = Paths.get(a[0]); Pedaggi.leggi(new String(Files.readAllBytes(d.resolve("tariffe.json")), "UTF-8")); List<Route> l = percorsi(d);
     for (int i = 0; i < l.size(); i++) { Route r = l.get(i); Tornanti.Curve c = new Tornanti.Curve(r, false); c.avanti(0); StringJoiner s = new StringJoiner("; ");
       for (Tornanti.Curva x : c.tutte()) s.add(x.tipo + " " + (x.destra ? "destra" : "sinistra") + " " + Math.round(x.da) + " " + Math.round(x.a) + " " + Math.round(x.dove) + " " + Math.round(x.giro) + " " + Math.round(x.raggio) + " " + (x.quanti > 0 ? x.numero + "," + x.quanti : "")); riga(i, "curve", s);
       Tornanti.Avvisi av = new Tornanti.Avvisi(); double t = 0; for (int at = 0; at < Math.min(r.meters, 9000); at += 25) { t += 1000; Tornanti.Avviso x = av.guarda(c, at, 25, t, false); if (x != null) riga(i, "avviso", at, String.join(", ", Tornanti.scritta(x.c, x.d)), x.di); }

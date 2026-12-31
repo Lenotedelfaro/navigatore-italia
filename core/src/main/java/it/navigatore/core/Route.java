@@ -32,6 +32,12 @@ public final class Route {
   /** Strada principale, per esempio A1 oppure Via Emilia. */
   public String via = "", ref = "";
   public String label = "";
+  /** Le code segnalate dal servizio con il traffico: {metri dall'inizio, secondi persi}. Vuoto se non si sono chieste. */
+  public List<double[]> code = new ArrayList<>();
+  /** Con una sosta, le due strade di cui è fatto il viaggio; null se è una strada sola. Tempi, metri e pedaggi sono la somma. */
+  public Route[] tratti;
+  /** Quanto vale per chi guida, in secondi; negativo se nessuno l'ha pesato. */
+  public double peso = -1;
 
   public Route(List<double[]> pts) {
     int n = pts.size();

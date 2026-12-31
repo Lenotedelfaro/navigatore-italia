@@ -62,13 +62,20 @@ public final class Planner {
     return r;
   }
 
+  /** Solo il servizio con il traffico, e solo strade che si possono fare: errore se non risponde o se non ce ne sono. */
+  public Result soloTraffico(RouteRequest q) throws Exception {
+    Result r = new Result(); r.routes = TomTomRouter.route(conDietro(q), tomtomKey); r.source = "TRAFFICO"; if (r.routes.isEmpty() || q.mode != RouteRequest.Mode.PIEDI && (vietate != null || segnalate != null) && !percorribili(q, r)) throw new Exception("Nessuna strada aperta."); label(r.routes); return r;
+  }
+  private static RouteRequest conDietro(RouteRequest q) { if (q.dietro.isEmpty()) return q; RouteRequest c = q.copy(); c.riquadri = new ArrayList<>(q.dietro); c.riquadri.addAll(q.riquadri); return c; }
+  private static RouteRequest conAree(RouteRequest q) { if (q.dietro.isEmpty()) return q; RouteRequest c = q.copy(); for (double[] d : q.dietro) c.exclude.add(new double[]{d[1], d[0], d[3], d[0], d[3], d[2], d[1], d[2], d[1], d[0]}); return c; }
+
   private Result once(RouteRequest q, boolean online) throws Exception {
     boolean net = online && !onlyOffline; String chiave = "";
     // a piedi il traffico non conta, contano sentieri, scale e passaggi: OpenStreetMap li conosce meglio
     if (!net || tomtomKey.isEmpty() || !q.exclude.isEmpty() || q.mode == RouteRequest.Mode.PIEDI) return senzaTraffico(q, online, chiave, null);
     Result r = new Result(); Exception err;
     try {
-      r.routes = TomTomRouter.route(q, tomtomKey); r.source = "TRAFFICO";
+      r.routes = TomTomRouter.route(conDietro(q), tomtomKey); r.source = "TRAFFICO";
       if (!r.routes.isEmpty() && (vietate == null && segnalate == null || percorribili(q, r))) return r;
       err = null;
     } catch (Exception e) {
@@ -84,7 +91,7 @@ public final class Planner {
     int u = x.size() - 1; RouteRequest c = q.copy(); c.fromLat = x.lat[0]; c.fromLon = x.lon[0]; c.toLat = x.lat[u]; c.toLon = x.lon[u];
     double da = Geo.dist(c.fromLat, c.fromLon, q.fromLat, q.fromLon), a = Geo.dist(c.toLat, c.toLon, q.toLat, q.toLon);
     if (da > 12 || a > 12) try { // stesso viaggio dalla prima strada aperta, di nuovo con il traffico
-      if (da > 60) c.heading = -1; Result v = new Result(); v.routes = TomTomRouter.route(c, tomtomKey); v.source = "TRAFFICO";
+      if (da > 60) c.heading = -1; Result v = new Result(); v.routes = TomTomRouter.route(conDietro(c), tomtomKey); v.source = "TRAFFICO";
       if (!v.routes.isEmpty() && percorribili(c, v)) { v.warning = "Ho cambiato strada: la più veloce passava per " + cosa + "."; return v; }
     } catch (Exception e) { /* resta il percorso senza traffico */ }
     // se nemmeno questo la evita, l'avviso di chi lo ha calcolato deve arrivare com'è
@@ -102,8 +109,8 @@ public final class Planner {
   public boolean passabile(Route x, RouteRequest.Mode modo) { return modo == RouteRequest.Mode.PIEDI || chiusi(x, modo, true).isEmpty(); }
 
   /** Senza traffico, togliendo i percorsi che finiscono su una scalinata o una strada chiusa sconosciuta alla mappa. */
-  private Result senzaTraffico(RouteRequest q, boolean online, String avviso, Exception err) throws Exception {
-    Result r = cerca(q, online, avviso, err); if (q.mode == RouteRequest.Mode.PIEDI) return r;
+  private Result senzaTraffico(RouteRequest q0, boolean online, String avviso, Exception err) throws Exception {
+    RouteRequest q = conAree(q0); Result r = cerca(q, online, avviso, err); if (q.mode == RouteRequest.Mode.PIEDI) return r;
     RouteRequest c = q; String cosa = null;
     for (int giro = 0; ; giro++) {
       List<Route> buoni = new ArrayList<>(); List<Vietate.Tratto> nuovi = new ArrayList<>();
@@ -146,7 +153,7 @@ public final class Planner {
       }
     } catch (Exception e) { err = e; }
     if (net && piedi && !tomtomKey.isEmpty() && q.exclude.isEmpty()) try {
-      r.routes = TomTomRouter.route(q, tomtomKey);
+      r.routes = TomTomRouter.route(conDietro(q), tomtomKey);
       if (!r.routes.isEmpty()) { r.source = "ONLINE"; return r; }
     } catch (Exception e) { err = e; }
     if (qui) return locale(q, r);
@@ -167,7 +174,7 @@ public final class Planner {
       for (Vietate.Tratto t : nuovi) { boolean c = false; for (Vietate.Tratto y : chiusi) if (y.lat == t.lat && y.lon == t.lon) c = true; if (!c) chiusi.add(t); }
       if (giro == 3 || chiusi.size() > 10) break;
       RouteRequest c = q.copy(); for (Vietate.Tratto t : chiusi) c.riquadri.add(t.riquadro(giro));
-      try { r.routes = TomTomRouter.route(c, tomtomKey); } catch (Exception e) { break; }
+      try { r.routes = TomTomRouter.route(conDietro(c), tomtomKey); } catch (Exception e) { break; }
       if (r.routes.isEmpty()) break;
     }
     r.routes = prima; r.warning = chiusi.get(0).nome(); return false;

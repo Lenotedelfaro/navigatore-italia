@@ -21,7 +21,7 @@ public final class Itinerari {
 
   /** I numeri di un percorso. [tot] è la spesa in euro, NaN se manca il veicolo o il prezzo. */
   public static final class Voce { public Route r; public double q, tot = Double.NaN, ped; public int curve; public boolean senza;
-    public Voce(Route r, double tot, double ped, boolean senza) { this.r = r; this.tot = tot; this.ped = ped; this.senza = senza; q = quota(r)[0]; curve = curve(r); } }
+    public Voce(Route r, double tot, double ped, boolean senza) { this.r = r; this.tot = tot; this.ped = ped; this.senza = senza; q = quota(r)[0]; if (r.tratti == null) curve = curve(r); else for (Route t : r.tratti) curve += curve(t); } }
   /** Una strada proposta: [k] dà il colore, [anche] dice che cosa altro è la consigliata. */
   public static final class Scelta { public String k, nome, anche; public Voce x; Scelta(String k, String nome, String anche, Voce x) { this.k = k; this.nome = nome; this.anche = anche; this.x = x; } }
 
@@ -60,6 +60,14 @@ public final class Itinerari {
   /** Lo stesso viaggio con differenze che non si notano. */
   public static boolean uguali(Route a, Route b, double quanto) { return a == b || Math.abs(a.meters - b.meters) < Math.max(300, a.meters * .15) && comune(a, b) > quanto; }
 
+  /** Due tratti come una strada sola, che si vede e si conta tutta. In guida si segue un tratto per volta. */
+  public static Route somma(Route a, Route b) {
+    List<double[]> p = new ArrayList<>(); for (int i = 0; i < a.size(); i++) p.add(new double[]{a.lat[i], a.lon[i]}); for (int i = 0; i < b.size(); i++) p.add(new double[]{b.lat[i], b.lon[i]}); Route r = new Route(p); int n = a.size(); r.meters = a.meters + b.meters;
+    for (int i = 0; i < r.size(); i++) { Route x = i < n ? a : b; int k = i < n ? i : i - n; r.cum[i] = x.cum[k] + (i < n ? 0 : a.meters); r.time[i] = x.time[k] + (i < n ? 0 : a.seconds); r.limit[i] = x.limit[k]; r.flags[i] = k == 0 ? 0 : x.flags[k]; }
+    for (Route x : new Route[]{a, b}) for (Maneuver m : x.maneuvers) { Maneuver k = new Maneuver(m.type, m.index + (x == a ? 0 : n)); k.at = m.at + (x == a ? 0 : a.meters); k.exit = m.exit; k.street = m.street; k.ref = m.ref; r.maneuvers.add(k); }
+    r.seconds = a.seconds + b.seconds; r.delay = a.delay >= 0 && b.delay >= 0 ? a.delay + b.delay : -1; r.toll = a.toll || b.toll; r.motorway = a.motorway || b.motorway; r.ferry = a.ferry || b.ferry; r.offline = a.offline && b.offline; r.unpavedMeters = a.unpavedMeters + b.unpavedMeters; r.ascent = a.ascent + b.ascent;
+    Route lungo = a.meters >= b.meters ? a : b; r.via = lungo.via; r.ref = lungo.ref; r.label = a.label; r.tratti = new Route[]{a, b}; quote.put(r, new double[]{r.meters > 0 ? (quota(a)[0] * a.meters + quota(b)[0] * b.meters) / r.meters : 0, quota(a)[1]}); return r;
+  }
   /** Una strada del percorso con i suoi metri. */
   public static final class Strada { public final String nome; public double metri; Strada(String n) { nome = n; } }
   /** Le strade principali nell'ordine in cui si fanno. Restano fuori quelle di pochi metri. */
@@ -96,6 +104,16 @@ public final class Itinerari {
   private static List<String> pregi(List<Voce> l, Voce x, Voce c, Voce veloce, boolean conA, boolean conP) {
     List<String> o = new ArrayList<>(); if (conA && x.q < .01 && !x.r.toll) o.add(NO_A); if (conP && !x.r.toll) o.add("Senza pedaggio"); if (x == veloce) o.add("Più veloce"); if (sola(l, x, y -> y.r.meters, .95)) o.add("Più corto"); if (sola(l, x, y -> Double.isNaN(y.tot) ? 1e9 : y.tot, .97)) o.add("Meno spesa");
     if (!conA && sola(l, x, y -> y.curve, .8)) o.add("Meno curve"); if (!x.r.ref.isEmpty() && !x.r.ref.equals(c.r.ref)) o.add("Via " + x.r.ref); return o;
+  }
+  /** I colori delle strade proposte, sulla mappa chiara e su quella scura. */
+  public static int colore(String k, boolean scuro) { int i = Math.max(0, "cabnd".indexOf(k)); return scuro ? new int[]{0xff5aa2ff, 0xff35c47c, 0xffc08bff, 0xffff9d42, 0xffff7aad}[i] : new int[]{0xff1450ff, 0xff0a7d3c, 0xff8a2bd0, 0xffd96400, 0xffc2185b}[i]; }
+  /** Il confronto fra la consigliata e la più veloce o, se è lei, la più economica: secondi in più, euro in meno, curve in meno. */
+  public static final class Perche { public Voce contro; public double t, e; public int curve; }
+  private static double spesa(Voce x) { return Double.isNaN(x.tot) ? x.ped : x.tot; }
+  public static Perche perche(List<Scelta> l) {
+    Voce c = null; List<Voce> altre = new ArrayList<>(); for (Scelta v : l) if (v.k.equals("c") && c == null) c = v.x; else if (!v.k.equals("c")) altre.add(v.x); if (c == null || altre.isEmpty()) return null;
+    Perche p = new Perche(); Voce v = min(altre, x -> x.r.seconds); if (!(v.r.seconds < c.r.seconds - 60)) { v = min(altre, Itinerari::spesa); if (!(spesa(v) < spesa(c) - .3)) return p; }
+    p.contro = v; p.t = c.r.seconds - v.r.seconds; p.e = spesa(v) - spesa(c); p.curve = v.curve - c.curve; return p;
   }
   /** Quanti secondi in più del più veloce. */
   public static double ritardo(List<Scelta> l, Scelta s) { double m = 1e18; for (Scelta v : l) m = Math.min(m, v.x.r.seconds); return s.x.r.seconds - m; }
