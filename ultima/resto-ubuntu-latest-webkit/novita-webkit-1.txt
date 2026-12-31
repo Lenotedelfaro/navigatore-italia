@@ -1,0 +1,3 @@
+NO  la versione di prima non avvisa: 64 null activated
+OK  riaprendo c’è la 66
+OK  e nessun avviso di troppo: 
