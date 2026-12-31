@@ -1,0 +1,4 @@
+NO  la 64 mostra l’avviso nuovo con la barra: 
+NO  e poi dice: 
+OK  riaprendo c’è la 66
+OK  e nessun avviso di troppo: 
