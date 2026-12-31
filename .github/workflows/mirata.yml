@@ -20,3 +20,4 @@ jobs:
       - if: always()
         run: V='${{ matrix.v }}'; bash tools/consegna-esiti.sh "$RUNNER_TEMP/f" "confronto-${V//,/-}"
         env: { TOKEN: '${{ github.token }}' }
+
