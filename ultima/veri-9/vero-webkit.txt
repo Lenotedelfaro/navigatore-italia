@@ -1,0 +1,2 @@
+    === Potenza
+NO  Potenza fermo: page.waitForFunction: Timeout 45000ms exceeded.
