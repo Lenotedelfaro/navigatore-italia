@@ -7,7 +7,7 @@ OK   dopo una pausa della grafica la mappa torna 5199 colori
 OK   e torna anche il veicolo 3D
 OK   nell’elenco non ci sono semafori e autovelox
 OK   elenco Benzinai {"quanti":20,"primo":"Api-Ip | 500 m, Diesel 2,065 | 1,825 | del 27/12","fondo":"no per un pieno, contando la strada per arrivarci. Prezzi comunicati dai gestori al Ministero delle Imprese, self service dove c’è. Di solito sono quelli di ieri mattina."}
-OK   elenco Farmacie {"quanti":20,"primo":"Cipolla | Orari non indicati | 30 m","fondo":" | Orari da OpenStreetMap, scritti da volontari: possono essere sbagliati o vecchi. Prima di andarci di notte telefona, oppure controlla i turni. |  | Controlla i turni di oggi"}
+OK   elenco Farmacie {"quanti":1,"primo":"Farmacia Di Girolamo Giuseppina | Aperta fino alle 20:30 | 36 km","fondo":" | Orari da OpenStreetMap, scritti da volontari: possono essere sbagliati o vecchi. Prima di andarci di notte telefona, oppure controlla i turni. |  | Controlla i turni di oggi"}
 OK   elenco Stazioni {"quanti":25,"primo":"Campobasso | 250 m, Campobasso","fondo":"tazione, Campolattaro | Pescolanciano-Chiauci | 30 km, Località Stazione FS, Pescolanciano | Campolattaro | 31 km, Campolattaro |  | Da OpenStreetMap: potrebbe non essere aggiornato."}
 OK   elenco Intesa Sanpaolo {"quanti":15,"primo":"Intesa Sanpaolo | Chiuso adesso | 220 m, Filiale con bancomat, Corso Bucci, 3, Campobasso","fondo":"esa Sanpaolo | Chiuso adesso | 39 km, Filiale con bancomat, Via Tanzillo, Snc, Telese Terme | Chiama |  | Dall’elenco pubblicato da Intesa Sanpaolo: potrebbe non essere aggiornato."}
 OK   elenco Poste Italiane {"quanti":25,"primo":"Ufficio postale Campobasso 2 | Chiuso adesso | 250 m, Con Postamat, Via Luigi D'amato 17, Campobasso","fondo":"lieto | Chiama | Ufficio postale Jelsi | Chiuso adesso | 12 km, Con Postamat, Via Roma 19, Jelsi | Chiama |  | Dall’elenco pubblicato da Poste Italiane: potrebbe non essere aggiornato."}
@@ -21,5 +21,5 @@ OK   elenco Aree di servizio {"quanti":25,"primo":"Area di servizio | 10 km, Tor
 OK   gli elenchi non accendono niente sulla mappa
 OK   dall’elenco si sceglie dove andare {"meta":"InPost stazione di servizio IP","finale":null,"sosta":null,"dopo":0,"at":-1,"tot":-1,"bar":"Arrivo"}
 OK   nessun errore nella pagina []
-OK   la chiave non è mai chiesta dalla pagina 142
+OK   la chiave non è mai chiesta dalla pagina 134
 23 prove superate su 23
