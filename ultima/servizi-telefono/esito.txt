@@ -1,10 +1,10 @@
 OK   telefono-1-casa
      esiti: Piazza Maggiore Bologna | Bologna | Piazza Maggiore Bologna | Centro commerciale, Piazza Maggiore, Bologna | Radical - Luggage Storage Bologna Piazza Maggiore | 2 Via Caduti di Cefalonia, Bologna | 3 Store Bologna Via Indipendenza ang. Piazza Maggiore | Abbigliamento, Via dell'Indipendenza, 1, Bolog
 OK   telefono-2-cerca
-     esiti: Monte alle Croci - piazzale Michelangelo | Chiesa, Via San Salvatore Monte Alle Croci, Firenze | Piazzale Michelangelo Chiesa San Miniato A Monte | Chiesa, Firenze 52, Firenze | Piazzale Michelangelo | Piazza, Piazzale Michelangelo, Firenze | Piazzale Michelangelo | Luogo storico, Firenze 52, Firenz
-RETE net::ERR_FAILED https://valhalla1.openstreetmap.de/route
-NO   telefono-3-firenze Page.wait_for_selector: Timeout 40000ms exceeded.
-     percorsi: Monte alle Croci - piazzale Michelangelo | Auto | Auto di prova | Moto | A piedi | Consigliato | 2 h 23 | 13,30 € | 116 km, +2 min | Più veloce | 2 h 21 | 12,86 € | 109 km, il più veloce | Meno curve | 2 h 45 | 15,44 € | 136 km, +24 min | Parti | Confronta | Simula | Evita caselli | Evita autostrade | Panoramiche | Sterrate: evita | Evita traghetti | Arrivo alle 17:45 | Senza pedaggio, diesel circa 6,2 litri | per SP325, 151 curve strette | Perché: 37 curve strette in meno, con 2 min in più. |  
+     esiti: Monte alle Croci - piazzale Michelangelo | Chiesa, Via San Salvatore Monte Alle Croci, Firenze | Piazzale Michelangelo | Piazza, Piazzale Michelangelo, Firenze | Piazzale Michelangelo Chiesa San Miniato A Monte | Chiesa, Firenze 52, Firenze | Piazzale Michelangelo | Luogo storico, Firenze 52, Firenz
+     percorsi: Monte alle Croci - piazzale Michelangelo | Auto | Auto di prova | Moto | A piedi | Consigliato | 1 h 17 | 22,74 € | 107 km, il più veloce | Meno spesa | 1 h 38 | 20,40 € | 110 km, +21 min | Parti | Confronta | Simula | Evita caselli | Evita autostrade | Panoramiche | Sterrate: evita | Evita traghetti | Arrivo alle 16:50 | Pedaggio circa 9,40 €, diesel circa 6,3 litri | 85% autostrada, 8 curve strette | Perché: arrivi 21 min prima con 2,35 € in più. |  | Costo stimato per l’Auto di prova, con il 
+OK   telefono-3-firenze
+     percorsi: Monte alle Croci - piazzale Michelangelo | Auto | Auto di prova | Moto | A piedi | Consigliato | 2 h 24 | 13,32 € | 116 km, +2 min | Più veloce | 2 h 22 | 12,88 € | 109 km, il più veloce | Meno curve | 2 h 46 | 15,47 € | 136 km, +24 min | Parti | Confronta | Simula | Evita caselli | Evita autostrade | Panoramiche | Sterrate: evita | Evita traghetti | Arrivo alle 17:57 | Senza pedaggio, diesel circa 6,3 litri | per SP325, 151 curve strette | Perché: 37 curve strette in meno, con 2 min in più. |  
 OK   telefono-4-senza-caselli
      cartello: 350 m | Piazza Malpighi
 OK   telefono-5-guida
@@ -17,17 +17,24 @@ OK   telefono-7-farmacie
 OK   telefono-7-stazioni
      Poste Italiane: Ufficio postale Bologna Centro | Chiuso adesso | 350 m, Con Postamat, Via De' Foscherari 19/c, Bologna | Chiama | Ufficio postale Bologna 17 | Chiuso adesso | 450 m, Con Postamat, Via Giovanni Battista Morgagni 6, Bologna | Chiama | Ufficio postale Bologna 6 |
 OK   telefono-7-poste
-     InPost: InPost Towerservice | Aperto adesso | 100 m, Negozio dove ritirare e spedire, Via Fossalta 4, Bologna | InPost Tabaccheria | Chiuso adesso | 250 m, Negozio dove ritirare e spedire, Via Guglielmo Oberdan 11/f, Bologna | InPost Bo - 572388 | Aperto adesso | 350 
+     InPost: InPost Towerservice | Aperto adesso | 100 m, Negozio dove ritirare e spedire, Via Fossalta 4, Bologna | InPost Tabaccheria | Aperto adesso | 250 m, Negozio dove ritirare e spedire, Via Guglielmo Oberdan 11/f, Bologna | InPost Bo - 572388 | Aperto adesso | 350 
 OK   telefono-7-inpost
      GLS: GLS City Depot | 750 m, Sede GLS, Bologna | GLS | 6,7 km, Sede GLS, Via 2, Bologna | Chiama | Sede GLS di Bologna | 7,6 km, Sede GLS, Via Marino Serenari, 12-14, Castel Maggiore | Chiama | Punto GLS di Calderara di Reno | 12 km, Punto GLS, Via Loredano Bizzarr
 OK   telefono-7-gls
-     Ristoranti: Pane Vino e San Daniele | 70 m, Via Altabella 3a, Bologna | Scalinatetella | 140 m, Via Caduti di Cefalonia 5, Bologna | Ca' Pelletti | 160 m, Via Altabella 15c, Bologna | Ristorante | 180 m, Via degli Orefici 5, Bologna | caffe tabacci | 210 m, Via degli Oref
+RETE net::ERR_CONNECTION_REFUSED https://overpass-api.de/api/interpreter
+HTTP 504 https://overpass.private.coffee/api/interpreter
+     Ristoranti: Da Nello | 60 m, Via Monte Grappa 2, Bologna | Pane Vino e San Daniele | 70 m, Via Altabella 3a, Bologna | Yoma | 110 m, Via Fossalta, Bologna | Scalinatetella | 140 m, Via Caduti di Cefalonia 5, Bologna | Scalinatella | 140 m, Via Caduti di Cefalonia 5e, Bolo
 OK   telefono-7-ristoranti
-     Centri commerciali: Muji | 200 m, Via Ugo Bassi | Coin | 250 m | Coin | 250 m, Via Francesco Rizzoli 7e, Bologna | Centro Viale Repubblica | 1,9 km | Minganti | 2,0 km, Bologna | Centro Andrea Costa | 2,4 km | Centro Lame | 2,4 km | Centro commerciale Marco Polo | 2,9 km | Ca' Bi
+RETE net::ERR_CONNECTION_REFUSED https://overpass-api.de/api/interpreter
+HTTP 504 https://overpass.private.coffee/api/interpreter
+     Centri commerciali: Muji | 200 m, Via Ugo Bassi, Bologna | Coin | 250 m, Via Caprarie, Bologna | Coin | 250 m, Via Francesco Rizzoli 7e, Bologna | Centro Viale Repubblica | 1,9 km, Viale della Repubblica, Bologna | Minganti | 2,0 km, Via Ferrarese, Bologna | Centro Andrea Costa |
 OK   telefono-7-centri
+RETE net::ERR_CONNECTION_REFUSED https://overpass-api.de/api/interpreter
      Fermate bus: Piazza Maggiore | 120 m | Piazza Roosevelt | 170 m | Rizzoli | 180 m | Piazza Roosevelt | 190 m | Rizzoli | 200 m | Ugo Bassi | 210 m | Rizzoli | 300 m | Piazza Galvani | 300 m | Ugo Bassi | 350 m | Farini | 400 m | Farini | 400 m | Piazza San Martino | 400 m 
 OK   telefono-7-fermate
-     Tabacchi: La Nostra Bologna | 120 m | IQOS PREMIUM PARTNER BOLOGNA CENTRO - Tabaccheria riv.21 di | 140 m | Tabaccheria Riv. N1 | 160 m, Piazza Maggiore 5a | Tabaccheria Riv. 44 | 220 m | Tabaccheria Riv N 67 Marco Mancin | 250 m | Tabacchi | 300 m | Tabaccheria Ugo Bas
+RETE net::ERR_CONNECTION_REFUSED https://overpass-api.de/api/interpreter
+HTTP 504 https://overpass.private.coffee/api/interpreter
+     Tabacchi: La Nostra Bologna | 120 m, Piazza Re Enzo, Bologna | IQOS PREMIUM PARTNER BOLOGNA CENTRO - Tabaccheria riv.21 di | 140 m | Tabaccheria Riv. N1 | 160 m, Piazza Maggiore 5a, Bologna | Tabaccheria Riv. 44 | 220 m | Tabaccheria Riv N 67 Marco Mancin | 250 m | Taba
 OK   telefono-7-tabacchi
 OK   telefono-8-strada
 OK   telefono-9-strada-notte
