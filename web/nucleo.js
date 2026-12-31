@@ -74,7 +74,9 @@ async function tomtom(q, chiave, riquadri = []) {
   if (q.traghetti) u.append('avoid', 'ferries'); if (!q.panoramiche) u.append('maxAlternatives', String(q.quanti ?? 2));
   // senza la direzione di marcia il servizio propone volentieri di tornare indietro
   if (q.direzione >= 0 && q.modo !== 'piedi') u.set('vehicleHeading', String(Math.round(q.direzione) % 360));
-  const x = await chiediTT(`/routing/1/calculateRoute/${f(q.da)}:${f(q.a)}/json`, chiave, u, { signal: AbortSignal.timeout(q.attesa ?? 25000), corpo: riquadri.length ? { avoidAreas: { rectangles: riquadri.slice(0, 10).map(([s, w, n, e]) => ({ southWestCorner: { latitude: s, longitude: w }, northEastCorner: { latitude: n, longitude: e } })) } } : undefined }); if (!x.ok) throw new Error('traffico ' + x.status);
+  const chiedi = () => chiediTT(`/routing/1/calculateRoute/${f(q.da)}:${f(q.a)}/json`, chiave, u, { signal: AbortSignal.timeout(q.attesa ?? 25000), corpo: riquadri.length ? { avoidAreas: { rectangles: riquadri.slice(0, 10).map(([s, w, n, e]) => ({ southWestCorner: { latitude: s, longitude: w }, northEastCorner: { latitude: n, longitude: e } })) } } : undefined });
+  // il servizio e il sito ogni tanto rifiutano una richiesta arrivata troppo vicina a un'altra: si riprova una volta sola
+  let x = await chiedi(); if ([429, 502, 508, 509].includes(x.status)) { await new Promise((r) => setTimeout(r, 800)); x = await chiedi(); } if (!x.ok) throw new Error('traffico ' + x.status);
   return (await x.json()).routes.map((o) => {
     const r = crea(o.legs.flatMap((l) => l.points.map((p) => [p.longitude, p.latitude]))); let li = 0, lt = 0;
     for (const i of o.guidance?.instructions ?? []) { const idx = Math.min(i.pointIndex, r.pts.length - 1); riempi(r, li, idx, lt, i.travelTimeInSeconds); li = idx; lt = i.travelTimeInSeconds; r.man.push({ tipo: i.maneuver.startsWith('ROUNDABOUT') ? 'rotatoria' : TT[i.maneuver] ?? 'dritto', idx, exit: i.roundaboutExitNumber ?? 0, via: i.street ?? '', ref: i.roadNumbers?.[0] ?? '' }); }
@@ -212,7 +214,10 @@ export async function calcola(q, chiave, vietate, locale) {
 export async function altre(q, chiave, vietate, locale, primi, arrivano, vivo = () => true) {
   if (q.modo === 'piedi' || q.panoramiche) return; const l = [];
   if (!q.caselli && primi.some((r) => r.pedaggio)) l.push({ caselli: true }); if (!q.autostrade && primi.some((r) => r.autostrada || r.pedaggio)) l.push({ caselli: true, autostrade: true });
-  for (const x of l) for (let volta = 0; volta < 2 && vivo(); volta++) try { const { rs, fonte } = await calcola({ ...q, ...x, quanti: 3, alternative: 0, primo: null }, chiave, vietate, locale); if (vivo()) arrivano(rs, fonte, x); break; } catch (e) { if (e.message === 'annullato' || !vivo()) return; console.warn('altre strade', e); await new Promise((f) => setTimeout(f, 1200)); }
+  for (const x of l) for (let volta = 0; volta < 3 && vivo(); volta++) try {
+    const traffico = primi.some((r) => r.ritardo >= 0) && volta < 2, y = await calcola({ ...q, ...x, quanti: 3, alternative: 0, primo: null, soloTraffico: traffico }, chiave, vietate, locale); if (!vivo()) return;
+    if (y.fonte !== 'traffico' && primi.some((r) => r.ritardo >= 0)) for (const r of y.rs) r.senzaTraffico = true; arrivano(y.rs, y.fonte, x); break;
+  } catch (e) { if (e.message === 'annullato' || !vivo()) return; console.warn('altre strade', e); await new Promise((f) => setTimeout(f, 1500)); }
 }
 export const puntoA = (r, at) => { let i = 1; while (i < r.pts.length - 1 && r.cum[i] < at) i++; const a = r.pts[i - 1], b = r.pts[i], l = r.cum[i] - r.cum[i - 1], t = l ? Math.max(0, Math.min(1, (at - r.cum[i - 1]) / l)) : 0; return { p: [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], dir: dir(a, b) }; };
 
