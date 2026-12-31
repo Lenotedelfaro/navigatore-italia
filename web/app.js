@@ -1145,7 +1145,7 @@ async function inViaggio() {
     if (!vivo()) return; l = itinerari.scegli(tutte.map((x) => itinerari.voce(x, auto.costo(...(x.tratti ?? [x])))), S.conta); let i = mia ? l.findIndex((v) => v.x.r === mia || itinerari.uguali(v.x.r, mia)) : -1;
     if (mia && i >= 0) l[i] = { ...l[i], x: itinerari.voce(mia, auto.costo(...(mia.tratti ?? [mia]))) }; else if (mia) { l = l.slice(0, 3); i = l.push({ k: ['d', 'b', 'a', 'n', 'c'].find((x) => !l.some((v) => v.k === x)), nome: 'La tua scelta', anche: '', x: itinerari.voce(mia, auto.costo(...(mia.tratti ?? [mia]))) }) - 1; }
     const qui = coda.tra(r, at), nomi = l.map((v, j) => j === i ? 'strada attuale' : (n => n ? coda.perLa(n) : '')(coda.nome(v.x.r, coda.diverso(v.x.r, qui))));
-    finestra(T0, el('div', { className: 'strade', role: 'group', ariaLabel: T0 }, ...l.map((v, j) => tessera(v, l, j === i, () => prendi(v), nomi[j]))), nota1(l.length === 1 ? 'Da qui non trovo altre strade che abbiano senso.' : mia ? 'Tocca una strada per seguirla.' : `Sulla strada di adesso arrivi alle ${oraBreve(Date.now() + quantoManca() * 1000)}. Toccane un’altra per seguirla.`));
+    finestra(T0, el('div', { className: 'strade', role: 'group', ariaLabel: T0 }, ...l.map((v, j) => tessera(v, l, j === i, () => prendi(v), nomi[j]))), nota1(l.length === 1 ? 'Da qui non trovo altre strade che abbiano senso.' : mia ? 'Tocca una strada per seguirla.' + (f === 'traffico' ? '' : ' Il traffico in tempo reale non è disponibile: i tempi delle altre strade sono quelli tipici di quest’ora.') : `Sulla strada di adesso arrivi alle ${oraBreve(Date.now() + quantoManca() * 1000)}. Toccane un’altra per seguirla.`));
   };
   finestra(T0, nota1('Cerco le strade da qui…')); vigilato = Date.now();
   try {

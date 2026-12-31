@@ -117,6 +117,8 @@ const misura = async () => { await E(() => document.querySelector('#itinerari bu
 let t = await misura(); dici(t < 5000 && !sonde && /dati TomTom/.test(await testo('#itinerari')), 'quando risponde si usa solo lui:', t + ' ms');
 lento = 4000; t = await misura(); dici(t > 3900 && t < 8000 && !sonde && /dati TomTom/.test(await testo('#itinerari')), 'se tarda un po’ si aspetta:', t + ' ms');
 lento = 22000; t = await misura(); dici(t > 7000 && t < 13000 && sonde > 0 && /traffico in tempo reale non è disponibile/.test(await testo('#itinerari')), 'se tace si passa all’altro calcolo, e lo si dice:', t + ' ms', await testo('.scelta')); await tasto('Parti').tap(); await aspetta(800); const m0 = (await guida())?.m; await aspetta(14000); dici(!!m0 && (await guida())?.m === m0, 'la risposta arrivata tardi non tocca la guida'); await ferma(); lento = 0;
+// in viaggio, senza il servizio: si vede comunque la strada di adesso, accanto a quella trovata senza traffico
+await vai(true); await tasto('Parti').tap(); await aspetta(1000); spento = true; await pg.locator('.ora-arrivo').tap(); await pg.waitForSelector('#finestra .strada', { timeout: 20000 }); await aspetta(300); { const q = await E(() => [...document.querySelectorAll('#finestra .strada')].map((x) => x.innerText.replace(/\s+/g, ' ') + (x.ariaPressed === 'true' ? ' *' : ''))); dici(q.length === 2 && q.filter((x) => / strada attuale \*$/.test(x)).length === 1 && /tempi delle altre strade sono quelli tipici/.test(await testo('#finestra')), 'in viaggio, senza il servizio, la strada di adesso c’è sempre:', q); } spento = false; await E(() => document.querySelector('#finestra').close()); await ferma();
 }
 if (fai.includes('5')) {
 // 11. altri schermi e colori scuri
