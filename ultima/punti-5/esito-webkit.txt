@@ -22,5 +22,5 @@ OK   elenco Aree di servizio {"quanti":25,"primo":"Area di servizio | 10 km, Tor
 OK   gli elenchi non accendono niente sulla mappa
 OK   dall’elenco si sceglie dove andare {"meta":"InPost stazione di servizio IP","finale":null,"sosta":null,"dopo":0,"at":-1,"tot":-1,"bar":"Arrivo"}
 OK   nessun errore nella pagina []
-OK   la chiave non è mai chiesta dalla pagina 129
+OK   la chiave non è mai chiesta dalla pagina 137
 23 prove superate su 23
