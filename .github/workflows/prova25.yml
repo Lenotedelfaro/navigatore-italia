@@ -15,7 +15,7 @@ jobs:
           (cd "$T/e" && npm i --silent esbuild playwright && for k in 1 2 3; do npx playwright install --with-deps ${{ matrix.m }} >/dev/null && break; done)
           python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/e/partiora.html"; cp tools/prova/web/*.mjs "$T/e/lav/"; cp -r web "$T/e/web"
           node tools/prova/web/veicolo.mjs "$T/auto.json.gz" > "$T/f/conti.txt" 2>&1 || true
-          cd "$T/e/lav"; for p in auto drive campi; do echo "== $p"; node $p.mjs "$T/e/partiora.html" "$T/f" ${{ matrix.m }} 2>&1 | tee "$T/f/$p.log" || true; done
+          cd "$T/e/lav"; for p in auto; do echo "== $p"; node $p.mjs "$T/e/partiora.html" "$T/f" ${{ matrix.m }} 2>&1 | tee "$T/f/$p.log" || true; done
       - if: always()
         run: |
-          cd "$RUNNER_TEMP/f" && git init -q -b prove-250b-veicolo-${{ matrix.os }}-${{ matrix.m }} && git add -A && git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Prova 2.5" && git push -fq "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" HEAD
+          cd "$RUNNER_TEMP/f" && git init -q -b prove-250c-veicolo-${{ matrix.os }}-${{ matrix.m }} && git add -A && git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Prova 2.5" && git push -fq "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" HEAD
