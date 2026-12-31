@@ -5,7 +5,7 @@ env: { PRIMA: '143022d' }
 jobs:
   varianti:
     if: ${{ contains(github.event.head_commit.message, 'mirata') }}
-    strategy: { fail-fast: false, max-parallel: 2, matrix: { v: ['0,1,2,3', '4,5,6,7'] } }
+    strategy: { fail-fast: false, max-parallel: 2, matrix: { v: ['0', '1,2', '3'] } }
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
