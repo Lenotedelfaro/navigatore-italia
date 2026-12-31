@@ -12,7 +12,7 @@ const A_SENZA_VEICOLO = .1; // euro al chilometro, solo per mettere in fila i pe
 
 /** Quota di strada che è davvero autostrada. TomTom segna così anche le superstrade: vale solo se lo dice pure la sigla, o se si paga. */
 export function quota(r) {
-  if (r.quotaA != null) return r.quotaA; const segni = r.mot, n = r.pts.length; let s = 0, k = 0, si = false;
+  if (r.quotaA != null) return r.quotaA; if (r.tratti) return r.quotaA = r.tratti.reduce((s, t) => s + quota(t) * t.metri, 0) / (r.metri || 1); const segni = r.mot, n = r.pts.length; let s = 0, k = 0, si = false;
   for (let i = 1; i < n; i++) {
     while (k < r.man.length && r.man[k].at <= r.cum[i - 1] + 1) { const f = r.man[k++].ref ?? ''; if (/^(A|RA)\s?\d/.test(f)) si = true; else if (f && !/^(E|T)\s?\d/.test(f) || !f && !segni) si = false; }
     if (r.motVero ? segni[i] : segni ? segni[i] && (si || r.casello?.[i]) : si || r.casello?.[i]) s += r.cum[i] - r.cum[i - 1];

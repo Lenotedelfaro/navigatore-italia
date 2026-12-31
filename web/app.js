@@ -1,4 +1,4 @@
-import { calcola, Guida, frase, nomeVia, metri, tempo, cerca, riquadriTT, chiediTT, cercaTomTom, unisciLuoghi, intreccia, esatta, somiglia, puntoA, dist, sole, unisci, chiaveVoce, vicini, UTILI, voceMetri, proj, dir, ang, daQui, tornaIndietro, altre } from './nucleo.js';
+import { calcola, Guida, frase, nomeVia, metri, tempo, cerca, riquadriTT, chiediTT, cercaTomTom, unisciLuoghi, intreccia, esatta, somiglia, puntoA, dist, sole, unisci, chiaveVoce, vicini, UTILI, voceMetri, proj, dir, ang, daQui, tornaIndietro, altre, riquadro } from './nucleo.js';
 import * as conto from './conto.js';
 import * as gente from './amici.js';
 import * as diario from './diario.js';
@@ -61,6 +61,7 @@ function parla(t) { if (S.voce) pronuncia(t); }
 
 // --- mappa ---
 const archivio = new pmtiles.Protocol(); maplibregl.addProtocol('pmtiles', archivio.tile);
+maplibregl.addProtocol('sito', ({ url }, c) => riquadro(url.slice(7), c.signal)); maplibregl.setMaxParallelImageRequests(40); // quelli che aspettano il turno del sito non devono fermare gli altri
 let offline = null; // file PMTiles scelto dalla persona
 const base = window.BASE ?? new URL('assets/', QUI).href;
 const chiaveT = () => S.traffico ? S.chiaveSito || S.chiave : '';
@@ -1050,8 +1051,10 @@ const Scia = []; function lascia(p) { const u = Scia.at(-1); if (u && dist(u, p)
 const opzioni = () => ({ ...S.opz, ...(guida ? strategia?.opz : null) });
 const PESO = () => itinerari.PESI[S.conta] ?? itinerari.PESI.equilibrio;
 /** Quanto vale un percorso per chi guida, in secondi: tempo, spesa e curve insieme. Fra due che si equivalgono vince quello che riprende la strada scelta alla partenza. */
-const pesa = (r, c = auto.costo(r)) => itinerari.punti(itinerari.voce(r, c), PESO()) / PESO() * 3600 * (strategia?.r ? 1 - .08 * itinerari.comune(r, strategia.r) : 1);
-const conviene = (nuovo, vecchio, soglia = 0) => !strategia || strategia.veloce ? nuovo.secondi + soglia < vecchio.secondi : pesa(nuovo) + soglia < pesa(vecchio);
+const pesa = (r, c = auto.costo(r)) => itinerari.punti(itinerari.voce(r, c), PESO()) / PESO() * 3600 * (strategia?.r ? 1 - .08 * itinerari.comune(r, strategia.r) : 1) * (vietata(r) ? 1.5 : 1);
+/** Chi ha scelto una strada senza autostrade, o senza pedaggi, non ci finisce se c'è un altro modo. */
+const vietata = (r) => !!strategia && (strategia.opz.autostrade && itinerari.quota(r) >= .01 || strategia.opz.caselli && !!r.pedaggio);
+const conviene = (nuovo, vecchio, soglia = 0) => !strategia || strategia.veloce && vietata(nuovo) === vietata(vecchio) ? nuovo.secondi + soglia < vecchio.secondi : pesa(nuovo) + soglia < pesa(vecchio);
 function decidi() { // che cosa si è scelto, prima di partire
   const v = lista[scelto]; if (!v || S.opz.modo === 'piedi') { strategia = null; return; } const { r, q } = v.x, conA = lista.some((x) => x.x.q > .6), conP = lista.some((x) => x.x.r.pedaggio), senzaA = conA && q < .01 && !r.pedaggio && !r.autostrada;
   strategia = { k: v.k, nome: v.nome, r: percorsi[scelto], veloce: itinerari.ritardo(lista, v) < 60, opz: senzaA ? { caselli: true, autostrade: true } : conP && !r.pedaggio ? { caselli: true } : {}, ritardo: Math.max(0, r.ritardo) };
@@ -1063,7 +1066,7 @@ const concessi = () => Math.min(1200, 480 + 240 * insiste);
 /** Dice che il percorso è cambiato: a voce una volta sola, sullo schermo sempre. */
 function annuncia(r, rotta) { const t = performance.now(); if (t - dettoRic > 20000) { dettoRic = t; parla('Ricalcolo il percorso.'); } avviso(torna(r, rotta) ? 'Davanti non c’è una strada che convenga: appena puoi torna indietro' : `Nuovo percorso: arrivo alle ${oraBreve(Date.now() + r.secondi * 1000)}`); }
 function cambia(r, f) { if (proposta) $('#domanda').hidden = true; if (f === 'traffico') vigilato = Date.now(); percorsi = [r]; lista = []; scelto = 0; if (f) fonte = f; guida = new Guida(r, S.opz.modo); auto.cambiato(r); guida.via = true; guida.tappa = !!finale; riparte = false; mostraArrivo(); guida.preciso = S.sensori && sensori.attivi(); sospetto = null; quieto = Date.now() + 3000; disegna(); if (condiviso) condiviso = -1; }
-const altrove = async (p, rotta, locale) => { const v = await chiuse(), q = { da: p, a: meta.p, direzione: S.vel > 2 ? rotta : -1, alternative: 0, attesa: 6000, ...(strategia && !strategia.veloce ? { quanti: 3, pesa } : {}) }; return daQui({ ...opzioni(), ...q }, chiaveT(), v, locale, Scia.slice(), concessi()); };
+const altrove = async (p, rotta, locale) => { const v = await chiuse(), q = { da: p, a: meta.p, direzione: S.vel > 2 ? rotta : -1, alternative: 0, attesa: 6000, ...(strategia && (!strategia.veloce || strategia.opz.caselli) ? { quanti: 3, pesa } : {}) }; return daQui({ ...opzioni(), ...q }, chiaveT(), v, locale, Scia.slice(), concessi()); };
 /** Il rientro va bene subito; intanto, se fa perdere tempo, si guarda se conviene un'altra strada. */
 function confronta(r, restava, n, io) { n?.then((x) => { const b = x.r, muto = !r.man.some((m) => m.via || m.ref); if (io === turno && guida?.r === r && (conviene(b, r, Math.max(45, restava * .04)) || muto && b.man.some((m) => m.via || m.ref) && b.secondi < r.secondi + 90) && S.qui && passaDa(b, S.qui, 1500) < 25 && !(torna(b, S.rotta) && !torna(r, S.rotta))) cambia(b, x.fonte); }, () => {}); }
 /** Si è entrati in una strada sbagliata già prevista: la via per riprendere il percorso c'è già. */
@@ -1107,11 +1110,11 @@ async function vigila(subito) {
   try {
     const g = await coda.guarda(r, at, p, Math.round(qui.dir + 360) % 360, chiedi); if (!g || guida?.r !== r || io !== turno || ricalcolo || !guida.su || !$('#domanda').hidden) return; const { mia } = g, prima = quantoManca(), dopo = mia ? mia.secondi - Math.max(0, (guida.at - at) / Math.max(5, S.vel)) : prima;
     const soglia = Math.max(180, dopo * .05), costoMio = mia ? auto.costo(...(mia.tratti ?? [mia])) : null, buone = [];
-    for (const b of g.altre) if (b.secondi + soglia < (mia?.secondi ?? prima) && passaDa(b, p) < 40 && !torna(b, S.rotta) && !(strategia && !strategia.veloce && mia && pesa(b) >= pesa(mia, costoMio))) { const f = coda.bivio(b, coda.tra(r, at)); if (f != null && f > (guida.at - at) + Math.max(250, Math.min(45, S.vel) * 14)) buone.push(b); }
+    for (const b of g.altre) if (b.secondi + soglia < (mia?.secondi ?? prima) && passaDa(b, p) < 40 && !torna(b, S.rotta) && !(vietata(b) && !(mia && vietata(mia))) && !(strategia && !strategia.veloce && mia && pesa(b) >= pesa(mia, costoMio))) { const f = coda.bivio(b, coda.tra(r, at)); if (f != null && f > (guida.at - at) + Math.max(250, Math.min(45, S.vel) * 14)) buone.push(b); }
     if (mia) { const più = dopo - prima; correggi(dopo); if (!buone.length && più >= 300) avviso(`Traffico più avanti: arrivo alle ${oraBreve(Date.now() + dopo * 1000)}`); }
     const b = buone.sort((x, y) => x.secondi - y.secondi)[0]; if (!b || Date.now() - detto < 600000 && !subito) return;
     proponi(b, mia, at, (mia?.secondi ?? prima) - b.secondi, costoMio);
-  } catch (e) { if (e.message !== 'annullato') console.warn('traffico in viaggio', e); } finally { vigilo = false; }
+  } catch (e) { if (e.message !== 'annullato') { console.warn('traffico in viaggio', e); vigilato = Date.now() - coda.OGNI + 60000; } } finally { vigilo = false; }
 }
 /** Secondi che mancano secondo il percorso in uso. */
 function quantoManca() { const g = guida, r = g.r, l = r.cum[g.seg] - r.cum[g.seg - 1]; return Math.max(0, r.secondi - r.time[g.seg - 1] - (l ? (r.time[g.seg] - r.time[g.seg - 1]) * (g.at - r.cum[g.seg - 1]) / l : 0)); }
