@@ -1,0 +1,4 @@
+OK  quando risponde si usa solo lui: 182 ms
+OK  se tarda un po’ si aspetta: 4203 ms
+OK  se tace si passa all’altro calcolo, e lo si dice: 8354 ms Consigliato 1 h 20 9,23 € 87 km, arrivo alle 15:45 Senza pedaggio, diesel circa 4,3 litri per SS7, poche curve
+OK  la risposta arrivata tardi non tocca la guida
