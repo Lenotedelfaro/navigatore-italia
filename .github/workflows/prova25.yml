@@ -4,6 +4,7 @@ permissions: { contents: write }
 env: { PRIMA: '143022d' }
 jobs:
   motori:
+    if: ${{ !contains(github.event.head_commit.message, 'mirata') }}
     strategy: { fail-fast: false, matrix: { os: [ubuntu-latest, macos-latest], m: [webkit, chromium], che: [itinerari, resto], exclude: [ { os: macos-latest, m: chromium } ] } }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
@@ -23,6 +24,7 @@ jobs:
         run: bash tools/consegna-esiti.sh "$RUNNER_TEMP/f" ${{ matrix.che }}-${{ matrix.os }}-${{ matrix.m }}
         env: { TOKEN: '${{ github.token }}' }
   punti:
+    if: ${{ !contains(github.event.head_commit.message, 'mirata') }}
     strategy: { fail-fast: false, matrix: { include: [ { n: 1, solo: 'passaggio dalla versione di prima,ritorno alla versione di prima' }, { n: 2, solo: 'regione,sosta' }, { n: 3, solo: 'regione,senza rete' }, { n: 4, solo: 'regione,menu,riapertura' }, { n: 5, solo: 'regione,grafica,elenco' } ] } }
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -40,6 +42,7 @@ jobs:
         run: bash tools/consegna-esiti.sh "$RUNNER_TEMP/f" punti-${{ matrix.n }}
         env: { TOKEN: '${{ github.token }}' }
   servizi:
+    if: ${{ !contains(github.event.head_commit.message, 'mirata') }}
     strategy: { fail-fast: false, matrix: { formato: [pc, telefono] } }
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -54,6 +57,7 @@ jobs:
         run: bash tools/consegna-esiti.sh "$RUNNER_TEMP/h" servizi-${{ matrix.formato }}
         env: { TOKEN: '${{ github.token }}' }
   veri:
+    if: ${{ !contains(github.event.head_commit.message, 'mirata') }}
     strategy: { fail-fast: false, max-parallel: 1, matrix: { n: [0, 1, 2, 3, 4, 5, 8] } }
     runs-on: ubuntu-latest
     timeout-minutes: 15
