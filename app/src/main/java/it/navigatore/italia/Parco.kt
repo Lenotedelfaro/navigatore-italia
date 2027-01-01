@@ -67,6 +67,8 @@ class Parco(private val app: Application, private val m: Motore) {
     fun veicolo(id: String?): Riga? = if (id.isNullOrEmpty()) null else veicoli.find { Veicoli.s(it, "id") == id }
     val spese: List<Riga> get() { modifiche; return synchronized(this) { Veicoli.lista(g, "spese") } }
     fun speseDi(v: Riga): List<Riga> = Veicoli.vive(spese, id(v))
+    /** Quanti veicoli, rifornimenti e manutenzioni ci sono in una copia. */
+    fun quanti(x: Map<String, Any?> = g): List<Int> = synchronized(this) { val v = Veicoli.vive(Veicoli.lista(x, "veicoli"), null).map { Veicoli.s(it, "id") }.toSet(); val s = Veicoli.vive(Veicoli.lista(x, "spese"), null).filter { Veicoli.s(it, "v") in v }; val c = s.count { Veicoli.s(it, "t") == "c" }; listOf(v.size, c, s.size - c) }
     fun nuovoId() = ByteArray(6).also { java.security.SecureRandom().nextBytes(it) }.joinToString("") { "%02x".format(it) }
 
     /** Il veicolo con cui si sta andando, in auto o in moto; null a piedi o se non è stato ancora scelto. */
@@ -205,6 +207,12 @@ class Parco(private val app: Application, private val m: Motore) {
     fun archivio(): Veicoli.Elenco = synchronized(lucchetto) { leggiElenco() }
 
     // --- importare e salvare ---
+    /** Veicoli e spese per il file con tutti i dati, e di ritorno da un file così. Quello che c'è già resta com'è. */
+    fun perFile(): JSONObject = synchronized(this) { JSONObject(Veicoli.esporta(g, null, true, true, null, BuildConfig.VERSION_NAME, java.time.Instant.now().toString())).put("costi", JSONObject(Json.write(costi))) }
+    /** Lenta. Dice quante righe nuove sono entrate. */
+    fun daFile(j: JSONObject): Int { if ((j.optJSONArray("veicoli")?.length() ?: 0) == 0) return 0; val l = Veicoli.leggi(j.toString(), System.currentTimeMillis())
+        val r = synchronized(this) { Json.obj(Json.parse(j.optJSONObject("costi")?.toString() ?: "{}")).forEach { (k, c) -> val x = Json.arr(c); if (k !in costi && x.size in 2..8 && x[0] is String && x.drop(1).all { it is Number }) costi[k] = c }; Veicoli.importa(g, l, System.currentTimeMillis()) }
+        android.os.Handler(android.os.Looper.getMainLooper()).post { importati(l.map { Veicoli.s(it.v, "id") }) }; return r[0] }
     /** Lenta. Aggiunge i veicoli scelti; restituisce {righe nuove, righe che c'erano già, viaggi ritrovati} e i veicoli toccati. */
     fun importa(l: List<Daimportare>): Pair<IntArray, List<String>> {
         val e = try { archivio() } catch (x: Exception) { null }
@@ -263,7 +271,9 @@ class Parco(private val app: Application, private val m: Motore) {
         fun quantita(q: Double, f: Int) = "${quanti(q, f)} di ${Veicoli.nomeCarb(f)}".removeSuffix(" di corrente")
         fun uso(n: Int, uno: String, tanti: String) = if (n == 1) "1 $uno" else "${intero(n.toDouble())} $tanti"
         private fun vocale(n: String) = n.isNotEmpty() && n[0].lowercaseChar() in "aeiou"
-        fun la(n: String) = (if (vocale(n)) "l’" else "la ") + n; fun per(n: String) = "per " + la(n); fun con(n: String) = "con " + la(n)
+        private val CON_ARTICOLO = Regex("(?i)^(la|il|lo|le|i|gli|mia|mio) .*|^l['’].*")
+        /** «la Panda», «l’Audi»; chi ha scritto «La mia auto» l'articolo ce l'ha già. */
+        fun la(n: String) = if (CON_ARTICOLO.matches(n)) n.replaceFirstChar { it.lowercaseChar() } else (if (vocale(n)) "l’" else "la ") + n; fun per(n: String) = "per " + la(n); fun con(n: String) = "con " + la(n)
         fun nomeAl(v: Riga) = Veicoli.ALIMENTAZIONI.getOrElse(Veicoli.al(v)) { "" }.let { if (it == "GPL") it else it.lowercase() }
         fun a100(v: Riga) = if (Veicoli.elettrica(v)) "kWh ogni 100 km" else if (Veicoli.pompa(Veicoli.al(v)) == 3) "kg ogni 100 km" else "litri ogni 100 km"
         fun descritto(v: Riga) = listOf(if (anno(v) > 0) "${anno(v)}" else "", nomeAl(v), if (moto(v)) "moto" else "").filter { it.isNotEmpty() }.joinToString(", ")

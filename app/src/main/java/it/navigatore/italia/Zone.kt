@@ -47,6 +47,8 @@ class Zone(private val c: Context) {
     private fun url(n: String) = if (n.endsWith(".rd5")) "https://brouter.de/brouter/segments4/$n" else base + n
     private fun pronto(n: String) = File(cartella, n).length() > 0
 
+    /** I codici delle zone salvate per intero. */
+    fun scaricate(): List<String> = ZONE.filter { pronto("${it.id}.pmtiles") && pronto("${it.id}.db") }.map { it.id }.sorted()
     fun mappe(): List<File> = cartella.listFiles { f -> f.name.endsWith(".pmtiles") && f.length() > 1000 }?.sortedBy { it.name } ?: emptyList()
     /** Riquadri delle zone con la mappa sul telefono: ovest, sud, est, nord. */
     fun salvate(): List<DoubleArray> = ZONE.filter { pronto("${it.id}.pmtiles") }.map { it.bbox }

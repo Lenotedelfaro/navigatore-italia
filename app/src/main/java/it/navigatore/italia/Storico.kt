@@ -5,6 +5,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import it.navigatore.core.Geo
+import it.navigatore.core.Json
 import it.navigatore.core.Registro
 import org.json.JSONArray
 import org.json.JSONObject
@@ -28,13 +29,16 @@ class Storico(c: Context, private val memoria: Memoria, private val diario: Diar
     val inizio: Long? get() = registro.ora?.inizio
     /** Viaggi cancellati quando il sito non rispondeva. */
     private var daTogliere = HashSet<String>()
+    /** Per la copia su Drive: i viaggi cancellati, con il momento in secondi, e quando si è cancellato tutto. */
+    private var via = HashMap<String, Long>(); private var vuoto = 0L; private var giro = 0
+    private fun adesso() = System.currentTimeMillis() / 1000
 
     /** Lento: legge i viaggi salvati e riprende quello interrotto, se l'app si è chiusa a metà strada. */
     @Synchronized fun apri() {
-        try { val j = JSONObject(file.readText()); val a = j.getJSONArray("viaggi"); viaggi = (0 until a.length()).mapNotNull { try { Fatto.leggi(a.getJSONObject(it)) } catch (e: Exception) { null } }; j.optJSONArray("tolti")?.let { t -> for (i in 0 until t.length()) daTogliere += t.getString(i) } } catch (e: Exception) { /* primo avvio */ }
+        try { val j = JSONObject(file.readText()); val a = j.getJSONArray("viaggi"); viaggi = (0 until a.length()).mapNotNull { try { Fatto.leggi(a.getJSONObject(it)) } catch (e: Exception) { null } }; j.optJSONArray("tolti")?.let { t -> for (i in 0 until t.length()) daTogliere += t.getString(i) }; j.optJSONObject("via")?.let { o -> o.keys().forEach { k -> via[k] = o.optLong(k) } }; vuoto = j.optLong("vuoto") } catch (e: Exception) { /* primo avvio */ }
         try { val j = JSONObject(inCorso.readText()); registro.ora = Registro.Traccia().apply { modo = j.getString("m"); inizio = j.getLong("i"); fine = j.getLong("f"); metri = j.getDouble("k"); secondi = j.getDouble("s"); massima = j.getDouble("x"); punti.addAll(Geo.decode(j.getString("p"), 1e5)) }; inCorso.delete() } catch (e: Exception) { /* nessun viaggio a metà */ }
     }
-    @Synchronized private fun salva() { try { val t = File(file.path + ".nuovo"); t.writeText(JSONObject().put("viaggi", JSONArray(viaggi.map { it.json().put("u", it.inviato) })).put("tolti", JSONArray(daTogliere)).toString()); t.renameTo(file) } catch (e: Exception) { /* si riprova al prossimo viaggio */ } }
+    @Synchronized private fun salva() { giro++; try { val t = File(file.path + ".nuovo"); t.writeText(JSONObject().put("viaggi", JSONArray(viaggi.map { it.json().put("u", it.inviato) })).put("tolti", JSONArray(daTogliere)).put("via", JSONObject(via as Map<*, *>)).put("vuoto", vuoto).toString()); t.renameTo(file) } catch (e: Exception) { /* si riprova al prossimo viaggio */ } }
     @Synchronized fun metti() { val o = registro.ora ?: run { inCorso.delete(); return }; salvato = System.currentTimeMillis(); try { inCorso.writeText(JSONObject().put("m", o.modo).put("i", o.inizio).put("f", o.fine).put("k", o.metri).put("s", o.secondi).put("x", o.massima).put("p", Registro.comprimi(o.punti)).toString()) } catch (e: Exception) { /* pazienza */ } }
 
     /** Un tratto percorso. Restituisce il viaggio di prima, se è finito: va passato ad [aggiungi]. */
@@ -61,8 +65,8 @@ class Storico(c: Context, private val memoria: Memoria, private val diario: Diar
     }
     /** Viaggi arrivati da un file: si aggiungono quelli che non ci sono. Dice quanti sono. */
     fun riprendi(l: List<JSONObject>): Int = synchronized(this) { val ho = viaggi.map { it.id }.toHashSet(); val nuovi = l.mapNotNull { try { Fatto.leggi(it, false) } catch (e: Exception) { null } }.filter { it.id.isNotEmpty() && ho.add(it.id) }; if (nuovi.isNotEmpty()) { viaggi = (viaggi + nuovi).sortedByDescending { it.inizio }.take(1000); salva() }; nuovi.size }
-    fun togli(f: Fatto) { synchronized(this) { viaggi = viaggi.filter { it.id != f.id }; if (f.inviato) daTogliere += f.id; salva() } }
-    fun svuota() { synchronized(this) { daTogliere += viaggi.filter { it.inviato }.map { it.id }; viaggi = emptyList(); salva() } }
+    fun togli(f: Fatto) { synchronized(this) { viaggi = viaggi.filter { it.id != f.id }; if (f.inviato) daTogliere += f.id; via[f.id] = adesso(); salva() } }
+    fun svuota() { synchronized(this) { daTogliere += viaggi.filter { it.inviato }.map { it.id }; viaggi = emptyList(); via.clear(); vuoto = adesso(); salva() } }
 
     // --- sito ---
     /** Lento: manda i viaggi nuovi, toglie quelli cancellati e prende quelli fatti con altri dispositivi. */
@@ -73,13 +77,24 @@ class Storico(c: Context, private val memoria: Memoria, private val diario: Diar
         val nuovi = viaggi.filter { !it.inviato }.take(600); var r: JSONObject? = null
         nuovi.chunked(20).ifEmpty { listOf(emptyList()) }.forEach { g -> r = amici.chiedi("storico_manda", "viaggi" to JSONArray(g.map { it.json() })) }
         val j = r ?: return; val a = j.getJSONArray("ids"); val la = (0 until a.length()).map { a.getString(it) }.toSet(); val dal = j.optLong("dal")
-        synchronized(this) { val mandati = nuovi.map { it.id }.toSet(); viaggi = viaggi.map { if (it.id in mandati) Fatto.leggi(it.json(), true) else it }.filter { !it.inviato || it.id in la || it.inizio <= dal || it.inizio < System.currentTimeMillis() / 1000 - 390L * 86400 }; salva() }
+        synchronized(this) { val mandati = nuovi.map { it.id }.toSet(); viaggi = viaggi.map { if (it.id in mandati) Fatto.leggi(it.json(), true) else it }.filter { val resta = !it.inviato || it.id in la || it.inizio <= dal || it.inizio < adesso() - 390L * 86400; if (!resta) via[it.id] = adesso(); resta }; salva() }
         if ((la - viaggi.map { it.id }.toSet()).isNotEmpty()) { var prima = Long.MAX_VALUE; for (k in 0 until 15) { val (l, altri) = leggi(0, prima); synchronized(this) { val ho = viaggi.map { it.id }.toSet(); viaggi = (viaggi + l.filter { it.id !in ho && it.id !in daTogliere }).sortedByDescending { it.inizio }.take(1000) }; if (!altri || l.isEmpty()) break; prima = l.last().inizio }; salva() }
     }
     /** Lento: una pagina di viaggi, miei o di un amico, e se ce ne sono altri. */
     fun leggi(di: Int, prima: Long): Pair<List<Fatto>, Boolean> { val j = if (prima == Long.MAX_VALUE) amici.chiedi("storico", "di" to di) else amici.chiedi("storico", "di" to di, "prima" to prima); val a = j.getJSONArray("viaggi"); return List(a.length()) { Fatto.leggi(a.getJSONObject(it), true) } to j.optBoolean("altri") }
     /** Più nessun viaggio è sul sito: lo si è scelto. */
     fun soloQui() { synchronized(this) { viaggi = viaggi.map { Fatto.leggi(it.json(), false) }; daTogliere.clear(); salva() } }
+    // --- copia su Google Drive ---
+    /** I viaggi per la copia, e a che punto si era: serve a [daCopia]. */
+    @Synchronized fun perCopia(): Pair<Int, Map<String, Any?>> = giro to mapOf("vuoto" to vuoto, "tolti" to HashMap<String, Any?>(via), "viaggi" to viaggi.map { mapOf("id" to it.id, "m" to it.modo, "i" to it.inizio, "f" to it.fine, "k" to it.metri, "s" to it.secondi, "x" to it.massima, "da" to it.da, "a" to it.a, "ca" to it.comuneDa, "cb" to it.comuneA, "p" to it.linea) })
+    /** Mette al suo posto la copia già unita. Falso se nel frattempo qui è cambiato qualcosa: allora si unisce di nuovo. */
+    @Synchronized fun daCopia(c: Map<String, Any?>, da: Int): Boolean {
+        if (da != giro) return false; val qui = viaggi.associateBy { it.id }; val t = Json.obj(c["tolti"]); val v0 = Json.num(c["vuoto"], 0.0).toLong()
+        daTogliere += viaggi.filter { it.inviato && (it.id in t || it.fine <= v0) }.map { it.id } // cancellati su un altro dispositivo: si tolgono anche dal sito
+        viaggi = Json.arr(c["viaggi"]).map { Json.obj(it) }.map { x ->
+            val n = { k: String -> Json.num(x[k], 0.0) }; val s = { k: String -> x[k] as? String ?: "" }; val id = s("id"); qui[id]?.takeIf { it.da == s("da") && it.a == s("a") } ?: Fatto(id, s("m"), n("i").toLong(), n("f").toLong(), n("k"), n("s"), n("x").toInt(), s("da"), s("a"), s("ca"), s("cb"), s("p"), qui[id]?.inviato ?: false) }
+        via = HashMap(t.mapValues { Json.num(it.value, 0.0).toLong() }); vuoto = v0; salva(); return true
+    }
     /** Usato solo per le prove automatiche nell'emulatore. */
     fun esempio() { val g = System.currentTimeMillis() / 1000; viaggi = listOf(Fatto("aaaaaaaaaaaa", "auto", g - 7200, g - 5400, 18400.0, 1560.0, 92, "Casa", "Fiera di Bologna", "Casalecchio di Reno", "Bologna", Registro.comprimi(listOf(doubleArrayOf(44.4756, 11.2756), doubleArrayOf(44.4922, 11.31), doubleArrayOf(44.505, 11.342), doubleArrayOf(44.51, 11.36)))), Fatto("bbbbbbbbbbbb", "piedi", g - 90000, g - 87900, 1900.0, 1700.0, 6, "Via Rizzoli, Bologna", "Giardini Margherita", "Bologna", "Bologna", Registro.comprimi(listOf(doubleArrayOf(44.4943, 11.3456), doubleArrayOf(44.489, 11.35), doubleArrayOf(44.4823, 11.3536)))), Fatto("cccccccccccc", "moto", g - 200000, g - 193000, 84200.0, 5300.0, 104, "Bologna", "Passo della Futa", "Bologna", "Firenzuola", Registro.comprimi(listOf(doubleArrayOf(44.4949, 11.3426), doubleArrayOf(44.35, 11.33), doubleArrayOf(44.0958, 11.2781))))) }
 }

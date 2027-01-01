@@ -4,6 +4,8 @@ import android.content.Context
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
+import it.navigatore.core.Copia
+import it.navigatore.core.Json
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -54,25 +56,30 @@ class Diario(private val c: Context) {
             piu(m, if (autostrada || velocita > 31) "a" else if (if (limite > 0) limite <= 50 else velocita < 14) "u" else "e", metri)
             if (velocita * 3.6 > m.optDouble("x", 0.0)) m.put("x", Math.round(velocita * 36) / 10.0)
         }
-        val t = System.currentTimeMillis(); if (t - guardato > 4000) { guardato = t; comuneOra = comune(lat, lon) }
+        val t = System.currentTimeMillis(); dati.put("t", t); if (t - guardato > 4000) { guardato = t; comuneOra = comune(lat, lon) }
         if (comuneOra > 0) { val q = figlio(figlio(dati, "comuni"), "$comuneOra"); piu(q, "m", metri); if (t - q.optLong("u", 0) > 3 * 3600_000L) q.put("n", q.optInt("n") + 1); q.put("u", t) }
         if (t - salvato > 30_000) salva()
     }
-    @Synchronized fun viaggio() { val m = figlio(figlio(dati, "mesi"), mese()); m.put("v", m.optInt("v") + 1); salva() }
+    @Synchronized fun viaggio() { val m = figlio(figlio(dati, "mesi"), mese()); m.put("v", m.optInt("v") + 1); dati.put("t", System.currentTimeMillis()); salva() }
     @Synchronized fun salva() { salvato = System.currentTimeMillis(); try { val t = File(c.filesDir, "diario.nuovo"); t.writeText(dati.toString()); t.renameTo(file) } catch (e: Exception) { /* si riprova al prossimo tratto */ }; versione++ }
-    @Synchronized fun azzera() { dati = JSONObject(); salva() }
+    @Synchronized fun azzera() { val t = System.currentTimeMillis(); dati = JSONObject().put("t", t).put("dal", t).put("azzerato", t); salva() }
 
-    /** Le statistiche riprese da un altro telefono, divise per telefono: riprenderle due volte non le conta due volte. */
+    /** Le statistiche degli altri dispositivi, arrivate con la copia su Drive o con un file: ognuno tiene le sue e qui si sommano. */
     private fun presi(): List<JSONObject> = dati.optJSONObject("presi")?.let { o -> o.keys().asSequence().mapNotNull { o.optJSONObject(it) }.toList() } ?: emptyList()
     /** Il diario da mettere in un file, con il codice di questo telefono. */
     @Synchronized fun copia(): JSONObject { dispositivo; return JSONObject(dati.toString()) }
-    /** Statistiche lette da un file; falso se sono già quelle di questo telefono. Si tengono solo i campi conosciuti. */
+    /** Statistiche lette da un file; falso se sono già quelle di questo telefono. Riprenderle due volte non le conta due volte. */
     @Synchronized fun riprendi(j: JSONObject): Boolean {
-        fun pulito(o: JSONObject?, chiave: Regex, campi: List<String>) = JSONObject().also { r -> o?.keys()?.forEach { k -> val x = o.optJSONObject(k); if (x != null && chiave.matches(k) && r.length() < 9000) r.put(k, JSONObject().also { y -> for (c in campi) { val v = x.optDouble(c, 0.0); if (v.isFinite() && v > 0 && v < 1e13) y.put(c, v) } }) } }
-        fun uno(k: String, x: JSONObject) { val m = pulito(x.optJSONObject("mesi"), Regex("\\d{4}-\\d{2}"), listOf("m", "a", "u", "e", "p", "s", "v", "x")); if (m.length() > 0) figlio(dati, "presi").put(k, JSONObject().put("mesi", m).put("comuni", pulito(x.optJSONObject("comuni"), Regex("[1-9]\\d{0,4}"), listOf("m", "n", "u")))) }
-        val suo = j.optString("disp").ifEmpty { "file" }; val altri = j.optJSONObject("presi"); val ho = figlio(dati, "presi")
-        altri?.keys()?.asSequence()?.toList()?.forEach { k -> if (k != dispositivo && !ho.has(k)) altri.optJSONObject(k)?.let { uno(k, it) } }
-        if (suo == dispositivo) return false; uno(suo, j); salva(); return true
+        // chi le riprende da un file le vuole, anche se nel frattempo ha azzerato
+        val dal = dati.optDouble("azzerato", 0.0); fun uno(x: JSONObject) = JSONObject().put("t", x.optDouble("t", 1.0)).put("dal", maxOf(x.optDouble("dal", 0.0), dal)).put("mesi", x.optJSONObject("mesi")).put("comuni", x.optJSONObject("comuni"))
+        val suo = j.optString("disp").ifEmpty { "file" }; val o = JSONObject(); j.optJSONObject("presi")?.let { p -> p.keys().forEach { k -> p.optJSONObject(k)?.let { o.put(k, uno(it)) } } }; if (suo != dispositivo) o.put(suo, uno(j))
+        val c = Copia.unisci(perCopia(), mutableMapOf("azzerato" to dal, "diari" to Json.parse(o.toString()))); daCopia(c); return suo != dispositivo && suo in Json.obj(c["diari"])
+    }
+    @Synchronized fun perCopia(): Riga = mutableMapOf("azzerato" to dati.optDouble("azzerato", 0.0), "diari" to HashMap<String, Any?>().also { o -> dati.optJSONObject("presi")?.let { o.putAll(Json.obj(Json.parse(it.toString()))) }; val d = dispositivo; o[d] = mapOf("t" to dati.optDouble("t", 1.0), "dal" to dati.optDouble("dal", 0.0), "mesi" to Json.parse(figlio(dati, "mesi").toString()), "comuni" to Json.parse(figlio(dati, "comuni").toString())) })
+    /** Mette al suo posto la copia già unita: le proprie statistiche restano quelle di qui. */
+    @Synchronized fun daCopia(c: Map<String, Any?>) {
+        val mio = dispositivo; val a = Json.num(c["azzerato"], 0.0); if (a > dati.optDouble("dal", 0.0)) { dati.put("mesi", JSONObject()).put("comuni", JSONObject()).put("dal", a).put("t", System.currentTimeMillis()) } // azzerate su un altro dispositivo
+        dati.put("azzerato", a); dati.put("presi", JSONObject(Json.write(Json.obj(c["diari"]).filterKeys { it != mio }))); salva()
     }
 
     /** [solo] vero: soltanto la strada fatta con questo telefono, per la classifica. */

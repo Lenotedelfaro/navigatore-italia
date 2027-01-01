@@ -22,7 +22,7 @@ async function documento(nome, fondi) {
   if (senzaDrive) throw new Error('Per salvare i preferiti consenti a Google lo spazio dell’app su Drive.');
   const l = (await (await chiama(`https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&fields=files(id)&q=${encodeURIComponent(`name='${nome}'`)}`)).json()).files ?? [];
   let lontano = null; if (l[0]) try { lontano = await (await chiama(`https://www.googleapis.com/drive/v3/files/${l[0].id}?alt=media`)).json(); } catch (e) { if (!(e instanceof SyntaxError)) throw e; }
-  const [tutto, dati] = fondi(lontano), corpo = JSON.stringify(dati);
+  const [tutto, dati] = fondi(lontano), corpo = JSON.stringify(dati); if (lontano && corpo === JSON.stringify(lontano)) return tutto;
   if (l[0]) await chiama(`https://www.googleapis.com/upload/drive/v3/files/${l[0].id}?uploadType=media`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: corpo });
   else await chiama('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart', { method: 'POST', headers: { 'Content-Type': 'multipart/related; boundary=NAV' }, body: `--NAV\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({ name: nome, parents: ['appDataFolder'] })}\r\n--NAV\r\nContent-Type: application/json\r\n\r\n${corpo}\r\n--NAV--` });
   return tutto;
@@ -31,3 +31,6 @@ async function documento(nome, fondi) {
 export const sincronizza = (locali) => documento('navigatore.json', (x) => { const luoghi = unisci(locali, x?.luoghi ?? []); return [luoghi, { versione: 1, luoghi }]; });
 /** Lo stesso per i veicoli e le spese, in un documento a parte; [fondi] mette insieme le due copie. */
 export const veicoli = (fondi) => documento('veicoli.json', (x) => { const g = fondi(x?.garage ?? null); return [g, { versione: 1, garage: g }]; });
+/** Viaggi e statistiche, solo per chi lo ha scelto. */
+export const viaggi = (fondi) => documento('viaggi.json', (x) => { const c = fondi(x); return [c, { versione: 1, ...c }]; });
+export async function togliViaggi() { const l = (await (await chiama(`https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&fields=files(id)&q=${encodeURIComponent("name='viaggi.json'")}`)).json()).files ?? []; for (const x of l) await chiama(`https://www.googleapis.com/drive/v3/files/${x.id}`, { method: 'DELETE' }); }

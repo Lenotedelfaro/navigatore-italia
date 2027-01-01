@@ -51,11 +51,11 @@ class Conto(private val c: Context) {
     fun profilo(): JSONObject = JSONObject(chiama("https://www.googleapis.com/oauth2/v3/userinfo"))
     fun foto(u: String): ByteArray { val h = URL(u).openConnection() as HttpURLConnection; try { h.connectTimeout = 8000; h.readTimeout = 10000; return h.inputStream.use { it.readBytes() } } finally { h.disconnect() } }
 
-    /** Un documento dell'app su Drive: si legge, si unisce a quello che c'è qui e si riscrive. */
-    private fun documento(nome: String, fondi: (JSONObject?) -> JSONObject) {
+    /** Un documento dell'app su Drive: si legge, si unisce a quello che c'è qui e si riscrive; se [fondi] dà null è già a posto. */
+    private fun documento(nome: String, fondi: (JSONObject?) -> JSONObject?) {
         if (!drive) throw IOException("Per salvare i preferiti consenti a Google lo spazio dell'app su Drive.")
         val f = JSONObject(chiama("https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&fields=files(id)&q=" + URLEncoder.encode("name='$nome'", "UTF-8"))).optJSONArray("files") ?: JSONArray(); val id = f.optJSONObject(0)?.optString("id") ?: ""
-        val lontano = if (id.isEmpty()) null else try { JSONObject(chiama("https://www.googleapis.com/drive/v3/files/$id?alt=media")) } catch (e: org.json.JSONException) { null }; val corpo = fondi(lontano).put("versione", 1).toString()
+        val lontano = if (id.isEmpty()) null else try { JSONObject(chiama("https://www.googleapis.com/drive/v3/files/$id?alt=media")) } catch (e: org.json.JSONException) { null }; val corpo = (fondi(lontano) ?: return).put("versione", 1).toString()
         if (id.isNotEmpty()) chiama("https://www.googleapis.com/upload/drive/v3/files/$id?uploadType=media", "PATCH", "application/json", corpo)
         else chiama("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart", "POST", "multipart/related; boundary=NAV", "--NAV\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{\"name\":\"$nome\",\"parents\":[\"appDataFolder\"]}\r\n--NAV\r\nContent-Type: application/json\r\n\r\n$corpo\r\n--NAV--")
     }
@@ -63,4 +63,7 @@ class Conto(private val c: Context) {
     fun sincronizza(locali: List<Voce>): List<Voce> { var tutti = locali; documento("navigatore.json") { x -> tutti = Voce.unisci(locali + Voce.elenco(x?.optJSONArray("luoghi"))); JSONObject().put("luoghi", Voce.scrivi(tutti)) }; return tutti }
     /** Lo stesso per i veicoli e le spese, in un documento a parte; [fondi] mette insieme le due copie. */
     fun veicoli(fondi: (JSONObject?) -> JSONObject) = documento("veicoli.json") { x -> JSONObject().put("garage", fondi(x?.optJSONObject("garage"))) }
+    /** Viaggi e statistiche, solo per chi lo ha scelto. */
+    fun viaggi(fondi: (JSONObject?) -> JSONObject?) = documento("viaggi.json", fondi)
+    fun togliViaggi() { val l = JSONObject(chiama("https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&fields=files(id)&q=" + URLEncoder.encode("name='viaggi.json'", "UTF-8"))).optJSONArray("files") ?: return; for (i in 0 until l.length()) chiama("https://www.googleapis.com/drive/v3/files/${l.getJSONObject(i).getString("id")}", "DELETE") }
 }

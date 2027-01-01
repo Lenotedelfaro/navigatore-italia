@@ -6,6 +6,8 @@ let zona = (() => { try { return JSON.parse(localStorage['nav.zona'] ?? 'null');
 let salvate = leggi(); const scrivi = () => { try { localStorage['nav.regioni'] = JSON.stringify(salvate); } catch { /* memoria piena */ } };
 export const possibile = () => !!navigator.storage?.getDirectory && typeof DecompressionStream !== 'undefined' && (location.protocol !== 'file:' || !!window.SITO);
 export const pronte = () => Object.values(salvate).filter((r) => r.fatto), stato = (id) => salvate[id];
+/** I codici delle regioni salvate, in ordine. */
+export const scaricate = () => Object.keys(salvate).filter((k) => salvate[k].fatto).sort();
 
 // --- lavoratori: uno calcola, l'altro scarica e cerca ---
 let testo = null; const codice = () => testo ??= (async () => window.LAVORATORE ?? (await (await fetch('lavoratore.js')).text()))();
