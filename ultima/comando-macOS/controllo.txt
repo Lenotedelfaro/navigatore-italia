@@ -1,0 +1,9 @@
+pagina 7792925 peso scritto 07792920 a capo di Windows 0 segnaposto []
+pezzi 49 impronta 89595ed4c6a1cab1 barre storte 0
+resto 74a0bdb930aecca7
+PROVA-aggiornamento.zip {
+ "codice": 67,
+ "nome": "2.13",
+ "contenuti": 0,
+ "data": "2027-01-01",
+ "novita": "Con l'auto ferma e senza percorso la mappa non gira più quando muovi il telefono, e al chiuso l'auto non parte più

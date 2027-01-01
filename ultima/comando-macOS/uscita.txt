@@ -1,0 +1,63 @@
+PartiOra 2.13, numero 67
+
+== 1 di 5: strumenti
+   scarico eclipse
+#=#=#                                                                          ##O#-#                                                                         ##O=#  #                                                                       ##                                                                         3.6%#####                                                                      7.7%#########                                                                 13.6%##############                                                            20.4%##################                                                        26.3%######################                                                    31.8%###########################                                               38.1%#################################                                         46.7%####################################                                      50.4%#######################################                                   55.5%############################################                              61.3%################################################                          67.2%######################################################                    75.6%##########################################################                81.5%################################################################          89.3%#####################################################################     96.5%######################################################################## 100.0%
+   scarico commandlinetools-mac_arm64-17093898_latest.zip
+##                                                                         2.8%####                                                                       6.0%######                                                                     9.0%########                                                                  12.0%############                                                              17.0%###############                                                           21.5%##################                                                        25.8%#####################                                                     30.2%##########################                                                36.5%#################################                                         46.1%####################################                                      50.5%#########################################                                 57.0%###############################################                           66.1%#####################################################                     74.7%###########################################################               82.8%##############################################################            87.4%####################################################################      95.5%######################################################################## 100.0%
+   Gli strumenti Android sono di Google, che chiede di accettare le sue condizioni:
+   https://developer.android.com/studio/terms
+   Se le accetti scrivi SI e premi Invio:    scarico gli strumenti Android (circa 300 MB)
+WARNING: The SDK Manager CLI tool (sdkmanager) is deprecated. Android CLI will be used instead.
+The 'android' binary can also be found in the cmdline-tools directory, and 'android sdk' is the replacement for 'sdkmanager'.
+To learn more about the Android CLI and how to use it, see the documentation (https://d.android.com/tools/agents/android-cli)
+
+Tip: For the best experience using Android CLI with agents, we strongly recommend running android init to install the necessary skills and resources.
+
+Downloading Android CLI...
+Unpacking embedded installation...
+
+Terms of Service and License Agreement for the Android Software Development Kit
+
+https://developer.android.com/studio/terms
+
+Google collects usage data for the Android CLI, such as commands, sub-commands, and flags used. This data does not include custom parameters or identifiable information. This information helps improve the tool and is collected in accordance with Google's Privacy Policy.
+
+https://policies.google.com/privacy
+
+Disable Android CLI metrics collection by using the --no-metrics flag.
+
+Tip: For the best experience using Android CLI with agents, we strongly recommend running android init to install the necessary skills and resources.
+   scarico darwin-arm64-0.28.2.tgz
+#####################################################################     97.1%######################################################################## 100.0%
+   pronti
+
+== 2 di 5: chiavi
+   chiave dell’app (APK e aggiornamento.zip): NON È QUELLA VERA
+   chiave di Google Play (AAB): NON È QUELLA VERA
+   Le chiavi vanno nella cartella /Users/runner/PartiOra-chiavi
+   Senza quelle vere l’app esce come PROVA: non si installa sopra quella che hai, e Google Play la rifiuta.
+   Scrivi PROVA per continuare lo stesso, oppure Invio per fermarti: 
+== 3 di 5: APK e aggiornamento.zip
+   :app:assembleSitoRelease: la prima volta ci vogliono anche 10 o 15 minuti, poi pochi
+   fatto in 5.6 minuti
+   aggiornamento.zip fatto
+
+== 4 di 5: AAB per Google Play
+   :app:bundlePlayRelease: la prima volta ci vogliono anche 10 o 15 minuti, poi pochi
+   fatto in 3.0 minuti
+
+== 5 di 5: pagina web
+   fatta
+
+TUTTO FATTO in 9.2 minuti. I file sono in:
+/Users/runner/codice/consegna/PartiOra-2.13
+
+     37.1 MB  PROVA-PartiOra-2.13-autoradio-32bit.apk
+     43.5 MB  PROVA-PartiOra-2.13.aab
+     42.0 MB  PROVA-PartiOra-2.13.apk
+     32.1 MB  PROVA-aggiornamento.zip
+      0.1 MB  altri-file-del-sito/api.php
+      0.0 MB  altri-file-del-sito/partiora-sw.js
+      0.0 MB  altri-file-del-sito/privacy.html
+      7.8 MB  partiora.html
