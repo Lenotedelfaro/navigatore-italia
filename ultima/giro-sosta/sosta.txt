@@ -1,5 +1,5 @@
-parte alle 12:57:05
-fine alle 12:57:33
-punti cambiati da fermo, per cento: 0.00 0.00 0.00 0.00 0.00 ; in marcia: 49.3
-dopo dieci secondi: 22.5
-FERMA
+parte alle 13:07:09
+fine alle 13:07:36
+punti cambiati da fermo, per cento: 0.00 0.00 0.00 0.00 0.00 ; in marcia: 0.0
+dopo dieci secondi: 0.0
+SI MUOVE
