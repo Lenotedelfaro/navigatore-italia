@@ -69,7 +69,8 @@ jobs:
           cp app/build/outputs/bundle/playRelease/app-play-release.aab sito/PartiOra.aab; ls -l sito | tee "$F/compilata.txt"; sha256sum sito/PartiOra.aab | tee -a "$F/compilata.txt"
           curl -fsSL -o /tmp/bundletool.jar https://github.com/google/bundletool/releases/download/1.18.2/bundletool-all-1.18.2.jar
           bash tools/controlla-pacchetto.sh sito/PartiOra.aab /tmp/bundletool.jar > "$F/controllo.txt" 2>&1 || true; cat "$F/controllo.txt"
-          java -jar /tmp/bundletool.jar build-apks --bundle=sito/PartiOra.aab --output=sito/PartiOra.apks; java -jar /tmp/bundletool.jar get-size total --apks=sito/PartiOra.apks --dimensions=ABI,SDK | sort -u | head -40 > "$F/pesi.txt"
+          keytool -genkeypair -keystore /tmp/usa-e-getta.p12 -storetype PKCS12 -storepass provaprova -alias a -keyalg RSA -keysize 2048 -dname CN=Prova -validity 30
+          java -jar /tmp/bundletool.jar build-apks --bundle=sito/PartiOra.aab --output=sito/PartiOra.apks --ks=/tmp/usa-e-getta.p12 --ks-pass=pass:provaprova --ks-key-alias=a; java -jar /tmp/bundletool.jar get-size total --apks=sito/PartiOra.apks --dimensions=ABI,SDK | sort -u | head -40 > "$F/pesi.txt"
           unzip -q -o sito/PartiOra.apks -d /tmp/ap; Z=$(ls $ANDROID_HOME/build-tools/*/zipalign | tail -1); for a in $(find /tmp/ap -name '*x86_64*.apk' -o -name '*arm64*.apk' | head -4); do echo "$a $($Z -c -P 16 4 $a && echo allineato || echo NON-allineato)"; done > "$F/allineati.txt"
           bash tools/consegna-esiti.sh "$F" pacchetto; cp /tmp/bundletool.jar sito/
           gh release delete bozza-play --yes 2>/dev/null || true; gh release create bozza-play sito/PartiOra.aab --draft --target "$GITHUB_SHA" --title "Bozza del file per Google Play" --notes "Bozza di lavoro, non pubblicata."
