@@ -33,13 +33,15 @@ mv sito/accesso-prova.php via.php; apri --es fase casa; sleep 30; adb shell am s
 fi
 if [ "$PARTE" != accesso ]; then
 # GPS vero del telefono simulato: dieci secondi buoni, poi balla di qualche metro per un minuto e mezzo, poi si parte
-apri --es fase casa; sleep 15; "$ADB" emu geo fix 12.4964 41.9028 > /dev/null; adb shell am force-stop $A; adb shell am start -W -n $A/.MainActivity > /dev/null
+apri --es fase casa; sleep 15; "$ADB" emu geo fix 12.4964 41.9028 > /dev/null; adb shell am force-stop $A; adb shell am start -W -n $A/.MainActivity > /dev/null; adb root > /dev/null; sleep 5; "$ADB" wait-for-device
 python3 - "$ADB" <<'P' 2>&1 | tee schermate/sosta.txt
 import subprocess,sys,time,random,io
 A=sys.argv[1]; random.seed(4); manda=lambda lon,lat,v:subprocess.run([A,'emu','geo','fix',f'{lon:.7f}',f'{lat:.7f}','50','9',f'{v:.2f}'],capture_output=True,timeout=20)
 def foto(n): open(f'schermate/{n}.png','wb').write(subprocess.run([A,'exec-out','screencap','-p'],capture_output=True,timeout=60).stdout)
 for i in range(45): manda(12.4964,41.9028,0); time.sleep(1)
 foto('s0'); x=y=0; n=1
+# Android che dimentica la richiesta, come dopo un aggiornamento: l'app se ne deve accorgere
+print('dimentica:',subprocess.run([A,'shell','am broadcast -a android.intent.action.PACKAGE_RESTARTED -d package:it.navigatore.italia --ei android.intent.extra.UID $(stat -c %u /data/data/it.navigatore.italia)'],capture_output=True,text=True).stdout.strip()[-60:])
 for i in range(90):
     x=x*.9+(random.random()-.5)*9; y=y*.9+(random.random()-.5)*9; manda(12.4964+x/82900,41.9028+y/111320,random.random()*.4); time.sleep(.8)
     if i%15==14: foto(f's{n}'); n+=1
