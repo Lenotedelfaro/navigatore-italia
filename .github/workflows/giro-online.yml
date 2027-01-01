@@ -1,0 +1,17 @@
+name: File sul sito
+on: { push: { branches: [prova-25] } }
+permissions: { contents: write }
+jobs:
+  online:
+    if: ${{ contains(github.event.head_commit.message, 'file online') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env: { TOKEN: '${{ github.token }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          F="$RUNNER_TEMP/f"; mkdir -p "$F" /tmp/s; U=https://www.lenotedelfaro.it/app/nav; cd /tmp/s
+          for f in partiora.html privacy.html aggiornamento.zip partiora-sw.js; do curl -sS --retry 3 -o $f -w "$f %{http_code} %{size_download} %{content_type}\n" "$U/$f?t=$(date +%s)"; done | tee "$F/risposte.txt"
+          sha256sum * | tee "$F/impronte.txt"; unzip -p aggiornamento.zip versione.json | tee "$F/versione.json"
+          grep -oE 'name="(versione|nome-versione)" content="[^"]*"' partiora.html | tee "$F/pagina.txt"; grep -c 'id="cancellare"' privacy.html | tee "$F/cancellare.txt"
+          cd "$GITHUB_WORKSPACE"; bash tools/consegna-esiti.sh "$F" online
