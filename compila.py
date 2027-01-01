@@ -27,6 +27,12 @@ SDK = {'win': ('commandlinetools-win-17093898_latest.zip', '967ec3b35648fec8bb57
 PEZZI_SDK = ['platforms;android-36', 'build-tools;36.0.0', 'build-tools;35.0.0', 'platform-tools']
 
 
+def fai(cmd, **o):
+    """Avvia un programma che non può leggere la tastiera: le risposte sono solo per le nostre domande."""
+    if 'input' not in o: o.setdefault('stdin', subprocess.DEVNULL)
+    return subprocess.run(cmd, **o)
+
+
 def di(t=''): print(t, flush=True)
 def passo(t): di(f'\n== {t}')
 def basta(t): di(f'\nMI FERMO: {t}'); sys.exit(1)
@@ -37,10 +43,10 @@ def chiedi(t):
     except EOFError: return ''
 
 
-def scarica(url, dove, controllo=None):
+def scarica(url, dove, controllo=None, nome=''):
     """curl c'è già sia su Windows sia su Mac, e usa i certificati del computer."""
-    di(f'   scarico {url.rsplit("/", 1)[1][:60]}')
-    if subprocess.run(['curl', '-fL', '--retry', '4', '--progress-bar', '-o', str(dove), url]).returncode: basta(f'non riesco a scaricare {url}. Controlla la connessione e riprova.')
+    di(f'   scarico {nome or url.rsplit("/", 1)[1]}')
+    if fai(['curl', '-fL', '--retry', '4', '--progress-bar', '-o', str(dove), url]).returncode: basta(f'non riesco a scaricare {url}. Controlla la connessione e riprova.')
     if controllo:
         h = hashlib.new(controllo[0], dove.read_bytes()).digest()
         if h != controllo[1]: dove.unlink(); basta(f'{dove.name} è arrivato rovinato. Riprova.')
@@ -50,7 +56,7 @@ def prova_java(casa):
     """La versione di Java in quella cartella, se ha anche il compilatore."""
     b = pathlib.Path(casa) / 'bin'; e = '.exe' if WIN else ''
     if not (b / f'javac{e}').exists(): return 0
-    r = subprocess.run([str(b / f'java{e}'), '-version'], capture_output=True, text=True)
+    r = fai([str(b / f'java{e}'), '-version'], capture_output=True, text=True)
     m = re.search(r'version "(\d+)', r.stderr + r.stdout); return int(m[1]) if m else 0
 
 
@@ -62,10 +68,10 @@ def java():
         if c and 17 <= prova_java(c) <= 24: return pathlib.Path(c)
     shutil.rmtree(nostro, ignore_errors=True); nostro.mkdir(parents=True)
     f = STRUMENTI / ('java.zip' if WIN else 'java.tar.gz'); so = 'windows' if WIN else 'mac' if MAC else 'linux'
-    scarica(f'https://api.adoptium.net/v3/binary/latest/21/ga/{so}/{"aarch64" if ARM else "x64"}/jdk/hotspot/normal/eclipse', f)
+    scarica(f'https://api.adoptium.net/v3/binary/latest/21/ga/{so}/{"aarch64" if ARM else "x64"}/jdk/hotspot/normal/eclipse', f, nome='Java (circa 200 MB)')
     if WIN:
         with zipfile.ZipFile(f) as z: z.extractall(nostro)
-    else: subprocess.run(['tar', 'xzf', str(f), '-C', str(nostro)], check=True)
+    else: fai(['tar', 'xzf', str(f), '-C', str(nostro)], check=True)
     f.unlink()
     for c in dentro():
         if prova_java(c): return c
@@ -85,14 +91,14 @@ def sdk(casa_java):
         shutil.rmtree(attrezzi, ignore_errors=True)
         if WIN:
             with zipfile.ZipFile(f) as z: z.extractall(attrezzi.parent)
-        else: attrezzi.parent.mkdir(parents=True, exist_ok=True); subprocess.run(['unzip', '-q', '-o', str(f), '-d', str(attrezzi.parent)], check=True)
+        else: attrezzi.parent.mkdir(parents=True, exist_ok=True); fai(['unzip', '-q', '-o', str(f), '-d', str(attrezzi.parent)], check=True)
         f.unlink()
     di('   Gli strumenti Android sono di Google, che chiede di accettare le sue condizioni:\n   https://developer.android.com/studio/terms')
     if chiedi('   Se le accetti scrivi SI e premi Invio: ').lower() not in ('si', 'sì'): basta('senza accettare le condizioni di Google non posso scaricare gli strumenti Android.')
     s.mkdir(parents=True, exist_ok=True); amb = dict(os.environ, JAVA_HOME=str(casa_java)); base = [str(gestore), f'--sdk_root={s}']
-    subprocess.run([*base, '--licenses'], input='y\n' * 30, text=True, env=amb, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    fai([*base, '--licenses'], input='y\n' * 30, text=True, env=amb, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     di('   scarico gli strumenti Android (circa 300 MB)')
-    subprocess.run([*base, *manca(s)], input='y\n' * 30, text=True, env=amb, stdout=subprocess.DEVNULL)
+    fai([*base, *manca(s)], input='y\n' * 30, text=True, env=amb, stdout=subprocess.DEVNULL)
     if manca(s): basta('gli strumenti Android non si sono scaricati: ' + ', '.join(manca(s)))
     return s
 
@@ -112,10 +118,10 @@ def esbuild():
 def python_con_crypto():
     """Un Python a parte, con la libreria che firma: non tocca quello del computer."""
     v = STRUMENTI / 'python'; exe = v / ('Scripts/python.exe' if WIN else 'bin/python')
-    va = lambda: exe.exists() and subprocess.run([str(exe), '-c', 'import cryptography'], capture_output=True).returncode == 0
+    va = lambda: exe.exists() and fai([str(exe), '-c', 'import cryptography'], capture_output=True).returncode == 0
     if not va():
-        shutil.rmtree(v, ignore_errors=True); subprocess.run([sys.executable, '-m', 'venv', str(v)], check=True)
-        subprocess.run([str(exe), '-m', 'pip', 'install', '-q', '--disable-pip-version-check', 'cryptography'], check=True)
+        shutil.rmtree(v, ignore_errors=True); fai([sys.executable, '-m', 'venv', str(v)], check=True)
+        fai([str(exe), '-m', 'pip', 'install', '-q', '--disable-pip-version-check', 'cryptography'], check=True)
         if not va(): basta('non riesco a installare la libreria che firma (cryptography).')
     return exe
 
@@ -143,7 +149,7 @@ def leggi_chiavi(py, tmp):
         if not m: basta(f'in {g} manca la riga "Password:".')
         trovate['play'] = (f, m[1])
     for chi, (p, pw) in list(trovate.items()):
-        r = subprocess.run([str(py), '-c', LEGGI_CHIAVE, str(p)], input=pw, capture_output=True, text=True)
+        r = fai([str(py), '-c', LEGGI_CHIAVE, str(p)], input=pw, capture_output=True, text=True)
         if r.returncode: basta(f'la chiave {"dell’app" if chi == "app" else "del Play"} non si apre con la sua password.')
         imp, _, alias = r.stdout.strip().partition(' '); trovate[chi] = (p, pw, alias, imp == IMPRONTE[chi])
     return trovate
@@ -163,7 +169,7 @@ def dati_sito(prova):
 def gradle(compito, amb, registro):
     cmd = ['cmd', '/c', str(QUI / 'gradlew.bat')] if WIN else ['sh', str(QUI / 'gradlew')]
     t = time.time(); di(f'   {compito}: la prima volta ci vogliono anche 10 o 15 minuti, poi pochi')
-    with open(registro, 'w', encoding='utf-8') as f: r = subprocess.run([*cmd, '--console=plain', compito], cwd=QUI, env=amb, stdout=f, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL).returncode
+    with open(registro, 'w', encoding='utf-8') as f: r = fai([*cmd, '--console=plain', compito], cwd=QUI, env=amb, stdout=f, stderr=subprocess.STDOUT).returncode
     if r:
         righe = registro.read_text(encoding='utf-8', errors='replace').splitlines(); i = next((n for n, x in enumerate(righe) if x.startswith('e: ') or 'went wrong' in x), max(0, len(righe) - 15))
         di('\n'.join(righe[i:i + 15])); basta(f'la compilazione non è riuscita. Il testo completo è in {registro}')
@@ -172,7 +178,7 @@ def gradle(compito, amb, registro):
 
 def firma_di(casa_java, s, apk):
     j = casa_java / 'bin' / ('java.exe' if WIN else 'java')
-    r = subprocess.run([str(j), '-jar', str(s / 'build-tools/36.0.0/lib/apksigner.jar'), 'verify', '--print-certs', str(apk)], capture_output=True, text=True)
+    r = fai([str(j), '-jar', str(s / 'build-tools/36.0.0/lib/apksigner.jar'), 'verify', '--print-certs', str(apk)], capture_output=True, text=True)
     m = re.search(r'certificate SHA-256 digest: (\w+)', r.stdout); return m[1] if m and r.returncode == 0 else ''
 
 
@@ -206,16 +212,16 @@ def main():
             f = next((usc / 'apk/sito/release').glob(f'*{abi}*.apk')); d = firma_di(j, s, f)
             if not d or (vera['app'] and d != IMPRONTE['app']): basta(f'la firma di {f.name} non torna.')
             shutil.copy2(f, fuori / f'{marca("app")}PartiOra-{nome}{fine}.apk'); pezzi.append(f'{abi}={f}')
-        if 'app' in k: subprocess.run([str(py), '-X', 'utf8', str(QUI / 'tools/aggiornamento.py'), str(fuori / f'{marca("app")}aggiornamento.zip'), str(numero), nome, str(k['app'][0]), k['app'][1], novita, *pezzi], check=True, stdout=subprocess.DEVNULL); di('   aggiornamento.zip fatto')
+        if 'app' in k: fai([str(py), '-X', 'utf8', str(QUI / 'tools/aggiornamento.py'), str(fuori / f'{marca("app")}aggiornamento.zip'), str(numero), nome, str(k['app'][0]), k['app'][1], novita, *pezzi], check=True, stdout=subprocess.DEVNULL); di('   aggiornamento.zip fatto')
         else: di('   aggiornamento.zip non fatto: senza la chiave dell’app, l’app lo rifiuterebbe')
 
         passo('4 di 5: AAB per Google Play'); gradle(':app:bundlePlayRelease', con('play'), STRUMENTI / 'registro-aab.txt')
-        f = next((usc / 'bundle/playRelease').glob('*.aab')); r = subprocess.run([str(j / 'bin' / ('keytool.exe' if WIN else 'keytool')), '-J-Duser.language=en', '-printcert', '-jarfile', str(f)], capture_output=True, text=True)
+        f = next((usc / 'bundle/playRelease').glob('*.aab')); r = fai([str(j / 'bin' / ('keytool.exe' if WIN else 'keytool')), '-J-Duser.language=en', '-printcert', '-jarfile', str(f)], capture_output=True, text=True)
         m = re.search(r'SHA256: ([0-9A-F:]{95})', r.stdout); d = m[1].replace(':', '').lower() if m else ''
         if not d or (vera['play'] and d != IMPRONTE['play']): basta('la firma dell’AAB non torna.')
         shutil.copy2(f, fuori / f'{marca("play")}PartiOra-{nome}.aab')
 
-        passo('5 di 5: pagina web'); subprocess.run([str(py), '-X', 'utf8', str(QUI / 'tools/file-unico.py'), str(e), str(fuori / 'partiora.html')], check=True, stdout=subprocess.DEVNULL)
+        passo('5 di 5: pagina web'); fai([str(py), '-X', 'utf8', str(QUI / 'tools/file-unico.py'), str(e), str(fuori / 'partiora.html')], check=True, stdout=subprocess.DEVNULL)
         shutil.copy2(QUI / 'web/partiora-sw.js', altri)
         for f in (QUI / 'server/privacy.html', QUI / 'server/api.php'): (altri / f.name).write_bytes(f.read_bytes())
         for f in (fuori / 'partiora.html', altri / 'privacy.html', altri / 'api.php'):
