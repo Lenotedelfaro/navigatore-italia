@@ -1,0 +1,2 @@
+01-01 00:11:17.010  5545  5545 I navigatore: ricalcolo già pronto in 0 ms, 3897 m
+01-01 00:11:38.662  5545  5545 I navigatore: sbaglia: strada nuova 13289 ms dopo l'incrocio; guardato fino a 1420; a 330 pronta, svolta
