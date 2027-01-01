@@ -1,4 +1,4 @@
--rw------- 1 u0_a192 u0_a192 43195164 2027-01-01 09:23 /data/data/it.navigatore.italia/files/nuova.apk
+-rw------- 1 u0_a192 u0_a192 43195164 2027-01-01 09:56 /data/data/it.navigatore.italia/files/nuova.apk
 rovinato
 ls: /data/data/it.navigatore.italia/files/nuova.apk: No such file or directory
     versionCode=64 minSdk=26 targetSdk=36
