@@ -83,11 +83,14 @@ internal abstract class Schermata(protected val s: SessioneAuto, val chi: String
     protected val m: Motore get() = s.m
     protected val ambito = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val occhio = SnapshotStateObserver { f -> f() }; private var inCoda = false; private val cambiata: (Schermata) -> Unit = { it.rifai() }
+    /** Se l'auto non chiede che cosa disegnare (un tocco arrivato mentre si cambiava schermata), glielo si ricorda: sennò resterebbe quella di prima. */
+    private var chiesta = false
+    private fun ricorda() { ambito.launch { repeat(12) { delay(1500); if (chiesta || !lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) return@launch; android.util.Log.i("navigatore", "auto: schermata da ricordare"); invalidate() } } }
     /** Quante volte ha cambiato davvero aspetto: Android Auto le conta. */
     var giri = 1; protected set
-    init { lifecycle.addObserver(object : DefaultLifecycleObserver { override fun onCreate(o: LifecycleOwner) { occhio.start(); s.pila += this@Schermata }; override fun onDestroy(o: LifecycleOwner) { occhio.stop(); occhio.clear(); ambito.cancel(); s.pila -= this@Schermata } }) }
+    init { lifecycle.addObserver(object : DefaultLifecycleObserver { override fun onCreate(o: LifecycleOwner) { occhio.start(); s.pila += this@Schermata }; override fun onStart(o: LifecycleOwner) { if (!chiesta) ricorda() }; override fun onDestroy(o: LifecycleOwner) { occhio.stop(); occhio.clear(); ambito.cancel(); s.pila -= this@Schermata } }) }
     fun rifai() { if (inCoda) return; inCoda = true; s.filo.post { inCoda = false; if (lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) invalidate() } }
-    final override fun onGetTemplate(): Template { var t: Template? = null; try { occhio.observeReads(this, cambiata) { t = disegna() } } catch (e: Exception) { android.util.Log.e("navigatore", "auto: ${javaClass.simpleName}", e) }; s.mostrata(this)
+    final override fun onGetTemplate(): Template { chiesta = true; var t: Template? = null; try { occhio.observeReads(this, cambiata) { t = disegna() } } catch (e: Exception) { android.util.Log.e("navigatore", "auto: ${javaClass.simpleName}", e) }; s.mostrata(this)
         return t ?: MessageTemplate.Builder("Questa schermata adesso non si apre. Riprova.").setTitle("PartiOra").setHeaderAction(Action.BACK).build() }
     protected abstract fun disegna(): Template
     protected fun indietro(f: () -> Unit) { carContext.onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) { override fun handleOnBackPressed() = f() }) }

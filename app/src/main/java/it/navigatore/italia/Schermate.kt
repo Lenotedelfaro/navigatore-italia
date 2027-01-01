@@ -583,13 +583,14 @@ internal fun chilometri(m: Double) = if (m < 1000) "${Math.round(m / 10) * 10} m
         if (m.amici.iscritto) { var sicuro by remember { mutableStateOf(false) }; Gettone(if (sicuro) "Conferma: cancella utenza e amicizie" else "Cancella la mia utenza dal sito", sicuro) { if (sicuro) m.amicizia("cancella", "Utenza cancellata") else sicuro = true } } }
 }
 /** Nome utente e password per chi controlla l'app prima di pubblicarla. Gli altri entrano con Google. */
-@Composable private fun AccessoProva(m: Motore) { if (!m.provaAccesa) return; val k = LocalTinte.current; var su by remember { mutableStateOf(false) }; var u by remember { mutableStateOf("") }; var p by remember { mutableStateOf("") }; val f = LocalFocusManager.current
+@Composable private fun AccessoProva(m: Motore) { if (!m.provaAccesa) return; val k = LocalTinte.current; var su by remember { mutableStateOf(false) }; var u by remember { mutableStateOf("") }; var p by remember { mutableStateOf("") }; var errore by remember { mutableStateOf("") }; val f = LocalFocusManager.current
     T("Accesso di prova (test account)", Modifier.clickable { su = true }.padding(vertical = 8.dp), 15.sp, Medio, k.primo)
     if (su) Riquadro("Accesso di prova", { su = false }) { T("Solo per chi controlla l'app. Amici, classifica e viaggi sono inventati.", dim = 15.sp, col = k.tenue)
-        val entra = { f.clearFocus(); m.entraProva(u, p) { su = false } }
+        val entra = { f.clearFocus(); m.entraProva(u, p) { e -> errore = e; if (e.isEmpty()) su = false } }
         for ((n, segreto) in listOf("Nome utente (username)" to false, "Password" to true)) Column { T(n, dim = 14.sp, peso = Medio, col = k.tenue); Box(Modifier.padding(top = 4.dp).fillMaxWidth().height(50.dp).border(2.dp, k.tenue, RoundedCornerShape(12.dp)).padding(horizontal = 12.dp), Alignment.CenterStart) {
             BasicTextField(if (segreto) p else u, { if (segreto) p = it.take(72) else u = it.take(60) }, Modifier.fillMaxWidth().padding(top = 3.dp).semantics { contentDescription = n; if (segreto) password() }, singleLine = true, textStyle = TextStyle(k.testo, 18.sp, Medio, fontFamily = Overpass), cursorBrush = SolidColor(k.primo),
                 visualTransformation = if (segreto) androidx.compose.ui.text.input.PasswordVisualTransformation() else androidx.compose.ui.text.input.VisualTransformation.None, keyboardOptions = KeyboardOptions(keyboardType = if (segreto) androidx.compose.ui.text.input.KeyboardType.Password else androidx.compose.ui.text.input.KeyboardType.Ascii, autoCorrectEnabled = false, imeAction = if (segreto) ImeAction.Go else ImeAction.Next), keyboardActions = KeyboardActions(onGo = { entra() })) } }
+        if (errore.isNotEmpty()) T(errore, dim = 15.sp, peso = Medio, col = k.terra)
         Bottone(if (m.occupato) "Attendi…" else "Entra (sign in)", Modifier.fillMaxWidth()) { entra() } } }
 /** Che cosa c'è nel Drive della persona accanto a quello che c'è qui: così può controllare prima di cambiare telefono o app. */
 @Composable private fun Riscontro(m: Motore) { val k = LocalTinte.current; val d = m.suDrive; val auto = m.parco.modifiche.let { m.parco.quanti() }; val metri = m.diario.versione.let { m.diario.somme(false).metri }; val l = m.quantiLuoghi()

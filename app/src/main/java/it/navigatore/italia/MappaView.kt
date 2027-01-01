@@ -72,6 +72,8 @@ class MappaView(ctx: Context, private val m: Motore, /** Vero sullo schermo dell
             x.setMaxPitchPreference(60.0)
             x.uiSettings.apply { isCompassEnabled = false; isLogoEnabled = false; isAttributionEnabled = !inAuto /* in auto la scritta è nel quadro */; attributionGravity = Gravity.BOTTOM or Gravity.START; setAttributionMargins(12, 0, 0, 12) }
             x.moveCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng(42.3, 12.5)).zoom(4.8).build()))
+            // se la posizione è arrivata prima della mappa, chi è fermo resterebbe a guardare tutta l'Italia finché non si muove
+            if (m.guida == null && m.meta == null && m.visto == null) m.posizione?.let { centra(it.lat, it.lon) }
             x.addOnCameraMoveStartedListener { r -> if (r == MapLibreMap.OnCameraMoveStartedListener.REASON_API_GESTURE) { segue = false; tocco() } }
             x.addOnCameraMoveListener { if (!segue && !libera && mossa) toccata = System.nanoTime() }; x.addOnCameraIdleListener { mossa = false; cartellini() }
             x.addOnMapLongClickListener { p -> m.vaiA(Luogo("Punto sulla mappa", "", p.latitude, p.longitude)); true }

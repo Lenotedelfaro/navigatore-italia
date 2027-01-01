@@ -232,10 +232,10 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     /** Il sito dice se l'accesso di prova è spento: in quel caso non si propone. */
     var provaAccesa by mutableStateOf(true); private set
     /** Accesso per chi controlla l'app: niente Google e niente Drive, solo persone e viaggi inventati. */
-    fun entraProva(utente: String, password: String, fatto: () -> Unit) { if (occupato) return; viewModelScope.launch { occupato = true
+    fun entraProva(utente: String, password: String, fatto: (String) -> Unit) { if (occupato) return; viewModelScope.launch { occupato = true
         val e = withContext(Dispatchers.IO) { try { amici.entraProva(utente.trim(), password.trim()); fotoProfilo().delete(); "" } catch (e: Exception) { e.message ?: "Accesso non riuscito" } }
         if (e.isEmpty()) { conto.esci(); memoria.conto = DI_PROVA; memoria.profilo = DI_PROVA; suDrive = emptyMap(); suDriveAlle = 0; mandati = "" }
-        occupato = false; giro++; avviso = e.ifEmpty { "Accesso di prova eseguito" }; if (e.isEmpty()) { aggiornaAmici(); fatto() } } }
+        occupato = false; giro++; if (e.isEmpty()) { avviso = "Accesso di prova eseguito"; aggiornaAmici(); apri = "amici" }; fatto(e) } }
     /** L'accesso di prova è stato spento dal sito: il telefono torna come prima di entrare. */
     fun provaFinita() { if (memoria.conto == DI_PROVA && !amici.iscritto) { memoria.conto = ""; memoria.profilo = ""; giro++ } }
     fun fotoProfilo() = File(getApplication<Application>().filesDir, "profilo.jpg")
