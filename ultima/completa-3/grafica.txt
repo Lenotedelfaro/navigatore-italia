@@ -1,0 +1,5 @@
+Applications Graphics Acceleration Info:
+Uptime: 1127821 Realtime: 1127821
+
+** Graphics info for pid 10867 [it.navigatore.italia] **
+Failure while dumping the app: ProcessRecord{2d26cd3 10867:it.navigatore.italia/u0a192}
