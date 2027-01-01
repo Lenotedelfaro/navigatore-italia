@@ -1,0 +1,54 @@
+name: Comando unico
+on: { push: { branches: [prova-25] } }
+permissions: { contents: write }
+jobs:
+  comando: # il comando unico su un Windows e su un Mac veri, con chiavi inventate e senza strumenti già pronti
+    if: ${{ contains(github.event.head_commit.message, 'comando unico') }}
+    strategy: { fail-fast: false, matrix: { os: [windows-latest, macos-latest] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env: { TOKEN: '${{ github.token }}', PARTIORA_SENZA_PAUSA: '1' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: officina }
+      - uses: actions/checkout@v4
+        with: { ref: v2.4, path: app, fetch-depth: 1 }
+      - name: Lo zip del codice, come lo riceve chi compila, e chiavi inventate
+        shell: bash
+        run: |
+          mkdir -p "$HOME/codice" "$HOME/PartiOra-chiavi"; git -C app archive HEAD | tar x -C "$HOME/codice"; cd "$HOME/PartiOra-chiavi"
+          "$JAVA_HOME_21_X64$JAVA_HOME_21_arm64/bin/keytool" -genkeypair -keystore a.p12 -storetype PKCS12 -storepass provaprova -alias navigatore -keyalg EC -groupname secp256r1 -dname CN=Prova -validity 30
+          "$JAVA_HOME_21_X64$JAVA_HOME_21_arm64/bin/keytool" -genkeypair -keystore partiora-caricamento.p12 -storetype PKCS12 -storepass altraprova -alias caricamento -keyalg RSA -keysize 2048 -dname CN=Prova2 -validity 30
+          printf 'FIRMA\n\n1) Name: FIRMA_PASSWORD\n   Secret:\nprovaprova\n\n2) Name: FIRMA_BASE64\n   Secret (tutto su una riga):\n%s\n' "$(base64 < a.p12 | tr -d '\r\n')" > firma-app-privata.txt; rm a.p12
+          printf 'Alias: caricamento\nPassword: altraprova\n' > password-chiave.txt; printf 'AUTORE=Nome Di Prova\nTITOLARE=Nome Di Prova\nEMAIL=prova@example.com\n' > dati-sito.txt
+      - name: Windows
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          set ANDROID_HOME=
+          set ANDROID_SDK_ROOT=
+          set JAVA_HOME=
+          cd /d %USERPROFILE%\codice
+          (echo SI& echo PROVA) > %TEMP%\risposte.txt
+          call compila-windows.bat < %TEMP%\risposte.txt > %USERPROFILE%\uscita.txt 2>&1
+          type %USERPROFILE%\uscita.txt
+      - name: Mac
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          unset ANDROID_HOME ANDROID_SDK_ROOT JAVA_HOME; [ -d ~/Library/Android/sdk ] && mv ~/Library/Android/sdk ~/Library/Android/messo-via
+          cd "$HOME/codice"; printf 'SI\nPROVA\n' | bash compila-mac.command > "$HOME/uscita.txt" 2>&1; E=$?; cat "$HOME/uscita.txt"; exit $E
+      - name: Esito
+        if: always()
+        shell: bash
+        run: |
+          F="$RUNNER_TEMP/f"; mkdir -p "$F"; tr -d '\r' < "$HOME/uscita.txt" | tail -c 20000 > "$F/uscita.txt"; for r in apk aab; do tail -60 "$HOME/PartiOra-strumenti/registro-$r.txt" > "$F/registro-$r.txt" 2>/dev/null || true; done
+          P=$(command -v python3 || command -v python); "$P" -X utf8 - "$HOME/codice/consegna" > "$F/controllo.txt" 2>&1 <<'Y' || true
+          import sys,pathlib,zipfile,json,re,base64,gzip,hashlib
+          c=next(pathlib.Path(sys.argv[1]).iterdir()); h=(c/'partiora.html').read_bytes(); t=h.decode()
+          print('pagina',len(h),'peso scritto',re.search(r'name="peso" content="(\d+)"',t)[1],'a capo di Windows',h.count(b'\r\n'),'segnaposto',re.findall(r'%[A-Z]{4,}%',t))
+          d=json.loads(re.search(r'id="dati">(.*?)</script>',t,re.S)[1]); print('pezzi',len(d),'impronta',hashlib.sha256(b''.join(k.encode()+gzip.decompress(base64.b64decode(d[k])) for k in sorted(d))).hexdigest()[:16],'barre storte',sum('\\' in k for k in d))
+          s=re.sub(r'id="dati">.*?</script>','',t,flags=re.S); s=re.sub(r'name="peso" content="\d+"','',s); print('resto',hashlib.sha256(s.encode()).hexdigest()[:16])
+          for z in sorted(c.glob('*.zip')): print(z.name,zipfile.ZipFile(z).read('versione.json').decode()[:200])
+          Y
+          cp -r "$F" "$F-${{ runner.os }}"; cat "$F/controllo.txt"; cd officina; bash tools/consegna-esiti.sh "$F" comando-${{ runner.os }}
