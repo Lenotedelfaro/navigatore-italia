@@ -1,8 +1,8 @@
-01-01 13:39:10.279  3909  3909 I navigatore: via:  Via Cesare Battisti
-01-01 13:39:37.927  5379  5379 I navigatore: via:  Via Cesare Battisti
-01-01 13:40:43.168  6814  6814 I navigatore: via:  Via Cesare Battisti
-01-01 13:41:07.867  7118  7118 I navigatore: inquadratura: segue l'auto senza guida, zoom 16.4, percorso false
-01-01 13:41:18.176  7118  7118 I navigatore: via:  Via Cesare Battisti
-01-01 13:42:14.572  7437  7437 I navigatore: inquadratura: segue l'auto senza guida, zoom 16.4, percorso true
-01-01 13:42:19.418  7437  7437 I navigatore: via:  Via Cesare Battisti
-01-01 13:42:29.730  7437  7437 I navigatore: via:  Galleria Ugo Bassi
+01-01 15:26:43.332  3145  3145 I navigatore: via:  Via Cesare Battisti
+01-01 15:27:12.124  5154  5154 I navigatore: via:  Via Cesare Battisti
+01-01 15:28:21.776  6600  6600 I navigatore: via:  Via Cesare Battisti
+01-01 15:28:46.611  6893  6893 I navigatore: inquadratura: segue l'auto senza guida, zoom 16.4, percorso false
+01-01 15:28:56.454  6893  6893 I navigatore: via:  Via Cesare Battisti
+01-01 15:29:52.297  7232  7232 I navigatore: inquadratura: segue l'auto senza guida, zoom 16.4, percorso true
+01-01 15:29:55.993  7232  7232 I navigatore: via:  Via Cesare Battisti
+01-01 15:30:09.604  7232  7232 I navigatore: via:  Galleria Ugo Bassi
