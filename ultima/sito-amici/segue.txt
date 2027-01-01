@@ -1,0 +1,8 @@
+01-01 08:12:15.549  3625  3625 I navigatore: via:  Via Cesare Battisti
+01-01 08:12:41.749  5257  5257 I navigatore: via:  Via Cesare Battisti
+01-01 08:13:50.335  6618  6618 I navigatore: via:  Via Cesare Battisti
+01-01 08:14:15.349  6944  6944 I navigatore: inquadratura: segue l'auto senza guida, zoom 16.4, percorso false
+01-01 08:14:23.524  6944  6944 I navigatore: via:  Via Cesare Battisti
+01-01 08:15:21.411  7304  7304 I navigatore: inquadratura: segue l'auto senza guida, zoom 16.4, percorso true
+01-01 08:15:28.914  7304  7304 I navigatore: via:  Via Cesare Battisti
+01-01 08:15:42.657  7304  7304 I navigatore: via:  Galleria Ugo Bassi

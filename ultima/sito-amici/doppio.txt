@@ -1,0 +1,1 @@
+01-01 08:18:02.143  8418  8418 I navigatore: doppio controllo: prima [] dopo [9.9] 
