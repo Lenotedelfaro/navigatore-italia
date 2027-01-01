@@ -1,1 +1,1 @@
-01-01 13:46:33.135  9133  9133 I navigatore: chiusa [Via dei Felicini]: il percorso nuovo ci passa ancora, avviso: Attenzione: il percorso passa per una strada segnalata come non percorribile. Se puoi torna indietro: ricalcolo dal primo incrocio.
+01-01 15:34:58.127  8648  8648 I navigatore: chiusa [Via dei Felicini]: il percorso nuovo ci passa ancora, avviso: Attenzione: il percorso passa per una strada segnalata come non percorribile. Se puoi torna indietro: ricalcolo dal primo incrocio.
