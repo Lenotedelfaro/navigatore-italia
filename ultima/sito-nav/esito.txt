@@ -1,0 +1,4 @@
+NO dal file non torna tutto
+NO la seconda volta
+SI Nav si aggiorna da sola, l'altra resta com'era
+SI nessuna chiusura

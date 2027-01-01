@@ -1,0 +1,4 @@
+      1         packageName=it.navigatore.italia
+      1         packageName=it.navigatore.italia.nav
+      1       packageName=it.navigatore.italia
+      1       packageName=it.navigatore.italia.nav
