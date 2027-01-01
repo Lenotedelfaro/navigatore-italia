@@ -399,7 +399,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
         }
         controllaRete(); try { cm.registerDefaultNetworkCallback(ascoltaRete) } catch (e: Exception) { /* resta il controllo a richiesta */ }
         Periodico.programma(app)
-        viewModelScope.launch { leggiBatteria(); while (isActive) { delay(30_000); minuto++; leggiBatteria(); if (ascolto) regolaSensori(); if (!prova) storico.controlla()?.let { t -> val costo = parco.chiudiViaggio(t.inizio); launch(Dispatchers.IO) { storico.aggiungi(t, null, costo); copiaPresto(); try { storico.sincronizza() } catch (e: Exception) { /* alla prossima apertura */ } } } } }
+        viewModelScope.launch { leggiBatteria(); while (isActive) { delay(30_000); minuto++; leggiBatteria(); if (ascolto) { regolaSensori(); if (!prova && SystemClock.elapsedRealtime() - sentito > 25_000) richiedi() }; if (!prova) storico.controlla()?.let { t -> val costo = parco.chiudiViaggio(t.inizio); launch(Dispatchers.IO) { storico.aggiungi(t, null, costo); copiaPresto(); try { storico.sincronizza() } catch (e: Exception) { /* alla prossima apertura */ } } } } }
     }
 
     fun controllaRete() { online = cm.getNetworkCapabilities(cm.activeNetwork)?.let { it.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) && it.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) } == true }
@@ -945,12 +945,21 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     @SuppressLint("MissingPermission")
     fun ascolta(daCapo: Boolean = false) {
         if (ascolto && !daCapo || !permesso()) return; if (ascolto) { lm.removeUpdates(this); ascolto = false }
+        richiedi(); regolaSensori()
+    }
+    /** L'ultima volta che il telefono ha detto dove siamo, o che glielo si è chiesto. */
+    private var sentito = 0L
+    /**
+     * Chiede la posizione al telefono. Android dimentica la richiesta se l'app è appena stata aggiornata o chiusa a forza e riaperta subito:
+     * perciò, se non arriva più niente, la si ripete. Ripeterla uguale non fa ripartire il GPS.
+     */
+    @SuppressLint("MissingPermission")
+    private fun richiedi() { sentito = SystemClock.elapsedRealtime(); if (!permesso()) return
         // in guida serve un segnale al secondo; a mappa ferma basta molto meno, e il GPS consuma
         val ogni = if (guida != null) 1000L else if (risparmia) 5000L else 2500L
         val tutti = lm.allProviders
         val scelti = listOfNotNull(if (Build.VERSION.SDK_INT >= 31 && LocationManager.FUSED_PROVIDER in tutti) LocationManager.FUSED_PROVIDER else null, LocationManager.GPS_PROVIDER.takeIf { it in tutti }, LocationManager.NETWORK_PROVIDER.takeIf { it in tutti && posizione == null })
         for (n in scelti) { try { lm.getLastKnownLocation(n)?.let { if (posizione == null) onLocationChanged(it) }; lm.requestLocationUpdates(n, ogni, 0f, this) ; ascolto = true } catch (e: Exception) { /* sensore non disponibile */ } }
-        regolaSensori()
     }
     /** Chi sta mostrando PartiOra adesso: lo schermo del telefono, quello dell'auto, o tutti e due. */
     var telefono = false; var auto by mutableStateOf(false)
@@ -958,7 +967,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
 
     private var vera: Location? = null; private var contata: Location? = null
     private var ultimaPrecisa = 0L; private var ultimoGps = 0L; private var declinato = 0L
-    override fun onLocationChanged(l: Location) {
+    override fun onLocationChanged(l: Location) { sentito = SystemClock.elapsedRealtime()
         // un solo sensore per volta: GPS e posizione di rete danno punti diversi e farebbero saltare l'auto avanti e indietro
         val adesso = SystemClock.elapsedRealtime(); if (l.provider == LocationManager.GPS_PROVIDER) { if (!l.hasAccuracy() || l.accuracy <= 40) ultimoGps = adesso } else if (adesso - ultimoGps < 6000) return
         vera = l; if (prova) return
