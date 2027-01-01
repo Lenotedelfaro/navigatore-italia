@@ -20,7 +20,7 @@ application-label:'PartiOra'
 native-code: 'arm64-v8a'
 allineato
 ricevitore
-621c44ed58438fc5ef193340c995e162f71937057b4bd2a53ee48b88a87439f7  uscita/app-arm64-v8a.apk
+ea97fc650ee8beea0784c359d82e8a7ff96382861df23716a7a2fd465faae8f0  uscita/app-arm64-v8a.apk
 == uscita/app-armeabi-v7a.apk
 package: name='it.navigatore.italia' versionCode='63' versionName='2.9.1' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
 targetSdkVersion:'36'
@@ -43,7 +43,7 @@ application-label:'PartiOra'
 native-code: 'armeabi-v7a'
 allineato
 ricevitore
-c0e463ebd0cc84b10d3e1587f9539489ae88727a735f7547b2611cf80d3cfb8b  uscita/app-armeabi-v7a.apk
+5e09278d37d1bffc55b9beab06d3cf493043b4f840f138d138927f26d4c8e44b  uscita/app-armeabi-v7a.apk
 == uscita/app-x86_64.apk
 package: name='it.navigatore.italia' versionCode='63' versionName='2.9.1' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
 targetSdkVersion:'36'
@@ -66,7 +66,7 @@ application-label:'PartiOra'
 native-code: 'x86_64'
 allineato
 ricevitore
-3117cf962cc11329ffce1ecfc149e468f22f338c97be4c1f9a31ec6abc9202dc  uscita/app-x86_64.apk
+989637430429c5c2c037465bad6527245e3009cf06149b109df1a01d1dc357f7  uscita/app-x86_64.apk
 == uscita/nav-arm64-v8a.apk
 package: name='it.navigatore.italia.nav' versionCode='63' versionName='2.9.1' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
 targetSdkVersion:'36'
@@ -89,7 +89,7 @@ application-label:'PartiOra Nav'
 native-code: 'arm64-v8a'
 allineato
 ricevitore
-2d31b295c8e8752be65b6905e0137374c4c42c859048480f309d61aab6ff262c  uscita/nav-arm64-v8a.apk
+ca0cd999f8a4407fb4219652cfd2723555a3895b2b25f358b630f358a0ebd3f8  uscita/nav-arm64-v8a.apk
 == uscita/nav-armeabi-v7a.apk
 package: name='it.navigatore.italia.nav' versionCode='63' versionName='2.9.1' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
 targetSdkVersion:'36'
@@ -112,7 +112,7 @@ application-label:'PartiOra Nav'
 native-code: 'armeabi-v7a'
 allineato
 ricevitore
-8c97db9b598ccd35e53a0cc24aafc7e738a811e65940f7983edc7e470d836e68  uscita/nav-armeabi-v7a.apk
+22bb4896ca96d16a809b3883ededbc24f84147e2fd3834e7cf9da67ef5417b34  uscita/nav-armeabi-v7a.apk
 == uscita/nav-x86_64.apk
 package: name='it.navigatore.italia.nav' versionCode='63' versionName='2.9.1' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
 targetSdkVersion:'36'
@@ -135,4 +135,4 @@ application-label:'PartiOra Nav'
 native-code: 'x86_64'
 allineato
 ricevitore
-2808a821f065e9c07f47397911071f547849a91f5196b28de954c38287a18ac2  uscita/nav-x86_64.apk
+4848756a9027df117876975754dff751bf8511dbc184bdbb23b7d21f597bf4b4  uscita/nav-x86_64.apk
