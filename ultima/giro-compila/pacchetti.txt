@@ -1,0 +1,21 @@
+== uscita/app-x86_64.apk
+package: name='it.navigatore.italia' versionCode='64' versionName='2.10' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+uses-permission: name='android.permission.REQUEST_INSTALL_PACKAGES'
+uses-permission: name='android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+uses-permission: name='android.permission.ACCESS_COARSE_LOCATION'
+uses-permission: name='android.permission.ACCESS_FINE_LOCATION'
+uses-permission: name='android.permission.FOREGROUND_SERVICE'
+uses-permission: name='android.permission.FOREGROUND_SERVICE_LOCATION'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+uses-permission: name='android.permission.RECORD_AUDIO'
+uses-permission: name='android.permission.RECEIVE_BOOT_COMPLETED'
+uses-permission: name='androidx.car.app.NAVIGATION_TEMPLATES'
+uses-permission: name='androidx.car.app.ACCESS_SURFACE'
+uses-permission: name='android.permission.ACCESS_WIFI_STATE'
+uses-permission: name='it.navigatore.italia.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+application-label:'PartiOra'
+allineato
+ricevitore
+NO manca il permesso di aggiornarsi
