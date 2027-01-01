@@ -1,2 +1,2 @@
-NO auto ferma
+SI auto e mappa immobili da fermi, poi ripartono
 SI nessuna chiusura
