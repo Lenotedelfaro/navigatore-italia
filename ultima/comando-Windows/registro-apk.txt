@@ -1,0 +1,60 @@
+w: file:///C:/Users/runneradmin/codice/app/src/main/java/it/navigatore/italia/AutoQuadro.kt:35:185 Elvis operator (?:) always returns the left operand of non-nullable type 'Path'.
+w: file:///C:/Users/runneradmin/codice/app/src/main/java/it/navigatore/italia/AutoQuadro.kt:38:216 Elvis operator (?:) always returns the left operand of non-nullable type 'Path'.
+w: file:///C:/Users/runneradmin/codice/app/src/main/java/it/navigatore/italia/AutoQuadro.kt:43:340 Elvis operator (?:) always returns the left operand of non-nullable type 'Path'.
+w: file:///C:/Users/runneradmin/codice/app/src/main/java/it/navigatore/italia/AutoSchermate.kt:33:8 'class RoutePreviewNavigationTemplate : Any, Template' is deprecated. Deprecated in Java.
+w: file:///C:/Users/runneradmin/codice/app/src/main/java/it/navigatore/italia/AutoSchermate.kt:91:92 The corresponding parameter in the supertype 'DefaultLifecycleObserver' is named 'owner'. This may cause problems when calling this function with named arguments.
+w: file:///C:/Users/runneradmin/codice/app/src/main/java/it/navigatore/italia/AutoSchermate.kt:91:178 The corresponding parameter in the supertype 'DefaultLifecycleObserver' is named 'owner'. This may cause problems when calling this function with named arguments.
+w: file:///C:/Users/runneradmin/codice/app/src/main/java/it/navigatore/italia/AutoSchermate.kt:91:249 The corresponding parameter in the supertype 'DefaultLifecycleObserver' is named 'owner'. This may cause problems when calling this function with named arguments.
+w: file:///C:/Users/runneradmin/codice/app/src/main/java/it/navigatore/italia/AutoSchermate.kt:94:94 'fun setTitle(p0: CharSequence): MessageTemplate.Builder' is deprecated. Deprecated in Java.
+w: file:///C:/Users/runneradmin/codice/app/src/main/java/it/navigatore/italia/AutoSchermate.kt:94:115 'fun setHeaderAction(p0: Action): MessageTemplate.Builder' is deprecated. Deprecated in Java.
+w: file:///C:/Users/runneradmin/codice/app/src/main/java/it/navigatore/italia/AutoSchermate.kt:103:164 'fun setTitle(p0: CharSequence): ListTemplate.Builder' is deprecated. Deprecated in Java.
+w: file:///C:/Users/runneradmin/codice/app/src/main/java/it/navigatore/italia/AutoSchermate.kt:103:181 'fun setHeaderAction(p0: Action): ListTemplate.Builder' is deprecated. Deprecated in Java.
+w: file:///C:/Users/runneradmin/codice/app/src/main/java/it/navigatore/italia/AutoSchermate.kt:105:273 Unnecessary non-null assertion (!!) on a non-null receiver of type '(Int) -> Unit'.
+w: file:///C:/Users/runneradmin/codice/app/src/main/java/it/navigatore/italia/AutoSchermate.kt:108:49 'fun setActionStrip(p0: ActionStrip): ListTemplate.Builder' is deprecated. Deprecated in Java.
+w: file:///C:/Users/runneradmin/codice/app/src/main/java/it/navigatore/italia/AutoSchermate.kt:111:191 'fun setTitle(p0: CharSequence): MessageTemplate.Builder' is deprecated. Deprecated in Java.
+w: file:///C:/Users/runneradmin/codice/app/src/main/java/it/navigatore/italia/AutoSchermate.kt:111:208 'fun setHeaderAction(p0: Action): MessageTemplate.Builder' is deprecated. Deprecated in Java.
+w: file:///C:/Users/runneradmin/codice/app/src/main/java/it/navigatore/italia/AutoSchermate.kt:125:159 'fun setTitle(p0: CharSequence): MessageTemplate.Builder' is deprecated. Deprecated in Java.
+w: file:///C:/Users/runneradmin/codice/app/src/main/java/it/navigatore/italia/AutoSchermate.kt:125:180 'fun setHeaderAction(p0: Action): MessageTemplate.Builder' is deprecated. Deprecated in Java.
+w: file:///C:/Users/runneradmin/codice/app/src/main/java/it/navigatore/italia/AutoSchermate.kt:132:91 The corresponding parameter in the supertype 'DefaultLifecycleObserver' is named 'owner'. This may cause problems when calling this function with named arguments.
+w: file:///C:/Users/runneradmin/codice/app/src/main/java/it/navigatore/italia/AutoSchermate.kt:132:237 The corresponding parameter in the supertype 'DefaultLifecycleObserver' is named 'owner'. This may cause problems when calling this function with named arguments.
+w: file:///C:/Users/runneradmin/codice/app/src/main/java/it/navigatore/italia/AutoSchermate.kt:190:50 'fun setTitle(p0: CharSequence): PaneTemplate.Builder' is deprecated. Deprecated in Java.
+w: file:///C:/Users/runneradmin/codice/app/src/main/java/it/navigatore/italia/AutoSchermate.kt:190:87 'fun setHeaderAction(p0: Action): PaneTemplate.Builder' is deprecated. Deprecated in Java.
+w: file:///C:/Users/runneradmin/codice/app/src/main/java/it/navigatore/italia/AutoSchermate.kt:213:17 'class RoutePreviewNavigationTemplate : Any, Template' is deprecated. Deprecated in Java.
+w: file:///C:/Users/runneradmin/codice/app/src/main/java/it/navigatore/italia/AutoSchermate.kt:213:58 'fun setTitle(p0: CharSequence): RoutePreviewNavigationTemplate.Builder' is deprecated. Deprecated in Java.
+w: file:///C:/Users/runneradmin/codice/app/src/main/java/it/navigatore/italia/AutoSchermate.kt:213:75 'fun setHeaderAction(p0: Action): RoutePreviewNavigationTemplate.Builder' is deprecated. Deprecated in Java.
+w: file:///C:/Users/runneradmin/codice/app/src/main/java/it/navigatore/italia/AutoSchermate.kt:292:395 'fun setTitle(p0: CharSequence): PaneTemplate.Builder' is deprecated. Deprecated in Java.
+w: file:///C:/Users/runneradmin/codice/app/src/main/java/it/navigatore/italia/AutoSchermate.kt:292:434 'fun setHeaderAction(p0: Action): PaneTemplate.Builder' is deprecated. Deprecated in Java.
+w: file:///C:/Users/runneradmin/codice/app/src/main/java/it/navigatore/italia/AutoService.kt:85:90 The corresponding parameter in the supertype 'DefaultLifecycleObserver' is named 'owner'. This may cause problems when calling this function with named arguments.
+w: file:///C:/Users/runneradmin/codice/app/src/main/java/it/navigatore/italia/MainActivity.kt:23:27 The corresponding parameter in the supertype 'ComponentActivity' is named 'savedInstanceState'. This may cause problems when calling this function with named arguments.
+w: file:///C:/Users/runneradmin/codice/app/src/main/java/it/navigatore/italia/MainActivity.kt:45:30 The corresponding parameter in the supertype 'ComponentActivity' is named 'intent'. This may cause problems when calling this function with named arguments.
+w: file:///C:/Users/runneradmin/codice/app/src/main/java/it/navigatore/italia/MappaView.kt:336:66 Unnecessary non-null assertion (!!) on a non-null receiver of type 'NavEngine'.
+w: file:///C:/Users/runneradmin/codice/app/src/main/java/it/navigatore/italia/MappaView.kt:339:62 Unnecessary non-null assertion (!!) on a non-null receiver of type 'NavEngine'.
+w: file:///C:/Users/runneradmin/codice/app/src/main/java/it/navigatore/italia/Motore.kt:830:94 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Deferred<Result<Planner.Result>>'.
+w: file:///C:/Users/runneradmin/codice/app/src/main/java/it/navigatore/italia/Motore.kt:833:166 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Deferred<Result<Planner.Result>>'.
+w: file:///C:/Users/runneradmin/codice/app/src/main/java/it/navigatore/italia/Motore.kt:834:50 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Deferred<Result<Planner.Result>>'.
+w: file:///C:/Users/runneradmin/codice/app/src/main/java/it/navigatore/italia/Motore.kt:861:379 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Motore.Strategia'.
+w: file:///C:/Users/runneradmin/codice/app/src/main/java/it/navigatore/italia/Motore.kt:883:279 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Posizione'.
+w: file:///C:/Users/runneradmin/codice/app/src/main/java/it/navigatore/italia/Motore.kt:883:341 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Posizione'.
+w: file:///C:/Users/runneradmin/codice/app/src/main/java/it/navigatore/italia/Pericoli.kt:51:24 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Tornanti.Discesa'.
+w: file:///C:/Users/runneradmin/codice/app/src/main/java/it/navigatore/italia/SchermateItinerari.kt:87:119 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Luogo'.
+
+> Task :app:compileSitoReleaseJavaWithJavac
+> Task :app:mergeSitoReleaseGeneratedProguardFiles
+> Task :app:processSitoReleaseJavaRes
+> Task :app:expandSitoReleaseArtProfileWildcards
+> Task :app:mergeSitoReleaseJavaResource
+> Task :app:produceSitoReleaseComposeMapping
+> Task :app:reportSitoReleaseComposeMappingErrors
+> Task :app:minifySitoReleaseWithR8
+> Task :app:mergeSitoReleaseComposeMapping
+> Task :app:compileSitoReleaseArtProfile
+> Task :app:convertShrunkResourcesToBinarySitoRelease
+> Task :app:optimizeSitoReleaseResources
+> Task :app:packageSitoRelease
+> Task :app:createSitoReleaseApkListingFileRedirect
+> Task :app:assembleSitoRelease
+
+[Incubating] Problems report is available at: file:///C:/Users/runneradmin/codice/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 6m 2s
+52 actionable tasks: 52 executed

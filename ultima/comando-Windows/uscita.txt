@@ -2,31 +2,39 @@ PartiOra 2.13, numero 67
 
 == 1 di 5: strumenti
    scarico Java (circa 200 MB)
-#=#=#                                                                          ##O#-#                                                                         ##O=#  #                                                                       ##                                                                         3.1%###########                                                               16.0%################                                                          22.3%###################                                                       27.4%###########################                                               38.2%###################################                                       48.9%#######################################                                   55.4%###################################################                       71.5%#########################################################                 80.4%##############################################################            87.0%#################################################################         90.3%######################################################################## 100.0%
-   scarico commandlinetools-win-17093898_latest.zip
-                                                                           0.2%##########                                                                14.3%######################                                                    31.6%#####################################                                     52.2%#################################################                         68.4%#############################################################             85.9%######################################################################## 100.0%
+#=#=#                                                                          ##O#-#                                                                         #############                                                             18.1%################################                                          44.8%##################################################                        70.0%###################################################################       93.8%######################################################################## 100.0%
    Gli strumenti Android sono di Google, che chiede di accettare le sue condizioni:
    https://developer.android.com/studio/terms
-   Se le accetti scrivi SI e premi Invio:    scarico gli strumenti Android (circa 300 MB)
-WARNING: The SDK Manager CLI tool (sdkmanager) is deprecated. Android CLI will be used instead.
-The 'android' binary can also be found in the cmdline-tools directory, and 'android sdk' is the replacement for 'sdkmanager'.
-To learn more about the Android CLI and how to use it, see the documentation (https://d.android.com/tools/agents/android-cli)
+   Se le accetti scrivi SI e premi Invio:    scarico win32-x64-0.28.2.tgz
+######################################################################## 100.0%
+   pronti
 
-Tip: For the best experience using Android CLI with agents, we strongly recommend running android init to install the necessary skills and resources.
+== 2 di 5: chiavi
+   chiave dell’app (APK e aggiornamento.zip): NON È QUELLA VERA
+   chiave di Google Play (AAB): NON È QUELLA VERA
+   Le chiavi vanno nella cartella C:\Users\runneradmin\PartiOra-chiavi
+   Senza quelle vere l’app esce come PROVA: non si installa sopra quella che hai, e Google Play la rifiuta.
+   Scrivi PROVA per continuare lo stesso, oppure Invio per fermarti: 
+== 3 di 5: APK e aggiornamento.zip
+   :app:assembleSitoRelease: la prima volta ci vogliono anche 10 o 15 minuti, poi pochi
+   fatto in 6.1 minuti
+   aggiornamento.zip fatto
 
-Downloading Android CLI...
-Unpacking embedded installation...
+== 4 di 5: AAB per Google Play
+   :app:bundlePlayRelease: la prima volta ci vogliono anche 10 o 15 minuti, poi pochi
+   fatto in 2.4 minuti
 
-Terms of Service and License Agreement for the Android Software Development Kit
+== 5 di 5: pagina web
+   fatta
 
-https://developer.android.com/studio/terms
+TUTTO FATTO in 8.7 minuti. I file sono in:
+C:\Users\runneradmin\codice\consegna\PartiOra-2.13
 
-Google collects usage data for the Android CLI, such as commands, sub-commands, and flags used. This data does not include custom parameters or identifiable information. This information helps improve the tool and is collected in accordance with Google's Privacy Policy.
-
-https://policies.google.com/privacy
-
-Disable Android CLI metrics collection by using the --no-metrics flag.
-
-Tip: For the best experience using Android CLI with agents, we strongly recommend running android init to install the necessary skills and resources.
-
-MI FERMO: gli strumenti Android non si sono scaricati: platforms;android-36, build-tools;36.0.0, build-tools;35.0.0
+      0.1 MB  altri-file-del-sito/api.php
+      0.0 MB  altri-file-del-sito/partiora-sw.js
+      0.0 MB  altri-file-del-sito/privacy.html
+      7.8 MB  partiora.html
+     32.0 MB  PROVA-aggiornamento.zip
+     37.1 MB  PROVA-PartiOra-2.13-autoradio-32bit.apk
+     43.5 MB  PROVA-PartiOra-2.13.aab
+     42.0 MB  PROVA-PartiOra-2.13.apk

@@ -1,6 +1,9 @@
-Traceback (most recent call last):
-  File "<stdin>", line 2, in <module>
-  File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\pathlib.py", line 1056, in iterdir
-    for name in os.listdir(self):
-                ^^^^^^^^^^^^^^^^
-FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\runneradmin\\codice\\consegna'
+pagina 7796245 peso scritto 07796240 a capo di Windows 0 segnaposto []
+pezzi 49 impronta 89595ed4c6a1cab1 barre storte 0
+resto 74a0bdb930aecca7
+PROVA-aggiornamento.zip {
+ "codice": 67,
+ "nome": "2.13",
+ "contenuti": 0,
+ "data": "2027-01-01",
+ "novita": "Con l'auto ferma e senza percorso la mappa non gira più quando muovi il telefono, e al chiuso l'auto non parte più
