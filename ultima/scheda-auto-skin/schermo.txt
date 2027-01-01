@@ -1,0 +1,5 @@
+Physical size: 1920x1080
+Physical density: 160
+com.google.android.apps.automotive.templates.host
+com.google.android.apps.automotive.templates.host.googlecarui.rro
+it-IT
