@@ -1,0 +1,20 @@
+name: Solo il video
+on: { push: { branches: [prova-25] } }
+permissions: { contents: write, actions: read }
+jobs:
+  telefono:
+    if: ${{ contains(github.event.head_commit.message, 'solo il video') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env: { TOKEN: '${{ github.token }}' }
+    strategy: { fail-fast: false, matrix: { parte: [video] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: app-Play, path: sito, run-id: '53110342691', github-token: '${{ github.token }}' }
+      - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        env: { MISURA: "${{ matrix.parte == 'video' && '720x1600' || '1080x2400' }}", PUNTI: "${{ matrix.parte == 'video' && '280' || '420' }}" }
+        with: { api-level: 34, target: google_apis, arch: x86_64, profile: pixel_6, ram-size: 6144M, cores: 4, disk-size: 9G, disable-animations: "${{ matrix.parte != 'video' }}", emulator-options: '-no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none', script: 'PARTE=${{ matrix.parte }} sh tools/foto-scheda.sh' }
+      - if: always()
+        run: cp -r schermate "$RUNNER_TEMP/s" && bash tools/consegna-esiti.sh "$RUNNER_TEMP/s" scheda-${{ matrix.parte }}

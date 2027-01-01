@@ -31,11 +31,12 @@ import re,sys;t=open('o.xml').read();m=[x[-4:] for x in re.findall(r'(?:text|con
 print((int(m[-1][0])+int(m[-1][2]))//2,(int(m[-1][1])+int(m[-1][3]))//2) if m else None" "$1" 2>/dev/null); [ -n "$P" ] && [ "$P" != None ] && { echo "$P"; return; }; sleep 2; done; echo "$2"; }
 tocca() { adb shell input tap $1; }
 prepara() { apri $G --es batteria sempre --es fase video --ez raccolte true; sleep 35; barra; }
-prepara; tocca "300 155"; sleep 3; adb shell input text via%sstalingrado%sbologna; sleep 7; foto v1-cerca; tocca "250 255"; sleep 14; foto v2-itinerari; PARTI=$(dove "Parti" "160 1190"); cp o.xml schermate/v2.xml; tocca "$PARTI"; sleep 12; foto v3-guida; FERMA=$(dove "Ferma" "620 1490"); cp o.xml schermate/v3.xml
+prepara; tocca "300 155"; sleep 3; adb shell input text via%sstalingrado; sleep 7; foto v1-cerca; tocca "250 255"; sleep 14; foto v2-itinerari; PARTI=$(dove "Parti" "160 1190"); cp o.xml schermate/v2.xml; tocca "$PARTI"; sleep 12; foto v3-guida; FERMA=$(dove "Ferma" "620 1490"); cp o.xml schermate/v3.xml
 adb shell input keyevent KEYCODE_HOME; sleep 4; adb shell cmd statusbar expand-notifications; sleep 3; foto v4-notifica; dove nulla > /dev/null; NOTA="340 573"; cp o.xml schermate/v4.xml; tocca "$NOTA"; sleep 5; foto v5-tornata; tocca "$FERMA"; sleep 2; foto v6-ferma; SI=$(dove "Ferma" "500 900"); cp o.xml schermate/v6.xml; tocca "$SI"; sleep 3; foto v7-fine
 echo "parti $PARTI, ferma $FERMA, nota $NOTA, si $SI" | tee schermate/punti.txt
-prepara; (timeout 100 "$ADB" shell screenrecord --time-limit 75 --bit-rate 6000000 /sdcard/v.mp4) & sleep 3
-tocca "300 155"; sleep 2; adb shell input text via%sstalingrado%sbologna; sleep 5; tocca "250 255"; sleep 9; tocca "$PARTI"; sleep 16; adb shell input keyevent KEYCODE_HOME; sleep 5; adb shell cmd statusbar expand-notifications; sleep 7; tocca "$NOTA"; sleep 8; tocca "$FERMA"; sleep 3; tocca "$SI"; sleep 4
+for k in $(adb shell cmd notification list | tr -d '\r' | grep '|android|'); do adb shell "cmd notification snooze --for 7200000 '$k'"; done
+prepara; (timeout 100 "$ADB" shell screenrecord --time-limit 80 --bit-rate 6000000 /sdcard/v.mp4) & sleep 3
+tocca "300 155"; sleep 2; adb shell input text via%sstalingrado; sleep 5; tocca "250 255"; sleep 8; PARTI=$(dove "Parti" "$PARTI"); cp o.xml schermate/v8.xml; tocca "$PARTI"; sleep 16; adb shell input keyevent KEYCODE_HOME; sleep 5; adb shell cmd statusbar expand-notifications; sleep 7; tocca "$NOTA"; sleep 8; tocca "$FERMA"; sleep 3; tocca "$SI"; sleep 4
 adb shell pkill -INT screenrecord; sleep 4; adb pull /sdcard/v.mp4 schermate/video.mp4; ls -l schermate/video.mp4;;
 esac
 adb logcat -d | grep -iE "AndroidRuntime|FATAL|navigatore" | tail -200 > schermate/registro.txt; adb logcat -b crash -d | tail -40 > schermate/chiusura.txt; exit 0
