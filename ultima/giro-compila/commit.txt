@@ -1,1 +1,1 @@
-3c05e9f PartiOra 2.10: viaggi e statistiche su Google Drive, conto di quello che è salvato, un solo file con tutti i dati
+1e2592c Aggiornamento dal sito: se il file scaricato si rovina per uno spegnimento improvviso l'app lo scarta e lo riscarica
