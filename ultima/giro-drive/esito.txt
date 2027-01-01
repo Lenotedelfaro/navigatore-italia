@@ -1,9 +1,8 @@
-SI dal file della pagina web torna tutto
-SI la seconda volta non raddoppia
+NO file della pagina web
+NO seconda volta
 SI senza il sì i viaggi non vanno su Drive, le manutenzioni sì
-SI viaggi e manutenzioni su Drive
+NO viaggi su Drive
 SI il riscontro torna
-SI arriva quello che si è fatto altrove
-non trovo Save
-NO file con tutto
+NO dati dell'altro dispositivo
+SI file con tutto salvato
 SI nessuna chiusura

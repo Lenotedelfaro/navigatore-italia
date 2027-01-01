@@ -1,0 +1,37 @@
+{
+ "app": "partiora-dati",
+ "v": 1,
+ "versione": "2.10",
+ "salvato": "2027-01-01T09:28:30.954319Z",
+ "luoghi": [],
+ "veicoli": {
+  "app": "partiora-veicoli",
+  "v": 1,
+  "versione": "2.10",
+  "salvato": "2027-01-01T09:28:30.954513Z",
+  "veicoli": [],
+  "spese": [],
+  "costi": {}
+ },
+ "copia": {
+  "tolti": {},
+  "viaggi": [],
+  "vuoto": 0,
+  "azzerato": 0,
+  "diari": {
+   "48efe13db952e160": {
+    "t": 1,
+    "dal": 0,
+    "mesi": {},
+    "comuni": {}
+   }
+  },
+  "zone": {
+   "48efe13db952e160": {
+    "t": 1,
+    "che": "app",
+    "l": []
+   }
+  }
+ }
+}
