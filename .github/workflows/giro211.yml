@@ -79,7 +79,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { cache-read-only: false }
       - run: |
-          set -o pipefail; mkdir -p "$RUNNER_TEMP/f" sito; cd app; ./gradlew :app:assembleVetturaRelease --stacktrace 2>&1 | tee compila.log || { grep -E '^e: |error:|FAILURE|What went wrong|Could not|Execution failed|Missing class' -A2 compila.log | cut -c1-400 | head -150 > "$RUNNER_TEMP/f/errori.txt"; cd ..; bash officina/tools/consegna-esiti.sh "$RUNNER_TEMP/f" giro-vettura; exit 1; }
+          set -o pipefail; mkdir -p "$RUNNER_TEMP/f" sito; cd app; python3 - <<'P'
+          p='app/src/main/java/it/navigatore/italia/AutoSchermate.kt'; t=open(p).read(); a='s.mostrata(this)\n'; assert t.count(a)==1; t=t.replace(a,'s.mostrata(this); android.util.Log.i("navigatore", "auto: modello ${javaClass.simpleName} ${t?.javaClass?.simpleName} ${m.guida != null}")\n'); open(p,'w').write(t)
+          P
+          ./gradlew :app:assembleVetturaRelease --stacktrace 2>&1 | tee compila.log || { grep -E '^e: |error:|FAILURE|What went wrong|Could not|Execution failed|Missing class' -A2 compila.log | cut -c1-400 | head -150 > "$RUNNER_TEMP/f/errori.txt"; cd ..; bash officina/tools/consegna-esiti.sh "$RUNNER_TEMP/f" giro-vettura; exit 1; }
           cp app/build/outputs/apk/vettura/release/*x86_64*.apk ../sito/PartiOra-vettura.apk
       - uses: actions/upload-artifact@v4
         with: { name: giro-vettura, path: sito, retention-days: 1 }
@@ -88,7 +91,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env: { TOKEN: '${{ github.token }}' }
-    strategy: { fail-fast: false, matrix: { include: [ { parte: richieste, s: '33' }, { parte: richieste, s: '34-ext9' }, { parte: viaggio, s: '33' } ] } }
+    strategy: { fail-fast: false, matrix: { include: [ { parte: solodrive, s: '33' }, { parte: solotocco, s: '33' }, { parte: richieste, s: '33' } ] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4

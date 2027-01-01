@@ -10,6 +10,8 @@ foto() { timeout -k 5 40 "$ADB" exec-out screencap -p > schermate/$1.png || { sl
 python3 -I -c "import sys;p=sys.argv[1];b=open(p,'rb').read();i=b.find(b'\x89PNG');i>0 and open(p,'wb').write(b[i:])" schermate/$1.png; }
 adb shell am start --user $U -n $A/androidx.car.app.activity.CarAppActivity --es passo inizio > /dev/null 2>&1; sleep 45; foto 0-inizio
 case $PARTE in
+solodrive) passo geo:44.5100,11.3600 24; adb shell dumpsys activity service $A/.AutoService AUTO_DRIVE > /dev/null 2>&1; sleep 25; foto 1-senza-tocco; sleep 15; foto 2-senza-tocco;;
+solotocco) passo geo:44.5100,11.3600 24; adb shell input tap 116 305; sleep 25; foto 1-solo-tocco; passo ferma 5; adb shell input tap 202 535; sleep 8; foto 2-fermata; passo geo:44.5100,11.3600 24; adb shell dumpsys activity service $A/.AutoService AUTO_DRIVE > /dev/null 2>&1; adb shell input tap 116 305; sleep 25; foto 3-insieme; sleep 12; foto 4-insieme;;
 casa) n=2; for g in vicini:benzinai posti cerca: cerca:stazione_bologna opzioni viaggiare aspetto punti veicoli esempi griglia punto pieno; do passo $g 9; foto "$n-$(echo $g | tr -d ':')"; passo indietro 2; [ $g = viaggiare ] || passo torna 2; n=$((n+1)); done
 # si guarda un'altra app e si torna: la mappa deve esserci subito
 adb shell input keyevent KEYCODE_HOME; sleep 6; foto 20-altra-app; adb shell am start --user $U -n $A/androidx.car.app.activity.CarAppActivity > /dev/null 2>&1; sleep 4; foto 21-tornata
