@@ -1,7 +1,7 @@
 dimentica: e: flg=0x400000 (has extras) }
 Broadcast completed: result=0
-parte alle 13:24:22
-fine alle 13:24:50
-punti cambiati da fermo, per cento: 0.00 0.00 0.00 0.00 0.00 ; in marcia: 47.6
-dopo dieci secondi: 27.3
+parte alle 13:41:23
+fine alle 13:41:51
+punti cambiati da fermo, per cento: 0.00 0.00 0.00 0.00 0.00 ; in marcia: 48.5
+dopo dieci secondi: 33.0
 FERMA
