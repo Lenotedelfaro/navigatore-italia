@@ -1,7 +1,900 @@
-Drop box contents: 63 entries
+Drop box contents: 65 entries
 Max entries: 1000
 Low priority rate limit period: 2000 ms
 Low priority tags: {data_app_wtf, keymaster, system_server_wtf, system_app_strictmode, system_app_wtf, system_server_strictmode, data_app_strictmode, netstats}
 Searching for: data_app_anr
 
-(No entries found.)
+========================================
+2027-01-01 13:19:10 data_app_anr (compressed text, 23404 bytes)
+Process: it.navigatore.italia
+PID: 3536
+UID: 1010233
+Frozen: false
+Flags: 0x20983e44
+Package: it.navigatore.italia v65 (2.11)
+Foreground: Yes
+Process-Runtime: 112386
+Activity: it.navigatore.italia/androidx.car.app.activity.CarAppActivity
+ErrorId: 37e973d0-51d6-4500-abcd-fb7389c0288c
+Build: google/sdk_gcar_x86_64/emulator_car64_x86_64:14/UAA1.250512.001.A1/17031044:userdebug/dev-keys
+Loading-Progress: 1.0
+Dropped-Count: 0
+
+----- Output from /proc/pressure/memory -----
+some avg10=0.08 avg60=0.02 avg300=0.00 total=35173
+full avg10=0.00 avg60=0.00 avg300=0.00 total=15583
+----- End output from /proc/pressure/memory -----
+----- Output from /proc/pressure/cpu -----
+some avg10=30.45 avg60=29.89 avg300=14.92 total=57870497
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+----- End output from /proc/pressure/cpu -----
+----- Output from /proc/pressure/io -----
+some avg10=2.36 avg60=2.94 avg300=2.04 total=8957112
+full avg10=0.00 avg60=0.30 avg300=0.28 total=1591391
+----- End output from /proc/pressure/io -----
+
+CPU usage from 114184ms to -3ms ago (2027-01-01 13:17:13.713 to 2027-01-01 13:19:07.900):
+  14% 663/system_server: 8.4% user + 5.9% kernel / faults: 105043 minor 16 major
+  9.8% 430/android.hardware.graphics.composer3-service.ranchu: 0.2% user + 9.5% kernel / faults: 2 minor
+  6.9% 1384/com.google.android.gms.persistent: 4.6% user + 2.3% kernel / faults: 105046 minor 88 major
+  6.4% 1462/com.google.android.carassistant:interactor: 4.2% user + 2.1% kernel / faults: 38751 minor 188 major
+  6.2% 1221/com.google.android.gms.persistent: 4.2% user + 1.9% kernel / faults: 102880 minor 58 major
+  4.9% 2388/com.google.android.carassistant:search: 3% user + 1.8% kernel / faults: 89701 minor 1476 major
+  4.7% 1427/com.google.android.gms: 3.4% user + 1.3% kernel / faults: 74565 minor 83 major
+  4.6% 471/surfaceflinger: 0.6% user + 4% kernel / faults: 811 minor 1 major
+  4.1% 1633/com.google.android.gms: 2.8% user + 1.2% kernel / faults: 62982 minor 821 major
+  3.8% 2269/com.google.android.apps.automotive.templates.host:renderer_service: 1.8% user + 1.9% kernel / faults: 69378 minor 1200 major
+67% TOTAL: 19% user + 41% kernel + 0.8% iowait + 4.9% irq + 1% softirq
+Subject: Input dispatching timed out (e3d124d it.navigatore.italia/androidx.car.app.activity.CarAppActivity (server) is not responding. Waited 5000ms for FocusEvent(hasFocus=false)).
+RssHwmKb: 474728
+RssKb: 403048
+RssAnonKb: 281372
+RssShmemKb: 1724
+VmSwapKb: 0
+
+
+--- CriticalEventLog ---
+capacity: 20
+timestamp_ms: 1798809547899
+window_ms: 300000
+
+----- dumping pid: 3536 at 138422
+
+----- pid 3536 at 2027-01-01 13:19:07.804403114+0000 -----
+Cmd line: it.navigatore.italia
+Build fingerprint: 'google/sdk_gcar_x86_64/emulator_car64_x86_64:14/UAA1.250512.001.A1/17031044:userdebug/dev-keys'
+ABI: 'x86_64'
+Build type: optimized
+suspend all histogram:	Sum: 380.104ms 99% C.I. 0.022ms-213.278ms Avg: 8.087ms Max: 247.101ms
+DALVIK THREADS (89):
+"main" prio=5 tid=1 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x71ecff68 self=0x73f2e6404be0
+  | sysTid=3536 nice=-4 cgrp=top-app sched=0/0 handle=0x73f53d4e54f8
+  | state=S schedstat=( 6124944370 8451474204 10552 ) utm=123 stm=488 core=1 HZ=100
+  | stack=0x7ffedea8a000-0x7ffedea8c000 stackSize=8188KB
+  | held mutexes=
+  native: #03 pc 00955b11  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (std::__ndk1::condition_variable::wait+17) (BuildId: f5c83e5a4fd0
+  native: #04 pc 009562ba  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (std::__ndk1::__assoc_sub_state::__sub_wait+42) (BuildId: f5c83e5
+  native: #05 pc 0059784c  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  native: #06 pc 0058b7f8  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  native: #07 pc 0058b704  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (mln::android::AndroidRendererFrontend::querySourceFeatures const
+  native: #08 pc 006a3c9a  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (mln::android::VectorSource::querySourceFeatures+346) (BuildId: f
+  native: #09 pc 006a4e54  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (auto jni::NativeMethodMaker<jni::Unique<jni::Array<jni::Object<m
+  native: #10 pc 006a4f03  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (auto auto jni::MakeNativeMethod<auto jni::NativeMethodMaker<jni:
+  native: #11 pc 00391bcb  /apex/com.android.art/lib64/libart.so (art_quick_generic_jni_trampoline+219) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #12 pc 0036fc6d  /apex/com.android.art/lib64/libart.so (nterp_helper+3837) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #13 pc 002c7cf4  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (org.maplibre.android.style.sources.VectorSource.querySourceFeatures+32)
+  native: #14 pc 0036fc08  /apex/com.android.art/lib64/libart.so (nterp_helper+3736) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #15 pc 003af4a4  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (z5.z3.e+192)
+  native: #16 pc 0036f61c  /apex/com.android.art/lib64/libart.so (nterp_helper+2220) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #17 pc 00160bf2  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (b0.y.invoke+470)
+  native: #18 pc 00370965  /apex/com.android.art/lib64/libart.so (nterp_helper+7157) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #19 pc 003bb97c  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (z5.h4.invokeSuspend+364)
+  native: #20 pc 0036fc08  /apex/com.android.art/lib64/libart.so (nterp_helper+3736) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #21 pc 0023fcf6  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (g6.a.resumeWith+14)
+  native: #22 pc 00370965  /apex/com.android.art/lib64/libart.so (nterp_helper+7157) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #23 pc 00384ab4  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (y6.z.y+104)
+  native: #24 pc 0036eda8  /apex/com.android.art/lib64/libart.so (nterp_helper+56) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #25 pc 003831c8  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (y6.k.m+224)
+  native: #26 pc 0036fc08  /apex/com.android.art/lib64/libart.so (nterp_helper+3736) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #27 pc 003835c4  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (y6.k.B+64)
+  native: #28 pc 0036fc08  /apex/com.android.art/lib64/libart.so (nterp_helper+3736) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #29 pc 0038367e  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (y6.k.C+50)
+  native: #30 pc 0036fc08  /apex/com.android.art/lib64/libart.so (nterp_helper+3736) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  at org.maplibre.android.style.sources.VectorSource.querySourceFeatures(Native method)
+  at org.maplibre.android.style.sources.VectorSource.querySourceFeatures(r8-map-id-b9f36c2fea1889b705371b15a8fe8898d0cb65edf93d4e01e63589dd167adc44:2)
+  at z5.z3.e(r8-map-id-b9f36c2fea1889b705371b15a8fe8898d0cb65edf93d4e01e63589dd167adc44:97)
+  at b0.y.invoke(r8-map-id-b9f36c2fea1889b705371b15a8fe8898d0cb65edf93d4e01e63589dd167adc44:236)
+  at z5.h4.invokeSuspend(r8-map-id-b9f36c2fea1889b705371b15a8fe8898d0cb65edf93d4e01e63589dd167adc44:183)
+  at g6.a.resumeWith(r8-map-id-b9f36c2fea1889b705371b15a8fe8898d0cb65edf93d4e01e63589dd167adc44:8)
+  at y6.z.y(r8-map-id-b9f36c2fea1889b705371b15a8fe8898d0cb65edf93d4e01e63589dd167adc44:53)
+  at y6.k.m(r8-map-id-b9f36c2fea1889b705371b15a8fe8898d0cb65edf93d4e01e63589dd167adc44:113)
+  at y6.k.B(r8-map-id-b9f36c2fea1889b705371b15a8fe8898d0cb65edf93d4e01e63589dd167adc44:33)
+  at y6.k.C(r8-map-id-b9f36c2fea1889b705371b15a8fe8898d0cb65edf93d4e01e63589dd167adc44:26)
+  at d.j.run(r8-map-id-b9f36c2fea1889b705371b15a8fe8898d0cb65edf93d4e01e63589dd167adc44:14)
+  at android.os.Handler.handleCallback(Handler.java:958)
+  at android.os.Handler.dispatchMessage(Handler.java:99)
+  at android.os.Looper.loopOnce(Looper.java:205)
+  at android.os.Looper.loop(Looper.java:294)
+  at android.app.ActivityThread.main(ActivityThread.java:8253)
+  at java.lang.reflect.Method.invoke(Native method)
+  at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+  at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+
+"ReferenceQueueDaemon" daemon prio=5 tid=8 Waiting
+  | group="system" sCount=1 ucsCount=0 flags=1 obj=0x14480c50 self=0x73f2e642cb90
+  | sysTid=3546 nice=4 cgrp=top-app sched=0/0 handle=0x73f21d246cf0
+  | state=S schedstat=( 33292687 94275052 56 ) utm=0 stm=2 core=0 HZ=100
+  | stack=0x73f21d144000-0x73f21d146000 stackSize=1035KB
+  | held mutexes=
+  at java.lang.Object.wait(Native method)
+  - waiting on <0x0c20387c> (a java.lang.Class<java.lang.ref.ReferenceQueue>)
+  at java.lang.Object.wait(Object.java:386)
+  at java.lang.Object.wait(Object.java:524)
+  at java.lang.Daemons$ReferenceQueueDaemon.runInternal(Daemons.java:239)
+  - locked <0x0c20387c> (a java.lang.Class<java.lang.ref.ReferenceQueue>)
+  at java.lang.Daemons$Daemon.run(Daemons.java:145)
+  at java.lang.Thread.run(Thread.java:1012)
+
+"FinalizerDaemon" daemon prio=5 tid=12 Waiting
+  | group="system" sCount=1 ucsCount=0 flags=1 obj=0x14480db8 self=0x73f2e6431f00
+  | sysTid=3547 nice=4 cgrp=top-app sched=0/0 handle=0x73f21d13dcf0
+  | state=S schedstat=( 36781847 95285687 72 ) utm=0 stm=2 core=1 HZ=100
+  | stack=0x73f21d03b000-0x73f21d03d000 stackSize=1035KB
+  | held mutexes=
+  at java.lang.Object.wait(Native method)
+  - waiting on <0x06d60505> (a java.lang.Object)
+  at java.lang.Object.wait(Object.java:386)
+  at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:210)
+  - locked <0x06d60505> (a java.lang.Object)
+  at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:231)
+  at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:309)
+  at java.lang.Daemons$Daemon.run(Daemons.java:145)
+  at java.lang.Thread.run(Thread.java:1012)
+
+"FinalizerWatchdogDaemon" daemon prio=5 tid=14 Waiting
+  | group="system" sCount=1 ucsCount=0 flags=1 obj=0x14480ea8 self=0x73f2e64356a0
+  | sysTid=3548 nice=4 cgrp=top-app sched=0/0 handle=0x73f21d034cf0
+  | state=S schedstat=( 311280 60795175 14 ) utm=0 stm=0 core=3 HZ=100
+  | stack=0x73f21cf32000-0x73f21cf34000 stackSize=1035KB
+  | held mutexes=
+  at java.lang.Object.wait(Native method)
+  - waiting on <0x0585d95a> (a java.lang.Daemons$FinalizerWatchdogDaemon)
+  at java.lang.Object.wait(Object.java:386)
+  at java.lang.Object.wait(Object.java:524)
+  at java.lang.Daemons$FinalizerWatchdogDaemon.sleepUntilNeeded(Daemons.java:428)
+  - locked <0x0585d95a> (a java.lang.Daemons$FinalizerWatchdogDaemon)
+  at java.lang.Daemons$FinalizerWatchdogDaemon.runInternal(Daemons.java:408)
+  at java.lang.Daemons$Daemon.run(Daemons.java:145)
+  at java.lang.Thread.run(Thread.java:1012)
+
+"Okio Watchdog" daemon prio=5 tid=35 Waiting
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x12e80418 self=0x73f2e649a3c0
+  | sysTid=4318 nice=0 cgrp=top-app sched=0/0 handle=0x73f207c0bcf0
+  | state=S schedstat=( 3259991 329790399 368 ) utm=0 stm=0 core=3 HZ=100
+  | stack=0x73f207b09000-0x73f207b0b000 stackSize=1035KB
+  | held mutexes=
+  at java.lang.Object.wait(Native method)
+  - waiting on <0x0b36ec81> (a java.lang.Class<com.android.okhttp.okio.AsyncTimeout>)
+  at java.lang.Object.wait(Object.java:386)
+  at java.lang.Object.wait(Object.java:524)
+  at com.android.okhttp.okio.AsyncTimeout.awaitTimeout(AsyncTimeout.java:313)
+  - locked <0x0b36ec81> (a java.lang.Class<com.android.okhttp.okio.AsyncTimeout>)
+  at com.android.okhttp.okio.AsyncTimeout.access$000(AsyncTimeout.java:42)
+  at com.android.okhttp.okio.AsyncTimeout$Watchdog.run(AsyncTimeout.java:288)
+
+"sentinella" daemon prio=5 tid=37 Sleeping
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x14482ed0 self=0x73f2e649bf90
+  | sysTid=4108 nice=0 cgrp=top-app sched=0/0 handle=0x73f20f7b4cf0
+  | state=S schedstat=( 110425379 866427883 514 ) utm=0 stm=10 core=1 HZ=100
+  | stack=0x73f20f6b2000-0x73f20f6b4000 stackSize=1035KB
+  | held mutexes=
+  at java.lang.Thread.sleep(Native method)
+  - sleeping on <0x07d3278b> (a java.lang.Object)
+  at java.lang.Thread.sleep(Thread.java:450)
+  - locked <0x07d3278b> (a java.lang.Object)
+  at java.lang.Thread.sleep(Thread.java:355)
+  at z5.q1.run(r8-map-id-b9f36c2fea1889b705371b15a8fe8898d0cb65edf93d4e01e63589dd167adc44:80)
+  at java.lang.Thread.run(Thread.java:1012)
+
+"OkHttp ConnectionPool" daemon prio=5 tid=44 TimedWaiting
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x144833c8 self=0x73f2e65d8570
+  | sysTid=4295 nice=0 cgrp=top-app sched=0/0 handle=0x73f20a9adcf0
+  | state=S schedstat=( 21398835 334645695 98 ) utm=0 stm=2 core=3 HZ=100
+  | stack=0x73f20a8ab000-0x73f20a8ad000 stackSize=1035KB
+  | held mutexes=
+  at java.lang.Object.wait(Native method)
+  - waiting on <0x0b766068> (a com.android.okhttp.ConnectionPool)
+  at com.android.okhttp.ConnectionPool$1.run(ConnectionPool.java:106)
+  - locked <0x0b766068> (a com.android.okhttp.ConnectionPool)
+  at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+  at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+  at java.lang.Thread.run(Thread.java:1012)
+
+"i7.u TaskRunner" daemon prio=1 tid=67 TimedWaiting
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x12e831f8 self=0x73f2e6b390f0
+  | sysTid=4363 nice=19 cgrp=top-app sched=0/0 handle=0x73f201dbdcf0
+  | state=S schedstat=( 2167583 266306839 30 ) utm=0 stm=0 core=1 HZ=100
+  | stack=0x73f201cbb000-0x73f201cbd000 stackSize=1035KB
+  | held mutexes=
+  at java.lang.Object.wait(Native method)
+  - waiting on <0x0f383126> (a l7.d)
+  at l7.d.c(r8-map-id-b9f36c2fea1889b705371b15a8fe8898d0cb65edf93d4e01e63589dd167adc44:181)
+  at g2.x.run(r8-map-id-b9f36c2fea1889b705371b15a8fe8898d0cb65edf93d4e01e63589dd167adc44:64)
+  - locked <0x0f383126> (a l7.d)
+  at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+  at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+  at java.lang.Thread.run(Thread.java:1012)
+
+"binder:3536_5" prio=5 tid=2 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x14481888 self=0x73f2e64871d0
+  | sysTid=4073 nice=0 cgrp=top-app sched=0/0 handle=0x73f211178cf0
+  | state=S schedstat=( 7135244 179681540 57 ) utm=0 stm=0 core=3 HZ=100
+  | stack=0x73f211082000-0x73f211084000 stackSize=987KB
+  | held mutexes=
+  native: #02 pc 00083927  /system/lib64/libbinder.so (android::IPCThreadState::joinThreadPool+343) (BuildId: af0604d4331b003351329f2603114ec6)
+  native: #03 pc 000837c7  /system/lib64/libbinder.so (android::PoolThread::threadLoop+23) (BuildId: af0604d4331b003351329f2603114ec6)
+  native: #04 pc 00010502  /system/lib64/libutils.so (android::Thread::_threadLoop+178) (BuildId: 1e432970a986f4ebe3413e00d1f9db0f)
+  native: #05 pc 000ecd42  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::javaThreadShell+146) (BuildId: 77e41a37cdd48cb2f7c16677a617f420)
+  (no managed stack frames)
+
+"DefaultDispatcher-worker-2" daemon prio=5 tid=3 TimedWaiting
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x14481900 self=0x73f2e6488da0
+  | sysTid=4080 nice=0 cgrp=top-app sched=0/0 handle=0x73f2105fbcf0
+  | state=S schedstat=( 107875674 503987021 186 ) utm=6 stm=3 core=3 HZ=100
+  | stack=0x73f2104f9000-0x73f2104fb000 stackSize=1035KB
+  | held mutexes=
+  at jdk.internal.misc.Unsafe.park(Native method)
+  - waiting on an unknown object
+  at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:376)
+  at f7.a.run(r8-map-id-b9f36c2fea1889b705371b15a8fe8898d0cb65edf93d4e01e63589dd167adc44:248)
+
+"anticipo" daemon prio=1 tid=4 Waiting
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x1361a8c8 self=0x73f2e67fda30
+  | sysTid=5208 nice=19 cgrp=top-app sched=0/0 handle=0x73f21c2d4cf0
+  | state=S schedstat=( 1466334 48596374 17 ) utm=0 stm=0 core=1 HZ=100
+  | stack=0x73f21c1d2000-0x73f21c1d4000 stackSize=1035KB
+  | held mutexes=
+  at jdk.internal.misc.Unsafe.park(Native method)
+  - waiting on an unknown object
+  at java.util.concurrent.locks.LockSupport.park(LockSupport.java:341)
+  at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:506)
+  at java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3466)
+  at java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3437)
+  at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1623)
+  at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:435)
+  at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1071)
+  at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1131)
+  at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+  at java.lang.Thread.run(Thread.java:1012)
+
+"Signal Catcher" daemon prio=10 tid=5 Runnable
+  | group="system" sCount=0 ucsCount=0 flags=0 obj=0x14480bd8 self=0x73f2e64067b0
+  | sysTid=3541 nice=-20 cgrp=top-app sched=0/0 handle=0x73f26cdfbcf0
+  | state=R schedstat=( 4247891 70347203 4 ) utm=0 stm=0 core=1 HZ=100
+  | stack=0x73f26cd05000-0x73f26cd07000 stackSize=987KB
+  | held mutexes= "mutator lock"(shared held)
+  native: #00 pc 006f898c  /apex/com.android.art/lib64/libart.so (art::DumpNativeStack+204) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #01 pc 0083156a  /apex/com.android.art/lib64/libart.so (art::Thread::DumpStack const+346) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #02 pc 00851a14  /apex/com.android.art/lib64/libart.so (art::DumpCheckpoint::Run+1076) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #03 pc 0084b3d4  /apex/com.android.art/lib64/libart.so (art::ThreadList::RunCheckpoint+980) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #04 pc 0084a391  /apex/com.android.art/lib64/libart.so (art::ThreadList::Dump+1585) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #05 pc 00849d14  /apex/com.android.art/lib64/libart.so (art::ThreadList::DumpForSigQuit+1444) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #06 pc 007e4d5d  /apex/com.android.art/lib64/libart.so (art::Runtime::DumpForSigQuit+45) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #07 pc 00807039  /apex/com.android.art/lib64/libart.so (art::SignalCatcher::HandleSigQuit+2201) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #08 pc 00805e65  /apex/com.android.art/lib64/libart.so (art::SignalCatcher::Run+565) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  (no managed stack frames)
+
+"DefaultDispatcher-worker-3" daemon prio=5 tid=6 TimedWaiting
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x14481ae8 self=0x73f2e64918b0
+  | sysTid=4081 nice=0 cgrp=top-app sched=0/0 handle=0x73f20fdeacf0
+  | state=S schedstat=( 223603820 1155874435 291 ) utm=14 stm=8 core=3 HZ=100
+  | stack=0x73f20fce8000-0x73f20fcea000 stackSize=1035KB
+  | held mutexes=
+  at jdk.internal.misc.Unsafe.park(Native method)
+  - waiting on an unknown object
+  at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:376)
+  at f7.a.run(r8-map-id-b9f36c2fea1889b705371b15a8fe8898d0cb65edf93d4e01e63589dd167adc44:248)
+
+"perfetto_hprof_listener" prio=10 tid=7 Native (still starting up)
+  | group="" sCount=1 ucsCount=0 flags=1 obj=0x0 self=0x73f2e64224b0
+  | sysTid=3543 nice=-20 cgrp=top-app sched=0/0 handle=0x73f26ccfecf0
+  | state=S schedstat=( 202272 0 3 ) utm=0 stm=0 core=1 HZ=100
+  | stack=0x73f26cc08000-0x73f26cc0a000 stackSize=987KB
+  | held mutexes=
+  native: #01 pc 00026370  /apex/com.android.art/lib64/libperfetto_hprof.so (void* std::__1::__thread_proxy<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std
+  (no managed stack frames)
+
+"HeapTaskDaemon" daemon prio=5 tid=9 WaitingForCheckPointsToRun
+  | group="system" sCount=1 ucsCount=0 flags=1 obj=0x144834f0 self=0x73f2e642e760
+  | sysTid=3545 nice=4 cgrp=top-app sched=0/0 handle=0x73f21d34fcf0
+  | state=S schedstat=( 1066635955 3498254735 902 ) utm=55 stm=51 core=0 HZ=100
+  | stack=0x73f21d24d000-0x73f21d24f000 stackSize=1035KB
+  | held mutexes=
+  native: #01 pc 003cf42b  /apex/com.android.art/lib64/libart.so (art::ConditionVariable::WaitHoldingLocks+107) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #02 pc 003c887c  /apex/com.android.art/lib64/libart.so (void art::Barrier::Increment<1>+60) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #03 pc 00487dc4  /apex/com.android.art/lib64/libart.so (art::gc::collector::ConcurrentCopying::ActivateReadBarrierEntrypoints+468) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #04 pc 00486bf0  /apex/com.android.art/lib64/libart.so (art::gc::collector::ConcurrentCopying::RunPhases+576) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #05 pc 004b04e2  /apex/com.android.art/lib64/libart.so (art::gc::collector::GarbageCollector::Run+322) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #06 pc 004eacfc  /apex/com.android.art/lib64/libart.so (art::gc::Heap::CollectGarbageInternal+2652) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #07 pc 004fc6b3  /apex/com.android.art/lib64/libart.so (art::gc::Heap::ConcurrentGC+131) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #08 pc 005035cf  /apex/com.android.art/lib64/libart.so (art::gc::Heap::ConcurrentGCTask::Run+63) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #09 pc 0053fb8e  /apex/com.android.art/lib64/libart.so (art::gc::TaskProcessor::RunAllTasks+46) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  at dalvik.system.VMRuntime.runHeapTasks(Native method)
+  at java.lang.Daemons$HeapTaskDaemon.runInternal(Daemons.java:687)
+  at java.lang.Daemons$Daemon.run(Daemons.java:145)
+  at java.lang.Thread.run(Thread.java:1012)
+
+"Jit thread pool worker thread 0" daemon prio=5 tid=10 Runnable
+  | group="system" sCount=0 ucsCount=0 flags=0 obj=0x14480cc8 self=0x73f2e6437270
+  | sysTid=3544 nice=9 cgrp=top-app sched=0/0 handle=0x73f26cc01cf0
+  | state=R schedstat=( 508491184 3587039015 515 ) utm=11 stm=39 core=0 HZ=100
+  | stack=0x73f26cb03000-0x73f26cb05000 stackSize=1019KB
+  | held mutexes= "mutator lock"(shared held)
+  native: #00 pc 006f898c  /apex/com.android.art/lib64/libart.so (art::DumpNativeStack+204) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #01 pc 0083156a  /apex/com.android.art/lib64/libart.so (art::Thread::DumpStack const+346) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #02 pc 00851a14  /apex/com.android.art/lib64/libart.so (art::DumpCheckpoint::Run+1076) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #03 pc 00832588  /apex/com.android.art/lib64/libart.so (art::Thread::RunCheckpointFunction+184) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #04 pc 005a3583  /apex/com.android.art/lib64/libart.so (art::jit::JitCompileTask::Run+1155) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #05 pc 00852b3b  /apex/com.android.art/lib64/libart.so (art::ThreadPoolWorker::Run+91) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #06 pc 008525e8  /apex/com.android.art/lib64/libart.so (art::ThreadPoolWorker::Callback+152) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  (no managed stack frames)
+
+"binder:3536_1" prio=5 tid=11 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x14480d40 self=0x73f2e6433ad0
+  | sysTid=3549 nice=0 cgrp=top-app sched=0/0 handle=0x73f21ce2dcf0
+  | state=S schedstat=( 6728484 97803942 38 ) utm=0 stm=0 core=2 HZ=100
+  | stack=0x73f21cd37000-0x73f21cd39000 stackSize=987KB
+  | held mutexes=
+  native: #02 pc 00083927  /system/lib64/libbinder.so (android::IPCThreadState::joinThreadPool+343) (BuildId: af0604d4331b003351329f2603114ec6)
+  native: #03 pc 000837c7  /system/lib64/libbinder.so (android::PoolThread::threadLoop+23) (BuildId: af0604d4331b003351329f2603114ec6)
+  native: #04 pc 00010502  /system/lib64/libutils.so (android::Thread::_threadLoop+178) (BuildId: 1e432970a986f4ebe3413e00d1f9db0f)
+  native: #05 pc 000ecd42  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::javaThreadShell+146) (BuildId: 77e41a37cdd48cb2f7c16677a617f420)
+  (no managed stack frames)
+
+"binder:3536_2" prio=5 tid=13 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x14480e30 self=0x73f2e6438e40
+  | sysTid=3550 nice=0 cgrp=top-app sched=0/0 handle=0x73f21cd30cf0
+  | state=S schedstat=( 34302330 653303658 197 ) utm=0 stm=2 core=1 HZ=100
+  | stack=0x73f21cc3a000-0x73f21cc3c000 stackSize=987KB
+  | held mutexes=
+  native: #02 pc 00083927  /system/lib64/libbinder.so (android::IPCThreadState::joinThreadPool+343) (BuildId: af0604d4331b003351329f2603114ec6)
+  native: #03 pc 000837c7  /system/lib64/libbinder.so (android::PoolThread::threadLoop+23) (BuildId: af0604d4331b003351329f2603114ec6)
+  native: #04 pc 00010502  /system/lib64/libutils.so (android::Thread::_threadLoop+178) (BuildId: 1e432970a986f4ebe3413e00d1f9db0f)
+  native: #05 pc 000ecd42  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::javaThreadShell+146) (BuildId: 77e41a37cdd48cb2f7c16677a617f420)
+  (no managed stack frames)
+
+"binder:3536_3" prio=5 tid=15 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x14480f20 self=0x73f2e643e1b0
+  | sysTid=3551 nice=0 cgrp=top-app sched=0/0 handle=0x73f21cc33cf0
+  | state=S schedstat=( 4518124 362757156 106 ) utm=0 stm=0 core=3 HZ=100
+  | stack=0x73f21cb3d000-0x73f21cb3f000 stackSize=987KB
+  | held mutexes=
+  native: #02 pc 00083927  /system/lib64/libbinder.so (android::IPCThreadState::joinThreadPool+343) (BuildId: af0604d4331b003351329f2603114ec6)
+  native: #03 pc 000837c7  /system/lib64/libbinder.so (android::PoolThread::threadLoop+23) (BuildId: af0604d4331b003351329f2603114ec6)
+  native: #04 pc 00010502  /system/lib64/libutils.so (android::Thread::_threadLoop+178) (BuildId: 1e432970a986f4ebe3413e00d1f9db0f)
+  native: #05 pc 000ecd42  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::javaThreadShell+146) (BuildId: 77e41a37cdd48cb2f7c16677a617f420)
+  (no managed stack frames)
+
+"Profile Saver" daemon prio=5 tid=16 Native
+  | group="system" sCount=1 ucsCount=0 flags=1 obj=0x14480f98 self=0x73f2e643aa10
+  | sysTid=3553 nice=9 cgrp=top-app sched=0/0 handle=0x73f21cac2cf0
+  | state=S schedstat=( 6743540 6823739 17 ) utm=0 stm=0 core=1 HZ=100
+  | stack=0x73f21c9cc000-0x73f21c9ce000 stackSize=987KB
+  | held mutexes=
+  native: #01 pc 003cf42b  /apex/com.android.art/lib64/libart.so (art::ConditionVariable::WaitHoldingLocks+107) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #02 pc 005b3381  /apex/com.android.art/lib64/libart.so (art::ProfileSaver::Run+657) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #03 pc 005b8f11  /apex/com.android.art/lib64/libart.so (art::ProfileSaver::RunProfileSaverThread+177) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  (no managed stack frames)
+
+"AsyncTask #1" prio=5 tid=17 Waiting
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x14481010 self=0x73f2e643fd80
+  | sysTid=3564 nice=10 cgrp=top-app sched=0/0 handle=0x73f21c3ddcf0
+  | state=S schedstat=( 1430069 74853472 16 ) utm=0 stm=0 core=3 HZ=100
+  | stack=0x73f21c2db000-0x73f21c2dd000 stackSize=1035KB
+  | held mutexes=
+  at jdk.internal.misc.Unsafe.park(Native method)
+  - waiting on an unknown object
+  at java.util.concurrent.locks.LockSupport.park(LockSupport.java:341)
+  at java.util.concurrent.SynchronousQueue$TransferStack$SNode.block(SynchronousQueue.java:288)
+  at java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3466)
+  at java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3437)
+  at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:397)
+  at java.util.concurrent.SynchronousQueue.take(SynchronousQueue.java:886)
+  at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1071)
+  at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1131)
+  at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+  at java.lang.Thread.run(Thread.java:1012)
+
+"kotlinx.coroutines.DefaultExecutor" daemon prio=1 tid=18 TimedWaiting
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x137c0070 self=0x73f2e67bf0f0
+  | sysTid=5209 nice=19 cgrp=top-app sched=0/0 handle=0x73f210bf5cf0
+  | state=S schedstat=( 4101368 8039187 28 ) utm=0 stm=0 core=1 HZ=100
+  | stack=0x73f210af3000-0x73f210af5000 stackSize=1035KB
+  | held mutexes=
+  at jdk.internal.misc.Unsafe.park(Native method)
+  - waiting on an unknown object
+  at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+  at y6.a0.run(r8-map-id-b9f36c2fea1889b705371b15a8fe8898d0cb65edf93d4e01e63589dd167adc44:140)
+  at java.lang.Thread.run(Thread.java:1012)
+
+"queued-work-looper" prio=5 tid=19 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x144811a0 self=0x73f2e6441950
+  | sysTid=3595 nice=-2 cgrp=top-app sched=0/0 handle=0x73f21c1cbcf0
+  | state=S schedstat=( 8025735 39086556 53 ) utm=0 stm=0 core=2 HZ=100
+  | stack=0x73f21c0c9000-0x73f21c0cb000 stackSize=1035KB
+  | held mutexes=
+  native: #01 pc 0000f9b2  /system/lib64/libutils.so (android::Looper::pollOnce+306) (BuildId: 1e432970a986f4ebe3413e00d1f9db0f)
+  native: #02 pc 0017aeb3  /system/lib64/libandroid_runtime.so (android::android_os_MessageQueue_nativePollOnce+35) (BuildId: 77e41a37cdd48cb2f7c16677a617f420)
+  at android.os.MessageQueue.nativePollOnce(Native method)
+  at android.os.MessageQueue.next(MessageQueue.java:335)
+  at android.os.Looper.loopOnce(Looper.java:162)
+  at android.os.Looper.loop(Looper.java:294)
+  at android.os.HandlerThread.run(HandlerThread.java:67)
+
+"AssetManagerFil" prio=1 tid=20 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x14481280 self=0x73f2e6446cc0
+  | sysTid=3596 nice=19 cgrp=top-app sched=0/0 handle=0x73f219482cf0
+  | state=S schedstat=( 796828 352941935 18 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x73f21938c000-0x73f21938e000 stackSize=987KB
+  | held mutexes=
+  native: #01 pc 0000f9b2  /system/lib64/libutils.so (android::Looper::pollOnce+306) (BuildId: 1e432970a986f4ebe3413e00d1f9db0f)
+  native: #02 pc 00019a0f  /system/lib64/libandroid.so (ALooper_pollOnce+95) (BuildId: e60e2267cf672f05d02678579d1c9f52)
+  native: #03 pc 00bf9652  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  native: #04 pc 005a04ec  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (mln::util::Thread<mln::AssetManagerFileSource::Impl>::Thread<std
+  native: #05 pc 005a02cf  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  (no managed stack frames)
+
+"OnlineFileSourc" prio=1 tid=21 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x144812f8 self=0x73f2e64450f0
+  | sysTid=3597 nice=19 cgrp=top-app sched=0/0 handle=0x73f219385cf0
+  | state=S schedstat=( 62253607 1988379355 338 ) utm=3 stm=2 core=1 HZ=100
+  | stack=0x73f21928f000-0x73f219291000 stackSize=987KB
+  | held mutexes=
+  native: #01 pc 0000f9b2  /system/lib64/libutils.so (android::Looper::pollOnce+306) (BuildId: 1e432970a986f4ebe3413e00d1f9db0f)
+  native: #02 pc 00019a0f  /system/lib64/libandroid.so (ALooper_pollOnce+95) (BuildId: e60e2267cf672f05d02678579d1c9f52)
+  native: #03 pc 00bf9652  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  native: #04 pc 00c189e7  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  (no managed stack frames)
+
+"ResourceLoaderT" prio=1 tid=22 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x14481370 self=0x73f2e6443520
+  | sysTid=3602 nice=19 cgrp=top-app sched=0/0 handle=0x73f218e94cf0
+  | state=S schedstat=( 11861713 1198094912 218 ) utm=0 stm=0 core=1 HZ=100
+  | stack=0x73f218d9e000-0x73f218da0000 stackSize=987KB
+  | held mutexes=
+  native: #01 pc 003cf42b  /apex/com.android.art/lib64/libart.so (art::ConditionVariable::WaitHoldingLocks+107) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #02 pc 005f6d9d  /apex/com.android.art/lib64/libart.so (art::JNI<false>::PushLocalFrame+493) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #03 pc 005c24ea  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (mln::android::MapRendererRunnable::MapRendererRunnable+122) (Bui
+  native: #04 pc 005bd6c0  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (mln::android::MapRenderer::schedule+144) (BuildId: f5c83e5a4fd0c
+  native: #05 pc 009bbe30  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  native: #06 pc 009bcad2  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  native: #07 pc 00c0a217  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  native: #08 pc 00c0624b  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  native: #09 pc 009bc2ce  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  native: #10 pc 00bfa1f2  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  native: #11 pc 00bf9af2  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  native: #12 pc 00bf9636  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  native: #13 pc 00c0868b  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  (no managed stack frames)
+
+"DatabaseFileSou" prio=1 tid=23 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x144813e8 self=0x73f2e644dc00
+  | sysTid=3598 nice=19 cgrp=top-app sched=0/0 handle=0x73f219288cf0
+  | state=D schedstat=( 345379986 7425487776 1181 ) utm=14 stm=19 core=1 HZ=100
+  | stack=0x73f219192000-0x73f219194000 stackSize=987KB
+  | held mutexes=
+  native: #01 pc 00c3d8ff  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  native: #02 pc 00c57287  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  native: #03 pc 00c5170f  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  native: #04 pc 00c50c95  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  native: #05 pc 00c6ffcf  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  native: #06 pc 00c66285  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  native: #07 pc 00c29a92  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  native: #08 pc 00c117a2  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  native: #09 pc 00c11625  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  native: #10 pc 00c05f47  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  native: #11 pc 009bc2ce  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  native: #12 pc 00bfa1f2  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  native: #13 pc 00bf9af2  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  native: #14 pc 00bf9636  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  native: #15 pc 00bffff3  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  (no managed stack frames)
+
+"LocalFileSource" prio=1 tid=24 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x14481460 self=0x73f2e644c030
+  | sysTid=3599 nice=19 cgrp=top-app sched=0/0 handle=0x73f21918bcf0
+  | state=S schedstat=( 171785 2849657 2 ) utm=0 stm=0 core=2 HZ=100
+  | stack=0x73f219095000-0x73f219097000 stackSize=987KB
+  | held mutexes=
+  native: #01 pc 0000f9b2  /system/lib64/libutils.so (android::Looper::pollOnce+306) (BuildId: 1e432970a986f4ebe3413e00d1f9db0f)
+  native: #02 pc 00019a0f  /system/lib64/libandroid.so (ALooper_pollOnce+95) (BuildId: e60e2267cf672f05d02678579d1c9f52)
+  native: #03 pc 00bf9652  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  native: #04 pc 00c06b44  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  (no managed stack frames)
+
+"PMTilesFileSour" prio=1 tid=25 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x144814d8 self=0x73f2e644a460
+  | sysTid=3601 nice=19 cgrp=top-app sched=0/0 handle=0x73f218f91cf0
+  | state=S schedstat=( 90186 17980406 1 ) utm=0 stm=0 core=2 HZ=100
+  | stack=0x73f218e9b000-0x73f218e9d000 stackSize=987KB
+  | held mutexes=
+  native: #01 pc 0000f9b2  /system/lib64/libutils.so (android::Looper::pollOnce+306) (BuildId: 1e432970a986f4ebe3413e00d1f9db0f)
+  native: #02 pc 00019a0f  /system/lib64/libandroid.so (ALooper_pollOnce+95) (BuildId: e60e2267cf672f05d02678579d1c9f52)
+  native: #03 pc 00bf9652  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  native: #04 pc 00c1c2ac  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  (no managed stack frames)
+
+"MBTilesFileSour" prio=1 tid=26 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x14481550 self=0x73f2e6448890
+  | sysTid=3600 nice=19 cgrp=top-app sched=0/0 handle=0x73f21908ecf0
+  | state=S schedstat=( 314383 102276163 1 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x73f218f98000-0x73f218f9a000 stackSize=987KB
+  | held mutexes=
+  native: #01 pc 0000f9b2  /system/lib64/libutils.so (android::Looper::pollOnce+306) (BuildId: 1e432970a986f4ebe3413e00d1f9db0f)
+  native: #02 pc 00019a0f  /system/lib64/libandroid.so (ALooper_pollOnce+95) (BuildId: e60e2267cf672f05d02678579d1c9f52)
+  native: #03 pc 00bf9652  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  native: #04 pc 00c0ad2f  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  (no managed stack frames)
+
+"RenderThread" daemon prio=7 tid=27 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x144815c8 self=0x73f2e64513a0
+  | sysTid=3625 nice=-10 cgrp=top-app sched=0/0 handle=0x73f2181fbcf0
+  | state=S schedstat=( 877852070 1053064213 713 ) utm=6 stm=81 core=2 HZ=100
+  | stack=0x73f218105000-0x73f218107000 stackSize=987KB
+  | held mutexes=
+  native: #01 pc 0000f9b2  /system/lib64/libutils.so (android::Looper::pollOnce+306) (BuildId: 1e432970a986f4ebe3413e00d1f9db0f)
+  native: #02 pc 004511ac  /system/lib64/libhwui.so (android::uirenderer::renderthread::RenderThread::threadLoop+268) (BuildId: 9a617289530b50ce898b0258ad0fd779)
+  native: #03 pc 00010502  /system/lib64/libutils.so (android::Thread::_threadLoop+178) (BuildId: 1e432970a986f4ebe3413e00d1f9db0f)
+  (no managed stack frames)
+
+"SurfaceSyncGroupTimer" prio=5 tid=28 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x14481640 self=0x73f2e645ba80
+  | sysTid=3682 nice=0 cgrp=top-app sched=0/0 handle=0x73f211584cf0
+  | state=S schedstat=( 191119 10500704 9 ) utm=0 stm=0 core=2 HZ=100
+  | stack=0x73f211482000-0x73f211484000 stackSize=1035KB
+  | held mutexes=
+  native: #01 pc 0000f9b2  /system/lib64/libutils.so (android::Looper::pollOnce+306) (BuildId: 1e432970a986f4ebe3413e00d1f9db0f)
+  native: #02 pc 0017aeb3  /system/lib64/libandroid_runtime.so (android::android_os_MessageQueue_nativePollOnce+35) (BuildId: 77e41a37cdd48cb2f7c16677a617f420)
+  at android.os.MessageQueue.nativePollOnce(Native method)
+  at android.os.MessageQueue.next(MessageQueue.java:335)
+  at android.os.Looper.loopOnce(Looper.java:162)
+  at android.os.Looper.loop(Looper.java:294)
+  at android.os.HandlerThread.run(HandlerThread.java:67)
+
+"hwuiTask0" daemon prio=6 tid=29 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x14481720 self=0x73f2e64629c0
+  | sysTid=3684 nice=-2 cgrp=top-app sched=0/0 handle=0x73f211d0ccf0
+  | state=S schedstat=( 175835 9437694 3 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x73f211c16000-0x73f211c18000 stackSize=987KB
+  | held mutexes=
+  native: #03 pc 0004fcae  /system/lib64/libc++.so (std::__1::condition_variable::wait+14) (BuildId: 8c929851143e55fd42335b2744e09a43)
+  native: #04 pc 006a6f05  /system/lib64/libhwui.so (android::uirenderer::CommonPool::workerLoop+85) (BuildId: 9a617289530b50ce898b0258ad0fd779)
+  native: #05 pc 006a6dd9  /system/lib64/libhwui.so (android::uirenderer::CommonPool::CommonPool::$_0::operator const +169) (BuildId: 9a617289530b50ce898b0258ad0fd779)
+  native: #06 pc 006a6d25  /system/lib64/libhwui.so (void* std::__1::__thread_proxy<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct> 
+  (no managed stack frames)
+
+"hwuiTask1" daemon prio=6 tid=30 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x14481798 self=0x73f2e6469900
+  | sysTid=3685 nice=-2 cgrp=top-app sched=0/0 handle=0x73f211c0fcf0
+  | state=S schedstat=( 304194 74948167 6 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x73f211b19000-0x73f211b1b000 stackSize=987KB
+  | held mutexes=
+  native: #03 pc 0004fcae  /system/lib64/libc++.so (std::__1::condition_variable::wait+14) (BuildId: 8c929851143e55fd42335b2744e09a43)
+  native: #04 pc 006a6f05  /system/lib64/libhwui.so (android::uirenderer::CommonPool::workerLoop+85) (BuildId: 9a617289530b50ce898b0258ad0fd779)
+  native: #05 pc 006a6dd9  /system/lib64/libhwui.so (android::uirenderer::CommonPool::CommonPool::$_0::operator const +169) (BuildId: 9a617289530b50ce898b0258ad0fd779)
+  native: #06 pc 006a6d25  /system/lib64/libhwui.so (void* std::__1::__thread_proxy<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct> 
+  (no managed stack frames)
+
+"binder:3536_4" prio=5 tid=31 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x14481810 self=0x73f2e646b4d0
+  | sysTid=3746 nice=0 cgrp=top-app sched=0/0 handle=0x73f211b12cf0
+  | state=S schedstat=( 2394138 63137490 27 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x73f211a1c000-0x73f211a1e000 stackSize=987KB
+  | held mutexes=
+  native: #02 pc 00083927  /system/lib64/libbinder.so (android::IPCThreadState::joinThreadPool+343) (BuildId: af0604d4331b003351329f2603114ec6)
+  native: #03 pc 000837c7  /system/lib64/libbinder.so (android::PoolThread::threadLoop+23) (BuildId: af0604d4331b003351329f2603114ec6)
+  native: #04 pc 00010502  /system/lib64/libutils.so (android::Thread::_threadLoop+178) (BuildId: 1e432970a986f4ebe3413e00d1f9db0f)
+  native: #05 pc 000ecd42  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::javaThreadShell+146) (BuildId: 77e41a37cdd48cb2f7c16677a617f420)
+  (no managed stack frames)
+
+"ConnectivityThread" prio=5 tid=32 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x14482228 self=0x73f2e6495050
+  | sysTid=4086 nice=0 cgrp=top-app sched=0/0 handle=0x73f20fbd8cf0
+  | state=S schedstat=( 1153460 6587218 5 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x73f20fad6000-0x73f20fad8000 stackSize=1035KB
+  | held mutexes=
+  native: #01 pc 0000f9b2  /system/lib64/libutils.so (android::Looper::pollOnce+306) (BuildId: 1e432970a986f4ebe3413e00d1f9db0f)
+  native: #02 pc 0017aeb3  /system/lib64/libandroid_runtime.so (android::android_os_MessageQueue_nativePollOnce+35) (BuildId: 77e41a37cdd48cb2f7c16677a617f420)
+  at android.os.MessageQueue.nativePollOnce(Native method)
+  at android.os.MessageQueue.next(MessageQueue.java:335)
+  at android.os.Looper.loopOnce(Looper.java:162)
+  at android.os.Looper.loop(Looper.java:294)
+  at android.os.HandlerThread.run(HandlerThread.java:67)
+
+"DefaultDispatcher-worker-1" daemon prio=5 tid=33 TimedWaiting
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x14482308 self=0x73f2e6493480
+  | sysTid=4087 nice=0 cgrp=top-app sched=0/0 handle=0x73f20facfcf0
+  | state=S schedstat=( 102779423 1167747600 176 ) utm=6 stm=3 core=1 HZ=100
+  | stack=0x73f20f9cd000-0x73f20f9cf000 stackSize=1035KB
+  | held mutexes=
+  at jdk.internal.misc.Unsafe.park(Native method)
+  - waiting on an unknown object
+  at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:376)
+  at f7.a.run(r8-map-id-b9f36c2fea1889b705371b15a8fe8898d0cb65edf93d4e01e63589dd167adc44:248)
+
+"DefaultDispatcher-worker-4" daemon prio=5 tid=34 TimedWaiting
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x14482c18 self=0x73f2e648fce0
+  | sysTid=4085 nice=0 cgrp=top-app sched=0/0 handle=0x73f20fce1cf0
+  | state=S schedstat=( 1132085478 2173375513 1261 ) utm=85 stm=27 core=1 HZ=100
+  | stack=0x73f20fbdf000-0x73f20fbe1000 stackSize=1035KB
+  | held mutexes=
+  at jdk.internal.misc.Unsafe.park(Native method)
+  - waiting on an unknown object
+  at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:376)
+  at f7.a.run(r8-map-id-b9f36c2fea1889b705371b15a8fe8898d0cb65edf93d4e01e63589dd167adc44:248)
+
+"pool-4-thread-1" prio=5 tid=36 Waiting
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x14482d60 self=0x73f2e64987f0
+  | sysTid=4107 nice=0 cgrp=top-app sched=0/0 handle=0x73f20f8bdcf0
+  | state=S schedstat=( 1695409 300905 11 ) utm=0 stm=0 core=1 HZ=100
+  | stack=0x73f20f7bb000-0x73f20f7bd000 stackSize=1035KB
+  | held mutexes=
+  at jdk.internal.misc.Unsafe.park(Native method)
+  - waiting on an unknown object
+  at java.util.concurrent.locks.LockSupport.park(LockSupport.java:341)
+  at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:506)
+  at java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3466)
+  at java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3437)
+  at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1623)
+  at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:435)
+  at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1071)
+  at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1131)
+  at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+  at java.lang.Thread.run(Thread.java:1012)
+
+"Worker 1" prio=10 tid=38 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x14482fb8 self=0x73f2e64a1300
+  | sysTid=4202 nice=-10 cgrp=top-app sched=0/0 handle=0x73f20f6abcf0
+  | state=S schedstat=( 1420892958 1519099951 1798 ) utm=21 stm=120 core=2 HZ=100
+  | stack=0x73f20f5b5000-0x73f20f5b7000 stackSize=987KB
+  | held mutexes=
+  native: #03 pc 00955b11  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (std::__ndk1::condition_variable::wait+17) (BuildId: f5c83e5a4fd0
+  native: #04 pc 00ba2431  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  (no managed stack frames)
+
+"RenderThread 259" prio=5 tid=39 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x14483030 self=0x73f2e649db60
+  | sysTid=4214 nice=0 cgrp=top-app sched=0/0 handle=0x73f20f2b7cf0
+  | state=R schedstat=( 55750809095 15069253888 18944 ) utm=162 stm=5412 core=1 HZ=100
+  | stack=0x73f20f1b5000-0x73f20f1b7000 stackSize=1035KB
+  | held mutexes=
+  native: #01 pc 00017dff  /vendor/lib64/libOpenglSystemCommon.so (qemu_pipe_read+15) (BuildId: 1ba32b73907d6ad8b7782aafe5338e5a)
+  native: #02 pc 0001206e  /vendor/lib64/libOpenglSystemCommon.so (QemuPipeStream::commitBufferAndReadFully+302) (BuildId: 1ba32b73907d6ad8b7782aafe5338e5a)
+  native: #03 pc 00203bba  /vendor/lib64/libvulkan_enc.so (gfxstream::vk::VulkanStreamGuest::read+74) (BuildId: 1623649d491fdfe55386b3e2dfe083f8)
+  native: #04 pc 0024c682  /vendor/lib64/libvulkan_enc.so (gfxstream::vk::VkEncoder::vkWaitForFences+898) (BuildId: 1623649d491fdfe55386b3e2dfe083f8)
+  native: #05 pc 00214d38  /vendor/lib64/libvulkan_enc.so (gfxstream::vk::ResourceTracker::Impl::on_vkWaitForFences+1128) (BuildId: 1623649d491fdfe55386b3e2dfe083f8)
+  native: #06 pc 003a7794  /vendor/lib64/libvulkan_enc.so (gfxstream::vk::entry_vkWaitForFences+100) (BuildId: 1623649d491fdfe55386b3e2dfe083f8)
+  native: #07 pc 00bb72df  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  native: #08 pc 00bb3256  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  native: #09 pc 00a907a2  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  native: #10 pc 00a8f7be  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  native: #11 pc 005befa2  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (mln::android::MapRenderer::render+226) (BuildId: f5c83e5a4fd0c58
+  native: #12 pc 005c1bd3  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (auto auto jni::MakeNativeMethod<auto jni::NativeMethodMaker<void
+  native: #13 pc 00391bcb  /apex/com.android.art/lib64/libart.so (art_quick_generic_jni_trampoline+219) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #14 pc 0036fc6d  /apex/com.android.art/lib64/libart.so (nterp_helper+3837) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #15 pc 002b4740  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (org.maplibre.android.maps.renderer.MapRenderer.onDrawFrame+12)
+  native: #16 pc 0036fc08  /apex/com.android.art/lib64/libart.so (nterp_helper+3736) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #17 pc 002b58b8  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (org.maplibre.android.maps.renderer.surfaceview.SurfaceViewMapRenderer.onDrawFram
+  native: #18 pc 0036fc08  /apex/com.android.art/lib64/libart.so (nterp_helper+3736) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #19 pc 002b56ba  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (org.maplibre.android.maps.renderer.surfaceview.MapLibreVulkanSurfaceView$VulkanT
+  native: #20 pc 0036fc08  /apex/com.android.art/lib64/libart.so (nterp_helper+3736) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #21 pc 002b4f3e  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (org.maplibre.android.maps.renderer.surfaceview.MapLibreSurfaceView$RenderThread.
+  native: #22 pc 00378644  /apex/com.android.art/lib64/libart.so (art_quick_invoke_stub+756) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #23 pc 003c550c  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke+204) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  native: #24 pc 0082922f  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallback+1423) (BuildId: 13c8339fe326e67235289f2b1ae30e1c)
+  at org.maplibre.android.maps.renderer.MapRenderer.nativeRender(Native method)
+  at org.maplibre.android.maps.renderer.MapRenderer.onDrawFrame(r8-map-id-b9f36c2fea1889b705371b15a8fe8898d0cb65edf93d4e01e63589dd167adc44:7)
+  at org.maplibre.android.maps.renderer.surfaceview.SurfaceViewMapRenderer.onDrawFrame(r8-map-id-b9f36c2fea1889b705371b15a8fe8898d0cb65edf93d4e01e63589dd167adc44:1)
+  at org.maplibre.android.maps.renderer.surfaceview.MapLibreVulkanSurfaceView$VulkanThread.guardedRun(r8-map-id-b9f36c2fea1889b705371b15a8fe8898d0cb65edf93d4e01e63589dd167adc44:240)
+  at org.maplibre.android.maps.renderer.surfaceview.MapLibreSurfaceView$RenderThread.run(r8-map-id-b9f36c2fea1889b705371b15a8fe8898d0cb65edf93d4e01e63589dd167adc44:22)
+
+"Alarm" prio=1 tid=40 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x144831e8 self=0x73f2e644f7d0
+  | sysTid=4215 nice=19 cgrp=top-app sched=0/0 handle=0x73f20f1aecf0
+  | state=S schedstat=( 139899 52210916 3 ) utm=0 stm=0 core=2 HZ=100
+  | stack=0x73f20f0b8000-0x73f20f0ba000 stackSize=987KB
+  | held mutexes=
+  native: #01 pc 0000f9b2  /system/lib64/libutils.so (android::Looper::pollOnce+306) (BuildId: 1e432970a986f4ebe3413e00d1f9db0f)
+  native: #02 pc 00019a0f  /system/lib64/libandroid.so (ALooper_pollOnce+95) (BuildId: e60e2267cf672f05d02678579d1c9f52)
+  native: #03 pc 00bf9652  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  native: #04 pc 00bf8e48  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  (no managed stack frames)
+
+"Worker 4" prio=10 tid=41 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x14483260 self=0x73f2e64a2ed0
+  | sysTid=4213 nice=-10 cgrp=top-app sched=0/0 handle=0x73f20f3b4cf0
+  | state=S schedstat=( 339866596 1473364669 1031 ) utm=27 stm=6 core=1 HZ=100
+  | stack=0x73f20f2be000-0x73f20f2c0000 stackSize=987KB
+  | held mutexes=
+  native: #03 pc 00955b11  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (std::__ndk1::condition_variable::wait+17) (BuildId: f5c83e5a4fd0
+  native: #04 pc 00ba2431  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  (no managed stack frames)
+
+"Worker 3" prio=10 tid=42 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x144832d8 self=0x73f2e64a6670
+  | sysTid=4212 nice=-10 cgrp=top-app sched=0/0 handle=0x73f20f4b1cf0
+  | state=S schedstat=( 2600917266 3001227967 2444 ) utm=17 stm=242 core=0 HZ=100
+  | stack=0x73f20f3bb000-0x73f20f3bd000 stackSize=987KB
+  | held mutexes=
+  native: #03 pc 00955b11  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (std::__ndk1::condition_variable::wait+17) (BuildId: f5c83e5a4fd0
+  native: #04 pc 00ba2431  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  (no managed stack frames)
+
+"Worker 2" prio=10 tid=43 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x14483350 self=0x73f2e64a4aa0
+  | sysTid=4211 nice=-10 cgrp=top-app sched=0/0 handle=0x73f20f5aecf0
+  | state=S schedstat=( 1254622680 1593685851 1429 ) utm=12 stm=112 core=2 HZ=100
+  | stack=0x73f20f4b8000-0x73f20f4ba000 stackSize=987KB
+  | held mutexes=
+  native: #03 pc 00955b11  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (std::__ndk1::condition_variable::wait+17) (BuildId: f5c83e5a4fd0
+  native: #04 pc 00ba2431  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  (no managed stack frames)
+
+"Worker 1" prio=7 tid=45 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x12e80008 self=0x73f2e65df4b0
+  | sysTid=4301 nice=-4 cgrp=top-app sched=0/0 handle=0x73f21147bcf0
+  | state=S schedstat=( 1967883 41469989 37 ) utm=0 stm=0 core=1 HZ=100
+  | stack=0x73f211385000-0x73f211387000 stackSize=987KB
+  | held mutexes=
+  native: #03 pc 00955b11  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (std::__ndk1::condition_variable::wait+17) (BuildId: f5c83e5a4fd0
+  native: #04 pc 00ba2431  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  (no managed stack frames)
+
+"Worker 1" prio=7 tid=46 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x131b9ec8 self=0x73f2e648c540
+  | sysTid=4302 nice=-4 cgrp=top-app sched=0/0 handle=0x73f21137ecf0
+  | state=S schedstat=( 715731 49972453 96 ) utm=0 stm=0 core=3 HZ=100
+  | stack=0x73f211288000-0x73f21128a000 stackSize=987KB
+  | held mutexes=
+  native: #03 pc 00955b11  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (std::__ndk1::condition_variable::wait+17) (BuildId: f5c83e5a4fd0
+  native: #04 pc 00ba2431  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  (no managed stack frames)
+
+"pool-5-thread-1" prio=5 tid=47 Runnable
+  | group="main" sCount=0 ucsCount=0 flags=0 obj=0x12e80080 self=0x73f2e65da140
+  | sysTid=4311 nice=0 cgrp=top-app sched=0/0 handle=0x73f209f21cf0
+  | state=R schedstat=( 274128614 1034613143 306 ) utm=21 stm=5 core=2 HZ=100
+  | stack=0x73f209e1f000-0x73f209e21000 stackSize=1035KB
+  | held mutexes= "mutator lock"(shared held)
+  at y5.f0.g(r8-map-id-b9f36c2fea1889b705371b15a8fe8898d0cb65edf93d4e01e63589dd167adc44:313)
+  at z5.q8.x(r8-map-id-b9f36c2fea1889b705371b15a8fe8898d0cb65edf93d4e01e63589dd167adc44:44)
+  at z5.q8.z(r8-map-id-b9f36c2fea1889b705371b15a8fe8898d0cb65edf93d4e01e63589dd167adc44:336)
+  at z5.v3.run(r8-map-id-b9f36c2fea1889b705371b15a8fe8898d0cb65edf93d4e01e63589dd167adc44:43)
+  at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+  at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+  at java.lang.Thread.run(Thread.java:1012)
+
+"Worker 1" prio=7 tid=48 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x12e80148 self=0x73f2e660ff70
+  | sysTid=4306 nice=-4 cgrp=top-app sched=0/0 handle=0x73f20a8a4cf0
+  | state=S schedstat=( 838220 64108802 132 ) utm=0 stm=0 core=3 HZ=100
+  | stack=0x73f20a7ae000-0x73f20a7b0000 stackSize=987KB
+  | held mutexes=
+  native: #03 pc 00955b11  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (std::__ndk1::condition_variable::wait+17) (BuildId: f5c83e5a4fd0
+  native: #04 pc 00ba2431  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  (no managed stack frames)
+
+"Worker 1" prio=7 tid=49 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x12e801c0 self=0x73f2e6613710
+  | sysTid=4310 nice=-4 cgrp=top-app sched=0/0 handle=0x73f20a01ecf0
+  | state=S schedstat=( 1102861 113706537 151 ) utm=0 stm=0 core=2 HZ=100
+  | stack=0x73f209f28000-0x73f209f2a000 stackSize=987KB
+  | held mutexes=
+  native: #03 pc 00955b11  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (std::__ndk1::condition_variable::wait+17) (BuildId: f5c83e5a4fd0
+  native: #04 pc 00ba2431  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  (no managed stack frames)
+
+"Worker 1" prio=7 tid=50 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x131b9f40 self=0x73f2e6611b40
+  | sysTid=4309 nice=-4 cgrp=top-app sched=0/0 handle=0x73f20a5adcf0
+  | state=S schedstat=( 1439846 59526594 198 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x73f20a4b7000-0x73f20a4b9000 stackSize=987KB
+  | held mutexes=
+  native: #03 pc 00955b11  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (std::__ndk1::condition_variable::wait+17) (BuildId: f5c83e5a4fd0
+  native: #04 pc 00ba2431  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  (no managed stack frames)
+
+"Worker 1" prio=7 tid=51 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x12e80238 self=0x73f2e661a650
+  | sysTid=4308 nice=-4 cgrp=top-app sched=0/0 handle=0x73f20a6aacf0
+  | state=S schedstat=( 693487 35949645 88 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x73f20a5b4000-0x73f20a5b6000 stackSize=987KB
+  | held mutexes=
+  native: #03 pc 00955b11  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (std::__ndk1::condition_variable::wait+17) (BuildId: f5c83e5a4fd0
+  native: #04 pc 00ba2431  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  (no managed stack frames)
+
+"Worker 1" prio=7 tid=52 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x12e802b0 self=0x73f2e661c220
+  | sysTid=4307 nice=-4 cgrp=top-app sched=0/0 handle=0x73f20a7a7cf0
+  | state=S schedstat=( 4446722 67663265 317 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x73f20a6b1000-0x73f20a6b3000 stackSize=987KB
+  | held mutexes=
+  native: #03 pc 00955b11  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (std::__ndk1::condition_variable::wait+17) (BuildId: f5c83e5a4fd0
+  native: #04 pc 00ba2431  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  (no managed stack frames)
+
+"Worker 1" prio=7 tid=53 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x131ba498 self=0x73f2e6623160
+  | sysTid=4305 nice=-4 cgrp=top-app sched=0/0 handle=0x73f20fefecf0
+  | state=S schedstat=( 800757 108348637 9 ) utm=0 stm=0 core=2 HZ=100
+  | stack=0x73f20fe08000-0x73f20fe0a000 stackSize=987KB
+  | held mutexes=
+  native: #03 pc 00955b11  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (std::__ndk1::condition_variable::wait+17) (BuildId: f5c83e5a4fd0
+  native: #04 pc 00ba2431  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  (no managed stack frames)
+
+"Worker 1" prio=7 tid=54 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x12e80328 self=0x73f2e661ddf0
+  | sysTid=4304 nice=-4 cgrp=top-app sched=0/0 handle=0x73f20fffbcf0
+  | state=S schedstat=( 7699055 96097746 10 ) utm=0 stm=0 core=2 HZ=100
+  | stack=0x73f20ff05000-0x73f20ff07000 stackSize=987KB
+  | held mutexes=
+  native: #03 pc 00955b11  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (std::__ndk1::condition_variable::wait+17) (BuildId: f5c83e5a4fd0
+  native: #04 pc 00ba2431  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  (no managed stack frames)
+
+"Worker 1" prio=7 tid=55 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x12e803a0 self=0x73f2e6621590
+  | sysTid=4303 nice=-4 cgrp=top-app sched=0/0 handle=0x73f211281cf0
+  | state=S schedstat=( 150811 32604017 2 ) utm=0 stm=0 core=2 HZ=100
+  | stack=0x73f21118b000-0x73f21118d000 stackSize=987KB
+  | held mutexes=
+  native: #03 pc 00955b11  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (std::__ndk1::condition_variable::wait+17) (BuildId: f5c83e5a4fd0
+  native: #04 pc 00ba2431  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset c68000) (???) (BuildId: f5c83e5a4fd0c581b3ffc37a62d34089d6449ceb)
+  (no managed stack frames)
+
+"binder:3536_6" prio=5 tid=56 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x13a00020 self=0x73f2e6893210
+  | sysTid=5231 nice=0 cgrp=top-app sched=0/0 handle=0x73f20c54acf0
+  | state=S schedstat=( 158696 20062227 4 ) utm=0 stm=0 core=3 HZ=100
+  | stack=0x73f20c454000-0x73f20c456000 stackSize=987KB
+  | held mutexes=
+  native: #02 pc 00083927  /system/lib64/libbinder.so (android::IPCThreadState::joinThreadPool+343) (BuildId: af0604d4331b003351329f2603114ec6)
+  native: #03 pc 000837c7  /system/lib64/libbinder.so (android::PoolThread::threadLoop+23) (BuildId: af0604d4331b003351329f2603114ec6)
+  native: #04 pc 00010502  /system/lib64/libutils.so (android::Thread::_threadLoop+178) (BuildId: 1e432970a986f4ebe3413e00d1f9db0f)
+  native: #05 pc 000ecd42  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::javaThreadShell+146) (BuildId: 77e41a37cdd48cb2f7c16677a617f420)
+  (no managed stack frames)
+
+"ServiceThread" prio=7 tid=57 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x12e80618 self=0x73f2e64b7c90
+  | sysTid=4259 nice=-4 cgrp=top-app sched=0/0 handle=0x73f20d5bccf0
+  | state=S schedstat=( 566864 208551 15 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x73f20d4c6000-0x73f20d4c8000 stackSize=987KB
+  | held mutexes=
+  native: #03 pc 002f8921  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset 588000) (std::__ndk1::condition_variable::wait+17) (BuildId: 25b4c56ad247
+  native: #04 pc 002188e6  /data/app/~~wYUdoUGV_NTAorQ-ZA2Ahw==/it.navigatore.italia-_c967Nqu0uhuNemq3OORkg==/base.apk (offset 588000) (???) (BuildId: 25b4c56ad247f539b6ee85acde627d450dc6c82a)
+  (no managed stack frames)
+
+"i7.u TaskRunner" daemon prio=1 tid=58 TimedWaiting
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x12e80690 self=0x73f2e685efb0
+  | sysTid=4356 nice=19 cgrp=top-app sched=0/0 handle=0x73f2024fccf0
+  | state=S schedstat=( 32880892 721162745 59 ) utm=1 stm=1 core=2 HZ=100
+  | stack=0x73f2023fa000-0x73f2023fc000 stackSize=1035KB
+  | held mutexes=
+  at jdk.internal.misc.Unsafe.park(Native method)
+  - waiting on an unknown object
+  at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+  at java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:401)
+  at java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:903)
+  at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1070)
+  at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1131)
+  at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+  at java.lang.Thread.run(Thread.java:1012)
+
+"i7.u TaskRunner" daemon prio=1 tid=59 TimedWaiting
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x12e82aa0 self=0x73f2e6862750
+  | sysTid=4357 nice=19 cgrp=top-app sched=0/0 handle=0x73f2023f3cf0
+  | state=S schedstat=( 50485703 1911258428 235 ) utm=4 stm=0 core=2 HZ=100
+  | stack=0x73f2022f1000-0x73f2022f3000 stackSize=1035KB
