@@ -1,300 +1,300 @@
-12-31 23:51:07.064   543  1910 D CoreBackPreview: Window{482c4a u0 it.navigatore.italia/it.navigatore.italia.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ba0d078, mPriority=0, mIsAnimationCallback=false}
-12-31 23:51:07.726  5955  6004 I navigatore: raccolta prezzi.json: HTTP 404 
-12-31 23:51:08.284   543   562 I ActivityTaskManager: Displayed it.navigatore.italia/.MainActivity for user 0: +3s214ms
-12-31 23:51:08.339   543   556 D CoreBackPreview: Window{47c64 u0 Splash Screen it.navigatore.italia EXITING}: Setting back callback null
-12-31 23:51:08.340   543   556 W InputManager-JNI: Input channel object '47c64 Splash Screen it.navigatore.italia (client)' was disposed without first being removed with the input manager!
-12-31 23:51:08.932  5955  6004 I navigatore: raccolta turni.json: HTTP 404 
-12-31 23:51:08.963  5955  6004 I navigatore: raccolta strada.json: HTTP 404 
-12-31 23:51:09.051  5955  6004 I navigatore: raccolta farmacie.json: HTTP 404 
-12-31 23:51:10.054  5955  6004 I navigatore: strade chiuse: HTTP 404
-12-31 23:51:10.716  1569  5401 I Icing   : doRemovePackageData it.navigatore.italia
-12-31 23:51:10.877  5955  5955 V Mbgl-ConnectivityReceiver: connected - true
-12-31 23:51:10.880   543  1938 I ImeTracker: it.navigatore.italia:942639d5: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-12-31 23:51:10.880   543  1938 I ImeTracker: it.navigatore.italia:942639d5: onCancelled at PHASE_SERVER_SHOULD_HIDE
-12-31 23:51:10.886  1666  1666 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
-12-31 23:51:10.998   911   911 D PersistedStoragePackageUninstalledReceiver: Received android.intent.action.PACKAGE_DATA_CLEARED for it.navigatore.italia for u0
-12-31 23:51:11.025  5955  5955 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
-12-31 23:51:11.121  1776  2561 D MediaProvider: Deleted 0 Android/media items belonging to it.navigatore.italia on /data/user/0/com.google.android.providers.media.module/databases/external.db
-12-31 23:51:11.152  1776  2561 D MediaGrants: Removed 0 media_grants for 0 user for it.navigatore.italia. Reason: Package orphaned
-12-31 23:51:12.175  5955  6021 I Filament: vkCreateSwapchain: 720x1600, 37, 0, swapchain-size=5, identity-transform=true, depth=126, protected=false
-12-31 23:51:12.365  5955  6181 D ProfileInstaller: Installing profile for it.navigatore.italia
-12-31 23:51:12.780  5955  6149 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:51:12.865  5955  5980 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:51:13.373  5955  6149 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:51:13.559  5955  5980 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/12/2177/1481.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:51:14.729  5955  6140 W Mbgl    : {Worker 4}[General]: Invalid geometry in line layer
-12-31 23:51:15.119  5955  6149 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:51:15.150  5955  5980 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/12/2176/1481.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:51:15.527  5955  6229 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:51:15.887  5955  6231 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:51:16.129  5955  5980 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/14/8708/5926.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:51:16.339  5955  6232 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:51:16.679  5955  5980 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/14/8707/5925.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:51:17.043  5955  6230 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:51:17.093  5955  5980 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/14/8708/5925.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:51:18.249  5955  5980 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/14/8707/5926.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:51:19.534  5955  6004 I navigatore: dal sito, impostazioni.json: Unterminated string at character 33 of {"quando": 1, "testi": {"Dove vai
-12-31 23:51:19.545  5955  6004 I navigatore: dal sito: tariffe.json
-12-31 23:51:23.325  5955  5955 I navigatore: via:  Via Cesare Battisti
-12-31 23:51:53.752   543   898 I ActivityManager: Force stopping it.navigatore.italia appid=10192 user=0: from pid 6839
-12-31 23:51:53.755   543   898 I ActivityManager: Killing 5955:it.navigatore.italia/u0a192 (adj 0): stop it.navigatore.italia due to from pid 6839
-12-31 23:51:53.759   543   898 W ActivityTaskManager: Force removing ActivityRecord{c8bd5ff u0 it.navigatore.italia/.MainActivity t10 f}}: app died, no saved state
-12-31 23:51:53.760   910   952 V WindowManagerShell: Transition requested: android.os.BinderProxy@17b7d60 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=it.navigatore.italia/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{it.navigatore.italia/it.navigatore.italia.MainActivity} numActivities=0 lastActiveTime=125436 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@a07d219} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
-12-31 23:51:53.912   543  1269 V ActivityManager: Got obituary of 5955:it.navigatore.italia
-12-31 23:51:53.917   543   841 D ConnectivityService: releasing NetworkRequest [ REQUEST id=141, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ] (release request)
-12-31 23:51:53.918   543   898 I ImeTracker: it.navigatore.italia:82e3ed7: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
-12-31 23:51:53.918   543   898 I ImeTracker: it.navigatore.italia:82e3ed7: onCancelled at PHASE_SERVER_SHOULD_HIDE
-12-31 23:51:53.969   543   566 W WindowManager: Failed to deliver inset control state change to w=Window{482c4a u0 it.navigatore.italia/it.navigatore.italia.MainActivity}
-12-31 23:51:53.983   543  2820 I WindowManager: WIN DEATH: Window{482c4a u0 it.navigatore.italia/it.navigatore.italia.MainActivity}
-12-31 23:51:53.983   543  2820 W InputManager-JNI: Input channel object '482c4a it.navigatore.italia/it.navigatore.italia.MainActivity (client)' was disposed without first being removed with the input manager!
-12-31 23:51:53.995  1138  1138 D CarrierSvcBindHelper: onHandleForceStop: [it.navigatore.italia]
-12-31 23:51:54.155   543  1886 I ActivityTaskManager: Add Task{4f7ffcc #10 type=standard A=10192:it.navigatore.italia} to hidden list because adding Task{2c0ca5c #11 type=standard A=10192:it.navigatore.italia}
-12-31 23:51:54.156   543  1886 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
-12-31 23:51:54.174   543   575 I ActivityManager: Start proc 6850:it.navigatore.italia/u0a192 for next-top-activity {it.navigatore.italia/it.navigatore.italia.MainActivity}
-12-31 23:51:54.236   543  2152 D CoreBackPreview: Window{660aee1 u0 Splash Screen it.navigatore.italia}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6d8c060, mPriority=0, mIsAnimationCallback=false}
-12-31 23:51:54.299   543   566 W WindowManager: Failed to deliver inset control state change to w=Window{482c4a u0 it.navigatore.italia/it.navigatore.italia.MainActivity EXITING}
-12-31 23:51:54.399  6850  6850 D nativeloader: Configuring clns-6 for other apk /data/app/~~VW0clNVwpoj0appiM2fZsA==/it.navigatore.italia-bA_LyXRRnqN0mo4QuSLRsA==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~VW0clNVwpoj0appiM2fZsA==/it.navigatore.italia-bA_LyXRRnqN0mo4QuSLRsA==/lib/x86_64:/data/app/~~VW0clNVwpoj0appiM2fZsA==/it.navigatore.italia-bA_LyXRRnqN0mo4QuSLRsA==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/it.navigatore.italia
-12-31 23:51:54.427  6850  6850 V GraphicsEnvironment: ANGLE GameManagerService for it.navigatore.italia: false
-12-31 23:51:54.427  6850  6850 V GraphicsEnvironment: it.navigatore.italia is not listed in per-application setting
-12-31 23:51:54.734   543   562 V WindowManager: Sent Transition #13 createdAt=12-31 23:51:53.759 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=it.navigatore.italia/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{it.navigatore.italia/it.navigatore.italia.MainActivity} numActivities=0 lastActiveTime=125436 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{2961a18 Task{4f7ffcc #10 type=standard A=10192:it.navigatore.italia}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
-12-31 23:51:54.735   543   562 V WindowManager:     info={id=13 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{74d919a Task{2c0ca5c #11 type=standard A=10192:it.navigatore.italia}}} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=11)/@0xa825a8e sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0},{WCT{RemoteToken{2961a18 Task{4f7ffcc #10 type=standard A=10192:it.navigatore.italia}}} m=CLOSE f=NONE leash=Surface(name=Task=10)/@0xb26b43a sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{df6b35 token=android.os.Binder@b53996c})/@0xb7fc857 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0}]}
-12-31 23:51:54.745   543  2510 W WindowManager: Failed to deliver inset control state change to w=Window{482c4a u0 it.navigatore.italia/it.navigatore.italia.MainActivity EXITING}
-12-31 23:51:54.752   543  2510 W WindowManager: Exception thrown during dispatchAppVisibility Window{482c4a u0 it.navigatore.italia/it.navigatore.italia.MainActivity EXITING}
-12-31 23:51:54.837   543  2510 D ConnectivityService: requestNetwork for uid/pid:10192/6850 activeRequest: null callbackRequest: 152 [NetworkRequest [ REQUEST id=153, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
-12-31 23:51:54.853   543   834 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=153, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
-12-31 23:51:54.853   543   834 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=153, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
-12-31 23:51:54.854   543   834 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=153, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
-12-31 23:51:54.854   543   834 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=153, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
-12-31 23:51:54.954  6850  6850 I Filament: FEngine (64 bits) created at 0x70bfc7be5c90 (threading is enabled)
-12-31 23:51:54.968  6850  6907 I Filament: FEngine resolved backend: Vulkan
-12-31 23:51:55.064  6850  6907 D vulkan  : searching for layers in '/data/app/~~VW0clNVwpoj0appiM2fZsA==/it.navigatore.italia-bA_LyXRRnqN0mo4QuSLRsA==/lib/x86_64'
-12-31 23:51:55.065  6850  6907 D vulkan  : searching for layers in '/data/app/~~VW0clNVwpoj0appiM2fZsA==/it.navigatore.italia-bA_LyXRRnqN0mo4QuSLRsA==/base.apk!/lib/x86_64'
-12-31 23:51:55.094  6850  6907 I Filament: Vulkan device driver: SwiftShader driver 
-12-31 23:51:55.094  6850  6907 I Filament: Selected physical device 'SwiftShader Device (Subzero)' from 1 physical devices. (vendor 0x1ae0, device 0xc0de, driver 0x1400000, api 1.3)
-12-31 23:51:55.266  6850  6850 I Filament: Backend feature level: 3
-12-31 23:51:55.266  6850  6850 I Filament: FEngine feature level: 1
-12-31 23:51:55.633   543  2152 D CoreBackPreview: Window{e7237ee u0 it.navigatore.italia/it.navigatore.italia.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c4d9abd, mPriority=0, mIsAnimationCallback=false}
-12-31 23:51:56.745   543   562 I ActivityTaskManager: Displayed it.navigatore.italia/.MainActivity for user 0: +2s654ms
-12-31 23:51:56.880   543  1084 D CoreBackPreview: Window{660aee1 u0 Splash Screen it.navigatore.italia EXITING}: Setting back callback null
-12-31 23:51:56.920   543  2152 W InputManager-JNI: Input channel object '660aee1 Splash Screen it.navigatore.italia (client)' was disposed without first being removed with the input manager!
-12-31 23:51:58.171  6850  6850 V Mbgl-ConnectivityReceiver: connected - true
-12-31 23:51:58.266   543  2510 I ImeTracker: it.navigatore.italia:bb6ef6b: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-12-31 23:51:58.266   543  2510 I ImeTracker: it.navigatore.italia:bb6ef6b: onCancelled at PHASE_SERVER_SHOULD_HIDE
-12-31 23:51:58.275  1666  1666 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
-12-31 23:51:58.337  6850  6850 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
-12-31 23:51:59.021  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/0/0/0.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:51:59.021  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/4/8/5.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:51:59.021  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/4/8/6.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:51:59.021  6850  6952 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:51:59.039  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/7/68/46.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:51:59.136  6850  6953 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:51:59.137  6850  6954 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:51:59.137  6850  6955 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:51:59.519  6850  6907 I Filament: vkCreateSwapchain: 720x1600, 37, 0, swapchain-size=5, identity-transform=true, depth=126, protected=false
-12-31 23:52:00.245  6850  6952 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
-12-31 23:52:00.245  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4353/2962.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:00.305  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 13/4353/2962=>13 for source traffico: HTTP status code 509
-12-31 23:52:00.331  6850  6953 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
-12-31 23:52:00.331  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4353/2963.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:00.335  6850  6955 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
-12-31 23:52:00.337  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2963.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:00.342  6850  6954 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
-12-31 23:52:00.343  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2962.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:00.772  6850  6988 D ProfileInstaller: Skipping profile installation for it.navigatore.italia
-12-31 23:52:01.493  6850  6955 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
-12-31 23:52:01.493  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2963.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:01.494  6850  6953 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
-12-31 23:52:01.494  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2962.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:01.508  6850  6954 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
-12-31 23:52:01.514  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4353/2963.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:02.679  6850  6954 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
-12-31 23:52:02.679  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2963.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:02.697  6850  6953 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
-12-31 23:52:02.697  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2962.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:02.715  6850  6955 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
-12-31 23:52:02.716  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4353/2963.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:03.041  6850  6850 I navigatore: percorso TRAFFICO: 4 km 11 min Piazza Malpighi, 5 km 14 min Piazza 7 Novembre 1944, 5 km 16 min Viale Giambattista Ercolani calcolato in 3186 ms; itinerari Consigliato, Alternativa, Meno curve
-12-31 23:52:03.495  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 13/4353/2963=>13 for source traffico: HTTP status code 509
-12-31 23:52:03.495  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 13/4354/2963=>13 for source traffico: HTTP status code 509
-12-31 23:52:03.495  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 13/4354/2962=>13 for source traffico: HTTP status code 509
-12-31 23:52:04.111  6850  7051 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
-12-31 23:52:04.111  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47405.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:04.179  6850  7047 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:04.347  6850  6952 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:04.509  6850  7040 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:04.509  6850  7043 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:04.514  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47411.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:04.526  6850  7052 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
-12-31 23:52:04.527  6850  7041 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:04.543  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69665/47409.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:04.580  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47407.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:04.597  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47410.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:04.725  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47410.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:04.799  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47405.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:04.817  6850  7051 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
-12-31 23:52:04.818  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47404.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:05.142  6850  6930 W Mbgl    : {Worker 2}[General]: Invalid geometry in line layer
-12-31 23:52:05.149  6850  7054 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
-12-31 23:52:05.149  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47404.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:05.248  6850  7051 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
-12-31 23:52:05.248  6850  7041 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
-12-31 23:52:05.248  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/12/2177/1481.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:05.249  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47403.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:05.288  6850  7044 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:05.334  6850  7053 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:05.362  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47407.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:05.373  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69665/47405.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:05.439  6850  6952 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:05.439  6850  7054 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
-12-31 23:52:05.440  6850  7041 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
-12-31 23:52:05.442  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69662/47404.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:05.442  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/12/2176/1481.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:05.443  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47405.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:06.141  6850  7045 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:06.176  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47411.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:06.211  6850  7051 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:06.215  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47405.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:06.216  6850  7054 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:06.288  6850  7047 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:06.312  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69665/47409.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:06.312  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69662/47403.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:06.331  6850  7044 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:06.431  6850  6952 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:06.472  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47410.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:06.493  6850  7053 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:06.494  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47407.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:06.507  6850  7054 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
-12-31 23:52:06.512  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47410.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:06.524  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47403.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:06.631  6850  7047 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
-12-31 23:52:06.632  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/12/2177/1481.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:06.655  6850  6952 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
-12-31 23:52:06.711  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47407.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:06.722  6850  7053 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
-12-31 23:52:06.723  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69662/47404.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:06.724  6850  7054 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
-12-31 23:52:06.725  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69665/47405.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:06.735  6850  7044 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
-12-31 23:52:06.735  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/12/2176/1481.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:06.869  6850  7047 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
-12-31 23:52:06.873  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47405.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:06.922  6850  6955 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:06.927  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47409.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:07.158  6850  7046 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:07.167  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69665/47407.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:07.191  6850  7043 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:07.203  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69665/47404.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:07.225  6850  7041 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:07.236  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47411.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:07.339  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 17/69664/47405=>17 for source traffico: HTTP status code 509
-12-31 23:52:07.339  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 17/69663/47405=>17 for source traffico: HTTP status code 509
-12-31 23:52:07.339  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 17/69663/47404=>17 for source traffico: HTTP status code 509
-12-31 23:52:07.340  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 17/69664/47404=>17 for source traffico: HTTP status code 509
-12-31 23:52:07.340  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 12/2177/1481=>12 for source traffico: HTTP status code 509
-12-31 23:52:07.340  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 17/69664/47403=>17 for source traffico: HTTP status code 509
-12-31 23:52:07.340  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 12/2176/1481=>12 for source traffico: HTTP status code 509
-12-31 23:52:07.341  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47405.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:07.350  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47404.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:07.350  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47404.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:07.350  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47411.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:07.350  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69662/47403.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:07.350  6850  7045 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:52:07.350  6850  7046 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:52:07.351  6850  7043 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:52:07.352  6850  7051 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:52:07.354  6850  7041 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:52:07.959  6850  6953 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:07.970  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47409.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:08.160  6850  7040 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:08.160  6850  7042 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:08.169  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69665/47408.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:08.170  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47403.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:09.346  6850  7048 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:09.346  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47406.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:09.398  6850  7040 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:09.412  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47409.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:09.503  6850  6953 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:09.508  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47403.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:09.559  6850  7042 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:09.567  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69665/47408.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:09.953  6850  6954 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:09.967  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47408.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:10.156  6850  7049 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:10.163  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47406.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:10.198  6850  7052 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:10.201  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69665/47403.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:10.511  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47406.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:10.512  6850  7052 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:52:10.567  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47408.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:10.567  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69665/47406.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:10.568  6850  7039 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:52:10.572  6850  7050 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
-12-31 23:52:10.790  6850  7052 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:10.815  6850  7039 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:10.835  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/8/136/92.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:10.835  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/12/2176/1482.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:10.841  6850  7050 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:10.867  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/12/2177/1482.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:10.925  6850  7049 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:11.039  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/11/1088/740.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:11.040  6850  7052 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
-12-31 23:52:11.040  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/14/8709/5929.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:11.041  6850  7048 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
-12-31 23:52:11.041  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/14/8709/5927.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:11.041  6850  7053 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
-12-31 23:52:11.041  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/14/8709/5924.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:11.042  6850  6953 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
-12-31 23:52:11.042  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/14/8708/5927.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:11.042  6850  7039 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
-12-31 23:52:11.042  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/14/8708/5929.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:11.042  6850  7050 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
-12-31 23:52:11.042  6850  7042 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
-12-31 23:52:11.042  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/14/8707/5929.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:11.042  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/14/8708/5926.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:11.106  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 14/8709/5929=>14 for source traffico: HTTP status code 509
-12-31 23:52:11.106  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 14/8709/5927=>14 for source traffico: HTTP status code 509
-12-31 23:52:11.106  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 14/8709/5924=>14 for source traffico: HTTP status code 509
-12-31 23:52:11.106  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 14/8708/5927=>14 for source traffico: HTTP status code 509
-12-31 23:52:11.106  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 14/8708/5929=>14 for source traffico: HTTP status code 509
-12-31 23:52:11.106  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 14/8707/5929=>14 for source traffico: HTTP status code 509
-12-31 23:52:11.107  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 14/8708/5926=>14 for source traffico: HTTP status code 509
-12-31 23:52:11.138  6850  6954 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:11.147  6850  7047 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:11.162  6850  7044 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:11.186  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/14/8709/5928.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:11.187  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/10/544/370.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:11.249  6850  7046 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:11.249  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/14/8707/5928.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:11.249  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/14/8709/5925.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:11.249  6850  7051 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:11.249  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/14/8708/5925.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:11.253  6850  7042 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
-12-31 23:52:11.256  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2963.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:11.452  6850  6850 I navigatore: via:  Via Cesare Battisti
-12-31 23:52:11.457  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 13/4354/2963=>13 for source traffico: HTTP status code 509
-12-31 23:52:11.593  6850  7042 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
-12-31 23:52:11.594  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4353/2964.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:11.681  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 13/4353/2964=>13 for source traffico: HTTP status code 509
-12-31 23:52:11.810  6850  7042 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
-12-31 23:52:11.811  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/12/2176/1482.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:11.938  6850  6903 E Mbgl    : {RenderThread 71}[Style]: Failed to load tile 12/2176/1482=>12 for source traffico: HTTP status code 509
-12-31 23:52:12.102  6850  7041 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:12.107  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/14/8707/5926.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:13.086  6850  6952 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:13.094  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/14/8707/5924.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:14.125  6850  6955 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:14.135  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/14/8707/5925.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:15.112  6850  7054 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:15.120  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/14/8708/5924.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:15.588  6850  7054 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:15.589  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2962.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:16.132  6850  7043 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:16.141  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/14/8707/5927.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:17.136  6850  7040 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:17.146  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/14/8709/5926.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:18.146  6850  7045 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:18.156  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/14/8708/5928.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:18.483  6850  7045 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:18.493  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2964.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
-12-31 23:52:18.806  6850  7045 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
-12-31 23:52:18.813  6850  6874 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/11/1088/741.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:36.495  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47405.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:36.560  6745  6935 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:36.562  6745  6934 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:36.565  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69665/47406.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:36.566  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47406.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:36.610  6745  6930 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:36.610  6745  6908 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:36.610  6745  6840 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:36.611  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47411.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:36.611  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69665/47405.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:36.612  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47404.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:36.615  6745  6841 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:36.615  6745  6933 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:36.616  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47404.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:36.616  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69665/47404.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:36.644  6745  6843 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:36.645  6745  6838 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:36.645  6745  6929 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:36.645  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69662/47404.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:36.647  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4353/2962.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:36.648  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47407.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:36.673  6745  6927 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:36.673  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69665/47408.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:36.684  6745  6934 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:36.685  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47403.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:36.699  6745  6935 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:36.699  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47403.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:36.703  6745  6924 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:36.705  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47408.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:36.729  6745  6926 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:36.729  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47410.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:36.733  6745  6925 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:36.733  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69665/47409.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:36.736  6745  6840 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:36.737  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69665/47403.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:36.758  6745  6932 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:36.758  6745  6908 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:36.758  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47411.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:36.758  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69662/47403.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:36.766  6745  6931 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:36.766  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69665/47407.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:36.785  6745  6928 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:36.788  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47407.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:36.789  6745  6842 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:36.789  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4353/2963.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:37.529  6745  6928 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:37.529  6745  6842 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:37.530  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47408.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:37.530  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2962.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:37.591  6745  6931 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:37.591  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47410.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:37.600  6745  6908 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:37.600  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47409.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:37.609  6745  6932 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:37.618  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47405.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:37.629  6745  6840 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:37.645  6745  6925 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:37.645  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47405.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:37.645  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47406.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:37.702  6745  6928 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:37.702  6745  6842 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:37.703  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69665/47406.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:37.704  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47406.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:37.756  6745  6932 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:37.756  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47411.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:37.764  6745  6924 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:37.764  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69665/47404.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:37.767  6745  6926 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:37.770  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47404.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:37.901  6745  6928 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:37.901  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47410.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:37.930  6745  6933 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:37.933  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69662/47403.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:38.014  6745  6931 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+01-01 00:09:38.024  6745  6924 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:38.028  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69665/47407.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:38.030  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47404.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:38.033  6745  6926 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:38.034  6745  6841 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:38.034  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47407.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:38.034  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4353/2963.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:38.095  6745  6908 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+01-01 00:09:38.103  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69665/47405.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:38.128  6745  6840 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+01-01 00:09:38.136  6745  6934 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+01-01 00:09:38.145  6745  6925 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+01-01 00:09:38.145  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69662/47404.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:38.146  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4353/2962.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:38.146  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69665/47408.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:38.358  6745  6844 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+01-01 00:09:38.359  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47409.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:38.440  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47403.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:38.440  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47407.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:38.440  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47408.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:38.440  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69663/47411.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:38.440  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69664/47403.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:38.440  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69665/47403.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:38.440  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/17/69665/47409.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:38.446  6745  6935 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+01-01 00:09:38.447  6745  6842 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+01-01 00:09:38.447  6745  6932 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+01-01 00:09:38.447  6745  6927 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+01-01 00:09:38.453  6745  6843 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+01-01 00:09:38.482  6745  6929 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+01-01 00:09:38.484  6745  6838 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+01-01 00:09:38.682  6745  6843 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:38.682  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2962.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:39.182  6745  6843 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:39.182  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4353/2963.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:39.282  6745  6838 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:39.282  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4353/2962.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:40.150  6745  6838 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+01-01 00:09:40.151  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2962.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:40.310  6745  6838 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:40.310  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4353/2963.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:40.402  6745  6843 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:40.406  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4353/2962.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:41.538  6745  6838 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:41.538  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4353/2962.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:41.885  6745  6799 E Mbgl    : {RenderThread 74}[Style]: Failed to load tile 13/4354/2962=>13 for source traffico: HTTP status code 509
+01-01 00:09:41.885  6745  6799 E Mbgl    : {RenderThread 74}[Style]: Failed to load tile 13/4353/2962=>13 for source traffico: HTTP status code 509
+01-01 00:09:41.885  6745  6799 E Mbgl    : {RenderThread 74}[Style]: Failed to load tile 13/4353/2963=>13 for source traffico: HTTP status code 509
+01-01 00:09:41.891  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2962.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:41.898  6745  6843 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+01-01 00:09:41.925  6745  6838 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+01-01 00:09:41.953  6745  6929 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+01-01 00:09:41.959  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/7/68/46.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:41.960  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/11/1088/741.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:42.051  6745  6934 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:42.052  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2965.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:42.079  6745  6927 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:42.079  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/9/272/185.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:42.087  6745  6935 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:42.087  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4355/2963.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:42.088  6745  6843 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:42.088  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4355/2965.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:42.090  6745  6840 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:42.093  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4353/2965.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:42.165  6745  6844 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:42.165  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4355/2964.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:42.166  6745  6908 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:42.166  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2961.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:42.166  6745  6931 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:42.166  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2966.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:42.166  6745  6932 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:42.167  6745  6925 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:42.167  6745  6841 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:42.167  6745  6924 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:42.167  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2964.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:42.167  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4355/2962.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:42.167  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4353/2961.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:42.167  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4353/2966.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:42.167  6745  6928 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:42.167  6745  6926 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:42.167  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/12/2176/1481.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:42.167  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4355/2961.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:42.167  6745  6842 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:42.167  6745  6933 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:42.167  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4353/2964.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:42.167  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4355/2966.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:43.185  6745  6933 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:43.187  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2965.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:43.202  6745  6842 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:43.216  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/9/272/185.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:43.217  6745  6928 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:43.217  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4355/2965.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:43.221  6745  6926 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:43.222  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4355/2963.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:43.238  6745  6924 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:43.239  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4353/2965.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:43.288  6745  6925 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:43.289  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2961.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:43.292  6745  6844 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:43.292  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4353/2961.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:43.296  6745  6908 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:43.312  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4355/2962.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:43.314  6745  6841 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:43.317  6745  6932 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:43.317  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4355/2964.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:43.317  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2966.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:43.318  6745  6840 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:43.318  6745  6931 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:43.318  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4353/2966.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:43.318  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2964.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:43.320  6745  6927 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:43.322  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4353/2964.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:43.330  6745  6843 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:43.331  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/12/2176/1481.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:43.331  6745  6934 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:43.335  6745  6935 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:43.335  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4355/2966.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:43.336  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4355/2961.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:43.573  6745  6839 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+01-01 00:09:43.582  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2963.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:44.318  6745  6839 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:44.319  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2965.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:44.339  6745  6935 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:44.339  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/9/272/185.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:44.353  6745  6934 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:44.353  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4355/2965.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:44.356  6745  6843 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:44.368  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4355/2963.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:44.384  6745  6927 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:44.385  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4353/2965.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:44.430  6745  6931 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:44.430  6745  6840 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:44.430  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2961.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:44.430  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4353/2961.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:44.442  6745  6932 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:44.442  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4355/2962.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:44.446  6745  6841 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:44.447  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4355/2964.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:44.464  6745  6925 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:44.465  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2964.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:44.471  6745  6839 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:44.471  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4353/2964.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:44.473  6745  6844 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:44.475  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4353/2966.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:44.479  6745  6908 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:44.479  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2966.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:44.480  6745  6924 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:44.481  6745  6928 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:44.481  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/12/2176/1481.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:44.482  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4355/2961.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:44.491  6745  6926 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:44.491  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4355/2966.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:44.703  6745  6926 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:44.704  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2963.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:45.477  6745  6926 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:45.479  6745  6928 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:45.479  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2965.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:45.480  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/9/272/185.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:45.481  6745  6924 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:45.481  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4355/2965.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:45.505  6745  6908 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:45.506  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4355/2963.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:45.507  6745  6844 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:45.507  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4353/2965.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:45.583  6745  6925 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:45.584  6745  6839 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:45.584  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2961.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:45.584  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4353/2961.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:45.584  6745  6841 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:45.584  6745  6932 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:45.584  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4355/2962.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:45.584  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4355/2964.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:45.591  6745  6840 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:45.594  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2964.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:45.608  6745  6931 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:45.608  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4353/2964.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:45.617  6745  6928 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:45.617  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2966.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:45.619  6745  6927 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:45.619  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4353/2966.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:45.626  6745  6926 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:45.629  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4355/2961.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:45.629  6745  6924 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:45.630  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/12/2176/1481.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:45.637  6745  6843 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:45.637  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4355/2966.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:46.028  6745  6843 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+01-01 00:09:46.035  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/13/4354/2963.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:46.856  6745  6799 E Mbgl    : {RenderThread 74}[Style]: Failed to load tile 13/4354/2965=>13 for source traffico: HTTP status code 509
+01-01 00:09:46.856  6745  6799 E Mbgl    : {RenderThread 74}[Style]: Failed to load tile 9/272/185=>9 for source traffico: HTTP status code 509
+01-01 00:09:46.856  6745  6799 E Mbgl    : {RenderThread 74}[Style]: Failed to load tile 13/4355/2963=>13 for source traffico: HTTP status code 509
+01-01 00:09:46.856  6745  6799 E Mbgl    : {RenderThread 74}[Style]: Failed to load tile 13/4355/2965=>13 for source traffico: HTTP status code 509
+01-01 00:09:46.856  6745  6799 E Mbgl    : {RenderThread 74}[Style]: Failed to load tile 13/4353/2965=>13 for source traffico: HTTP status code 509
+01-01 00:09:46.856  6745  6799 E Mbgl    : {RenderThread 74}[Style]: Failed to load tile 13/4355/2964=>13 for source traffico: HTTP status code 509
+01-01 00:09:46.856  6745  6799 E Mbgl    : {RenderThread 74}[Style]: Failed to load tile 13/4354/2961=>13 for source traffico: HTTP status code 509
+01-01 00:09:46.857  6745  6799 E Mbgl    : {RenderThread 74}[Style]: Failed to load tile 13/4354/2966=>13 for source traffico: HTTP status code 509
+01-01 00:09:46.857  6745  6799 E Mbgl    : {RenderThread 74}[Style]: Failed to load tile 13/4354/2964=>13 for source traffico: HTTP status code 509
+01-01 00:09:46.857  6745  6799 E Mbgl    : {RenderThread 74}[Style]: Failed to load tile 13/4355/2962=>13 for source traffico: HTTP status code 509
+01-01 00:09:46.857  6745  6799 E Mbgl    : {RenderThread 74}[Style]: Failed to load tile 13/4353/2961=>13 for source traffico: HTTP status code 509
+01-01 00:09:46.857  6745  6799 E Mbgl    : {RenderThread 74}[Style]: Failed to load tile 13/4353/2966=>13 for source traffico: HTTP status code 509
+01-01 00:09:46.857  6745  6799 E Mbgl    : {RenderThread 74}[Style]: Failed to load tile 12/2176/1481=>12 for source traffico: HTTP status code 509
+01-01 00:09:46.857  6745  6799 E Mbgl    : {RenderThread 74}[Style]: Failed to load tile 13/4355/2961=>13 for source traffico: HTTP status code 509
+01-01 00:09:46.857  6745  6799 E Mbgl    : {RenderThread 74}[Style]: Failed to load tile 13/4353/2964=>13 for source traffico: HTTP status code 509
+01-01 00:09:46.857  6745  6799 E Mbgl    : {RenderThread 74}[Style]: Failed to load tile 13/4355/2966=>13 for source traffico: HTTP status code 509
+01-01 00:09:47.184  6745  6932 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:47.185  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/11/1088/740.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:47.194  6745  6841 D Mbgl-HttpRequest: [HTTP] Request with response = 509: No additional information
+01-01 00:09:47.195  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/12/2177/1481.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:47.223  6745  6928 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+01-01 00:09:47.233  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/12/2176/1480.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:47.236  6745  6799 E Mbgl    : {RenderThread 74}[Style]: Failed to load tile 11/1088/740=>11 for source traffico: HTTP status code 509
+01-01 00:09:47.236  6745  6799 E Mbgl    : {RenderThread 74}[Style]: Failed to load tile 12/2177/1481=>12 for source traffico: HTTP status code 509
+01-01 00:09:47.306  6745  6926 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+01-01 00:09:47.306  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/12/2176/1482.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:48.201  6745  6840 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+01-01 00:09:48.219  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/12/2176/1483.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:49.206  6745  6927 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+01-01 00:09:49.315  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/12/2177/1480.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:50.224  6745  6931 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+01-01 00:09:50.235  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/12/2177/1483.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:52.422  6745  6843 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+01-01 00:09:52.423  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/8/136/92.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:53.273  6745  6924 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+01-01 00:09:53.283  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/12/2177/1482.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:09:53.640  6745  6924 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+01-01 00:09:53.749  6745  6769 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://www.lenotedelfaro.it/app/nav/api.php?tt=/traffic/map/4/tile/flow/relative0/10/544/370.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
