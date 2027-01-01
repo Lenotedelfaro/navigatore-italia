@@ -1,1 +1,1 @@
-01-01 12:55:02.449  8305  8305 I navigatore: chiusa [Via Cesare Battisti]: percorso nuovo di 4394 m, il tratto è evitato
+01-01 13:30:23.573  8757  8757 I navigatore: chiusa [Via dei Felicini]: il percorso nuovo ci passa ancora, avviso: Attenzione: il percorso passa per una strada segnalata come non percorribile. Se puoi torna indietro: ricalcolo dal primo incrocio.
