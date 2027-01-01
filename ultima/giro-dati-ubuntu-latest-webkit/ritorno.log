@@ -1,0 +1,58 @@
+OK  le condizioni si aprono dentro PartiOra, senza una scheda nuova
+OK  c’è tutto il testo e nient’altro
+OK  condizioni: niente esce dai bordi 
+OK  il tasto Torna indietro si vede subito
+OK  e resta lì scorrendo il testo
+OK  si torna alle Impostazioni così com’erano
+OK  allo stesso punto
+OK  senza internet lo dice
+OK  e si torna lo stesso
+OK  a telefono girato il tasto si vede
+OK  condizioni di traverso: niente esce dai bordi 
+OK  toccando fuori si chiudono solo le condizioni
+OK  nel profilo le tre voci separate: Km Chilometri e viaggi 61.950 km | Carburante 4 rifornimenti 240,00 € | Manutenzioni 4 voci, con bollo e revisioni 615,00 €
+OK  profilo: niente esce dai bordi 
+OK  Manutenzioni: tagliandi, bollo e il resto di tutti gli anni: 4
+OK  divise per anno con il totale: 2026 240,00 € | 2025 160,00 € | 2024 120,00 € | 2022 95,00 €
+OK  senza i rifornimenti
+OK  manutenzioni: niente esce dai bordi 
+OK  il tasto per aggiungere è in alto
+OK  corretta una riga si torna allo stesso elenco
+OK  si può aggiungere: Tagliando, Riparazione, Gomme, Revisione, Bollo, Assicurazione, Altro
+OK  nuova manutenzione: niente esce dai bordi 
+OK  la revisione nuova compare al suo posto: Revisione 10 giugno 2023 79,00 €
+OK  si può vedere solo il bollo
+OK  cancellata sparisce
+OK  Carburante: solo i rifornimenti
+OK  carburante: niente esce dai bordi 
+OK  un rifornimento scritto a mano: Diesel, 25,0 litri 1 gennaio 2027 40,00 €
+OK  quest’anno nessuna manutenzione, e lo dice
+OK  un tocco e tornano tutti gli anni
+OK  Km: quelli del contachilometri e i viaggi
+OK  km: niente esce dai bordi 
+OK  Totale: 900,00 € spesi da sempre
+OK  totale: niente esce dai bordi 
+OK  anche da lì si aggiunge
+OK  profilo a 320: niente esce dai bordi 
+OK  Manutenzioni a 320: niente esce dai bordi 
+OK  le quattro schede ci stanno a 320
+OK  Carburante a 320: niente esce dai bordi 
+OK  le quattro schede ci stanno a 320
+OK  Km a 320: niente esce dai bordi 
+OK  le quattro schede ci stanno a 320
+OK  Totale a 320: niente esce dai bordi 
+OK  le quattro schede ci stanno a 320
+OK  profilo a 740: niente esce dai bordi 
+OK  Manutenzioni a 740: niente esce dai bordi 
+OK  le quattro schede ci stanno a 740
+OK  Carburante a 740: niente esce dai bordi 
+OK  le quattro schede ci stanno a 740
+OK  Km a 740: niente esce dai bordi 
+OK  le quattro schede ci stanno a 740
+OK  Totale a 740: niente esce dai bordi 
+OK  le quattro schede ci stanno a 740
+OK  in una scheda sua il tasto riporta a PartiOra: chiusa
+OK  aperta da un collegamento: PartiOra
+OK  nella stessa scheda, come sulla schermata Home, si torna indietro
+OK  e PartiOra riparte con i suoi dati
+TUTTO BENE
