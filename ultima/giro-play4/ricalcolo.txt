@@ -1,2 +1,2 @@
-01-01 13:41:05.298  5192  5192 I navigatore: ricalcolo già pronto in 0 ms, 3897 m
-01-01 13:41:24.072  5192  5192 I navigatore: sbaglia: strada nuova 4322 ms dopo l'incrocio; guardato fino a 731; a 330 pronta, svolta
+01-01 15:29:15.118  5628  5628 I navigatore: ricalcolo già pronto in 0 ms, 3897 m
+01-01 15:29:33.829  5628  5628 I navigatore: sbaglia: strada nuova 9395 ms dopo l'incrocio; guardato fino a 1420; a 330 pronta, svolta
