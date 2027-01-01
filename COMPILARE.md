@@ -1,18 +1,36 @@
 # Compilare PartiOra sul proprio computer
 
-Serve una volta sola: [Android Studio](https://developer.android.com/studio), che porta con sé Java e gli strumenti di Android.
+Un comando solo crea tutto: APK per il telefono e per l'autoradio, AAB per Google Play, pagina web e `aggiornamento.zip`.
 
-1. Scompatta il codice in una cartella dal nome corto e senza spazi, per esempio `C:\partiora`.
-2. In Android Studio scegli **Open** e apri quella cartella. La prima volta scarica da solo quello che manca.
-3. Apri **Terminal**, in basso, e scrivi:
-   - Windows: `.\gradlew.bat :app:assembleSitoRelease`
-   - Mac o Linux: `./gradlew :app:assembleSitoRelease`
-4. Gli APK sono in `app/build/outputs/apk/sito/release/`. Per il file di Google Play il comando è `:app:bundlePlayRelease` e il file è in `app/build/outputs/bundle/playRelease/`.
+## Prima volta
 
-Il numero della versione si dà prima del comando: su Windows `$env:NUMERO="67"`, su Mac o Linux `export NUMERO=67`. Ogni versione deve averne uno più alto di quella prima.
+1. **Codice.** Scompatta lo zip in una cartella dal nome semplice, senza spazi e senza accenti, per esempio `C:\partiora` su Windows o `partiora` nella tua cartella utente su Mac.
+2. **Chiavi.** Nella tua cartella utente (`C:\Users\tuonome` su Windows, `/Users/tuonome` su Mac) crea la cartella `PartiOra-chiavi` e mettici:
+   - `firma-app-privata.txt`: firma gli APK e `aggiornamento.zip`;
+   - `partiora-caricamento.p12` e `password-chiave.txt`: firmano l'AAB per Google Play;
+   - `dati-sito.txt`, se ce l'hai: nome, titolare ed email da scrivere nella pagina web e nella privacy. Se manca, il comando li chiede e lo crea.
 
-**Firma.** Senza chiavi l'app esce con una firma di prova: funziona, ma non si installa sopra quella già presente e Google Play la rifiuta. Le chiavi non sono in questa cartella e non vanno mai messe nel repository.
+   Le chiavi non stanno nel codice. Non metterle nella cartella del codice, nel repository o in una chat: chi le ha può firmare un'app a nome tuo. Tienine una copia al sicuro, perché senza non si può più aggiornare l'app installata.
 
-**Nome e indirizzo.** In `web/index.html`, `server/privacy.html` e `server/api.php` ci sono i segnaposto `%AUTORE%`, `%TITOLARE%` ed `%EMAIL%`: si riempiono solo nei file da caricare sul sito.
+## Il comando
 
-**Pagina web.** `sh tools/prepara-web.sh` e poi `python3 tools/file-unico.py` creano `partiora.html`; servono Node ed esbuild.
+- **Windows:** doppio clic su `compila-windows.bat`. Se compare l'avviso blu di Windows, scegli «Ulteriori informazioni» e poi «Esegui comunque». Se manca Python lo installa lui.
+- **Mac:** apri il Terminale, scrivi `bash ` con uno spazio dopo, trascina nella finestra il file `compila-mac.command` e premi Invio. Se manca Python, prima scrivi `xcode-select --install`.
+
+La prima volta scarica da solo Java e gli strumenti Android e chiede di accettare le condizioni di Google. Servono Internet, circa 6 GB liberi e da 10 a 20 minuti. Le volte dopo bastano pochi minuti. Gli strumenti finiscono in `PartiOra-strumenti`, nella tua cartella utente: se la cancelli, li riscarica.
+
+I file escono in `consegna/PartiOra-VERSIONE/`. Sul sito, in `/app/nav/`, si carica prima `partiora.html` e poi `aggiornamento.zip`, intero. I file in `altri-file-del-sito` servono solo se sono cambiati. Mai toccare `config.php` e `dati/`.
+
+Senza le chiavi vere il comando avvisa e si ferma. Se scrivi PROVA continua, ma i file si chiamano `PROVA-…`: l'app non si installa sopra quella che hai e Google Play rifiuta l'AAB.
+
+## Una versione nuova
+
+Prima di compilare cambia:
+
+- `numero.txt`: ogni versione vuole un numero più alto di quella prima (la 2.13 è 67; per il Play diventa da solo 1067);
+- `versionName` in `app/build.gradle.kts`, il nome che si legge, e in `web/index.html` sia `nome-versione` sia `versione`, che sale di uno;
+- `novita.txt`, la frase che l'app mostra quando propone l'aggiornamento.
+
+## A mano
+
+`gradlew :app:assembleSitoRelease` e `gradlew :app:bundlePlayRelease`, con `NUMERO`, `FIRMA_FILE`, `FIRMA_PASSWORD` e `FIRMA_ALIAS` (`navigatore` per gli APK, `caricamento` per l'AAB). Per la pagina: `python3 -X utf8 tools/file-unico.py PERCORSO_DI_ESBUILD partiora.html`.
