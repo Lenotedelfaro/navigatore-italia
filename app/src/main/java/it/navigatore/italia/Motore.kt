@@ -294,7 +294,10 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     /** All'apertura: aggiorna da solo app e mappe, secondo la rete scelta. */
     fun manutenzione(subito: Boolean = false) {
         aggiornamenti.rileggi()
-        controllaRete(); if (!online || controllo?.isActive == true || guida != null) return
+        controllaRete(); if (!online || guida != null) return
+        // chi tocca «Cerca aggiornamenti» ha la risposta subito, anche se i controlli d'apertura stanno ancora lavorando
+        if (subito) viewModelScope.launch(Dispatchers.IO) { aggiornamenti.controlla(puo(), true) }
+        if (controllo?.isActive == true) return
         controllo = viewModelScope.launch(Dispatchers.IO) {
             // la prima volta i prezzi dei benzinai e gli autovelox servono subito
             if (!subito) delay(if (raccolte.benzinai.isEmpty()) 1500 else 6000)
@@ -306,7 +309,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
             if (memoria.rete != "mai") try { posizione?.let { ricerca.attivita.porta("", it.lat, it.lon, true) }; if (puo()) { ricerca.attivita.conserva(zone.salvate(), true); punti.conserva(zone.salvate(), true) } } catch (e: CancellationException) { throw e } catch (e: Exception) { /* si riprova alla prossima apertura */ }
             try { storico.sincronizza() } catch (e: Exception) { /* si riprova alla prossima apertura */ }
             if (memoria.rete != "mai" && zone.daControllare()) { zone.aggiornaCatalogo(); withContext(Dispatchers.Main) { zone.automatico(memoria.rete == "sempre", if (memoria.attiva("autozona")) posizione?.let { it.lat to it.lon } else null) } }
-            if (memoria.rete != "mai" && aggiornamenti.daControllare() || subito) aggiornamenti.controlla(puo(), subito)
+            if (memoria.rete != "mai" && !subito && aggiornamenti.daControllare()) aggiornamenti.controlla(puo())
         }
     }
     private var invio: Job? = null; private var invioVeicoli: Job? = null
