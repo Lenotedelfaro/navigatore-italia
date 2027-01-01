@@ -1,3 +1,3 @@
-SERVICE it.navigatore.italia/.AutoService 3eaa505 pid=3215 user=10
+SERVICE it.navigatore.italia/.AutoService d3c135b pid=3051 user=10
   Client:
     nothing to dump
