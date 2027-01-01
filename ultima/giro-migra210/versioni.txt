@@ -1,0 +1,4 @@
+    versionCode=64 minSdk=26 targetSdk=36
+    versionName=2.10
+    versionCode=65 minSdk=26 targetSdk=36
+    versionName=2.11
