@@ -5,6 +5,7 @@ dal-sito
 diario.json
 imparate
 mbgl-offline.db
+nuova.apk
 profileInstalled
 profileinstaller_profileWrittenFor_lastUpdateTime.dat
 punti
