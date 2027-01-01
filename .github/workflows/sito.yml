@@ -24,7 +24,6 @@ jobs:
           B=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1); for f in uscita/*.apk; do echo "== $f"; $B/aapt2 dump badging $f | grep -E "^package|^application-label:|sdkVersion|targetSdk|uses-permission|native-code" ; $B/zipalign -c -P 16 4 $f && echo allineato; $B/aapt2 dump xmltree --file AndroidManifest.xml $f > m.txt; grep -q EsitoInstallazione m.txt && echo ricevitore; sha256sum $f; done > "$F/pacchetti.txt" 2>&1
           [ $(grep -c permission.REQUEST_INSTALL_PACKAGES "$F/pacchetti.txt") = 6 ] && [ $(grep -c ricevitore "$F/pacchetti.txt") = 6 ] || { echo 'NO manca il permesso di aggiornarsi' >> "$F/pacchetti.txt"; bash officina/tools/consegna-esiti.sh "$F" sito-compila; exit 1; }
           cp $B/lib/apksigner.jar uscita/; bash officina/tools/consegna-esiti.sh "$F" sito-compila
-          gh release delete bozza-sito -R $GITHUB_REPOSITORY --yes 2>/dev/null || true; gh release create bozza-sito uscita/* -R $GITHUB_REPOSITORY --draft --target "$GITHUB_SHA" --title "Bozza dell'aggiornamento dal sito" --notes "Bozza di lavoro, non pubblicata."
       - uses: actions/upload-artifact@v4
         with: { name: sito-63, path: uscita, retention-days: 2 }
       - name: Una versione finta ancora più nuova, per provare il passaggio seguente
