@@ -2,10 +2,31 @@ PartiOra 2.13, numero 67
 
 == 1 di 5: strumenti
    scarico Java (circa 200 MB)
-#=#=#                                                                          ##O#-#                                                                         ##O=#  #                                                                                                                                                  0.0%####                                                                       6.5%#########                                                                 13.5%##############                                                            20.4%######################                                                    30.8%#############################                                             40.8%###################################                                       49.9%############################################                              61.3%#################################################                         69.1%###################################################                       71.6%##########################################################                81.7%#################################################################         90.3%#####################################################################     97.0%######################################################################## 100.0%
+#=#=#                                                                          ##O#-#                                                                         ##O=#  #                                                                       ##                                                                         3.1%###########                                                               16.0%################                                                          22.3%###################                                                       27.4%###########################                                               38.2%###################################                                       48.9%#######################################                                   55.4%###################################################                       71.5%#########################################################                 80.4%##############################################################            87.0%#################################################################         90.3%######################################################################## 100.0%
    scarico commandlinetools-win-17093898_latest.zip
-                                                                           0.6%#############                                                             18.1%###############################                                           43.4%###############################################                           65.5%#################################################################         90.3%######################################################################## 100.0%
+                                                                           0.2%##########                                                                14.3%######################                                                    31.6%#####################################                                     52.2%#################################################                         68.4%#############################################################             85.9%######################################################################## 100.0%
    Gli strumenti Android sono di Google, che chiede di accettare le sue condizioni:
    https://developer.android.com/studio/terms
-   Se le accetti scrivi SI e premi Invio: 
-MI FERMO: senza accettare le condizioni di Google non posso scaricare gli strumenti Android.
+   Se le accetti scrivi SI e premi Invio:    scarico gli strumenti Android (circa 300 MB)
+WARNING: The SDK Manager CLI tool (sdkmanager) is deprecated. Android CLI will be used instead.
+The 'android' binary can also be found in the cmdline-tools directory, and 'android sdk' is the replacement for 'sdkmanager'.
+To learn more about the Android CLI and how to use it, see the documentation (https://d.android.com/tools/agents/android-cli)
+
+Tip: For the best experience using Android CLI with agents, we strongly recommend running android init to install the necessary skills and resources.
+
+Downloading Android CLI...
+Unpacking embedded installation...
+
+Terms of Service and License Agreement for the Android Software Development Kit
+
+https://developer.android.com/studio/terms
+
+Google collects usage data for the Android CLI, such as commands, sub-commands, and flags used. This data does not include custom parameters or identifiable information. This information helps improve the tool and is collected in accordance with Google's Privacy Policy.
+
+https://policies.google.com/privacy
+
+Disable Android CLI metrics collection by using the --no-metrics flag.
+
+Tip: For the best experience using Android CLI with agents, we strongly recommend running android init to install the necessary skills and resources.
+
+MI FERMO: gli strumenti Android non si sono scaricati: platforms;android-36, build-tools;36.0.0, build-tools;35.0.0
