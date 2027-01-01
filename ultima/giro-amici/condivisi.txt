@@ -1,0 +1,2 @@
+01-01 08:55:55.960  5314  5314 I navigatore: condivisi: NO interrotta: java.io.IOException: Il sito non è raggiungibile.
+01-01 08:55:55.960  5314  5314 I navigatore: condivisi: fine
