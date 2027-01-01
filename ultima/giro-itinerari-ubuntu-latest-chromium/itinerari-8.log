@@ -1,0 +1,9 @@
+OK  sulla mappa si legge quale si guida: Panda
+OK  e nella scheda, che non diventa più alta: Auto Panda Moto A piedi 52
+OK  toccandolo si cambia veicolo, o se ne aggiunge uno
+OK  con l’altra cambiano nome e spesa {"Panda":10.77,"Sorento":24.29}
+OK  in guida il nome sta nel tasto del mezzo, grande come prima: 50x50
+OK  e si legge tutto
+OK  cambiato in viaggio: la guida continua e il nome è quello nuovo {"m":91510,"at":9170,"resta":2985,"ref":"A16","ped":true}
+OK  e il viaggio in corso si conta con i consumi del veicolo giusto {"Sorento":2.92,"Panda":1.29}
+TUTTO BENE 8
