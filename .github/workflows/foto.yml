@@ -26,16 +26,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     env: { TOKEN: '${{ github.token }}' }
-    strategy: { fail-fast: false, matrix: { parte: ['1', '2', '3', '4', video] } }
+    strategy: { fail-fast: false, matrix: { parte: [itinerari, punti, notte, mappe, video] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { name: app-Play, path: sito }
-      - if: ${{ matrix.parte == '4' }}
+      - if: ${{ matrix.parte == 'mappe' }}
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           mkdir -p offline && cd offline
-          for n in nord-est.pmtiles nord-est.db; do curl -fsSL --retry 5 -O https://github.com/${GITHUB_REPOSITORY_OWNER}/navigatore-mappe/releases/download/mappe/$n || true; done
+          for n in nord-est.pmtiles nord-est.db; do curl -fsSL --retry 5 -O https://github.com/$GITHUB_REPOSITORY/releases/download/mappe/$n; done
           curl -fsSL --retry 5 --retry-all-errors -O https://brouter.de/brouter/segments4/E10_N40.rd5 || true; ls -la
       - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
@@ -48,7 +48,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env: { TOKEN: '${{ github.token }}' }
-    strategy: { fail-fast: false, matrix: { come: [wm, skin] } }
+    strategy: { fail-fast: false, matrix: { come: [skin] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4

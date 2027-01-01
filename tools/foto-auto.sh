@@ -14,7 +14,7 @@ foto() { timeout -k 5 60 "$ADB" exec-out screencap -p > schermate/$1.png; python
 apri() { adb shell am start --user $U -n $A/androidx.car.app.activity.CarAppActivity "$@" > /dev/null 2>&1; }
 apri --es passo inizio; sleep 75; foto 1-casa; passo torna 4; foto 1-casa-b
 passo firenze 50; foto 2-itinerari; passo scegli 4; passo scegli 4; foto 2-itinerari-b
-passo parti:5 20; foto 3-guida-a; passo parti:1 40; foto 3-guida-b; sleep 12; foto 3-guida-c; passo voce 6; foto 3-voce; passo torna 6
-adb shell cmd uimode night yes; sleep 30; foto 4-notte-a; sleep 12; foto 4-notte-b
-adb shell cmd uimode night no; passo autostrada 40; foto 5-itinerari-autostrada; passo parti:20 25; foto 5-autostrada-a; sleep 8; foto 5-autostrada-b; passo vicini:benzinai 12; foto 6-benzinai; passo torna 5; foto 5-autostrada-c
+passo parti:5 20; passo ritmo:1 45; foto 3-guida-a; sleep 12; foto 3-guida-b; sleep 12; foto 3-guida-c
+adb shell cmd uimode night yes; sleep 75; foto 4-notte-a; sleep 12; foto 4-notte-b
+adb shell cmd uimode night no; sleep 20; passo autostrada 45; foto 5-itinerari-autostrada; passo parti:20 22; passo ritmo:1 50; foto 5-autostrada-a; sleep 12; foto 5-autostrada-b; passo vicini:benzinai 15; foto 6-benzinai; passo torna 8; foto 5-autostrada-c
 adb logcat -d | grep -iE "AndroidRuntime|FATAL|navigatore|CarApp" | tail -300 > schermate/registro.txt; adb logcat -b crash -d | tail -60 > schermate/chiusura.txt; exit 0
