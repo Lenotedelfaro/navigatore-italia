@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env: { TOKEN: '${{ github.token }}' }
-    strategy: { fail-fast: false, matrix: { parte: [casa, itinerari, viaggio], s: ['34-ext9'], include: [{ parte: viaggio, s: '33' }] } }
+    strategy: { fail-fast: false, matrix: "${{ fromJSON(contains(github.event.head_commit.message, 'solo viaggio') && '{\"parte\":[\"viaggio\"],\"s\":[\"34-ext9\"]}' || '{\"parte\":[\"casa\",\"itinerari\",\"viaggio\"],\"s\":[\"34-ext9\"],\"include\":[{\"parte\":\"viaggio\",\"s\":\"33\"}]}') }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -38,6 +38,7 @@ jobs:
         run: cp -r schermate "$RUNNER_TEMP/s" && bash tools/consegna-esiti.sh "$RUNNER_TEMP/s" auto-${{ matrix.parte }}-${{ matrix.s }}
   telefono:
     needs: compila
+    if: ${{ !contains(github.event.head_commit.message, 'solo') }}
     strategy: { fail-fast: false, matrix: { parte: [d, e] } }
     runs-on: ubuntu-latest
     timeout-minutes: 25
