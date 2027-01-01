@@ -1,4 +1,16 @@
+luoghi 1 viaggi 3 veicoli 1 spese 3 km 29 conto - di -
+luoghi 1 viaggi 3 veicoli 1 spese 3 km 29 conto prova@example.com di prova@example.com
+luoghi 1 viaggi 3 veicoli 1 spese 3 km 29 conto prova@example.com di prova@example.com
+luoghi 0 viaggi 0 veicoli 0 spese 0 km 0 conto - di -
+luoghi 1 viaggi 3 tolti 0 azzerato 0 spese 3 veicoli 1
+luoghi 1 viaggi 3 veicoli 1 spese 3 km 29 conto prova@example.com di prova@example.com
+luoghi 1 viaggi 3 veicoli 1 spese 3 km 29 conto prova@example.com di prova@example.com
+luoghi 0 viaggi 0 veicoli 0 spese 0 km 0 conto - di -
+luoghi 1 viaggi 3 tolti 0 azzerato 0 spese 3 veicoli 1
+luoghi 1 viaggi 3 veicoli 1 spese 3 km 29 conto - di prova@example.com
+luoghi 1 viaggi 3 veicoli 1 spese 3 km 29 conto - di prova@example.com
+luoghi 0 viaggi 0 veicoli 0 spese 0 km 0 conto altro@example.com di altro@example.com
 luoghi 0 viaggi 0 tolti 0 azzerato 0 spese 0 veicoli 0
-luoghi 0 viaggi 0 tolti 0 azzerato 0 spese 0 veicoli 0
-luoghi 0 viaggi 0 tolti 0 azzerato 0 spese 0 veicoli 0
-luoghi 0 viaggi 0 tolti 0 azzerato 0 spese 0 veicoli 0
+luoghi 1 viaggi 3 tolti 0 azzerato 0 spese 3 veicoli 1
+luoghi 1 viaggi 3 veicoli 1 spese 3 km 29 conto altro@example.com di altro@example.com
+luoghi 0 viaggi 0 veicoli 0 spese 0 km 0 conto - di -
