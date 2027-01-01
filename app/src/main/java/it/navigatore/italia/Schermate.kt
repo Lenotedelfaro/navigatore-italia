@@ -577,7 +577,7 @@ internal fun chilometri(m: Double) = if (m < 1000) "${Math.round(m / 10) * 10} m
 }
 private const val PATTO = "accetti che gli iscritti ti trovino nell'elenco con il nome e l'email abbreviata, e che gli amici vedano destinazione, percorso e posizione dei tuoi viaggi finché dura l'amicizia, e tu i loro. Confermi di avere almeno 14 anni. Puoi cambiare idea quando vuoi."
 /** Foto e classifica: facoltative, spente finché la persona non le accende. */
-@Composable private fun Facoltativo(m: Motore) { T("Facoltativo:", Modifier.padding(top = 4.dp), 14.sp, col = LocalTinte.current.tenue)
+@Composable private fun Facoltativo(m: Motore) { T("Scelte facoltative", Modifier.padding(top = 4.dp), 14.sp, col = LocalTinte.current.tenue)
     Riga("La mia foto", "Accanto al nome, la vedono gli iscritti", m.voglioFoto) { m.voglioFoto = it }; T("Chi vede i miei chilometri in classifica", Modifier.padding(top = 4.dp), peso = Medio); Scelte(listOf(2 to "Tutti", 1 to "Solo amici", 0 to "Nessuno"), m.voglioGara) { m.voglioGara = it }; T("Solo i totali, mai i luoghi.", dim = 14.sp, col = LocalTinte.current.tenue) }
 @Composable private fun LinkPrivacy(m: Motore) { val ctx = LocalContext.current; T("Privacy e condizioni", Modifier.clickable { try { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(m.aggiornamenti.sito + "privacy.html"))) } catch (e: Exception) { m.avviso = "Non trovo un browser" } }.padding(vertical = 8.dp), 15.sp, Medio, LocalTinte.current.primo) }
 /** Salva un file con tutti i dati della persona, dove preferisce. */
