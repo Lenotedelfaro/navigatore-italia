@@ -1,5 +1,5 @@
 == uscita/app-arm64-v8a.apk
-package: name='it.navigatore.italia' versionCode='66' versionName='2.12' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+package: name='it.navigatore.italia' versionCode='67' versionName='2.13' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
 uses-permission: name='android.permission.REQUEST_INSTALL_PACKAGES'
 uses-permission: name='android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION'
 uses-permission: name='android.permission.INTERNET'
@@ -19,7 +19,7 @@ application-label:'PartiOra'
 allineato
 ricevitore
 == uscita/app-armeabi-v7a.apk
-package: name='it.navigatore.italia' versionCode='66' versionName='2.12' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+package: name='it.navigatore.italia' versionCode='67' versionName='2.13' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
 uses-permission: name='android.permission.REQUEST_INSTALL_PACKAGES'
 uses-permission: name='android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION'
 uses-permission: name='android.permission.INTERNET'
@@ -39,7 +39,7 @@ application-label:'PartiOra'
 allineato
 ricevitore
 == uscita/app-x86_64.apk
-package: name='it.navigatore.italia' versionCode='66' versionName='2.12' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+package: name='it.navigatore.italia' versionCode='67' versionName='2.13' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
 uses-permission: name='android.permission.REQUEST_INSTALL_PACKAGES'
 uses-permission: name='android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION'
 uses-permission: name='android.permission.INTERNET'

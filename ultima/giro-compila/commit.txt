@@ -1,1 +1,1 @@
-588e456 2.12 per Android: uscendo dall'account si sceglie se togliere i dati dal telefono
+81614c3 2.13: auto ferma immobile anche col telefono in mano e al chiuso

@@ -1,5 +1,5 @@
 ok nome it.navigatore.italia
-   versione android:versionCode="1066" android:versionName="2.12" android:targetSdkVersion="36"
+   versione android:versionCode="1067" android:versionName="2.13" android:targetSdkVersion="36"
 ok non è una versione di prova
 ok senza REQUEST_INSTALL_PACKAGES
 ok senza UPDATE_PACKAGES_WITHOUT_USER_ACTION
