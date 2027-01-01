@@ -31,8 +31,14 @@ QUELLO CHE TI SERVE LUNGO LA STRADA
 • Avviso per gli autovelox fissi
 • Farmacie, parcheggi, ospedali, ristoranti e altri punti sulla mappa
 
+ANCHE SULLO SCHERMO DELL'AUTO
+Con Android Auto trovi mappa, itinerari, indicazioni e benzinai sul display della macchina, di giorno e di notte.
+
 AUTO, MOTO O A PIEDI
-Ogni mezzo ha il suo percorso, solo su strade che può fare. Nel garage scegli veicolo e colore, e tieni il conto di chilometri e consumi.
+Ogni mezzo ha il suo percorso, solo su strade che può fare. Nel garage scegli veicolo e colore.
+
+I CONTI DEL TUO VEICOLO
+Segna rifornimenti, tagliandi, bollo e chilometri: vedi quanto spendi e quanto consuma davvero.
 
 CON GLI AMICI, SOLO SE VUOI
 L'accesso con Google è facoltativo. Se ti iscrivi puoi condividere il viaggio in corso con gli amici che hai accettato, e sospendere la condivisione quando vuoi.

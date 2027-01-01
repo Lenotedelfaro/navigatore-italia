@@ -1,0 +1,6 @@
+import fs from 'node:fs'; import { createRequire } from 'node:module'; const { chromium } = createRequire('/')('playwright');
+const P='/mnt/project-files/play-console/schermate-2.9/auto/', R='/home/user/navigatore-italia/app/src/main/res/font/overpass_bold.ttf', u=(p,t)=>`data:${t};base64,`+fs.readFileSync(p).toString('base64');
+const b=await chromium.launch(), p=await b.newPage({viewport:{width:1440,height:2560}});
+const q=f=>`<div class=q><img src="${u(P+f,'image/png')}"></div>`;
+await p.setContent(`<style>@font-face{font-family:O;src:url(${u(R,'font/ttf')})}*{margin:0;box-sizing:border-box}body{width:1440px;height:2560px;background:#0b4ea2;font-family:O;color:#fff;text-align:center}h1{height:400px;display:flex;align-items:center;justify-content:center;font-size:100px;line-height:1.1;font-weight:400;padding-top:20px}.q{width:1320px;height:${Math.round(1320*898/1920)}px;margin:0 auto 54px;border:10px solid #000;border-radius:36px;overflow:hidden;position:relative}.q img{position:absolute;width:1300px;left:0;top:${-Math.round(1300*76/1920)}px}</style><h1>Anche sullo schermo<br>dell'auto</h1>${q('2-itinerari.png')}${q('3-guida.png')}${q('5-notte.png')}`);
+await p.evaluate(()=>Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode())])); await p.screenshot({path:'/tmp/s/out/03-auto.png'}); await b.close();
