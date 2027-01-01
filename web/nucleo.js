@@ -380,10 +380,10 @@ async function viciniOverpass(tipo, p) {
 /** GPS e sensori insieme: stesse regole dell'app (Fusione.java). Il giroscopio segue le curve, l'accelerometro dice se si è fermi, la bussola dove si guarda. */
 const norma = (d) => ((d % 360) + 360) % 360;
 export class Fusione {
-  constructor() { this.base = new Stabile(); Object.assign(this, { p: null, velocita: 0, rotta: -1, fermo: false, stimata: false, piedi: false, incerta: true, tGps: -1e9, vGps: 0, tAvanza: -1, passo: 0, deriva: 0, tGiro: -1e9, tMano: -1e9, girato: 0, sbagli: 0, st: new Float64Array(96), sr: new Float64Array(96), si: 0, sc: -1, tSc: -1e9, quietoDa: -1, inMarcia: -1, inSosta: -1, libera: false, ancorata: false, via: 0, lontano: 0, tMosso: -1e9, tBussola: -1e9 }); } // libera: nessun percorso in corso, da fermi il veicolo resta inchiodato dov'è
+  constructor() { this.base = new Stabile(); Object.assign(this, { p: null, velocita: 0, rotta: -1, fermo: false, stimata: false, piedi: false, incerta: true, tGps: -1e9, vGps: 0, tAvanza: -1, passo: 0, deriva: 0, tGiro: -1e9, tMano: -1e9, girato: 0, sbagli: 0, st: new Float64Array(96), sr: new Float64Array(96), si: 0, sc: -1, tSc: -1e9, quietoDa: -1, inMarcia: -1, inSosta: -1, libera: false, ancorata: false, via: 0, lontano: 0, erroreV: 0, veloci: 0, tPrima: -1e9, tBussola: -1e9 }); } // libera: nessun percorso in corso, da fermi il veicolo resta inchiodato dov'è
   gira(t) { return t - this.tGiro < .5; }
   giro(g, altro, t) {
-    const dt = t - this.tGiro; this.tGiro = t; if (dt <= 0 || dt > .5) return; this.girato = Math.max(Math.abs(g - this.deriva), Math.abs(altro)); if (this.girato > 12) this.tMosso = t;
+    const dt = t - this.tGiro; this.tGiro = t; if (dt <= 0 || dt > .5) return; this.girato = Math.max(Math.abs(g - this.deriva), Math.abs(altro));
     if (this.fermo && this.quieto(t) && Math.abs(g) < 4) { this.deriva += (g - this.deriva) * Math.min(1, dt * .5); return; }
     if (!this.piedi && (Math.abs(altro) > 45 || Math.abs(g) > 80)) this.tMano = t; if (this.rotta < 0 || (!this.piedi && (t - this.tMano < .8 || ((this.fermo || this.ancorata) && this.velocita < .3)))) return;
     this.rotta = norma(this.rotta + (g - this.deriva) * dt); if (t - this.st[(this.si + 95) % 96] >= .045) { this.st[this.si] = t; this.sr[this.si] = this.rotta; this.si = (this.si + 1) % 96; }
@@ -397,24 +397,29 @@ export class Fusione {
   quieto(t) { return this.quietoDa >= 0 && t - this.tSc < 1 && t - this.quietoDa > 1.2; }
   bussola(d, errore, t) {
     if (errore > 35) return; if (this.piedi) { this.rotta = this.rotta < 0 || this.incerta ? d : norma(this.rotta + ang(this.rotta, d) * .12); this.incerta = false; }
-    else if (this.incerta && this.velocita < 1.5) { if (this.rotta < 0) this.tBussola = t; else if (t - this.tBussola > 2.5 && t - this.tMosso > 1.5) return; /* vicino al motore la bussola balla: da fermi vale all'inizio, o mentre si gira il telefono con la mano */
+    else if (this.incerta && this.velocita < 1.5) { if (this.rotta < 0) this.tBussola = t; else if (t - this.tBussola > 2.5) return; /* da fermi vale solo all'inizio: vicino al motore balla, e col telefono in mano l'auto girerebbe a ogni movimento */
       this.rotta = this.rotta < 0 ? d : norma(this.rotta + ang(this.rotta, d) * .1); }
   }
   gps(q, acc, v, d, t, piedi) {
     if (piedi !== this.piedi) { this.piedi = piedi; this.incerta = true; } const b = this.base; this.stimata = false; this.tAvanza = -1; this.passo = 0; this.vGps = v; this.tGps = t;
-    const quieto = this.quieto(t), primo = !this.p, mosso = this.ancorata && this.libera && this.parte(acc, v, quieto); if (mosso) { this.ancorata = false; b.riparti(acc); }
+    const quieto = this.quieto(t), primo = !this.p, mosso = this.ancorata && this.libera && this.parte(q, acc, v, quieto, t); if (mosso) { this.ancorata = false; b.riparti(acc); }
     if (quieto && v < 1.6 && this.p) { b.segnale(q, acc, 0, -1, t, piedi); b.ferma(acc); } else b.segnale(q, acc, v, d, t, piedi);
-    this.p = b.p.slice(); this.velocita = b.velocita; this.fermo = b.fermo; if (!this.libera) this.ancorata = false; else if (!mosso) this.inchioda(q, acc, v, quieto, primo);
+    this.p = b.p.slice(); this.velocita = b.velocita; this.fermo = b.fermo; if (!this.libera) this.ancorata = false; else if (!mosso) this.inchioda(q, acc, v, quieto, primo); this.tPrima = t;
     if (this.fermo || d < 0 || v < (piedi ? .9 : 1.8) || (piedi && !this.incerta && t - this.tGiro < 1)) return this;
     if (this.rotta < 0 || this.incerta || !this.gira(t) || t - this.tMano < 1.5) { this.corregge(d); this.incerta = false; this.sbagli = 0; return this; }
     const e = ang(this.allora(t - .5), d); if (Math.abs(e) > 45) { if (++this.sbagli >= 2) { this.corregge(d); this.sbagli = 0; } } else { this.sbagli = 0; const k = Math.max(.06, .3 * v / (v + 5)); this.rotta = norma(this.rotta + e * k); for (let i = 0; i < 96; i++) this.sr[i] = norma(this.sr[i] + e * k); } return this;
   }
-  /** Vero se ci si sta muovendo davvero: una velocità sicura, oppure due di fila più piccole. */
-  parte(acc, v, quieto) { this.via = v > (this.piedi ? .55 : 1.4) && !(quieto && v < 3) ? this.via + 1 : 0; return this.via >= 2 || (v > (this.piedi ? 1.5 : 2.5) && acc <= 25 && !quieto); }
+  /** Vero se ci si sta muovendo davvero. Al chiuso il GPS inventa anche la velocità: se non è alta e sicura ci si deve anche allontanare di quanto promette, per due segnali di fila. */
+  parte(q, acc, v, quieto, t) {
+    const d = dist(this.qui, q), cresce = d - (this.dPrima ?? 0), atteso = v * Math.max(.5, Math.min(10, t - this.tPrima));
+    if (v - this.erroreV <= (this.piedi ? .55 : 1.4) || (quieto && v < 3)) { this.via = this.veloci = 0; return false; } v -= 2 * this.erroreV; if (v > (this.piedi ? 2 : 5) && acc <= 15 && !quieto) return true;
+    this.veloci = v > (this.piedi ? 1.8 : 3.5) ? this.veloci + 1 : 0; if (this.veloci >= 2) return true;
+    this.via = cresce > .4 * atteso ? this.via + 1 : 0; return this.via >= 2 && d > Math.max(this.piedi ? 4 : 6, .6 * acc);
+  }
   /** Da fermi il punto disegnato non segue il segnale: si sposta una volta sola se ne arriva uno molto più preciso, o se resta lontano a lungo. */
   inchioda(q, acc, v, quieto, primo) {
     acc = Math.max(3, acc);
-    if (!this.ancorata) { if (!this.fermo && !(primo && v < (this.piedi ? .55 : 1.4))) return; this.ancorata = true; this.qui = this.p; this.aAcc = acc; this.via = this.lontano = this.dPrima = 0; }
+    if (!this.ancorata) { if (!this.fermo && !(primo && v < (this.piedi ? .55 : 1.4))) return; this.ancorata = true; this.qui = this.p; this.aAcc = acc; this.via = this.veloci = this.lontano = this.dPrima = 0; }
     else { const d = dist(this.qui, q); this.lontano = (v < 0 ? d > Math.max(18, 2.5 * acc) : d > Math.max(25, 3 * acc) && !(quieto && d < 60 + 2 * acc)) ? this.lontano + 1 : 0; const cresce = d - (this.dPrima ?? 0); this.dPrima = d;
       if (v < 0 && this.lontano >= 2 && cresce > 3) { this.ancorata = false; this.p = q.slice(); this.base.riparti(acc); return; } // chi non dà la velocità si capisce dallo spostamento
       if ((d > 3 * (acc + this.aAcc) && d > 40) || this.lontano >= 8 || (this.aAcc > 12 && acc <= this.aAcc * .5 && d > 3)) { this.qui = q.slice(); this.aAcc = acc; this.lontano = 0; } else if (d <= 3) this.aAcc = Math.min(this.aAcc, acc); }

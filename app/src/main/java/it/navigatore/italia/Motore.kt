@@ -1024,7 +1024,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
         annota(l, acc); parco.posizione(l.latitude, l.longitude, if (l.hasSpeed()) l.speed.toDouble() else 0.0, acc); val primo = posizione == null
         if (ora - declinato > 600_000) { declinato = ora; sensori.luogo(l.latitude, l.longitude, l.altitude) }
         val dir = if (l.hasBearing() && !(Build.VERSION.SDK_INT >= 26 && l.hasBearingAccuracy() && l.bearingAccuracyDegrees > 45)) l.bearing.toDouble() else -1.0
-        var la = 0.0; var lo = 0.0; var d = -1.0; var v = 0.0; synchronized(fusione) { fusione.libera = guida == null; fusione.gps(l.latitude, l.longitude, acc, if (l.hasSpeed()) l.speed.toDouble() else -1.0, dir, l.elapsedRealtimeNanos / 1e9, modo == "piedi"); la = fusione.lat; lo = fusione.lon; v = fusione.velocita; d = if (fusione.fermo || fusione.incerta()) -1.0 else fusione.rotta }
+        var la = 0.0; var lo = 0.0; var d = -1.0; var v = 0.0; synchronized(fusione) { fusione.libera = guida == null; fusione.erroreV = if (Build.VERSION.SDK_INT >= 26 && l.hasSpeedAccuracy()) l.speedAccuracyMetersPerSecond.toDouble().coerceIn(0.0, 1.5) else 0.0; fusione.gps(l.latitude, l.longitude, acc, if (l.hasSpeed()) l.speed.toDouble() else -1.0, dir, l.elapsedRealtimeNanos / 1e9, modo == "piedi"); la = fusione.lat; lo = fusione.lon; v = fusione.velocita; d = if (fusione.fermo || fusione.incerta()) -1.0 else fusione.rotta }
         if (stimata) stimata = false
         nuovaPosizione(la, lo, d, v, acc)
         // il segnale racconta dov'eravamo quando è stato misurato: il disegno recupera quel ritardo
