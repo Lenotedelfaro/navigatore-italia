@@ -25,6 +25,7 @@ with ThreadPoolExecutor(3) as gruppo: presi = list(gruppo.map(lambda x: chiedi(x
 for (f, s), (c, t, b) in zip(attesi, presi): vero(f, hashlib.sha256(b).hexdigest() == s, c, len(b), 'byte')
 c, t, b = chiedi('api.php', {'azione': 'base', 'tt': 1}); d = j(b); vero('la pagina nuova non riceve la chiave', c == 200 and d.get('traffico') is True and 'tomtom' not in d, c, sorted(d)); vero('versione vista dal sito', str(d.get('pagina')) == sys.argv[1], d.get('pagina'))
 c, t, b = chiedi('api.php', {'azione': 'base'}); k = j(b).get('tomtom') or ''; vero("l'app 2.3 riceve ancora il traffico", c == 200 and len(k) > 10, c)
+vero("l'account di prova è acceso", j(b).get('prova') is True)
 pulita = lambda b: not k or k.encode() not in b
 c, t, b = chiedi('api.php?tt=/traffic/map/4/tile/flow/relative0/14/8838/6157.png'); vero('riquadro del traffico', c == 200 and b[:4] == b'\x89PNG' and pulita(b), c, t, len(b), '' if c == 200 else b[:160])
 tt = lambda via, u: chiedi('api.php', {'azione': 'tt', 'via': via, 'u': u})
