@@ -22,7 +22,10 @@ function salva(tocca = true) {
   A?.nomeCambiato?.(); if (tocca && conto.dentro()) { clearTimeout(salva.t); salva.t = setTimeout(() => sincronizza().catch(console.warn), 2500); }
 }
 /** Due copie diventano una sola: vince la riga cambiata per ultima. */
-export async function sincronizza() { const prima = modifiche; const g = await conto.veicoli((x) => V.unisci(G, x)); G = prima === modifiche ? g : V.unisci(G, g); salva(false); segueCarburante(); return g; }
+export async function sincronizza() { const prima = modifiche, chi = conto.pass(); const g = await conto.veicoli((x) => V.unisci(G, x)); if (conto.pass() !== chi) return g; // nel frattempo si è usciti
+  G = prima === modifiche ? g : V.unisci(G, g); salva(false); segueCarburante(); return g; }
+/** Via da questo browser: la copia su Drive resta. */
+export function dimentica() { clearTimeout(salva.t); T = W = null; G = V.vuoto(); A.scrivi('tratta', null); A.scrivi('sostaBenzina', null); salva(false); mostraSpesi(); }
 /** Quanti veicoli, rifornimenti e manutenzioni ci sono in una copia; senza dirla, in quella di qui. */
 export function quanti3(g = G) { const v = new Set(V.vive(g.veicoli).map((x) => x.id)), s = V.vive(g.spese).filter((x) => v.has(x.v)), c = s.filter((x) => x.t === 'c').length; return [v.size, c, s.length - c]; }
 /** Veicoli e spese per il file con tutti i dati, e di ritorno da un file così. Quello che c'è già resta com'è. */

@@ -37,11 +37,15 @@ export function riprendi(l) {
 }
 export function togli(id) { const v = viaggi.find((x) => x.id === id); viaggi = viaggi.filter((x) => x.id !== id); if (v?.u) tolti.push(id); via[id] = adesso(); salva(); cambiato(); sincronizza().catch(() => {}); }
 export function svuota() { tolti.push(...viaggi.filter((v) => v.u).map((v) => v.id)); viaggi = []; via = {}; vuoto = adesso(); salva(); cambiato(); sincronizza().catch(() => {}); }
+/** Via da questo browser senza cancellare niente altrove: non restano i segni dei viaggi cancellati. */
+export function dimentica() { registro.ora = null; metti(); viaggi = []; tolti = []; via = {}; vuoto = 0; salva(); }
+/** I viaggi passano a un altro account: sul sito, per lui, non ce n'è ancora nessuno. */
+export function altroAccount() { for (const v of viaggi) v.u = 0; tolti = []; salva(); }
 export const dove = () => gente.stato.io?.storico ?? 0;
 /** 0 solo qui, 1 anche nel mio profilo, 2 li vedono anche gli amici. */
 export async function scegli(x) { await gente.sito('preferenze', { storico: x }); if (gente.stato.io) gente.stato.io.storico = x; if (x) await sincronizza(); else { for (const v of viaggi) v.u = 0; tolti = []; salva(); } }
 export async function sincronizza() {
-  if (!gente.iscritto() || !gente.stato.io) return;
+  if (!gente.iscritto() || gente.diProva() || !gente.stato.io) return; // i viaggi veri non vanno nell'accesso di prova
   if (dove() < 1) { if (viaggi.some((v) => v.u)) { for (const v of viaggi) v.u = 0; tolti = []; salva(); } return; } // spento da un altro telefono: qui i viaggi restano, e se si riaccende si rimandano
   if (tolti.length) { const l = [...tolti]; for (let i = 0; i < l.length; i += 200) await gente.sito('storico_togli', { ids: l.slice(i, i + 200) }); tolti = tolti.filter((x) => !l.includes(x)); }
   const nuovi = viaggi.filter((v) => !v.u); let r; for (let i = 0; i === 0 || i < nuovi.length; i += 20) r = await gente.sito('storico_manda', { viaggi: nuovi.slice(i, i + 20) }); for (const v of nuovi) v.u = 1;
