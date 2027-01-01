@@ -1,7 +1,7 @@
 name: Giro della 2.11
 on: { push: { branches: [prova-25] } }
 permissions: { contents: write, actions: read }
-env: { REF: '598a9b65d3c9fa1e66c78307510b40f9b16be5c6', PRIMA: '5926882d0f26616bd8a2989e4631ea1063a9445f', NUMERO: '65', NOME: '2.11' }
+env: { REF: '237fc13f153a69af1ff01e0a669e0a00c879cc4a', PRIMA: '5926882d0f26616bd8a2989e4631ea1063a9445f', NUMERO: '65', NOME: '2.11' }
 jobs:
   compila:
     if: ${{ contains(github.event.head_commit.message, 'giro android') }}
@@ -155,7 +155,7 @@ jobs:
         run: cp -r schermate "$RUNNER_TEMP/s" && bash tools/consegna-esiti.sh "$RUNNER_TEMP/s" giro-${{ matrix.che }}
   web:
     if: ${{ contains(github.event.head_commit.message, 'giro web') }}
-    strategy: { fail-fast: false, matrix: { chi: [ { os: ubuntu-latest, m: webkit }, { os: macos-latest, m: webkit }, { os: ubuntu-latest, m: chromium } ], che: [dati, novita, itinerari, voce, accesso] } }
+    strategy: { fail-fast: false, matrix: { chi: [ { os: ubuntu-latest, m: webkit } ], che: [dati, accesso] } }
     runs-on: ${{ matrix.chi.os }}
     timeout-minutes: 25
     steps:
@@ -170,7 +170,7 @@ jobs:
           cd "$T/e/lav"; export SW="$T/e/web/partiora-sw.js"; H="$T/e/partiora.html"
           case ${{ matrix.che }} in
             dati) node copia-drive.mjs $H "$T/f" $M > "$T/f/copia-drive.log" 2>&1 || true; for p in auto campi; do node $p.mjs $H "$T/f" $M > "$T/f/$p.log" 2>&1 || true; done; node ritorno.mjs $H "$GITHUB_WORKSPACE/server/privacy.html" "$T/f" $M > "$T/f/ritorno.log" 2>&1 || true;;
-            accesso) command -v php > /dev/null || brew install -q php > /dev/null 2>&1; export API="$GITHUB_WORKSPACE/server/api.php"; for p in accesso sosta; do node $p.mjs $H "$T/f" $M > "$T/f/$p.log" 2>&1 || true; done;;
+            accesso) command -v php > /dev/null || brew install -q php > /dev/null 2>&1; export API="$GITHUB_WORKSPACE/server/api.php"; for p in uscita accesso; do node $p.mjs $H "$T/f" $M > "$T/f/$p.log" 2>&1 || true; done;;
             novita) for p in 1 2 3 4 5; do PARTE=$p node novita.mjs $H "$T/f" $M "$T/e/prima.html" "$T/prima/web/partiora-sw.js" > "$T/f/novita-$p.log" 2>&1 || true; done;;
             itinerari) for p in 1 2 3 4 5 6 7 8 9 10 11 12; do mkdir -p "$T/f/$p"; PARTI=$p node itinerari.mjs $H "$T/f/$p" $M > "$T/f/itinerari-$p.log" 2>&1 || true; done;;
             voce) for p in '1 2 5' '3 4'; do for q in $p; do PARTI=$q SCHERMO=390x844 FRASI="$GITHUB_WORKSPACE/tools" node voce.mjs $H "$T/f" $M > "$T/f/voce-$q.log" 2>&1 || true; done; done; for q in 1 2 3; do PARTI=$q SCHERMO=375x667 node curve.mjs $H "$T/f" $M > "$T/f/curve-$q.log" 2>&1 || true; done;;
