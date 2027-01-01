@@ -4,7 +4,7 @@ permissions: { contents: write }
 jobs:
   comando: # il comando unico su un Windows e su un Mac veri, con chiavi inventate e senza strumenti già pronti
     if: ${{ contains(github.event.head_commit.message, 'comando unico') }}
-    strategy: { fail-fast: false, matrix: { os: [windows-latest] } }
+    strategy: { fail-fast: false, matrix: { os: [windows-latest, macos-latest] } }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     env: { TOKEN: '${{ github.token }}', PARTIORA_SENZA_PAUSA: '1' }
