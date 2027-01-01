@@ -1,0 +1,7 @@
+Physical size: 1024x768
+Override size: 1920x1080
+Physical density: 160
+Override density: 240
+com.google.android.apps.automotive.templates.host
+com.google.android.apps.automotive.templates.host.googlecarui.rro
+it-IT
