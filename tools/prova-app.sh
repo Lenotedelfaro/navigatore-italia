@@ -6,6 +6,7 @@ A=it.navigatore.italia
 ADB=$(command -v adb); adb() { timeout -k 5 150 "$ADB" "$@"; c=$?; [ $c = 124 ] && echo "::warning::Comando senza risposta: adb $1 $2" >&2; return $c; }
 # PLAY=1: si prova il file per Google Play, installato come farebbe il Play; lì l'app non si aggiorna da sola
 if [ -n "$PLAY" ]; then java -jar sito/bundletool.jar install-apks --apks=sito/PartiOra.apks; else adb install -r sito/Navigatore-Italia-emulatore.apk; fi
+adb shell pm path $A | grep -q package || { echo "::error::L app non si è installata"; exit 1; }
 for p in ACCESS_FINE_LOCATION ACCESS_COARSE_LOCATION POST_NOTIFICATIONS; do adb shell pm grant $A android.permission.$p; done
 adb shell settings put system screen_off_timeout 1800000
 adb shell wm size 720x1600; adb shell wm density 280
