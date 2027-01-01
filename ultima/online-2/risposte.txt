@@ -1,4 +1,4 @@
 privacy.html 200 15806 text/html
 partiora.html 200 7792678 text/html
 partiora-sw.js 200 5545 text/javascript
-aggiornamento.zip 200 32100144 application/zip
+aggiornamento.zip 200 32106633 application/zip
