@@ -1,1 +1,1 @@
-6ed8dbf Versione 2.11: accesso di prova per chi controlla l'app, ricerca più parca, auto ferma immobile
+a926562 2.11: la mappa parte subito dalla posizione anche da fermi, errore di accesso scritto nel riquadro, l'auto non resta sulla schermata di prima
