@@ -1,95 +1,131 @@
-01-01 13:04:47.123  1142  1142 D CarrierSvcBindHelper: onPackageAdded: it.navigatore.italia
-01-01 13:04:47.212  1142  1453 D ImsResolver: maybeAddedImsService, packageName: it.navigatore.italia
-01-01 13:04:47.352  1142  1142 D CarrierSvcBindHelper: onPackageModified: it.navigatore.italia
-01-01 13:04:47.376  1142  1453 D ImsResolver: maybeAddedImsService, packageName: it.navigatore.italia
-01-01 13:04:47.481   547  1886 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
-01-01 13:04:47.740   547  2150 D CoreBackPreview: Window{3696b04 u0 Splash Screen it.navigatore.italia}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a8db351, mPriority=0, mIsAnimationCallback=false}
-01-01 13:04:47.897  3941  3941 W ziparchive: Unable to open '/data/app/~~UFblL829ta4TcZhF1XXaeA==/it.navigatore.italia-0TQ5t3KFmTBBDQggzkGzRg==/base.dm': No such file or directory
-01-01 13:04:47.897  3941  3941 W ziparchive: Unable to open '/data/app/~~UFblL829ta4TcZhF1XXaeA==/it.navigatore.italia-0TQ5t3KFmTBBDQggzkGzRg==/base.dm': No such file or directory
-01-01 13:04:48.034  3941  3941 D nativeloader: Configuring clns-6 for other apk /data/app/~~UFblL829ta4TcZhF1XXaeA==/it.navigatore.italia-0TQ5t3KFmTBBDQggzkGzRg==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~UFblL829ta4TcZhF1XXaeA==/it.navigatore.italia-0TQ5t3KFmTBBDQggzkGzRg==/lib/x86_64:/data/app/~~UFblL829ta4TcZhF1XXaeA==/it.navigatore.italia-0TQ5t3KFmTBBDQggzkGzRg==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/it.navigatore.italia
-01-01 13:04:48.043  3941  3941 V GraphicsEnvironment: ANGLE GameManagerService for it.navigatore.italia: false
-01-01 13:04:48.043  3941  3941 V GraphicsEnvironment: it.navigatore.italia is not listed in per-application setting
-01-01 13:04:48.263  1142  1142 D CarrierSvcBindHelper: onHandleForceStop: [it.navigatore.italia]
-01-01 13:04:48.716   547   980 E JobScheduler.JobStatus: App it.navigatore.italia became active but still in NEVER bucket
-01-01 13:04:48.781  1749  1749 I AiAiEcho: AppFetcherImplV2 updateApps package:[it.navigatore.italia], userId:[0], reason:[package is added.].
-01-01 13:04:49.149  3941  4190 D vulkan  : searching for layers in '/data/app/~~UFblL829ta4TcZhF1XXaeA==/it.navigatore.italia-0TQ5t3KFmTBBDQggzkGzRg==/lib/x86_64'
-01-01 13:04:49.149  3941  4190 D vulkan  : searching for layers in '/data/app/~~UFblL829ta4TcZhF1XXaeA==/it.navigatore.italia-0TQ5t3KFmTBBDQggzkGzRg==/base.apk!/lib/x86_64'
-01-01 13:04:49.258  1749  1749 I AiAiEcho: AppFetcherImpl onPackageChanged it.navigatore.italia.
-01-01 13:04:49.259  1749  3173 I AiAiEcho: AppIndexer Package:[it.navigatore.italia] UserProfile:[0] Enabled:[true].
-01-01 13:04:49.259  1749  3173 I AiAiEcho: AppFetcherImplV2 updateApps package:[it.navigatore.italia], userId:[0], reason:[package is updated.].
-01-01 13:04:50.127   547   984 D CoreBackPreview: Window{2b3072e u0 it.navigatore.italia/it.navigatore.italia.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@41af321, mPriority=0, mIsAnimationCallback=false}
-01-01 13:04:50.415  3941  4125 I navigatore: raccolta prezzi.json: unexpected end of stream on com.android.okhttp.Address@13e3b1c1
-01-01 13:04:51.082   915   915 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: it.navigatore.italia, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
-01-01 13:04:51.128   909   909 D AndroidRuntime: Shutting down VM
-01-01 13:04:51.128   909   909 E AndroidRuntime: FATAL EXCEPTION: main
-01-01 13:04:51.128   909   909 E AndroidRuntime: Process: com.android.systemui, PID: 909
-01-01 13:04:51.128   909   909 E AndroidRuntime: java.lang.RuntimeException: Error receiving broadcast Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x5000010 (has extras) } in com.android.systemui.recents.OverviewProxyService$2@931b4d3
-01-01 13:04:51.128   909   909 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0(LoadedApk.java:1810)
-01-01 13:04:51.128   909   909 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.$r8$lambda$gDuJqgxY6Zb-ifyeubKeivTLAwk(Unknown Source:0)
-01-01 13:04:51.128   909   909 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0.run(Unknown Source:2)
-01-01 13:04:51.128   909   909 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:958)
-01-01 13:04:51.128   909   909 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
-01-01 13:04:51.128   909   909 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:205)
-01-01 13:04:51.128   909   909 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:294)
-01-01 13:04:51.128   909   909 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
-01-01 13:04:51.128   909   909 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
-01-01 13:04:51.128   909   909 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
-01-01 13:04:51.128   909   909 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
-01-01 13:04:51.128   909   909 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to read from field 'android.content.pm.ServiceInfo android.content.pm.ResolveInfo.serviceInfo' on a null object reference in method 'void com.android.systemui.recents.OverviewProxyService$2.onReceive(android.content.Context, android.content.Intent)'
-01-01 13:04:51.128   909   909 E AndroidRuntime: 	at com.android.systemui.recents.OverviewProxyService$2.onReceive(go/retraceme 19693c2b0a8439b7183751b64d60893829dbf56dc1e08e0669fc0cfc55754948:44)
-01-01 13:04:51.128   909   909 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0(LoadedApk.java:1802)
-01-01 13:04:51.128   909   909 E AndroidRuntime: 	... 10 more
-01-01 13:04:51.453  3941  4125 I navigatore: raccolta turni.json: unexpected end of stream on com.android.okhttp.Address@13e3b1c1
-01-01 13:04:51.508   547   621 W InputManager-JNI: Input channel object '3696b04 Splash Screen it.navigatore.italia (client)' was disposed without first being removed with the input manager!
-01-01 13:04:51.591   547   564 W ziparchive: Unable to open '/data/app/~~UFblL829ta4TcZhF1XXaeA==/it.navigatore.italia-0TQ5t3KFmTBBDQggzkGzRg==/base.dm': No such file or directory
-01-01 13:04:51.592   547   564 I ActivityTaskManager: Displayed it.navigatore.italia/.MainActivity for user 0: +4s167ms
-01-01 13:04:51.596  3941  4125 I navigatore: raccolta strada.json: unexpected end of stream on com.android.okhttp.Address@13e3b1c1
-01-01 13:04:51.716  3941  4125 I navigatore: raccolta farmacie.json: unexpected end of stream on com.android.okhttp.Address@13e3b1c1
-01-01 13:04:52.026  3941  4125 I navigatore: strade chiuse: unexpected end of stream on com.android.okhttp.Address@13e3b1c1
-01-01 13:04:52.238   547   567 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{276e0f2 u0 it.navigatore.italia/.MainActivity t9}
-01-01 13:04:52.240   547   567 W ActivityTaskManager: Activity pause timeout for ActivityRecord{276e0f2 u0 it.navigatore.italia/.MainActivity t9}
-01-01 13:04:53.048   547   980 E ActivityTaskManager: setVisibility=true while transition is not collecting or finishing ActivityRecord{276e0f2 u0 it.navigatore.italia/.MainActivity t9} caller=com.android.server.wm.ActivityRecord.setVisibility:5287 com.android.server.wm.TaskFragment.resumeTopActivity:1393 com.android.server.wm.Task.resumeTopActivityInnerLocked:5044 com.android.server.wm.Task.resumeTopActivityUncheckedLocked:4974 com.android.server.wm.Task.resumeTopActivityUncheckedLocked:5025 com.android.server.wm.RootWindowContainer.lambda$applySleepTokens$20:2428 com.android.server.wm.RootWindowContainer.$r8$lambda$9xL80GDJRExKql35hTmQVg_ieD8:0 com.android.server.wm.RootWindowContainer$$ExternalSyntheticLambda10.accept:0 
-01-01 13:04:53.195  3941  3941 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
-01-01 13:04:54.317   547   898 I ImeTracker: it.navigatore.italia:6905c6f0: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-01-01 13:04:54.317   547   898 I ImeTracker: it.navigatore.italia:6905c6f0: onCancelled at PHASE_SERVER_SHOULD_HIDE
-01-01 13:04:54.392  1659  1659 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
-01-01 13:04:54.993  3941  4788 D ProfileInstaller: Installing profile for it.navigatore.italia
-01-01 13:04:56.725  1562  3347 I BlockstoreStorage: Clearing Blockstore Data for package it.navigatore.italia [CONTEXT service_id=258 ]
-01-01 13:04:58.401  1659  1659 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, true)
-01-01 13:04:59.565  3941  4125 I navigatore: dal sito, impostazioni.json: unexpected end of stream on com.android.okhttp.Address@13e3b1c1
-01-01 13:04:59.567  3941  4125 I navigatore: dal sito, tariffe.json: unexpected end of stream on com.android.okhttp.Address@13e3b1c1
-01-01 13:05:00.123   547   567 I BLASTSyncEngine: Unfinished container: Task{f2c63b0 #9 type=standard A=10192:it.navigatore.italia}
-01-01 13:05:04.647   547  1078 D CoreBackPreview: Window{2b3072e u0 it.navigatore.italia/it.navigatore.italia.MainActivity}: Setting back callback null
-01-01 13:05:04.651   547  2773 W InputManager-JNI: Input channel object '2b3072e it.navigatore.italia/it.navigatore.italia.MainActivity (client)' was disposed without first being removed with the input manager!
-01-01 13:05:04.836   547  2773 D CoreBackPreview: Window{7e365b4 u0 it.navigatore.italia/it.navigatore.italia.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ab07813, mPriority=0, mIsAnimationCallback=false}
-01-01 13:05:05.139   547  2783 I ImeTracker: it.navigatore.italia:2ef02c61: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-01-01 13:05:05.140   547  2783 I ImeTracker: it.navigatore.italia:2ef02c61: onCancelled at PHASE_SERVER_SHOULD_HIDE
-01-01 13:05:05.161  1659  1659 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
-01-01 13:05:05.172  3941  3941 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
-01-01 13:05:06.734   547  2773 W ActivityTaskManager: Force removing ActivityRecord{276e0f2 u0 it.navigatore.italia/.MainActivity t9 f}}: app died, no saved state
-01-01 13:05:06.919   547  1246 I ImeTracker: it.navigatore.italia:23b8b5e3: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
-01-01 13:05:06.919   547  1246 I ImeTracker: it.navigatore.italia:23b8b5e3: onCancelled at PHASE_SERVER_SHOULD_HIDE
-01-01 13:05:06.924   547  1885 W InputManager-JNI: Input channel object '7e365b4 it.navigatore.italia/it.navigatore.italia.MainActivity (client)' was disposed without first being removed with the input manager!
-01-01 13:05:06.987   547  1886 I ActivityTaskManager: Add Task{f2c63b0 #9 type=standard A=10192:it.navigatore.italia} to hidden list because adding Task{25caf98 #13 type=standard A=10192:it.navigatore.italia}
-01-01 13:05:06.989   547  1886 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
-01-01 13:05:07.053   547  1872 D CoreBackPreview: Window{9e318f3 u0 Splash Screen it.navigatore.italia}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@98e3fae, mPriority=0, mIsAnimationCallback=false}
-01-01 13:05:07.242  5034  5034 W ziparchive: Unable to open '/data/app/~~UFblL829ta4TcZhF1XXaeA==/it.navigatore.italia-0TQ5t3KFmTBBDQggzkGzRg==/base.dm': No such file or directory
-01-01 13:05:07.242  5034  5034 W ziparchive: Unable to open '/data/app/~~UFblL829ta4TcZhF1XXaeA==/it.navigatore.italia-0TQ5t3KFmTBBDQggzkGzRg==/base.dm': No such file or directory
-01-01 13:05:07.461  5034  5034 D nativeloader: Configuring clns-6 for other apk /data/app/~~UFblL829ta4TcZhF1XXaeA==/it.navigatore.italia-0TQ5t3KFmTBBDQggzkGzRg==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~UFblL829ta4TcZhF1XXaeA==/it.navigatore.italia-0TQ5t3KFmTBBDQggzkGzRg==/lib/x86_64:/data/app/~~UFblL829ta4TcZhF1XXaeA==/it.navigatore.italia-0TQ5t3KFmTBBDQggzkGzRg==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/it.navigatore.italia
-01-01 13:05:07.471  5034  5034 V GraphicsEnvironment: ANGLE GameManagerService for it.navigatore.italia: false
-01-01 13:05:07.471  5034  5034 V GraphicsEnvironment: it.navigatore.italia is not listed in per-application setting
-01-01 13:05:08.106  5034  5096 D vulkan  : searching for layers in '/data/app/~~UFblL829ta4TcZhF1XXaeA==/it.navigatore.italia-0TQ5t3KFmTBBDQggzkGzRg==/lib/x86_64'
-01-01 13:05:08.106  5034  5096 D vulkan  : searching for layers in '/data/app/~~UFblL829ta4TcZhF1XXaeA==/it.navigatore.italia-0TQ5t3KFmTBBDQggzkGzRg==/base.apk!/lib/x86_64'
-01-01 13:05:08.406   547   621 D CoreBackPreview: Window{ee24a6e u0 it.navigatore.italia/it.navigatore.italia.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b6bdb2a, mPriority=0, mIsAnimationCallback=false}
-01-01 13:05:09.475   547   564 W ziparchive: Unable to open '/data/app/~~UFblL829ta4TcZhF1XXaeA==/it.navigatore.italia-0TQ5t3KFmTBBDQggzkGzRg==/base.dm': No such file or directory
-01-01 13:05:09.479   547   564 I ActivityTaskManager: Displayed it.navigatore.italia/.MainActivity for user 0: +2s539ms
-01-01 13:05:09.500   547   621 D CoreBackPreview: Window{9e318f3 u0 Splash Screen it.navigatore.italia EXITING}: Setting back callback null
-01-01 13:05:09.500   547  1885 W InputManager-JNI: Input channel object '9e318f3 Splash Screen it.navigatore.italia (client)' was disposed without first being removed with the input manager!
-01-01 13:05:10.135   547  1885 I ImeTracker: it.navigatore.italia:1b3d90a7: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-01-01 13:05:10.135   547  1885 I ImeTracker: it.navigatore.italia:1b3d90a7: onCancelled at PHASE_SERVER_SHOULD_HIDE
-01-01 13:05:10.155  1659  1659 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
-01-01 13:05:10.158  5034  5034 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
-01-01 13:05:12.428  5034  5034 I navigatore: segnale gps 41.90280 v 0.0 acc 5, auto 41.90280, ancorata true
-01-01 13:05:13.294  5034  5178 D ProfileInstaller: Skipping profile installation for it.navigatore.italia
-01-01 13:05:13.868  1142  1142 D CarrierSvcBindHelper: onHandleForceStop: [it.navigatore.italia]
-01-01 13:05:21.289  5034  5034 I navigatore: via:  Piazza della Repubblica
+01-01 13:16:24.544   546   880 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10192, mPackageName='it.navigatore.italia, mAppProcessToken='null'}
+01-01 13:16:25.064   546  2270 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-01 13:16:25.468  3025  3025 W ziparchive: Unable to open '/data/app/~~nKiAn9DlJjQV_Lfn2yrFnQ==/it.navigatore.italia-86ajqG0tUcs8_sZk9avzCA==/base.dm': No such file or directory
+01-01 13:16:25.468  3025  3025 W ziparchive: Unable to open '/data/app/~~nKiAn9DlJjQV_Lfn2yrFnQ==/it.navigatore.italia-86ajqG0tUcs8_sZk9avzCA==/base.dm': No such file or directory
+01-01 13:16:25.478   546  1924 D CoreBackPreview: Window{6d145fb u0 Splash Screen it.navigatore.italia}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2a53bbc, mPriority=0, mIsAnimationCallback=false}
+01-01 13:16:25.596   917   917 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: it.navigatore.italia, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+01-01 13:16:25.614  3025  3025 D nativeloader: Configuring clns-6 for other apk /data/app/~~nKiAn9DlJjQV_Lfn2yrFnQ==/it.navigatore.italia-86ajqG0tUcs8_sZk9avzCA==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~nKiAn9DlJjQV_Lfn2yrFnQ==/it.navigatore.italia-86ajqG0tUcs8_sZk9avzCA==/lib/x86_64:/data/app/~~nKiAn9DlJjQV_Lfn2yrFnQ==/it.navigatore.italia-86ajqG0tUcs8_sZk9avzCA==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/it.navigatore.italia
+01-01 13:16:25.624  1790  1790 I AiAiEcho: AppFetcherImplV2 updateApps package:[it.navigatore.italia], userId:[0], reason:[package is added.].
+01-01 13:16:25.661  3025  3025 V GraphicsEnvironment: ANGLE GameManagerService for it.navigatore.italia: false
+01-01 13:16:25.661  3025  3025 V GraphicsEnvironment: it.navigatore.italia is not listed in per-application setting
+01-01 13:16:25.749  1141  1141 D CarrierSvcBindHelper: onPackageAdded: it.navigatore.italia
+01-01 13:16:25.778  1141  1450 D ImsResolver: maybeAddedImsService, packageName: it.navigatore.italia
+01-01 13:16:25.833  1141  1141 D CarrierSvcBindHelper: onHandleForceStop: [it.navigatore.italia]
+01-01 13:16:26.894  3025  3372 D vulkan  : searching for layers in '/data/app/~~nKiAn9DlJjQV_Lfn2yrFnQ==/it.navigatore.italia-86ajqG0tUcs8_sZk9avzCA==/lib/x86_64'
+01-01 13:16:26.923  3025  3372 D vulkan  : searching for layers in '/data/app/~~nKiAn9DlJjQV_Lfn2yrFnQ==/it.navigatore.italia-86ajqG0tUcs8_sZk9avzCA==/base.apk!/lib/x86_64'
+01-01 13:16:27.764   546  2025 D CoreBackPreview: Window{b4042f9 u0 it.navigatore.italia/it.navigatore.italia.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@78fc7ad, mPriority=0, mIsAnimationCallback=false}
+01-01 13:16:28.038   546   864 W JobServiceContext: Sending onNetworkChanged for a job that isn't started. JobStatus{72ae383 #u0a192/7 it.navigatore.italia/.Periodico u=0 s=10192 TIME=-1s627ms:+2h59m58s373ms NET BATNOTLOW PERIODIC READY}
+01-01 13:16:28.584   912   912 D AndroidRuntime: Shutting down VM
+01-01 13:16:28.585   912   912 E AndroidRuntime: FATAL EXCEPTION: main
+01-01 13:16:28.585   912   912 E AndroidRuntime: Process: com.android.systemui, PID: 912
+01-01 13:16:28.585   912   912 E AndroidRuntime: java.lang.RuntimeException: Error receiving broadcast Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x5000010 (has extras) } in com.android.systemui.recents.OverviewProxyService$2@9247062
+01-01 13:16:28.585   912   912 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0(LoadedApk.java:1810)
+01-01 13:16:28.585   912   912 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.$r8$lambda$gDuJqgxY6Zb-ifyeubKeivTLAwk(Unknown Source:0)
+01-01 13:16:28.585   912   912 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0.run(Unknown Source:2)
+01-01 13:16:28.585   912   912 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:958)
+01-01 13:16:28.585   912   912 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+01-01 13:16:28.585   912   912 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:205)
+01-01 13:16:28.585   912   912 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:294)
+01-01 13:16:28.585   912   912 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+01-01 13:16:28.585   912   912 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+01-01 13:16:28.585   912   912 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+01-01 13:16:28.585   912   912 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+01-01 13:16:28.585   912   912 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to read from field 'android.content.pm.ServiceInfo android.content.pm.ResolveInfo.serviceInfo' on a null object reference in method 'void com.android.systemui.recents.OverviewProxyService$2.onReceive(android.content.Context, android.content.Intent)'
+01-01 13:16:28.585   912   912 E AndroidRuntime: 	at com.android.systemui.recents.OverviewProxyService$2.onReceive(go/retraceme 19693c2b0a8439b7183751b64d60893829dbf56dc1e08e0669fc0cfc55754948:44)
+01-01 13:16:28.585   912   912 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0(LoadedApk.java:1802)
+01-01 13:16:28.585   912   912 E AndroidRuntime: 	... 10 more
+01-01 13:16:28.787   546   827 W InputManager-JNI: Input channel object '6d145fb Splash Screen it.navigatore.italia (client)' was disposed without first being removed with the input manager!
+01-01 13:16:28.942  3025  3556 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(SurfaceView[it.navigatore.italia/it.navigatore.italia.MainActivity]#0) as ready
+01-01 13:16:29.427   546   568 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{70c2f12 u0 it.navigatore.italia/.MainActivity t9}
+01-01 13:16:29.443   546   568 W ActivityTaskManager: Activity pause timeout for ActivityRecord{70c2f12 u0 it.navigatore.italia/.MainActivity t9}
+01-01 13:16:31.566  3025  3305 I navigatore: raccolta prezzi.json: unexpected end of stream on com.android.okhttp.Address@296df2e5
+01-01 13:16:31.612  3025  4098 D ProfileInstaller: Installing profile for it.navigatore.italia
+01-01 13:16:31.988  3025  3305 I navigatore: raccolta turni.json: unexpected end of stream on com.android.okhttp.Address@296df2e5
+01-01 13:16:32.121  3025  3305 I navigatore: raccolta strada.json: unexpected end of stream on com.android.okhttp.Address@296df2e5
+01-01 13:16:32.243  3025  3305 I navigatore: raccolta farmacie.json: unexpected end of stream on com.android.okhttp.Address@296df2e5
+01-01 13:16:32.533   546  2280 W ProcessStats: Tracking association SourceState{59d5452 it.navigatore.italia/10192 Top #1585} whose proc state 1 is better than process ProcessState{9fd12c0 com.google.android.gms.persistent/10128 pkg=com.google.android.gms} proc state 4 (1228 skipped)
+01-01 13:16:32.577  3025  3305 I navigatore: strade chiuse: unexpected end of stream on com.android.okhttp.Address@296df2e5
+01-01 13:16:32.811   546  2279 E ActivityTaskManager: setVisibility=true while transition is not collecting or finishing ActivityRecord{70c2f12 u0 it.navigatore.italia/.MainActivity t9} caller=com.android.server.wm.ActivityRecord.setVisibility:5287 com.android.server.wm.TaskFragment.resumeTopActivity:1393 com.android.server.wm.Task.resumeTopActivityInnerLocked:5044 com.android.server.wm.Task.resumeTopActivityUncheckedLocked:4974 com.android.server.wm.Task.resumeTopActivityUncheckedLocked:5025 com.android.server.wm.RootWindowContainer.lambda$applySleepTokens$20:2428 com.android.server.wm.RootWindowContainer.$r8$lambda$9xL80GDJRExKql35hTmQVg_ieD8:0 com.android.server.wm.RootWindowContainer$$ExternalSyntheticLambda10.accept:0 
+01-01 13:16:32.879  3025  3025 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
+01-01 13:16:34.619  3025  3556 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(SurfaceView[it.navigatore.italia/it.navigatore.italia.MainActivity]#5) as ready
+01-01 13:16:35.446  1581  3531 I BlockstoreStorage: Clearing Blockstore Data for package it.navigatore.italia [CONTEXT service_id=258 ]
+01-01 13:16:35.628   546  2271 I ImeTracker: it.navigatore.italia:b7e7f737: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-01 13:16:35.628   546  2271 I ImeTracker: it.navigatore.italia:b7e7f737: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 13:16:35.646  1680  1680 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
+01-01 13:16:40.240  3025  3305 I navigatore: dal sito, impostazioni.json: unexpected end of stream on com.android.okhttp.Address@296df2e5
+01-01 13:16:40.473  3025  3305 I navigatore: dal sito, tariffe.json: unexpected end of stream on com.android.okhttp.Address@296df2e5
+01-01 13:16:41.895  1680  1680 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, true)
+01-01 13:16:43.452   546  2279 D CoreBackPreview: Window{b4042f9 u0 it.navigatore.italia/it.navigatore.italia.MainActivity}: Setting back callback null
+01-01 13:16:43.459   546  1918 W InputManager-JNI: Input channel object 'b4042f9 it.navigatore.italia/it.navigatore.italia.MainActivity (client)' was disposed without first being removed with the input manager!
+01-01 13:16:43.757   546   568 I BLASTSyncEngine: Unfinished container: Task{99038e0 #9 type=standard A=10192:it.navigatore.italia}
+01-01 13:16:43.820   546  1083 D CoreBackPreview: Window{132c5be u0 it.navigatore.italia/it.navigatore.italia.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f2d7043, mPriority=0, mIsAnimationCallback=false}
+01-01 13:16:44.025   546  1002 W ActivityTaskManager: Force removing ActivityRecord{70c2f12 u0 it.navigatore.italia/.MainActivity t9 f}}: app died, no saved state
+01-01 13:16:44.092  1141  1141 D CarrierSvcBindHelper: onHandleForceStop: [it.navigatore.italia]
+01-01 13:16:44.111   546  2283 I ImeTracker: it.navigatore.italia:ab153621: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+01-01 13:16:44.111   546  2283 I ImeTracker: it.navigatore.italia:ab153621: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 13:16:44.112   546  2283 W InputManager-JNI: Input channel object '132c5be it.navigatore.italia/it.navigatore.italia.MainActivity (client)' was disposed without first being removed with the input manager!
+01-01 13:16:44.208   546  1924 I ActivityTaskManager: Add Task{99038e0 #9 type=standard A=10192:it.navigatore.italia} to hidden list because adding Task{810015d #13 type=standard A=10192:it.navigatore.italia}
+01-01 13:16:44.209   546  1924 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-01 13:16:44.312   546  1083 D CoreBackPreview: Window{86846f6 u0 Splash Screen it.navigatore.italia}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f0ab1ef, mPriority=0, mIsAnimationCallback=false}
+01-01 13:16:44.336  4864  4864 W ziparchive: Unable to open '/data/app/~~nKiAn9DlJjQV_Lfn2yrFnQ==/it.navigatore.italia-86ajqG0tUcs8_sZk9avzCA==/base.dm': No such file or directory
+01-01 13:16:44.336  4864  4864 W ziparchive: Unable to open '/data/app/~~nKiAn9DlJjQV_Lfn2yrFnQ==/it.navigatore.italia-86ajqG0tUcs8_sZk9avzCA==/base.dm': No such file or directory
+01-01 13:16:44.434  4864  4864 D nativeloader: Configuring clns-6 for other apk /data/app/~~nKiAn9DlJjQV_Lfn2yrFnQ==/it.navigatore.italia-86ajqG0tUcs8_sZk9avzCA==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~nKiAn9DlJjQV_Lfn2yrFnQ==/it.navigatore.italia-86ajqG0tUcs8_sZk9avzCA==/lib/x86_64:/data/app/~~nKiAn9DlJjQV_Lfn2yrFnQ==/it.navigatore.italia-86ajqG0tUcs8_sZk9avzCA==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/it.navigatore.italia
+01-01 13:16:44.535  4864  4864 V GraphicsEnvironment: ANGLE GameManagerService for it.navigatore.italia: false
+01-01 13:16:44.535  4864  4864 V GraphicsEnvironment: it.navigatore.italia is not listed in per-application setting
+01-01 13:16:45.746  4864  5012 D vulkan  : searching for layers in '/data/app/~~nKiAn9DlJjQV_Lfn2yrFnQ==/it.navigatore.italia-86ajqG0tUcs8_sZk9avzCA==/lib/x86_64'
+01-01 13:16:45.747  4864  5012 D vulkan  : searching for layers in '/data/app/~~nKiAn9DlJjQV_Lfn2yrFnQ==/it.navigatore.italia-86ajqG0tUcs8_sZk9avzCA==/base.apk!/lib/x86_64'
+01-01 13:16:46.248   546  2279 D CoreBackPreview: Window{d32cb8d u0 it.navigatore.italia/it.navigatore.italia.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2c49e07, mPriority=0, mIsAnimationCallback=false}
+01-01 13:16:47.444   546   565 W ziparchive: Unable to open '/data/app/~~nKiAn9DlJjQV_Lfn2yrFnQ==/it.navigatore.italia-86ajqG0tUcs8_sZk9avzCA==/base.dm': No such file or directory
+01-01 13:16:47.451   546   565 I ActivityTaskManager: Displayed it.navigatore.italia/.MainActivity for user 0: +3s286ms
+01-01 13:16:47.486   546  1942 D CoreBackPreview: Window{86846f6 u0 Splash Screen it.navigatore.italia EXITING}: Setting back callback null
+01-01 13:16:47.487   546  2262 W InputManager-JNI: Input channel object '86846f6 Splash Screen it.navigatore.italia (client)' was disposed without first being removed with the input manager!
+01-01 13:16:48.566   546  1939 I ImeTracker: it.navigatore.italia:3206a56b: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-01 13:16:48.570   546  1939 I ImeTracker: it.navigatore.italia:3206a56b: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 13:16:48.595  1680  1680 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
+01-01 13:16:48.615  4864  4864 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
+01-01 13:16:49.477  4864  4864 I navigatore: segnale gps 41.90280 v 0.0 acc 5, auto 41.90280, ancorata true
+01-01 13:16:51.493  4864  5306 D ProfileInstaller: Skipping profile installation for it.navigatore.italia
+01-01 13:16:52.855  4864  4864 I navigatore: segnale gps 41.90280 v 0.0 acc 5, auto 41.90280, ancorata true
+01-01 13:16:55.004  4864  4864 I navigatore: segnale gps 41.90280 v 0.0 acc 5, auto 41.90280, ancorata true
+01-01 13:16:58.040  4864  4864 I navigatore: segnale gps 41.90280 v 0.0 acc 5, auto 41.90280, ancorata true
+01-01 13:16:58.966  4864  4864 I navigatore: via:  Piazza della Repubblica
+01-01 13:17:01.073  4864  4864 I navigatore: segnale gps 41.90280 v 0.0 acc 5, auto 41.90280, ancorata true
+01-01 13:17:04.079  4864  4864 I navigatore: segnale gps 41.90280 v 0.0 acc 5, auto 41.90280, ancorata true
+01-01 13:17:07.101  4864  4864 I navigatore: segnale gps 41.90280 v 0.0 acc 5, auto 41.90280, ancorata true
+01-01 13:17:10.128  4864  4864 I navigatore: segnale gps 41.90280 v 0.0 acc 5, auto 41.90280, ancorata true
+01-01 13:17:13.186  4864  4864 I navigatore: segnale gps 41.90280 v 0.0 acc 5, auto 41.90280, ancorata true
+01-01 13:17:16.182  4864  4864 I navigatore: segnale gps 41.90280 v 0.0 acc 5, auto 41.90280, ancorata true
+01-01 13:17:19.198  4864  4864 I navigatore: segnale gps 41.90280 v 0.0 acc 5, auto 41.90280, ancorata true
+01-01 13:17:22.215  4864  4864 I navigatore: segnale gps 41.90280 v 0.0 acc 5, auto 41.90280, ancorata true
+01-01 13:17:25.231  4864  4864 I navigatore: segnale gps 41.90280 v 0.0 acc 5, auto 41.90280, ancorata true
+01-01 13:17:28.252  4864  4864 I navigatore: segnale gps 41.90280 v 0.0 acc 5, auto 41.90280, ancorata true
+01-01 13:17:31.278  4864  4864 I navigatore: segnale gps 41.90280 v 0.0 acc 5, auto 41.90280, ancorata true
+01-01 13:17:34.285  4864  4864 I navigatore: segnale gps 41.90280 v 0.0 acc 5, auto 41.90280, ancorata true
+01-01 13:17:37.300  4864  4864 I navigatore: segnale gps 41.90280 v 0.0 acc 5, auto 41.90280, ancorata true
+01-01 13:17:39.599  1141  1141 D CarrierSvcBindHelper: onHandleForceStop: [it.navigatore.italia]
+01-01 13:18:18.907  4864  4864 I navigatore: segnale gps 41.90279 v 0.0 acc 5, auto 41.90280, ancorata true
+01-01 13:18:21.449  4864  4864 I navigatore: segnale gps 41.90286 v 0.1 acc 5, auto 41.90280, ancorata true
+01-01 13:18:24.449  4864  4864 I navigatore: segnale gps 41.90292 v 0.1 acc 5, auto 41.90280, ancorata true
+01-01 13:18:27.451  4864  4864 I navigatore: segnale gps 41.90296 v 0.0 acc 5, auto 41.90280, ancorata true
+01-01 13:18:30.409  4864  4864 I navigatore: segnale gps 41.90291 v 0.1 acc 5, auto 41.90280, ancorata true
+01-01 13:18:33.450  4864  4864 I navigatore: segnale gps 41.90291 v 0.1 acc 5, auto 41.90280, ancorata true
+01-01 13:18:36.031  4864  4864 I navigatore: segnale gps 41.90293 v 0.1 acc 5, auto 41.90280, ancorata true
+01-01 13:18:39.243  4864  4864 I navigatore: segnale gps 41.90291 v 0.2 acc 5, auto 41.90280, ancorata true
+01-01 13:18:41.903  4864  4864 I navigatore: segnale gps 41.90286 v 0.0 acc 5, auto 41.90280, ancorata true
+01-01 13:18:44.451  4864  4864 I navigatore: segnale gps 41.90283 v 0.0 acc 5, auto 41.90280, ancorata true
+01-01 13:18:47.452  4864  4864 I navigatore: segnale gps 41.90285 v 0.1 acc 5, auto 41.90280, ancorata true
+01-01 13:18:50.452  4864  4864 I navigatore: segnale gps 41.90290 v 0.2 acc 5, auto 41.90280, ancorata true
+01-01 13:18:53.429  4864  4864 I navigatore: segnale gps 41.90289 v 10.0 acc 5, auto 41.90280, ancorata true
+01-01 13:18:56.110  4864  4864 I navigatore: segnale gps 41.90316 v 10.0 acc 5, auto 41.90314, ancorata false
+01-01 13:18:56.436  4864  4864 I navigatore: inquadratura: segue l'auto senza guida, zoom 16.2, percorso false
+01-01 13:18:58.941  4864  4864 I navigatore: segnale gps 41.90343 v 10.0 acc 5, auto 41.90341, ancorata false
+01-01 13:19:01.470  4864  4864 I navigatore: segnale gps 41.90361 v 10.0 acc 5, auto 41.90360, ancorata false
+01-01 13:19:04.390  4864  4864 I navigatore: segnale gps 41.90388 v 10.0 acc 5, auto 41.90386, ancorata false
+01-01 13:19:04.465  4864  4864 I navigatore: via:  Via Cernaia
+01-01 13:19:07.114  4864  4864 I navigatore: segnale gps 41.90415 v 10.0 acc 5, auto 41.90413, ancorata false
+01-01 13:19:10.765  4864  4864 I navigatore: via:  Via Parigi
+01-01 13:19:10.784  4864  4864 I navigatore: segnale gps 41.90442 v 10.0 acc 5, auto 41.90440, ancorata false
+01-01 13:19:15.840  4864  4864 I navigatore: segnale gps 41.90460 v 10.0 acc 5, auto 41.90459, ancorata false
+01-01 13:19:15.842  4864  4864 I navigatore: segnale gps 41.90496 v 10.0 acc 5, auto 41.90494, ancorata false
+01-01 13:19:20.444  4864  4864 I navigatore: via:  Via Pastrengo
+01-01 13:19:20.453  4864  4864 I navigatore: segnale gps 41.90523 v 10.0 acc 5, auto 41.90521, ancorata false
