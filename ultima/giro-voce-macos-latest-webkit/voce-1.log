@@ -1,0 +1,13 @@
+OK  il microfono apre il pannello che ascolta, con tre frasi pronte {"io":"ascolta","testo":"Ti ascolto…","detto":"Parla, oppure tocca","tasti":["Portami a casa","Cerca un benzinaio","Che cosa posso dire?"],"nota":""} [7s]
+OK  1-ascolta: sta nello schermo, si legge e si tocca {"dentro":true,"scorre":false,"tagliati":[],"piccoli":[],"alto":148} [7s]
+OK  toccandolo di nuovo si spegne [10s]
+OK  casa non salvata: lo dice Non hai ancora salvato Casa. Cerca l’indirizzo e tocca la stella. [11s]
+OK  e scrive che cosa ha sentito [11s]
+OK  la risposta se ne va da sola [15s]
+OK  casa salvata: cerca la strada e dice quanto ci vuole Casa, 40 minuti. Tocca Parti, oppure dillo al microfono. [16s]
+OK  non parte da sola [16s]
+OK  il costo prima di partire Circa 5 euro e 20 di diesel e 2 euro e 90 di pedaggio [16s]
+OK  evita le autostrade anche prima di partire Va bene, evito le autostrade. Vale anche per i prossimi viaggi. [17s]
+OK  e tornano con una frase Va bene, uso anche le autostrade [17s]
+OK  parti: la guida comincia [18s]
+12 su 12
