@@ -1,0 +1,13 @@
+OK  senza versioni nuove nessun avviso
+OK  si apre subito la copia che c’è
+OK  la barra cresce e non torna indietro: 8 16 20 24 28 32 36 40 44 48 52 56 60 64 68 72 76 80 83 86 90 96 99
+OK  poi dice che è pronta: PartiOra 9.1 è pronta Si apre in un attimo, i tuoi dati restano. Viaggi, chilometri e statistiche nel tuo Google Drive: li ritrovi su ogni dispositivo, se lo scegli Nel profilo il conto di quello che è salvato, manutenzioni comprese, accanto a quello che hai qui Un solo file con tutti i tuoi dati, da salvare e riprendere anche nell’app Android Più tardi Apri adesso
+OK  con l’icona di PartiOra
+OK  l’avviso sta nello schermo
+OK  nascosto con in-guida
+OK  nascosto con con-percorso
+OK  e torna dopo
+OK  ci sta anche a telefono girato
+OK  Apri adesso apre la nuova
+OK  senza scaricarla un’altra volta
+OK  e l’avviso non torna
