@@ -1,6 +1,6 @@
 @echo off
 rem Comando unico per Windows: doppio clic su questo file, oppure dal Prompt dei comandi
-chcp 65001 >nul
+chcp 65001 <nul >nul
 cd /d "%~dp0"
 set "PY="
 py -3 -c "import sys; sys.exit(sys.version_info < (3, 9))" <nul >nul 2>nul && set "PY=py -3"
