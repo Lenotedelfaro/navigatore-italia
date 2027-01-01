@@ -1,1 +1,1 @@
-01-01 12:53:33.163  8393  8393 I navigatore: doppio controllo: prima [] dopo [9.9] 
+01-01 13:28:27.321  8478  8478 I navigatore: doppio controllo: prima [] dopo [9.9] 
