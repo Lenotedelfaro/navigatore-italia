@@ -1,0 +1,126 @@
+01-01 09:07:30.840  1145  1145 D CarrierSvcBindHelper: onPackageAdded: it.navigatore.italia
+01-01 09:07:30.888  1145  1429 D ImsResolver: maybeAddedImsService, packageName: it.navigatore.italia
+01-01 09:07:31.472   553   884 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10192, mPackageName='it.navigatore.italia, mAppProcessToken='null'}
+01-01 09:07:31.750  1145  1145 D CarrierSvcBindHelper: onPackageModified: it.navigatore.italia
+01-01 09:07:31.766  1145  1429 D ImsResolver: maybeAddedImsService, packageName: it.navigatore.italia
+01-01 09:07:33.151   553  2108 I ActivityManager: Force stopping it.navigatore.italia appid=10192 user=0: from pid 4208
+01-01 09:07:33.390   553  2736 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-01 09:07:33.416   553  2108 D CoreBackPreview: Window{42f4f4 u0 Splash Screen it.navigatore.italia}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8146c60, mPriority=0, mIsAnimationCallback=false}
+01-01 09:07:33.644   553   583 I ActivityManager: Start proc 4255:it.navigatore.italia/u0a192 for next-top-activity {it.navigatore.italia/it.navigatore.italia.MainActivity}
+01-01 09:07:33.674   553   570 V WindowManager:     info={id=7 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{80c5548 Task{656b398 #9 type=standard A=10192:it.navigatore.italia}}} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=9)/@0x8d9f9cf sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{cec6fe1 Task{42e480 #1 type=home}}} m=TO_BACK f=NONE leash=Surface(name=Task=1)/@0x16858e1 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+01-01 09:07:33.684  4255  4255 D nativeloader: Configuring clns-6 for other apk /data/app/~~klon2uQHWlkejJZIwcL1Ug==/it.navigatore.italia-RdtEKcCI8-Sz97cyENy4hQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~klon2uQHWlkejJZIwcL1Ug==/it.navigatore.italia-RdtEKcCI8-Sz97cyENy4hQ==/lib/x86_64:/data/app/~~klon2uQHWlkejJZIwcL1Ug==/it.navigatore.italia-RdtEKcCI8-Sz97cyENy4hQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/it.navigatore.italia
+01-01 09:07:33.691  4255  4255 V GraphicsEnvironment: ANGLE GameManagerService for it.navigatore.italia: false
+01-01 09:07:33.691  4255  4255 V GraphicsEnvironment: it.navigatore.italia is not listed in per-application setting
+01-01 09:07:33.765  1145  1145 D CarrierSvcBindHelper: onHandleForceStop: [it.navigatore.italia]
+01-01 09:07:34.110   916   916 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: it.navigatore.italia, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+01-01 09:07:34.185   553  2735 D ConnectivityService: requestNetwork for uid/pid:10192/4255 activeRequest: null callbackRequest: 101 [NetworkRequest [ REQUEST id=102, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+01-01 09:07:34.187   553  2735 E JobScheduler.JobStatus: App it.navigatore.italia became active but still in NEVER bucket
+01-01 09:07:34.193   553   837 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=102, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
+01-01 09:07:34.196   553   837 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=102, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
+01-01 09:07:34.196   553   837 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=102, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
+01-01 09:07:34.196   553   837 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=102, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
+01-01 09:07:34.390  4255  4367 D vulkan  : searching for layers in '/data/app/~~klon2uQHWlkejJZIwcL1Ug==/it.navigatore.italia-RdtEKcCI8-Sz97cyENy4hQ==/lib/x86_64'
+01-01 09:07:34.390  4255  4367 D vulkan  : searching for layers in '/data/app/~~klon2uQHWlkejJZIwcL1Ug==/it.navigatore.italia-RdtEKcCI8-Sz97cyENy4hQ==/base.apk!/lib/x86_64'
+01-01 09:07:34.760   915   915 D AndroidRuntime: Shutting down VM
+01-01 09:07:34.760   915   915 E AndroidRuntime: FATAL EXCEPTION: main
+01-01 09:07:34.760   915   915 E AndroidRuntime: Process: com.android.systemui, PID: 915
+01-01 09:07:34.760   915   915 E AndroidRuntime: java.lang.RuntimeException: Error receiving broadcast Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x5000010 (has extras) } in com.android.systemui.recents.OverviewProxyService$2@ac42f8c
+01-01 09:07:34.760   915   915 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0(LoadedApk.java:1810)
+01-01 09:07:34.760   915   915 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.$r8$lambda$gDuJqgxY6Zb-ifyeubKeivTLAwk(Unknown Source:0)
+01-01 09:07:34.760   915   915 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0.run(Unknown Source:2)
+01-01 09:07:34.760   915   915 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:958)
+01-01 09:07:34.760   915   915 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+01-01 09:07:34.760   915   915 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:205)
+01-01 09:07:34.760   915   915 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:294)
+01-01 09:07:34.760   915   915 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+01-01 09:07:34.760   915   915 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+01-01 09:07:34.760   915   915 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+01-01 09:07:34.760   915   915 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+01-01 09:07:34.760   915   915 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to read from field 'android.content.pm.ServiceInfo android.content.pm.ResolveInfo.serviceInfo' on a null object reference in method 'void com.android.systemui.recents.OverviewProxyService$2.onReceive(android.content.Context, android.content.Intent)'
+01-01 09:07:34.760   915   915 E AndroidRuntime: 	at com.android.systemui.recents.OverviewProxyService$2.onReceive(go/retraceme 19693c2b0a8439b7183751b64d60893829dbf56dc1e08e0669fc0cfc55754948:44)
+01-01 09:07:34.760   915   915 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0(LoadedApk.java:1802)
+01-01 09:07:34.760   915   915 E AndroidRuntime: 	... 10 more
+01-01 09:07:34.787   553  1007 D CoreBackPreview: Window{8f1813a u0 it.navigatore.italia/it.navigatore.italia.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e416b97, mPriority=0, mIsAnimationCallback=false}
+01-01 09:07:35.095   553  2739 W WindowManager: Failed to report 'resized' to Window{42f4f4 u0 Splash Screen it.navigatore.italia} due to android.os.DeadObjectException
+01-01 09:07:35.105   553  2739 W WindowManager: Failed to report 'resized' to Window{42f4f4 u0 Splash Screen it.navigatore.italia} due to android.os.DeadObjectException
+01-01 09:07:35.123   553   628 W WindowManager: Failed to report 'resized' to Window{42f4f4 u0 Splash Screen it.navigatore.italia} due to android.os.DeadObjectException
+01-01 09:07:35.376   553  1862 I WindowManager: WIN DEATH: Window{42f4f4 u0 Splash Screen it.navigatore.italia}
+01-01 09:07:35.377   553  1862 W InputManager-JNI: Input channel object '42f4f4 Splash Screen it.navigatore.italia (client)' was disposed without first being removed with the input manager!
+01-01 09:07:35.875   553   573 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{b1a3efe u0 it.navigatore.italia/.MainActivity t9}
+01-01 09:07:35.875   553   573 W ActivityTaskManager: Activity pause timeout for ActivityRecord{b1a3efe u0 it.navigatore.italia/.MainActivity t9}
+01-01 09:07:35.887  1785  1785 I AiAiEcho: AppFetcherImplV2 updateApps package:[it.navigatore.italia], userId:[0], reason:[package is added.].
+01-01 09:07:36.766   553  2483 E JobScheduler.JobStatus: App it.navigatore.italia became active but still in NEVER bucket
+01-01 09:07:37.053  1785  1785 I AiAiEcho: AppFetcherImpl onPackageChanged it.navigatore.italia.
+01-01 09:07:37.054  1785  2894 I AiAiEcho: AppIndexer Package:[it.navigatore.italia] UserProfile:[0] Enabled:[true].
+01-01 09:07:37.054  1785  2894 I AiAiEcho: AppFetcherImplV2 updateApps package:[it.navigatore.italia], userId:[0], reason:[package is updated.].
+01-01 09:07:38.018   553   627 E ActivityTaskManager: setVisibility=true while transition is not collecting or finishing ActivityRecord{b1a3efe u0 it.navigatore.italia/.MainActivity t9} caller=com.android.server.wm.ActivityRecord.setVisibility:5287 com.android.server.wm.TaskFragment.resumeTopActivity:1393 com.android.server.wm.Task.resumeTopActivityInnerLocked:5044 com.android.server.wm.Task.resumeTopActivityUncheckedLocked:4974 com.android.server.wm.Task.resumeTopActivityUncheckedLocked:5025 com.android.server.wm.RootWindowContainer.lambda$applySleepTokens$20:2428 com.android.server.wm.RootWindowContainer.$r8$lambda$9xL80GDJRExKql35hTmQVg_ieD8:0 com.android.server.wm.RootWindowContainer$$ExternalSyntheticLambda10.accept:0 
+01-01 09:07:38.092  4255  4255 I navigatore: veicolo 3D: quadro 1, vetrina false, 1080x2400, modello true
+01-01 09:07:38.618   553  1945 I ImeTracker: it.navigatore.italia:34c4ca38: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-01 09:07:38.618   553  1945 I ImeTracker: it.navigatore.italia:34c4ca38: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 09:07:38.731  1667  1667 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
+01-01 09:07:39.493  1569  3495 I BlockstoreStorage: Clearing Blockstore Data for package it.navigatore.italia [CONTEXT service_id=258 ]
+01-01 09:07:39.903  4255  4873 D ProfileInstaller: Installing profile for it.navigatore.italia
+01-01 09:07:40.431  1667  1667 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, true)
+01-01 09:07:46.641  1667  1667 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, true)
+01-01 09:07:47.479   553  2315 D CoreBackPreview: Window{8f1813a u0 it.navigatore.italia/it.navigatore.italia.MainActivity}: Setting back callback null
+01-01 09:07:47.482   553  1005 W InputManager-JNI: Input channel object '8f1813a it.navigatore.italia/it.navigatore.italia.MainActivity (client)' was disposed without first being removed with the input manager!
+01-01 09:07:47.883   553   627 D CoreBackPreview: Window{732d072 u0 it.navigatore.italia/it.navigatore.italia.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@af9b4aa, mPriority=0, mIsAnimationCallback=false}
+01-01 09:07:48.360  4255  4255 I navigatore: veicolo 3D: quadro 1, vetrina false, 1080x2400, modello true
+01-01 09:07:48.517   553  1007 I WindowManager: finishDrawing of relaunch: Window{732d072 u0 it.navigatore.italia/it.navigatore.italia.MainActivity} 1931ms
+01-01 09:07:48.567   553   628 I ImeTracker: it.navigatore.italia:714652ed: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-01 09:07:48.568   553   628 I ImeTracker: it.navigatore.italia:714652ed: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 09:07:48.573  1667  1667 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
+01-01 09:07:50.635  4255  4328 I navigatore: raccolta prezzi.json: Failed to connect to www.lenotedelfaro.it/[2001:4b78:1001::1601]:443
+01-01 09:07:57.561  4255  4328 I navigatore: raccolta turni.json: Failed to connect to www.lenotedelfaro.it/[2001:4b78:1001::1601]:443
+01-01 09:08:03.626  4255  4328 I navigatore: raccolta strada.json: Failed to connect to www.lenotedelfaro.it/[2001:4b78:1001::1601]:443
+01-01 09:08:09.720  4255  4328 I navigatore: raccolta farmacie.json: Failed to connect to www.lenotedelfaro.it/[2001:4b78:1001::1601]:443
+01-01 09:08:18.046  4255  4328 I navigatore: strade chiuse: Failed to connect to www.lenotedelfaro.it/[2001:4b78:1001::1601]:443
+01-01 09:08:31.449  4255  4328 I navigatore: dal sito, impostazioni.json: Failed to connect to www.lenotedelfaro.it/[2001:4b78:1001::1601]:443
+01-01 09:08:37.465  4255  4328 I navigatore: dal sito, tariffe.json: Failed to connect to www.lenotedelfaro.it/[2001:4b78:1001::1601]:443
+01-01 09:10:31.487   553  2739 I ActivityManager: Force stopping it.navigatore.italia appid=10192 user=0: from pid 6800
+01-01 09:10:31.489   553  2739 I ActivityManager: Killing 4255:it.navigatore.italia/u0a192 (adj 0): stop it.navigatore.italia due to from pid 6800
+01-01 09:10:31.490   553  2739 W ActivityTaskManager: Force removing ActivityRecord{b1a3efe u0 it.navigatore.italia/.MainActivity t9 f}}: app died, no saved state
+01-01 09:10:31.492  4442  4496 V WindowManagerShell: Transition requested: android.os.BinderProxy@d4085f8 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=it.navigatore.italia/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{it.navigatore.italia/it.navigatore.italia.MainActivity} numActivities=0 lastActiveTime=50580 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@31acad1} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+01-01 09:10:31.524  1145  1145 D CarrierSvcBindHelper: onHandleForceStop: [it.navigatore.italia]
+01-01 09:10:31.570   553  2739 V ActivityManager: Got obituary of 4255:it.navigatore.italia
+01-01 09:10:31.573   553  2315 I WindowManager: WIN DEATH: Window{732d072 u0 it.navigatore.italia/it.navigatore.italia.MainActivity}
+01-01 09:10:31.574   553  2315 W InputManager-JNI: Input channel object '732d072 it.navigatore.italia/it.navigatore.italia.MainActivity (client)' was disposed without first being removed with the input manager!
+01-01 09:10:31.576   553  2177 I ImeTracker: it.navigatore.italia:9e0d6fb4: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+01-01 09:10:31.577   553   844 D ConnectivityService: releasing NetworkRequest [ REQUEST id=102, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ] (release request)
+01-01 09:10:31.581   553  2177 I ImeTracker: it.navigatore.italia:9e0d6fb4: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 09:10:31.626   553   902 I ActivityTaskManager: Add Task{656b398 #9 type=standard A=10192:it.navigatore.italia} to hidden list because adding Task{334e9b5 #13 type=standard A=10192:it.navigatore.italia}
+01-01 09:10:31.627   553   902 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-01 09:10:31.646   553   583 I ActivityManager: Start proc 6815:it.navigatore.italia/u0a192 for next-top-activity {it.navigatore.italia/it.navigatore.italia.MainActivity}
+01-01 09:10:31.650   553   574 W WindowManager: Failed to deliver inset control state change to w=Window{732d072 u0 it.navigatore.italia/it.navigatore.italia.MainActivity EXITING}
+01-01 09:10:31.658   553  2177 D CoreBackPreview: Window{87e26a2 u0 Splash Screen it.navigatore.italia}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9ae7069, mPriority=0, mIsAnimationCallback=false}
+01-01 09:10:31.904  6815  6815 D nativeloader: Configuring clns-6 for other apk /data/app/~~klon2uQHWlkejJZIwcL1Ug==/it.navigatore.italia-RdtEKcCI8-Sz97cyENy4hQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~klon2uQHWlkejJZIwcL1Ug==/it.navigatore.italia-RdtEKcCI8-Sz97cyENy4hQ==/lib/x86_64:/data/app/~~klon2uQHWlkejJZIwcL1Ug==/it.navigatore.italia-RdtEKcCI8-Sz97cyENy4hQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/it.navigatore.italia
+01-01 09:10:31.912  6815  6815 V GraphicsEnvironment: ANGLE GameManagerService for it.navigatore.italia: false
+01-01 09:10:31.912  6815  6815 V GraphicsEnvironment: it.navigatore.italia is not listed in per-application setting
+01-01 09:10:32.045   553  2734 W WindowManager: Failed to deliver inset control state change to w=Window{732d072 u0 it.navigatore.italia/it.navigatore.italia.MainActivity EXITING}
+01-01 09:10:32.051   553   570 V WindowManager: Sent Transition #11 createdAt=01-01 09:10:31.490 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=it.navigatore.italia/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{it.navigatore.italia/it.navigatore.italia.MainActivity} numActivities=0 lastActiveTime=50580 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{80c5548 Task{656b398 #9 type=standard A=10192:it.navigatore.italia}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+01-01 09:10:32.051   553   570 V WindowManager:     info={id=11 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{96acb9b Task{334e9b5 #13 type=standard A=10192:it.navigatore.italia}}} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=13)/@0xc68e64c sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{80c5548 Task{656b398 #9 type=standard A=10192:it.navigatore.italia}}} m=CLOSE f=NONE leash=Surface(name=Task=9)/@0xaa7ed7 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+01-01 09:10:32.106   553  2739 W WindowManager: Exception thrown during dispatchAppVisibility Window{732d072 u0 it.navigatore.italia/it.navigatore.italia.MainActivity EXITING}
+01-01 09:10:32.119   553  2739 W WindowManager: Failed to deliver inset control state change to w=Window{732d072 u0 it.navigatore.italia/it.navigatore.italia.MainActivity EXITING}
+01-01 09:10:32.256   553  2739 D ConnectivityService: requestNetwork for uid/pid:10192/6815 activeRequest: null callbackRequest: 163 [NetworkRequest [ REQUEST id=164, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+01-01 09:10:32.260   553   837 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=164, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
+01-01 09:10:32.260   553   837 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=164, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
+01-01 09:10:32.260   553   837 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=164, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
+01-01 09:10:32.260   553   837 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=164, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
+01-01 09:10:32.516  6815  6884 D vulkan  : searching for layers in '/data/app/~~klon2uQHWlkejJZIwcL1Ug==/it.navigatore.italia-RdtEKcCI8-Sz97cyENy4hQ==/lib/x86_64'
+01-01 09:10:32.516  6815  6884 D vulkan  : searching for layers in '/data/app/~~klon2uQHWlkejJZIwcL1Ug==/it.navigatore.italia-RdtEKcCI8-Sz97cyENy4hQ==/base.apk!/lib/x86_64'
+01-01 09:10:32.729   553  2481 D CoreBackPreview: Window{395d12a u0 it.navigatore.italia/it.navigatore.italia.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@56cd2d0, mPriority=0, mIsAnimationCallback=false}
+01-01 09:10:33.619   553   570 I ActivityTaskManager: Displayed it.navigatore.italia/.MainActivity for user 0: +2s14ms
+01-01 09:10:33.637   553  1219 W InputManager-JNI: Input channel object '87e26a2 Splash Screen it.navigatore.italia (client)' was disposed without first being removed with the input manager!
+01-01 09:10:33.638   553   902 D CoreBackPreview: Window{87e26a2 u0 Splash Screen it.navigatore.italia EXITING}: Setting back callback null
+01-01 09:10:33.861   553  2481 I ImeTracker: it.navigatore.italia:5da1b14f: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-01 09:10:33.861   553  2481 I ImeTracker: it.navigatore.italia:5da1b14f: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 09:10:33.865  1667  1667 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
+01-01 09:10:33.909  6815  6815 I navigatore: veicolo 3D: quadro 1, vetrina false, 1080x2400, modello true
+01-01 09:10:37.740  6815  6918 D ProfileInstaller: Skipping profile installation for it.navigatore.italia
+01-01 09:10:46.487  6815  6815 I navigatore: via:  Via Cesare Battisti
+01-01 09:10:55.569  6815  6889 E androidemu: 	 process name: it.navigatore.italia
+01-01 09:10:56.571  6815  6889 E androidemu: 	 process name: it.navigatore.italia
+01-01 09:11:01.574  6815  6889 E androidemu: 	 process name: it.navigatore.italia
+01-01 09:11:03.586  6815  6889 E androidemu: 	 process name: it.navigatore.italia
+01-01 09:11:08.610  6815  6889 E androidemu: 	 process name: it.navigatore.italia
+01-01 09:11:09.611  6815  6889 E androidemu: 	 process name: it.navigatore.italia
