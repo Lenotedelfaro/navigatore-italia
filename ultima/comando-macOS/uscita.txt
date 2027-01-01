@@ -2,11 +2,34 @@ PartiOra 2.13, numero 67
 
 == 1 di 5: strumenti
    scarico Java (circa 200 MB)
-#=#=#                                                                          ##O#-#                                                                         ##O=#  #                                                                       #####                                                                      7.8%#############                                                             19.3%######################                                                    31.1%###############################                                           43.3%#######################################                                   54.8%##############################################                            65.2%#####################################################                     74.9%#############################################################             85.8%#####################################################################     96.4%######################################################################## 100.0%
+#=#=#                                                                          ##O#-#                                                                         ##O=#  #                                                                       #                                                                          2.6%#######                                                                   10.4%###########                                                               16.3%################                                                          22.5%####################                                                      28.3%########################                                                  34.7%##############################                                            42.6%###################################                                       48.8%#######################################                                   54.7%###########################################                               60.6%#################################################                         68.3%#######################################################                   76.7%############################################################              83.6%#################################################################         91.4%#######################################################################   99.4%######################################################################## 100.0%
+   scarico commandlinetools-mac_arm64-17093898_latest.zip
+##                                                                         4.1%#########                                                                 13.6%################                                                          22.9%######################                                                    31.6%#############################                                             41.3%###################################                                       49.8%###########################################                               60.5%##################################################                        70.2%##########################################################                81.1%##################################################################        92.0%######################################################################## 100.0%
    Gli strumenti Android sono di Google, che chiede di accettare le sue condizioni:
    https://developer.android.com/studio/terms
-   Se le accetti scrivi SI e premi Invio:    scarico darwin-arm64-0.28.2.tgz
-######################################################################## 100.0%
+   Se le accetti scrivi SI e premi Invio:    scarico gli strumenti Android (circa 300 MB)
+WARNING: The SDK Manager CLI tool (sdkmanager) is deprecated. Android CLI will be used instead.
+The 'android' binary can also be found in the cmdline-tools directory, and 'android sdk' is the replacement for 'sdkmanager'.
+To learn more about the Android CLI and how to use it, see the documentation (https://d.android.com/tools/agents/android-cli)
+
+Tip: For the best experience using Android CLI with agents, we strongly recommend running android init to install the necessary skills and resources.
+
+Downloading Android CLI...
+Unpacking embedded installation...
+
+Terms of Service and License Agreement for the Android Software Development Kit
+
+https://developer.android.com/studio/terms
+
+Google collects usage data for the Android CLI, such as commands, sub-commands, and flags used. This data does not include custom parameters or identifiable information. This information helps improve the tool and is collected in accordance with Google's Privacy Policy.
+
+https://policies.google.com/privacy
+
+Disable Android CLI metrics collection by using the --no-metrics flag.
+
+Tip: For the best experience using Android CLI with agents, we strongly recommend running android init to install the necessary skills and resources.
+   scarico darwin-arm64-0.28.2.tgz
+###################################################################       93.3%######################################################################## 100.0%
    pronti
 
 == 2 di 5: chiavi
@@ -17,17 +40,17 @@ PartiOra 2.13, numero 67
    Scrivi PROVA per continuare lo stesso, oppure Invio per fermarti: 
 == 3 di 5: APK e aggiornamento.zip
    :app:assembleSitoRelease: la prima volta ci vogliono anche 10 o 15 minuti, poi pochi
-   fatto in 3.0 minuti
+   fatto in 4.8 minuti
    aggiornamento.zip fatto
 
 == 4 di 5: AAB per Google Play
    :app:bundlePlayRelease: la prima volta ci vogliono anche 10 o 15 minuti, poi pochi
-   fatto in 1.1 minuti
+   fatto in 3.9 minuti
 
 == 5 di 5: pagina web
    fatta
 
-TUTTO FATTO in 4.2 minuti. I file sono in:
+TUTTO FATTO in 9.3 minuti. I file sono in:
 /Users/runner/codice/consegna/PartiOra-2.13
 
      37.1 MB  PROVA-PartiOra-2.13-autoradio-32bit.apk
