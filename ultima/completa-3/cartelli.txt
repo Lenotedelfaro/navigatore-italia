@@ -1,20 +1,20 @@
-01-01 00:15:31.557  7433  7433 I navigatore: via:  Via Cesare Battisti
-01-01 00:16:04.705  7433  7433 I navigatore: via:  Via Barberia
-01-01 00:16:50.082  7433  7433 I navigatore: via:  Piazza Malpighi
-01-01 00:17:48.784  7848  7848 I navigatore: via:  Via Cesare Battisti
-01-01 00:18:53.055  7848  7848 I navigatore: via:  Via Barberia
-01-01 00:19:42.373  8343  8343 I navigatore: via:  Via Cesare Battisti
-01-01 00:20:30.316  8343  8343 I navigatore: via:  Via Barberia
-01-01 00:21:03.732  8778  8778 I navigatore: via:  Via Cesare Battisti
-01-01 00:21:48.772  9064  9064 I navigatore: via:  Via Cesare Battisti
-01-01 00:22:21.770  9250  9250 I navigatore: via:  Via Cesare Battisti
-01-01 00:23:00.353  9540  9540 I navigatore: via:  Corso Vittorio Emanuele
-01-01 00:23:29.713  9540  9540 I navigatore: cartelli adesso: {} zoom 20.0
-01-01 00:23:34.057  9540  9540 I navigatore: cartelli adesso: {} zoom 20.4
-01-01 00:23:39.818  9540  9540 I navigatore: cartelli adesso: {SS90=1} zoom 20.5
-01-01 00:23:41.636  9540  9540 I navigatore: via: SS 90 Strada Statale 90 delle Puglie
-01-01 00:23:44.699  9540  9540 I navigatore: cartelli adesso: {} zoom 20.5
-01-01 00:23:50.714  9540  9540 I navigatore: cartelli adesso: {} zoom 20.3
-01-01 00:23:53.414  9540  9540 I navigatore: cartelli adesso: {} zoom 20.3
-01-01 00:24:02.000  9540  9540 I navigatore: via: SS 90 
-01-01 00:24:06.144  9540  9540 I navigatore: cartelli prima: {SS90=1} zoom 20.1
+01-01 00:50:52.649  7001  7001 I navigatore: via:  Piazza Malpighi
+01-01 00:51:41.092  7213  7213 I navigatore: via:  Via Cesare Battisti
+01-01 00:52:32.603  7213  7213 I navigatore: via:  Via Barberia
+01-01 00:53:13.133  7213  7213 I navigatore: via:  Piazza Malpighi
+01-01 00:53:35.611  7490  7490 I navigatore: via:  Via Cesare Battisti
+01-01 00:54:05.343  7490  7490 I navigatore: via:  Via Barberia
+01-01 00:54:35.721  7490  7490 I navigatore: via:  Piazza Malpighi
+01-01 00:54:58.122  7667  7667 I navigatore: via:  Via Cesare Battisti
+01-01 00:55:43.615  7914  7914 I navigatore: via:  Via Cesare Battisti
+01-01 00:56:13.570  8036  8036 I navigatore: via:  Via Cesare Battisti
+01-01 00:56:53.479  8180  8180 I navigatore: via:  Corso Vittorio Emanuele
+01-01 00:57:16.776  8180  8180 I navigatore: cartelli adesso: {SS90=1} zoom 20.5
+01-01 00:57:20.449  8180  8180 I navigatore: via: SS 90 Strada Statale 90 delle Puglie
+01-01 00:57:21.076  8180  8180 I navigatore: cartelli adesso: {} zoom 20.4
+01-01 00:57:24.774  8180  8180 I navigatore: cartelli adesso: {} zoom 20.2
+01-01 00:57:28.995  8180  8180 I navigatore: cartelli adesso: {SS90=1} zoom 20.1
+01-01 00:57:33.193  8180  8180 I navigatore: cartelli adesso: {SS90=1} zoom 20.1
+01-01 00:57:37.633  8180  8180 I navigatore: cartelli adesso: {} zoom 20.1
+01-01 00:57:40.614  8180  8180 I navigatore: via: SS 90 Via Martiri
+01-01 00:57:50.191  8180  8180 I navigatore: cartelli prima: {SS90=1} zoom 20.1
