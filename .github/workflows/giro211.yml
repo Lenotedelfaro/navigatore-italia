@@ -1,7 +1,7 @@
 name: Giro della 2.11
 on: { push: { branches: [prova-25] } }
 permissions: { contents: write, actions: read }
-env: { REF: '237fc13f153a69af1ff01e0a669e0a00c879cc4a', PRIMA: '5926882d0f26616bd8a2989e4631ea1063a9445f', NUMERO: '65', NOME: '2.11' }
+env: { REF: 'c0ae88ab43a035aa98e36ad8e0d95e19299af1c3', PRIMA: '5926882d0f26616bd8a2989e4631ea1063a9445f', NUMERO: '65', NOME: '2.11' }
 jobs:
   compila:
     if: ${{ contains(github.event.head_commit.message, 'giro android') }}
