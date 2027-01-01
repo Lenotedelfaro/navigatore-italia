@@ -19,7 +19,7 @@ P
 ); [ -n "$Q" ] && { adb shell input tap $Q; return 0; }; [ "$3" = fermo ] || adb shell input swipe 360 1250 360 750 400; sleep 2; done; echo "non trovo $1" | tee -a schermate/esito.txt; cp u.xml "schermate/manca-$(echo $1 | tr -cd a-zA-Z).xml"; foto "manca-$(echo $1 | tr -cd a-zA-Z)"; return 1; }
 adb push tools/prova/miei-dati.json /sdcard/Download/miei-dati.json; adb shell content call --uri content://media --method scan_volume --arg external_primary > /dev/null 2>&1
 apri --es fase casa; sleep 35
-for g in 1 2; do apri --es fase pagina --es pagina profilo; sleep 12; tocca "Riprendi i dati da un file"; sleep 6; foto 1-scegli-$g; tocca miei-dati.json 5 fermo; sleep 3; foto 1-ripresi-$g; sleep 3; done
+for g in 1 2; do apri --es fase pagina --es pagina profilo; sleep 12; tocca "Riprendi i dati da un file"; sleep 6; foto 1-scegli-$g; for r in 1 2 3 4 5; do tocca miei-dati.json 3 fermo; sleep 6; [ "$(adb logcat -d | grep -c "ripresi:")" -ge $g ] && break; echo "tocco $r senza effetto, riprovo"; done; foto 1-ripresi-$g; done
 adb logcat -d | grep "ripresi:" | tee schermate/ripresi.txt
 sed -n 1p schermate/ripresi.txt | grep -q "ripresi: 1 luoghi, 3 spese, 3 viaggi, 29 km" && bene "dal file della pagina web torna tutto" || male "file della pagina web"
 sed -n 2p schermate/ripresi.txt | grep -q "ripresi: 0 luoghi, 0 spese, 0 viaggi, 0 km" && bene "la seconda volta non raddoppia" || male "seconda volta"
