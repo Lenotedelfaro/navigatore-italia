@@ -1,0 +1,54 @@
+non trovo Riprendi i dati da un file
+non trovo miei-dati.json
+non trovo miei-dati.json
+non trovo miei-dati.json
+non trovo miei-dati.json
+non trovo miei-dati.json
+NO dati di partenza: 
+non trovo Accedi con Google
+NO entrato, e i dati hanno un padrone: 
+non trovo Esci
+NO scelta
+non trovo Esci e togli i dati da qui
+NO avviso solo qui
+NO fin qui non ha tolto niente: 
+non trovo Salvali su Drive ed esci
+NO uscito: sul telefono non resta niente: 
+NO su Drive c'è tutto, niente risulta cancellato: luoghi 0 viaggi 0 tolti 0 azzerato 0 spese 0 veicoli 0
+non trovo Accedi con Google
+non trovo Sì, salvali nel mio Drive
+NO rientrando torna tutto: 
+non trovo Esci
+non trovo Esci e togli i dati da qui
+NO Drive non risponde
+NO con Drive spento non ha tolto niente: 
+non trovo Riprova
+NO riprovando esce e toglie: 
+NO Drive sempre intero: luoghi 0 viaggi 0 tolti 0 azzerato 0 spese 0 veicoli 0
+non trovo Accedi con Google
+non trovo Sì, salvali nel mio Drive
+non trovo Esci
+non trovo Esci e lascia i dati qui
+NO uscito lasciando i dati: 
+non trovo Accedi con Google
+NO altro account
+NO chiudendo non entra e non cambia niente: 
+SI nel Drive dell'altro non è andato niente
+non trovo Accedi con Google
+non trovo Toglili da qui
+non trovo Tocca di nuovo: quello che non è su Drive si perde
+NO l'altro account parte vuoto: 
+SI il suo Drive non prende i dati del primo
+NO il Drive del primo è rimasto intero: luoghi 0 viaggi 0 tolti 0 azzerato 0 spese 0 veicoli 0
+non trovo Riprendi i dati da un file
+non trovo miei-dati.json
+non trovo miei-dati.json
+non trovo miei-dati.json
+non trovo miei-dati.json
+non trovo miei-dati.json
+non trovo Esci
+non trovo Esci e togli i dati da qui
+non trovo Togli lo stesso
+NO un tocco solo non basta: 
+non trovo Tocca di nuovo: questi dati si perdono
+NO con il secondo tocco li toglie: 
