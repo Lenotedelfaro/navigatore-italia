@@ -82,6 +82,10 @@ apri --es fase casa $L; sleep 45; foto 7-popup
 # aggiornamento dal sito, installato dall'app stessa
 adb shell appops set $A REQUEST_INSTALL_PACKAGES allow
 adb shell dumpsys package $A | grep versionCode > schermate/aggiornamento.txt
+adb reverse tcp:8099 tcp:8099
+# spegnimento improvviso, come su un'autoradio: il file già scaricato resta a metà e l'app deve accorgersene e riscaricarlo
+if adb root > /dev/null 2>&1; then sleep 4; adb wait-for-device; adb reverse tcp:8099 tcp:8099; adb shell am force-stop $A; F=/data/data/$A/files/nuova.apk; adb shell "ls -l $F; dd if=/dev/zero of=$F bs=4096 seek=2000 count=2000 conv=notrunc 2>/dev/null; cmp $F $F && echo rovinato" | tee schermate/rovinato.txt
+apri --es fase aggiorna --es sito http://localhost:8099/; sleep 25; foto 7-rovinato; adb shell "ls $F 2>&1" | tee -a schermate/rovinato.txt; adb shell dumpsys package $A | grep versionCode | tee -a schermate/rovinato.txt; grep -q "No such file" schermate/rovinato.txt || { echo "::error::Il file rovinato non è stato scartato"; ERRORE=1; }; fi
 apri --es fase aggiorna --es sito http://localhost:8099/; sleep 35; foto 7-aggiorna; sleep 20; foto 7-aggiorna-conferma
 adb shell uiautomator dump /sdcard/u.xml > /dev/null 2>&1; adb pull /sdcard/u.xml u.xml > /dev/null 2>&1
 P=$(python3 -c "

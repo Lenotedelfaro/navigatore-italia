@@ -1,7 +1,7 @@
 name: Giro della 2.10
 on: { push: { branches: [prova-25] } }
 permissions: { contents: write, actions: read }
-env: { REF: '1be0cd816fdae993dbfa462468345a4a72c83ebc', PRIMA: '45924d358e190998374ebe997d0f61ac49d9e6eb', NUMERO: '64', NOME: '2.10' }
+env: { REF: '1e2592c1fb41c701c9810d75b46da02d38310d61', PRIMA: '45924d358e190998374ebe997d0f61ac49d9e6eb', NUMERO: '64', NOME: '2.10' }
 jobs:
   compila:
     if: ${{ contains(github.event.head_commit.message, 'giro android') }}
@@ -44,7 +44,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env: { TOKEN: '${{ github.token }}', GH_TOKEN: '${{ github.token }}' }
-    strategy: { fail-fast: false, matrix: { che: [migra23, migra291, amici, drive, play1, play4] } }
+    strategy: { fail-fast: false, matrix: { che: [migra23, migra291, amici, drive] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4

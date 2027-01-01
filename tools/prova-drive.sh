@@ -13,7 +13,7 @@ Q=$(python3 -I - "$1" <<'P'
 import re,sys
 try: t=open('u.xml').read()
 except OSError: t=''
-m=[x for x in re.findall(r'text="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',t) if x[0].lower()==sys.argv[1].lower() and int(x[4])<1540 and int(x[2])>60]
+m=[x for x in re.findall(r'text="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',t) if x[0].lower()==sys.argv[1].lower() and int(x[4])<(1600 if x[0].lower()=='save' else 1540) and int(x[2])>60]
 if m: print((int(m[0][1])+int(m[0][3]))//2,(int(m[0][2])+int(m[0][4]))//2)
 P
 ); [ -n "$Q" ] && { adb shell input tap $Q; return 0; }; [ "$3" = fermo ] || adb shell input swipe 360 1250 360 750 400; sleep 2; done; echo "non trovo $1" | tee -a schermate/esito.txt; cp u.xml "schermate/manca-$(echo $1 | tr -cd a-zA-Z).xml"; foto "manca-$(echo $1 | tr -cd a-zA-Z)"; return 1; }
