@@ -1,0 +1,8 @@
+NO password sbagliata
+NO amici inventati
+NO non trovo Classifica
+SI riaprendo si resta dentro, senza i tasti di Drive
+SI la richiesta di un'altra app mostra gli itinerari
+NO seconda richiesta
+SI tolto il file, l'accesso di prova non c'è più
+SI nessuna chiusura
