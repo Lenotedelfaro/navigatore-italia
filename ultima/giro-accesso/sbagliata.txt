@@ -1,1 +1,1 @@
-Accesso di prova|Chiudi|Solo per chi controlla l'app. Amici, classifica e viaggi sono inventati.|Nome utente (username)|controllo|Nome utente (username)|Password|•••••••••|Password|Entra (sign in)
+Accesso di prova|Chiudi|Solo per chi controlla l'app. Amici, classifica e viaggi sono inventati.|Nome utente (username)|controllo|Nome utente (username)|Password|•••••••••|Password|Nome utente o password non corretti.|Entra (sign in)
