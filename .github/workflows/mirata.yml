@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env: { TOKEN: '${{ github.token }}' }
-    strategy: { fail-fast: false, matrix: { parte: [casa, itinerari, viaggio], s: ['33'], include: [{ parte: viaggio, s: '34-ext9' }] } }
+    strategy: { fail-fast: false, matrix: { parte: [casa, itinerari, viaggio], s: ['34-ext9'], include: [{ parte: viaggio, s: '33' }] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
