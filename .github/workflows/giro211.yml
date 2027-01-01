@@ -1,7 +1,7 @@
 name: Giro della 2.11
 on: { push: { branches: [prova-25] } }
 permissions: { contents: write, actions: read }
-env: { REF: '6ed8dbfbaeaafa6c995568b8ce288ab5884b778b', PRIMA: '5926882d0f26616bd8a2989e4631ea1063a9445f', NUMERO: '65', NOME: '2.11' }
+env: { REF: 'a926562f6d81b07f17b86f5c01cb5ea18f120651', PRIMA: '5926882d0f26616bd8a2989e4631ea1063a9445f', NUMERO: '65', NOME: '2.11' }
 jobs:
   compila:
     if: ${{ contains(github.event.head_commit.message, 'giro android') }}
@@ -44,7 +44,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env: { TOKEN: '${{ github.token }}', GH_TOKEN: '${{ github.token }}' }
-    strategy: { fail-fast: false, matrix: { che: [migra23, migra291, amici, drive, play1, play4, accesso, sosta] } }
+    strategy: { fail-fast: false, matrix: { che: [migra23, migra210, amici, drive, play1, play4, accesso, sosta] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -55,7 +55,7 @@ jobs:
           keytool -genkeypair -keystore prova.p12 -storetype PKCS12 -storepass provaprova -alias a -keyalg EC -groupname secp256r1 -dname CN=Prova -validity 30
           B=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1); firma() { $B/apksigner sign --ks prova.p12 --ks-pass pass:provaprova --out $2 $1; }
           firma prove/app-x86_64.apk sito/Navigatore-Italia-emulatore.apk; firma prove/nuova.apk sito/nuova.apk; firma prove/drive.apk sito/drive.apk; cp prove/bundletool.jar prove/PartiOra.apks sito/
-          case $C in migra23) gh release download app -p Navigatore-Italia-emulatore.apk -O v.apk;; migra291) gh run download 53110652040 -R $GITHUB_REPOSITORY -n sito-63 -D v63; cp v63/app-x86_64.apk v.apk;; esac
+          case $C in migra23) gh release download app -p Navigatore-Italia-emulatore.apk -O v.apk;; migra210) gh run download 53117540995 -R $GITHUB_REPOSITORY -n giro-prove -D v64; cp v64/app-x86_64.apk v.apk;; esac
           case $C in migra*) $B/aapt2 dump badging v.apk | head -1; firma v.apk sito/vecchia.apk; python tools/aggiornamento.py sito/aggiornamento.zip 65 2.11 prova.p12 provaprova "Prova di aggiornamento" x86_64=sito/Navigatore-Italia-emulatore.apk;; amici) python tools/aggiornamento.py sito/aggiornamento.zip 900000 9.9 prova.p12 provaprova "Prova di aggiornamento" x86_64=sito/nuova.apk --contenuti 900000;; esac
           case $C in accesso|sosta) sh tools/prova/sito.sh; php -r 'echo "<?php return [\"utente\"=>\"controllo\",\"impronta\"=>", var_export(password_hash("prova-inventata-1", PASSWORD_DEFAULT), true), "];";' > sito/accesso-prova.php; php -l sito/accesso-prova.php; pip install -q pillow;; migra*|amici) sh tools/prova/sito.sh;; drive) nohup python3 tools/prova/drive.py > drive.log 2>&1 & ;; play4) mkdir -p offline && cd offline; for n in nord-est.pmtiles nord-est.db; do curl -fsSL --retry 5 -O https://github.com/$GITHUB_REPOSITORY/releases/download/mappe/$n; done; curl -fsSL --retry 5 --retry-all-errors -O https://brouter.de/brouter/segments4/E10_N40.rd5 || true;; esac
       - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
@@ -91,7 +91,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env: { TOKEN: '${{ github.token }}' }
-    strategy: { fail-fast: false, matrix: { include: [ { parte: solodrive, s: '33' }, { parte: solotocco, s: '33' }, { parte: richieste, s: '33' } ] } }
+    strategy: { fail-fast: false, matrix: { include: [ { parte: richieste, s: '33' }, { parte: solotocco, s: '33' }, { parte: viaggio, s: '33' }, { parte: richieste, s: '34-ext9' } ] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -117,7 +117,7 @@ jobs:
           keytool -genkeypair -keystore prova.p12 -storetype PKCS12 -storepass provaprova -alias a -keyalg EC -groupname secp256r1 -dname CN=Prova -validity 30
           B=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1); firma() { $B/apksigner sign --ks prova.p12 --ks-pass pass:provaprova --out $2 $1; }
           firma prove/app-x86_64.apk sito/Navigatore-Italia-emulatore.apk; firma prove/nuova.apk sito/nuova.apk; firma prove/drive.apk sito/drive.apk; cp prove/bundletool.jar prove/PartiOra.apks sito/
-          case $C in migra23) gh release download app -p Navigatore-Italia-emulatore.apk -O v.apk;; migra291) gh run download 53110652040 -R $GITHUB_REPOSITORY -n sito-63 -D v63; cp v63/app-x86_64.apk v.apk;; esac
+          case $C in migra23) gh release download app -p Navigatore-Italia-emulatore.apk -O v.apk;; migra210) gh run download 53117540995 -R $GITHUB_REPOSITORY -n giro-prove -D v64; cp v64/app-x86_64.apk v.apk;; esac
           case $C in migra*) $B/aapt2 dump badging v.apk | head -1; firma v.apk sito/vecchia.apk; python tools/aggiornamento.py sito/aggiornamento.zip 65 2.11 prova.p12 provaprova "Prova di aggiornamento" x86_64=sito/Navigatore-Italia-emulatore.apk;; amici) python tools/aggiornamento.py sito/aggiornamento.zip 900000 9.9 prova.p12 provaprova "Prova di aggiornamento" x86_64=sito/nuova.apk --contenuti 900000;; esac
           case $C in accesso|sosta) sh tools/prova/sito.sh; php -r 'echo "<?php return [\"utente\"=>\"controllo\",\"impronta\"=>", var_export(password_hash("prova-inventata-1", PASSWORD_DEFAULT), true), "];";' > sito/accesso-prova.php; php -l sito/accesso-prova.php; pip install -q pillow;; migra*|amici) sh tools/prova/sito.sh;; drive) nohup python3 tools/prova/drive.py > drive.log 2>&1 & ;; play4) mkdir -p offline && cd offline; for n in nord-est.pmtiles nord-est.db; do curl -fsSL --retry 5 -O https://github.com/$GITHUB_REPOSITORY/releases/download/mappe/$n; done; curl -fsSL --retry 5 --retry-all-errors -O https://brouter.de/brouter/segments4/E10_N40.rd5 || true;; esac
       - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm

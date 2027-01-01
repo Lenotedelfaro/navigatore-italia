@@ -21,6 +21,7 @@ P
 tocca() { for k in $(seq 1 ${2:-8}); do albero; Q=$(punto "$1"); [ -n "$Q" ] && { adb shell input tap $Q; sleep 1; return 0; }; [ "$3" = fermo ] || adb shell input swipe 360 1250 360 800 400; sleep 2; done; male "non trovo $1"; foto "manca-$(echo $1 | tr -cd a-zA-Z0-9)"; return 1; }
 entra() { tocca "Accesso di prova (test account)"; sleep 3; tocca '#1' 3 fermo; adb shell input text "$1"; sleep 1; tocca '#2' 3 fermo; adb shell input text "$2"; sleep 1; foto $3; tocca "Entra (sign in)" 4 fermo; sleep 8; }
 if [ "$PARTE" != sosta ]; then
+"$ADB" emu geo fix 11.3387 44.4938 > /dev/null
 apri --es fase pagina --es pagina profilo; sleep 25; foto 1-profilo; entra controllo sbagliata 2-modulo; foto 2-sbagliata; testi | tee schermate/sbagliata.txt | grep -q "non corretti" && bene "con la password sbagliata non si entra" || male "password sbagliata"
 apri --es fase pagina --es pagina profilo; sleep 20; entra controllo prova-inventata-1 3-modulo; foto 3-entrato; testi | tee schermate/entrato.txt | grep -q "(prova)" && bene "si entra e si vedono gli amici inventati" || male "amici inventati"
 tocca Classifica 3 fermo; sleep 6; foto 4-classifica
@@ -33,7 +34,7 @@ fi
 if [ "$PARTE" != accesso ]; then
 # GPS vero del telefono simulato: dieci secondi buoni, poi balla di qualche metro per un minuto e mezzo, poi si parte
 apri --es fase casa; sleep 15; "$ADB" emu geo fix 12.4964 41.9028 > /dev/null; adb shell am force-stop $A; adb shell am start -W -n $A/.MainActivity > /dev/null
-python3 -I - "$ADB" <<'P' | tee schermate/sosta.txt
+python3 - "$ADB" <<'P' 2>&1 | tee schermate/sosta.txt
 import subprocess,sys,time,random,io
 A=sys.argv[1]; random.seed(4); manda=lambda lon,lat,v:subprocess.run([A,'emu','geo','fix',f'{lon:.7f}',f'{lat:.7f}','50','9',f'{v:.2f}'],capture_output=True,timeout=20)
 def foto(n): open(f'schermate/{n}.png','wb').write(subprocess.run([A,'exec-out','screencap','-p'],capture_output=True,timeout=60).stdout)

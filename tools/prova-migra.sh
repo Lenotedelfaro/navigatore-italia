@@ -28,7 +28,7 @@ adb shell am force-stop $A; adb shell am start -W -n $A/.MainActivity > /dev/nul
 for g in luoghi statistiche storico garage veicoli app; do apri --es fase pagina --es pagina $g; sleep 16; foto 7-$g; done
 apri --es fase itinerari --ez lungo true; sleep 50; foto 8-itinerari; apri --es fase guida; sleep 70; foto 9-guida
 adb shell cat /data/data/$A/files/storico.json > schermate/storico-dopo.json; adb logcat -d | grep -iE "AndroidRuntime|FATAL|navigatore" | tail -300 > schermate/registro.txt; adb logcat -b crash -d | tail -80 > schermate/chiusura.txt
-grep -q "versionCode=64 " schermate/versioni.txt && grep -q "versionName=2.10" schermate/versioni.txt || { echo "NO la 2.10 non si è installata"; exit 1; }
+grep -q "versionCode=65 " schermate/versioni.txt && grep -q "versionName=2.11" schermate/versioni.txt || { echo "NO la 2.11 non si è installata"; exit 1; }
 grep -q "Casa di prova" schermate/dati-dopo.txt || grep -qE ":[1-9]" schermate/dati-dopo.txt || { echo "NO i luoghi non ci sono più"; exit 1; }
 python3 -I -c "
 import json;v=json.load(open('schermate/storico-dopo.json'))['viaggi'];print('viaggi',len(v));exit(len([x for x in v if x['a'].startswith('Lavoro')])!=5)" || { echo "NO lo storico non c'è più"; exit 1; }
