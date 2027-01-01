@@ -16,7 +16,7 @@ OK  rifornimento salvato {"e":50,"p":1.689,"l":29.6,"dove":"Distributore Prova, 
 OK  per la stessa sosta non lo richiede
 OK  a un altro distributore chiede di nuovo
 OK  ripartendo la domanda sparisce
-OK  e torna quando ci si ferma: Hai fatto benzina? Alle 9:50 ti sei fermato da Altro Prova, Ariano Irpino. Diesel a 1,699 
+OK  e torna quando ci si ferma: Hai fatto benzina? Alle 10:08 ti sei fermato da Altro Prova, Ariano Irpino. Diesel a 1,699
 OK  No la chiude
 OK  dopo due No nello stesso posto non chiede più
 OK  importo e prezzo a mano: Salva, 20,3 litri
@@ -30,24 +30,24 @@ OK  propone di unire la Panda a quella che c’è già
 OK  mostra i chilometri che non tornano
 OK  da guardare: niente esce dai bordi 
 OK  importati: niente esce dai bordi 
-OK  importati 13 righe in 2 veicoli, il furgone resta fuori [[["Fiat Panda 4x4 1.3 MultiJet",0],["Scooter Prova 150",1]],{"auto":"8729dcef7e78","dal":{"auto":1798792941},"m":1798792940580},101200]
+OK  importati 13 righe in 2 veicoli, il furgone resta fuori [[["Fiat Panda 4x4 1.3 MultiJet",0],["Scooter Prova 150",1]],{"auto":"127c135fc337","dal":{"auto":1798794018},"m":1798794017673},101200]
 OK  lo stesso file un’altra volta non fa doppioni
-NO  totale del 2026: 994,75 €
+OK  totale del 2026 (i 50 € di oggi solo se siamo nel 2026): 994,75 €
 OK  riepilogo: niente esce dai bordi 
 OK  file salvato PartiOra-veicoli-2027-01-01.json con 13 righe e senza viaggi
 OK  riletto su un telefono vuoto: tutto come prima
 OK  dopo aver ricaricato ci sono ancora i veicoli
-OK  percorso con il costo: Consigliato 1 h 11 107 km più veloce A1 Carburante 12,31 € Pedaggio 9,40 €
+OK  percorso con il costo: Consigliato 1 h 11 107 km più veloce A1 Carburante 12,29 € Pedaggio 9,40 €
 OK  percorso con il costo: Meno spesa 1 h 27 110 km +16 min A1, SP131, SS65 Carburante 12,06 € Pedaggio 6,90 €
-OK  con i litri: Arrivo alle 10:53 Strade: Viale Sandro Pertini (4,1 km), A1 (89 km), Strada di Grande Comunicazione Firenze-Pisa-Livorno (4,3 km) Pedaggio circa 9,40 €, diesel circa 7,3 litri 85% autostrada, 7 curve strette Perché: arrivi 16 min prima con 2,75 € in più. | Arrivo alle 11:09 Strade: Viale Sandro Pertini (4,1 km), A1 (63 km), SP131 (5,5 km), SS65 (23 km), Via Bolognese Nuova (4 km) Pedaggio circa 6,90 €, diesel circa 7,1 litri 59% autostrada, il resto su altre strade, 20 curve strette
+OK  con i litri: Arrivo alle 11:11 Strade: Viale Sandro Pertini (4,1 km), A1 (89 km), Strada di Grande Comunicazione Firenze-Pisa-Livorno (4,3 km) Pedaggio circa 9,40 €, diesel circa 7,3 litri 85% autostrada, 7 curve strette Perché: arrivi 16 min prima con 2,72 € in più. | Arrivo alle 11:27 Strade: Viale Sandro Pertini (4,1 km), A1 (63 km), SP131 (5,5 km), SS65 (23 km), Via Bolognese Nuova (4 km) Pedaggio circa 6,90 €, diesel circa 7,1 litri 59% autostrada, il resto su altre strade, 20 curve strette
 OK  e con il pedaggio stimato
 OK  si dice che è una stima
 OK  i soldi spesi crescono e non calano mai: 0 0.02 0.09 0.14 0.23 0.28 0.36 0.41 0.49 0.55
 OK  c’è scritto carburante, senza pedaggio: Carburante 0,55 €
-OK  pagina dei consumi: Consumi del viaggio Verso Firenze, con la Fiat Panda 4x4 1.3 MultiJet 0,59 € spesi finora, 0,3 litri 21,67 € in tutto fino a Firenze con il pedaggio, 7,3 litri 7,0 litri ogni 100 km, adesso 7,9 litri ogni 100 km, media del viaggio 635 km autonomia adesso 537 k
+OK  pagina dei consumi: Consumi del viaggio Verso Firenze, con la Fiat Panda 4x4 1.3 MultiJet 0,59 € spesi finora, 0,3 litri 21,65 € in tutto fino a Firenze con il pedaggio, 7,3 litri 7,0 litri ogni 100 km, adesso 7,9 litri ogni 100 km, media del viaggio 635 km autonomia adesso 537 k
 OK  consumi: niente esce dai bordi 
 OK  finita la guida la casella sparisce
 OK  la simulazione non entra nei conti veri
-OK  in città niente pedaggio: Consigliato 5 min 2,3 km più veloce Piazza Malpighi Carburante 0,36 €
+OK  in città niente pedaggio: Consigliato 6 min 2,3 km più veloce Piazza Malpighi Carburante 0,36 €
 OK  a piedi nessun costo: Più veloce 20 min 1,6 km più veloce Via Saragozza
-SBAGLIATE 1
+TUTTO BENE
