@@ -104,6 +104,8 @@ class Memoria(c: Context) {
     /** Avvisi per curve e discese: normale, tornanti oppure spenti. */
     var curve: String get() = _curve; set(v) { _curve = v; put("curve", v) }
     /** Il viaggio in corso, per riprenderlo se il telefono chiude l'app; vuoto se non ce n'è. */
+    /** Di chi sono i dati di questo telefono: l'email dell'ultimo account Google usato qui. Resta anche dopo l'uscita. */
+    var datiDi: String get() = p.getString("datiDi", "")!!; set(v) { put("datiDi", v) }
     var riprendi: String get() = p.getString("riprendi", "")!!; set(v) { put("riprendi", v) }
     private var _batt by mutableStateOf(p.getString("batteria", "auto")!!)
     /** Risparmio di batteria: auto, sempre oppure mai. */

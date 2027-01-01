@@ -56,6 +56,8 @@ class Parco(private val app: Application, private val m: Motore) {
         scrivano.execute { try { val f = File(file.path + ".nuovo"); f.writeText(t); f.renameTo(file) } catch (e: Exception) { m.avviso = "Memoria del telefono piena: questi dati non sono stati salvati." } }
         if (tocca) m.veicoliCambiati()
     }
+    /** Questo telefono dimentica veicoli e spese; la copia su Drive non si tocca. */
+    fun dimentica() { viaggio = null; synchronized(this) { tratta = null; g = Veicoli.vuoto() }; tieni(); salva(false); mostraSpesi() }
     /** Lenta. Due copie diventano una sola: vince la riga cambiata per ultima. */
     fun fondi(altra: Map<String, Any?>?): Riga = synchronized(this) { intero(Veicoli.unisci(g, altra, System.currentTimeMillis())) }
     fun metti(x: Riga) { synchronized(this) { g = intero(Veicoli.unisci(g, x, System.currentTimeMillis())) }; salva(false); segueCarburante() }

@@ -15,6 +15,8 @@ class Scelto(val tipo: String, val lat: Double, val lon: Double, val persone: In
 /** Le velocità e i luoghi imparati dai propri viaggi in tutta Italia, e quelli comuni raccolti dal sito. */
 class Abitudini(c: Context, private val m: Memoria, private val amici: Amici) {
     val strade = Strade()
+    /** Chi prova l'app con l'accesso di prova non insegna niente agli altri. */
+    private val vale get() = amici.iscritto && !amici.diProva
     private val mio = File(c.filesDir, "strade2.bin"); private val vecchio = File(c.filesDir, "strade.bin"); private val zone = File(c.filesDir, "imparate").apply { mkdirs() }; private val coda = File(c.filesDir, "strade-coda2.json"); private val visite = File(c.filesDir, "visite.json")
     private class Voce(var n: Int, var metri: Double, var secondi: Double, var giorno: Int)
     private val mie = HashMap<Long, Voce>()
@@ -47,7 +49,7 @@ class Abitudini(c: Context, private val m: Memoria, private val amici: Amici) {
     /** Quante volte ci sono andato io. */
     fun mieVisite(l: Luogo): Int { val d = 0.0006; return m.luoghi.filter { !it.x && Math.abs(it.a - l.lat) < d && Math.abs(it.o - l.lon) < d }.maxOfOrNull { it.c } ?: 0 }
     /** Arrivato in un locale o a un distributore. Farmacie, ospedali, case e tutto il resto non si contano mai. */
-    fun visita(l: Luogo) { if (l.tipo !in SI_CONTANO || !m.attiva("impara") || !amici.iscritto) return; synchronized(this) { val a = try { JSONArray(visite.readText()) } catch (e: Exception) { JSONArray() }; if (a.length() < 60) a.put(JSONArray(listOf(l.tipo, Math.round(l.lat * 1e4) / 1e4, Math.round(l.lon * 1e4) / 1e4))); visite.writeText(a.toString()) } }
+    fun visita(l: Luogo) { if (l.tipo !in SI_CONTANO || !m.attiva("impara") || !vale) return; synchronized(this) { val a = try { JSONArray(visite.readText()) } catch (e: Exception) { JSONArray() }; if (a.length() < 60) a.put(JSONArray(listOf(l.tipo, Math.round(l.lat * 1e4) / 1e4, Math.round(l.lon * 1e4) / 1e4))); visite.writeText(a.toString()) } }
 
     fun passo(la: Double, lo: Double, dir: Double, metri: Double, secondi: Double) { synchronized(strade) { strade.passo(la, lo, dir, metri, secondi, Calendar.getInstance(Farmacia.ROMA)) } }
     /** A viaggio finito: impara sul telefono e, solo se la persona ha detto di sì, mette da parte i tratti da mandare. */
@@ -57,12 +59,12 @@ class Abitudini(c: Context, private val m: Memoria, private val amici: Amici) {
         // dopo sei mesi una misura non vale più
         mie.values.removeAll { it.giorno < oggi() - 180 }; while (mie.size > 60_000) mie.remove(mie.minByOrNull { it.value.giorno }!!.key)
         scrivi(); usa()
-        if (m.attiva("impara") && amici.iscritto) { val a = leggiCoda(); l.shuffled().forEach { t -> if (a.length() < 4000) a.put(JSONArray(t.map { it.toInt() })) }; coda.writeText(a.toString()) }
+        if (m.attiva("impara") && vale) { val a = leggiCoda(); l.shuffled().forEach { t -> if (a.length() < 4000) a.put(JSONArray(t.map { it.toInt() })) }; coda.writeText(a.toString()) }
     }
     private fun leggiCoda() = try { JSONArray(coda.readText()) } catch (e: Exception) { JSONArray() }
     /** Lento. Manda i tratti e le visite in attesa. */
     @Synchronized fun scambia() {
-        if (!m.attiva("impara") || !amici.iscritto) { coda.delete(); visite.delete(); return }
+        if (!m.attiva("impara") || !vale) { coda.delete(); visite.delete(); return }
         var a = leggiCoda(); while (a.length() > 0) { val ora = JSONArray(); val dopo = JSONArray(); for (i in 0 until a.length()) (if (i < 1200) ora else dopo).put(a.get(i)); amici.chiedi("impara", "griglia" to 2, "tratti" to ora); coda.writeText(dopo.toString()); a = dopo }
         if (visite.exists()) { val v = try { JSONArray(visite.readText()) } catch (e: Exception) { JSONArray() }; if (v.length() > 0) amici.chiedi("visita", "luoghi" to v); visite.delete() }
     }

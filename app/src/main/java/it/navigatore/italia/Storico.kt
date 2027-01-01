@@ -68,10 +68,13 @@ class Storico(c: Context, private val memoria: Memoria, private val diario: Diar
     fun togli(f: Fatto) { synchronized(this) { viaggi = viaggi.filter { it.id != f.id }; if (f.inviato) daTogliere += f.id; via[f.id] = adesso(); salva() } }
     fun svuota() { synchronized(this) { daTogliere += viaggi.filter { it.inviato }.map { it.id }; viaggi = emptyList(); via.clear(); vuoto = adesso(); salva() } }
 
+    /** Lento. Questo telefono dimentica i viaggi; sul sito e su Drive restano dove sono, quindi non risultano cancellati. */
+    @Synchronized fun dimentica() { inCorso.delete(); registro.ora = null; viaggi = emptyList(); daTogliere.clear(); via.clear(); vuoto = 0; salva() }
+
     // --- sito ---
     /** Lento: manda i viaggi nuovi, toglie quelli cancellati e prende quelli fatti con altri dispositivi. */
     fun sincronizza() {
-        if (!amici.iscritto) return
+        if (!amici.iscritto || amici.diProva) return
         if (amici.storico < 1) { if (amici.letto && viaggi.any { it.inviato }) soloQui(); return } // spento da un altro telefono: qui i viaggi restano, e se si riaccende si rimandano
         if (daTogliere.isNotEmpty()) { val l = daTogliere.toList(); l.chunked(200).forEach { amici.chiedi("storico_togli", "ids" to JSONArray(it)) }; synchronized(this) { daTogliere.removeAll(l.toSet()); salva() } }
         val nuovi = viaggi.filter { !it.inviato }.take(600); var r: JSONObject? = null

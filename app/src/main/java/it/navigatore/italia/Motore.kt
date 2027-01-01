@@ -225,10 +225,13 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     fun salvaDati(u: android.net.Uri) { if (occupato) return; viewModelScope.launch { occupato = true
         avviso = try { withContext(Dispatchers.IO) { val t = mieiDati(); getApplication<Application>().contentResolver.openOutputStream(u)!!.use { it.write(t.toByteArray()) } }; "File salvato: contiene anche i tuoi luoghi, conservalo con cura" } catch (e: Exception) { e.message ?: "Non riesco a salvare il file" }
         occupato = false } }
-    /** Dopo il permesso di Google: utenza sul sito, amici e preferiti. */
-    fun entrato(accordo: Boolean = false) { viewModelScope.launch { occupato = true; val si = if (accordo) scelteFatte() else emptyList()
+    /** Dopo il permesso di Google: utenza sul sito, amici e preferiti. Se qui ci sono i dati di un altro account prima si chiede che cosa farne. */
+    fun entrato(accordo: Boolean = false) { viewModelScope.launch { occupato = true; val chi = withContext(Dispatchers.IO) { try { conto.profilo() } catch (e: Exception) { null } }; occupato = false
+        val email = chi?.optString("email") ?: ""; val di = memoria.datiDi
+        if (di.isNotEmpty() && di != email && ciSonoDati()) { if (email.isEmpty()) { conto.esci(); avviso = "Non riesco a leggere il tuo account Google: riprova" } else altroAccount = accordo } else entraDavvero(accordo) } }
+    private suspend fun entraDavvero(accordo: Boolean) { occupato = true; val si = if (accordo) scelteFatte() else emptyList()
         val e = withContext(Dispatchers.IO) { try { leggiProfilo(); amici.entra(conto.gettone, si); amici.aggiorna(); inviaKm(); "" } catch (e: Exception) { e.message ?: "Accesso non riuscito" } }
-        occupato = false; giro++; avviso = e.ifEmpty { "Accesso eseguito" }; sincronizza(true) } }
+        occupato = false; giro++; avviso = e.ifEmpty { "Accesso eseguito" }; sincronizza(true) }
     /** Il sito dice se l'accesso di prova è spento: in quel caso non si propone. */
     var provaAccesa by mutableStateOf(true); private set
     /** Accesso per chi controlla l'app: niente Google e niente Drive, solo persone e viaggi inventati. */
@@ -241,17 +244,57 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     fun fotoProfilo() = File(getApplication<Application>().filesDir, "profilo.jpg")
     private suspend fun leggiProfilo() { val j = try { conto.profilo() } catch (e: Exception) { return }
         val u = j.optString("picture"); if (u.startsWith("https://")) try { fotoProfilo().writeBytes(conto.foto(u.replace(Regex("=s\\d+-c$"), "=s240-c"))) } catch (e: Exception) { /* resta l'iniziale */ }
-        withContext(Dispatchers.Main) { memoria.conto = j.optString("email").ifEmpty { "Account Google" }; memoria.profilo = j.optString("name"); giro++ } }
-    fun esci() { viewModelScope.launch(Dispatchers.IO) { try { amici.chiedi("esci") } catch (e: Exception) { /* si esce comunque */ }; withContext(Dispatchers.Main) { amici.svuota(); conto.esci(); suDrive = emptyMap(); suDriveAlle = 0; altrove.edit().remove("suDrive").remove("suDriveAlle").apply(); memoria.conto = ""; memoria.profilo = ""; fotoProfilo().delete(); giro++ } } }
+        withContext(Dispatchers.Main) { memoria.conto = j.optString("email").ifEmpty { "Account Google" }; if ('@' in memoria.conto) memoria.datiDi = memoria.conto; memoria.profilo = j.optString("name"); giro++ } }
+    // --- uscire dall'account: quello che c'è su questo telefono si toglie o si lascia, lo sceglie la persona. Da Drive non si cancella niente ---
+    /** A che punto è l'uscita: vuoto, «scelta», «controllo», «soloqui» se qualcosa non è su Drive, «nodrive» se Drive non risponde. */
+    var uscita by mutableStateOf(""); private set
+    var uscitaPerche = ""; private set
+    private var uscendo: Job? = null
+    /** Qui ci sono i dati di un altro account Google e si sta entrando con uno nuovo; dentro c'è se ha accettato le condizioni. */
+    var altroAccount by mutableStateOf<Boolean?>(null); private set
+    fun ciSonoDati() = memoria.luoghi.any { !it.x } || storico.viaggi.isNotEmpty() || diario.somme(false).metri > 0 || parco.quanti().any { it > 0 }
+    fun quanteCose(): String { val v = storico.viaggi.size; val a = parco.quanti()[0]; val metri = diario.somme(false).metri
+        val c = listOfNotNull(if (v == 1) "un viaggio" else if (v > 1) "$v viaggi" else null, if (metri > 0) "${km(metri)} di statistiche" else null, if (a == 1) "un veicolo con le sue spese" else if (a > 1) "$a veicoli con le loro spese" else null, if (memoria.luoghi.any { !it.x }) "preferiti e destinazioni" else null)
+        return if (c.size > 1) c.dropLast(1).joinToString(", ") + " e " + c.last() else c.firstOrNull() ?: "dati" }
+    fun chiediUscita() { if (guida != null) avviso = "Ferma la guida, poi esci" else if (!ciSonoDati()) esci() else uscita = "scelta" }
+    fun chiudiUscita() { uscendo?.cancel(); uscita = "" }
+    fun uscitaFerma(come: String, perche: String) { uscitaPerche = perche; uscita = come }
+    /** Prima di togliere i dati da qui controlla che siano nel Drive della persona; [salva] accende anche la copia di viaggi e statistiche. */
+    fun togliEdEsci(salva: Boolean = false) { if (uscendo?.isActive == true) return; uscita = "controllo"; uscendo = viewModelScope.launch {
+        try { if (salva) { memoria.imposta("chiesto-copia", true); memoria.imposta("copia-drive", true) }
+            storico.chiudi()?.let { t -> val costo = parco.chiudiViaggio(t.inizio); withContext(Dispatchers.IO) { storico.aggiungi(t, null, costo) } }; tuttoSuDrive()
+            if (!memoria.attiva("copia-drive") && (storico.viaggi.isNotEmpty() || diario.somme(false).metri > 0)) uscitaFerma("soloqui", "Viaggi e statistiche non sono nel tuo Google Drive. Preferiti, veicoli e spese invece ci sono.") else esci(true)
+        } catch (e: CancellationException) { throw e } catch (e: Exception) { android.util.Log.i("navigatore", "uscita: ${e.message}"); uscitaFerma("nodrive", "Non riesco a controllare che i dati siano nel tuo Google Drive. " + (e.message?.takeIf { t -> listOf("Hai ", "Google ", "Per ").any(t::startsWith) } ?: "Forse manca internet.")) } } }
+    /** Torna solo se tutto quello che c'è qui è appena stato scritto nel Drive dello stesso account; altrimenti dà errore. */
+    private suspend fun tuttoSuDrive() { val chi = conto.gettone
+        val email = withContext(Dispatchers.IO) { conto.profilo().optString("email") }; if (email != memoria.conto && '@' in memoria.conto) { conto.esci(); throw java.io.IOException("Hai scelto un altro account Google.") }
+        invio?.cancel(); invioVeicoli?.cancel(); invioCopia?.cancel()
+        val l = withContext(Dispatchers.IO) { conto.sincronizza(memoria.luoghi) }; if (conto.gettone != chi) throw java.io.IOException("Accesso cambiato."); memoria.luoghi = memoria.luoghi + l; segnaDrive("luoghi", quantiLuoghi(l))
+        mandaVeicoli(); copiaViaggi() }
+    /** Esce; con [togli] questo telefono torna come nuovo, ma le mappe offline e le impostazioni restano. */
+    fun esci(togli: Boolean = false, dillo: Boolean = true) { uscita = ""; viewModelScope.launch { occupato = true; try {
+        smettiDiMostrare(); if (togli) withContext(Dispatchers.IO) { inviaKm() }; conto.esci(); if (togli) togliDati()
+        suDrive = emptyMap(); suDriveAlle = 0; altrove.edit().remove("suDrive").remove("suDriveAlle").apply(); memoria.conto = ""; memoria.profilo = ""; withContext(Dispatchers.IO) { fotoProfilo().delete(); try { amici.chiedi("esci") } catch (e: Exception) { /* si esce comunque */ } }; amici.svuota()
+        if (dillo) avviso = if (togli) "Uscito: qui non restano i tuoi dati" else "Uscito: i dati restano su questo telefono" } finally { occupato = false; giro++ } } }
+    /** Solo da questo telefono: niente di quello che succede qui arriva a Drive o al sito. */
+    private suspend fun togliDati() { invio?.cancel(); invioVeicoli?.cancel(); invioCopia?.cancel()
+        // una copia già cominciata finisce prima, così non rimette niente
+        blocco.withLock { withContext(Dispatchers.IO) { storico.dimentica(); diario.dimentica(); abitudini.dimentica() }; parco.dimentica(); altrove.edit().clear().apply() }
+        memoria.luoghi = emptyList(); memoria.sosta = null; memoria.riprendi = ""; memoria.datiDi = ""; daRiprendere = null; visto = null; mandati = ""; suDrive = emptyMap(); suDriveAlle = 0
+        for (x in listOf("copia-drive", "chiesto-copia", "chiesto-accordo")) memoria.imposta(x, false)
+        android.util.Log.i("navigatore", "tolti da qui: restano ${quantiLuoghi()} ${storico.viaggi.size} ${parco.quanti()} ${diario.somme(false).metri}") }
+    /** La risposta su «Dati di un altro account»: null rinuncia a entrare, vero toglie i dati da qui, falso li aggiunge a questo account. */
+    fun rispostaAltro(togli: Boolean?) { val a = altroAccount ?: return; altroAccount = null; if (togli == null) { conto.esci(); return }
+        viewModelScope.launch { if (togli) togliDati() else withContext(Dispatchers.IO) { storico.soloQui() }; entraDavvero(a) } }
     /** Esegue un'azione sulle amicizie e rilegge l'elenco. */
     fun amicizia(azione: String, msg: String, vararg d: Pair<String, Any>) { viewModelScope.launch { occupato = true
-        try { withContext(Dispatchers.IO) { amici.chiedi(azione, *d); if (azione == "cancella") withContext(Dispatchers.Main) { esci() } else amici.aggiorna(); if (d.any { it.first == "gara" }) { mandati = ""; inviaKm() } }; if (msg.isNotEmpty()) avviso = msg } catch (e: CancellationException) { throw e } catch (e: Exception) { avviso = e.message ?: "Operazione non riuscita" } finally { occupato = false; giro++ } } }
+        try { withContext(Dispatchers.IO) { amici.chiedi(azione, *d); if (azione == "cancella") withContext(Dispatchers.Main) { esci(false, false) } else amici.aggiorna(); if (d.any { it.first == "gara" }) { mandati = ""; inviaKm() } }; if (msg.isNotEmpty()) avviso = msg } catch (e: CancellationException) { throw e } catch (e: Exception) { avviso = e.message ?: "Operazione non riuscita" } finally { occupato = false; giro++ } } }
     /** Le sole posizioni degli amici in viaggio, da chiedere spesso; l'elenco intero solo se è cambiato qualcosa. */
     suspend fun seguiAmici() { if (!amici.iscritto || !online) return; try { if (withContext(Dispatchers.IO) { amici.segui() }) aggiornaAmici() } catch (e: CancellationException) { throw e } catch (e: Exception) { /* si riprova al prossimo giro */ } }
     suspend fun aggiornaAmici() { if (!amici.iscritto || !online) return; try { withContext(Dispatchers.IO) { amici.aggiorna() }; giro++ } catch (e: CancellationException) { throw e } catch (e: Exception) { /* si riprova al prossimo giro */ } }
     /** Alla classifica arrivano solo i totali, mai i luoghi. */
     @Volatile private var mandati = ""
-    fun inviaKm() { if (!amici.iscritto || !amici.gara) return; val m = diario.somme(true, true); val t = diario.somme(false, true); val q = diario.comuni(true); val f = "${diario.meseOra()} ${m.metri} ${t.metri} ${q.size} ${amici.codice}"; if (f == mandati) return; try { amici.chiedi("km", "disp" to diario.dispositivo, "mese" to diario.meseOra(), "m_mese" to m.metri, "m_tot" to t.metri, "citta" to q.count { it.citta }, "paesi" to q.count { !it.citta }); mandati = f } catch (e: Exception) { /* si riprova alla prossima apertura */ } }
+    fun inviaKm() { if (!amici.iscritto || amici.diProva || !amici.gara) return; val m = diario.somme(true, true); val t = diario.somme(false, true); val q = diario.comuni(true); val f = "${diario.meseOra()} ${m.metri} ${t.metri} ${q.size} ${amici.codice}"; if (f == mandati) return; try { amici.chiedi("km", "disp" to diario.dispositivo, "mese" to diario.meseOra(), "m_mese" to m.metri, "m_tot" to t.metri, "citta" to q.count { it.citta }, "paesi" to q.count { !it.citta }); mandati = f } catch (e: Exception) { /* si riprova alla prossima apertura */ } }
 
     // --- traffico: stato leggibile ---
     /** Quando è arrivato l'ultimo calcolo con il traffico, oppure zero. */
@@ -324,14 +367,17 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     private var invio: Job? = null; private var invioVeicoli: Job? = null
     /** Veicoli e spese cambiati: dopo un attimo vanno sul Drive di chi è entrato con Google. */
     fun veicoliCambiati() { if (conto.attivo) { invioVeicoli?.cancel(); invioVeicoli = viewModelScope.launch { delay(2500); sincronizzaVeicoli() } } }
-    private suspend fun sincronizzaVeicoli() { try { val g = withContext(Dispatchers.IO) { var tutto: Riga? = null; conto.veicoli { x -> val g = parco.fondi(x?.let { Json.obj(Json.parse(it.toString())) }); tutto = g; org.json.JSONObject(Json.write(g)) }; tutto }; if (g != null) { parco.metti(g); segnaDrive("auto", parco.quanti(g)) } } catch (e: CancellationException) { throw e } catch (e: Exception) { android.util.Log.i("navigatore", "veicoli su Drive: ${e.message}") } }
+    private suspend fun sincronizzaVeicoli() { try { mandaVeicoli() } catch (e: CancellationException) { throw e } catch (e: Exception) { android.util.Log.i("navigatore", "veicoli su Drive: ${e.message}") } }
+    private suspend fun mandaVeicoli() { val chi = conto.gettone; val g = withContext(Dispatchers.IO) { var tutto: Riga? = null; conto.veicoli { x -> val g = parco.fondi(x?.let { Json.obj(Json.parse(it.toString())) }); tutto = g; org.json.JSONObject(Json.write(g)) }; tutto }
+        if (g != null && conto.gettone == chi) { parco.metti(g); segnaDrive("auto", parco.quanti(g)) } }
     // --- viaggi e statistiche nel Google Drive di chi lo ha scelto: si unisce quello che c'è qui con quello degli altri dispositivi ---
     private val blocco = kotlinx.coroutines.sync.Mutex(); private var invioCopia: Job? = null; private val altrove by lazy { getApplication<Application>().getSharedPreferences("copia", android.content.Context.MODE_PRIVATE) }
     private fun copiaQui(): Pair<Int, Riga> { val (giro, v) = storico.perCopia(); val mio = diario.dispositivo; val l = zone.scaricate(); if (l.joinToString(",") != altrove.getString("mie", "")) altrove.edit().putString("mie", l.joinToString(",")).putLong("quando", System.currentTimeMillis()).apply()
         val z = Json.obj(Json.parse(altrove.getString("altre", "{}"))); z[mio] = mapOf("t" to altrove.getLong("quando", 1), "che" to "app", "l" to l); return giro to (HashMap<String, Any?>(v) + diario.perCopia() + mapOf("zone" to z)).toMutableMap() }
     /** Lenta. Vera se è andata. */
-    private suspend fun copiaViaggi() { if (!memoria.attiva("copia-drive") || !conto.attivo) return; blocco.withLock { withContext(Dispatchers.IO) {
+    private suspend fun copiaViaggi() { if (!memoria.attiva("copia-drive") || !conto.attivo) return; blocco.withLock { withContext(Dispatchers.IO) { val chi = conto.gettone
         var su: Riga? = null; conto.viaggi { x -> val la = x?.let { Json.obj(Json.parse(it.toString())) }; val c = Copia.unisci(copiaQui().second, la); su = c; if (la != null && Json.write(Copia.unisci(la, null)) == Json.write(c)) null else org.json.JSONObject(Json.write(c)) }
+        if (conto.gettone != chi) return@withContext // nel frattempo si è usciti: qui non si rimette niente
         su?.let { x -> segnaDrive("viaggi", listOf(Json.arr(x["viaggi"]).size, Json.obj(x["diari"]).values.sumOf { d -> Json.obj(Json.obj(d)["mesi"]).values.sumOf { Json.num(Json.obj(it)["m"], 0.0) } }.toInt())) }
         for (k in 1..4) { val (giro, qui) = copiaQui(); val c = Copia.unisci(qui, su); if (!storico.daCopia(c, giro)) continue; diario.daCopia(c); altrove.edit().putString("altre", Json.write(Json.obj(c["zone"]).filterKeys { it != diario.dispositivo })).apply(); break }
         android.util.Log.i("navigatore", "copia su Drive: ${storico.viaggi.size} viaggi, ${Json.obj(su?.get("diari")).size} dispositivi") } } }
@@ -354,7 +400,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     fun sincronizza(zitto: Boolean = false, anche: Boolean = true) { viewModelScope.launch { occupato = true
         // se l'accesso al sito è scaduto si rientra da soli, con lo stesso account Google
         if (!amici.iscritto && memoria.conto.isNotEmpty()) try { withContext(Dispatchers.IO) { amici.entra(conto.gettone); amici.aggiorna() }; giro++ } catch (e: CancellationException) { throw e } catch (e: Exception) { /* si resta senza amici, il resto funziona */ }
-        try { val l = withContext(Dispatchers.IO) { if (memoria.conto.isEmpty() || memoria.profilo.isEmpty()) leggiProfilo(); conto.sincronizza(memoria.luoghi) }; memoria.luoghi = memoria.luoghi + l; segnaDrive("luoghi", quantiLuoghi(l)); sincronizzaVeicoli(); if (anche) copiaViaggi(); if (!zitto) avviso = if (memoria.attiva("copia-drive")) "Preferiti, veicoli, viaggi e statistiche sincronizzati" else "Preferiti, destinazioni e veicoli sincronizzati" }
+        try { val chi = conto.gettone; val l = withContext(Dispatchers.IO) { if (memoria.conto.isEmpty() || memoria.profilo.isEmpty()) leggiProfilo(); conto.sincronizza(memoria.luoghi) }; if (conto.gettone != chi) return@launch; memoria.luoghi = memoria.luoghi + l; segnaDrive("luoghi", quantiLuoghi(l)); sincronizzaVeicoli(); if (anche) copiaViaggi(); if (!zitto) avviso = if (memoria.attiva("copia-drive")) "Preferiti, veicoli, viaggi e statistiche sincronizzati" else "Preferiti, destinazioni e veicoli sincronizzati" }
         catch (e: CancellationException) { throw e } catch (e: Exception) { if (!zitto) avviso = e.message ?: "Sincronizzazione non riuscita" } finally { occupato = false } } }
     suspend fun vicini(u: Utile): List<Luogo> {
         val p = posizione ?: throw java.io.IOException("Per cercare qui vicino serve la tua posizione."); controllaRete()

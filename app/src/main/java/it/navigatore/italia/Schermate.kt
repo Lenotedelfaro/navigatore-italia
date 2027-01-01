@@ -248,6 +248,7 @@ internal val Verde = c(0x00703C); internal val Blu = c(0x0B4EA2); internal val B
                 Popup(m, g == null && pagina.isEmpty() && m.meta == null); if (g == null && pagina.isEmpty() && m.meta == null && !m.prova && m.aggiornamenti.pronta.isEmpty() && m.aggiornamenti.disponibile.isEmpty()) DalSito.avviso?.let { AvvisoDalSito(it) }
                 FattiTrovare(m, g == null && pagina.isEmpty() && m.meta == null && m.visto == null && m.aggiornamenti.pronta.isEmpty() && m.aggiornamenti.disponibile.isEmpty()) { pagina = "amici" }
                 Richiesta(m, g == null && pagina.isEmpty() && m.meta == null && m.visto == null && m.aggiornamenti.pronta.isEmpty() && m.aggiornamenti.disponibile.isEmpty()) { pagina = "amici" }
+                Uscita(m); AltroAccount(m)
                 ChiediCopia(m, m.amici.let { a -> !a.iscritto || m.memoria.attiva("chiesto-impara2") && (a.accordo || m.memoria.attiva("chiesto-accordo")) } && g == null && pagina.isEmpty() && m.meta == null && m.visto == null && m.aggiornamenti.pronta.isEmpty() && m.aggiornamenti.disponibile.isEmpty())
                 Impara(m, m.amici.let { a -> !a.iscritto || a.letto && a.arrivate.all { "${it.id}" in a.viste } && if (a.accordo) a.scelte || m.memoria.attiva("chieste-scelte") else m.memoria.attiva("chiesto-accordo") } && g == null && pagina.isEmpty() && m.meta == null && m.aggiornamenti.pronta.isEmpty() && m.aggiornamenti.disponibile.isEmpty())
                 val fianco = steso && (g != null || m.meta != null)
@@ -566,22 +567,42 @@ internal fun chilometri(m: Double) = if (m < 1000) "${Math.round(m / 10) * 10} m
 }
 
 /** Avvia l'accesso con Google; restituisce la funzione da collegare al pulsante. */
-@Composable private fun accesso(m: Motore, accordo: Boolean = false): () -> Unit { val att = LocalContext.current as android.app.Activity
-    fun esito(e: String?) { if (e != null) m.avviso = e else m.entrato(accordo) }
+@Composable private fun accesso(m: Motore, accordo: Boolean = false, dopo: ((String?) -> Unit)? = null): () -> Unit { val att = LocalContext.current as android.app.Activity
+    fun esito(e: String?) { if (dopo != null) dopo(e) else if (e != null) m.avviso = e else m.entrato(accordo) }
     val schermo = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { esito(m.conto.risposta(it.data)) }
     return { if (!m.occupato) m.conto.entra(att, { schermo.launch(androidx.activity.result.IntentSenderRequest.Builder(it.intentSender).build()) }, ::esito) }
 }
 @Composable private fun SezioneConto(m: Motore) { val k = LocalTinte.current; val o = m.memoria; val entra = accesso(m, true); val solo = accesso(m)
     LaunchedEffect(m.amici.iscritto) { m.provaFinita() }
-    if (m.amici.diProva) { T(DI_PROVA, Modifier.padding(top = 8.dp), 19.sp, Forte); T("Amici, classifica e viaggi degli altri sono inventati. Preferiti, veicoli e spese restano su questo telefono: qui non si usa Google Drive.", dim = 14.sp, col = k.tenue); Bottone("Esci", Modifier.fillMaxWidth(), false) { m.esci() }; DatiMiei(m); LinkPrivacy(m); return }
+    if (m.amici.diProva) { T(DI_PROVA, Modifier.padding(top = 8.dp), 19.sp, Forte); T("Amici, classifica e viaggi degli altri sono inventati. Preferiti, veicoli e spese restano su questo telefono: qui non si usa Google Drive.", dim = 14.sp, col = k.tenue); Bottone("Esci", Modifier.fillMaxWidth(), false) { m.chiediUscita() }; DatiMiei(m); LinkPrivacy(m); return }
     T("Account Google", Modifier.padding(top = 8.dp), 19.sp, Forte)
     if (o.conto.isEmpty()) { T("Facoltativo: ritrovi preferiti e destinazioni sugli altri dispositivi e puoi aggiungere amici.", dim = 14.sp, col = k.tenue); Facoltativo(m); Bottone(if (m.occupato) "Attendi…" else "Accedi con Google", Modifier.fillMaxWidth(), fai = entra); Condizioni("Accedendo $PATTO"); Gettone("Entra senza comparire agli altri", false) { o.imposta("chiesto-accordo", true); solo() }; AccessoProva(m); DatiMiei(m); LinkPrivacy(m) }
     else { T("Accesso eseguito come ${o.conto}. Preferiti, veicoli e spese stanno nel tuo Google Drive, in uno spazio che vede solo questa app.", dim = 14.sp, col = k.tenue)
         Riga("Viaggi e statistiche su Google Drive", if (o.attiva("copia-drive")) "Li ritrovi su ogni dispositivo dove entri con questo account e accendi questa scelta. Delle mappe offline si salva solo l'elenco." else "Ora restano solo su questo telefono", o.attiva("copia-drive")) { m.scegliCopia(it) }; if (!o.attiva("copia-drive") && o.attiva("chiesto-copia") && m.conto.attivo) Gettone("Cancella la copia da Drive", false) { if (!m.occupato) m.togliCopia() }
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { Bottone(if (m.occupato) "Attendi…" else "Sincronizza ora", Modifier.weight(1f), false) { if (!m.occupato) { if (m.conto.attivo) m.sincronizza() else solo() } }; Bottone("Esci", pieno = false) { m.esci() } }
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { Bottone(if (m.occupato) "Attendi…" else "Sincronizza ora", Modifier.weight(1f), false) { if (!m.occupato) { if (m.conto.attivo) m.sincronizza() else solo() } }; Bottone("Esci", pieno = false) { if (!m.occupato) m.chiediUscita() } }
         Riscontro(m); DatiMiei(m); LinkPrivacy(m)
         if (m.amici.iscritto) { var sicuro by remember { mutableStateOf(false) }; Gettone(if (sicuro) "Conferma: cancella utenza e amicizie" else "Cancella la mia utenza dal sito", sicuro) { if (sicuro) m.amicizia("cancella", "Utenza cancellata") else sicuro = true } } }
 }
+/** Un tasto che toglie qualcosa per sempre: vuole due tocchi. */
+@Composable private fun Sicuro(t: String, ancora: String, fai: () -> Unit) { var si by remember { mutableStateOf(false) }; Gettone(if (si) ancora else t, si) { if (si) fai() else si = true } }
+/** Uscendo si sceglie se togliere da qui i propri dati o lasciarli. Prima di toglierli si controlla che siano su Drive. */
+@Composable private fun Uscita(m: Motore) { if (m.uscita.isEmpty()) return; val k = LocalTinte.current; val prova = m.amici.diProva; var salva by remember { mutableStateOf(false) }
+    val rientra = accesso(m) { e -> if (e == null) m.togliEdEsci(salva) else m.uscitaFerma("nodrive", "Non riesco a controllare che i dati siano nel tuo Google Drive. $e") }
+    val togli = { s: Boolean -> salva = s; if (m.conto.attivo) m.togliEdEsci(s) else rientra() }; val dove = m.uscita
+    Riquadro(when (dove) { "soloqui" -> "Questi dati sono solo qui"; "nodrive" -> "Prima di togliere i dati"; else -> "Esci dall'account" }, { m.chiudiUscita() }) {
+        if (dove == "controllo") { Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) { CircularProgressIndicator(Modifier.size(20.dp), k.primo, 2.5.dp); T("Controllo su Google Drive…", peso = Medio) }; return@Riquadro }
+        if (dove == "scelta") { T("Su questo telefono ci sono ${m.quanteCose()}.")
+            Bottone("Esci e togli i dati da qui", Modifier.fillMaxWidth()) { if (prova) m.uscitaFerma("soloqui", "Questi dati non sono in un account: sono solo su questo telefono.") else togli(false) }
+            T(if (prova) "Su questo telefono resta tutto vuoto." else "Prima controllo che siano nel tuo Google Drive. Da lì non cancello niente: li ritrovi quando rientri.", dim = 14.sp, col = k.tenue)
+            Bottone("Esci e lascia i dati qui", Modifier.fillMaxWidth(), false) { m.esci() }; T("Chi usa questo telefono continua a vederli.", dim = 14.sp, col = k.tenue); return@Riquadro }
+        T(m.uscitaPerche); T(if (dove == "nodrive") "Se li togli adesso, quello che non è su Drive si perde." else "Se li togli adesso non li ritrovi più.", dim = 14.sp, col = k.tenue)
+        if (dove == "nodrive") Bottone("Riprova", Modifier.fillMaxWidth()) { rientra() } else if (!prova) Bottone("Salvali su Drive ed esci", Modifier.fillMaxWidth()) { togli(true) }
+        ScaricaDati(m); Bottone("Esci e lascia i dati qui", Modifier.fillMaxWidth(), false) { m.esci() }; Sicuro("Togli lo stesso", "Tocca di nuovo: questi dati si perdono") { m.esci(true) } } }
+/** Qui ci sono i dati di un altro account: non passano a chi entra adesso senza un sì. */
+@Composable private fun AltroAccount(m: Motore) { if (m.altroAccount == null) return; val k = LocalTinte.current
+    Riquadro("Dati di un altro account", { m.rispostaAltro(null) }) { T("Su questo telefono ci sono ${m.quanteCose()} di un altro account Google.")
+        ScaricaDati(m); Bottone("Aggiungili a questo account", Modifier.fillMaxWidth(), false) { m.rispostaAltro(false) }; Sicuro("Toglili da qui", "Tocca di nuovo: quello che non è su Drive si perde") { m.rispostaAltro(true) }
+        T("Chiudendo questa pagina non entri, e non cambia niente.", dim = 14.sp, col = k.tenue) } }
 /** Nome utente e password per chi controlla l'app prima di pubblicarla. Gli altri entrano con Google. */
 @Composable private fun AccessoProva(m: Motore) { if (!m.provaAccesa) return; val k = LocalTinte.current; var su by remember { mutableStateOf(false) }; var u by remember { mutableStateOf("") }; var p by remember { mutableStateOf("") }; var errore by remember { mutableStateOf("") }; val f = LocalFocusManager.current
     T("Accesso di prova (test account)", Modifier.clickable { su = true }.padding(vertical = 8.dp), 15.sp, Medio, k.primo)

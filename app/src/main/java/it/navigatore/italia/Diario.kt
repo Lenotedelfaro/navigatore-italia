@@ -62,6 +62,8 @@ class Diario(private val c: Context) {
     }
     @Synchronized fun viaggio() { val m = figlio(figlio(dati, "mesi"), mese()); m.put("v", m.optInt("v") + 1); dati.put("t", System.currentTimeMillis()); salva() }
     @Synchronized fun salva() { salvato = System.currentTimeMillis(); try { val t = File(c.filesDir, "diario.nuovo"); t.writeText(dati.toString()); t.renameTo(file) } catch (e: Exception) { /* si riprova al prossimo tratto */ }; versione++ }
+    /** Questo telefono dimentica le statistiche senza azzerarle altrove: da Drive tornano come quelle di un altro dispositivo. */
+    @Synchronized fun dimentica() { dati = JSONObject(); salva() }
     @Synchronized fun azzera() { val t = System.currentTimeMillis(); dati = JSONObject().put("t", t).put("dal", t).put("azzerato", t); salva() }
 
     /** Le statistiche degli altri dispositivi, arrivate con la copia su Drive o con un file: ognuno tiene le sue e qui si sommano. */

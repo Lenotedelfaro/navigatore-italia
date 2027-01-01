@@ -34,7 +34,8 @@ class MainActivity : ComponentActivity() {
         setContent { Schermate(m) }
         if (prova) provaAutomatica() else if (!m.permesso()) chiedi.launch(listOfNotNull(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION, if (Build.VERSION.SDK_INT >= 33) Manifest.permission.POST_NOTIFICATIONS else null).toTypedArray())
         apri(intent)
-        m.provaFinita(); if (m.memoria.conto.isNotEmpty() && !m.amici.diProva && !prova) m.conto.silenzioso(this) { m.sincronizza(true) }
+        m.provaFinita(); if ('@' in m.memoria.conto && m.memoria.datiDi.isEmpty()) m.memoria.datiDi = m.memoria.conto // chi era già dentro prima della 2.12
+        if (m.memoria.conto.isNotEmpty() && !m.amici.diProva && !prova) m.conto.silenzioso(this) { m.sincronizza(true) }
     }
 
     override fun onUserInteraction() { super.onUserInteraction(); if (m.risparmia) m.toccato++ }
