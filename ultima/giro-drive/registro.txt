@@ -1,300 +1,300 @@
-01-01 12:24:46.350  7060  7060 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
-01-01 12:24:48.669  7060  7207 D ProfileInstaller: Skipping profile installation for it.navigatore.italia
-01-01 12:24:57.339  7258  7258 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-01 12:24:57.343  7258  7258 I AndroidRuntime: Using default boot image
-01-01 12:24:57.343  7258  7258 I AndroidRuntime: Leaving lock profiling enabled
-01-01 12:24:57.429  7258  7258 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-01 12:24:58.642  7258  7258 D AndroidRuntime: Shutting down VM
-01-01 12:25:02.342  7305  7305 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-01 12:25:02.349  7305  7305 I AndroidRuntime: Using default boot image
-01-01 12:25:02.349  7305  7305 I AndroidRuntime: Leaving lock profiling enabled
-01-01 12:25:02.530  7305  7305 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-01 12:25:03.643  7305  7305 D AndroidRuntime: Shutting down VM
-01-01 12:25:09.464   545   651 I InputDispatcher: 74ea97c it.navigatore.italia/it.navigatore.italia.MainActivity (server) spent 2937ms processing MotionEvent(deviceId=-1, eventTime=159865000000, source=TOUCHSCREEN, displayId=0, action=MOVE, actionButton=0x00000000, flags=0x00000000, metaState=0x00000000, buttonState=0x00000000, classification=NONE, edgeFlags=0x00000000, xPrecision=1.0, yPrecision=1.0, xCursorPosition=nan, yCursorPosition=nan, pointers=[0: (540.0, 1597.5)]), policyFlags=0x6b000000
-01-01 12:25:11.577  7424  7424 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-01 12:25:11.581  7424  7424 I AndroidRuntime: Using default boot image
-01-01 12:25:11.581  7424  7424 I AndroidRuntime: Leaving lock profiling enabled
-01-01 12:25:11.671  7424  7424 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-01 12:25:12.748  7424  7424 D AndroidRuntime: Shutting down VM
-01-01 12:25:16.242  7467  7467 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-01 12:25:16.244  7467  7467 I AndroidRuntime: Using default boot image
-01-01 12:25:16.244  7467  7467 I AndroidRuntime: Leaving lock profiling enabled
-01-01 12:25:16.306  7467  7467 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-01 12:25:17.325  7467  7467 D AndroidRuntime: Shutting down VM
-01-01 12:25:24.372  7517  7517 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-01 12:25:24.375  7517  7517 I AndroidRuntime: Using default boot image
-01-01 12:25:24.375  7517  7517 I AndroidRuntime: Leaving lock profiling enabled
-01-01 12:25:24.439  7517  7517 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-01 12:25:25.460  7517  7517 D AndroidRuntime: Shutting down VM
-01-01 12:25:26.365  7060  7107 I navigatore: ripresi: 0 luoghi, 0 spese, 0 viaggi, 0 km
-01-01 12:25:27.376  7060  7133 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(SurfaceView[it.navigatore.italia/it.navigatore.italia.MainActivity]#3) as ready
-01-01 12:25:27.422   545   988 I ImeTracker: it.navigatore.italia:41621a42: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-01-01 12:25:27.422   545   988 I ImeTracker: it.navigatore.italia:41621a42: onCancelled at PHASE_SERVER_SHOULD_HIDE
-01-01 12:25:27.447  1683  1683 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
-01-01 12:25:33.099   545  2156 W ActivityTaskManager: Force removing ActivityRecord{4749578 u0 it.navigatore.italia/.MainActivity t14 f}}: app died, no saved state
-01-01 12:25:33.150  1140  1140 D CarrierSvcBindHelper: onHandleForceStop: [it.navigatore.italia]
-01-01 12:25:33.364   545   986 I ImeTracker: it.navigatore.italia:aa50c81c: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
-01-01 12:25:33.368   545   986 I ImeTracker: it.navigatore.italia:aa50c81c: onCancelled at PHASE_SERVER_SHOULD_HIDE
-01-01 12:25:33.522   545  2160 W InputManager-JNI: Input channel object '74ea97c it.navigatore.italia/it.navigatore.italia.MainActivity (client)' was disposed without first being removed with the input manager!
-01-01 12:25:33.601   545  1903 I ActivityTaskManager: Add Task{dfe6451 #14 type=standard A=10192:it.navigatore.italia} to hidden list because adding Task{4333f31 #15 type=standard A=10192:it.navigatore.italia}
-01-01 12:25:33.608   545  1903 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
-01-01 12:25:33.765   545  2150 D CoreBackPreview: Window{47a8352 u0 Splash Screen it.navigatore.italia}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@aff4720, mPriority=0, mIsAnimationCallback=false}
-01-01 12:25:33.795  7576  7576 W ziparchive: Unable to open '/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.dm': No such file or directory
-01-01 12:25:33.795  7576  7576 W ziparchive: Unable to open '/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.dm': No such file or directory
-01-01 12:25:33.932  7576  7576 D nativeloader: Configuring clns-6 for other apk /data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/lib/x86_64:/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/it.navigatore.italia
-01-01 12:25:33.958  7576  7576 V GraphicsEnvironment: ANGLE GameManagerService for it.navigatore.italia: false
-01-01 12:25:33.958  7576  7576 V GraphicsEnvironment: it.navigatore.italia is not listed in per-application setting
-01-01 12:25:35.719  7576  7636 D vulkan  : searching for layers in '/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/lib/x86_64'
-01-01 12:25:35.719  7576  7636 D vulkan  : searching for layers in '/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.apk!/lib/x86_64'
-01-01 12:25:36.029   545  2172 D CoreBackPreview: Window{e12ff2d u0 it.navigatore.italia/it.navigatore.italia.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ea38c6b, mPriority=0, mIsAnimationCallback=false}
-01-01 12:25:37.142   545   564 W ziparchive: Unable to open '/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.dm': No such file or directory
-01-01 12:25:37.142   545   564 I ActivityTaskManager: Displayed it.navigatore.italia/.MainActivity for user 0: +3s596ms
-01-01 12:25:37.160   545  1903 D CoreBackPreview: Window{47a8352 u0 Splash Screen it.navigatore.italia EXITING}: Setting back callback null
-01-01 12:25:37.160   545  1903 W InputManager-JNI: Input channel object '47a8352 Splash Screen it.navigatore.italia (client)' was disposed without first being removed with the input manager!
-01-01 12:25:37.828   545  1903 I ImeTracker: it.navigatore.italia:d4dae4cf: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-01-01 12:25:37.828   545  1903 I ImeTracker: it.navigatore.italia:d4dae4cf: onCancelled at PHASE_SERVER_SHOULD_HIDE
-01-01 12:25:37.833  1683  1683 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
-01-01 12:25:37.901  7576  7576 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
-01-01 12:25:40.346  7576  7687 D ProfileInstaller: Skipping profile installation for it.navigatore.italia
-01-01 12:25:49.238  7706  7706 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-01 12:25:49.242  7706  7706 I AndroidRuntime: Using default boot image
-01-01 12:25:49.242  7706  7706 I AndroidRuntime: Leaving lock profiling enabled
-01-01 12:25:49.324  7706  7706 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-01 12:25:50.409  7706  7706 D AndroidRuntime: Shutting down VM
-01-01 12:25:53.873  7732  7732 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-01 12:25:53.876  7732  7732 I AndroidRuntime: Using default boot image
-01-01 12:25:53.876  7732  7732 I AndroidRuntime: Leaving lock profiling enabled
-01-01 12:25:53.934  7732  7732 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-01 12:25:54.961  7732  7732 D AndroidRuntime: Shutting down VM
-01-01 12:26:08.049   545   986 W ActivityTaskManager: Force removing ActivityRecord{81a8fd8 u0 it.navigatore.italia/.MainActivity t15 f}}: app died, no saved state
-01-01 12:26:08.078  1140  1140 D CarrierSvcBindHelper: onHandleForceStop: [it.navigatore.italia]
-01-01 12:26:08.209   545  1818 I ImeTracker: it.navigatore.italia:a5f6651: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
-01-01 12:26:08.220   545  1818 I ImeTracker: it.navigatore.italia:a5f6651: onCancelled at PHASE_SERVER_SHOULD_HIDE
-01-01 12:26:08.227   545   984 W InputManager-JNI: Input channel object 'e12ff2d it.navigatore.italia/it.navigatore.italia.MainActivity (client)' was disposed without first being removed with the input manager!
-01-01 12:26:08.239   545   988 I ActivityTaskManager: Add Task{4333f31 #15 type=standard A=10192:it.navigatore.italia} to hidden list because adding Task{785943 #16 type=standard A=10192:it.navigatore.italia}
-01-01 12:26:08.242   545   988 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
-01-01 12:26:08.291   545   986 D CoreBackPreview: Window{9d868a2 u0 Splash Screen it.navigatore.italia}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@71474f0, mPriority=0, mIsAnimationCallback=false}
-01-01 12:26:08.380  7793  7793 W ziparchive: Unable to open '/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.dm': No such file or directory
-01-01 12:26:08.380  7793  7793 W ziparchive: Unable to open '/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.dm': No such file or directory
-01-01 12:26:08.465  7793  7793 D nativeloader: Configuring clns-6 for other apk /data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/lib/x86_64:/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/it.navigatore.italia
-01-01 12:26:08.470  7793  7793 V GraphicsEnvironment: ANGLE GameManagerService for it.navigatore.italia: false
-01-01 12:26:08.470  7793  7793 V GraphicsEnvironment: it.navigatore.italia is not listed in per-application setting
-01-01 12:26:08.926  7793  7854 D vulkan  : searching for layers in '/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/lib/x86_64'
-01-01 12:26:08.926  7793  7854 D vulkan  : searching for layers in '/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.apk!/lib/x86_64'
-01-01 12:26:09.091   545  2133 D CoreBackPreview: Window{694e10a u0 it.navigatore.italia/it.navigatore.italia.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@698694f, mPriority=0, mIsAnimationCallback=false}
-01-01 12:26:09.950   545   564 W ziparchive: Unable to open '/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.dm': No such file or directory
-01-01 12:26:09.955   545   564 I ActivityTaskManager: Displayed it.navigatore.italia/.MainActivity for user 0: +1s720ms
-01-01 12:26:09.991   545   986 W InputManager-JNI: Input channel object '9d868a2 Splash Screen it.navigatore.italia (client)' was disposed without first being removed with the input manager!
-01-01 12:26:09.992   545  2133 D CoreBackPreview: Window{9d868a2 u0 Splash Screen it.navigatore.italia EXITING}: Setting back callback null
-01-01 12:26:10.258   545   986 I ImeTracker: it.navigatore.italia:324acb43: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-01-01 12:26:10.258   545   986 I ImeTracker: it.navigatore.italia:324acb43: onCancelled at PHASE_SERVER_SHOULD_HIDE
-01-01 12:26:10.296  1683  1683 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
-01-01 12:26:10.296  7793  7793 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
-01-01 12:26:14.987  7793  7901 D ProfileInstaller: Skipping profile installation for it.navigatore.italia
-01-01 12:26:17.817  7793  7793 I navigatore: via: 20 
-01-01 12:26:40.184  7921  7921 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-01 12:26:40.186  7921  7921 I AndroidRuntime: Using default boot image
-01-01 12:26:40.186  7921  7921 I AndroidRuntime: Leaving lock profiling enabled
-01-01 12:26:40.247  7921  7921 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-01 12:26:41.281  7921  7921 D AndroidRuntime: Shutting down VM
-01-01 12:26:42.178  7793  7833 I navigatore: copia su Drive: 3 viaggi, 2 dispositivi
-01-01 12:26:54.342   545  2158 W ActivityTaskManager: Force removing ActivityRecord{14e5ef2 u0 it.navigatore.italia/.MainActivity t16 f}}: app died, no saved state
-01-01 12:26:54.363  1140  1140 D CarrierSvcBindHelper: onHandleForceStop: [it.navigatore.italia]
-01-01 12:26:54.459   545  2150 W InputManager-JNI: Input channel object '694e10a it.navigatore.italia/it.navigatore.italia.MainActivity (client)' was disposed without first being removed with the input manager!
-01-01 12:26:54.461   545   558 I ImeTracker: it.navigatore.italia:b5b6c895: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
-01-01 12:26:54.461   545   558 I ImeTracker: it.navigatore.italia:b5b6c895: onCancelled at PHASE_SERVER_SHOULD_HIDE
-01-01 12:26:54.614   545   984 I ActivityTaskManager: Add Task{785943 #16 type=standard A=10192:it.navigatore.italia} to hidden list because adding Task{949f8a7 #17 type=standard A=10192:it.navigatore.italia}
-01-01 12:26:54.621   545   984 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
-01-01 12:26:54.662   545  2158 D CoreBackPreview: Window{c937843 u0 Splash Screen it.navigatore.italia}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5cc5997, mPriority=0, mIsAnimationCallback=false}
-01-01 12:26:54.739  7977  7977 W ziparchive: Unable to open '/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.dm': No such file or directory
-01-01 12:26:54.739  7977  7977 W ziparchive: Unable to open '/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.dm': No such file or directory
-01-01 12:26:54.811  7977  7977 D nativeloader: Configuring clns-6 for other apk /data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/lib/x86_64:/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/it.navigatore.italia
-01-01 12:26:54.826  7977  7977 V GraphicsEnvironment: ANGLE GameManagerService for it.navigatore.italia: false
-01-01 12:26:54.826  7977  7977 V GraphicsEnvironment: it.navigatore.italia is not listed in per-application setting
-01-01 12:26:55.087   545   631 W JobServiceContext: Sending onNetworkChanged for a job that isn't started. JobStatus{27dd005 #u0a192/7 it.navigatore.italia/.Periodico u=0 s=10192 TIME=-19ms:+2h59m59s981ms NET BATNOTLOW PERIODIC READY}
-01-01 12:26:55.274  7977  8039 D vulkan  : searching for layers in '/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/lib/x86_64'
-01-01 12:26:55.274  7977  8039 D vulkan  : searching for layers in '/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.apk!/lib/x86_64'
-01-01 12:26:55.416   545   558 D CoreBackPreview: Window{41ca003 u0 it.navigatore.italia/it.navigatore.italia.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c7d3bdc, mPriority=0, mIsAnimationCallback=false}
-01-01 12:26:56.141   545   564 W ziparchive: Unable to open '/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.dm': No such file or directory
-01-01 12:26:56.142   545   564 I ActivityTaskManager: Displayed it.navigatore.italia/.MainActivity for user 0: +1s539ms
-01-01 12:26:56.160   545   984 D CoreBackPreview: Window{c937843 u0 Splash Screen it.navigatore.italia EXITING}: Setting back callback null
-01-01 12:26:56.160   545   984 W InputManager-JNI: Input channel object 'c937843 Splash Screen it.navigatore.italia (client)' was disposed without first being removed with the input manager!
-01-01 12:26:56.538   545   984 I ImeTracker: it.navigatore.italia:c704f0cf: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-01-01 12:26:56.538   545   984 I ImeTracker: it.navigatore.italia:c704f0cf: onCancelled at PHASE_SERVER_SHOULD_HIDE
-01-01 12:26:56.547  1683  1683 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
-01-01 12:26:56.550  7977  7977 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
-01-01 12:26:56.727  7977  8023 I navigatore: copia su Drive: 3 viaggi, 2 dispositivi
-01-01 12:27:00.684  7977  8068 D ProfileInstaller: Skipping profile installation for it.navigatore.italia
-01-01 12:27:30.265  8093  8093 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-01 12:27:30.270  8093  8093 I AndroidRuntime: Using default boot image
-01-01 12:27:30.270  8093  8093 I AndroidRuntime: Leaving lock profiling enabled
-01-01 12:27:30.373  8093  8093 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-01 12:27:31.411  8093  8093 D AndroidRuntime: Shutting down VM
-01-01 12:27:33.806  8118  8118 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-01 12:27:33.809  8118  8118 I AndroidRuntime: Using default boot image
-01-01 12:27:33.809  8118  8118 I AndroidRuntime: Leaving lock profiling enabled
-01-01 12:27:33.869  8118  8118 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-01 12:27:34.903  8118  8118 D AndroidRuntime: Shutting down VM
-01-01 12:27:37.278  8142  8142 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-01 12:27:37.280  8142  8142 I AndroidRuntime: Using default boot image
-01-01 12:27:37.280  8142  8142 I AndroidRuntime: Leaving lock profiling enabled
-01-01 12:27:37.338  8142  8142 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-01 12:27:38.360  8142  8142 D AndroidRuntime: Shutting down VM
-01-01 12:27:40.724  8166  8166 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-01 12:27:40.726  8166  8166 I AndroidRuntime: Using default boot image
-01-01 12:27:40.726  8166  8166 I AndroidRuntime: Leaving lock profiling enabled
-01-01 12:27:40.781  8166  8166 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-01 12:27:41.801  8166  8166 D AndroidRuntime: Shutting down VM
-01-01 12:27:42.968  8193  8193 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-01 12:27:42.970  8193  8193 I AndroidRuntime: Using default boot image
-01-01 12:27:42.970  8193  8193 I AndroidRuntime: Leaving lock profiling enabled
-01-01 12:27:43.030  8193  8193 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-01 12:27:44.046  8193  8193 D AndroidRuntime: Shutting down VM
-01-01 12:27:44.941  8212  8212 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-01 12:27:44.943  8212  8212 I AndroidRuntime: Using default boot image
-01-01 12:27:44.943  8212  8212 I AndroidRuntime: Leaving lock profiling enabled
-01-01 12:27:44.998  8212  8212 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-01 12:27:46.013  8212  8212 D AndroidRuntime: Shutting down VM
-01-01 12:27:46.894  7977  8020 I navigatore: copia su Drive: 3 viaggi, 3 dispositivi
-01-01 12:27:56.962  8252  8252 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-01 12:27:56.966  8252  8252 I AndroidRuntime: Using default boot image
-01-01 12:27:56.966  8252  8252 I AndroidRuntime: Leaving lock profiling enabled
-01-01 12:27:57.055  8252  8252 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-01 12:27:58.081  8252  8252 D AndroidRuntime: Shutting down VM
-01-01 12:27:59.142  8279  8279 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-01 12:27:59.145  8279  8279 I AndroidRuntime: Using default boot image
-01-01 12:27:59.145  8279  8279 I AndroidRuntime: Leaving lock profiling enabled
-01-01 12:27:59.209  8279  8279 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-01 12:28:00.232  8279  8279 D AndroidRuntime: Shutting down VM
-01-01 12:28:07.165  8325  8325 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-01 12:28:07.168  8325  8325 I AndroidRuntime: Using default boot image
-01-01 12:28:07.168  8325  8325 I AndroidRuntime: Leaving lock profiling enabled
-01-01 12:28:07.229  8325  8325 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-01 12:28:08.245  8325  8325 D AndroidRuntime: Shutting down VM
-01-01 12:28:09.986   545   984 I ImeTracker: it.navigatore.italia:ee35d6ff: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-01-01 12:28:09.986   545   984 I ImeTracker: it.navigatore.italia:ee35d6ff: onCancelled at PHASE_SERVER_SHOULD_HIDE
-01-01 12:28:09.989  1683  1683 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
-01-01 12:28:15.303   545   984 W ActivityTaskManager: Force removing ActivityRecord{970d66 u0 it.navigatore.italia/.MainActivity t17 f}}: app died, no saved state
-01-01 12:28:15.423   545   986 I ImeTracker: it.navigatore.italia:345a516a: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
-01-01 12:28:15.423   545   986 I ImeTracker: it.navigatore.italia:345a516a: onCancelled at PHASE_SERVER_SHOULD_HIDE
-01-01 12:28:15.503   545  2178 W InputManager-JNI: Input channel object '41ca003 it.navigatore.italia/it.navigatore.italia.MainActivity (client)' was disposed without first being removed with the input manager!
-01-01 12:28:15.511  1140  1140 D CarrierSvcBindHelper: onHandleForceStop: [it.navigatore.italia]
-01-01 12:28:15.594   545  2150 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
-01-01 12:28:15.675  8375  8375 W ziparchive: Unable to open '/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.dm': No such file or directory
-01-01 12:28:15.675  8375  8375 W ziparchive: Unable to open '/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.dm': No such file or directory
-01-01 12:28:15.685   545  2179 D CoreBackPreview: Window{8428639 u0 Splash Screen it.navigatore.italia}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@df56ddf, mPriority=0, mIsAnimationCallback=false}
-01-01 12:28:15.767  8375  8375 D nativeloader: Configuring clns-6 for other apk /data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/lib/x86_64:/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/it.navigatore.italia
-01-01 12:28:15.807  8375  8375 V GraphicsEnvironment: ANGLE GameManagerService for it.navigatore.italia: false
-01-01 12:28:15.808  8375  8375 V GraphicsEnvironment: it.navigatore.italia is not listed in per-application setting
-01-01 12:28:16.342  8375  8434 D vulkan  : searching for layers in '/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/lib/x86_64'
-01-01 12:28:16.342  8375  8434 D vulkan  : searching for layers in '/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.apk!/lib/x86_64'
-01-01 12:28:16.533   545  2179 D CoreBackPreview: Window{c7f47bf u0 it.navigatore.italia/it.navigatore.italia.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@733fe8d, mPriority=0, mIsAnimationCallback=false}
-01-01 12:28:17.308   545   564 W ziparchive: Unable to open '/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.dm': No such file or directory
-01-01 12:28:17.309   545   564 I ActivityTaskManager: Displayed it.navigatore.italia/.MainActivity for user 0: +1s740ms
-01-01 12:28:17.341   545  2150 D CoreBackPreview: Window{8428639 u0 Splash Screen it.navigatore.italia EXITING}: Setting back callback null
-01-01 12:28:17.342   545  2150 W InputManager-JNI: Input channel object '8428639 Splash Screen it.navigatore.italia (client)' was disposed without first being removed with the input manager!
-01-01 12:28:17.618   545  2185 I ImeTracker: it.navigatore.italia:461ef7f2: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-01-01 12:28:17.619   545  2185 I ImeTracker: it.navigatore.italia:461ef7f2: onCancelled at PHASE_SERVER_SHOULD_HIDE
-01-01 12:28:17.648  1683  1683 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
-01-01 12:28:17.668  8375  8375 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
-01-01 12:28:21.723  8375  8465 D ProfileInstaller: Skipping profile installation for it.navigatore.italia
-01-01 12:28:29.746   545  2132 W ActivityTaskManager: Force removing ActivityRecord{ee33885 u0 it.navigatore.italia/.MainActivity t18 f}}: app died, no saved state
-01-01 12:28:29.846  1140  1140 D CarrierSvcBindHelper: onHandleForceStop: [it.navigatore.italia]
-01-01 12:28:29.901   545   558 W InputManager-JNI: Input channel object 'c7f47bf it.navigatore.italia/it.navigatore.italia.MainActivity (client)' was disposed without first being removed with the input manager!
-01-01 12:28:29.969   545  2185 I ImeTracker: it.navigatore.italia:962701f4: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
-01-01 12:28:29.969   545  2185 I ImeTracker: it.navigatore.italia:962701f4: onCancelled at PHASE_SERVER_SHOULD_HIDE
-01-01 12:28:30.027   545  2155 I ActivityTaskManager: Add Task{dd5c6da #18 type=standard A=10192:it.navigatore.italia} to hidden list because adding Task{a6c3368 #19 type=standard A=10192:it.navigatore.italia}
-01-01 12:28:30.039   545  2155 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
-01-01 12:28:30.090   545  2026 D CoreBackPreview: Window{d2b755f u0 Splash Screen it.navigatore.italia}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@52e80a, mPriority=0, mIsAnimationCallback=false}
-01-01 12:28:30.150  8486  8486 W ziparchive: Unable to open '/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.dm': No such file or directory
-01-01 12:28:30.150  8486  8486 W ziparchive: Unable to open '/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.dm': No such file or directory
-01-01 12:28:30.346  8486  8486 D nativeloader: Configuring clns-6 for other apk /data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/lib/x86_64:/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/it.navigatore.italia
-01-01 12:28:30.369  8486  8486 V GraphicsEnvironment: ANGLE GameManagerService for it.navigatore.italia: false
-01-01 12:28:30.369  8486  8486 V GraphicsEnvironment: it.navigatore.italia is not listed in per-application setting
-01-01 12:28:30.977  8486  8556 D vulkan  : searching for layers in '/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/lib/x86_64'
-01-01 12:28:30.978  8486  8556 D vulkan  : searching for layers in '/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.apk!/lib/x86_64'
-01-01 12:28:31.341   545  2156 D CoreBackPreview: Window{3ac880f u0 it.navigatore.italia/it.navigatore.italia.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f989f7e, mPriority=0, mIsAnimationCallback=false}
-01-01 12:28:32.459   545   564 W ziparchive: Unable to open '/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.dm': No such file or directory
-01-01 12:28:32.464   545   564 I ActivityTaskManager: Displayed it.navigatore.italia/.MainActivity for user 0: +2s496ms
-01-01 12:28:32.475   545  2155 D CoreBackPreview: Window{d2b755f u0 Splash Screen it.navigatore.italia EXITING}: Setting back callback null
-01-01 12:28:32.497   545  2156 W InputManager-JNI: Input channel object 'd2b755f Splash Screen it.navigatore.italia (client)' was disposed without first being removed with the input manager!
-01-01 12:28:33.346   545  2156 I ImeTracker: it.navigatore.italia:cf001fe1: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-01-01 12:28:33.346   545  2156 I ImeTracker: it.navigatore.italia:cf001fe1: onCancelled at PHASE_SERVER_SHOULD_HIDE
-01-01 12:28:33.355  1683  1683 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
-01-01 12:28:33.374  8486  8486 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
-01-01 12:28:36.426  8486  8611 D ProfileInstaller: Skipping profile installation for it.navigatore.italia
-01-01 12:28:44.865   545  2155 W ActivityTaskManager: Force removing ActivityRecord{280668b u0 it.navigatore.italia/.MainActivity t19 f}}: app died, no saved state
-01-01 12:28:44.968   545  2133 W InputManager-JNI: Input channel object '3ac880f it.navigatore.italia/it.navigatore.italia.MainActivity (client)' was disposed without first being removed with the input manager!
-01-01 12:28:44.985  1140  1140 D CarrierSvcBindHelper: onHandleForceStop: [it.navigatore.italia]
-01-01 12:28:44.995   545   987 I ImeTracker: it.navigatore.italia:18a1c574: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
-01-01 12:28:44.995   545   987 I ImeTracker: it.navigatore.italia:18a1c574: onCancelled at PHASE_SERVER_SHOULD_HIDE
-01-01 12:28:45.171   545  2178 I ActivityTaskManager: Add Task{a6c3368 #19 type=standard A=10192:it.navigatore.italia} to hidden list because adding Task{5a1e3a7 #20 type=standard A=10192:it.navigatore.italia}
-01-01 12:28:45.172   545  2178 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
-01-01 12:28:45.238   545   619 D CoreBackPreview: Window{43e469 u0 Splash Screen it.navigatore.italia}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@38def8f, mPriority=0, mIsAnimationCallback=false}
-01-01 12:28:45.338  8631  8631 W ziparchive: Unable to open '/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.dm': No such file or directory
-01-01 12:28:45.338  8631  8631 W ziparchive: Unable to open '/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.dm': No such file or directory
-01-01 12:28:45.408  8631  8631 D nativeloader: Configuring clns-6 for other apk /data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/lib/x86_64:/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/it.navigatore.italia
-01-01 12:28:45.423  8631  8631 V GraphicsEnvironment: ANGLE GameManagerService for it.navigatore.italia: false
-01-01 12:28:45.423  8631  8631 V GraphicsEnvironment: it.navigatore.italia is not listed in per-application setting
-01-01 12:28:46.091  8631  8688 D vulkan  : searching for layers in '/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/lib/x86_64'
-01-01 12:28:46.091  8631  8688 D vulkan  : searching for layers in '/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.apk!/lib/x86_64'
-01-01 12:28:46.400   545   620 D CoreBackPreview: Window{1cd2114 u0 it.navigatore.italia/it.navigatore.italia.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@3f6830a, mPriority=0, mIsAnimationCallback=false}
-01-01 12:28:47.454   545   564 W ziparchive: Unable to open '/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.dm': No such file or directory
-01-01 12:28:47.459   545   564 I ActivityTaskManager: Displayed it.navigatore.italia/.MainActivity for user 0: +2s295ms
-01-01 12:28:47.480   545  2178 W InputManager-JNI: Input channel object '43e469 Splash Screen it.navigatore.italia (client)' was disposed without first being removed with the input manager!
-01-01 12:28:47.480   545  1247 D CoreBackPreview: Window{43e469 u0 Splash Screen it.navigatore.italia EXITING}: Setting back callback null
-01-01 12:28:47.993   545  2172 I ImeTracker: it.navigatore.italia:79ca7268: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-01-01 12:28:47.993   545  2172 I ImeTracker: it.navigatore.italia:79ca7268: onCancelled at PHASE_SERVER_SHOULD_HIDE
-01-01 12:28:47.997  1683  1683 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
-01-01 12:28:48.025  8631  8631 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
-01-01 12:28:51.877  8631  8726 D ProfileInstaller: Skipping profile installation for it.navigatore.italia
-01-01 12:28:59.720   545  1247 W ActivityTaskManager: Force removing ActivityRecord{6ffc466 u0 it.navigatore.italia/.MainActivity t20 f}}: app died, no saved state
-01-01 12:28:59.802   545  2155 I ImeTracker: it.navigatore.italia:21a4657e: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
-01-01 12:28:59.802   545  2155 I ImeTracker: it.navigatore.italia:21a4657e: onCancelled at PHASE_SERVER_SHOULD_HIDE
-01-01 12:28:59.802   545   619 W InputManager-JNI: Input channel object '1cd2114 it.navigatore.italia/it.navigatore.italia.MainActivity (client)' was disposed without first being removed with the input manager!
-01-01 12:28:59.841  1140  1140 D CarrierSvcBindHelper: onHandleForceStop: [it.navigatore.italia]
-01-01 12:28:59.940   545   619 I ActivityTaskManager: Add Task{5a1e3a7 #20 type=standard A=10192:it.navigatore.italia} to hidden list because adding Task{7bdfb27 #21 type=standard A=10192:it.navigatore.italia}
-01-01 12:28:59.947   545   619 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
-01-01 12:28:59.958   545  2133 D CoreBackPreview: Window{e8522c3 u0 Splash Screen it.navigatore.italia}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9e3efbe, mPriority=0, mIsAnimationCallback=false}
-01-01 12:29:00.040  8741  8741 W ziparchive: Unable to open '/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.dm': No such file or directory
-01-01 12:29:00.040  8741  8741 W ziparchive: Unable to open '/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.dm': No such file or directory
-01-01 12:29:00.106  8741  8741 D nativeloader: Configuring clns-6 for other apk /data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/lib/x86_64:/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/it.navigatore.italia
-01-01 12:29:00.117  8741  8741 V GraphicsEnvironment: ANGLE GameManagerService for it.navigatore.italia: false
-01-01 12:29:00.117  8741  8741 V GraphicsEnvironment: it.navigatore.italia is not listed in per-application setting
-01-01 12:29:01.471  8741  8799 D vulkan  : searching for layers in '/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/lib/x86_64'
-01-01 12:29:01.471  8741  8799 D vulkan  : searching for layers in '/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.apk!/lib/x86_64'
-01-01 12:29:01.754   545  1787 D CoreBackPreview: Window{1ac88ef u0 it.navigatore.italia/it.navigatore.italia.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b89a294, mPriority=0, mIsAnimationCallback=false}
-01-01 12:29:02.810   545   564 W ziparchive: Unable to open '/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.dm': No such file or directory
-01-01 12:29:02.814   545   564 I ActivityTaskManager: Displayed it.navigatore.italia/.MainActivity for user 0: +2s882ms
-01-01 12:29:02.873   545   987 W InputManager-JNI: Input channel object 'e8522c3 Splash Screen it.navigatore.italia (client)' was disposed without first being removed with the input manager!
-01-01 12:29:02.879   545  1787 D CoreBackPreview: Window{e8522c3 u0 Splash Screen it.navigatore.italia EXITING}: Setting back callback null
-01-01 12:29:03.340   545  1787 I ImeTracker: it.navigatore.italia:ea41ba72: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-01-01 12:29:03.341   545  1787 I ImeTracker: it.navigatore.italia:ea41ba72: onCancelled at PHASE_SERVER_SHOULD_HIDE
-01-01 12:29:03.355  1683  1683 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
-01-01 12:29:03.417  8741  8741 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
-01-01 12:29:05.957  8741  8848 D ProfileInstaller: Skipping profile installation for it.navigatore.italia
-01-01 12:29:15.105   545   984 W ActivityTaskManager: Force removing ActivityRecord{12789e6 u0 it.navigatore.italia/.MainActivity t21 f}}: app died, no saved state
-01-01 12:29:15.148  1140  1140 D CarrierSvcBindHelper: onHandleForceStop: [it.navigatore.italia]
-01-01 12:29:15.488   545   619 I ImeTracker: it.navigatore.italia:74046481: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
-01-01 12:29:15.488   545   619 I ImeTracker: it.navigatore.italia:74046481: onCancelled at PHASE_SERVER_SHOULD_HIDE
-01-01 12:29:15.861   545  2133 W InputManager-JNI: Input channel object '1ac88ef it.navigatore.italia/it.navigatore.italia.MainActivity (client)' was disposed without first being removed with the input manager!
-01-01 12:29:15.881   545   619 I ActivityTaskManager: Add Task{7bdfb27 #21 type=standard A=10192:it.navigatore.italia} to hidden list because adding Task{cc2e984 #22 type=standard A=10192:it.navigatore.italia}
-01-01 12:29:15.888   545   619 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
-01-01 12:29:15.972   545  2129 D CoreBackPreview: Window{8f5bbb4 u0 Splash Screen it.navigatore.italia}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@3785b52, mPriority=0, mIsAnimationCallback=false}
-01-01 12:29:16.115  8866  8866 W ziparchive: Unable to open '/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.dm': No such file or directory
-01-01 12:29:16.115  8866  8866 W ziparchive: Unable to open '/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.dm': No such file or directory
-01-01 12:29:16.194  8866  8866 D nativeloader: Configuring clns-6 for other apk /data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/lib/x86_64:/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/it.navigatore.italia
-01-01 12:29:16.206  8866  8866 V GraphicsEnvironment: ANGLE GameManagerService for it.navigatore.italia: false
-01-01 12:29:16.206  8866  8866 V GraphicsEnvironment: it.navigatore.italia is not listed in per-application setting
-01-01 12:29:16.573  8866  8924 D vulkan  : searching for layers in '/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/lib/x86_64'
-01-01 12:29:16.574  8866  8924 D vulkan  : searching for layers in '/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.apk!/lib/x86_64'
-01-01 12:29:16.840   545  2158 D CoreBackPreview: Window{50eae75 u0 it.navigatore.italia/it.navigatore.italia.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@990c9f3, mPriority=0, mIsAnimationCallback=false}
-01-01 12:29:17.947   545   564 W ziparchive: Unable to open '/data/app/~~gJ1YgjGsZHatrDHfgk2KDg==/it.navigatore.italia-fxp54sZbwmRaNKJOZE0c9w==/base.dm': No such file or directory
-01-01 12:29:17.947   545   564 I ActivityTaskManager: Displayed it.navigatore.italia/.MainActivity for user 0: +2s76ms
-01-01 12:29:18.014   545   619 D CoreBackPreview: Window{8f5bbb4 u0 Splash Screen it.navigatore.italia}: Setting back callback null
-01-01 12:29:18.014   545  2172 W InputManager-JNI: Input channel object '8f5bbb4 Splash Screen it.navigatore.italia (client)' was disposed without first being removed with the input manager!
-01-01 12:29:18.842   545   619 I ImeTracker: it.navigatore.italia:bcd71b1f: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-01-01 12:29:18.842   545   619 I ImeTracker: it.navigatore.italia:bcd71b1f: onCancelled at PHASE_SERVER_SHOULD_HIDE
-01-01 12:29:18.860  1683  1683 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
-01-01 12:29:18.869  8866  8866 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
-01-01 12:29:21.652  8866  8954 D ProfileInstaller: Skipping profile installation for it.navigatore.italia
+01-01 12:48:50.329   549  2242 I ImeTracker: it.navigatore.italia:c1db9480: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-01 12:48:50.329   549  2242 I ImeTracker: it.navigatore.italia:c1db9480: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 12:48:50.339  1667  1667 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
+01-01 12:48:50.563  7126  7126 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
+01-01 12:48:50.741  7126  7229 D ProfileInstaller: Skipping profile installation for it.navigatore.italia
+01-01 12:48:51.677   549   579 W ProcessStats: Tracking association SourceState{944da7d it.navigatore.italia/10192 BTop #11777} whose proc state 2 is better than process ProcessState{d0b3f8a com.google.android.gms.persistent/10128 pkg=com.google.android.gms} proc state 4 (5181 skipped)
+01-01 12:48:59.658  7296  7296 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 12:48:59.671  7296  7296 I AndroidRuntime: Using default boot image
+01-01 12:48:59.671  7296  7296 I AndroidRuntime: Leaving lock profiling enabled
+01-01 12:48:59.877  7296  7296 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 12:49:01.034  7296  7296 D AndroidRuntime: Shutting down VM
+01-01 12:49:04.838  7328  7328 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 12:49:04.852  7328  7328 I AndroidRuntime: Using default boot image
+01-01 12:49:04.852  7328  7328 I AndroidRuntime: Leaving lock profiling enabled
+01-01 12:49:05.085  7328  7328 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 12:49:06.270  7328  7328 D AndroidRuntime: Shutting down VM
+01-01 12:49:10.119  7378  7378 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 12:49:10.128  7378  7378 I AndroidRuntime: Using default boot image
+01-01 12:49:10.128  7378  7378 I AndroidRuntime: Leaving lock profiling enabled
+01-01 12:49:10.282  7378  7378 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 12:49:11.393  7378  7378 D AndroidRuntime: Shutting down VM
+01-01 12:49:18.615  7459  7459 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 12:49:18.618  7459  7459 I AndroidRuntime: Using default boot image
+01-01 12:49:18.618  7459  7459 I AndroidRuntime: Leaving lock profiling enabled
+01-01 12:49:18.706  7459  7459 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 12:49:20.360  7459  7459 D AndroidRuntime: Shutting down VM
+01-01 12:49:21.333  7126  7365 I navigatore: ripresi: 0 luoghi, 0 spese, 0 viaggi, 0 km
+01-01 12:49:22.329  7126  7208 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(SurfaceView[it.navigatore.italia/it.navigatore.italia.MainActivity]#3) as ready
+01-01 12:49:24.497   549  2447 I ImeTracker: it.navigatore.italia:b6f476de: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-01 12:49:24.497   549  2447 I ImeTracker: it.navigatore.italia:b6f476de: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 12:49:24.500  1667  1667 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
+01-01 12:49:32.030   549  2103 W ActivityTaskManager: Force removing ActivityRecord{571c8eb u0 it.navigatore.italia/.MainActivity t14 f}}: app died, no saved state
+01-01 12:49:32.153  1147  1147 D CarrierSvcBindHelper: onHandleForceStop: [it.navigatore.italia]
+01-01 12:49:32.356   549   564 I ActivityTaskManager: Add Task{d6c5648 #14 type=standard A=10192:it.navigatore.italia} to hidden list because adding Task{d701990 #15 type=standard A=10192:it.navigatore.italia}
+01-01 12:49:32.484   549  2499 I ImeTracker: it.navigatore.italia:f327c060: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+01-01 12:49:32.484   549  2499 I ImeTracker: it.navigatore.italia:f327c060: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 12:49:32.536   549   564 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-01 12:49:32.559   549  2504 W InputManager-JNI: Input channel object '39c429b it.navigatore.italia/it.navigatore.italia.MainActivity (client)' was disposed without first being removed with the input manager!
+01-01 12:49:32.566   549  2500 D CoreBackPreview: Window{4f792cb u0 Splash Screen it.navigatore.italia}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@62b69c1, mPriority=0, mIsAnimationCallback=false}
+01-01 12:49:32.973  7553  7553 W ziparchive: Unable to open '/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.dm': No such file or directory
+01-01 12:49:32.976  7553  7553 W ziparchive: Unable to open '/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.dm': No such file or directory
+01-01 12:49:33.132  7553  7553 D nativeloader: Configuring clns-6 for other apk /data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/lib/x86_64:/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/it.navigatore.italia
+01-01 12:49:33.150  7553  7553 V GraphicsEnvironment: ANGLE GameManagerService for it.navigatore.italia: false
+01-01 12:49:33.150  7553  7553 V GraphicsEnvironment: it.navigatore.italia is not listed in per-application setting
+01-01 12:49:33.847  7553  7619 D vulkan  : searching for layers in '/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/lib/x86_64'
+01-01 12:49:33.847  7553  7619 D vulkan  : searching for layers in '/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.apk!/lib/x86_64'
+01-01 12:49:34.268   549  2496 D CoreBackPreview: Window{ce1186 u0 it.navigatore.italia/it.navigatore.italia.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d3df955, mPriority=0, mIsAnimationCallback=false}
+01-01 12:49:35.357   549   568 W ziparchive: Unable to open '/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.dm': No such file or directory
+01-01 12:49:35.358   549   568 I ActivityTaskManager: Displayed it.navigatore.italia/.MainActivity for user 0: +3s88ms
+01-01 12:49:35.465   549  2504 W InputManager-JNI: Input channel object '4f792cb Splash Screen it.navigatore.italia (client)' was disposed without first being removed with the input manager!
+01-01 12:49:36.849   549   564 I ImeTracker: it.navigatore.italia:cbc2502d: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-01 12:49:36.849   549   564 I ImeTracker: it.navigatore.italia:cbc2502d: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 12:49:36.880  1667  1667 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
+01-01 12:49:36.935  7553  7553 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
+01-01 12:49:39.704  7553  7675 D ProfileInstaller: Skipping profile installation for it.navigatore.italia
+01-01 12:49:47.559  7676  7676 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 12:49:47.573  7676  7676 I AndroidRuntime: Using default boot image
+01-01 12:49:47.576  7676  7676 I AndroidRuntime: Leaving lock profiling enabled
+01-01 12:49:47.745  7676  7676 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 12:49:48.906  7676  7676 D AndroidRuntime: Shutting down VM
+01-01 12:49:52.498  7720  7720 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 12:49:52.501  7720  7720 I AndroidRuntime: Using default boot image
+01-01 12:49:52.501  7720  7720 I AndroidRuntime: Leaving lock profiling enabled
+01-01 12:49:52.601  7720  7720 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 12:49:53.651  7720  7720 D AndroidRuntime: Shutting down VM
+01-01 12:50:06.811   549  2242 W ActivityTaskManager: Force removing ActivityRecord{a38ec53 u0 it.navigatore.italia/.MainActivity t15 f}}: app died, no saved state
+01-01 12:50:06.938   549  1882 I ImeTracker: it.navigatore.italia:3b1d79ba: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+01-01 12:50:06.941   549  1882 I ImeTracker: it.navigatore.italia:3b1d79ba: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 12:50:07.034   549  1341 W InputManager-JNI: Input channel object 'ce1186 it.navigatore.italia/it.navigatore.italia.MainActivity (client)' was disposed without first being removed with the input manager!
+01-01 12:50:07.050  1147  1147 D CarrierSvcBindHelper: onHandleForceStop: [it.navigatore.italia]
+01-01 12:50:07.156   549  1863 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-01 12:50:07.320  7774  7774 W ziparchive: Unable to open '/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.dm': No such file or directory
+01-01 12:50:07.321  7774  7774 W ziparchive: Unable to open '/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.dm': No such file or directory
+01-01 12:50:07.336   549  2242 D CoreBackPreview: Window{e9811ab u0 Splash Screen it.navigatore.italia}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f1233a1, mPriority=0, mIsAnimationCallback=false}
+01-01 12:50:07.448  7774  7774 D nativeloader: Configuring clns-6 for other apk /data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/lib/x86_64:/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/it.navigatore.italia
+01-01 12:50:07.458  7774  7774 V GraphicsEnvironment: ANGLE GameManagerService for it.navigatore.italia: false
+01-01 12:50:07.458  7774  7774 V GraphicsEnvironment: it.navigatore.italia is not listed in per-application setting
+01-01 12:50:08.123  7774  7837 D vulkan  : searching for layers in '/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/lib/x86_64'
+01-01 12:50:08.123  7774  7837 D vulkan  : searching for layers in '/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.apk!/lib/x86_64'
+01-01 12:50:08.354   549  1018 D CoreBackPreview: Window{67daaac u0 it.navigatore.italia/it.navigatore.italia.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@473f3e5, mPriority=0, mIsAnimationCallback=false}
+01-01 12:50:09.411   549   568 W ziparchive: Unable to open '/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.dm': No such file or directory
+01-01 12:50:09.412   549   568 I ActivityTaskManager: Displayed it.navigatore.italia/.MainActivity for user 0: +2s263ms
+01-01 12:50:09.430   549  1863 D CoreBackPreview: Window{e9811ab u0 Splash Screen it.navigatore.italia EXITING}: Setting back callback null
+01-01 12:50:09.430   549  1863 W InputManager-JNI: Input channel object 'e9811ab Splash Screen it.navigatore.italia (client)' was disposed without first being removed with the input manager!
+01-01 12:50:09.824   549  1018 I ImeTracker: it.navigatore.italia:78e0dad0: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-01 12:50:09.824   549  1018 I ImeTracker: it.navigatore.italia:78e0dad0: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 12:50:09.832  1667  1667 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
+01-01 12:50:09.876  7774  7774 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
+01-01 12:50:13.648  7774  7895 D ProfileInstaller: Skipping profile installation for it.navigatore.italia
+01-01 12:50:17.821  7774  7774 I navigatore: via: 20 
+01-01 12:50:39.695  7946  7946 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 12:50:39.699  7946  7946 I AndroidRuntime: Using default boot image
+01-01 12:50:39.699  7946  7946 I AndroidRuntime: Leaving lock profiling enabled
+01-01 12:50:39.784  7946  7946 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 12:50:40.840  7946  7946 D AndroidRuntime: Shutting down VM
+01-01 12:50:41.775  7774  7814 I navigatore: copia su Drive: 3 viaggi, 2 dispositivi
+01-01 12:50:54.020   549  2250 W ActivityTaskManager: Force removing ActivityRecord{d380a6d u0 it.navigatore.italia/.MainActivity t16 f}}: app died, no saved state
+01-01 12:50:54.124   549  2497 I ImeTracker: it.navigatore.italia:37d00cac: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+01-01 12:50:54.124   549  2497 I ImeTracker: it.navigatore.italia:37d00cac: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 12:50:54.128   549   565 W InputManager-JNI: Input channel object '67daaac it.navigatore.italia/it.navigatore.italia.MainActivity (client)' was disposed without first being removed with the input manager!
+01-01 12:50:54.176  1147  1147 D CarrierSvcBindHelper: onHandleForceStop: [it.navigatore.italia]
+01-01 12:50:54.376   549  2250 I ActivityTaskManager: Add Task{157d6a2 #16 type=standard A=10192:it.navigatore.italia} to hidden list because adding Task{4d82308 #17 type=standard A=10192:it.navigatore.italia}
+01-01 12:50:54.377   549  2250 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-01 12:50:54.406   549  2499 D CoreBackPreview: Window{45067b4 u0 Splash Screen it.navigatore.italia}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@242269e, mPriority=0, mIsAnimationCallback=false}
+01-01 12:50:54.483  7987  7987 W ziparchive: Unable to open '/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.dm': No such file or directory
+01-01 12:50:54.483  7987  7987 W ziparchive: Unable to open '/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.dm': No such file or directory
+01-01 12:50:54.635  7987  7987 D nativeloader: Configuring clns-6 for other apk /data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/lib/x86_64:/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/it.navigatore.italia
+01-01 12:50:54.640  7987  7987 V GraphicsEnvironment: ANGLE GameManagerService for it.navigatore.italia: false
+01-01 12:50:54.640  7987  7987 V GraphicsEnvironment: it.navigatore.italia is not listed in per-application setting
+01-01 12:50:55.185  7987  8051 D vulkan  : searching for layers in '/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/lib/x86_64'
+01-01 12:50:55.186  7987  8051 D vulkan  : searching for layers in '/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.apk!/lib/x86_64'
+01-01 12:50:55.419   549  2499 D CoreBackPreview: Window{ee4819d u0 it.navigatore.italia/it.navigatore.italia.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e77a5b, mPriority=0, mIsAnimationCallback=false}
+01-01 12:50:56.446   549   568 W ziparchive: Unable to open '/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.dm': No such file or directory
+01-01 12:50:56.448   549   568 I ActivityTaskManager: Displayed it.navigatore.italia/.MainActivity for user 0: +2s86ms
+01-01 12:50:56.493   549  2250 D CoreBackPreview: Window{45067b4 u0 Splash Screen it.navigatore.italia EXITING}: Setting back callback null
+01-01 12:50:56.493   549  2498 W InputManager-JNI: Input channel object '45067b4 Splash Screen it.navigatore.italia (client)' was disposed without first being removed with the input manager!
+01-01 12:50:56.916   549  2250 I ImeTracker: it.navigatore.italia:86a9169: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-01 12:50:56.916   549  2250 I ImeTracker: it.navigatore.italia:86a9169: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 12:50:56.920  1667  1667 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
+01-01 12:50:56.967  7987  7987 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
+01-01 12:50:57.460  7987  8030 I navigatore: copia su Drive: 3 viaggi, 2 dispositivi
+01-01 12:51:00.530  7987  8109 D ProfileInstaller: Skipping profile installation for it.navigatore.italia
+01-01 12:51:01.764  7987  7987 I navigatore: via: 20 
+01-01 12:51:30.601  8131  8131 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 12:51:30.607  8131  8131 I AndroidRuntime: Using default boot image
+01-01 12:51:30.607  8131  8131 I AndroidRuntime: Leaving lock profiling enabled
+01-01 12:51:30.753  8131  8131 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 12:51:31.821  8131  8131 D AndroidRuntime: Shutting down VM
+01-01 12:51:34.239  8161  8161 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 12:51:34.242  8161  8161 I AndroidRuntime: Using default boot image
+01-01 12:51:34.242  8161  8161 I AndroidRuntime: Leaving lock profiling enabled
+01-01 12:51:34.334  8161  8161 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 12:51:35.401  8161  8161 D AndroidRuntime: Shutting down VM
+01-01 12:51:37.810  8194  8194 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 12:51:37.813  8194  8194 I AndroidRuntime: Using default boot image
+01-01 12:51:37.814  8194  8194 I AndroidRuntime: Leaving lock profiling enabled
+01-01 12:51:37.893  8194  8194 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 12:51:38.931  8194  8194 D AndroidRuntime: Shutting down VM
+01-01 12:51:41.378  8219  8219 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 12:51:41.381  8219  8219 I AndroidRuntime: Using default boot image
+01-01 12:51:41.382  8219  8219 I AndroidRuntime: Leaving lock profiling enabled
+01-01 12:51:41.471  8219  8219 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 12:51:42.511  8219  8219 D AndroidRuntime: Shutting down VM
+01-01 12:51:43.907  8246  8246 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 12:51:43.912  8246  8246 I AndroidRuntime: Using default boot image
+01-01 12:51:43.912  8246  8246 I AndroidRuntime: Leaving lock profiling enabled
+01-01 12:51:43.997  8246  8246 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 12:51:45.037  8246  8246 D AndroidRuntime: Shutting down VM
+01-01 12:51:45.969  8265  8265 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 12:51:45.972  8265  8265 I AndroidRuntime: Using default boot image
+01-01 12:51:45.972  8265  8265 I AndroidRuntime: Leaving lock profiling enabled
+01-01 12:51:46.059  8265  8265 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 12:51:47.090  8265  8265 D AndroidRuntime: Shutting down VM
+01-01 12:51:48.352  7987  8030 I navigatore: copia su Drive: 3 viaggi, 3 dispositivi
+01-01 12:51:58.067  8291  8291 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 12:51:58.070  8291  8291 I AndroidRuntime: Using default boot image
+01-01 12:51:58.070  8291  8291 I AndroidRuntime: Leaving lock profiling enabled
+01-01 12:51:58.151  8291  8291 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 12:51:59.197  8291  8291 D AndroidRuntime: Shutting down VM
+01-01 12:52:00.385  8314  8314 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 12:52:00.389  8314  8314 I AndroidRuntime: Using default boot image
+01-01 12:52:00.389  8314  8314 I AndroidRuntime: Leaving lock profiling enabled
+01-01 12:52:00.477  8314  8314 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 12:52:01.511  8314  8314 D AndroidRuntime: Shutting down VM
+01-01 12:52:04.974  8338  8338 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 12:52:04.978  8338  8338 I AndroidRuntime: Using default boot image
+01-01 12:52:04.978  8338  8338 I AndroidRuntime: Leaving lock profiling enabled
+01-01 12:52:05.058  8338  8338 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 12:52:06.078  8338  8338 D AndroidRuntime: Shutting down VM
+01-01 12:52:13.049  8379  8379 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 12:52:13.053  8379  8379 I AndroidRuntime: Using default boot image
+01-01 12:52:13.053  8379  8379 I AndroidRuntime: Leaving lock profiling enabled
+01-01 12:52:13.135  8379  8379 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 12:52:14.156  8379  8379 D AndroidRuntime: Shutting down VM
+01-01 12:52:15.953   549  1864 I ImeTracker: it.navigatore.italia:d10094d4: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-01 12:52:15.953   549  1864 I ImeTracker: it.navigatore.italia:d10094d4: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 12:52:15.965  1667  1667 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
+01-01 12:52:21.329   549  1341 W ActivityTaskManager: Force removing ActivityRecord{eadd0ab u0 it.navigatore.italia/.MainActivity t17 f}}: app died, no saved state
+01-01 12:52:21.445   549  2103 I ImeTracker: it.navigatore.italia:a18633cb: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+01-01 12:52:21.445   549  2103 I ImeTracker: it.navigatore.italia:a18633cb: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 12:52:21.540  1147  1147 D CarrierSvcBindHelper: onHandleForceStop: [it.navigatore.italia]
+01-01 12:52:21.577   549  2500 W InputManager-JNI: Input channel object 'ee4819d it.navigatore.italia/it.navigatore.italia.MainActivity (client)' was disposed without first being removed with the input manager!
+01-01 12:52:21.598   549  2502 I ActivityTaskManager: Add Task{4d82308 #17 type=standard A=10192:it.navigatore.italia} to hidden list because adding Task{1271a2f #18 type=standard A=10192:it.navigatore.italia}
+01-01 12:52:21.598   549  2502 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-01 12:52:21.672   549  1341 D CoreBackPreview: Window{4dfa8be u0 Splash Screen it.navigatore.italia}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@356986c, mPriority=0, mIsAnimationCallback=false}
+01-01 12:52:21.814  8527  8527 W ziparchive: Unable to open '/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.dm': No such file or directory
+01-01 12:52:21.814  8527  8527 W ziparchive: Unable to open '/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.dm': No such file or directory
+01-01 12:52:21.864  8527  8527 D nativeloader: Configuring clns-6 for other apk /data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/lib/x86_64:/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/it.navigatore.italia
+01-01 12:52:21.869  8527  8527 V GraphicsEnvironment: ANGLE GameManagerService for it.navigatore.italia: false
+01-01 12:52:21.869  8527  8527 V GraphicsEnvironment: it.navigatore.italia is not listed in per-application setting
+01-01 12:52:22.506  8527  8586 D vulkan  : searching for layers in '/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/lib/x86_64'
+01-01 12:52:22.506  8527  8586 D vulkan  : searching for layers in '/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.apk!/lib/x86_64'
+01-01 12:52:22.742   549   564 D CoreBackPreview: Window{d223e2a u0 it.navigatore.italia/it.navigatore.italia.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d9927d0, mPriority=0, mIsAnimationCallback=false}
+01-01 12:52:23.788   549   568 W ziparchive: Unable to open '/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.dm': No such file or directory
+01-01 12:52:23.789   549   568 I ActivityTaskManager: Displayed it.navigatore.italia/.MainActivity for user 0: +2s209ms
+01-01 12:52:23.876   549   564 D CoreBackPreview: Window{4dfa8be u0 Splash Screen it.navigatore.italia EXITING}: Setting back callback null
+01-01 12:52:23.876   549  2500 W InputManager-JNI: Input channel object '4dfa8be Splash Screen it.navigatore.italia (client)' was disposed without first being removed with the input manager!
+01-01 12:52:24.365   549  2181 I ImeTracker: it.navigatore.italia:deb1e250: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-01 12:52:24.365   549  2181 I ImeTracker: it.navigatore.italia:deb1e250: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 12:52:24.386  1667  1667 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
+01-01 12:52:24.427  8527  8527 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
+01-01 12:52:27.976  8527  8616 D ProfileInstaller: Skipping profile installation for it.navigatore.italia
+01-01 12:52:36.279   549  1864 W ActivityTaskManager: Force removing ActivityRecord{3e5200e u0 it.navigatore.italia/.MainActivity t18 f}}: app died, no saved state
+01-01 12:52:36.414   549  2502 I ImeTracker: it.navigatore.italia:4f035bfe: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+01-01 12:52:36.435   549  2502 I ImeTracker: it.navigatore.italia:4f035bfe: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 12:52:36.658   549  2505 W InputManager-JNI: Input channel object 'd223e2a it.navigatore.italia/it.navigatore.italia.MainActivity (client)' was disposed without first being removed with the input manager!
+01-01 12:52:36.674  1147  1147 D CarrierSvcBindHelper: onHandleForceStop: [it.navigatore.italia]
+01-01 12:52:36.840   549  1341 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-01 12:52:36.948   549  2494 D CoreBackPreview: Window{fef6d49 u0 Splash Screen it.navigatore.italia}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@effd36f, mPriority=0, mIsAnimationCallback=false}
+01-01 12:52:36.973  8648  8648 W ziparchive: Unable to open '/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.dm': No such file or directory
+01-01 12:52:36.973  8648  8648 W ziparchive: Unable to open '/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.dm': No such file or directory
+01-01 12:52:37.206  8648  8648 D nativeloader: Configuring clns-6 for other apk /data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/lib/x86_64:/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/it.navigatore.italia
+01-01 12:52:37.224  8648  8648 V GraphicsEnvironment: ANGLE GameManagerService for it.navigatore.italia: false
+01-01 12:52:37.224  8648  8648 V GraphicsEnvironment: it.navigatore.italia is not listed in per-application setting
+01-01 12:52:37.931  8648  8705 D vulkan  : searching for layers in '/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/lib/x86_64'
+01-01 12:52:37.931  8648  8705 D vulkan  : searching for layers in '/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.apk!/lib/x86_64'
+01-01 12:52:38.415   549  2500 D CoreBackPreview: Window{fa202c8 u0 it.navigatore.italia/it.navigatore.italia.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ae44837, mPriority=0, mIsAnimationCallback=false}
+01-01 12:52:39.460   549   568 W ziparchive: Unable to open '/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.dm': No such file or directory
+01-01 12:52:39.461   549   568 I ActivityTaskManager: Displayed it.navigatore.italia/.MainActivity for user 0: +2s642ms
+01-01 12:52:39.491   549  1341 D CoreBackPreview: Window{fef6d49 u0 Splash Screen it.navigatore.italia}: Setting back callback null
+01-01 12:52:39.491   549  2494 W InputManager-JNI: Input channel object 'fef6d49 Splash Screen it.navigatore.italia (client)' was disposed without first being removed with the input manager!
+01-01 12:52:40.865   549  1864 I ImeTracker: it.navigatore.italia:ac52551f: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-01 12:52:40.865   549  1864 I ImeTracker: it.navigatore.italia:ac52551f: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 12:52:40.885  1667  1667 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
+01-01 12:52:41.035  8648  8648 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
+01-01 12:52:43.791  8648  8746 D ProfileInstaller: Skipping profile installation for it.navigatore.italia
+01-01 12:52:51.904   549  1864 W ActivityTaskManager: Force removing ActivityRecord{a3d2d11 u0 it.navigatore.italia/.MainActivity t19 f}}: app died, no saved state
+01-01 12:52:51.930  1147  1147 D CarrierSvcBindHelper: onHandleForceStop: [it.navigatore.italia]
+01-01 12:52:52.140   549  2504 I ImeTracker: it.navigatore.italia:10b81865: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+01-01 12:52:52.141   549  2504 I ImeTracker: it.navigatore.italia:10b81865: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 12:52:52.249   549  1864 I ActivityTaskManager: Add Task{bed8e76 #19 type=standard A=10192:it.navigatore.italia} to hidden list because adding Task{c926c94 #20 type=standard A=10192:it.navigatore.italia}
+01-01 12:52:52.250   549  1864 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-01 12:52:52.250   549  1509 W InputManager-JNI: Input channel object 'fa202c8 it.navigatore.italia/it.navigatore.italia.MainActivity (client)' was disposed without first being removed with the input manager!
+01-01 12:52:52.315   549  1341 D CoreBackPreview: Window{18f2556 u0 Splash Screen it.navigatore.italia}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@3f2a730, mPriority=0, mIsAnimationCallback=false}
+01-01 12:52:52.366  8767  8767 W ziparchive: Unable to open '/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.dm': No such file or directory
+01-01 12:52:52.366  8767  8767 W ziparchive: Unable to open '/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.dm': No such file or directory
+01-01 12:52:52.485  8767  8767 D nativeloader: Configuring clns-6 for other apk /data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/lib/x86_64:/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/it.navigatore.italia
+01-01 12:52:52.491  8767  8767 V GraphicsEnvironment: ANGLE GameManagerService for it.navigatore.italia: false
+01-01 12:52:52.491  8767  8767 V GraphicsEnvironment: it.navigatore.italia is not listed in per-application setting
+01-01 12:52:54.212  8767  8825 D vulkan  : searching for layers in '/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/lib/x86_64'
+01-01 12:52:54.212  8767  8825 D vulkan  : searching for layers in '/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.apk!/lib/x86_64'
+01-01 12:52:54.638   549   998 D CoreBackPreview: Window{5860245 u0 it.navigatore.italia/it.navigatore.italia.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5976ac0, mPriority=0, mIsAnimationCallback=false}
+01-01 12:52:55.729   549   568 W ziparchive: Unable to open '/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.dm': No such file or directory
+01-01 12:52:55.732   549   568 I ActivityTaskManager: Displayed it.navigatore.italia/.MainActivity for user 0: +3s518ms
+01-01 12:52:55.825   549  2497 W InputManager-JNI: Input channel object '18f2556 Splash Screen it.navigatore.italia (client)' was disposed without first being removed with the input manager!
+01-01 12:52:55.838   549   998 D CoreBackPreview: Window{18f2556 u0 Splash Screen it.navigatore.italia EXITING}: Setting back callback null
+01-01 12:52:56.744   549   998 I ImeTracker: it.navigatore.italia:6c796dfe: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-01 12:52:56.745   549   998 I ImeTracker: it.navigatore.italia:6c796dfe: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 12:52:56.748  1667  1667 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
+01-01 12:52:56.859  8767  8767 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
+01-01 12:52:59.124  8767  8863 D ProfileInstaller: Skipping profile installation for it.navigatore.italia
+01-01 12:53:08.184   549   998 W ActivityTaskManager: Force removing ActivityRecord{bf1c6a6 u0 it.navigatore.italia/.MainActivity t20 f}}: app died, no saved state
+01-01 12:53:08.205  1147  1147 D CarrierSvcBindHelper: onHandleForceStop: [it.navigatore.italia]
+01-01 12:53:08.321   549  1864 W InputManager-JNI: Input channel object '5860245 it.navigatore.italia/it.navigatore.italia.MainActivity (client)' was disposed without first being removed with the input manager!
+01-01 12:53:08.323   549  2504 I ImeTracker: it.navigatore.italia:80caa2e3: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+01-01 12:53:08.323   549  2504 I ImeTracker: it.navigatore.italia:80caa2e3: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 12:53:08.621   549  2498 I ActivityTaskManager: Add Task{c926c94 #20 type=standard A=10192:it.navigatore.italia} to hidden list because adding Task{3a9fc05 #21 type=standard A=10192:it.navigatore.italia}
+01-01 12:53:08.622   549  2498 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-01 12:53:08.677   549  1341 D CoreBackPreview: Window{2320c26 u0 Splash Screen it.navigatore.italia}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@1bdee14, mPriority=0, mIsAnimationCallback=false}
+01-01 12:53:08.792  8879  8879 W ziparchive: Unable to open '/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.dm': No such file or directory
+01-01 12:53:08.792  8879  8879 W ziparchive: Unable to open '/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.dm': No such file or directory
+01-01 12:53:08.934  8879  8879 D nativeloader: Configuring clns-6 for other apk /data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/lib/x86_64:/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/it.navigatore.italia
+01-01 12:53:08.949  8879  8879 V GraphicsEnvironment: ANGLE GameManagerService for it.navigatore.italia: false
+01-01 12:53:08.949  8879  8879 V GraphicsEnvironment: it.navigatore.italia is not listed in per-application setting
+01-01 12:53:10.990  8879  8935 D vulkan  : searching for layers in '/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/lib/x86_64'
+01-01 12:53:10.990  8879  8935 D vulkan  : searching for layers in '/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.apk!/lib/x86_64'
+01-01 12:53:11.318   549  2504 D CoreBackPreview: Window{bce8fd3 u0 it.navigatore.italia/it.navigatore.italia.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@22b13c3, mPriority=0, mIsAnimationCallback=false}
+01-01 12:53:12.390   549   568 W ziparchive: Unable to open '/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.dm': No such file or directory
+01-01 12:53:12.392   549   568 I ActivityTaskManager: Displayed it.navigatore.italia/.MainActivity for user 0: +4s29ms
+01-01 12:53:12.409   549   634 D CoreBackPreview: Window{2320c26 u0 Splash Screen it.navigatore.italia EXITING}: Setting back callback null
+01-01 12:53:12.409   549   634 W InputManager-JNI: Input channel object '2320c26 Splash Screen it.navigatore.italia (client)' was disposed without first being removed with the input manager!
+01-01 12:53:13.546   549  2498 I ImeTracker: it.navigatore.italia:59b29dc6: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-01 12:53:13.546   549  2498 I ImeTracker: it.navigatore.italia:59b29dc6: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 12:53:13.554  1667  1667 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
+01-01 12:53:13.674  8879  8879 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
+01-01 12:53:15.937  8879  8972 D ProfileInstaller: Skipping profile installation for it.navigatore.italia
+01-01 12:53:24.848   549  2498 W ActivityTaskManager: Force removing ActivityRecord{e7dab7c u0 it.navigatore.italia/.MainActivity t21 f}}: app died, no saved state
+01-01 12:53:25.026   549   998 I ImeTracker: it.navigatore.italia:3e8e7e7b: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+01-01 12:53:25.026   549   998 I ImeTracker: it.navigatore.italia:3e8e7e7b: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 12:53:25.027   549  1863 W InputManager-JNI: Input channel object 'bce8fd3 it.navigatore.italia/it.navigatore.italia.MainActivity (client)' was disposed without first being removed with the input manager!
+01-01 12:53:25.116  1147  1147 D CarrierSvcBindHelper: onHandleForceStop: [it.navigatore.italia]
+01-01 12:53:25.160   549  1863 I ActivityTaskManager: Add Task{3a9fc05 #21 type=standard A=10192:it.navigatore.italia} to hidden list because adding Task{7aca3d #22 type=standard A=10192:it.navigatore.italia}
+01-01 12:53:25.161   549  1863 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-01 12:53:25.199   549  1018 D CoreBackPreview: Window{f653a u0 Splash Screen it.navigatore.italia}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@85747f4, mPriority=0, mIsAnimationCallback=false}
+01-01 12:53:25.286  8989  8989 W ziparchive: Unable to open '/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.dm': No such file or directory
+01-01 12:53:25.286  8989  8989 W ziparchive: Unable to open '/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.dm': No such file or directory
+01-01 12:53:25.334  8989  8989 D nativeloader: Configuring clns-6 for other apk /data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/lib/x86_64:/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/it.navigatore.italia
+01-01 12:53:25.341  8989  8989 V GraphicsEnvironment: ANGLE GameManagerService for it.navigatore.italia: false
+01-01 12:53:25.341  8989  8989 V GraphicsEnvironment: it.navigatore.italia is not listed in per-application setting
+01-01 12:53:27.162  8989  9047 D vulkan  : searching for layers in '/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/lib/x86_64'
+01-01 12:53:27.162  8989  9047 D vulkan  : searching for layers in '/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.apk!/lib/x86_64'
+01-01 12:53:27.578   549   998 D CoreBackPreview: Window{8b1b09f u0 it.navigatore.italia/it.navigatore.italia.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@bab9aa2, mPriority=0, mIsAnimationCallback=false}
+01-01 12:53:28.680   549   568 W ziparchive: Unable to open '/data/app/~~LHt_Pin3w9cWL3s6WRY5Ag==/it.navigatore.italia-IHP2IlRTPI43OrJv1mefXQ==/base.dm': No such file or directory
+01-01 12:53:28.681   549   568 I ActivityTaskManager: Displayed it.navigatore.italia/.MainActivity for user 0: +3s525ms
+01-01 12:53:28.814   549  2498 W InputManager-JNI: Input channel object 'f653a Splash Screen it.navigatore.italia (client)' was disposed without first being removed with the input manager!
+01-01 12:53:29.708   549   998 I ImeTracker: it.navigatore.italia:599439ac: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-01 12:53:29.708   549   998 I ImeTracker: it.navigatore.italia:599439ac: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 12:53:29.713  1667  1667 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
+01-01 12:53:29.788  8989  8989 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
+01-01 12:53:32.234  8989  9077 D ProfileInstaller: Skipping profile installation for it.navigatore.italia

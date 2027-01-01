@@ -1,3 +1,4 @@
+non trovo miei-dati.json
 SI dal file della pagina web torna tutto
 SI la seconda volta non raddoppia
 SI senza il sì i viaggi non vanno su Drive, le manutenzioni sì
