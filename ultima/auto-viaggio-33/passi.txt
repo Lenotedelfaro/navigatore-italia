@@ -1,0 +1,530 @@
+01-01 00:07:18.266   573  2479 I ActivityTaskManager: START u10 {flg=0x10000000 cmp=it.navigatore.italia/androidx.car.app.activity.CarAppActivity (has extras)} from uid 2000
+01-01 00:07:18.381   573   603 I ActivityManager: Start proc 3176:it.navigatore.italia/u10a204 for next-top-activity {it.navigatore.italia/androidx.car.app.activity.CarAppActivity}
+01-01 00:07:18.553  3176  3176 W ziparchive: Unable to open '/data/app/~~AQs_ysToQz4meEcEyNQSgA==/it.navigatore.italia-R18A8mj3J88qVe4st4Fvvw==/base.dm': No such file or directory
+01-01 00:07:18.553  3176  3176 W ziparchive: Unable to open '/data/app/~~AQs_ysToQz4meEcEyNQSgA==/it.navigatore.italia-R18A8mj3J88qVe4st4Fvvw==/base.dm': No such file or directory
+01-01 00:07:18.774  3176  3176 V GraphicsEnvironment: ANGLE Developer option for 'it.navigatore.italia' set to: 'default'
+01-01 00:07:18.784  3176  3176 V GraphicsEnvironment: ANGLE GameManagerService for it.navigatore.italia: false
+01-01 00:07:18.841   573   646 D CoreBackPreview: Window{61ee837 u10 Splash Screen it.navigatore.italia}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f086b0d
+01-01 00:07:18.868  1847  1847 I MediaProvider: Invalidating LocalCallingIdentity cache for package it.navigatore.italia. Reason: package android.intent.action.PACKAGE_ADDED
+01-01 00:07:18.881   985  1041 D CarPackageManagerService: Updating allowlist and denylist mapping for package: it.navigatore.italia for UserId: 10
+01-01 00:07:18.923   985   985 I CAR.AM  : Package changed:it.navigatore.italia,user:0,action:android.intent.action.PACKAGE_ADDED
+01-01 00:07:18.961  2067  2067 I MediaProvider: Invalidating LocalCallingIdentity cache for package it.navigatore.italia. Reason: package android.intent.action.PACKAGE_ADDED
+01-01 00:07:18.969   985  1041 D CarPackageManagerService: Updating allowlist and denylist mapping for package: it.navigatore.italia for UserId: 10
+01-01 00:07:19.274  1647  1647 D MediaPlayerList: Name of package changed: it.navigatore.italia
+01-01 00:07:19.278   573   646 D CoreBackPreview: Window{9a795b2 u10 it.navigatore.italia/androidx.car.app.activity.CarAppActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvoked
+01-01 00:07:19.827   573  2093 I WindowManager: finishDrawing of relaunch: Window{9a795b2 u10 it.navigatore.italia/androidx.car.app.activity.CarAppActivity} 815ms
+01-01 00:07:19.842   573  2090 D CoreBackPreview: Window{9a795b2 u10 it.navigatore.italia/androidx.car.app.activity.CarAppActivity}: Setting back callback null
+01-01 00:07:19.844   573  2778 W InputManager-JNI: Input channel object '9a795b2 it.navigatore.italia/androidx.car.app.activity.CarAppActivity (client)' was disposed without first being removed with the input manager!
+01-01 00:07:19.960   985  1041 D CarPackageManagerService: Updating allowlist and denylist mapping for package: it.navigatore.italia for UserId: 10
+01-01 00:07:19.962   985   985 I CAR.AM  : Package changed:it.navigatore.italia,user:0,action:android.intent.action.PACKAGE_CHANGED
+01-01 00:07:19.981   573  2090 D CoreBackPreview: Window{d91d57 u10 it.navigatore.italia/androidx.car.app.activity.CarAppActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedC
+01-01 00:07:20.085  2218  2294 I CarApp.H.Ser: RendererServiceBinder.performHandshake: ComponentInfo{it.navigatore.italia/it.navigatore.italia.AutoService}, appLatestApiLevel: 8, chosen api level: 7
+01-01 00:07:20.087  2218  2288 I CarApp.H.Ser: RendererServiceBinder.initialize: ComponentInfo{it.navigatore.italia/it.navigatore.italia.AutoService} 0/52749507
+01-01 00:07:20.106  1138  1138 D CarrierSvcBindHelper: onPackageAdded: it.navigatore.italia
+01-01 00:07:20.115  1138  1138 D CarrierSvcBindHelper: onPackageAdded: it.navigatore.italia
+01-01 00:07:20.206  2218  2294 I CarApp.H.Ser: RendererServiceBinder.onNewIntent: ComponentInfo{it.navigatore.italia/it.navigatore.italia.AutoService}
+01-01 00:07:20.206  3176  3176 I Choreographer: Skipped 55 frames!  The application may be doing too much work on its main thread.
+01-01 00:07:20.284   573  2093 D CoreBackPreview: Window{61ee837 u10 Splash Screen it.navigatore.italia EXITING}: Setting back callback null
+01-01 00:07:20.333  2243  2243 V RotaryController: onAccessibilityEvent: EventType: TYPE_WINDOW_STATE_CHANGED; EventTime: 35999; PackageName: it.navigatore.italia; MovementGranularity: 0; Action: 0; ContentChangeTypes: [
+01-01 00:07:20.343   573   956 W InputManager-JNI: Input channel object '61ee837 Splash Screen it.navigatore.italia (client)' was disposed without first being removed with the input manager!
+01-01 00:07:20.420  1540  1774 W FontLog : No resolver, short-circuit {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} for it.navigatore.italia to failure [CONTEXT service_id=132 ]
+01-01 00:07:20.540  1138  1138 D CarrierSvcBindHelper: onPackageModified: it.navigatore.italia
+01-01 00:07:20.741  2243  2243 V RotaryController: onAccessibilityEvent: EventType: TYPE_WINDOW_STATE_CHANGED; EventTime: 36833; PackageName: it.navigatore.italia; MovementGranularity: 0; Action: 0; ContentChangeTypes: [
+01-01 00:07:20.781  2243  2243 V RotaryController: event source: android.view.accessibility.AccessibilityNodeInfo@80006cd1; boundsInParent: Rect(0, 0 - 1024, 768); boundsInScreen: Rect(0, 0 - 1024, 768); packageName: it.
+01-01 00:07:21.135   573   591 W ziparchive: Unable to open '/data/app/~~AQs_ysToQz4meEcEyNQSgA==/it.navigatore.italia-R18A8mj3J88qVe4st4Fvvw==/base.dm': No such file or directory
+01-01 00:07:21.136   573   591 I ActivityTaskManager: Displayed it.navigatore.italia/androidx.car.app.activity.CarAppActivity: +1s969ms
+01-01 00:07:21.852   573  3714 V StorageManagerService: Package it.navigatore.italia does not have legacy storage
+01-01 00:07:22.867  2218  2289 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:07:22.867  2218  2289 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" ]
+01-01 00:07:22.878   573  1781 I DisplayDeviceRepository: Display device added: DisplayDeviceInfo{"CarAppService": uniqueId="virtual:it.navigatore.italia,1010204,CarAppService,0", 1024 x 672, modeId 4, defaultModeId 4, s
+01-01 00:07:22.878   573  1781 I LogicalDisplayMapper: Adding new display: 4: DisplayInfo{"CarAppService", displayId 4", displayGroupId -1, FLAG_PRIVATE, real 1024 x 672, largest app 1024 x 672, smallest app 1024 x 672, 
+01-01 00:07:22.900   573   595 W DisplayManagerService: Display DisplayDeviceInfo{"CarAppService": uniqueId="virtual:it.navigatore.italia,1010204,CarAppService,0", 1024 x 672, modeId 4, defaultModeId 4, supportedModes [{
+01-01 00:07:22.906   573   595 W DisplayManagerService: Display DisplayDeviceInfo{"CarAppService": uniqueId="virtual:it.navigatore.italia,1010204,CarAppService,0", 1024 x 672, modeId 4, defaultModeId 4, supportedModes [{
+01-01 00:07:22.916   573   592 W DisplayManagerService: Display DisplayDeviceInfo{"CarAppService": uniqueId="virtual:it.navigatore.italia,1010204,CarAppService,0", 1024 x 672, modeId 4, defaultModeId 4, supportedModes [{
+01-01 00:07:22.917   573   592 W DisplayManagerService: Display DisplayDeviceInfo{"CarAppService": uniqueId="virtual:it.navigatore.italia,1010204,CarAppService,0", 1024 x 672, modeId 4, defaultModeId 4, supportedModes [{
+01-01 00:07:22.934   573   592 W DisplayManagerService: Display DisplayDeviceInfo{"CarAppService": uniqueId="virtual:it.navigatore.italia,1010204,CarAppService,0", 1024 x 672, modeId 4, defaultModeId 4, supportedModes [{
+01-01 00:07:23.221   573   646 D ConnectivityService: requestNetwork for uid/pid:1010204/3176 activeRequest: null callbackRequest: 54 [NetworkRequest [ REQUEST id=55, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_V
+01-01 00:07:23.221   573   841 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=55, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 1010204 RequestorUid: 1010204 RequestorPkg: it.navigat
+01-01 00:07:23.221   573   841 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=55, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 1010204 RequestorUid: 1010204 RequestorPkg: i
+01-01 00:07:23.221   573   841 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=55, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 1010204 RequestorUid: 1010204 RequestorPkg: it.
+01-01 00:07:23.221   573   841 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=55, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 1010204 RequestorUid: 1010204 RequestorPk
+01-01 00:07:23.442  3176  3176 I navigatore: auto: prova inizio, passi 0
+01-01 00:07:23.459  3176  3176 I navigatore: auto: collegata, livello 7, com.google.android.apps.automotive.templates.host
+01-01 00:07:23.958   573  1868 I DisplayDeviceRepository: Display device added: DisplayDeviceInfo{"PartiOra": uniqueId="virtual:it.navigatore.italia,1010204,PartiOra,0", 1024 x 768, modeId 5, defaultModeId 5, supportedMo
+01-01 00:07:23.971   573  1868 I LogicalDisplayMapper: Adding new display: 5: DisplayInfo{"PartiOra", displayId 5", displayGroupId -1, FLAG_PRIVATE, real 1024 x 768, largest app 1024 x 768, smallest app 1024 x 768, appVs
+01-01 00:07:23.976   573   595 W DisplayManagerService: Display DisplayDeviceInfo{"CarAppService": uniqueId="virtual:it.navigatore.italia,1010204,CarAppService,0", 1024 x 672, modeId 4, defaultModeId 4, supportedModes [{
+01-01 00:07:23.976   573   595 I DisplayDevice: [5] Layerstack set to 5 for virtual:it.navigatore.italia,1010204,PartiOra,0
+01-01 00:07:23.976   573   595 W DisplayManagerService: Display DisplayDeviceInfo{"PartiOra": uniqueId="virtual:it.navigatore.italia,1010204,PartiOra,0", 1024 x 768, modeId 5, defaultModeId 5, supportedModes [{id=5, widt
+01-01 00:07:23.979   573   595 W DisplayManagerService: Display DisplayDeviceInfo{"CarAppService": uniqueId="virtual:it.navigatore.italia,1010204,CarAppService,0", 1024 x 672, modeId 4, defaultModeId 4, supportedModes [{
+01-01 00:07:23.979   573   595 W DisplayManagerService: Display DisplayDeviceInfo{"PartiOra": uniqueId="virtual:it.navigatore.italia,1010204,PartiOra,0", 1024 x 768, modeId 5, defaultModeId 5, supportedModes [{id=5, widt
+01-01 00:07:23.983   573   592 W DisplayManagerService: Display DisplayDeviceInfo{"PartiOra": uniqueId="virtual:it.navigatore.italia,1010204,PartiOra,0", 1024 x 768, modeId 5, defaultModeId 5, supportedModes [{id=5, widt
+01-01 00:07:23.983   573   592 W DisplayManagerService: Display DisplayDeviceInfo{"PartiOra": uniqueId="virtual:it.navigatore.italia,1010204,PartiOra,0", 1024 x 768, modeId 5, defaultModeId 5, supportedModes [{id=5, widt
+01-01 00:07:23.984   573   592 W DisplayManagerService: Display DisplayDeviceInfo{"CarAppService": uniqueId="virtual:it.navigatore.italia,1010204,CarAppService,0", 1024 x 672, modeId 4, defaultModeId 4, supportedModes [{
+01-01 00:07:23.984   573   592 W DisplayManagerService: Display DisplayDeviceInfo{"PartiOra": uniqueId="virtual:it.navigatore.italia,1010204,PartiOra,0", 1024 x 768, modeId 5, defaultModeId 5, supportedModes [{id=5, widt
+01-01 00:07:24.044  3176  4315 D vulkan  : searching for layers in '/data/app/~~AQs_ysToQz4meEcEyNQSgA==/it.navigatore.italia-R18A8mj3J88qVe4st4Fvvw==/lib/x86_64'
+01-01 00:07:24.044  3176  4315 D vulkan  : searching for layers in '/data/app/~~AQs_ysToQz4meEcEyNQSgA==/it.navigatore.italia-R18A8mj3J88qVe4st4Fvvw==/base.apk!/lib/x86_64'
+01-01 00:07:24.373   573  2592 D CoreBackPreview: Window{c9a431a u10 it.navigatore.italia}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@28976e6, mPriority=0}
+01-01 00:07:24.431  3176  3176 I navigatore: auto: schermo 1024x768 160
+01-01 00:07:24.880  2243  2243 V RotaryController: onAccessibilityEvent: EventType: TYPE_WINDOW_STATE_CHANGED; EventTime: 41501; PackageName: it.navigatore.italia; MovementGranularity: 0; Action: 0; ContentChangeTypes: [
+01-01 00:07:24.880  3176  4462 D ProfileInstaller: Installing profile for it.navigatore.italia
+01-01 00:07:25.367  3176  3176 I navigatore: veicolo 3D: quadro 1, vetrina false, 1024x768, modello true
+01-01 00:07:25.770   573   595 W DisplayManagerService: Display DisplayDeviceInfo{"CarAppService": uniqueId="virtual:it.navigatore.italia,1010204,CarAppService,0", 1024 x 672, modeId 4, defaultModeId 4, supportedModes [{
+01-01 00:07:25.770   573   595 W DisplayManagerService: Display DisplayDeviceInfo{"PartiOra": uniqueId="virtual:it.navigatore.italia,1010204,PartiOra,0", 1024 x 768, modeId 5, defaultModeId 5, supportedModes [{id=5, widt
+01-01 00:07:27.434  2218  2218 I Choreographer: Skipped 132 frames!  The application may be doing too much work on its main thread.
+01-01 00:07:28.048  1771  2412 I SetupServices: [GoogleServicesSettings] hasUserDefinitelySkippedTos: returning false [CONTEXT service_id=241 ]
+01-01 00:07:28.254  3176  3176 I Choreographer: Skipped 98 frames!  The application may be doing too much work on its main thread.
+01-01 00:07:29.392  3176  3176 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+01-01 00:07:30.443  3176  3176 I Choreographer: Skipped 62 frames!  The application may be doing too much work on its main thread.
+01-01 00:07:30.492  2218  2294 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:07:30.492  2218  2294 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=31 ]
+01-01 00:07:31.037  3176  3176 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+01-01 00:07:33.616  3176  3176 I Choreographer: Skipped 62 frames!  The application may be doing too much work on its main thread.
+01-01 00:07:34.193   573  1792 I DisplayDeviceRepository: Display device removed: DisplayDeviceInfo{"CarAppService": uniqueId="virtual:it.navigatore.italia,1010204,CarAppService,0", 1024 x 672, modeId 4, defaultModeId 4,
+01-01 00:07:34.203   573   595 W DisplayManagerService: Display DisplayDeviceInfo{"PartiOra": uniqueId="virtual:it.navigatore.italia,1010204,PartiOra,0", 1024 x 768, modeId 5, defaultModeId 5, supportedModes [{id=5, widt
+01-01 00:07:35.865  1771  2538 I SetupServices: [GoogleServicesSettings] hasUserDefinitelySkippedTos: returning false [CONTEXT service_id=241 ]
+01-01 00:07:36.505  1365  2685 I SetupServices: [GoogleServicesSettings] hasUserDefinitelySkippedTos: returning false [CONTEXT service_id=241 ]
+01-01 00:07:40.677   573  1792 D CoreBackPreview: Window{c9a431a u10 it.navigatore.italia}: Setting back callback null
+01-01 00:07:40.696   573  2087 W InputManager-JNI: Input channel object 'c9a431a it.navigatore.italia (client)' was disposed without first being removed with the input manager!
+01-01 00:07:40.699   573  2087 W DisplayManagerService: Display DisplayDeviceInfo{"PartiOra": uniqueId="virtual:it.navigatore.italia,1010204,PartiOra,0", 1024 x 768, modeId 5, defaultModeId 5, supportedModes [{id=5, widt
+01-01 00:07:40.702   573  1792 I DisplayDeviceRepository: Display device removed: DisplayDeviceInfo{"PartiOra": uniqueId="virtual:it.navigatore.italia,1010204,PartiOra,0", 1024 x 768, modeId 5, defaultModeId 5, supported
+01-01 00:07:40.712  3176  3176 I navigatore: auto: scollegata
+01-01 00:07:40.713  3176  3176 I Choreographer: Skipped 390 frames!  The application may be doing too much work on its main thread.
+01-01 00:07:40.787  5120  5138 I CarApp.H.Ser: RendererServiceBinder.performHandshake: ComponentInfo{it.navigatore.italia/it.navigatore.italia.AutoService}, appLatestApiLevel: 8, chosen api level: 7
+01-01 00:07:40.806  5120  5138 I CarApp.H.Ser: RendererServiceBinder.initialize: ComponentInfo{it.navigatore.italia/it.navigatore.italia.AutoService} 0/52749507
+01-01 00:07:40.813  5120  5148 I CarApp.H.Ser: RendererServiceBinder.onNewIntent: ComponentInfo{it.navigatore.italia/it.navigatore.italia.AutoService}
+01-01 00:07:41.617  5120  5319 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:07:41.617  5120  5319 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" ]
+01-01 00:07:41.639   573  1868 I DisplayDeviceRepository: Display device added: DisplayDeviceInfo{"CarAppService": uniqueId="virtual:it.navigatore.italia,1010204,CarAppService,0", 1024 x 672, modeId 6, defaultModeId 6, s
+01-01 00:07:41.639   573  1868 I LogicalDisplayMapper: Adding new display: 6: DisplayInfo{"CarAppService", displayId 6", displayGroupId -1, FLAG_PRIVATE, real 1024 x 672, largest app 1024 x 672, smallest app 1024 x 672, 
+01-01 00:07:41.684   573   592 W DisplayManagerService: Display DisplayDeviceInfo{"CarAppService": uniqueId="virtual:it.navigatore.italia,1010204,CarAppService,0", 1024 x 672, modeId 6, defaultModeId 6, supportedModes [{
+01-01 00:07:41.685   573   592 W DisplayManagerService: Display DisplayDeviceInfo{"CarAppService": uniqueId="virtual:it.navigatore.italia,1010204,CarAppService,0", 1024 x 672, modeId 6, defaultModeId 6, supportedModes [{
+01-01 00:07:41.686   573   592 W DisplayManagerService: Display DisplayDeviceInfo{"CarAppService": uniqueId="virtual:it.navigatore.italia,1010204,CarAppService,0", 1024 x 672, modeId 6, defaultModeId 6, supportedModes [{
+01-01 00:07:41.739   573   645 D ConnectivityService: requestNetwork for uid/pid:1010204/3176 activeRequest: null callbackRequest: 85 [NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_V
+01-01 00:07:41.742   573   841 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 1010204 RequestorUid: 1010204 RequestorPkg: it.navigat
+01-01 00:07:41.742   573   841 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 1010204 RequestorUid: 1010204 RequestorPkg: i
+01-01 00:07:41.742   573   841 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 1010204 RequestorUid: 1010204 RequestorPkg: it.
+01-01 00:07:41.742   573   841 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 1010204 RequestorUid: 1010204 RequestorPk
+01-01 00:07:41.749   573   595 W DisplayManagerService: Display DisplayDeviceInfo{"CarAppService": uniqueId="virtual:it.navigatore.italia,1010204,CarAppService,0", 1024 x 672, modeId 6, defaultModeId 6, supportedModes [{
+01-01 00:07:41.848  3176  3176 I navigatore: auto: prova inizio, passi 0
+01-01 00:07:41.853  3176  3176 I navigatore: auto: collegata, livello 7, com.google.android.apps.automotive.templates.host
+01-01 00:07:42.445   573  1349 I DisplayDeviceRepository: Display device added: DisplayDeviceInfo{"PartiOra": uniqueId="virtual:it.navigatore.italia,1010204,PartiOra,0", 1024 x 768, modeId 7, defaultModeId 7, supportedMo
+01-01 00:07:42.446   573  1349 I LogicalDisplayMapper: Adding new display: 7: DisplayInfo{"PartiOra", displayId 7", displayGroupId -1, FLAG_PRIVATE, real 1024 x 768, largest app 1024 x 768, smallest app 1024 x 768, appVs
+01-01 00:07:42.448   573   595 W DisplayManagerService: Display DisplayDeviceInfo{"CarAppService": uniqueId="virtual:it.navigatore.italia,1010204,CarAppService,0", 1024 x 672, modeId 6, defaultModeId 6, supportedModes [{
+01-01 00:07:42.448   573   595 I DisplayDevice: [7] Layerstack set to 7 for virtual:it.navigatore.italia,1010204,PartiOra,0
+01-01 00:07:42.448   573   595 W DisplayManagerService: Display DisplayDeviceInfo{"PartiOra": uniqueId="virtual:it.navigatore.italia,1010204,PartiOra,0", 1024 x 768, modeId 7, defaultModeId 7, supportedModes [{id=7, widt
+01-01 00:07:42.468   573   592 W DisplayManagerService: Display DisplayDeviceInfo{"PartiOra": uniqueId="virtual:it.navigatore.italia,1010204,PartiOra,0", 1024 x 768, modeId 7, defaultModeId 7, supportedModes [{id=7, widt
+01-01 00:07:42.468   573   592 W DisplayManagerService: Display DisplayDeviceInfo{"PartiOra": uniqueId="virtual:it.navigatore.italia,1010204,PartiOra,0", 1024 x 768, modeId 7, defaultModeId 7, supportedModes [{id=7, widt
+01-01 00:07:42.473   573   592 W DisplayManagerService: Display DisplayDeviceInfo{"CarAppService": uniqueId="virtual:it.navigatore.italia,1010204,CarAppService,0", 1024 x 672, modeId 6, defaultModeId 6, supportedModes [{
+01-01 00:07:42.473   573   592 W DisplayManagerService: Display DisplayDeviceInfo{"PartiOra": uniqueId="virtual:it.navigatore.italia,1010204,PartiOra,0", 1024 x 768, modeId 7, defaultModeId 7, supportedModes [{id=7, widt
+01-01 00:07:43.068   573  2592 D CoreBackPreview: Window{afd4b4b u10 it.navigatore.italia}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c5d9fd4, mPriority=0}
+01-01 00:07:43.310  3176  3176 I navigatore: auto: schermo 1024x768 160
+01-01 00:07:43.512  2243  2243 V RotaryController: onAccessibilityEvent: EventType: TYPE_WINDOW_STATE_CHANGED; EventTime: 59936; PackageName: it.navigatore.italia; MovementGranularity: 0; Action: 0; ContentChangeTypes: [
+01-01 00:07:43.521  5120  5120 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
+01-01 00:07:43.543  3176  3176 I navigatore: veicolo 3D: quadro 1, vetrina false, 1024x768, modello true
+01-01 00:07:44.069   573   595 W DisplayManagerService: Display DisplayDeviceInfo{"CarAppService": uniqueId="virtual:it.navigatore.italia,1010204,CarAppService,0", 1024 x 672, modeId 6, defaultModeId 6, supportedModes [{
+01-01 00:07:44.069   573   595 W DisplayManagerService: Display DisplayDeviceInfo{"PartiOra": uniqueId="virtual:it.navigatore.italia,1010204,PartiOra,0", 1024 x 768, modeId 7, defaultModeId 7, supportedModes [{id=7, widt
+01-01 00:07:45.483  3176  3176 I Choreographer: Skipped 56 frames!  The application may be doing too much work on its main thread.
+01-01 00:07:47.420  3176  3176 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+01-01 00:07:51.208  3176  3176 I navigatore: via:  Via Cesare Battisti
+01-01 00:07:54.206  3176  4053 I navigatore: dal sito, impostazioni.json: HTTP 405 {"errore":"PartiOra: servizio attivo."}
+01-01 00:07:54.424  3176  4053 I navigatore: dal sito, tariffe.json: HTTP 405 {"errore":"PartiOra: servizio attivo."}
+01-01 00:07:54.487  5120  5139 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:07:54.487  5120  5139 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=53 ]
+01-01 00:08:03.636  3176  3176 I navigatore: auto: prova firenze, passi 1
+01-01 00:08:04.622  3176  3176 I Choreographer: Skipped 46 frames!  The application may be doing too much work on its main thread.
+01-01 00:08:05.179  3176  3176 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+01-01 00:08:13.698  5120  5390 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:08:13.698  5120  5390 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=21 ]
+01-01 00:08:14.452  3176  3176 I navigatore: percorso TRAFFICO: 106 km 76 min A1var, 103 km 76 min A1var, 128 km 135 min SS64 calcolato in 10809 ms; itinerari Consigliato, Più veloce, Meno spesa
+01-01 00:08:19.088  3176  3176 I Choreographer: Skipped 176 frames!  The application may be doing too much work on its main thread.
+01-01 00:08:19.651  3176  3176 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+01-01 00:08:24.495  5120  5402 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:08:24.496  5120  5402 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=4 ]
+01-01 00:08:27.706  3176  3176 I navigatore: auto: prova scegli, passi 2
+01-01 00:08:28.425  3176  3176 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+01-01 00:08:32.754  3176  3176 I navigatore: auto: prova parti, passi 2
+01-01 00:08:32.758   573   588 I MediaFocusControl: requestAudioFocus() from uid/pid 1010204/3176 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@cc878ba callingPack=it.nav
+01-01 00:08:32.788  5120  5390 I CarApp.H.Nav: it.navigatore.italia started navigation
+01-01 00:08:32.791  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:08:32.791  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=27 ]
+01-01 00:08:32.847  5120  5997 W CarApp.H.Nav: Failed to cache icon in provider. Disabling cluster icons for it.navigatore.italia
+01-01 00:08:34.023  3176  3176 I Choreographer: Skipped 68 frames!  The application may be doing too much work on its main thread.
+01-01 00:08:34.697  3176  3176 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+01-01 00:08:34.697  3176  3176 I navigatore: veicolo 3D: quadro 30, vetrina false, 1024x768, modello true
+01-01 00:08:35.993  3176  3176 I Choreographer: Skipped 57 frames!  The application may be doing too much work on its main thread.
+01-01 00:08:39.265  3176  3176 I Choreographer: Skipped 175 frames!  The application may be doing too much work on its main thread.
+01-01 00:08:39.308  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:08:39.308  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=19 ]
+01-01 00:08:40.183  3176  3176 I Choreographer: Skipped 52 frames!  The application may be doing too much work on its main thread.
+01-01 00:08:44.374  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:08:44.374  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=36 ]
+01-01 00:08:47.060  3176  3176 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+01-01 00:08:48.274  3176  3176 I Choreographer: Skipped 72 frames!  The application may be doing too much work on its main thread.
+01-01 00:08:51.343  3176  3176 I Choreographer: Skipped 182 frames!  The application may be doing too much work on its main thread.
+01-01 00:08:51.347  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:08:51.347  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=25 ]
+01-01 00:08:54.273  3176  3176 I Choreographer: Skipped 175 frames!  The application may be doing too much work on its main thread.
+01-01 00:08:57.327  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:08:57.327  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=5 ]
+01-01 00:08:57.526  3176  3176 I Choreographer: Skipped 194 frames!  The application may be doing too much work on its main thread.
+01-01 00:09:00.870  3176  3176 I navigatore: auto: prova menu, passi 1
+01-01 00:09:00.871  3176  3176 I Choreographer: Skipped 200 frames!  The application may be doing too much work on its main thread.
+01-01 00:09:01.957  3176  3176 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+01-01 00:09:05.526  3176  3176 I Choreographer: Skipped 210 frames!  The application may be doing too much work on its main thread.
+01-01 00:09:05.881  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:09:05.884  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=67 ]
+01-01 00:09:11.007  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:09:11.007  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=23 ]
+01-01 00:09:11.983  3176  3176 I Choreographer: Skipped 54 frames!  The application may be doing too much work on its main thread.
+01-01 00:09:12.476   573  2773 I MediaFocusControl: requestAudioFocus() from uid/pid 1010204/3176 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@cc878ba callingPack=it.nav
+01-01 00:09:16.403  3176  3176 I Choreographer: Skipped 212 frames!  The application may be doing too much work on its main thread.
+01-01 00:09:17.716  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:09:17.716  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=11 ]
+01-01 00:09:17.722  3176  3176 I Choreographer: Skipped 78 frames!  The application may be doing too much work on its main thread.
+01-01 00:09:20.731  3176  3176 I Choreographer: Skipped 178 frames!  The application may be doing too much work on its main thread.
+01-01 00:09:24.356  3176  3176 I Choreographer: Skipped 217 frames!  The application may be doing too much work on its main thread.
+01-01 00:09:24.357  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:09:24.357  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=5 ]
+01-01 00:09:24.853  3176  3176 I navigatore: auto: prova torna, passi 2
+01-01 00:09:25.742  3176  3176 I Choreographer: Skipped 51 frames!  The application may be doing too much work on its main thread.
+01-01 00:09:29.203   573  2773 I MediaFocusControl: requestAudioFocus() from uid/pid 1010204/3176 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@cc878ba callingPack=it.nav
+01-01 00:09:29.239  3176  3176 I Choreographer: Skipped 182 frames!  The application may be doing too much work on its main thread.
+01-01 00:09:29.733  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:09:29.733  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=22 ]
+01-01 00:09:30.380  3176  3176 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+01-01 00:09:30.387  3176  3176 I navigatore: auto: prova consumi, passi 1
+01-01 00:09:31.923  3176  3176 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+01-01 00:09:34.276  3176  3176 I navigatore: via:  Via Barberia
+01-01 00:09:37.286  3176  3176 I Choreographer: Skipped 269 frames!  The application may be doing too much work on its main thread.
+01-01 00:09:37.667  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:09:37.667  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=38 ]
+01-01 00:09:39.595  3176  3176 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+01-01 00:09:40.143  3176  3176 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+01-01 00:09:40.877  3176  3176 I Choreographer: Skipped 43 frames!  The application may be doing too much work on its main thread.
+01-01 00:09:41.553  3176  3176 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+01-01 00:09:42.911  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:09:42.911  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=59 ]
+01-01 00:09:43.001  3176  3176 I navigatore: auto: prova torna, passi 2
+01-01 00:09:45.266  3176  3176 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+01-01 00:09:46.225  3176  3176 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+01-01 00:09:50.332  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:09:50.332  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=17 ]
+01-01 00:09:50.333  3176  3176 I Choreographer: Skipped 242 frames!  The application may be doing too much work on its main thread.
+01-01 00:09:51.147  3176  3176 I Choreographer: Skipped 48 frames!  The application may be doing too much work on its main thread.
+01-01 00:09:54.136  3176  3176 I navigatore: auto: prova posti, passi 1
+01-01 00:09:54.237  3176  3176 I Choreographer: Skipped 185 frames!  The application may be doing too much work on its main thread.
+01-01 00:09:59.436  3176  3176 I Choreographer: Skipped 230 frames!  The application may be doing too much work on its main thread.
+01-01 00:09:59.443  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:09:59.444  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=130 ]
+01-01 00:10:00.150  3176  3176 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+01-01 00:10:04.834  3176  3176 I Choreographer: Skipped 211 frames!  The application may be doing too much work on its main thread.
+01-01 00:10:05.295  5120  5390 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:10:05.295  5120  5390 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=11 ]
+01-01 00:10:06.865  3176  3176 I Choreographer: Skipped 50 frames!  The application may be doing too much work on its main thread.
+01-01 00:10:07.648  3176  3176 I navigatore: auto: prova torna, passi 2
+01-01 00:10:10.650  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:10:10.650  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=133 ]
+01-01 00:10:12.704  3176  3176 I Choreographer: Skipped 50 frames!  The application may be doing too much work on its main thread.
+01-01 00:10:15.760  3176  3176 I navigatore: auto: prova vicini:bar, passi 1
+01-01 00:10:15.798  3176  3176 I Choreographer: Skipped 184 frames!  The application may be doing too much work on its main thread.
+01-01 00:10:15.813  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:10:15.813  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=11 ]
+01-01 00:10:16.876  3176  3176 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+01-01 00:10:20.277  3176  3176 I Choreographer: Skipped 203 frames!  The application may be doing too much work on its main thread.
+01-01 00:10:21.018  5120  5120 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+01-01 00:10:21.249  3176  3176 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+01-01 00:10:21.733  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:10:21.733  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=24 ]
+01-01 00:10:22.286  3176  3176 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+01-01 00:10:25.140  3176  3176 I Choreographer: Skipped 55 frames!  The application may be doing too much work on its main thread.
+01-01 00:10:30.450  3176  3176 I Choreographer: Skipped 227 frames!  The application may be doing too much work on its main thread.
+01-01 00:10:30.463  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:10:30.463  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=23 ]
+01-01 00:10:30.465  3176  3176 I navigatore: auto: prova torna, passi 2
+01-01 00:10:32.524  3176  3176 I Choreographer: Skipped 46 frames!  The application may be doing too much work on its main thread.
+01-01 00:10:33.745  3176  3176 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+01-01 00:10:36.162  3176  3176 I Choreographer: Skipped 74 frames!  The application may be doing too much work on its main thread.
+01-01 00:10:39.159  3176  3176 I navigatore: auto: prova vicini:benzinai, passi 1
+01-01 00:10:39.201  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:10:39.202  3176  3176 I Choreographer: Skipped 182 frames!  The application may be doing too much work on its main thread.
+01-01 00:10:39.219  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=44 ]
+01-01 00:10:39.653  3176  3176 I navigatore: via:  Via Sant'Isaia
+01-01 00:10:42.830  3176  3176 I Choreographer: Skipped 216 frames!  The application may be doing too much work on its main thread.
+01-01 00:10:44.682  3176  3176 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+01-01 00:10:45.010  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:10:45.010  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=34 ]
+01-01 00:10:48.192  3176  3176 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+01-01 00:10:50.598  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:10:50.598  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=29 ]
+01-01 00:10:51.774  3176  3176 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+01-01 00:10:52.489  3176  3176 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+01-01 00:10:52.499  3176  3176 I navigatore: auto: prova torna, passi 2
+01-01 00:10:55.922  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:10:55.922  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=29 ]
+01-01 00:10:56.969  3176  3176 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+01-01 00:10:57.249  3176  3176 I navigatore: auto: prova eco, passi 1
+01-01 00:10:58.844  3176  3176 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+01-01 00:10:59.551  3176  3176 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
+01-01 00:11:02.847  3176  3176 I Choreographer: Skipped 178 frames!  The application may be doing too much work on its main thread.
+01-01 00:11:06.251  5120  5390 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:11:06.251  5120  5390 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=23 ]
+01-01 00:11:06.252  3176  3176 I Choreographer: Skipped 203 frames!  The application may be doing too much work on its main thread.
+01-01 00:11:07.272  3176  3176 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+01-01 00:11:07.821  3176  3176 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+01-01 00:11:11.434  3176  3176 I Choreographer: Skipped 214 frames!  The application may be doing too much work on its main thread.
+01-01 00:11:11.440  3176  3176 I navigatore: auto: prova torna, passi 2
+01-01 00:11:11.442  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:11:11.442  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=20 ]
+01-01 00:11:12.042  3176  3176 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+01-01 00:11:15.660  3176  3176 I Choreographer: Skipped 132 frames!  The application may be doing too much work on its main thread.
+01-01 00:11:18.131  3176  3176 I Choreographer: Skipped 147 frames!  The application may be doing too much work on its main thread.
+01-01 00:11:18.132  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:11:18.132  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=11 ]
+01-01 00:11:18.426  3176  3176 I navigatore: auto: prova chiusa, passi 1
+01-01 00:11:22.435  3176  3176 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+01-01 00:11:23.447  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:11:23.448  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=48 ]
+01-01 00:11:26.563  3176  3176 I Choreographer: Skipped 181 frames!  The application may be doing too much work on its main thread.
+01-01 00:11:31.985  3176  3176 I Choreographer: Skipped 180 frames!  The application may be doing too much work on its main thread.
+01-01 00:11:32.689  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:11:32.689  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=17 ]
+01-01 00:11:32.694  3176  3176 I navigatore: auto: prova torna, passi 2
+01-01 00:11:32.694  3176  3176 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+01-01 00:11:36.010  3176  3176 I Choreographer: Skipped 198 frames!  The application may be doing too much work on its main thread.
+01-01 00:11:39.044  3176  3176 I Choreographer: Skipped 179 frames!  The application may be doing too much work on its main thread.
+01-01 00:11:39.987  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:11:39.988  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=11 ]
+01-01 00:11:40.643  3176  3176 I navigatore: auto: prova altre, passi 1
+01-01 00:11:40.651  3176  3176 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+01-01 00:11:45.623  3176  3176 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+01-01 00:11:48.700  3176  3176 I Choreographer: Skipped 183 frames!  The application may be doing too much work on its main thread.
+01-01 00:11:48.990  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:11:48.990  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=34 ]
+01-01 00:11:49.700   573  2592 I MediaFocusControl: requestAudioFocus() from uid/pid 1010204/3176 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@cc878ba callingPack=it.nav
+01-01 00:11:53.899  3176  3176 I Choreographer: Skipped 199 frames!  The application may be doing too much work on its main thread.
+01-01 00:11:54.473  3176  3176 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+01-01 00:11:54.487  3176  3176 I navigatore: auto: prova torna, passi 2
+01-01 00:11:54.543  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:11:54.543  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=11 ]
+01-01 00:11:57.507  3176  3176 I Choreographer: Skipped 180 frames!  The application may be doing too much work on its main thread.
+01-01 00:11:58.864  3176  3176 I Choreographer: Skipped 80 frames!  The application may be doing too much work on its main thread.
+01-01 00:12:01.882  3176  3176 I Choreographer: Skipped 180 frames!  The application may be doing too much work on its main thread.
+01-01 00:12:01.884  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:12:01.884  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=11 ]
+01-01 00:12:01.919  3176  3176 I navigatore: auto: prova punto, passi 1
+01-01 00:12:02.820  3176  3176 I Choreographer: Skipped 53 frames!  The application may be doing too much work on its main thread.
+01-01 00:12:03.722  3176  3176 I Choreographer: Skipped 52 frames!  The application may be doing too much work on its main thread.
+01-01 00:12:06.199  3176  3176 I Choreographer: Skipped 142 frames!  The application may be doing too much work on its main thread.
+01-01 00:12:08.633  5120  5138 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:12:08.634  5120  5138 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=34 ]
+01-01 00:12:08.643  3176  3176 I Choreographer: Skipped 146 frames!  The application may be doing too much work on its main thread.
+01-01 00:12:13.560  3176  3176 I Choreographer: Skipped 218 frames!  The application may be doing too much work on its main thread.
+01-01 00:12:14.258  3176  3176 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+01-01 00:12:14.263  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:12:14.263  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=26 ]
+01-01 00:12:18.350  3176  3176 I Choreographer: Skipped 214 frames!  The application may be doing too much work on its main thread.
+01-01 00:12:21.367  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:12:21.367  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=10 ]
+01-01 00:12:21.387  3176  3176 I navigatore: auto: prova torna, passi 1
+01-01 00:12:21.423  3176  3176 I Choreographer: Skipped 184 frames!  The application may be doing too much work on its main thread.
+01-01 00:12:21.892  5120  5120 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+01-01 00:12:22.962  3176  3176 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+01-01 00:12:23.757  3176  3176 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+01-01 00:12:25.106  3176  3176 I Choreographer: Skipped 62 frames!  The application may be doing too much work on its main thread.
+01-01 00:12:25.460  3176  3176 I navigatore: auto: prova proposta, passi 1
+01-01 00:12:26.367  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:12:26.367  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=70 ]
+01-01 00:12:30.711  3176  3176 I Choreographer: Skipped 213 frames!  The application may be doing too much work on its main thread.
+01-01 00:12:31.339  3176  3176 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+01-01 00:12:33.233  3176  3176 I Choreographer: Skipped 112 frames!  The application may be doing too much work on its main thread.
+01-01 00:12:33.238  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:12:33.238  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=12 ]
+01-01 00:12:34.557  3176  3176 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+01-01 00:12:36.017  3176  3176 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+01-01 00:12:36.860  3176  3176 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+01-01 00:12:37.597  3176  3176 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
+01-01 00:12:40.609  3176  3176 I Choreographer: Skipped 179 frames!  The application may be doing too much work on its main thread.
+01-01 00:12:40.619  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:12:40.621  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=39 ]
+01-01 00:12:41.757  3176  3176 I Choreographer: Skipped 65 frames!  The application may be doing too much work on its main thread.
+01-01 00:12:43.660  3176  3176 I Choreographer: Skipped 54 frames!  The application may be doing too much work on its main thread.
+01-01 00:12:44.292  3176  3176 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+01-01 00:12:45.680  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:12:45.680  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=43 ]
+01-01 00:12:47.789  3176  3176 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+01-01 00:12:48.367  3176  3176 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+01-01 00:12:48.797   573   956 I MediaFocusControl: requestAudioFocus() from uid/pid 1010204/3176 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@cc878ba callingPack=it.nav
+01-01 00:12:52.296  3176  3176 I navigatore: via:  Piazza di Porta Sant'Isaia
+01-01 00:12:55.300  3176  3176 I Choreographer: Skipped 387 frames!  The application may be doing too much work on its main thread.
+01-01 00:12:55.474  5120  5120 E CarApp.H.Tem: Error: [type: ANR_TIMEOUT, cause: null, debug msg: ANR API: ON_ALERT_CANCEL]
+01-01 00:12:55.475  5120  5120 E CarApp.H.Tem: Error: [type: ANR_TIMEOUT, cause: null, debug msg: ANR API: ON_ALERT_DISMISS]
+01-01 00:12:55.495  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:12:55.497  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=42 ]
+01-01 00:12:55.511  5120  5120 E CarApp.H.Tem: Error: [type: ANR_TIMEOUT, cause: null, debug msg: ANR API: ON_STABLE_AREA_CHANGED]
+01-01 00:12:56.691  3176  3176 I Choreographer: Skipped 82 frames!  The application may be doing too much work on its main thread.
+01-01 00:13:00.101  3176  3176 I navigatore: auto: prova ferma, passi 1
+01-01 00:13:00.102  3176  3176 I Choreographer: Skipped 204 frames!  The application may be doing too much work on its main thread.
+01-01 00:13:00.104   573   594 W DisplayManagerService: Display DisplayDeviceInfo{"PartiOra": uniqueId="virtual:it.navigatore.italia,1010204,PartiOra,0", 1024 x 768, modeId 7, defaultModeId 7, supportedModes [{id=7, widt
+01-01 00:13:00.110   573   595 W DisplayManagerService: Display DisplayDeviceInfo{"CarAppService": uniqueId="virtual:it.navigatore.italia,1010204,CarAppService,0", 1024 x 672, modeId 6, defaultModeId 6, supportedModes [{
+01-01 00:13:00.110   573   595 W DisplayManagerService: Display DisplayDeviceInfo{"PartiOra": uniqueId="virtual:it.navigatore.italia,1010204,PartiOra,0", 1024 x 768, modeId 7, defaultModeId 7, supportedModes [{id=7, widt
+01-01 00:13:00.114   573   594 W DisplayManagerService: Display DisplayDeviceInfo{"PartiOra": uniqueId="virtual:it.navigatore.italia,1010204,PartiOra,0", 1024 x 768, modeId 7, defaultModeId 7, supportedModes [{id=7, widt
+01-01 00:13:00.115   573   595 W DisplayManagerService: Display DisplayDeviceInfo{"CarAppService": uniqueId="virtual:it.navigatore.italia,1010204,CarAppService,0", 1024 x 672, modeId 6, defaultModeId 6, supportedModes [{
+01-01 00:13:00.115   573   595 W DisplayManagerService: Display DisplayDeviceInfo{"PartiOra": uniqueId="virtual:it.navigatore.italia,1010204,PartiOra,0", 1024 x 768, modeId 7, defaultModeId 7, supportedModes [{id=7, widt
+01-01 00:13:00.119   573   595 W DisplayManagerService: Display DisplayDeviceInfo{"CarAppService": uniqueId="virtual:it.navigatore.italia,1010204,CarAppService,0", 1024 x 672, modeId 6, defaultModeId 6, supportedModes [{
+01-01 00:13:00.119   573   595 W DisplayManagerService: Display DisplayDeviceInfo{"PartiOra": uniqueId="virtual:it.navigatore.italia,1010204,PartiOra,0", 1024 x 768, modeId 7, defaultModeId 7, supportedModes [{id=7, widt
+01-01 00:13:00.724  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:13:00.725  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=28 ]
+01-01 00:13:03.100  3176  3176 I Choreographer: Skipped 174 frames!  The application may be doing too much work on its main thread.
+01-01 00:13:04.876  3176  3176 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
+01-01 00:13:06.231  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:13:06.232  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=36 ]
+01-01 00:13:06.259  3176  3176 I Choreographer: Skipped 44 frames!  The application may be doing too much work on its main thread.
+01-01 00:13:09.731  3176  3176 I Choreographer: Skipped 207 frames!  The application may be doing too much work on its main thread.
+01-01 00:13:10.142  3176  3176 I navigatore: via:  Viale Giovanni Vicini
+01-01 00:13:13.162  5120  5390 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:13:13.163  5120  5390 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=8 ]
+01-01 00:13:13.190  3176  3176 I Choreographer: Skipped 207 frames!  The application may be doing too much work on its main thread.
+01-01 00:13:13.462  3176  3176 I navigatore: auto: prova di:quanto_manca, passi 1
+01-01 00:13:13.493   573  2089 I MediaFocusControl: requestAudioFocus() from uid/pid 1010204/3176 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@cc878ba callingPack=it.nav
+01-01 00:13:14.198  3176  3176 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+01-01 00:13:15.473  3176  3176 I Choreographer: Skipped 45 frames!  The application may be doing too much work on its main thread.
+01-01 00:13:19.074  5120  5120 I Choreographer: Skipped 73 frames!  The application may be doing too much work on its main thread.
+01-01 00:13:19.716  3176  3176 I Choreographer: Skipped 132 frames!  The application may be doing too much work on its main thread.
+01-01 00:13:22.181  3176  3176 I Choreographer: Skipped 147 frames!  The application may be doing too much work on its main thread.
+01-01 00:13:22.198  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:13:22.198  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=50 ]
+01-01 00:13:22.993  3176  3176 I Choreographer: Skipped 47 frames!  The application may be doing too much work on its main thread.
+01-01 00:13:24.439  3176  3176 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+01-01 00:13:25.112  3176  3176 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+01-01 00:13:25.694  3176  3176 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+01-01 00:13:26.877  3176  3176 I Choreographer: Skipped 47 frames!  The application may be doing too much work on its main thread.
+01-01 00:13:27.242  5120  6619 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:13:27.246  5120  6619 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=27 ]
+01-01 00:13:28.361  3176  3176 I Choreographer: Skipped 43 frames!  The application may be doing too much work on its main thread.
+01-01 00:13:28.744  3176  3176 I navigatore: auto: prova di:segnala_un_autovelox, passi 1
+01-01 00:13:29.460  3176  3176 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
+01-01 00:13:34.023  3176  3176 I Choreographer: Skipped 201 frames!  The application may be doing too much work on its main thread.
+01-01 00:13:34.679  3176  3176 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+01-01 00:13:37.679  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:13:37.679  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=37 ]
+01-01 00:13:37.783  3176  3176 I Choreographer: Skipped 185 frames!  The application may be doing too much work on its main thread.
+01-01 00:13:38.382  3176  3176 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+01-01 00:13:39.874  3176  3176 I Choreographer: Skipped 62 frames!  The application may be doing too much work on its main thread.
+01-01 00:13:40.963  3176  3176 I Choreographer: Skipped 61 frames!  The application may be doing too much work on its main thread.
+01-01 00:13:42.201  3176  3176 I Choreographer: Skipped 43 frames!  The application may be doing too much work on its main thread.
+01-01 00:13:42.943  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:13:42.943  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=48 ]
+01-01 00:13:43.781  3176  3176 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+01-01 00:13:43.788   573  1867 I MediaFocusControl: requestAudioFocus() from uid/pid 1010204/3176 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@cc878ba callingPack=it.nav
+01-01 00:13:44.509  3176  3176 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
+01-01 00:13:49.245  5120  5392 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:13:49.245  5120  5392 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=27 ]
+01-01 00:13:49.247  3176  3176 I Choreographer: Skipped 206 frames!  The application may be doing too much work on its main thread.
+01-01 00:13:50.076  3176  3176 I Choreographer: Skipped 49 frames!  The application may be doing too much work on its main thread.
+01-01 00:13:53.040  3176  3176 I navigatore: auto: prova velox, passi 1
+01-01 00:13:53.043  3176  3176 I Choreographer: Skipped 177 frames!  The application may be doing too much work on its main thread.
+01-01 00:13:55.578  5120  5319 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:13:55.578  5120  5319 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=10 ]
+01-01 00:13:55.578  3176  3176 I Choreographer: Skipped 151 frames!  The application may be doing too much work on its main thread.
+01-01 00:13:57.246  3176  3176 I Choreographer: Skipped 51 frames!  The application may be doing too much work on its main thread.
+01-01 00:13:57.870  3176  3176 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+01-01 00:14:01.977  3176  3176 I Choreographer: Skipped 202 frames!  The application may be doing too much work on its main thread.
+01-01 00:14:03.228  3176  3176 I Choreographer: Skipped 74 frames!  The application may be doing too much work on its main thread.
+01-01 00:14:03.278  5120  5319 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:14:03.278  5120  5319 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=32 ]
+01-01 00:14:04.023  3176  3176 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+01-01 00:14:04.593  3176  3176 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+01-01 00:14:05.429  3176  3176 I Choreographer: Skipped 49 frames!  The application may be doing too much work on its main thread.
+01-01 00:14:05.967  3176  3176 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+01-01 00:14:07.042  3176  3176 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+01-01 00:14:07.814  3176  3176 I Choreographer: Skipped 45 frames!  The application may be doing too much work on its main thread.
+01-01 00:14:08.614  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:14:08.614  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=26 ]
+01-01 00:14:08.622  3176  3176 I Choreographer: Skipped 47 frames!  The application may be doing too much work on its main thread.
+01-01 00:14:11.604  3176  3176 I navigatore: auto: prova sosta, passi 1
+01-01 00:14:11.619   573  2778 I MediaFocusControl: requestAudioFocus() from uid/pid 1010204/3176 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@cc878ba callingPack=it.nav
+01-01 00:14:11.628  3176  3176 I Choreographer: Skipped 179 frames!  The application may be doing too much work on its main thread.
+01-01 00:14:12.734  3176  3176 I navigatore: ricalcolo in rete in 1128 ms, 3020 m
+01-01 00:14:12.742   573  2087 I MediaFocusControl: requestAudioFocus() from uid/pid 1010204/3176 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@cc878ba callingPack=it.nav
+01-01 00:14:13.470   573  2087 I MediaFocusControl: requestAudioFocus() from uid/pid 1010204/3176 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@cc878ba callingPack=it.nav
+01-01 00:14:13.779  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:14:13.781  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=23 ]
+01-01 00:14:17.116  3176  3176 I Choreographer: Skipped 198 frames!  The application may be doing too much work on its main thread.
+01-01 00:14:18.584  3176  3176 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+01-01 00:14:19.214  3176  3176 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+01-01 00:14:19.233  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:14:19.245  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=25 ]
+01-01 00:14:19.857  3176  3176 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+01-01 00:14:20.674  3176  3176 I Choreographer: Skipped 47 frames!  The application may be doing too much work on its main thread.
+01-01 00:14:25.262  3176  3176 I Choreographer: Skipped 63 frames!  The application may be doing too much work on its main thread.
+01-01 00:14:28.323  5120  5319 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:14:28.323  5120  5319 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=49 ]
+01-01 00:14:28.326  3176  3176 I Choreographer: Skipped 183 frames!  The application may be doing too much work on its main thread.
+01-01 00:14:30.972   573   594 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{9b31281 u10 it.navigatore.italia/androidx.car.app.activity.CarAppActivity} t1000007}
+01-01 00:14:34.025  3176  3176 I Choreographer: Skipped 203 frames!  The application may be doing too much work on its main thread.
+01-01 00:14:34.839  3176  3176 I Choreographer: Skipped 48 frames!  The application may be doing too much work on its main thread.
+01-01 00:14:35.250  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:14:35.250  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=26 ]
+01-01 00:14:35.774  3176  3176 I navigatore: via:  Piazza di Porta San Felice
+01-01 00:14:37.838  3176  3176 I Choreographer: Skipped 154 frames!  The application may be doing too much work on its main thread.
+01-01 00:14:38.881   573  1792 I ActivityTaskManager: START u10 {flg=0x10000000 cmp=it.navigatore.italia/androidx.car.app.activity.CarAppActivity} from uid 2000
+01-01 00:14:39.121  3176  3176 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+01-01 00:14:39.140  5120  5319 I CarApp.H.Ser: RendererServiceBinder.performHandshake: ComponentInfo{it.navigatore.italia/it.navigatore.italia.AutoService}, appLatestApiLevel: 8, chosen api level: 7
+01-01 00:14:39.166  5120  6619 I CarApp.H.Ser: RendererServiceBinder.initialize: ComponentInfo{it.navigatore.italia/it.navigatore.italia.AutoService} 0/52749507
+01-01 00:14:39.189  5120  6619 I CarApp.H.Ser: RendererServiceBinder.onNewIntent: ComponentInfo{it.navigatore.italia/it.navigatore.italia.AutoService}
+01-01 00:14:39.815   573   591 W ziparchive: Unable to open '/data/app/~~AQs_ysToQz4meEcEyNQSgA==/it.navigatore.italia-R18A8mj3J88qVe4st4Fvvw==/base.dm': No such file or directory
+01-01 00:14:39.833  3176  3176 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+01-01 00:14:39.840  2243  2243 V RotaryController: onAccessibilityEvent: EventType: TYPE_WINDOW_STATE_CHANGED; EventTime: 476129; PackageName: it.navigatore.italia; MovementGranularity: 0; Action: 0; ContentChangeTypes: 
+01-01 00:14:40.343  5120  6619 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:14:40.343  5120  6619 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=11 ]
+01-01 00:14:40.348  2243  2243 V RotaryController: event source: android.view.accessibility.AccessibilityNodeInfo@80006cd1; boundsInParent: Rect(0, 0 - 1024, 768); boundsInScreen: Rect(0, 0 - 1024, 768); packageName: it.
+01-01 00:14:40.619   573   594 W DisplayManagerService: Display DisplayDeviceInfo{"PartiOra": uniqueId="virtual:it.navigatore.italia,1010204,PartiOra,0", 1024 x 768, modeId 7, defaultModeId 7, supportedModes [{id=7, widt
+01-01 00:14:40.624   573   595 W DisplayManagerService: Display DisplayDeviceInfo{"CarAppService": uniqueId="virtual:it.navigatore.italia,1010204,CarAppService,0", 1024 x 672, modeId 6, defaultModeId 6, supportedModes [{
+01-01 00:14:40.624   573   595 I DisplayDevice: [7] Layerstack set to -1 for virtual:it.navigatore.italia,1010204,PartiOra,0
+01-01 00:14:40.624   573   595 W DisplayManagerService: Display DisplayDeviceInfo{"PartiOra": uniqueId="virtual:it.navigatore.italia,1010204,PartiOra,0", 1024 x 768, modeId 7, defaultModeId 7, supportedModes [{id=7, widt
+01-01 00:14:40.644  2243  2243 V RotaryController: onAccessibilityEvent: EventType: TYPE_WINDOW_STATE_CHANGED; EventTime: 477250; PackageName: it.navigatore.italia; MovementGranularity: 0; Action: 0; ContentChangeTypes: 
+01-01 00:14:40.704  2243  2243 V RotaryController: event source: android.view.accessibility.AccessibilityNodeInfo@80006cd1; boundsInParent: Rect(0, 0 - 1024, 768); boundsInScreen: Rect(0, 0 - 1024, 768); packageName: it.
+01-01 00:14:40.750   573   594 W DisplayManagerService: Display DisplayDeviceInfo{"PartiOra": uniqueId="virtual:it.navigatore.italia,1010204,PartiOra,0", 1024 x 768, modeId 7, defaultModeId 7, supportedModes [{id=7, widt
+01-01 00:14:40.751   573   595 W DisplayManagerService: Display DisplayDeviceInfo{"CarAppService": uniqueId="virtual:it.navigatore.italia,1010204,CarAppService,0", 1024 x 672, modeId 6, defaultModeId 6, supportedModes [{
+01-01 00:14:40.751   573   595 I DisplayDevice: [7] Layerstack set to 7 for virtual:it.navigatore.italia,1010204,PartiOra,0
+01-01 00:14:40.751   573   595 W DisplayManagerService: Display DisplayDeviceInfo{"PartiOra": uniqueId="virtual:it.navigatore.italia,1010204,PartiOra,0", 1024 x 768, modeId 7, defaultModeId 7, supportedModes [{id=7, widt
+01-01 00:14:43.618  3176  3176 I Choreographer: Skipped 171 frames!  The application may be doing too much work on its main thread.
+01-01 00:14:44.609  3176  3176 I Choreographer: Skipped 59 frames!  The application may be doing too much work on its main thread.
+01-01 00:14:47.669  5120  5120 I Choreographer: Skipped 187 frames!  The application may be doing too much work on its main thread.
+01-01 00:14:48.102  3176  3176 I Choreographer: Skipped 209 frames!  The application may be doing too much work on its main thread.
+01-01 00:14:48.251   573  2087 D CoreBackPreview: Window{d91d57 u10 it.navigatore.italia/androidx.car.app.activity.CarAppActivity}: Setting back callback null
+01-01 00:14:48.252   573  2087 W InputManager-JNI: Input channel object 'd91d57 it.navigatore.italia/androidx.car.app.activity.CarAppActivity (client)' was disposed without first being removed with the input manager!
+01-01 00:14:48.252   573  2087 W InputManager-JNI: Input channel object 'Embedded{-it.navigatore.italia/androidx.car.app.activity.CarAppActivity} (client)' was disposed without first being removed with the input manager!
+01-01 00:14:48.252   573  2087 W InputManager-JNI: Input channel object 'Embedded{-it.navigatore.italia/androidx.car.app.activity.CarAppActivity} (client)' was disposed without first being removed with the input manager!
+01-01 00:14:48.371  5120  5319 I CarApp.H.Ser: RendererServiceBinder.performHandshake: ComponentInfo{it.navigatore.italia/it.navigatore.italia.AutoService}, appLatestApiLevel: 8, chosen api level: 7
+01-01 00:14:48.372  5120  5319 I CarApp.H.Ser: RendererServiceBinder.initialize: ComponentInfo{it.navigatore.italia/it.navigatore.italia.AutoService} 0/52749507
+01-01 00:14:48.372  5120  5319 I CarApp.H.Ser: RendererServiceBinder.onNewIntent: ComponentInfo{it.navigatore.italia/it.navigatore.italia.AutoService}
+01-01 00:14:48.384   573  2773 D CoreBackPreview: Window{4867873 u10 it.navigatore.italia/androidx.car.app.activity.CarAppActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvoked
+01-01 00:14:48.712   573  2773 I WindowManager: finishDrawing of relaunch: Window{4867873 u10 it.navigatore.italia/androidx.car.app.activity.CarAppActivity} 1201ms
+01-01 00:14:48.777   573   595 I WindowManager: Screen frozen for +4s296ms due to Window{4867873 u10 it.navigatore.italia/androidx.car.app.activity.CarAppActivity}
+01-01 00:14:48.783  5120  5319 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:14:48.783  5120  5319 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=25 ]
+01-01 00:14:48.957  2243  2243 V RotaryController: onAccessibilityEvent: EventType: TYPE_WINDOW_STATE_CHANGED; EventTime: 485073; PackageName: it.navigatore.italia; MovementGranularity: 0; Action: 0; ContentChangeTypes: 
+01-01 00:14:49.053  5120  5120 I Choreographer: Skipped 82 frames!  The application may be doing too much work on its main thread.
+01-01 00:14:49.493  3176  3176 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+01-01 00:14:49.922  2243  2243 V RotaryController: event source: android.view.accessibility.AccessibilityNodeInfo@80006cdc; boundsInParent: Rect(0, 0 - 1024, 768); boundsInScreen: Rect(0, 0 - 1024, 768); packageName: it.
+01-01 00:14:50.985   573   594 W DisplayManagerService: Display DisplayDeviceInfo{"PartiOra": uniqueId="virtual:it.navigatore.italia,1010204,PartiOra,0", 1024 x 768, modeId 7, defaultModeId 7, supportedModes [{id=7, widt
+01-01 00:14:50.987  3176  3176 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+01-01 00:14:50.991   573   595 W DisplayManagerService: Display DisplayDeviceInfo{"CarAppService": uniqueId="virtual:it.navigatore.italia,1010204,CarAppService,0", 1024 x 672, modeId 6, defaultModeId 6, supportedModes [{
+01-01 00:14:50.991   573   595 I DisplayDevice: [7] Layerstack set to -1 for virtual:it.navigatore.italia,1010204,PartiOra,0
+01-01 00:14:50.991   573   595 W DisplayManagerService: Display DisplayDeviceInfo{"PartiOra": uniqueId="virtual:it.navigatore.italia,1010204,PartiOra,0", 1024 x 768, modeId 7, defaultModeId 7, supportedModes [{id=7, widt
+01-01 00:14:51.149   573   594 W DisplayManagerService: Display DisplayDeviceInfo{"PartiOra": uniqueId="virtual:it.navigatore.italia,1010204,PartiOra,0", 1024 x 768, modeId 7, defaultModeId 7, supportedModes [{id=7, widt
+01-01 00:14:51.161   573   595 W DisplayManagerService: Display DisplayDeviceInfo{"CarAppService": uniqueId="virtual:it.navigatore.italia,1010204,CarAppService,0", 1024 x 672, modeId 6, defaultModeId 6, supportedModes [{
+01-01 00:14:51.161   573   595 I DisplayDevice: [7] Layerstack set to 7 for virtual:it.navigatore.italia,1010204,PartiOra,0
+01-01 00:14:51.161   573   595 W DisplayManagerService: Display DisplayDeviceInfo{"PartiOra": uniqueId="virtual:it.navigatore.italia,1010204,PartiOra,0", 1024 x 768, modeId 7, defaultModeId 7, supportedModes [{id=7, widt
+01-01 00:14:53.987  3176  3176 I Choreographer: Skipped 170 frames!  The application may be doing too much work on its main thread.
+01-01 00:14:54.983  3176  3176 I Choreographer: Skipped 54 frames!  The application may be doing too much work on its main thread.
+01-01 00:14:54.985  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:14:54.985  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=36 ]
+01-01 00:14:56.819  3176  3176 I navigatore: via:  Viale Antonio Silvani
+01-01 00:14:58.756  3176  3176 I Choreographer: Skipped 160 frames!  The application may be doing too much work on its main thread.
+01-01 00:14:59.412  3176  3176 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+01-01 00:15:00.622  3176  3176 I Choreographer: Skipped 45 frames!  The application may be doing too much work on its main thread.
+01-01 00:15:00.652  5120  5120 I CarApp.H: App: [it.navigatore.italia/.AutoService] app info: [Library version: [1.8.0] Min Car Api Level: [5] Latest Car App Api Level: [8]] Host min api: [1]  Host max api: [7] [CONTEXT 
+01-01 00:15:00.652  5120  5120 D CarApp.H: App: [it.navigatore.italia/.AutoService], Host negotiated api: [7] [CONTEXT ratelimit_period="5 SECONDS" skipped=32 ]
+01-01 00:15:01.417  3176  3176 I Choreographer: Skipped 45 frames!  The application may be doing too much work on its main thread.
