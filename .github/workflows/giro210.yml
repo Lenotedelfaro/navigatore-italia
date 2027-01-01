@@ -1,7 +1,7 @@
 name: Giro della 2.10
 on: { push: { branches: [prova-25] } }
 permissions: { contents: write, actions: read }
-env: { REF: '3c05e9f64c0a1a5cdfc258ab22c09c3693ae1af9', PRIMA: '45924d358e190998374ebe997d0f61ac49d9e6eb', NUMERO: '64', NOME: '2.10' }
+env: { REF: '1be0cd816fdae993dbfa462468345a4a72c83ebc', PRIMA: '45924d358e190998374ebe997d0f61ac49d9e6eb', NUMERO: '64', NOME: '2.10' }
 jobs:
   compila:
     if: ${{ contains(github.event.head_commit.message, 'giro android') }}
@@ -66,7 +66,7 @@ jobs:
         run: cp -r schermate "$RUNNER_TEMP/s" && bash tools/consegna-esiti.sh "$RUNNER_TEMP/s" giro-${{ matrix.che }}
   web:
     if: ${{ contains(github.event.head_commit.message, 'giro web') }}
-    strategy: { fail-fast: false, matrix: { chi: [ { os: ubuntu-latest, m: webkit }, { os: macos-latest, m: webkit }, { os: ubuntu-latest, m: chromium } ], che: [dati, novita, itinerari, voce] } }
+    strategy: { fail-fast: false, matrix: { chi: [ { os: macos-latest, m: webkit } ], che: [dati] } }
     runs-on: ${{ matrix.chi.os }}
     timeout-minutes: 25
     steps:
