@@ -22,6 +22,6 @@ adb shell am force-stop $A; adb shell am start -W -n $A/.MainActivity > /dev/nul
 for g in luoghi statistiche storico garage veicoli app; do apri --es fase pagina --es pagina $g; sleep 16; foto 7-$g; done
 apri --es fase itinerari --ez lungo true; sleep 50; foto 8-itinerari; apri --es fase guida; sleep 70; foto 9-guida
 adb logcat -d | grep -iE "AndroidRuntime|FATAL|navigatore" | tail -300 > schermate/registro.txt; adb logcat -b crash -d | tail -80 > schermate/chiusura.txt
-grep -q "versionCode=62 " schermate/versioni.txt && grep -q "versionName=2.9" schermate/versioni.txt || { echo "NO la 2.9 non si è installata"; exit 1; }
+grep -q "versionCode=63 " schermate/versioni.txt && grep -q "versionName=2.9.1" schermate/versioni.txt || { echo "NO la 2.9.1 non si è installata"; exit 1; }
 grep -q "Casa di prova" schermate/dati-dopo.txt || grep -qE ":[1-9]" schermate/dati-dopo.txt || { echo "NO i luoghi non ci sono più"; exit 1; }
 grep -q "$A" schermate/chiusura.txt && { echo "NO l'app si è chiusa da sola"; exit 1; }; echo "SI aggiornata e dati al loro posto"
