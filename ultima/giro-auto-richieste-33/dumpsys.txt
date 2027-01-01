@@ -1,3 +1,2 @@
-SERVICE it.navigatore.italia/.AutoService 5b2df8a pid=3327 user=10
-  Client:
-    nothing to dump
+No services match: it.navigatore.italia/.AutoService
+Use -h for help.
