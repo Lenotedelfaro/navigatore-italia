@@ -3,5 +3,11 @@ SI si entra e si vedono gli amici inventati
 SI riaprendo si resta dentro, senza i tasti di Drive
 SI la richiesta di un'altra app mostra gli itinerari
 SI in guida, una nuova richiesta mostra i nuovi itinerari
+NO non trovo Esci
+NO non trovo Esci e togli i dati da qui
+NO avviso all'uscita
+NO non trovo Togli lo stesso
+NO non trovo Tocca di nuovo: questi dati si perdono
+NO dati tolti
 SI tolto il file, l'accesso di prova non c'è più
 SI nessuna chiusura
