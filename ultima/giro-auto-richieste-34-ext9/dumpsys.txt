@@ -1,0 +1,3 @@
+SERVICE it.navigatore.italia/.AutoService f48b1ac pid=3621 user=10
+  Client:
+    nothing to dump
