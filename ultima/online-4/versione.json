@@ -1,16 +1,16 @@
 {
- "codice": 64,
- "nome": "2.10",
+ "codice": 65,
+ "nome": "2.11",
  "contenuti": 0,
  "data": "2027-01-01",
- "novita": "Viaggi, chilometri e statistiche nel tuo Google Drive, se lo scegli; nel profilo il conto di quello che è salvato; un solo file con tutti i tuoi dati, manutenzioni comprese. Se arrivi dalla 2.3 trovi anche spese del veicolo, costi prima di partire, più itinerari, punti sulla mappa, curve strette e assistente a voce.",
+ "novita": "Da fermo, senza un percorso, l'auto e la mappa restano immobili. Aprendo l'app la mappa parte subito da dove sei. La ricerca aspetta che tu abbia finito di scrivere. Su Android Auto si può chiedere una destinazione anche mentre si guida.",
  "file": {
   "app-arm64-v8a.apk": {
-   "sha256": "a55d357b49195eddedf219491ff71eccdbec69e71810e0fcbfe2a8ae335745f3",
+   "sha256": "8d646048a7e6d13b4e7dbc2380761842b3bbae9a1cde147fb1dfbb2a4aeb38b4",
    "byte": 42048313
   },
   "app-armeabi-v7a.apk": {
-   "sha256": "909b793a26ddd60589011d3a0869b25dffab8f2f755af9a4f5d15f2509c2f98e",
+   "sha256": "2ce88f0c7f9d665c8d1bd1c36aa8ef5f13799ff0fb6a4c07b8f5bdb5f017cf7b",
    "byte": 37071683
   }
  }
