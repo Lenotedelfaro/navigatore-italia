@@ -31,7 +31,9 @@ jobs:
           cd /d %USERPROFILE%\codice
           (echo SI& echo PROVA) > %TEMP%\risposte.txt
           call compila-windows.bat < %TEMP%\risposte.txt > %USERPROFILE%\uscita.txt 2>&1
+          set E=%ERRORLEVEL%
           type %USERPROFILE%\uscita.txt
+          exit /b %E%
       - name: Mac
         if: runner.os == 'macOS'
         shell: bash
