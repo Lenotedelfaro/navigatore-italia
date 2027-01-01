@@ -1,0 +1,90 @@
+name: Giro della 2.10
+on: { push: { branches: [prova-25] } }
+permissions: { contents: write }
+env: { REF: '3c05e9f64c0a1a5cdfc258ab22c09c3693ae1af9', PRIMA: '45924d358e190998374ebe997d0f61ac49d9e6eb', NUMERO: '64', NOME: '2.10' }
+jobs:
+  compila:
+    if: ${{ contains(github.event.head_commit.message, 'giro android') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env: { TOKEN: '${{ github.token }}', GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: officina }
+      - uses: actions/checkout@v4
+        with: { ref: '${{ env.REF }}', path: app }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { cache-read-only: false }
+      - name: Compila l'app del sito e quella del Play
+        run: |
+          set -o pipefail; F="$RUNNER_TEMP/f"; mkdir -p "$F" uscita prove; cd app; git log --oneline -1 | tee "$F/commit.txt"
+          ./gradlew :app:assembleSitoRelease :app:bundlePlayRelease --stacktrace 2>&1 | tee compila.log || { grep -E '^e: |error:|FAILURE|What went wrong|Could not|Execution failed|Missing class' -A2 compila.log | cut -c1-400 | head -150 > "$F/errori.txt"; cd ..; bash officina/tools/consegna-esiti.sh "$F" giro-compila; exit 1; }
+          cp app/build/outputs/bundle/playRelease/app-play-release.aab ../uscita/PartiOra.aab; cd app/build/outputs/apk/sito/release; for f in *.apk; do case $f in *arm64*) n=app-arm64-v8a;; *armeabi*) n=app-armeabi-v7a;; *) n=app-x86_64;; esac; cp "$f" "$GITHUB_WORKSPACE/uscita/$n.apk"; done; cd "$GITHUB_WORKSPACE"
+          B=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1); for f in uscita/*.apk; do echo "== $f"; $B/aapt2 dump badging $f | grep -E "^package|^application-label:|uses-permission" ; $B/zipalign -c -P 16 4 $f && echo allineato; $B/aapt2 dump xmltree --file AndroidManifest.xml $f > m.txt; grep -q EsitoInstallazione m.txt && echo ricevitore; done > "$F/pacchetti.txt" 2>&1
+          [ $(grep -c permission.REQUEST_INSTALL_PACKAGES "$F/pacchetti.txt") = 3 ] && [ $(grep -c ricevitore "$F/pacchetti.txt") = 3 ] || { echo 'NO manca il permesso di aggiornarsi' >> "$F/pacchetti.txt"; bash officina/tools/consegna-esiti.sh "$F" giro-compila; exit 1; }
+          curl -fsSL -o prove/bundletool.jar https://github.com/google/bundletool/releases/download/1.18.2/bundletool-all-1.18.2.jar; bash officina/tools/controlla-pacchetto.sh uscita/PartiOra.aab prove/bundletool.jar > "$F/controllo.txt" 2>&1 || true
+          keytool -genkeypair -keystore /tmp/u.p12 -storetype PKCS12 -storepass provaprova -alias a -keyalg RSA -keysize 2048 -dname CN=Prova -validity 30; java -jar prove/bundletool.jar build-apks --bundle=uscita/PartiOra.aab --output=prove/PartiOra.apks --ks=/tmp/u.p12 --ks-pass=pass:provaprova --ks-key-alias=a
+          (cd uscita && sha256sum *) > "$F/impronte.txt"; gh release delete bozza-2.10 -R $GITHUB_REPOSITORY --yes 2>/dev/null || true; gh release create bozza-2.10 uscita/*arm*.apk uscita/PartiOra.aab -R $GITHUB_REPOSITORY --draft --title "Bozza della 2.10" --notes "Bozza di lavoro, non pubblicata." > "$F/bozza.txt" 2>&1 || true
+          cp uscita/app-x86_64.apk prove/; bash officina/tools/consegna-esiti.sh "$F" giro-compila
+      - name: Le varianti per le prove, una più nuova e una con un finto Google
+        run: |
+          cd app && NUMERO=900000 ./gradlew :app:assembleSitoRelease -q && cp app/build/outputs/apk/sito/release/*x86_64*.apk ../prove/nuova.apk
+          K=app/src/main/java/it/navigatore/italia; sed -i 's#https://www.googleapis.com/\(drive\|upload\|oauth2\)#http://localhost:8097/\1#g; s#^    val attivo get() = .*#    val attivo get() = true#' $K/Conto.kt; python3 - <<'P'
+          import re
+          p='app/src/main/java/it/navigatore/italia/Conto.kt'; t=open(p).read(); i=t.index('    fun entra(a: Activity'); i=t.index('{\n',i)+2; t=t[:i]+'        if (true) { gettone = "prova-1"; preso = System.currentTimeMillis(); fatto(null); return }\n'+t[i:]; open(p,'w').write(t)
+          p='app/src/main/java/it/navigatore/italia/Aggiornamenti.kt'; t=open(p).read(); t=t.replace('https://www.lenotedelfaro.it/app/nav/','http://localhost:8095/'); open(p,'w').write(t)
+          P
+          git diff --stat; ./gradlew :app:assembleSitoRelease -q && cp app/build/outputs/apk/sito/release/*x86_64*.apk ../prove/drive.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: giro-prove, path: prove, retention-days: 1 }
+  prova:
+    needs: compila
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env: { TOKEN: '${{ github.token }}', GH_TOKEN: '${{ github.token }}' }
+    strategy: { fail-fast: false, matrix: { che: [migra23, migra291, amici, drive, play1, play4] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: giro-prove, path: prove }
+      - name: Prepara
+        run: |
+          pip install -q cryptography; mkdir -p sito; C=${{ matrix.che }}
+          keytool -genkeypair -keystore prova.p12 -storetype PKCS12 -storepass provaprova -alias a -keyalg EC -groupname secp256r1 -dname CN=Prova -validity 30
+          B=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1); firma() { $B/apksigner sign --ks prova.p12 --ks-pass pass:provaprova --out $2 $1; }
+          firma prove/app-x86_64.apk sito/Navigatore-Italia-emulatore.apk; firma prove/nuova.apk sito/nuova.apk; firma prove/drive.apk sito/drive.apk; cp prove/bundletool.jar prove/PartiOra.apks sito/
+          case $C in migra23) gh release download app -p Navigatore-Italia-emulatore.apk -O v.apk;; migra291) gh run download 53110652040 -n sito-63 -D v63; cp v63/app-x86_64.apk v.apk;; esac
+          case $C in migra*) $B/aapt2 dump badging v.apk | head -1; firma v.apk sito/vecchia.apk; python tools/aggiornamento.py sito/aggiornamento.zip 64 2.10 prova.p12 provaprova "Prova di aggiornamento" x86_64=sito/Navigatore-Italia-emulatore.apk;; amici) python tools/aggiornamento.py sito/aggiornamento.zip 900000 9.9 prova.p12 provaprova "Prova di aggiornamento" x86_64=sito/nuova.apk --contenuti 900000;; esac
+          case $C in migra*|amici) sh tools/prova/sito.sh;; drive) nohup python3 tools/prova/drive.py > drive.log 2>&1 & ;; play4) mkdir -p offline && cd offline; for n in nord-est.pmtiles nord-est.db; do curl -fsSL --retry 5 -O https://github.com/$GITHUB_REPOSITORY/releases/download/mappe/$n; done; curl -fsSL --retry 5 --retry-all-errors -O https://brouter.de/brouter/segments4/E10_N40.rd5 || true;; esac
+      - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        env: { PLAY: "${{ startsWith(matrix.che, 'play') && '1' || '' }}", PARTE: "${{ matrix.che == 'play1' && '1' || matrix.che == 'play4' && '4' || '2' }}" }
+        with: { api-level: 34, target: google_apis, arch: x86_64, profile: pixel_6, ram-size: 6144M, cores: 4, disk-size: 9G, disable-animations: true, emulator-options: '-no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none', script: "sh tools/prova-${{ startsWith(matrix.che, 'migra') && 'migra' || matrix.che == 'drive' && 'drive' || 'app' }}.sh" }
+      - if: always()
+        run: cp -r schermate "$RUNNER_TEMP/s" && bash tools/consegna-esiti.sh "$RUNNER_TEMP/s" giro-${{ matrix.che }}
+  web:
+    if: ${{ contains(github.event.head_commit.message, 'giro web') }}
+    strategy: { fail-fast: false, matrix: { chi: [ { os: ubuntu-latest, m: webkit }, { os: macos-latest, m: webkit }, { os: ubuntu-latest, m: chromium } ], che: [dati, novita, itinerari, voce] } }
+    runs-on: ${{ matrix.chi.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ env.REF }}', fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          T="$RUNNER_TEMP"; M=${{ matrix.chi.m }}; mkdir -p "$T/e/lav" "$T/f" "$T/prima"; git archive "$PRIMA" | tar x -C "$T/prima"
+          (cd "$T/e" && npm i --silent esbuild playwright && for k in 1 2 3; do npx playwright install --with-deps $M >/dev/null && break; done)
+          python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/e/partiora.html"; (cd "$T/prima" && python3 tools/file-unico.py "$T/e/node_modules/.bin/esbuild" "$T/e/prima.html"); cp tools/prova/web/*.mjs "$T/e/lav/"; cp -r web "$T/e/web"
+          cd "$T/e/lav"; export SW="$T/e/web/partiora-sw.js"; H="$T/e/partiora.html"
+          case ${{ matrix.che }} in
+            dati) node copia-drive.mjs $H "$T/f" $M > "$T/f/copia-drive.log" 2>&1 || true; for p in auto campi; do node $p.mjs $H "$T/f" $M > "$T/f/$p.log" 2>&1 || true; done; node ritorno.mjs $H "$GITHUB_WORKSPACE/server/privacy.html" "$T/f" $M > "$T/f/ritorno.log" 2>&1 || true;;
+            novita) for p in 1 2 3 4 5; do PARTE=$p node novita.mjs $H "$T/f" $M "$T/e/prima.html" "$T/prima/web/partiora-sw.js" > "$T/f/novita-$p.log" 2>&1 || true; done;;
+            itinerari) for p in 1 2 3 4 5 6 7 8 9 10 11 12; do mkdir -p "$T/f/$p"; PARTI=$p node itinerari.mjs $H "$T/f/$p" $M > "$T/f/itinerari-$p.log" 2>&1 || true; done;;
+            voce) for p in '1 2 5' '3 4'; do for q in $p; do PARTI=$q SCHERMO=390x844 FRASI="$GITHUB_WORKSPACE/tools" node voce.mjs $H "$T/f" $M > "$T/f/voce-$q.log" 2>&1 || true; done; done; for q in 1 2 3; do PARTI=$q SCHERMO=375x667 node curve.mjs $H "$T/f" $M > "$T/f/curve-$q.log" 2>&1 || true; done;;
+          esac
+      - if: always()
+        run: bash tools/consegna-esiti.sh "$RUNNER_TEMP/f" giro-${{ matrix.che }}-${{ matrix.chi.os }}-${{ matrix.chi.m }}
+        env: { TOKEN: '${{ github.token }}' }
