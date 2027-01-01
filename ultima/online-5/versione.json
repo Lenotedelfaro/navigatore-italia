@@ -1,17 +1,17 @@
 {
- "codice": 65,
- "nome": "2.11",
+ "codice": 66,
+ "nome": "2.12",
  "contenuti": 0,
  "data": "2027-01-01",
- "novita": "Da fermo, senza un percorso, l'auto e la mappa restano immobili. Aprendo l'app la mappa parte subito da dove sei. La ricerca aspetta che tu abbia finito di scrivere. Su Android Auto si può chiedere una destinazione anche mentre si guida.",
+ "novita": "Quando esci dal tuo account scegli se togliere i tuoi dati da questo telefono o lasciarli. Prima di toglierli controllo che siano nel tuo Google Drive. Se poi entra un altro account, i dati rimasti non passano a lui senza un sì.",
  "file": {
   "app-arm64-v8a.apk": {
-   "sha256": "8d646048a7e6d13b4e7dbc2380761842b3bbae9a1cde147fb1dfbb2a4aeb38b4",
-   "byte": 42048313
+   "sha256": "e7ace8f4ff48796f0020ab587a6fdd7e5be1bfed22af785629e081f70339c594",
+   "byte": 42064697
   },
   "app-armeabi-v7a.apk": {
-   "sha256": "2ce88f0c7f9d665c8d1bd1c36aa8ef5f13799ff0fb6a4c07b8f5bdb5f017cf7b",
-   "byte": 37071683
+   "sha256": "e1c59183f2b0796a6980a80ef0ba7294c44843603588e77685a159c6c624ae72",
+   "byte": 37088067
   }
  }
 }
