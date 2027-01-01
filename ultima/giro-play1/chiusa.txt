@@ -1,0 +1,1 @@
+01-01 08:59:01.075  7867  7867 I navigatore: chiusa [Via dei Felicini]: il percorso nuovo ci passa ancora, avviso: Attenzione: il percorso passa per una strada segnalata come non percorribile. Se puoi torna indietro: ricalcolo dal primo incrocio.
