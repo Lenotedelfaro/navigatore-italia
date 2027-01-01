@@ -1,6 +1,7 @@
 #!/bin/sh
 # Uscire dall'account Google: i dati si tolgono dal telefono solo quando sono su (un finto) Drive, e non passano a un altro account.
 sed -n '1,/^adb push/p' tools/prova-drive.sh | sed '$d' > testa.sh; . ./testa.sh
+apri() { adb shell am force-stop $A; adb shell am start -W -n $A/.MainActivity --ez prova true --es stile giorno --es notte mai "$@" > /dev/null; }
 adb root > /dev/null; sleep 4; "$ADB" wait-for-device; adb reverse tcp:8097 tcp:8097
 profilo() { apri --es fase pagina --es pagina profilo; sleep 12; }
 # quello che c'è davvero nei file dell'app: luoghi, viaggi, veicoli, spese, chilometri, account e padrone dei dati
@@ -26,7 +27,7 @@ prendi() { profilo; tocca "Riprendi i dati da un file"; sleep 6; for r in 1 2 3 
 entra() { profilo; tocca "Accedi con Google"; sleep 10; }
 salvali() { adb shell am force-stop $A; adb shell am start -W -n $A/.MainActivity > /dev/null; sleep 30; tocca "Sì, salvali nel mio Drive" 3 fermo; sleep 12; }
 VUOTO='luoghi 0 viaggi 0 veicoli 0 spese 0 km 0 conto - di -'
-fila; prendi 1; controlla qui "" "luoghi 1 viaggi 3 veicoli 1 spese 3 km 29 conto - di -" "dati di partenza"
+fila; "$ADB" get-state > /dev/null 2>&1 || { echo 'NO il telefono simulato si è spento da solo' | tee -a schermate/esito.txt; exit 1; }; prendi 1; controlla qui "" "luoghi 1 viaggi 3 veicoli 1 spese 3 km 29 conto - di -" "dati di partenza"
 entra; controlla qui "" "conto prova@example.com di prova@example.com" "entrato, e i dati hanno un padrone"
 # 1. viaggi e statistiche non sono su Drive: si dice, e si possono salvare prima di uscire
 profilo; tocca Esci; sleep 2; foto u1-scelta; testi | tee schermate/u1.txt | grep -q "Su questo telefono ci sono 3 viaggi, .* di statistiche, un veicolo con le sue spese e preferiti e destinazioni" && bene "la scelta dice che cosa c'è" || male "scelta"
