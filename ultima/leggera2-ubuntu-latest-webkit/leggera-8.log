@@ -1,8 +1,0 @@
-OK  con una sosta la sosta resta {"meta":"Bar di prova","finale":"Ferrara di prova","dopo":11987,"primo":3996,"dom":"Viaggio ripreso verso Ferrara di prova"} [9s]
-OK  una simulazione non si salva [21s]
-OK  dopo un’ora non si riprende [24s]
-OK  già arrivati non si riprende [11.43784880539338,44.6] [29s]
-OK  chi aveva scelto senza autostrade ci resta {"no":["tollRoads","motorways","unpavedRoads"]} [30s]
-OK  arrivati a destinazione non resta niente da riprendere [33s]
-OK  senza servizio la destinazione resta lì [34s]
-TUTTO BENE 7
