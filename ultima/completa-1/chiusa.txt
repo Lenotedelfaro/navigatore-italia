@@ -1,1 +1,1 @@
-01-01 00:16:13.542  8125  8125 I navigatore: chiusa [Via Cesare Battisti]: percorso nuovo di 4394 m, il tratto è evitato
+01-01 00:50:26.272  8415  8415 I navigatore: chiusa [Via Cesare Battisti]: percorso nuovo di 4393 m, il tratto è evitato
