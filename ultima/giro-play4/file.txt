@@ -1,7 +1,7 @@
 total 594448
-drwxrws--- 2 shell ext_data_rw      4096 2027-01-01 12:23 .
-drwxrws--- 3 shell ext_data_rw      4096 2027-01-01 12:23 ..
--rw-r--r-- 1 shell ext_data_rw  80658261 2027-01-01 12:21 E10_N40.rd5
--rw-r--r-- 1 shell ext_data_rw  67461120 2027-01-01 12:21 nord-est.db
--rw-r--r-- 1 shell ext_data_rw 460552324 2027-01-01 12:21 nord-est.pmtiles
+drwxrws--- 2 shell ext_data_rw      4096 2027-01-01 12:47 .
+drwxrws--- 3 shell ext_data_rw      4096 2027-01-01 12:47 ..
+-rw-r--r-- 1 shell ext_data_rw  80658261 2027-01-01 12:45 E10_N40.rd5
+-rw-r--r-- 1 shell ext_data_rw  67461120 2027-01-01 12:45 nord-est.db
+-rw-r--r-- 1 shell ext_data_rw 460552324 2027-01-01 12:45 nord-est.pmtiles
 connect: Network is unreachable
