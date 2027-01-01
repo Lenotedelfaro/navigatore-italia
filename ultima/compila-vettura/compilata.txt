@@ -1,6 +1,6 @@
 total 128764
--rw-r--r-- 1 runner runner 45223824 Jan  1 00:20 app-vettura-arm64-v8a-release.apk
--rw-r--r-- 1 runner runner 40247546 Jan  1 00:20 app-vettura-armeabi-v7a-release.apk
--rw-r--r-- 1 runner runner 46370457 Jan  1 00:20 app-vettura-x86_64-release.apk
-drwxr-xr-x 4 runner runner     4096 Jan  1 00:20 baselineProfiles
--rw-r--r-- 1 runner runner     1682 Jan  1 00:20 output-metadata.json
+-rw-r--r-- 1 runner runner 45223824 Jan  1 00:38 app-vettura-arm64-v8a-release.apk
+-rw-r--r-- 1 runner runner 40247546 Jan  1 00:38 app-vettura-armeabi-v7a-release.apk
+-rw-r--r-- 1 runner runner 46370457 Jan  1 00:38 app-vettura-x86_64-release.apk
+drwxr-xr-x 4 runner runner     4096 Jan  1 00:38 baselineProfiles
+-rw-r--r-- 1 runner runner     1682 Jan  1 00:38 output-metadata.json
