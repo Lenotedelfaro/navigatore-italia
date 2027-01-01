@@ -1,7 +1,7 @@
 OK  senza versioni nuove nessun avviso
 OK  si apre subito la copia che c’è
-NO  la barra cresce e non torna indietro: 37 41 64 77 81 85
-OK  poi dice che è pronta: PartiOra 9.1 è pronta Si apre in un attimo, i tuoi dati restano. Viaggi, chilometri e statistiche nel tuo Google Drive: li ritrovi su ogni dispositivo, se lo scegli Nel profilo il conto di quello che è salvato, manutenzioni comprese, accanto a quello che hai qui Un solo file con tutti i tuoi dati, da salvare e riprendere anche nell’app Android Più tardi Apri adesso
+OK  la barra cresce e non torna indietro: 24 27 32 35 37 41 77 81 85 89 93 97
+OK  poi dice che è pronta: PartiOra 9.1 è pronta Si apre in un attimo, i tuoi dati restano. Da fermo, senza un percorso, l’auto e la mappa restano immobili: prima si spostavano da sole di qualche metro La ricerca aspetta che tu abbia finito di scrivere: meno richieste in rete, stessi risultati Un accesso di prova, con persone inventate, per chi controlla l’app prima della pubblicazione Più tardi Apri adesso
 OK  con l’icona di PartiOra
 OK  l’avviso sta nello schermo
 OK  nascosto con in-guida
