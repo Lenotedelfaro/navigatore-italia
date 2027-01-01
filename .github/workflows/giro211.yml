@@ -101,6 +101,33 @@ jobs:
         with: { api-level: "${{ matrix.s == '33' && 33 || 34 }}", system-image-api-level: '${{ matrix.s }}', target: android-automotive, arch: x86_64, profile: automotive_1024p_landscape, ram-size: 6144M, cores: 4, disable-animations: true, emulator-options: '-no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none', script: 'PARTE=${{ matrix.parte }} sh tools/prova-auto.sh' }
       - if: always()
         run: cp -r schermate "$RUNNER_TEMP/s" && bash tools/consegna-esiti.sh "$RUNNER_TEMP/s" giro-auto-${{ matrix.parte }}-${{ matrix.s }}
+  sosta:
+    if: ${{ contains(github.event.head_commit.message, 'giro fermo') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env: { TOKEN: '${{ github.token }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: officina }
+      - uses: actions/checkout@v4
+        with: { ref: '${{ env.REF }}', path: app }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { cache-read-only: false }
+      - run: |
+          cd app; python3 - <<'P'
+          p='app/src/main/java/it/navigatore/italia/Motore.kt'; t=open(p).read(); a='        if (stimata) stimata = false\n        nuovaPosizione(la, lo, d, v, acc)\n'; assert t.count(a)==1
+          t=t.replace(a,'        android.util.Log.i("navigatore", "segnale ${l.provider} %.5f v %.1f acc %.0f, auto %.5f, ancorata ${fusione.ancorata}".format(java.util.Locale.ROOT, l.latitude, if (l.hasSpeed()) l.speed.toDouble() else -1.0, acc, la))\n'+a); open(p,'w').write(t)
+          P
+          ./gradlew :app:assembleSitoRelease -q; mkdir -p ../officina/sito; cp app/build/outputs/apk/sito/release/*x86_64*.apk /tmp/n.apk; cd ../officina; pip install -q pillow
+          keytool -genkeypair -keystore /tmp/p.p12 -storetype PKCS12 -storepass provaprova -alias a -keyalg EC -groupname secp256r1 -dname CN=Prova -validity 30; B=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1); $B/apksigner sign --ks /tmp/p.p12 --ks-pass pass:provaprova --out sito/Navigatore-Italia-emulatore.apk /tmp/n.apk
+      - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        env: { PARTE: sosta }
+        with: { working-directory: officina, api-level: 34, target: google_apis, arch: x86_64, profile: pixel_6, ram-size: 6144M, cores: 4, disk-size: 9G, disable-animations: true, emulator-options: '-no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none', script: 'sh tools/prova-accesso.sh' }
+      - if: always()
+        run: cd officina; cp -r schermate "$RUNNER_TEMP/s" && bash tools/consegna-esiti.sh "$RUNNER_TEMP/s" giro-sosta
   riprova:
     if: ${{ contains(github.event.head_commit.message, 'riprova android') }}
     runs-on: ubuntu-latest

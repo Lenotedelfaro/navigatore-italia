@@ -43,12 +43,15 @@ foto('s0'); x=y=0; n=1
 for i in range(90):
     x=x*.9+(random.random()-.5)*9; y=y*.9+(random.random()-.5)*9; manda(12.4964+x/82900,41.9028+y/111320,random.random()*.4); time.sleep(.8)
     if i%15==14: foto(f's{n}'); n+=1
-for i in range(1,16): manda(12.4964,41.9028+i*8/111320,15.5); time.sleep(1)
-foto('s-via')
+print('parte alle',time.strftime('%H:%M:%S'))
+for i in range(1,31):
+    manda(12.4964,41.9028+i*10/111320,19.5); time.sleep(.9)
+    if i==10: foto('s-via10')
+print('fine alle',time.strftime('%H:%M:%S')); foto('s-via')
 from PIL import Image,ImageChops
 b=(60,420,660,1150); im=lambda k:Image.open(f'schermate/{k}.png').convert('RGB').crop(b)
 def diversi(p,q): d=ImageChops.difference(im(p),im(q)).convert('L').point(lambda z:255 if z>40 else 0); return sum(d.histogram()[255:])*100/(d.width*d.height)
-f=[diversi('s1',f's{k}') for k in range(2,n)]; v=diversi('s1','s-via'); print('punti cambiati da fermo, per cento:',' '.join(f'{z:.2f}' for z in f),'; in marcia:',f'{v:.1f}'); print('FERMA' if max(f)<1 and v>5 else 'SI MUOVE')
+f=[diversi('s1',f's{k}') for k in range(2,n)]; v=diversi('s1','s-via'); print('punti cambiati da fermo, per cento:',' '.join(f'{z:.2f}' for z in f),'; in marcia:',f'{v:.1f}'); print('dopo dieci secondi:',round(diversi('s1','s-via10'),1)); print('FERMA' if max(f)<1 and v>5 else 'SI MUOVE')
 P
 grep -q "^FERMA" schermate/sosta.txt && bene "auto e mappa immobili da fermi, poi ripartono" || male "auto ferma"
 fi
