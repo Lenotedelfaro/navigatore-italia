@@ -87,7 +87,7 @@ class SessioneAuto : Session() {
         navi.setNavigationManagerCallback(object : NavigationManagerCallback { override fun onStopNavigation() { m.termina() }; override fun onAutoDriveEnabled() { daSolo = true; if (m.guida == null && m.percorsi.isNotEmpty()) m.parti(true) } })
         m.assistente.orecchio.sorgente = MicrofonoAuto(carContext)::apri
         accendi(); segui(); leggi(i)
-        if (BuildConfig.FLAVOR == "vettura") { prova(i); app.registerReceiver(object : android.content.BroadcastReceiver() { override fun onReceive(c: android.content.Context, i: Intent) { if (lifecycle.currentState != androidx.lifecycle.Lifecycle.State.DESTROYED) prova(i) } }, android.content.IntentFilter("it.navigatore.italia.PROVA"), android.content.Context.RECEIVER_EXPORTED) }
+        if (BuildConfig.FLAVOR == "vettura") { prova(i); sentinella(); app.registerReceiver(object : android.content.BroadcastReceiver() { override fun onReceive(c: android.content.Context, i: Intent) { if (lifecycle.currentState != androidx.lifecycle.Lifecycle.State.DESTROYED) prova(i) } }, android.content.IntentFilter("it.navigatore.italia.PROVA"), android.content.Context.RECEIVER_EXPORTED) }
         android.util.Log.i("navigatore", "auto: collegata, livello $livello, ${carContext.hostInfo?.packageName}")
         return if (m.permesso()) CasaAuto(this) else PermessoAuto(this)
     }
@@ -184,6 +184,11 @@ class SessioneAuto : Session() {
         val t = Trip.Builder().addStep(passo(m, n), stima(s.toNext, if (s.remainingMeters > 1) s.remainingSeconds * s.toNext / s.remainingMeters else 0.0)); m.meta?.let { t.addDestination(Destination.Builder().setName(it.nome.ifEmpty { "Arrivo" }).build(), stima(s.remainingMeters, s.remainingSeconds)) }
         val via = m.viaDetta(); if (via.isNotEmpty()) t.setCurrentRoad(via); navi.updateTrip(t.build()) }
 }
+
+/** Solo nel simulatore dell'auto: se la schermata resta ferma per più di un secondo, scrive nel registro che cosa stava aspettando. */
+private fun SessioneAuto.sentinella() { Thread({ val capo = Looper.getMainLooper().thread; var n = 0
+    while (n < 3000) { n++; val fatto = AtomicBoolean(); filo.post { fatto.set(true) }; Thread.sleep(300); var da = 300
+        while (!fatto.get() && da < 20_000) { Thread.sleep(100); da += 100; if (da == 1200 || da == 2500 || da == 4500) android.util.Log.i("navigatore", "bloccato da $da ms: " + capo.stackTrace.take(16).joinToString(" < ") { it.className.substringAfterLast('.') + "." + it.methodName }) } } }, "sentinella").apply { isDaemon = true }.start() }
 
 /** Solo nel simulatore dell'auto: un passo alla volta, detto da chi fa le fotografie. Luoghi e veicolo sono inventati. */
 private fun SessioneAuto.prova(i: Intent) { val o = m.memoria; val che = i.getStringExtra("passo") ?: return; android.util.Log.i("navigatore", "auto: prova $che, passi $passi"); val firenze = Luogo("Firenze", "Piazza del Duomo", 43.7731, 11.2560); val fiera = Luogo("Fiera di Bologna", "Viale Aldo Moro, Bologna", 44.5100, 11.3600)

@@ -189,7 +189,7 @@ internal class PuntoAuto(s: SessioneAuto, private val x: Punti.Punto) : Schermat
 
 private fun euroCorti(x: Double) = if (x < 100) Parco.soldi(x) else "${Math.round(x)} €"
 /** «Consigliato, 2 h 32»: la durata la scrive l'auto, nella sua lingua. */
-private fun nomeETempo(v: Itinerari.Scelta, nome: String = v.nome): CharSequence = SpannableString("$nome, –").apply { setSpan(DurationSpan.create(maxOf(60L, v.x.r.seconds.toLong())), length - 1, length, Spanned.SPAN_INCLUSIVE_INCLUSIVE) }
+private fun nomeETempo(v: Itinerari.Scelta, nome: String = v.nome): CharSequence = SpannableString("$nome, –").apply { setSpan(DurationSpan.create(maxOf(1L, Math.round(v.x.r.seconds / 60.0)) * 60), length - 1, length, Spanned.SPAN_INCLUSIVE_INCLUSIVE) }
 /** Pedaggio e carburante separati, come nei riquadri del telefono. */
 private fun spese(l: List<Itinerari.Scelta>, v: Itinerari.Scelta, elettrica: Boolean): List<String> { val p = if (v.x.ped > 0) "Pedaggio ${euroCorti(v.x.ped)}" else if (v.x.r.toll) "Pedaggio non stimato" else "Senza pedaggio"; val c = if (v.x.tot.isNaN()) "" else (if (elettrica) "Corrente " else "Carburante ") + euroCorti(v.x.tot - v.x.ped); return if (l.none { it.x.ped > 0 || it.x.r.toll } && c.isEmpty()) listOf(Itinerari.inBreve(v.x.r, 34)) else listOf(p, c) }
 
