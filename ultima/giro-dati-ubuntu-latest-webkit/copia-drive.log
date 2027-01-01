@@ -1,6 +1,6 @@
 OK  senza il sì nessun viaggio va su Drive: navigatore.json, veicoli.json
 OK  dopo il sì ci sono viaggi e statistiche: 0.6 kB
-OK  il riscontro sul secondo telefono: Che cosa c’è nel tuo Google Drive Preferiti, casa e lavoro 1 Ultime destinazioni 0 Veicoli 1 Rifornimenti 1 Manutenzioni, bolli e revisioni 2 Viaggi nello storico 3 Strada nelle statistiche 29,0 km Controllato oggi alle 08:41. Tutto quello che vedi qui è anche nel tuo Drive.
+OK  il riscontro sul secondo telefono: Che cosa c’è nel tuo Google Drive Preferiti, casa e lavoro 1 Ultime destinazioni 0 Veicoli 1 Rifornimenti 1 Manutenzioni, bolli e revisioni 2 Viaggi nello storico 3 Strada nelle statistiche 29,0 km Controllato oggi alle 12:13. Tutto quello che vedi qui è anche nel tuo Drive.
 OK  il secondo telefono ritrova i viaggi: 1,2,3
 OK  e somma le statistiche: 29000
 OK  il primo riceve quelli del secondo: 1,2,3 29000
@@ -17,5 +17,5 @@ OK  la strada nuova arriva: 700
 OK  cancellare tutto vale per tutti e due
 OK  spenta la scelta, la copia si può cancellare e i preferiti restano
 OK  e non torna da sola
-OK  e il riscontro lo dice: Che cosa c’è nel tuo Google Drive Preferiti, casa e lavoro 1 Ultime destinazioni 0 Veicoli 1 Rifornimenti 1 Manutenzioni, bolli e revisioni 2 Viaggi nello storico 0, solo qui Strada nelle statistiche 0,7 km, solo qui Controllato oggi alle 08:42. Viaggi e strada per ora sono solo qui: accendi la scelta qui sopra per salvarli.
+OK  e il riscontro lo dice: Che cosa c’è nel tuo Google Drive Preferiti, casa e lavoro 1 Ultime destinazioni 0 Veicoli 1 Rifornimenti 1 Manutenzioni, bolli e revisioni 2 Viaggi nello storico 0, solo qui Strada nelle statistiche 0,7 km, solo qui Controllato oggi alle 12:13. Viaggi e strada per ora sono solo qui: accendi la scelta qui sopra per salvarli.
 TUTTO BENE
