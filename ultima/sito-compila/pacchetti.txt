@@ -1,6 +1,8 @@
 == uscita/app-arm64-v8a.apk
-package: name='it.navigatore.italia' versionCode='62' versionName='2.9' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+package: name='it.navigatore.italia' versionCode='63' versionName='2.9.1' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
 targetSdkVersion:'36'
+uses-permission: name='android.permission.REQUEST_INSTALL_PACKAGES'
+uses-permission: name='android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION'
 uses-permission: name='android.permission.INTERNET'
 uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
 uses-permission: name='android.permission.ACCESS_COARSE_LOCATION'
@@ -14,12 +16,16 @@ uses-permission: name='androidx.car.app.NAVIGATION_TEMPLATES'
 uses-permission: name='androidx.car.app.ACCESS_SURFACE'
 uses-permission: name='android.permission.ACCESS_WIFI_STATE'
 uses-permission: name='it.navigatore.italia.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+application-label:'PartiOra'
 native-code: 'arm64-v8a'
 allineato
-3927d7af05a043d9adc6b55575b460be81f22aa0e6c71fd271f656adfff555dd  uscita/app-arm64-v8a.apk
+ricevitore
+621c44ed58438fc5ef193340c995e162f71937057b4bd2a53ee48b88a87439f7  uscita/app-arm64-v8a.apk
 == uscita/app-armeabi-v7a.apk
-package: name='it.navigatore.italia' versionCode='62' versionName='2.9' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+package: name='it.navigatore.italia' versionCode='63' versionName='2.9.1' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
 targetSdkVersion:'36'
+uses-permission: name='android.permission.REQUEST_INSTALL_PACKAGES'
+uses-permission: name='android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION'
 uses-permission: name='android.permission.INTERNET'
 uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
 uses-permission: name='android.permission.ACCESS_COARSE_LOCATION'
@@ -33,12 +39,16 @@ uses-permission: name='androidx.car.app.NAVIGATION_TEMPLATES'
 uses-permission: name='androidx.car.app.ACCESS_SURFACE'
 uses-permission: name='android.permission.ACCESS_WIFI_STATE'
 uses-permission: name='it.navigatore.italia.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+application-label:'PartiOra'
 native-code: 'armeabi-v7a'
 allineato
-b673b580d13f38c7060806538c19b13b94412e95854c6484e1361dbefb9dc052  uscita/app-armeabi-v7a.apk
+ricevitore
+c0e463ebd0cc84b10d3e1587f9539489ae88727a735f7547b2611cf80d3cfb8b  uscita/app-armeabi-v7a.apk
 == uscita/app-x86_64.apk
-package: name='it.navigatore.italia' versionCode='62' versionName='2.9' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+package: name='it.navigatore.italia' versionCode='63' versionName='2.9.1' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
 targetSdkVersion:'36'
+uses-permission: name='android.permission.REQUEST_INSTALL_PACKAGES'
+uses-permission: name='android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION'
 uses-permission: name='android.permission.INTERNET'
 uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
 uses-permission: name='android.permission.ACCESS_COARSE_LOCATION'
@@ -52,6 +62,77 @@ uses-permission: name='androidx.car.app.NAVIGATION_TEMPLATES'
 uses-permission: name='androidx.car.app.ACCESS_SURFACE'
 uses-permission: name='android.permission.ACCESS_WIFI_STATE'
 uses-permission: name='it.navigatore.italia.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+application-label:'PartiOra'
 native-code: 'x86_64'
 allineato
-12eaef989a957a1bbd3b7168a864a9daa1df7ae581709d35176d31d9e160d04a  uscita/app-x86_64.apk
+ricevitore
+3117cf962cc11329ffce1ecfc149e468f22f338c97be4c1f9a31ec6abc9202dc  uscita/app-x86_64.apk
+== uscita/nav-arm64-v8a.apk
+package: name='it.navigatore.italia.nav' versionCode='63' versionName='2.9.1' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+targetSdkVersion:'36'
+uses-permission: name='android.permission.REQUEST_INSTALL_PACKAGES'
+uses-permission: name='android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+uses-permission: name='android.permission.ACCESS_COARSE_LOCATION'
+uses-permission: name='android.permission.ACCESS_FINE_LOCATION'
+uses-permission: name='android.permission.FOREGROUND_SERVICE'
+uses-permission: name='android.permission.FOREGROUND_SERVICE_LOCATION'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+uses-permission: name='android.permission.RECORD_AUDIO'
+uses-permission: name='android.permission.RECEIVE_BOOT_COMPLETED'
+uses-permission: name='androidx.car.app.NAVIGATION_TEMPLATES'
+uses-permission: name='androidx.car.app.ACCESS_SURFACE'
+uses-permission: name='android.permission.ACCESS_WIFI_STATE'
+uses-permission: name='it.navigatore.italia.nav.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+application-label:'PartiOra Nav'
+native-code: 'arm64-v8a'
+allineato
+ricevitore
+2d31b295c8e8752be65b6905e0137374c4c42c859048480f309d61aab6ff262c  uscita/nav-arm64-v8a.apk
+== uscita/nav-armeabi-v7a.apk
+package: name='it.navigatore.italia.nav' versionCode='63' versionName='2.9.1' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+targetSdkVersion:'36'
+uses-permission: name='android.permission.REQUEST_INSTALL_PACKAGES'
+uses-permission: name='android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+uses-permission: name='android.permission.ACCESS_COARSE_LOCATION'
+uses-permission: name='android.permission.ACCESS_FINE_LOCATION'
+uses-permission: name='android.permission.FOREGROUND_SERVICE'
+uses-permission: name='android.permission.FOREGROUND_SERVICE_LOCATION'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+uses-permission: name='android.permission.RECORD_AUDIO'
+uses-permission: name='android.permission.RECEIVE_BOOT_COMPLETED'
+uses-permission: name='androidx.car.app.NAVIGATION_TEMPLATES'
+uses-permission: name='androidx.car.app.ACCESS_SURFACE'
+uses-permission: name='android.permission.ACCESS_WIFI_STATE'
+uses-permission: name='it.navigatore.italia.nav.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+application-label:'PartiOra Nav'
+native-code: 'armeabi-v7a'
+allineato
+ricevitore
+8c97db9b598ccd35e53a0cc24aafc7e738a811e65940f7983edc7e470d836e68  uscita/nav-armeabi-v7a.apk
+== uscita/nav-x86_64.apk
+package: name='it.navigatore.italia.nav' versionCode='63' versionName='2.9.1' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+targetSdkVersion:'36'
+uses-permission: name='android.permission.REQUEST_INSTALL_PACKAGES'
+uses-permission: name='android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+uses-permission: name='android.permission.ACCESS_COARSE_LOCATION'
+uses-permission: name='android.permission.ACCESS_FINE_LOCATION'
+uses-permission: name='android.permission.FOREGROUND_SERVICE'
+uses-permission: name='android.permission.FOREGROUND_SERVICE_LOCATION'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+uses-permission: name='android.permission.RECORD_AUDIO'
+uses-permission: name='android.permission.RECEIVE_BOOT_COMPLETED'
+uses-permission: name='androidx.car.app.NAVIGATION_TEMPLATES'
+uses-permission: name='androidx.car.app.ACCESS_SURFACE'
+uses-permission: name='android.permission.ACCESS_WIFI_STATE'
+uses-permission: name='it.navigatore.italia.nav.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+application-label:'PartiOra Nav'
+native-code: 'x86_64'
+allineato
+ricevitore
+2808a821f065e9c07f47397911071f547849a91f5196b28de954c38287a18ac2  uscita/nav-x86_64.apk
