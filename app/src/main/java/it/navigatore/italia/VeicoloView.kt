@@ -38,7 +38,10 @@ class Inquadratura(var lat: Double = 0.0, var lon: Double = 0.0, var zoom: Doubl
 @SuppressLint("ViewConstructor")
 class VeicoloView(ctx: Context) : TextureView(ctx), UiHelper.RendererCallback {
     // il compilatore OpenGL dell'emulatore non accetta gli shader di Filament: lì si usa Vulkan
-    private val engine: Engine = if (android.os.Build.HARDWARE in setOf("ranchu", "goldfish")) Engine.create(Engine.Backend.VULKAN) else Engine.create()
+    private val finto = android.os.Build.HARDWARE in setOf("ranchu", "goldfish")
+    private val engine: Engine = if (finto) Engine.create(Engine.Backend.VULKAN) else Engine.create()
+    // il Vulkan dell'emulatore ferma chi gli chiede a che punto è il disegno, anche per secondi: lì si disegna di rado e solo a disegno finito. Sui telefoni veri non serve
+    private var inCorso: com.google.android.filament.Fence? = null; private var ultimoFinto = 0L
     private val renderer: Renderer = engine.createRenderer()
     private val scene: Scene = engine.createScene()
     private val view: View = engine.createView()
@@ -148,6 +151,7 @@ class VeicoloView(ctx: Context) : TextureView(ctx), UiHelper.RendererCallback {
     fun disegna(q: Inquadratura, lat: Double, lon: Double, rotta: Double, nanos: Long) {
         if (fermo || w == 0 || h == 0) return
         val s = catena ?: return
+        if (finto) { if (nanos - ultimoFinto < 300_000_000L) return; inCorso?.let { if (it.wait(com.google.android.filament.Fence.Mode.FLUSH, 0) == com.google.android.filament.Fence.FenceStatus.TIMEOUT_EXPIRED) return; engine.destroyFence(it); inCorso = null }; ultimoFinto = nanos }
         if (!vetrina) {
             val ora = doubleArrayOf(q.lat, q.lon, q.zoom, q.rotta, q.inclina, q.sx, q.su, q.dx, q.giu, lat, lon, rotta, misura, if (visibile) 1.0 else 0.0)
             if (ora.contentEquals(ultimaVista)) { if (forza <= 0) return; forza-- } else { ultimaVista = ora; forza = 3 }
@@ -167,12 +171,13 @@ class VeicoloView(ctx: Context) : TextureView(ctx), UiHelper.RendererCallback {
             camera.setShift((q.sx - q.dx) / 2 / w, -(q.su - q.giu) / 2 / h) // in frazioni dello schermo
             camera.lookAt(-dist * sin(t) * sin(b), dist * cos(t), dist * sin(t) * cos(b), 0.0, 0.0, 0.0, sin(b), 0.0, -cos(b))
         }
-        if (renderer.beginFrame(s, nanos)) { renderer.render(view); renderer.endFrame(); if (++quadri == 1 || quadri == 30) android.util.Log.i("navigatore", "veicolo 3D: quadro $quadri, vetrina $vetrina, ${w}x$h, modello ${modello != null}") }
+        if (renderer.beginFrame(s, nanos)) { renderer.render(view); renderer.endFrame(); if (finto) inCorso = engine.createFence(); if (++quadri == 1 || quadri == 30) android.util.Log.i("navigatore", "veicolo 3D: quadro $quadri, vetrina $vetrina, ${w}x$h, modello ${modello != null}") }
     }
 
     fun chiudi() {
         if (fermo) return
         fermo = true; aiuto.detach()
+        inCorso?.let { engine.destroyFence(it) }; inCorso = null
         modello?.let { lettore.destroyAsset(it) }
         lettore.destroy(); materiali.destroyMaterials(); materiali.destroy(); risorse.destroy()
         engine.destroyEntity(sole); engine.destroyIndirectLight(ambiente); engine.destroyTexture(cubo)

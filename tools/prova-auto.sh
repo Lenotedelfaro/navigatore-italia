@@ -19,7 +19,7 @@ itinerari) passo firenze 24; foto 1-itinerari; passo scegli 5; foto 2-scelto; pa
 viaggio) passo firenze 24; passo scegli 5; passo parti 14; foto 3-guida; sleep 5; foto 3-guida-dopo
 n=4; for g in menu consumi posti vicini:bar vicini:benzinai eco chiusa altre punto; do passo $g 12; foto "$n-$(echo $g | tr -d ':')"; passo torna 4; n=$((n+1)); done
 passo proposta 5; foto 13-proposta; sleep 22; passo ferma 5; foto 14-ferma; adb shell input tap 202 603; sleep 4; foto 14-ferma-continua; passo di:quanto_manca 4; foto 15-voce; sleep 8; passo di:segnala_un_autovelox 5; foto 16-segnala; sleep 12
-passo velox 14; foto 17-velox; passo sosta 18; foto 18-sosta; adb shell input keyevent KEYCODE_HOME; sleep 8; foto 19-altra-app; adb shell am start --user $U -n $A/androidx.car.app.activity.CarAppActivity > /dev/null 2>&1; sleep 5; foto 20-tornata; adb shell cmd uimode night yes; sleep 14; foto 21-notte;;
+passo velox 17; foto 17-velox; passo sosta 18; foto 18-sosta; adb shell input keyevent KEYCODE_HOME; sleep 8; foto 19-altra-app; adb shell am start --user $U -n $A/androidx.car.app.activity.CarAppActivity > /dev/null 2>&1; sleep 5; foto 20-tornata; adb shell cmd uimode night yes; sleep 14; foto 21-notte;;
 esac
 adb logcat -d | grep -iE "AndroidRuntime|FATAL|navigatore|CarApp|template" | tail -700 > schermate/registro.txt; adb logcat -d | grep -E "navigatore|ANR_TIMEOUT|Skipped" | cut -c1-900 > schermate/passi.txt; adb logcat -b crash -d | tail -80 > schermate/chiusura.txt
 # se l'app è rimasta ferma, il motivo lo scrive Android
