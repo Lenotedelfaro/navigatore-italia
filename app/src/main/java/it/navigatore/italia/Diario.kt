@@ -62,12 +62,27 @@ class Diario(private val c: Context) {
     @Synchronized fun salva() { salvato = System.currentTimeMillis(); try { val t = File(c.filesDir, "diario.nuovo"); t.writeText(dati.toString()); t.renameTo(file) } catch (e: Exception) { /* si riprova al prossimo tratto */ }; versione++ }
     @Synchronized fun azzera() { dati = JSONObject(); salva() }
 
-    @Synchronized fun somme(soloMese: Boolean): Somme {
-        val t = figlio(dati, "mesi"); val k = if (soloMese) listOf(mese()) else t.keys().asSequence().toList(); val l = k.mapNotNull { t.optJSONObject(it) }
+    /** Le statistiche riprese da un altro telefono, divise per telefono: riprenderle due volte non le conta due volte. */
+    private fun presi(): List<JSONObject> = dati.optJSONObject("presi")?.let { o -> o.keys().asSequence().mapNotNull { o.optJSONObject(it) }.toList() } ?: emptyList()
+    /** Il diario da mettere in un file, con il codice di questo telefono. */
+    @Synchronized fun copia(): JSONObject { dispositivo; return JSONObject(dati.toString()) }
+    /** Statistiche lette da un file; falso se sono già quelle di questo telefono. Si tengono solo i campi conosciuti. */
+    @Synchronized fun riprendi(j: JSONObject): Boolean {
+        fun pulito(o: JSONObject?, chiave: Regex, campi: List<String>) = JSONObject().also { r -> o?.keys()?.forEach { k -> val x = o.optJSONObject(k); if (x != null && chiave.matches(k) && r.length() < 9000) r.put(k, JSONObject().also { y -> for (c in campi) { val v = x.optDouble(c, 0.0); if (v.isFinite() && v > 0 && v < 1e13) y.put(c, v) } }) } }
+        fun uno(k: String, x: JSONObject) { val m = pulito(x.optJSONObject("mesi"), Regex("\\d{4}-\\d{2}"), listOf("m", "a", "u", "e", "p", "s", "v", "x")); if (m.length() > 0) figlio(dati, "presi").put(k, JSONObject().put("mesi", m).put("comuni", pulito(x.optJSONObject("comuni"), Regex("[1-9]\\d{0,4}"), listOf("m", "n", "u")))) }
+        val suo = j.optString("disp").ifEmpty { "file" }; val altri = j.optJSONObject("presi"); val ho = figlio(dati, "presi")
+        altri?.keys()?.asSequence()?.toList()?.forEach { k -> if (k != dispositivo && !ho.has(k)) altri.optJSONObject(k)?.let { uno(k, it) } }
+        if (suo == dispositivo) return false; uno(suo, j); salva(); return true
+    }
+
+    /** [solo] vero: soltanto la strada fatta con questo telefono, per la classifica. */
+    @Synchronized fun somme(soloMese: Boolean, solo: Boolean = false): Somme {
+        val l = (listOf(dati) + if (solo) emptyList() else presi()).flatMap { d -> val t = d.optJSONObject("mesi") ?: return@flatMap emptyList(); (if (soloMese) listOf(mese()) else t.keys().asSequence().toList()).mapNotNull { t.optJSONObject(it) } }
         fun s(x: String) = l.sumOf { it.optDouble(x, 0.0) }
         return Somme(s("m"), s("a"), s("u"), s("e"), s("p"), s("s"), l.sumOf { it.optInt("v") }, l.maxOfOrNull { it.optDouble("x", 0.0) } ?: 0.0)
     }
-    @Synchronized fun comuni(): List<Comune> { val q = figlio(dati, "comuni"); return q.keys().asSequence().mapNotNull { k -> val n = nomi.optJSONArray(k.toInt() - 1); val v = q.optJSONObject(k); if (n == null || v == null) null else Comune(n.getString(0), n.getString(1), n.optInt(2) == 1, v.optDouble("m", 0.0), v.optInt("n")) }.sortedByDescending { it.metri }.toList() }
+    @Synchronized fun comuni(solo: Boolean = false): List<Comune> { val q = JSONObject(); for (d in listOf(dati) + if (solo) emptyList() else presi()) d.optJSONObject("comuni")?.let { o -> o.keys().forEach { k -> o.optJSONObject(k)?.let { x -> val y = figlio(q, k); y.put("m", y.optDouble("m", 0.0) + x.optDouble("m", 0.0)); y.put("n", y.optInt("n") + x.optInt("n")) } } }
+        return q.keys().asSequence().mapNotNull { k -> val n = nomi.optJSONArray(k.toInt() - 1); val v = q.optJSONObject(k); if (n == null || v == null) null else Comune(n.getString(0), n.getString(1), n.optInt(2) == 1, v.optDouble("m", 0.0), v.optInt("n")) }.sortedByDescending { it.metri }.toList() }
     val dispositivo: String get() = dati.optString("disp").ifEmpty { ByteArray(8).also { java.security.SecureRandom().nextBytes(it) }.joinToString("") { "%02x".format(it) }.also { dati.put("disp", it); salva() } }
     fun meseOra() = mese()
 

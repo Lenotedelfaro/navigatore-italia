@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PartiOra Nav, distribuita dal sito: si installa da sola gli aggiornamenti e ha un nome suo, per distinguerla da quella del Play. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
+    <application android:label="PartiOra Nav" tools:replace="android:label">
+        <receiver android:name=".EsitoInstallazione" android:exported="false" />
+        <service android:name=".AutoService" android:label="PartiOra Nav" tools:replace="android:label" />
+    </application>
+</manifest>

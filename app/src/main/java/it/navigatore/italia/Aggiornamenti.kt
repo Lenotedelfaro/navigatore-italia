@@ -41,7 +41,7 @@ object Risorse {
 }
 
 /**
- * Aggiornamenti dal sito della persona: un solo file, aggiornamento.zip, caricato via FTP.
+ * Aggiornamenti dal sito della persona: un solo file, caricato via FTP: aggiornamento.zip, oppure partiora-nav.zip per «PartiOra Nav».
  * Contiene l'elenco firmato, i contenuti e l'app nativa. Si accetta solo ciò che è firmato con la stessa chiave dell'app installata.
  */
 class Aggiornamenti(private val c: Context) {
@@ -73,7 +73,7 @@ class Aggiornamenti(private val c: Context) {
     private fun firmato(testo: ByteArray, firma: ByteArray): Boolean { val k = chiave(); return Signature.getInstance(if (k.algorithm == "RSA") "SHA256withRSA" else "SHA256withECDSA").run { initVerify(k); update(testo); try { verify(firma) } catch (e: Exception) { false } } }
 
     private fun <T> leggi(f: (ZipInputStream) -> T): T {
-        val h = URL(sito + "aggiornamento.zip?t=" + System.currentTimeMillis() / 60_000).openConnection() as HttpURLConnection
+        val h = URL(sito + BuildConfig.FILE + "?t=" + System.currentTimeMillis() / 60_000).openConnection() as HttpURLConnection
         try {
             h.connectTimeout = 8000; h.readTimeout = 20000
             when (h.responseCode) { 200 -> {}; 404 -> throw IOException("Sul sito non c'è ancora nessun aggiornamento."); else -> throw IOException("Il sito risponde con l'errore ${h.responseCode}.") }

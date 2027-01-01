@@ -193,8 +193,24 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     /** Lenta. Un testo con quello che c'è su questo telefono e, per chi è iscritto, sul sito. */
     fun mieiDati(): String { val d = org.json.JSONObject(); val q = org.json.JSONObject(); val f = getApplication<Application>().filesDir
         q.put("luoghi", org.json.JSONArray(memoria.luoghi.filter { !it.x }.map { org.json.JSONObject().put("nome", it.n).put("indirizzo", it.d).put("tipo", it.t).put("lat", it.a).put("lon", it.o) }))
-        for (n in listOf("storico", "diario")) try { q.put(n, org.json.JSONObject(File(f, "$n.json").readText())) } catch (e: Exception) { /* non c'è ancora */ }
+        try { q.put("storico", org.json.JSONObject(File(f, "storico.json").readText())) } catch (e: Exception) { /* non c'è ancora */ }
+        q.put("diario", diario.copia())
         d.put("telefono", q); if (amici.iscritto) d.put("sito", amici.chiedi("miei_dati")); return d.toString(1) }
+    /** Riprende luoghi, viaggi e statistiche da un file salvato con «Scarica i miei dati», per esempio da un altro telefono. Quello che c'è già non si tocca. */
+    fun riprendiDati(u: android.net.Uri) { if (occupato) return; viewModelScope.launch { occupato = true
+        avviso = try { withContext(Dispatchers.IO) { leggiDati(getApplication<Application>().contentResolver.openInputStream(u)!!.use { i -> val b = java.io.ByteArrayOutputStream(); val z = ByteArray(1 shl 16); while (true) { val n = i.read(z); if (n < 0) break; b.write(z, 0, n); if (b.size() > 60_000_000) throw java.io.IOException("Il file è troppo grande.") }; b.toString("UTF-8") }) } } catch (e: java.io.IOException) { e.message ?: "Non riesco a leggere il file" } catch (e: Exception) { "Non riesco a leggere il file" }
+        occupato = false; giro++ } }
+    /** Lenta. Restituisce la frase da mostrare. */
+    fun leggiDati(testo: String): String {
+        val q = try { org.json.JSONObject(testo).getJSONObject("telefono") } catch (e: Exception) { throw java.io.IOException("Non è un file di «Scarica i miei dati».") }
+        // un luogo che c'è già, anche solo da togliere, vince su quello del file
+        val a = q.optJSONArray("luoghi"); val l = if (a == null) emptyList() else (0 until minOf(a.length(), 3000)).mapNotNull { i -> val x = a.optJSONObject(i) ?: return@mapNotNull null; val la = x.optDouble("lat"); val lo = x.optDouble("lon"); val t = x.optString("tipo"); if (la.isNaN() || lo.isNaN() || Math.abs(la) > 90 || Math.abs(lo) > 180 || t !in setOf("casa", "lavoro", "preferito", "recente")) null else Voce(x.optString("nome").take(200), x.optString("indirizzo").take(300), la, lo, t, 1) }
+        val prima = memoria.luoghi.count { !it.x }; if (l.isNotEmpty()) memoria.luoghi = memoria.luoghi + l; val luoghi = (memoria.luoghi.count { !it.x } - prima).coerceAtLeast(0)
+        val v = q.optJSONObject("storico")?.optJSONArray("viaggi"); val viaggi = if (v == null) 0 else storico.riprendi((0 until v.length()).mapNotNull { v.optJSONObject(it) })
+        val statistiche = q.optJSONObject("diario")?.let { diario.riprendi(it) } ?: false
+        val p = listOfNotNull(if (luoghi > 0) "$luoghi ${if (luoghi == 1) "luogo" else "luoghi"}" else null, if (viaggi > 0) "$viaggi ${if (viaggi == 1) "viaggio" else "viaggi"}" else null, if (statistiche) "le statistiche" else null)
+        android.util.Log.i("navigatore", "ripresi: $luoghi luoghi, $viaggi viaggi, statistiche $statistiche"); return if (p.isEmpty()) "Nel file non c'è niente di nuovo: hai già tutto" else "Ripresi: " + p.joinToString(", ")
+    }
     fun salvaDati(u: android.net.Uri) { if (occupato) return; viewModelScope.launch { occupato = true
         avviso = try { withContext(Dispatchers.IO) { val t = mieiDati(); getApplication<Application>().contentResolver.openOutputStream(u)!!.use { it.write(t.toByteArray()) } }; "File salvato: contiene anche i tuoi luoghi, conservalo con cura" } catch (e: Exception) { e.message ?: "Non riesco a salvare il file" }
         occupato = false } }
@@ -215,7 +231,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     suspend fun aggiornaAmici() { if (!amici.iscritto || !online) return; try { withContext(Dispatchers.IO) { amici.aggiorna() }; giro++ } catch (e: CancellationException) { throw e } catch (e: Exception) { /* si riprova al prossimo giro */ } }
     /** Alla classifica arrivano solo i totali, mai i luoghi. */
     @Volatile private var mandati = ""
-    fun inviaKm() { if (!amici.iscritto || !amici.gara) return; val m = diario.somme(true); val t = diario.somme(false); val q = diario.comuni(); val f = "${diario.meseOra()} ${m.metri} ${t.metri} ${q.size} ${amici.codice}"; if (f == mandati) return; try { amici.chiedi("km", "disp" to diario.dispositivo, "mese" to diario.meseOra(), "m_mese" to m.metri, "m_tot" to t.metri, "citta" to q.count { it.citta }, "paesi" to q.count { !it.citta }); mandati = f } catch (e: Exception) { /* si riprova alla prossima apertura */ } }
+    fun inviaKm() { if (!amici.iscritto || !amici.gara) return; val m = diario.somme(true, true); val t = diario.somme(false, true); val q = diario.comuni(true); val f = "${diario.meseOra()} ${m.metri} ${t.metri} ${q.size} ${amici.codice}"; if (f == mandati) return; try { amici.chiedi("km", "disp" to diario.dispositivo, "mese" to diario.meseOra(), "m_mese" to m.metri, "m_tot" to t.metri, "citta" to q.count { it.citta }, "paesi" to q.count { !it.citta }); mandati = f } catch (e: Exception) { /* si riprova alla prossima apertura */ } }
 
     // --- traffico: stato leggibile ---
     /** Quando è arrivato l'ultimo calcolo con il traffico, oppure zero. */

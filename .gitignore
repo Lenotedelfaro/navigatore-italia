@@ -7,7 +7,7 @@ local.properties
 node_modules/
 server/config.php
 server/dati/
-sito/
-finto/
+/sito/
+/finto/
 motore-web/lavoro/
 motore-web/target/

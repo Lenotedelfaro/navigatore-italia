@@ -570,9 +570,9 @@ internal fun chilometri(m: Double) = if (m < 1000) "${Math.round(m / 10) * 10} m
 }
 @Composable private fun SezioneConto(m: Motore) { val k = LocalTinte.current; val o = m.memoria; val entra = accesso(m, true); val solo = accesso(m)
     T("Account Google", Modifier.padding(top = 8.dp), 19.sp, Forte)
-    if (o.conto.isEmpty()) { T("Facoltativo: ritrovi preferiti e destinazioni sugli altri dispositivi e puoi aggiungere amici.", dim = 14.sp, col = k.tenue); Facoltativo(m); Bottone(if (m.occupato) "Attendi…" else "Accedi con Google", Modifier.fillMaxWidth(), fai = entra); Condizioni("Accedendo $PATTO"); Gettone("Entra senza comparire agli altri", false) { o.imposta("chiesto-accordo", true); solo() }; LinkPrivacy(m) }
+    if (o.conto.isEmpty()) { T("Facoltativo: ritrovi preferiti e destinazioni sugli altri dispositivi e puoi aggiungere amici.", dim = 14.sp, col = k.tenue); Facoltativo(m); Bottone(if (m.occupato) "Attendi…" else "Accedi con Google", Modifier.fillMaxWidth(), fai = entra); Condizioni("Accedendo $PATTO"); Gettone("Entra senza comparire agli altri", false) { o.imposta("chiesto-accordo", true); solo() }; DatiMiei(m); LinkPrivacy(m) }
     else { T("Accesso eseguito come ${o.conto}. I tuoi luoghi stanno nel tuo Google Drive, in uno spazio che vede solo questa app.", dim = 14.sp, col = k.tenue); Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { Bottone(if (m.occupato) "Attendi…" else "Sincronizza ora", Modifier.weight(1f), false) { if (!m.occupato) { if (m.conto.attivo) m.sincronizza() else solo() } }; Bottone("Esci", pieno = false) { m.esci() } }
-        T("I tuoi dati", Modifier.padding(top = 8.dp), 19.sp, Forte); ScaricaDati(m); LinkPrivacy(m)
+        DatiMiei(m); LinkPrivacy(m)
         if (m.amici.iscritto) { var sicuro by remember { mutableStateOf(false) }; Gettone(if (sicuro) "Conferma: cancella utenza e amicizie" else "Cancella la mia utenza dal sito", sicuro) { if (sicuro) m.amicizia("cancella", "Utenza cancellata") else sicuro = true } } }
 }
 private const val PATTO = "accetti che gli iscritti ti trovino nell'elenco con il nome e l'email abbreviata, e che gli amici vedano destinazione, percorso e posizione dei tuoi viaggi finché dura l'amicizia, e tu i loro. Confermi di avere almeno 14 anni. Puoi cambiare idea quando vuoi."
@@ -583,6 +583,11 @@ private const val PATTO = "accetti che gli iscritti ti trovino nell'elenco con i
 /** Salva un file con tutti i dati della persona, dove preferisce. */
 @Composable private fun ScaricaDati(m: Motore) { val dove = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { u -> if (u != null) m.salvaDati(u) }
     Bottone(if (m.occupato) "Attendi…" else "Scarica i miei dati", Modifier.fillMaxWidth(), false) { if (!m.occupato) try { dove.launch("PartiOra-i-miei-dati.json") } catch (e: Exception) { m.avviso = "Questo telefono non ha un gestore di file" } } }
+/** Portare i dati su un altro telefono, o da una PartiOra all'altra: si salva un file di là e si riprende di qua. */
+@Composable private fun DatiMiei(m: Motore) { T("I tuoi dati", Modifier.padding(top = 8.dp), 19.sp, Forte); ScaricaDati(m)
+    val quale = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u -> if (u != null) m.riprendiDati(u) }
+    Bottone(if (m.occupato) "Attendi…" else "Riprendi i dati da un file", Modifier.fillMaxWidth(), false) { if (!m.occupato) try { quale.launch(arrayOf("application/json", "application/octet-stream", "text/plain")) } catch (e: Exception) { m.avviso = "Questo telefono non ha un gestore di file" } }
+    T("Da un altro telefono, o dall'altra PartiOra: luoghi, storico dei viaggi e statistiche. Quello che hai già non si conta due volte.", dim = 14.sp, col = LocalTinte.current.tenue) }
 @Composable private fun Condizioni(t: String) { val k = LocalTinte.current; val ctx = LocalContext.current
     T("$t Tocca per leggere le condizioni.", Modifier.clickable { try { ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, Uri.parse("https://www.lenotedelfaro.it/app/nav/privacy.html"))) } catch (e: Exception) { /* nessun browser */ } }.padding(vertical = 4.dp), 12.5.sp, col = k.tenue) }
 @Composable private fun PaginaAmici(m: Motore, guarda: (Viaggio) -> Unit, passati: (Int) -> Unit, chiudi: () -> Unit) = Pagina("Amici e classifica", chiudi) { val k = LocalTinte.current; val g = m.amici; val ctx = LocalContext.current; val entra = accesso(m, true); val f = LocalFocusManager.current

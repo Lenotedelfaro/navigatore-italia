@@ -13,7 +13,7 @@ android {
         minSdk = 26
         targetSdk = 36
         versionCode = numero
-        versionName = "2.9" // quello che si legge; Android confronta versionCode
+        versionName = "2.9.1" // quello che si legge; Android confronta versionCode
         buildConfigField("String", "DEPOSITO", "\"${System.getenv("GITHUB_REPOSITORY") ?: "Lenotedelfaro/navigatore-italia"}\"")
     }
     signingConfigs {
@@ -29,13 +29,15 @@ android {
             signingConfig = signingConfigs.findByName("mia") ?: signingConfigs.getByName("debug")
         }
     }
-    // «sito» si aggiorna da sola con aggiornamento.zip; «play» la aggiorna Google Play, che vieta alle app di farlo da sé
+    // «sito» e «nav» si aggiornano da sole con il loro zip; «play» la aggiorna Google Play, che vieta alle app di farlo da sé
     flavorDimensions += "canale"
     productFlavors {
-        create("sito") { dimension = "canale"; buildConfigField("boolean", "DA_SITO", "true") }
+        create("sito") { dimension = "canale"; buildConfigField("boolean", "DA_SITO", "true"); buildConfigField("String", "FILE", "\"aggiornamento.zip\"") }
+        // «PartiOra Nav»: come quella del sito, ma con un nome interno suo, così sta sullo stesso telefono insieme a quella del Play
+        create("nav") { dimension = "canale"; applicationIdSuffix = ".nav"; buildConfigField("boolean", "DA_SITO", "true"); buildConfigField("String", "FILE", "\"partiora-nav.zip\"") }
         // solo per le prove: le schermate di Android Auto nel simulatore di un'auto con Android a bordo. Non si distribuisce
-        create("vettura") { dimension = "canale"; buildConfigField("boolean", "DA_SITO", "false"); minSdk = 29 }
-        create("play") { dimension = "canale"; buildConfigField("boolean", "DA_SITO", "false"); versionCode = 1000 + numero }
+        create("vettura") { dimension = "canale"; buildConfigField("boolean", "DA_SITO", "false"); buildConfigField("String", "FILE", "\"\""); minSdk = 29 }
+        create("play") { dimension = "canale"; buildConfigField("boolean", "DA_SITO", "false"); buildConfigField("String", "FILE", "\"\""); versionCode = 1000 + numero }
     }
     // nel file per Google Play ci sono tutti i processori: è il Play che manda a ogni telefono solo il suo
     splits { abi { isEnable = gradle.startParameter.taskNames.none { it.contains("bundle", true) }; reset(); include("arm64-v8a", "armeabi-v7a", "x86_64"); isUniversalApk = false } }
@@ -61,7 +63,7 @@ dependencies {
     implementation("com.google.android.gms:play-services-auth:21.4.0")
     // Android Auto
     implementation("androidx.car.app:app:1.8.0")
-    listOf("sito", "play").forEach { "${it}Implementation"("androidx.car.app:app-projected:1.8.0") }
+    listOf("sito", "nav", "play").forEach { "${it}Implementation"("androidx.car.app:app-projected:1.8.0") }
     "vetturaImplementation"("androidx.car.app:app-automotive:1.8.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
 }
