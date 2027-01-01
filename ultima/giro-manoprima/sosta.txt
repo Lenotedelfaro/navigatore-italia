@@ -1,0 +1,9 @@
+dimentica: e: flg=0x400000 (has extras) }
+Broadcast completed: result=0
+girato fino a 392 gradi; sensori: magnetic-field = 11.75:-42:-18.6
+OK
+parte alle 23:33:59
+fine alle 23:34:30
+punti cambiati da fermo, per cento: 1.48 1.18 1.68 1.24 1.68 ; in marcia: 49.2
+dopo dieci secondi: 1.9
+SI MUOVE
