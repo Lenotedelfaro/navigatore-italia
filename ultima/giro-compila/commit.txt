@@ -1,1 +1,1 @@
-598a9b6 2.11, auto: mentre cerca le altre strade mostra l'attesa, non "non c'è ancora niente"
+588e456 2.12 per Android: uscendo dall'account si sceglie se togliere i dati dal telefono
