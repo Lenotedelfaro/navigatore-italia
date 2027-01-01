@@ -1,0 +1,60 @@
+name: Foto per la scheda
+on: { push: { branches: [prova-25] } }
+permissions: { contents: write }
+jobs:
+  compila:
+    if: ${{ contains(github.event.head_commit.message, 'scheda') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env: { TOKEN: '${{ github.token }}', NUMERO: '62' }
+    strategy: { fail-fast: false, matrix: { v: [Play, Vettura] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { cache-read-only: false }
+      - name: Compila
+        run: |
+          set -o pipefail; V=${{ matrix.v }}; v=$(echo $V | tr 'A-Z' 'a-z'); mkdir -p "$RUNNER_TEMP/f" sito
+          ./gradlew :app:assemble${V}Release --stacktrace 2>&1 | tee compila.log || { grep -E '^e: |^w: .*deprec|error:|FAILURE|What went wrong|Could not|Execution failed|Missing class|ERROR' -A2 compila.log | cut -c1-400 | head -150 > "$RUNNER_TEMP/f/errori.txt"; bash tools/consegna-esiti.sh "$RUNNER_TEMP/f" compila-$v; exit 1; }
+          cp app/build/outputs/apk/$v/release/*x86_64*.apk sito/$([ $V = Play ] && echo Navigatore-Italia-emulatore || echo PartiOra-vettura).apk; ls -l app/build/outputs/apk/$v/release | tee "$RUNNER_TEMP/f/compilata.txt"; bash tools/consegna-esiti.sh "$RUNNER_TEMP/f" compila-$v
+      - uses: actions/upload-artifact@v4
+        with: { name: 'app-${{ matrix.v }}', path: sito, retention-days: 1 }
+  telefono:
+    needs: compila
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env: { TOKEN: '${{ github.token }}' }
+    strategy: { fail-fast: false, matrix: { parte: ['1', '2', '3', '4', video] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: app-Play, path: sito }
+      - if: ${{ matrix.parte == '4' }}
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          mkdir -p offline && cd offline
+          for n in nord-est.pmtiles nord-est.db; do curl -fsSL --retry 5 -O https://github.com/${GITHUB_REPOSITORY_OWNER}/navigatore-mappe/releases/download/mappe/$n || true; done
+          curl -fsSL --retry 5 --retry-all-errors -O https://brouter.de/brouter/segments4/E10_N40.rd5 || true; ls -la
+      - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        env: { MISURA: "${{ matrix.parte == 'video' && '720x1600' || '1080x2400' }}", PUNTI: "${{ matrix.parte == 'video' && '280' || '420' }}" }
+        with: { api-level: 34, target: google_apis, arch: x86_64, profile: pixel_6, ram-size: 6144M, cores: 4, disk-size: 9G, disable-animations: "${{ matrix.parte != 'video' }}", emulator-options: '-no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none', script: 'PARTE=${{ matrix.parte }} sh tools/foto-scheda.sh' }
+      - if: always()
+        run: cp -r schermate "$RUNNER_TEMP/s" && bash tools/consegna-esiti.sh "$RUNNER_TEMP/s" scheda-${{ matrix.parte }}
+  auto:
+    needs: compila
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env: { TOKEN: '${{ github.token }}' }
+    strategy: { fail-fast: false, matrix: { come: [wm, skin] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: app-Vettura, path: sito }
+      - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with: { api-level: 34, system-image-api-level: '34-ext9', target: android-automotive, arch: x86_64, profile: automotive_1024p_landscape, ram-size: 6144M, cores: 4, disable-animations: true, emulator-options: "${{ matrix.come == 'skin' && '-skin 1920x1080 -dpi-device 240 ' || '' }}-no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none", script: 'COME=${{ matrix.come }} sh tools/foto-auto.sh' }
+      - if: always()
+        run: cp -r schermate "$RUNNER_TEMP/s" && bash tools/consegna-esiti.sh "$RUNNER_TEMP/s" scheda-auto-${{ matrix.come }}

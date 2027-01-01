@@ -883,7 +883,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     fun permesso() = getApplication<Application>().checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
     @SuppressLint("MissingPermission")
     fun ascolta(daCapo: Boolean = false) {
-        if (ascolto && !daCapo || !permesso()) return; if (ascolto) { lm.removeUpdates(this); ascolto = false }
+        if (perFoto || ascolto && !daCapo || !permesso()) return; if (ascolto) { lm.removeUpdates(this); ascolto = false }
         // in guida serve un segnale al secondo; a mappa ferma basta molto meno, e il GPS consuma
         val ogni = if (guida != null) 1000L else if (risparmia) 5000L else 2500L
         val tutti = lm.allProviders
@@ -963,6 +963,9 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
         val n = guida?.route; android.util.Log.i("navigatore", "chiusa [$nome]: ${if (n === r || n == null) "percorso non rifatto" else if (planner.passabile(n, RouteRequest.Mode.AUTO)) "percorso nuovo di ${n.meters.toInt()} m, il tratto è evitato" else "il percorso nuovo ci passa ancora, avviso: $avviso"}"); memoria.chiuse = emptyList()
     } }
 
+    /** Solo per le fotografie nel simulatore, in questo ramo: si arriva in fretta fino a [da] metri, poi la guida vera. */
+    fun foto(da: Double) { perFoto = true; parti(true); rapidita = if (da > 4000) 20 else 5; viewModelScope.launch { while ((stato?.along ?: 0.0) < da && guida != null) delay(200); rapidita = 1; prova = false } }
+    var perFoto = false
     /** Usata solo per le prove automatiche. */
     fun fissa(lat: Double, lon: Double) { nuovaPosizione(lat, lon, 0.0, 0.0, 5.0) }
 

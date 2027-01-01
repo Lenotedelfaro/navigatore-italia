@@ -225,7 +225,7 @@ class Parco(private val app: Application, private val m: Motore) {
     /** La domanda da mostrare adesso. */
     var domanda by mutableStateOf<Rifornimento?>(null); private set
     /** Solo per le prove automatiche: un veicolo e qualche spesa inventati. */
-    fun esempio(chiede: Boolean) { if (veicoli.isEmpty()) { val id = "prova1"; salvaVeicolo(linkedMapOf("id" to id, "nome" to "Auto di prova 1.6", "anno" to 2016.0, "al" to 1.0, "moto" to 0.0, "c" to Veicoli.tre(doubleArrayOf(7.0, 5.2, 6.1)), "serb" to 50.0, "chiedi" to 1.0))
+    fun esempio(chiede: Boolean) { if (veicoli.isEmpty()) { val id = "prova1"; salvaVeicolo(linkedMapOf("id" to id, "nome" to "La mia auto", "anno" to 2016.0, "al" to 1.0, "moto" to 0.0, "c" to Veicoli.tre(doubleArrayOf(7.0, 5.2, 6.1)), "serb" to 50.0, "chiedi" to 1.0))
             listOf(Triple("t", "2025-03-10", 180.0), Triple("b", "2025-05-31", 210.0), Triple("g", "2025-11-04", 260.0), Triple("r", "2026-02-12", 79.0), Triple("t", "2026-04-20", 195.0)).forEachIndexed { i, (q, d, e) -> salvaSpesa(linkedMapOf("id" to "s$i", "v" to id, "t" to q, "d" to d, "e" to e, "km" to 90_000.0 + i * 4_000)) }
             repeat(5) { i -> salvaSpesa(linkedMapOf("id" to "c$i", "v" to id, "t" to "c", "f" to 1.0, "d" to "2026-0${i + 4}-15", "e" to 60.0, "p" to 1.7, "l" to 35.29, "pieno" to 1.0, "km" to 106_000.0 + i * 560)) } }
         if (chiede) domanda = Rifornimento(Benzinaio("Distributore di prova", 44.49, 11.34, doubleArrayOf(1.799, 1.699, .749, 0.0), 0, 0, false), System.currentTimeMillis(), false) }

@@ -81,6 +81,9 @@ class MainActivity : ComponentActivity() {
             intent.getStringExtra("zoom")?.toDoubleOrNull()?.let { m.guardaDa = it }
             if (intent.getStringExtra("fase") == "vicini") { m.apriVicini = intent.getStringExtra("pagina") ?: ""; return@launch }
             if (intent.getStringExtra("fase") == "casa") return@launch
+            if (intent.getStringExtra("fase") == "video") { // si tocca lo schermo come farebbe una persona; qui arriva solo una posizione al secondo lungo la strada scelta
+                m.perFoto = true; while (true) { while (m.guida == null) delay(200); var at = 0.0; var r = m.guida?.route
+                    while (true) { val g = m.guida ?: break; if (g.route !== r) { r = g.route; at = 0.0 }; at += 8.0; val p = it.navigatore.core.StreetNames.pointAt(g.route, at); m.muoviti(p[0], p[1], p[2], 8.0); delay(1000) } } }
             if (intent.getStringExtra("fase") == "cerca") { // i suggerimenti che si vedono davvero, con quello che c'è in memoria e in rete
                 m.fissa(41.153, 15.089); delay(1500); val t = intent.getStringExtra("testo") ?: ""; val t0 = System.currentTimeMillis(); var l = emptyList<Luogo>(); m.controllaRete()
                 m.ricerca.suggerisci(t, 41.153, 15.089, emptyList(), m.memoria.tomtom, { m.online }, {}) { l = it }
@@ -103,7 +106,7 @@ class MainActivity : ComponentActivity() {
             repeat(60) { if (m.percorsi.isEmpty()) delay(500) }
             if (intent.getStringExtra("fase") == "chiusa") { delay(1500); m.provaChiusa(); return@launch }
             if (intent.getStringExtra("fase") == "sbaglia") { delay(1500); m.provaSbaglia(); return@launch }
-            m.apriAudio = intent.getBooleanExtra("audio", false); delay(1500); m.parti(true); if (intent.getBooleanExtra("svelto", false)) m.rapidita = 5; if (intent.getBooleanExtra("autostrada", false)) m.rapidita = 20; if (intent.getBooleanExtra("finto-velox", false)) m.provaVelox()
+            m.apriAudio = intent.getBooleanExtra("audio", false); delay(1500); intent.getStringExtra("strada")?.toDoubleOrNull()?.let { m.foto(it); return@launch }; m.parti(true); if (intent.getBooleanExtra("svelto", false)) m.rapidita = 5; if (intent.getBooleanExtra("autostrada", false)) m.rapidita = 20; if (intent.getBooleanExtra("finto-velox", false)) m.provaVelox()
         }
     }
 }
