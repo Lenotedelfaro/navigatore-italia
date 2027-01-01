@@ -1,0 +1,2 @@
+01-01 16:16:12.328  5783  6431 I navigatore: ripresi: 1 luoghi, 3 spese, 3 viaggi, 29 km
+01-01 16:17:03.232  6863  7141 I navigatore: ripresi: 0 luoghi, 0 spese, 0 viaggi, 0 km

@@ -1,25 +1,8 @@
-non trovo Riprendi i dati da un file
-non trovo miei-dati.json
-non trovo miei-dati.json
-non trovo miei-dati.json
-non trovo miei-dati.json
-non trovo miei-dati.json
-non trovo Riprendi i dati da un file
-non trovo miei-dati.json
-non trovo miei-dati.json
-non trovo miei-dati.json
-non trovo miei-dati.json
-non trovo miei-dati.json
-NO file della pagina web
-NO seconda volta
-non trovo Accedi con Google
-NO che cosa c'è su Drive senza il sì
-non trovo Sì, salvali nel mio Drive
-NO viaggi su Drive
-NO riscontro
-non trovo Sincronizza ora
-NO dati dell'altro dispositivo
-non trovo Scarica i miei dati
-non trovo Save
-NO file con tutto
+SI dal file della pagina web torna tutto
+SI la seconda volta non raddoppia
+SI senza il sì i viaggi non vanno su Drive, le manutenzioni sì
+SI viaggi e manutenzioni su Drive
+SI il riscontro torna
+SI arriva quello che si è fatto altrove
+SI file con tutto salvato
 SI nessuna chiusura
