@@ -40,16 +40,24 @@ if [ "$PARTE" != accesso ]; then
 # GPS vero del telefono simulato: dieci secondi buoni, poi balla di qualche metro per un minuto e mezzo, poi si parte
 apri --es fase casa; sleep 15; "$ADB" emu geo fix 12.4964 41.9028 > /dev/null; adb shell am force-stop $A; adb shell am start -W -n $A/.MainActivity > /dev/null; adb root > /dev/null; sleep 5; "$ADB" wait-for-device
 python3 - "$ADB" <<'P' 2>&1 | tee schermate/sosta.txt
-import subprocess,sys,time,random,io
+import subprocess,sys,time,random,io,math,os
 A=sys.argv[1]; random.seed(4); manda=lambda lon,lat,v:subprocess.run([A,'emu','geo','fix',f'{lon:.7f}',f'{lat:.7f}','50','9',f'{v:.2f}'],capture_output=True,timeout=20)
 def foto(n): open(f'schermate/{n}.png','wb').write(subprocess.run([A,'exec-out','screencap','-p'],capture_output=True,timeout=60).stdout)
 for i in range(45): manda(12.4964,41.9028,0); time.sleep(1)
 foto('s0'); x=y=0; n=1
+# MANO=1: il telefono è in mano e si gira di qua e di là, con giroscopio e bussola d'accordo; l'auto è sempre ferma
+mano=os.environ.get('MANO')=='1'; th=0.; tp=time.time(); w=0.
+def gira(i):
+    global th,tp,w
+    o=time.time(); th+=w*(o-tp); tp=o; w=.5 if i//9%2==0 else -.35
+    for c in (f'gyroscope 0:{w}:0',f'magnetic-field {22*math.sin(th):.2f}:{-42}:{-22*math.cos(th):.2f}'): subprocess.run([A,'emu','sensor','set',*c.split()],capture_output=True,timeout=20)
 # Android che dimentica la richiesta, come dopo un aggiornamento: l'app se ne deve accorgere
 print('dimentica:',subprocess.run([A,'shell','am broadcast -a android.intent.action.PACKAGE_RESTARTED -d package:it.navigatore.italia --ei android.intent.extra.UID $(stat -c %u /data/data/it.navigatore.italia)'],capture_output=True,text=True).stdout.strip()[-60:])
 for i in range(90):
+    if mano: gira(i)
     x=x*.9+(random.random()-.5)*9; y=y*.9+(random.random()-.5)*9; manda(12.4964+x/82900,41.9028+y/111320,random.random()*.4); time.sleep(.8)
     if i%15==14: foto(f's{n}'); n+=1
+if mano: print('girato fino a',round(math.degrees(th)),'gradi; sensori:',subprocess.run([A,'emu','sensor','get','magnetic-field'],capture_output=True,text=True).stdout.strip()[:60]); subprocess.run([A,'emu','sensor','set','gyroscope','0:0:0'],capture_output=True)
 print('parte alle',time.strftime('%H:%M:%S'))
 for i in range(1,31):
     manda(12.4964,41.9028+i*10/111320,19.5); time.sleep(.9)

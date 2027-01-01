@@ -1,10 +1,10 @@
-name: Giro della 2.12
+name: Giro della 2.13
 on: { push: { branches: [prova-25] } }
 permissions: { contents: write, actions: read }
-env: { REF: '588e4568ca37758f5b098163c5e9f99462f6d1fd', PRIMA: '5926882d0f26616bd8a2989e4631ea1063a9445f', NUMERO: '66', NOME: '2.12' }
+env: { REF: '81614c3103e3b6ef8ffa86033c3bd176ba5da741', PRIMA: '5926882d0f26616bd8a2989e4631ea1063a9445f', NUMERO: '67', NOME: '2.13' }
 jobs:
   compila:
-    if: ${{ contains(github.event.head_commit.message, 'giro android') }}
+    if: ${{ contains(github.event.head_commit.message, 'giro android') || contains(github.event.head_commit.message, 'giro leggero') }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env: { TOKEN: '${{ github.token }}', GH_TOKEN: '${{ github.token }}' }
@@ -26,9 +26,10 @@ jobs:
           [ $(grep -c permission.REQUEST_INSTALL_PACKAGES "$F/pacchetti.txt") = 3 ] && [ $(grep -c ricevitore "$F/pacchetti.txt") = 3 ] || { echo 'NO manca il permesso di aggiornarsi' >> "$F/pacchetti.txt"; bash officina/tools/consegna-esiti.sh "$F" giro-compila; exit 1; }
           curl -fsSL -o prove/bundletool.jar https://github.com/google/bundletool/releases/download/1.18.2/bundletool-all-1.18.2.jar; bash officina/tools/controlla-pacchetto.sh uscita/PartiOra.aab prove/bundletool.jar > "$F/controllo.txt" 2>&1 || true
           keytool -genkeypair -keystore /tmp/u.p12 -storetype PKCS12 -storepass provaprova -alias a -keyalg RSA -keysize 2048 -dname CN=Prova -validity 30; java -jar prove/bundletool.jar build-apks --bundle=uscita/PartiOra.aab --output=prove/PartiOra.apks --ks=/tmp/u.p12 --ks-pass=pass:provaprova --ks-key-alias=a
-          (cd uscita && sha256sum *) > "$F/impronte.txt"; gh release delete bozza-2.12 -R $GITHUB_REPOSITORY --yes 2>/dev/null || true; gh release create bozza-2.12 uscita/*arm*.apk uscita/PartiOra.aab -R $GITHUB_REPOSITORY --draft --title "Bozza della 2.12" --notes "Bozza di lavoro, non pubblicata." > "$F/bozza.txt" 2>&1 || true
+          (cd uscita && sha256sum *) > "$F/impronte.txt"; for f in uscita/*; do python3 -I -c "import zipfile,sys;[print(f'{i.CRC:08x}',i.filename) for i in sorted(zipfile.ZipFile(sys.argv[1]).infolist(),key=lambda i:i.filename)]" $f > "$F/$(basename $f).elenco.txt"; done
           cp uscita/app-x86_64.apk prove/; bash officina/tools/consegna-esiti.sh "$F" giro-compila
       - name: Le varianti per le prove, una più nuova e una con un finto Google
+        if: ${{ contains(github.event.head_commit.message, 'giro android') }}
         run: |
           cd app && NUMERO=900000 ./gradlew :app:assembleSitoRelease -q && cp app/build/outputs/apk/sito/release/*x86_64*.apk ../prove/nuova.apk
           K=app/src/main/java/it/navigatore/italia; sed -i 's#https://www.googleapis.com/\(drive\|upload\|oauth2\)#http://localhost:8097/\1#g; s#^    val attivo get() = .*#    val attivo get() = gettone.isNotEmpty() || c.getSharedPreferences("navigatore", 0).getString("conto", "")!!.isNotEmpty()#' $K/Conto.kt; python3 - <<'P'
@@ -62,6 +63,32 @@ jobs:
       - uses: reactivecircus/android-emulator-runner@v2
         env: { PLAY: "${{ startsWith(matrix.che, 'play') && '1' || '' }}", PARTE: "${{ (matrix.che == 'accesso' || matrix.che == 'sosta') && matrix.che || matrix.che == 'play1' && '1' || matrix.che == 'play4' && '4' || '2' }}" }
         with: { api-level: 34, target: google_apis, arch: x86_64, profile: pixel_6, ram-size: 6144M, cores: 4, disk-size: 9G, disable-animations: true, emulator-options: '-no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none', script: "sh tools/prova-${{ startsWith(matrix.che, 'migra') && 'migra' || (matrix.che == 'drive' || matrix.che == 'uscita') && matrix.che || (matrix.che == 'accesso' || matrix.che == 'sosta') && 'accesso' || 'app' }}.sh" }
+      - if: always()
+        run: cp -r schermate "$RUNNER_TEMP/s" && bash tools/consegna-esiti.sh "$RUNNER_TEMP/s" giro-${{ matrix.che }}
+  leggero: # solo le prove di quello che è cambiato
+    needs: compila
+    if: ${{ contains(github.event.head_commit.message, 'giro leggero') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env: { TOKEN: '${{ github.token }}', GH_TOKEN: '${{ github.token }}' }
+    strategy: { fail-fast: false, matrix: { che: [migra212, sosta, mano, manoprima, play1] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: giro-prove, path: prove }
+      - name: Prepara
+        run: |
+          pip install -q cryptography; mkdir -p sito; C=${{ matrix.che }}
+          keytool -genkeypair -keystore prova.p12 -storetype PKCS12 -storepass provaprova -alias a -keyalg EC -groupname secp256r1 -dname CN=Prova -validity 30
+          B=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1); firma() { $B/apksigner sign --ks prova.p12 --ks-pass pass:provaprova --out $2 $1; }
+          case $C in migra212|manoprima) gh run download 53157102262 -R $GITHUB_REPOSITORY -n giro-prove -D v64;; esac; [ $C = manoprima ] && cp v64/app-x86_64.apk prove/app-x86_64.apk; firma prove/app-x86_64.apk sito/Navigatore-Italia-emulatore.apk; cp prove/bundletool.jar prove/PartiOra.apks sito/
+          case $C in migra23) gh release download app -p Navigatore-Italia-emulatore.apk -O v.apk;; migra212) cp v64/app-x86_64.apk v.apk;; esac
+          case $C in migra*) $B/aapt2 dump badging v.apk | head -1; firma v.apk sito/vecchia.apk; python tools/aggiornamento.py sito/aggiornamento.zip 67 2.13 prova.p12 provaprova "Prova di aggiornamento" x86_64=sito/Navigatore-Italia-emulatore.apk;; amici) python tools/aggiornamento.py sito/aggiornamento.zip 900000 9.9 prova.p12 provaprova "Prova di aggiornamento" x86_64=sito/nuova.apk --contenuti 900000;; esac
+          case $C in accesso|sosta|mano*) sh tools/prova/sito.sh; php -r 'echo "<?php return [\"utente\"=>\"controllo\",\"impronta\"=>", var_export(password_hash("prova-inventata-1", PASSWORD_DEFAULT), true), "];";' > sito/accesso-prova.php; php -l sito/accesso-prova.php; pip install -q pillow;; migra*|amici) sh tools/prova/sito.sh;; drive|uscita) nohup python3 tools/prova/drive.py > drive.log 2>&1 & ;; play4) mkdir -p offline && cd offline; for n in nord-est.pmtiles nord-est.db; do curl -fsSL --retry 5 -O https://github.com/$GITHUB_REPOSITORY/releases/download/mappe/$n; done; curl -fsSL --retry 5 --retry-all-errors -O https://brouter.de/brouter/segments4/E10_N40.rd5 || true;; esac
+      - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        env: { MANO: "${{ startsWith(matrix.che, 'mano') && '1' || '' }}", PLAY: "${{ startsWith(matrix.che, 'play') && '1' || '' }}", PARTE: "${{ (matrix.che == 'sosta' || startsWith(matrix.che, 'mano')) && 'sosta' || matrix.che == 'play1' && '1' || matrix.che == 'play4' && '4' || '2' }}" }
+        with: { api-level: 34, target: google_apis, arch: x86_64, profile: pixel_6, ram-size: 6144M, cores: 4, disk-size: 9G, disable-animations: true, emulator-options: '-no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none', script: "sh tools/prova-${{ startsWith(matrix.che, 'migra') && 'migra' || (matrix.che == 'drive' || matrix.che == 'uscita') && matrix.che || (matrix.che == 'sosta' || startsWith(matrix.che, 'mano')) && 'accesso' || 'app' }}.sh" }
       - if: always()
         run: cp -r schermate "$RUNNER_TEMP/s" && bash tools/consegna-esiti.sh "$RUNNER_TEMP/s" giro-${{ matrix.che }}
   vettura:
