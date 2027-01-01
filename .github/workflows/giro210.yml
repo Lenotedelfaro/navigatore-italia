@@ -20,7 +20,7 @@ jobs:
       - name: Compila l'app del sito e quella del Play
         run: |
           set -o pipefail; F="$RUNNER_TEMP/f"; mkdir -p "$F" uscita prove; cd app; git log --oneline -1 | tee "$F/commit.txt"
-          ./gradlew :app:assembleSitoRelease :app:bundlePlayRelease --stacktrace 2>&1 | tee compila.log || { grep -E '^e: |error:|FAILURE|What went wrong|Could not|Execution failed|Missing class' -A2 compila.log | cut -c1-400 | head -150 > "$F/errori.txt"; cd ..; bash officina/tools/consegna-esiti.sh "$F" giro-compila; exit 1; }
+          (./gradlew :app:assembleSitoRelease --stacktrace && ./gradlew :app:bundlePlayRelease --stacktrace) 2>&1 | tee compila.log || { grep -E '^e: |error:|FAILURE|What went wrong|Could not|Execution failed|Missing class' -A2 compila.log | cut -c1-400 | head -150 > "$F/errori.txt"; cd ..; bash officina/tools/consegna-esiti.sh "$F" giro-compila; exit 1; }
           cp app/build/outputs/bundle/playRelease/app-play-release.aab ../uscita/PartiOra.aab; cd app/build/outputs/apk/sito/release; for f in *.apk; do case $f in *arm64*) n=app-arm64-v8a;; *armeabi*) n=app-armeabi-v7a;; *) n=app-x86_64;; esac; cp "$f" "$GITHUB_WORKSPACE/uscita/$n.apk"; done; cd "$GITHUB_WORKSPACE"
           B=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1); for f in uscita/*.apk; do echo "== $f"; $B/aapt2 dump badging $f | grep -E "^package|^application-label:|uses-permission" ; $B/zipalign -c -P 16 4 $f && echo allineato; $B/aapt2 dump xmltree --file AndroidManifest.xml $f > m.txt; grep -q EsitoInstallazione m.txt && echo ricevitore; done > "$F/pacchetti.txt" 2>&1
           [ $(grep -c permission.REQUEST_INSTALL_PACKAGES "$F/pacchetti.txt") = 3 ] && [ $(grep -c ricevitore "$F/pacchetti.txt") = 3 ] || { echo 'NO manca il permesso di aggiornarsi' >> "$F/pacchetti.txt"; bash officina/tools/consegna-esiti.sh "$F" giro-compila; exit 1; }
@@ -86,5 +86,5 @@ jobs:
             voce) for p in '1 2 5' '3 4'; do for q in $p; do PARTI=$q SCHERMO=390x844 FRASI="$GITHUB_WORKSPACE/tools" node voce.mjs $H "$T/f" $M > "$T/f/voce-$q.log" 2>&1 || true; done; done; for q in 1 2 3; do PARTI=$q SCHERMO=375x667 node curve.mjs $H "$T/f" $M > "$T/f/curve-$q.log" 2>&1 || true; done;;
           esac
       - if: always()
-        run: bash tools/consegna-esiti.sh "$RUNNER_TEMP/f" giro-${{ matrix.che }}-${{ matrix.chi.os }}-${{ matrix.chi.m }}
+        run: git show "$GITHUB_SHA:tools/consegna-esiti.sh" > "$RUNNER_TEMP/consegna.sh" && bash "$RUNNER_TEMP/consegna.sh" "$RUNNER_TEMP/f" giro-${{ matrix.che }}-${{ matrix.chi.os }}-${{ matrix.chi.m }}
         env: { TOKEN: '${{ github.token }}' }
