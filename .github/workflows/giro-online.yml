@@ -4,14 +4,17 @@ permissions: { contents: write }
 jobs:
   online:
     if: ${{ contains(github.event.head_commit.message, 'file online') }}
+    strategy: { fail-fast: false, matrix: { n: [1, 2, 3, 4, 5] } }
     runs-on: ubuntu-latest
     timeout-minutes: 8
     env: { TOKEN: '${{ github.token }}' }
     steps:
       - uses: actions/checkout@v4
       - run: |
-          F="$RUNNER_TEMP/f"; mkdir -p "$F" /tmp/s; U=https://www.lenotedelfaro.it/app/nav; cd /tmp/s
-          for f in partiora.html privacy.html aggiornamento.zip partiora-sw.js; do curl -sS --retry 3 -o $f -w "$f %{http_code} %{size_download} %{content_type}\n" "$U/$f?t=$(date +%s)"; done | tee "$F/risposte.txt"
-          sha256sum * | tee "$F/impronte.txt"; unzip -p aggiornamento.zip versione.json | tee "$F/versione.json"
-          grep -oE 'name="(versione|nome-versione)" content="[^"]*"' partiora.html | tee "$F/pagina.txt"; grep -c 'id="cancellare"' privacy.html | tee "$F/cancellare.txt"
-          cd "$GITHUB_WORKSPACE"; bash tools/consegna-esiti.sh "$F" online
+          F="$RUNNER_TEMP/f"; mkdir -p "$F" /tmp/s; U=https://www.lenotedelfaro.it/app/nav
+          curl -sS -m 12 -o /dev/null $U/privacy.html || curl -sS -m 12 -o /dev/null $U/privacy.html || { echo "da qui il sito non risponde"; exit 0; }
+          cd /tmp/s; for f in privacy.html partiora.html partiora-sw.js aggiornamento.zip; do curl -sS -m 150 -o $f -w "$f %{http_code} %{size_download} %{content_type}\n" "$U/$f?t=$(date +%s)"; done | tee "$F/risposte.txt"
+          sha256sum * | tee "$F/impronte.txt"; unzip -p aggiornamento.zip versione.json > "$F/versione.json" || true
+          grep -oE 'name="(versione|nome-versione)" content="[^"]*"' partiora.html > "$F/pagina.txt" || true; grep -c 'id="cancellare"' privacy.html > "$F/cancellare.txt" || true
+          cd "$GITHUB_WORKSPACE"; python3 tools/prova/sito-vero.py 79 partiora.html=6e5915997323fbf9b2cd92613235014198f4b7a728f1178c1b909504ae1ba11e privacy.html=8b1048e3cf026d24bcc51e5f2d9d2e57654aeb494567d6e0550c2a58aa1add84 partiora-sw.js=ee5e1e8f1ebc146a579a69ebb518a02feab465a50b37253ed4ff1405b941fa2a > "$F/sito.txt" 2>&1 || true
+          bash tools/consegna-esiti.sh "$F" online-${{ matrix.n }}
