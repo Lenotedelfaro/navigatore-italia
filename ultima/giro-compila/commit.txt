@@ -1,1 +1,1 @@
-da00255 2.11: se il telefono smette di dare la posizione, per esempio subito dopo un aggiornamento, l'app la richiede da sola
+598a9b6 2.11, auto: mentre cerca le altre strade mostra l'attesa, non "non c'è ancora niente"
