@@ -1,19 +1,19 @@
-01-01 12:28:07.382  7565  7565 I navigatore: condivisi: OK chilometri in classifica: 3590540.0 su 3590540.0
-01-01 12:28:07.386  7565  7565 I navigatore: condivisi: OK dopo altra strada: 3592760.0 su 3592760.0
-01-01 12:28:07.386  7565  7565 I navigatore: condivisi: OK fuori dalla classifica
-01-01 12:28:07.386  7565  7565 I navigatore: condivisi: OK luogo ricevuto dal sito
-01-01 12:28:07.386  7565  7565 I navigatore: condivisi: OK luogo nella ricerca
-01-01 12:28:07.386  7565  7565 I navigatore: condivisi: OK luogo fra i miei
-01-01 12:28:07.386  7565  7565 I navigatore: condivisi: OK rientrato in classifica con i chilometri: 6660.0
-01-01 12:28:07.386  7565  7565 I navigatore: condivisi: OK [Tra 200 metri, svolta a destra in Via Garibaldi.] = [tra, d200, dx]
-01-01 12:28:07.386  7565  7565 I navigatore: condivisi: OK [Alla rotatoria prendi la seconda uscita, poi svolta a sinistra.] = [rot2, poi, sx]
-01-01 12:28:07.386  7565  7565 I navigatore: condivisi: OK [Prosegui per 5 chilometri.] = [per, d5000]
-01-01 12:28:07.386  7565  7565 I navigatore: condivisi: OK [Una frase che non c'è.] = null
-01-01 12:28:07.386  7565  7565 I navigatore: condivisi: OK silenzio tolto dalla registrazione: 28364 byte
-01-01 12:28:07.386  7565  7565 I navigatore: condivisi: OK silenzio rifiutato
-01-01 12:28:07.386  7565  7565 I navigatore: condivisi: OK voce scaricata: 48 frasi
-01-01 12:28:07.386  7565  7565 I navigatore: condivisi: OK frase detta con le registrazioni in 3613 ms
-01-01 12:28:07.386  7565  7565 I navigatore: condivisi: OK dove sono: Sei a Bologna, scritto sullo schermo true
-01-01 12:28:07.386  7565  7565 I navigatore: condivisi: OK portami a un luogo: Fontana di prova 56563
-01-01 12:28:07.386  7565  7565 I navigatore: condivisi: OK ferma: Va bene, annullato
-01-01 12:28:07.386  7565  7565 I navigatore: condivisi: fine
+01-01 12:52:01.739  7613  7613 I navigatore: condivisi: OK chilometri in classifica: 3590540.0 su 3590540.0
+01-01 12:52:01.739  7613  7613 I navigatore: condivisi: OK dopo altra strada: 3592760.0 su 3592760.0
+01-01 12:52:01.739  7613  7613 I navigatore: condivisi: OK fuori dalla classifica
+01-01 12:52:01.739  7613  7613 I navigatore: condivisi: OK luogo ricevuto dal sito
+01-01 12:52:01.739  7613  7613 I navigatore: condivisi: OK luogo nella ricerca
+01-01 12:52:01.739  7613  7613 I navigatore: condivisi: OK luogo fra i miei
+01-01 12:52:01.739  7613  7613 I navigatore: condivisi: OK rientrato in classifica con i chilometri: 6660.0
+01-01 12:52:01.739  7613  7613 I navigatore: condivisi: OK [Tra 200 metri, svolta a destra in Via Garibaldi.] = [tra, d200, dx]
+01-01 12:52:01.739  7613  7613 I navigatore: condivisi: OK [Alla rotatoria prendi la seconda uscita, poi svolta a sinistra.] = [rot2, poi, sx]
+01-01 12:52:01.739  7613  7613 I navigatore: condivisi: OK [Prosegui per 5 chilometri.] = [per, d5000]
+01-01 12:52:01.739  7613  7613 I navigatore: condivisi: OK [Una frase che non c'è.] = null
+01-01 12:52:01.739  7613  7613 I navigatore: condivisi: OK silenzio tolto dalla registrazione: 28364 byte
+01-01 12:52:01.739  7613  7613 I navigatore: condivisi: OK silenzio rifiutato
+01-01 12:52:01.739  7613  7613 I navigatore: condivisi: OK voce scaricata: 48 frasi
+01-01 12:52:01.739  7613  7613 I navigatore: condivisi: OK frase detta con le registrazioni in 4019 ms
+01-01 12:52:01.739  7613  7613 I navigatore: condivisi: OK dove sono: Sei a Bologna, scritto sullo schermo true
+01-01 12:52:01.739  7613  7613 I navigatore: condivisi: OK portami a un luogo: Fontana di prova 92847
+01-01 12:52:01.739  7613  7613 I navigatore: condivisi: OK ferma: Va bene, annullato
+01-01 12:52:01.739  7613  7613 I navigatore: condivisi: fine
