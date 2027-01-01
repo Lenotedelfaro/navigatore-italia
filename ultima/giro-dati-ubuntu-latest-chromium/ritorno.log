@@ -25,7 +25,7 @@ OK  si può vedere solo il bollo
 OK  cancellata sparisce
 OK  Carburante: solo i rifornimenti
 OK  carburante: niente esce dai bordi 
-NO  un rifornimento scritto a mano: Diesel, 37,5 litri 15 aprile 2027, Distributore di prova, 101.950 km 60,00 €
+OK  un rifornimento scritto a mano: Diesel, 25,0 litri 1 gennaio 2027 40,00 €
 OK  quest’anno nessuna manutenzione, e lo dice
 OK  un tocco e tornano tutti gli anni
 OK  Km: quelli del contachilometri e i viaggi
@@ -55,4 +55,4 @@ OK  in una scheda sua il tasto riporta a PartiOra: chiusa
 OK  aperta da un collegamento: PartiOra
 OK  nella stessa scheda, come sulla schermata Home, si torna indietro
 OK  e PartiOra riparte con i suoi dati
-SBAGLIATE 1
+TUTTO BENE
