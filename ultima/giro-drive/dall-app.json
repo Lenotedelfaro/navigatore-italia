@@ -2,32 +2,188 @@
  "app": "partiora-dati",
  "v": 1,
  "versione": "2.10",
- "salvato": "2027-01-01T09:28:30.954319Z",
- "luoghi": [],
+ "salvato": "2027-01-01T09:40:50.191365Z",
+ "luoghi": [
+  {
+   "n": "Duomo",
+   "d": "Milano",
+   "a": 45.464,
+   "o": 9.19,
+   "t": "preferito",
+   "m": 1,
+   "c": 1
+  }
+ ],
  "veicoli": {
   "app": "partiora-veicoli",
   "v": 1,
   "versione": "2.10",
-  "salvato": "2027-01-01T09:28:30.954513Z",
-  "veicoli": [],
-  "spese": [],
+  "salvato": "2027-01-01T09:40:50.191397Z",
+  "veicoli": [
+   {
+    "id": "aaaaaaaaaaaa",
+    "nome": "Panda",
+    "anno": null,
+    "al": 0,
+    "moto": 0,
+    "c": [
+     6,
+     5,
+     6
+    ],
+    "chiedi": 1,
+    "m": 1798796229264
+   }
+  ],
+  "spese": [
+   {
+    "id": "bbbbbbbbbbb1",
+    "v": "aaaaaaaaaaaa",
+    "t": "c",
+    "d": "2026-05-04",
+    "e": 30,
+    "l": 16,
+    "f": 0,
+    "m": 1798796229264
+   },
+   {
+    "id": "bbbbbbbbbbb2",
+    "v": "aaaaaaaaaaaa",
+    "t": "b",
+    "d": "2026-02-01",
+    "e": 180,
+    "m": 1798796229264
+   },
+   {
+    "id": "bbbbbbbbbbb3",
+    "v": "aaaaaaaaaaaa",
+    "t": "t",
+    "d": "2026-03-01",
+    "e": 150,
+    "m": 1798796229264
+   }
+  ],
   "costi": {}
  },
  "copia": {
-  "tolti": {},
-  "viaggi": [],
+  "tolti": {
+   "000000000003": 1798796418
+  },
+  "viaggi": [
+   {
+    "id": "abcdefabcdef",
+    "m": "auto",
+    "i": 1798787014,
+    "f": 1798788814,
+    "k": 12001,
+    "s": 1500,
+    "x": 88,
+    "da": "Casa",
+    "a": "Nuovo dal tablet",
+    "ca": "Imola",
+    "cb": "Faenza",
+    "p": "_p~iF~ps|U_ulLnnqC"
+   },
+   {
+    "id": "000000000001",
+    "m": "auto",
+    "i": 1798783014,
+    "f": 1798784814,
+    "k": 12001,
+    "s": 1500,
+    "x": 88,
+    "da": "Casa",
+    "a": "Lavoro",
+    "ca": "Imola",
+    "cb": "Faenza",
+    "p": "_p~iF~ps|U_ulLnnqC"
+   },
+   {
+    "id": "000000000002",
+    "m": "auto",
+    "i": 1798774014,
+    "f": 1798775814,
+    "k": 12002,
+    "s": 1500,
+    "x": 88,
+    "da": "Casa",
+    "a": "Lavoro",
+    "ca": "Imola",
+    "cb": "Faenza",
+    "p": "_p~iF~ps|U_ulLnnqC"
+   }
+  ],
   "vuoto": 0,
   "azzerato": 0,
   "diari": {
-   "48efe13db952e160": {
+   "943533276e424f03": {
+    "t": 1798792014863,
+    "dal": 0,
+    "mesi": {
+     "2027-01": {
+      "m": 24000,
+      "u": 24000,
+      "s": 2400,
+      "v": 2,
+      "x": 30
+     }
+    },
+    "comuni": {
+     "1": {
+      "m": 24000,
+      "n": 2
+     }
+    }
+   },
+   "daf83a49e46dac8a": {
     "t": 1,
     "dal": 0,
     "mesi": {},
     "comuni": {}
+   },
+   "00112233445566aa": {
+    "t": 1798796418570,
+    "dal": 0,
+    "mesi": {
+     "2027-01": {
+      "m": 71000,
+      "e": 71000,
+      "s": 3600,
+      "v": 1
+     }
+    },
+    "comuni": {}
+   },
+   "035bcaae2f534b36": {
+    "t": 1798792023290,
+    "dal": 0,
+    "mesi": {
+     "2027-01": {
+      "m": 5000,
+      "u": 5000,
+      "s": 500,
+      "v": 1,
+      "x": 30
+     }
+    },
+    "comuni": {
+     "1": {
+      "m": 5000,
+      "n": 2
+     }
+    }
    }
   },
   "zone": {
-   "48efe13db952e160": {
+   "00112233445566aa": {
+    "t": 1798796418570,
+    "che": "app",
+    "l": [
+     "isole",
+     "nord-est"
+    ]
+   },
+   "daf83a49e46dac8a": {
     "t": 1,
     "che": "app",
     "l": []
