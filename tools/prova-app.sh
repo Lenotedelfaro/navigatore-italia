@@ -94,6 +94,7 @@ m=[x for x in re.findall(r'text=\"([^\"]*)\"[^>]*?bounds=\"\[(\d+),(\d+)\]\[(\d+
 print((int(m[-1][1])+int(m[-1][3]))//2,(int(m[-1][2])+int(m[-1][4]))//2) if m else None" 2>/dev/null)
 [ -n "$P" ] && [ "$P" != None ] && adb shell input tap $P; sleep 30
 adb shell dumpsys package $A | grep versionCode >> schermate/aggiornamento.txt
+tail -1 schermate/aggiornamento.txt | grep -q 900000 || { echo "::error::L aggiornamento non si è installato"; ERRORE=1; }
 apri --es stile giorno --es fase pagina --es pagina app; sleep 15; foto 7-aggiornata
 fi
 fi
