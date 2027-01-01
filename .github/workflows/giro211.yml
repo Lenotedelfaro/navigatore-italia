@@ -133,11 +133,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env: { TOKEN: '${{ github.token }}', GH_TOKEN: '${{ github.token }}' }
-    strategy: { fail-fast: false, matrix: { che: [drive] } }
+    strategy: { fail-fast: false, matrix: { che: [migra211, accesso, sosta] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
-        with: { name: giro-prove, path: prove, run-id: '53117540995', github-token: '${{ github.token }}' }
+        with: { name: giro-prove, path: prove, run-id: '53157102262', github-token: '${{ github.token }}' }
       - name: Prepara
         run: |
           pip install -q cryptography; mkdir -p sito; C=${{ matrix.che }}

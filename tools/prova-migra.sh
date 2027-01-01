@@ -15,6 +15,7 @@ import json,time
 g=int(time.time());v=[dict(id='%012x'%k,m='auto',i=g-k*9000,f=g-k*9000+1800,k=12000+k,s=1500,x=88,da='Casa',a='Lavoro %d'%k,ca='Bologna',cb='Modena',p='',u=False) for k in range(1,6)]
 json.dump(dict(viaggi=v,tolti=[]),open('storico.json','w'))"; adb push storico.json /data/local/tmp/storico.json > /dev/null; U=$(adb shell stat -c %u /data/data/$A | tr -d '\r'); adb shell "cp /data/local/tmp/storico.json /data/data/$A/files/storico.json; chown $U:$U /data/data/$A/files/storico.json; chmod 600 /data/data/$A/files/storico.json; restorecon /data/data/$A/files/storico.json"
 apri --es stile plastico --es notte sempre --es fase pagina --es pagina storico; sleep 14; foto 2-prima-storico
+adb shell svc data disable; adb shell svc wifi enable; for k in 1 2 3 4 5 6 7 8 9 10 11 12; do adb shell dumpsys wifi | grep -q "mWifiInfo SSID: \"" && break; sleep 5; done; sleep 5 # da solo scarica soltanto con il Wi-Fi
 apri --es stile plastico --es notte sempre --es modo moto --es fase aggiorna --es sito http://localhost:8099/; sleep 40; foto 3-aggiorna; sleep 20; foto 4-conferma
 for k in 1 2 3; do adb shell uiautomator dump /sdcard/u.xml > /dev/null 2>&1; adb pull /sdcard/u.xml u.xml > /dev/null 2>&1
 P=$(python3 -I -c "
