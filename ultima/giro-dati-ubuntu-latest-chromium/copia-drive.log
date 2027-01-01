@@ -1,0 +1,21 @@
+OK  senza il sì nessun viaggio va su Drive: navigatore.json, veicoli.json
+OK  dopo il sì ci sono viaggi e statistiche: 0.6 kB
+OK  il riscontro sul secondo telefono: Che cosa c’è nel tuo Google Drive Preferiti, casa e lavoro 1 Ultime destinazioni 0 Veicoli 1 Rifornimenti 1 Manutenzioni, bolli e revisioni 2 Viaggi nello storico 3 Strada nelle statistiche 29,0 km Controllato oggi alle 08:41. Tutto quello che vedi qui è anche nel tuo Drive.
+OK  il secondo telefono ritrova i viaggi: 1,2,3
+OK  e somma le statistiche: 29000
+OK  il primo riceve quelli del secondo: 1,2,3 29000
+OK  in classifica ognuno manda solo la sua strada
+OK  dal file su un telefono vuoto: Ripresi: 1 luogo, 3 righe di spese e manutenzioni, 3 viaggi, 29 km di strada
+OK  la seconda volta: Nel file non c’è niente di nuovo: hai già tutto
+OK  conti giusti: 29000 1,2,3 1,1,2
+OK  un altro file: Non è un file completo di PartiOra: salvalo con “Scarica i miei dati”, dalla versione 2.10 in su.
+OK  se non è cambiato niente non riscrive
+OK  un viaggio cancellato sul primo sparisce dal secondo: 1,3
+OK  e non torna sul primo: 1,3
+OK  azzerate su tutti: 0 0
+OK  la strada nuova arriva: 700
+OK  cancellare tutto vale per tutti e due
+OK  spenta la scelta, la copia si può cancellare e i preferiti restano
+OK  e non torna da sola
+OK  e il riscontro lo dice: Che cosa c’è nel tuo Google Drive Preferiti, casa e lavoro 1 Ultime destinazioni 0 Veicoli 1 Rifornimenti 1 Manutenzioni, bolli e revisioni 2 Viaggi nello storico 0, solo qui Strada nelle statistiche 0,7 km, solo qui Controllato oggi alle 08:42. Viaggi e strada per ora sono solo qui: accendi la scelta qui sopra per salvarli.
+TUTTO BENE
