@@ -1,2 +1,2 @@
-    versionCode=64 minSdk=26 targetSdk=36
+    versionCode=65 minSdk=26 targetSdk=36
     versionCode=900000 minSdk=26 targetSdk=36
