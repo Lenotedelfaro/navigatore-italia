@@ -1,2 +1,2 @@
-01-01 09:57:47.750  5709  6389 I navigatore: ripresi: 1 luoghi, 3 spese, 3 viaggi, 29 km
-01-01 09:58:48.422  6967  7213 I navigatore: ripresi: 0 luoghi, 0 spese, 0 viaggi, 0 km
+01-01 12:24:34.102  6304  6678 I navigatore: ripresi: 1 luoghi, 3 spese, 3 viaggi, 29 km
+01-01 12:25:26.365  7060  7107 I navigatore: ripresi: 0 luoghi, 0 spese, 0 viaggi, 0 km
