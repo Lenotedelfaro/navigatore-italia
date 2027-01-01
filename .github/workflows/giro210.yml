@@ -1,6 +1,6 @@
 name: Giro della 2.10
 on: { push: { branches: [prova-25] } }
-permissions: { contents: write }
+permissions: { contents: write, actions: read }
 env: { REF: '3c05e9f64c0a1a5cdfc258ab22c09c3693ae1af9', PRIMA: '45924d358e190998374ebe997d0f61ac49d9e6eb', NUMERO: '64', NOME: '2.10' }
 jobs:
   compila:
@@ -55,7 +55,7 @@ jobs:
           keytool -genkeypair -keystore prova.p12 -storetype PKCS12 -storepass provaprova -alias a -keyalg EC -groupname secp256r1 -dname CN=Prova -validity 30
           B=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1); firma() { $B/apksigner sign --ks prova.p12 --ks-pass pass:provaprova --out $2 $1; }
           firma prove/app-x86_64.apk sito/Navigatore-Italia-emulatore.apk; firma prove/nuova.apk sito/nuova.apk; firma prove/drive.apk sito/drive.apk; cp prove/bundletool.jar prove/PartiOra.apks sito/
-          case $C in migra23) gh release download app -p Navigatore-Italia-emulatore.apk -O v.apk;; migra291) gh run download 53110652040 -n sito-63 -D v63; cp v63/app-x86_64.apk v.apk;; esac
+          case $C in migra23) gh release download app -p Navigatore-Italia-emulatore.apk -O v.apk;; migra291) gh run download 53110652040 -R $GITHUB_REPOSITORY -n sito-63 -D v63; cp v63/app-x86_64.apk v.apk;; esac
           case $C in migra*) $B/aapt2 dump badging v.apk | head -1; firma v.apk sito/vecchia.apk; python tools/aggiornamento.py sito/aggiornamento.zip 64 2.10 prova.p12 provaprova "Prova di aggiornamento" x86_64=sito/Navigatore-Italia-emulatore.apk;; amici) python tools/aggiornamento.py sito/aggiornamento.zip 900000 9.9 prova.p12 provaprova "Prova di aggiornamento" x86_64=sito/nuova.apk --contenuti 900000;; esac
           case $C in migra*|amici) sh tools/prova/sito.sh;; drive) nohup python3 tools/prova/drive.py > drive.log 2>&1 & ;; play4) mkdir -p offline && cd offline; for n in nord-est.pmtiles nord-est.db; do curl -fsSL --retry 5 -O https://github.com/$GITHUB_REPOSITORY/releases/download/mappe/$n; done; curl -fsSL --retry 5 --retry-all-errors -O https://brouter.de/brouter/segments4/E10_N40.rd5 || true;; esac
       - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
