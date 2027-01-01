@@ -1,1 +1,1 @@
-a926562 2.11: la mappa parte subito dalla posizione anche da fermi, errore di accesso scritto nel riquadro, l'auto non resta sulla schermata di prima
+da00255 2.11: se il telefono smette di dare la posizione, per esempio subito dopo un aggiornamento, l'app la richiede da sola
