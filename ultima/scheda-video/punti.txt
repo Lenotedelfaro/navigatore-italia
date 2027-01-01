@@ -1,1 +1,1 @@
-parti 158 1375, ferma 617 1491, nota 360 831, si 500 900
+parti 158 985, ferma 617 1491, nota 340 573, si 252 1485
