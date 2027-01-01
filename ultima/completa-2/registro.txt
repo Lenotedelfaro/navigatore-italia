@@ -1,20 +1,300 @@
-12-31 23:51:05.722   546  2191 W ActivityManager: Invalid packageName: it.navigatore.italia
-12-31 23:51:05.831   546  2451 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 result code=-92
-12-31 23:51:31.623   546   569 W ActivityManager: Invalid packageName: it.navigatore.italia
-12-31 23:51:31.682   546  1892 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 result code=-92
-12-31 23:52:17.222   546  1890 W ActivityManager: Invalid packageName: it.navigatore.italia
-12-31 23:52:17.246   546  1890 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 result code=-92
-12-31 23:52:32.735   546  2198 W ActivityManager: Invalid packageName: it.navigatore.italia
-12-31 23:52:32.756   546  2198 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 result code=-92
-12-31 23:53:06.129   546  1189 W ActivityManager: Invalid packageName: it.navigatore.italia
-12-31 23:53:06.150   546  1189 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 result code=-92
-12-31 23:53:51.485   546  1189 W ActivityManager: Invalid packageName: it.navigatore.italia
-12-31 23:53:51.506   546  1189 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 result code=-92
-12-31 23:54:49.808   546   996 W ActivityManager: Invalid packageName: it.navigatore.italia
-12-31 23:54:49.829   546   996 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 result code=-92
-12-31 23:58:58.413   546  1521 W ActivityManager: Invalid packageName: it.navigatore.italia
-12-31 23:58:58.433   546  1521 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 result code=-92
-12-31 23:59:28.669   546   626 W ActivityManager: Invalid packageName: it.navigatore.italia
-12-31 23:59:28.688   546   626 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 result code=-92
-12-31 23:59:42.893   546   626 W ActivityManager: Invalid packageName: it.navigatore.italia
-12-31 23:59:42.913   546   626 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 result code=-92
+01-01 00:13:42.729  7906  7961 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 16/34831/23703=>16 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:13:42.729  7906  7961 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 16/34832/23702=>16 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:13:42.729  7906  7961 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 16/34831/23702=>16 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:13:42.729  7906  7961 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 16/34832/23701=>16 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:13:42.729  7906  7961 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 16/34831/23701=>16 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:13:42.772  7906  8010 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+01-01 00:13:42.773  7906  7928 D Mbgl-HttpRequest: [HTTP] This request was cancelled (http://localhost:8099/api.php?tt=/traffic/map/4/tile/flow/relative0/16/34833/23701.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:13:44.146  7906  7961 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 10/544/370=>10 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:13:44.147  7906  7961 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 15/17416/11852=>15 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:13:44.147  7906  7961 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 15/17415/11852=>15 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:13:44.147  7906  7961 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 15/17416/11851=>15 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:13:44.147  7906  7961 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 15/17415/11851=>15 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:13:44.150  7906  7961 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 15/17416/11850=>15 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:13:44.150  7906  7961 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 15/17415/11850=>15 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:13:44.150  7906  7961 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 14/8708/5926=>14 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:13:44.150  7906  7961 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 16/34833/23701=>16 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:13:44.151  7906  7961 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 14/8707/5926=>14 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:13:44.151  7906  7961 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 14/8708/5925=>14 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:13:44.151  7906  7961 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 14/8707/5925=>14 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:13:44.918  7906  7906 I navigatore: via:  Via Cesare Battisti
+01-01 00:14:05.027   546  2445 I ActivityManager: Force stopping it.navigatore.italia appid=10192 user=0: from pid 8061
+01-01 00:14:05.030   546  2445 I ActivityManager: Killing 7906:it.navigatore.italia/u0a192 (adj 0): stop it.navigatore.italia due to from pid 8061
+01-01 00:14:05.031   546  2445 W ActivityTaskManager: Force removing ActivityRecord{a427e8a u0 it.navigatore.italia/.MainActivity t15 f}}: app died, no saved state
+01-01 00:14:05.033   959  1004 V WindowManagerShell: Transition requested: android.os.BinderProxy@9760e73 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=15 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=it.navigatore.italia/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{it.navigatore.italia/it.navigatore.italia.MainActivity} numActivities=0 lastActiveTime=359046 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@f9d6130} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+01-01 00:14:05.039  1191  1191 D CarrierSvcBindHelper: onHandleForceStop: [it.navigatore.italia]
+01-01 00:14:05.150   546  2445 I ImeTracker: it.navigatore.italia:3300e659: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+01-01 00:14:05.150   546  2445 I ImeTracker: it.navigatore.italia:3300e659: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 00:14:05.152   546   889 D ConnectivityService: releasing NetworkRequest [ REQUEST id=163, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ] (release request)
+01-01 00:14:05.153   546  2445 I WindowManager: WIN DEATH: Window{9d03b6d u0 it.navigatore.italia/it.navigatore.italia.MainActivity}
+01-01 00:14:05.155   546  2445 W InputManager-JNI: Input channel object '9d03b6d it.navigatore.italia/it.navigatore.italia.MainActivity (client)' was disposed without first being removed with the input manager!
+01-01 00:14:05.184   546   615 W WindowManager: Failed to deliver inset control state change to w=Window{9d03b6d u0 it.navigatore.italia/it.navigatore.italia.MainActivity EXITING}
+01-01 00:14:05.192   546  1029 V ActivityManager: Got obituary of 7906:it.navigatore.italia
+01-01 00:14:05.287   546  2106 I ActivityTaskManager: Add Task{99a1cfb #15 type=standard A=10192:it.navigatore.italia} to hidden list because adding Task{f4ffa74 #16 type=standard A=10192:it.navigatore.italia}
+01-01 00:14:05.294   546  2106 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-01 00:14:05.310   546   626 I ActivityManager: Start proc 8072:it.navigatore.italia/u0a192 for next-top-activity {it.navigatore.italia/it.navigatore.italia.MainActivity}
+01-01 00:14:05.317   546  2082 D CoreBackPreview: Window{eac49e0 u0 Splash Screen it.navigatore.italia}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f74e33f, mPriority=0, mIsAnimationCallback=false}
+01-01 00:14:05.454  8072  8072 W ziparchive: Unable to open '/data/app/~~bRwbzhPlYbVTziEeoWL9pg==/it.navigatore.italia-7W6MhAotbygGIiBxQxSYZw==/split_config.en.dm': No such file or directory
+01-01 00:14:05.454  8072  8072 W ziparchive: Unable to open '/data/app/~~bRwbzhPlYbVTziEeoWL9pg==/it.navigatore.italia-7W6MhAotbygGIiBxQxSYZw==/split_config.en.dm': No such file or directory
+01-01 00:14:05.455  8072  8072 W ziparchive: Unable to open '/data/app/~~bRwbzhPlYbVTziEeoWL9pg==/it.navigatore.italia-7W6MhAotbygGIiBxQxSYZw==/split_config.x86_64.dm': No such file or directory
+01-01 00:14:05.455  8072  8072 W ziparchive: Unable to open '/data/app/~~bRwbzhPlYbVTziEeoWL9pg==/it.navigatore.italia-7W6MhAotbygGIiBxQxSYZw==/split_config.x86_64.dm': No such file or directory
+01-01 00:14:05.456  8072  8072 W ziparchive: Unable to open '/data/app/~~bRwbzhPlYbVTziEeoWL9pg==/it.navigatore.italia-7W6MhAotbygGIiBxQxSYZw==/split_config.xxhdpi.dm': No such file or directory
+01-01 00:14:05.456  8072  8072 W ziparchive: Unable to open '/data/app/~~bRwbzhPlYbVTziEeoWL9pg==/it.navigatore.italia-7W6MhAotbygGIiBxQxSYZw==/split_config.xxhdpi.dm': No such file or directory
+01-01 00:14:05.457  8072  8072 D nativeloader: Configuring clns-6 for other apk /data/app/~~bRwbzhPlYbVTziEeoWL9pg==/it.navigatore.italia-7W6MhAotbygGIiBxQxSYZw==/base.apk:/data/app/~~bRwbzhPlYbVTziEeoWL9pg==/it.navigatore.italia-7W6MhAotbygGIiBxQxSYZw==/split_config.en.apk:/data/app/~~bRwbzhPlYbVTziEeoWL9pg==/it.navigatore.italia-7W6MhAotbygGIiBxQxSYZw==/split_config.x86_64.apk:/data/app/~~bRwbzhPlYbVTziEeoWL9pg==/it.navigatore.italia-7W6MhAotbygGIiBxQxSYZw==/split_config.xxhdpi.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~bRwbzhPlYbVTziEeoWL9pg==/it.navigatore.italia-7W6MhAotbygGIiBxQxSYZw==/lib/x86_64:/data/app/~~bRwbzhPlYbVTziEeoWL9pg==/it.navigatore.italia-7W6MhAotbygGIiBxQxSYZw==/base.apk!/lib/x86_64:/data/app/~~bRwbzhPlYbVTziEeoWL9pg==/it.navigatore.italia-7W6MhAotbygGIiBxQxSYZw==/split_config.en.apk!/lib/x86_64:/data/app/~~bRwbzhPlYbVTziEeoWL9pg==/it.navigatore.italia-7W6MhAotbygGIiBxQxSYZw==/split_config.x86_64.apk!/lib/x86_64:/data/app/~~bRwbzhPlYbVTziEeoWL9pg==/it.navigatore.italia-7W6MhAotbygGIiBxQxSYZw==/split_config
+01-01 00:14:05.483  8072  8072 V GraphicsEnvironment: ANGLE GameManagerService for it.navigatore.italia: false
+01-01 00:14:05.483  8072  8072 V GraphicsEnvironment: it.navigatore.italia is not listed in per-application setting
+01-01 00:14:05.617   546  2082 W WindowManager: Failed to deliver inset control state change to w=Window{9d03b6d u0 it.navigatore.italia/it.navigatore.italia.MainActivity EXITING}
+01-01 00:14:05.629   546   611 V WindowManager: Sent Transition #19 createdAt=01-01 00:14:05.031 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=15 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=it.navigatore.italia/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{it.navigatore.italia/it.navigatore.italia.MainActivity} numActivities=0 lastActiveTime=359046 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{c5c09ea Task{99a1cfb #15 type=standard A=10192:it.navigatore.italia}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+01-01 00:14:05.629   546   611 V WindowManager:     info={id=19 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{73513d3 Task{f4ffa74 #16 type=standard A=10192:it.navigatore.italia}}} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=16)/@0xb85fb37 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0},{WCT{RemoteToken{c5c09ea Task{99a1cfb #15 type=standard A=10192:it.navigatore.italia}}} m=CLOSE f=NONE leash=Surface(name=Task=15)/@0x7bd1bbf sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0}]}
+01-01 00:14:05.671   546  1029 W WindowManager: Exception thrown during dispatchAppVisibility Window{9d03b6d u0 it.navigatore.italia/it.navigatore.italia.MainActivity EXITING}
+01-01 00:14:05.677   546  1029 W WindowManager: Failed to deliver inset control state change to w=Window{9d03b6d u0 it.navigatore.italia/it.navigatore.italia.MainActivity EXITING}
+01-01 00:14:05.741   546  2082 D ConnectivityService: requestNetwork for uid/pid:10192/8072 activeRequest: null callbackRequest: 164 [NetworkRequest [ REQUEST id=165, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+01-01 00:14:05.743   546   882 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=165, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
+01-01 00:14:05.743   546   882 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=165, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
+01-01 00:14:05.743   546   882 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=165, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
+01-01 00:14:05.744   546   882 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=165, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
+01-01 00:14:06.071  8072  8072 I Filament: FEngine (64 bits) created at 0x79b7ae121650 (threading is enabled)
+01-01 00:14:06.071  8072  8130 I Filament: FEngine resolved backend: Vulkan
+01-01 00:14:06.092  8072  8130 D vulkan  : searching for layers in '/data/app/~~bRwbzhPlYbVTziEeoWL9pg==/it.navigatore.italia-7W6MhAotbygGIiBxQxSYZw==/lib/x86_64'
+01-01 00:14:06.092  8072  8130 D vulkan  : searching for layers in '/data/app/~~bRwbzhPlYbVTziEeoWL9pg==/it.navigatore.italia-7W6MhAotbygGIiBxQxSYZw==/base.apk!/lib/x86_64'
+01-01 00:14:06.092  8072  8130 D vulkan  : searching for layers in '/data/app/~~bRwbzhPlYbVTziEeoWL9pg==/it.navigatore.italia-7W6MhAotbygGIiBxQxSYZw==/split_config.en.apk!/lib/x86_64'
+01-01 00:14:06.093  8072  8130 D vulkan  : searching for layers in '/data/app/~~bRwbzhPlYbVTziEeoWL9pg==/it.navigatore.italia-7W6MhAotbygGIiBxQxSYZw==/split_config.x86_64.apk!/lib/x86_64'
+01-01 00:14:06.093  8072  8130 D vulkan  : searching for layers in '/data/app/~~bRwbzhPlYbVTziEeoWL9pg==/it.navigatore.italia-7W6MhAotbygGIiBxQxSYZw==/split_config.xxhdpi.apk!/lib/x86_64'
+01-01 00:14:06.100  8072  8130 I Filament: Vulkan device driver: SwiftShader driver 
+01-01 00:14:06.100  8072  8130 I Filament: Selected physical device 'SwiftShader Device (Subzero)' from 1 physical devices. (vendor 0x1ae0, device 0xc0de, driver 0x1400000, api 1.3)
+01-01 00:14:06.129  8072  8072 I Filament: Backend feature level: 3
+01-01 00:14:06.129  8072  8072 I Filament: FEngine feature level: 1
+01-01 00:14:06.255   546  1029 D CoreBackPreview: Window{be95c0f u0 it.navigatore.italia/it.navigatore.italia.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@450a6d2, mPriority=0, mIsAnimationCallback=false}
+01-01 00:14:07.289   546   611 I ActivityTaskManager: Displayed it.navigatore.italia/.MainActivity for user 0: +2s33ms
+01-01 00:14:07.374   546  2106 D CoreBackPreview: Window{eac49e0 u0 Splash Screen it.navigatore.italia EXITING}: Setting back callback null
+01-01 00:14:07.374   546   607 W InputManager-JNI: Input channel object 'eac49e0 Splash Screen it.navigatore.italia (client)' was disposed without first being removed with the input manager!
+01-01 00:14:07.625  8072  8072 V Mbgl-ConnectivityReceiver: connected - true
+01-01 00:14:07.774   546  2106 I ImeTracker: it.navigatore.italia:6eb834ec: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-01 00:14:07.774   546  2106 I ImeTracker: it.navigatore.italia:6eb834ec: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 00:14:07.789  1727  1727 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
+01-01 00:14:07.810  8072  8153 W Mbgl    : {Worker 3}[General]: Invalid geometry in line layer
+01-01 00:14:07.878  8072  8072 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
+01-01 00:14:07.901  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 2/2/1=>2 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:07.903  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 6/34/23=>6 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:08.262  8072  8130 I Filament: vkCreateSwapchain: 720x1600, 37, 0, swapchain-size=5, identity-transform=true, depth=126, protected=false
+01-01 00:14:08.456  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 6/33/23=>6 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:08.456  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 6/34/24=>6 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:08.457  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 6/33/24=>6 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:08.457  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 6/34/22=>6 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:08.457  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 6/35/23=>6 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:08.457  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 6/33/22=>6 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:08.457  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 6/35/24=>6 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:08.457  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 6/35/22=>6 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:08.458  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 6/34/25=>6 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:08.458  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 6/33/25=>6 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:08.458  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 6/34/21=>6 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:08.458  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 6/35/25=>6 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:08.458  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 6/33/21=>6 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:08.458  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 6/35/21=>6 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:08.628  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 1/1/0=>1 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:08.635  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 5/17/11=>5 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:08.640  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 0/0/0=>0 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:08.640  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 4/8/5=>4 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:08.875  8072  8164 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+01-01 00:14:08.893  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 5/17/12=>5 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:08.898  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 3/4/2=>3 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:08.912  8072  8096 D Mbgl-HttpRequest: [HTTP] This request was cancelled (http://localhost:8099/api.php?tt=/traffic/map/4/tile/flow/relative0/5/16/11.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:14:09.077  8072  8164 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+01-01 00:14:09.080  8072  8096 D Mbgl-HttpRequest: [HTTP] This request was cancelled (http://localhost:8099/api.php?tt=/traffic/map/4/tile/flow/relative0/5/16/12.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:14:09.200  8072  8167 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+01-01 00:14:09.207  8072  8168 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+01-01 00:14:09.211  8072  8096 D Mbgl-HttpRequest: [HTTP] This request was cancelled (http://localhost:8099/api.php?tt=/traffic/map/4/tile/flow/relative0/5/17/12.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:14:09.211  8072  8096 D Mbgl-HttpRequest: [HTTP] This request was cancelled (http://localhost:8099/api.php?tt=/traffic/map/4/tile/flow/relative0/5/17/10.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:14:09.231  8072  8169 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+01-01 00:14:09.242  8072  8096 D Mbgl-HttpRequest: [HTTP] This request was cancelled (http://localhost:8099/api.php?tt=/traffic/map/4/tile/flow/relative0/5/16/10.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:14:09.393  8072  8167 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+01-01 00:14:09.405  8072  8096 D Mbgl-HttpRequest: [HTTP] This request was cancelled (http://localhost:8099/api.php?tt=/traffic/map/4/tile/flow/relative0/4/8/6.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:14:11.089  8072  8171 D ProfileInstaller: Skipping profile installation for it.navigatore.italia
+01-01 00:14:11.215  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 10/544/370=>10 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.226  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 14/8708/5926=>14 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.226  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 14/8707/5926=>14 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.232  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 14/8708/5925=>14 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.232  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 14/8707/5925=>14 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.344  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 13/4354/2963=>13 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.345  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 13/4353/2963=>13 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.345  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 13/4354/2962=>13 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.345  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 13/4353/2962=>13 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.345  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 17/69664/47409=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.345  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 17/69663/47409=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.346  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 17/69664/47408=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.346  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 17/69664/47410=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.346  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 17/69663/47408=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.346  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 17/69665/47409=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.346  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 17/69663/47410=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.346  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 17/69665/47408=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.346  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 17/69663/47407=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.346  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 17/69664/47411=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.352  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 17/69665/47407=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.352  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 17/69663/47411=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.352  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 17/69664/47407=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.366  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 17/69664/47406=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.366  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 17/69663/47406=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.366  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 17/69665/47406=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.366  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 17/69664/47405=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.366  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 17/69663/47405=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.366  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 17/69665/47405=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.366  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 17/69664/47404=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.366  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 17/69663/47404=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.366  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 17/69665/47404=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.366  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 17/69662/47404=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.367  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 17/69664/47403=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.367  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 17/69663/47403=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.367  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 17/69665/47403=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.367  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 17/69662/47403=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.767  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 12/2177/1481=>12 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.767  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 9/272/185=>9 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.767  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 12/2176/1481=>12 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.768  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 16/34831/23704=>16 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.768  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 16/34832/23705=>16 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.768  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 16/34832/23704=>16 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.768  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 16/34832/23703=>16 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:11.768  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 16/34831/23705=>16 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:12.269  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 16/34831/23703=>16 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:12.269  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 16/34831/23702=>16 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:12.269  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 16/34832/23701=>16 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:12.269  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 16/34831/23701=>16 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:12.269  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 8/136/92=>8 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:12.269  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 11/1088/740=>11 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:12.270  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 16/34832/23702=>16 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:12.270  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 15/17416/11852=>15 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:12.271  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 15/17415/11852=>15 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:12.271  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 7/68/46=>7 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:12.271  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 15/17416/11851=>15 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:12.271  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 15/17415/11850=>15 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:12.271  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 15/17415/11851=>15 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:12.271  8072  8126 E Mbgl    : {RenderThread 72}[Style]: Failed to load tile 15/17416/11850=>15 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:21.750   546  2106 I ActivityManager: Force stopping it.navigatore.italia appid=10192 user=0: from pid 8199
+01-01 00:14:21.752   546  2106 I ActivityManager: Killing 8072:it.navigatore.italia/u0a192 (adj 0): stop it.navigatore.italia due to from pid 8199
+01-01 00:14:21.753   546  2106 W ActivityTaskManager: Force removing ActivityRecord{7c1f247 u0 it.navigatore.italia/.MainActivity t16 f}}: app died, no saved state
+01-01 00:14:21.774   959  1004 V WindowManagerShell: Transition requested: android.os.BinderProxy@b73c253 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=16 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=it.navigatore.italia/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{it.navigatore.italia/it.navigatore.italia.MainActivity} numActivities=0 lastActiveTime=393032 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@4b13790} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+01-01 00:14:21.775  1191  1191 D CarrierSvcBindHelper: onHandleForceStop: [it.navigatore.italia]
+01-01 00:14:21.911   546  2445 I ImeTracker: it.navigatore.italia:82011bd6: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+01-01 00:14:21.913   546  2444 V ActivityManager: Got obituary of 8072:it.navigatore.italia
+01-01 00:14:21.914   546  2445 I ImeTracker: it.navigatore.italia:82011bd6: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 00:14:21.946   546   889 D ConnectivityService: releasing NetworkRequest [ REQUEST id=165, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ] (release request)
+01-01 00:14:21.949   546  1900 I WindowManager: WIN DEATH: Window{be95c0f u0 it.navigatore.italia/it.navigatore.italia.MainActivity}
+01-01 00:14:21.950   546  1900 W InputManager-JNI: Input channel object 'be95c0f it.navigatore.italia/it.navigatore.italia.MainActivity (client)' was disposed without first being removed with the input manager!
+01-01 00:14:22.012   546  1582 I ActivityTaskManager: Add Task{f4ffa74 #16 type=standard A=10192:it.navigatore.italia} to hidden list because adding Task{860158c #17 type=standard A=10192:it.navigatore.italia}
+01-01 00:14:22.013   546  1582 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-01 00:14:22.057   546   626 I ActivityManager: Start proc 8209:it.navigatore.italia/u0a192 for next-top-activity {it.navigatore.italia/it.navigatore.italia.MainActivity}
+01-01 00:14:22.081   546   615 W WindowManager: Failed to deliver inset control state change to w=Window{be95c0f u0 it.navigatore.italia/it.navigatore.italia.MainActivity EXITING}
+01-01 00:14:22.094   546  2445 D CoreBackPreview: Window{3ab1951 u0 Splash Screen it.navigatore.italia}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@da0b58e, mPriority=0, mIsAnimationCallback=false}
+01-01 00:14:22.142  8209  8209 W ziparchive: Unable to open '/data/app/~~bRwbzhPlYbVTziEeoWL9pg==/it.navigatore.italia-7W6MhAotbygGIiBxQxSYZw==/split_config.en.dm': No such file or directory
+01-01 00:14:22.142  8209  8209 W ziparchive: Unable to open '/data/app/~~bRwbzhPlYbVTziEeoWL9pg==/it.navigatore.italia-7W6MhAotbygGIiBxQxSYZw==/split_config.en.dm': No such file or directory
+01-01 00:14:22.142  8209  8209 W ziparchive: Unable to open '/data/app/~~bRwbzhPlYbVTziEeoWL9pg==/it.navigatore.italia-7W6MhAotbygGIiBxQxSYZw==/split_config.x86_64.dm': No such file or directory
+01-01 00:14:22.142  8209  8209 W ziparchive: Unable to open '/data/app/~~bRwbzhPlYbVTziEeoWL9pg==/it.navigatore.italia-7W6MhAotbygGIiBxQxSYZw==/split_config.x86_64.dm': No such file or directory
+01-01 00:14:22.145  8209  8209 W ziparchive: Unable to open '/data/app/~~bRwbzhPlYbVTziEeoWL9pg==/it.navigatore.italia-7W6MhAotbygGIiBxQxSYZw==/split_config.xxhdpi.dm': No such file or directory
+01-01 00:14:22.145  8209  8209 W ziparchive: Unable to open '/data/app/~~bRwbzhPlYbVTziEeoWL9pg==/it.navigatore.italia-7W6MhAotbygGIiBxQxSYZw==/split_config.xxhdpi.dm': No such file or directory
+01-01 00:14:22.146  8209  8209 D nativeloader: Configuring clns-6 for other apk /data/app/~~bRwbzhPlYbVTziEeoWL9pg==/it.navigatore.italia-7W6MhAotbygGIiBxQxSYZw==/base.apk:/data/app/~~bRwbzhPlYbVTziEeoWL9pg==/it.navigatore.italia-7W6MhAotbygGIiBxQxSYZw==/split_config.en.apk:/data/app/~~bRwbzhPlYbVTziEeoWL9pg==/it.navigatore.italia-7W6MhAotbygGIiBxQxSYZw==/split_config.x86_64.apk:/data/app/~~bRwbzhPlYbVTziEeoWL9pg==/it.navigatore.italia-7W6MhAotbygGIiBxQxSYZw==/split_config.xxhdpi.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~bRwbzhPlYbVTziEeoWL9pg==/it.navigatore.italia-7W6MhAotbygGIiBxQxSYZw==/lib/x86_64:/data/app/~~bRwbzhPlYbVTziEeoWL9pg==/it.navigatore.italia-7W6MhAotbygGIiBxQxSYZw==/base.apk!/lib/x86_64:/data/app/~~bRwbzhPlYbVTziEeoWL9pg==/it.navigatore.italia-7W6MhAotbygGIiBxQxSYZw==/split_config.en.apk!/lib/x86_64:/data/app/~~bRwbzhPlYbVTziEeoWL9pg==/it.navigatore.italia-7W6MhAotbygGIiBxQxSYZw==/split_config.x86_64.apk!/lib/x86_64:/data/app/~~bRwbzhPlYbVTziEeoWL9pg==/it.navigatore.italia-7W6MhAotbygGIiBxQxSYZw==/split_config
+01-01 00:14:22.252  8209  8209 V GraphicsEnvironment: ANGLE GameManagerService for it.navigatore.italia: false
+01-01 00:14:22.252  8209  8209 V GraphicsEnvironment: it.navigatore.italia is not listed in per-application setting
+01-01 00:14:22.406   546   611 V WindowManager: Sent Transition #20 createdAt=01-01 00:14:21.753 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=16 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=it.navigatore.italia/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{it.navigatore.italia/it.navigatore.italia.MainActivity} numActivities=0 lastActiveTime=393032 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{73513d3 Task{f4ffa74 #16 type=standard A=10192:it.navigatore.italia}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+01-01 00:14:22.406   546   611 V WindowManager:     info={id=20 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{df9869 Task{860158c #17 type=standard A=10192:it.navigatore.italia}}} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=17)/@0x5bae733 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0},{WCT{RemoteToken{73513d3 Task{f4ffa74 #16 type=standard A=10192:it.navigatore.italia}}} m=CLOSE f=NONE leash=Surface(name=Task=16)/@0xb85fb37 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0}]}
+01-01 00:14:22.459   546  2106 W WindowManager: Exception thrown during dispatchAppVisibility Window{be95c0f u0 it.navigatore.italia/it.navigatore.italia.MainActivity EXITING}
+01-01 00:14:22.461   546  2106 W WindowManager: Failed to deliver inset control state change to w=Window{be95c0f u0 it.navigatore.italia/it.navigatore.italia.MainActivity EXITING}
+01-01 00:14:22.706   546  2444 D ConnectivityService: requestNetwork for uid/pid:10192/8209 activeRequest: null callbackRequest: 166 [NetworkRequest [ REQUEST id=167, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+01-01 00:14:22.713   546   882 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=167, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
+01-01 00:14:22.713   546   882 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=167, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
+01-01 00:14:22.713   546   882 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=167, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
+01-01 00:14:22.713   546   882 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=167, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.navigatore.italia UnderlyingNetworks: Null] ]
+01-01 00:14:22.839  8209  8209 I Filament: FEngine (64 bits) created at 0x79b7ae129f00 (threading is enabled)
+01-01 00:14:22.840  8209  8280 I Filament: FEngine resolved backend: Vulkan
+01-01 00:14:22.863  8209  8280 D vulkan  : searching for layers in '/data/app/~~bRwbzhPlYbVTziEeoWL9pg==/it.navigatore.italia-7W6MhAotbygGIiBxQxSYZw==/lib/x86_64'
+01-01 00:14:22.864  8209  8280 D vulkan  : searching for layers in '/data/app/~~bRwbzhPlYbVTziEeoWL9pg==/it.navigatore.italia-7W6MhAotbygGIiBxQxSYZw==/base.apk!/lib/x86_64'
+01-01 00:14:22.864  8209  8280 D vulkan  : searching for layers in '/data/app/~~bRwbzhPlYbVTziEeoWL9pg==/it.navigatore.italia-7W6MhAotbygGIiBxQxSYZw==/split_config.en.apk!/lib/x86_64'
+01-01 00:14:22.866  8209  8280 D vulkan  : searching for layers in '/data/app/~~bRwbzhPlYbVTziEeoWL9pg==/it.navigatore.italia-7W6MhAotbygGIiBxQxSYZw==/split_config.x86_64.apk!/lib/x86_64'
+01-01 00:14:22.866  8209  8280 D vulkan  : searching for layers in '/data/app/~~bRwbzhPlYbVTziEeoWL9pg==/it.navigatore.italia-7W6MhAotbygGIiBxQxSYZw==/split_config.xxhdpi.apk!/lib/x86_64'
+01-01 00:14:22.891  8209  8280 I Filament: Vulkan device driver: SwiftShader driver 
+01-01 00:14:22.892  8209  8280 I Filament: Selected physical device 'SwiftShader Device (Subzero)' from 1 physical devices. (vendor 0x1ae0, device 0xc0de, driver 0x1400000, api 1.3)
+01-01 00:14:22.970  8209  8209 I Filament: Backend feature level: 3
+01-01 00:14:22.970  8209  8209 I Filament: FEngine feature level: 1
+01-01 00:14:23.300   546  1900 D CoreBackPreview: Window{4ea3e80 u0 it.navigatore.italia/it.navigatore.italia.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b28e9d6, mPriority=0, mIsAnimationCallback=false}
+01-01 00:14:24.379  8209  8290 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(SurfaceView[it.navigatore.italia/it.navigatore.italia.MainActivity]#0) as ready
+01-01 00:14:24.500   546   611 I ActivityTaskManager: Displayed it.navigatore.italia/.MainActivity for user 0: +2s387ms
+01-01 00:14:24.552   546   607 W InputManager-JNI: Input channel object '3ab1951 Splash Screen it.navigatore.italia (client)' was disposed without first being removed with the input manager!
+01-01 00:14:24.559   546  2106 D CoreBackPreview: Window{3ab1951 u0 Splash Screen it.navigatore.italia EXITING}: Setting back callback null
+01-01 00:14:27.309   546   699 I InputDispatcher: 4ea3e80 it.navigatore.italia/it.navigatore.italia.MainActivity (server) spent 2904ms processing FocusEvent(hasFocus=true)
+01-01 00:14:27.854  8209  8209 V Mbgl-ConnectivityReceiver: connected - true
+01-01 00:14:27.931   546  2445 I ImeTracker: it.navigatore.italia:a961fb70: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-01 00:14:27.933   546  2445 I ImeTracker: it.navigatore.italia:a961fb70: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 00:14:27.949  8209  8400 W Mbgl    : {Worker 2}[General]: Invalid geometry in line layer
+01-01 00:14:27.949  1727  1727 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.navigatore.italia fieldId=0 fieldName=null extras=null}, false)
+01-01 00:14:28.179  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 2/2/1=>2 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:28.195  8209  8209 I navigatore: veicolo 3D: quadro 1, vetrina false, 720x1600, modello true
+01-01 00:14:28.255  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 6/34/23=>6 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:28.255  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 6/33/23=>6 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:28.255  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 6/34/24=>6 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:28.750  8209  8280 I Filament: vkCreateSwapchain: 720x1600, 37, 0, swapchain-size=5, identity-transform=true, depth=126, protected=false
+01-01 00:14:29.186  8209  8432 D ProfileInstaller: Skipping profile installation for it.navigatore.italia
+01-01 00:14:29.798  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 1/1/0=>1 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:29.799  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 5/17/11=>5 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:29.953  8209  8236 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/12/2176/1480.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:14:29.954  8209  8236 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261227_080001_pt/12/2177/1480.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+01-01 00:14:29.954  8209  8442 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+01-01 00:14:30.067  8209  8441 W Mbgl-HttpRequest: Request failed due to a permanent error: Canceled 
+01-01 00:14:30.141  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 10/544/370=>10 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:30.141  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 4/8/5=>4 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:30.141  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 0/0/0=>0 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:30.141  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 14/8708/5926=>14 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:30.141  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 14/8707/5926=>14 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:30.141  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 14/8708/5925=>14 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:30.141  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 14/8707/5925=>14 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:32.482  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 13/4354/2963=>13 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:32.482  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 9/272/185=>9 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:32.482  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 3/4/2=>3 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:32.482  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 13/4353/2963=>13 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:32.482  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 13/4354/2962=>13 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:32.482  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 13/4353/2962=>13 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:32.482  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 17/69664/47409=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:32.483  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 17/69663/47409=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:32.483  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 17/69664/47408=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:32.483  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 17/69664/47410=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:32.483  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 17/69663/47408=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:32.483  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 17/69665/47409=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:32.483  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 17/69663/47410=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:32.483  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 17/69665/47408=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:32.483  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 17/69664/47407=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:32.483  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 17/69663/47407=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:32.483  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 17/69664/47411=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:32.483  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 17/69665/47407=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:32.483  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 17/69663/47411=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:32.483  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 17/69664/47406=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:32.484  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 17/69663/47406=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:32.484  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 17/69665/47406=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:32.484  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 17/69664/47405=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:32.484  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 17/69663/47405=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:32.484  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 17/69665/47405=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:32.484  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 17/69664/47404=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:32.484  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 17/69663/47404=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:32.484  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 17/69665/47404=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:32.484  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 17/69662/47404=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:32.484  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 17/69664/47403=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:32.484  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 17/69663/47403=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:32.484  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 17/69665/47403=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:32.484  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 17/69662/47403=>17 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:33.002  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 12/2177/1481=>12 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:33.002  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 8/136/92=>8 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:33.003  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 12/2176/1481=>12 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:33.003  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 16/34832/23704=>16 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:33.003  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 16/34831/23704=>16 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:33.003  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 16/34832/23705=>16 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:33.003  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 16/34831/23705=>16 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:33.003  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 16/34832/23703=>16 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:33.003  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 16/34831/23703=>16 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:33.003  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 16/34832/23702=>16 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:33.003  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 16/34831/23702=>16 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:33.003  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 16/34832/23701=>16 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:33.003  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 16/34831/23701=>16 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:33.380  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 7/68/46=>7 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:33.380  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 15/17415/11852=>15 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:33.380  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 15/17416/11851=>15 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:33.380  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 15/17415/11851=>15 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:33.380  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 15/17416/11850=>15 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:33.380  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 11/1088/740=>11 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:33.380  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 15/17415/11850=>15 for source traffico: bitmap decoding: couldn't get bitmap info
+01-01 00:14:33.380  8209  8276 E Mbgl    : {RenderThread 73}[Style]: Failed to load tile 15/17416/11852=>15 for source traffico: bitmap decoding: couldn't get bitmap info

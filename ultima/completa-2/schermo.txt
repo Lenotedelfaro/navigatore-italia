@@ -1,1 +1,2 @@
+  SCREEN_BRIGHT_WAKE_LOCK        'WindowManager/displayId:0' ON_AFTER_RELEASE ACQ=-16s551ms (uid=1000 pid=546 ws=WorkSource{10192 it.navigatore.italia})
 --
