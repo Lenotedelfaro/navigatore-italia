@@ -216,8 +216,8 @@ internal class ItinerariAuto(s: SessioneAuto) : Schermata(s, "itinerari") {
     }
 }
 /** Le altre strade mentre si è già in viaggio. */
-internal fun SessioneAuto.altreAuto(): Schermata = ListaAuto(this, "Altre strade", "altre", esce = { m.altreStrade = null }) { m.altreStrade?.let { a -> val l = a.lista
-    if (l.isEmpty()) (if (a.nota.endsWith("…")) null else listOf(Rigo(a.nota))) else l.mapIndexed { i, v -> val e = spese(l, v, m.parco.elettrica); Rigo(nomeETempo(v, if (i == a.mia) "Strada di adesso" else v.nome), e.getOrNull(0), e.getOrNull(1), icona = Segni.striscia(Itinerari.colore(v.k, notte), i == a.mia), pieno = true) { torna(); m.prendi(a, i) } } } ?: emptyList() }
+internal fun SessioneAuto.altreAuto(): Schermata = ListaAuto(this, "Altre strade", "altre", esce = { m.altreStrade = null }) { val a = m.altreStrade; if (a == null) emptyList() else { val l = a.lista // mentre si cerca è nullo: l'auto mostra l'attesa
+    if (l.isEmpty()) (if (a.nota.endsWith("…")) null else listOf(Rigo(a.nota))) else l.mapIndexed { i, v -> val e = spese(l, v, m.parco.elettrica); Rigo(nomeETempo(v, if (i == a.mia) "Strada di adesso" else v.nome), e.getOrNull(0), e.getOrNull(1), icona = Segni.striscia(Itinerari.colore(v.k, notte), i == a.mia), pieno = true) { torna(); m.prendi(a, i) } } } }
 
 /** La guida. */
 internal class GuidaAuto(s: SessioneAuto) : Schermata(s) {
