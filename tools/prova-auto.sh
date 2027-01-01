@@ -14,12 +14,14 @@ casa) n=2; for g in vicini:benzinai posti cerca: cerca:stazione_bologna opzioni 
 # si guarda un'altra app e si torna: la mappa deve esserci subito
 adb shell input keyevent KEYCODE_HOME; sleep 6; foto 20-altra-app; adb shell am start --user $U -n $A/androidx.car.app.activity.CarAppActivity > /dev/null 2>&1; sleep 4; foto 21-tornata
 # con le dita, come in auto: Casa, poi Parti, poi Ferma
-passo torna 3; adb shell input tap 204 220; sleep 18; foto 22-tocco-casa; adb shell input tap 116 305; sleep 8; foto 23-tocco-parti; adb shell input tap 400 400; sleep 1; adb shell input tap 930 130; sleep 5; foto 24-tocco-ferma;;
-itinerari) passo firenze 24; foto 1-itinerari; passo scegli 5; foto 2-scelto; passo indietro 6; foto 3-chiusi; passo fiera 18; foto 4-fiera; adb shell cmd uimode night yes; sleep 14; foto 5-fiera-notte; passo autostrada 28; foto 6-itinerari-notte; passo parti:20 18; foto 7-autostrada; passo proposta 5; foto 8-proposta-notte; sleep 24; passo ferma 5; foto 9-ferma-notte; adb shell cmd uimode night no; sleep 14; foto 10-autostrada-giorno;;
+passo torna 15; adb shell input tap 204 220; sleep 22; foto 22-tocco-casa; adb shell input tap 116 305; sleep 15; foto 23-tocco-parti; adb shell input tap 400 400; sleep 1; adb shell input tap 930 130; sleep 5; foto 24-tocco-ferma;;
+itinerari) passo firenze 24; foto 1-itinerari; passo scegli 5; foto 2-scelto; passo indietro 14; foto 3-chiusi; passo fiera 18; foto 4-fiera; adb shell cmd uimode night yes; sleep 14; foto 5-fiera-notte; passo autostrada 28; foto 6-itinerari-notte; passo parti:20 18; foto 7-autostrada; passo proposta 5; foto 8-proposta-notte; sleep 24; passo ferma 5; foto 9-ferma-notte; adb shell cmd uimode night no; sleep 14; foto 10-autostrada-giorno;;
 viaggio) passo firenze 24; passo scegli 5; passo parti 14; foto 3-guida; sleep 5; foto 3-guida-dopo
 n=4; for g in menu consumi posti vicini:bar vicini:benzinai eco chiusa altre punto; do passo $g 12; foto "$n-$(echo $g | tr -d ':')"; passo torna 4; n=$((n+1)); done
 passo proposta 5; foto 13-proposta; sleep 22; passo ferma 5; foto 14-ferma; adb shell input tap 202 603; sleep 4; foto 14-ferma-continua; passo di:quanto_manca 4; foto 15-voce; sleep 8; passo di:segnala_un_autovelox 5; foto 16-segnala; sleep 12
 passo velox 14; foto 17-velox; passo sosta 18; foto 18-sosta; adb shell input keyevent KEYCODE_HOME; sleep 8; foto 19-altra-app; adb shell am start --user $U -n $A/androidx.car.app.activity.CarAppActivity > /dev/null 2>&1; sleep 5; foto 20-tornata; adb shell cmd uimode night yes; sleep 14; foto 21-notte;;
 esac
-adb logcat -d | grep -iE "AndroidRuntime|FATAL|navigatore|CarApp|template" | tail -700 > schermate/registro.txt; adb logcat -d | grep -E "navigatore|ANR_TIMEOUT|Skipped" | cut -c1-220 > schermate/passi.txt; adb logcat -b crash -d | tail -80 > schermate/chiusura.txt
+adb logcat -d | grep -iE "AndroidRuntime|FATAL|navigatore|CarApp|template" | tail -700 > schermate/registro.txt; adb logcat -d | grep -E "navigatore|ANR_TIMEOUT|Skipped" | cut -c1-900 > schermate/passi.txt; adb logcat -b crash -d | tail -80 > schermate/chiusura.txt
+# se l'app è rimasta ferma, il motivo lo scrive Android
+adb shell dumpsys dropbox --print data_app_anr 2>/dev/null | grep -vE "^ *(at libcore|native: #[0-9]+ pc .*libc\.so)" | head -900 | cut -c1-200 > schermate/fermo.txt
 grep -q "$A" schermate/chiusura.txt && { echo "NO PartiOra si è chiusa da sola"; exit 1; }; exit 0
