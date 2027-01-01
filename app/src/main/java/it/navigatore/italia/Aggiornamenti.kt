@@ -18,6 +18,7 @@ import org.json.JSONObject
 import java.io.ByteArrayInputStream
 import java.io.File
 import java.io.FileInputStream
+import java.io.FileOutputStream
 import java.io.IOException
 import java.io.InputStream
 import java.net.HttpURLConnection
@@ -105,7 +106,7 @@ class Aggiornamenti(private val c: Context) {
                     if (voglioApp && n == "app-$abi.apk") {
                         val t = File(c.filesDir, "nuova.parte"); copia(z, t, file.getJSONObject(n), "versione ${o.getString("nome")}")
                         if (!t.renameTo(apk)) throw IOException("Spazio insufficiente sul telefono.")
-                        novita = o.optString("novita"); pronta = o.getString("nome"); disponibile = ""; p.edit().putInt("codice", codice).putString("nome", pronta).putString("novita", novita).apply(); stato = ""; return@leggi
+                        novita = o.optString("novita"); pronta = o.getString("nome"); disponibile = ""; p.edit().putInt("codice", codice).putString("impronta", file.getJSONObject(n).getString("sha256")).putString("nome", pronta).putString("novita", novita).apply(); stato = ""; return@leggi
                     }
                     e = z.nextEntry
                 }
@@ -115,7 +116,7 @@ class Aggiornamenti(private val c: Context) {
 
     private fun copia(z: InputStream, f: File, v: JSONObject, nome: String) {
         val m = MessageDigest.getInstance("SHA-256"); val b = ByteArray(1 shl 16); var n: Int; var tot = 0L; val totale = v.getLong("byte"); var mostrato = -1
-        f.outputStream().use { o -> while (z.read(b).also { n = it } > 0) { m.update(b, 0, n); o.write(b, 0, n); tot += n; val x = (tot * 100 / totale).toInt(); if (x != mostrato) { mostrato = x; stato = "Scarico $nome: $x%" } } }
+        FileOutputStream(f).use { o -> while (z.read(b).also { n = it } > 0) { m.update(b, 0, n); o.write(b, 0, n); tot += n; val x = (tot * 100 / totale).toInt(); if (x != mostrato) { mostrato = x; stato = "Scarico $nome: $x%" } }; o.fd.sync() }
         if (m.digest().joinToString("") { "%02x".format(it) } != v.getString("sha256")) { f.delete(); throw IOException("Aggiornamento incompleto: riprovo più tardi.") }
     }
 
@@ -124,6 +125,13 @@ class Aggiornamenti(private val c: Context) {
         ZipInputStream(FileInputStream(zip).buffered()).use { z -> while (true) { val e = z.nextEntry ?: break; val f = File(nuova, e.name); if (!f.canonicalPath.startsWith(radice)) throw IOException("Aggiornamento non valido: ignorato."); if (e.isDirectory) f.mkdirs() else { f.parentFile?.mkdirs(); f.outputStream().use { z.copyTo(it) } } } }
         File(nuova, "versione").writeText("$versione"); zip.delete()
         val vecchia = Risorse.cartella(c); vecchia.deleteRecursively(); if (!nuova.renameTo(vecchia)) throw IOException("Spazio insufficiente sul telefono."); contenuti++
+    }
+
+    /** Un'autoradio si spegne di colpo con il quadro: prima di installare si ricontrolla che il file sia ancora quello firmato. */
+    private fun intera(): Boolean {
+        val giusta = p.getString("impronta", "")!!; if (giusta.isEmpty()) return true
+        val m = MessageDigest.getInstance("SHA-256"); val b = ByteArray(1 shl 16); apk.inputStream().use { while (true) { val n = it.read(b); if (n < 0) break; m.update(b, 0, n) } }
+        return m.digest().joinToString("") { "%02x".format(it) } == giusta
     }
 
     /** Installa la versione scaricata: Android chiede conferma la prima volta. */
@@ -135,7 +143,8 @@ class Aggiornamenti(private val c: Context) {
             return
         }
         try {
-            stato = "Installo la versione $pronta…"
+            if (!intera()) { disponibile = pronta; pronta = ""; apk.delete(); stato = "Il file scaricato si è rovinato, forse per uno spegnimento improvviso: scaricalo di nuovo."; return }
+            stato = "Installo la versione $pronta…"; ultimoEsito = ""
             val pi = c.packageManager.packageInstaller; pi.mySessions.forEach { try { pi.abandonSession(it.sessionId) } catch (e: Exception) { /* già chiusa */ } }
             val par = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply { setAppPackageName(c.packageName); setSize(apk.length()); if (Build.VERSION.SDK_INT >= 31) setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED) }
             val id = pi.createSession(par)
