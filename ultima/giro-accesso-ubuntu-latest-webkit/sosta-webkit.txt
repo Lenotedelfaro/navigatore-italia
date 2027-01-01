@@ -1,4 +1,0 @@
-OK  con la velocità: in quaranta segnali ballerini l’auto si sposta di 0.00 m, la mappa di 0.00 m, e gira di 0.0 gradi
-OK  con la velocità: dopo tre segnali di vero movimento è avanti di 32 m
-OK  senza velocità, come iPhone da fermo: in quaranta segnali ballerini l’auto si sposta di 0.00 m, la mappa di 0.00 m, e gira di 0.0 gradi
-OK  senza velocità, come iPhone da fermo: dopo tre segnali di vero movimento è avanti di 71 m
