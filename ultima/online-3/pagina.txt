@@ -1,0 +1,2 @@
+name="versione" content="81"
+name="nome-versione" content="2.12"
