@@ -229,6 +229,15 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     fun entrato(accordo: Boolean = false) { viewModelScope.launch { occupato = true; val si = if (accordo) scelteFatte() else emptyList()
         val e = withContext(Dispatchers.IO) { try { leggiProfilo(); amici.entra(conto.gettone, si); amici.aggiorna(); inviaKm(); "" } catch (e: Exception) { e.message ?: "Accesso non riuscito" } }
         occupato = false; giro++; avviso = e.ifEmpty { "Accesso eseguito" }; sincronizza(true) } }
+    /** Il sito dice se l'accesso di prova è spento: in quel caso non si propone. */
+    var provaAccesa by mutableStateOf(true); private set
+    /** Accesso per chi controlla l'app: niente Google e niente Drive, solo persone e viaggi inventati. */
+    fun entraProva(utente: String, password: String, fatto: () -> Unit) { if (occupato) return; viewModelScope.launch { occupato = true
+        val e = withContext(Dispatchers.IO) { try { amici.entraProva(utente.trim(), password.trim()); fotoProfilo().delete(); "" } catch (e: Exception) { e.message ?: "Accesso non riuscito" } }
+        if (e.isEmpty()) { conto.esci(); memoria.conto = DI_PROVA; memoria.profilo = DI_PROVA; suDrive = emptyMap(); suDriveAlle = 0; mandati = "" }
+        occupato = false; giro++; avviso = e.ifEmpty { "Accesso di prova eseguito" }; if (e.isEmpty()) { aggiornaAmici(); fatto() } } }
+    /** L'accesso di prova è stato spento dal sito: il telefono torna come prima di entrare. */
+    fun provaFinita() { if (memoria.conto == DI_PROVA && !amici.iscritto) { memoria.conto = ""; memoria.profilo = ""; giro++ } }
     fun fotoProfilo() = File(getApplication<Application>().filesDir, "profilo.jpg")
     private suspend fun leggiProfilo() { val j = try { conto.profilo() } catch (e: Exception) { return }
         val u = j.optString("picture"); if (u.startsWith("https://")) try { fotoProfilo().writeBytes(conto.foto(u.replace(Regex("=s\\d+-c$"), "=s240-c"))) } catch (e: Exception) { /* resta l'iniziale */ }
@@ -289,7 +298,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     /** Impostazioni comuni, uguali per tutti: la chiave del traffico arriva da qui. */
     private suspend fun leggiBase() = withContext(Dispatchers.IO) { try { TomTomRouter.casa = aggiornamenti.sito + "api.php"
         // il traffico lo chiede il sito con la sua chiave, che qui non arriva; un sito di prima la mandava ancora
-        val b = amici.chiedi("base", "tt" to 1); val k = if (b.has("traffico")) (if (b.optBoolean("traffico")) TomTomRouter.SITO else "") else b.optString("tomtom"); val n = b.optString("autore"); if (n.isNotEmpty() && n != memoria.autore) withContext(Dispatchers.Main) { memoria.autore = n }; if (k != memoria.chiaveSito) withContext(Dispatchers.Main) { memoria.chiaveSito = k } } catch (e: CancellationException) { throw e } catch (e: Exception) { /* servizio facoltativo */ } }
+        val b = amici.chiedi("base", "tt" to 1); val k = if (b.has("traffico")) (if (b.optBoolean("traffico")) TomTomRouter.SITO else "") else b.optString("tomtom"); val n = b.optString("autore"); withContext(Dispatchers.Main) { provaAccesa = b.optBoolean("prova", true) }; if (n.isNotEmpty() && n != memoria.autore) withContext(Dispatchers.Main) { memoria.autore = n }; if (k != memoria.chiaveSito) withContext(Dispatchers.Main) { memoria.chiaveSito = k } } catch (e: CancellationException) { throw e } catch (e: Exception) { /* servizio facoltativo */ } }
     private var controllo: Job? = null
     /** All'apertura: aggiorna da solo app e mappe, secondo la rete scelta. */
     fun manutenzione(subito: Boolean = false) {
@@ -918,7 +927,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
     }
 
     /** Fuori da un percorso il disegno gira insieme al telefono, senza aspettare il GPS. */
-    private fun direzione(p: Posizione) = if (prova || !sensoriAccesi) p.dir else synchronized(fusione) { if (fusione.rotta >= 0 && (fusione.gira(SystemClock.elapsedRealtimeNanos() / 1e9) || modo == "piedi")) fusione.rotta else p.dir }
+    private fun direzione(p: Posizione) = if (prova || !sensoriAccesi) p.dir else synchronized(fusione) { if (fusione.rotta >= 0 && (fusione.gira(SystemClock.elapsedRealtimeNanos() / 1e9) || fusione.ancorata || modo == "piedi")) fusione.rotta else p.dir }
     /** Il GPS non risponde, per esempio in galleria, e la posizione è calcolata. */
     var stimata by mutableStateOf(false); private set
     private fun prosegui() {
@@ -960,7 +969,7 @@ class Motore(app: Application) : AndroidViewModel(app), LocationListener {
         annota(l, acc); parco.posizione(l.latitude, l.longitude, if (l.hasSpeed()) l.speed.toDouble() else 0.0, acc); val primo = posizione == null
         if (ora - declinato > 600_000) { declinato = ora; sensori.luogo(l.latitude, l.longitude, l.altitude) }
         val dir = if (l.hasBearing() && !(Build.VERSION.SDK_INT >= 26 && l.hasBearingAccuracy() && l.bearingAccuracyDegrees > 45)) l.bearing.toDouble() else -1.0
-        var la = 0.0; var lo = 0.0; var d = -1.0; var v = 0.0; synchronized(fusione) { fusione.gps(l.latitude, l.longitude, acc, if (l.hasSpeed()) l.speed.toDouble() else -1.0, dir, l.elapsedRealtimeNanos / 1e9, modo == "piedi"); la = fusione.lat; lo = fusione.lon; v = fusione.velocita; d = if (fusione.fermo || fusione.incerta()) -1.0 else fusione.rotta }
+        var la = 0.0; var lo = 0.0; var d = -1.0; var v = 0.0; synchronized(fusione) { fusione.libera = guida == null; fusione.gps(l.latitude, l.longitude, acc, if (l.hasSpeed()) l.speed.toDouble() else -1.0, dir, l.elapsedRealtimeNanos / 1e9, modo == "piedi"); la = fusione.lat; lo = fusione.lon; v = fusione.velocita; d = if (fusione.fermo || fusione.incerta()) -1.0 else fusione.rotta }
         if (stimata) stimata = false
         nuovaPosizione(la, lo, d, v, acc)
         // il segnale racconta dov'eravamo quando è stato misurato: il disegno recupera quel ritardo

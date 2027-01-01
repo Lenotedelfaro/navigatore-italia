@@ -6,6 +6,7 @@ local.properties
 *.jks
 node_modules/
 server/config.php
+server/accesso-prova.php
 server/dati/
 /sito/
 /finto/

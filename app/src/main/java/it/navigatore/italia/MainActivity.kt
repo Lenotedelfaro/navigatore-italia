@@ -34,7 +34,7 @@ class MainActivity : ComponentActivity() {
         setContent { Schermate(m) }
         if (prova) provaAutomatica() else if (!m.permesso()) chiedi.launch(listOfNotNull(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION, if (Build.VERSION.SDK_INT >= 33) Manifest.permission.POST_NOTIFICATIONS else null).toTypedArray())
         apri(intent)
-        if (m.memoria.conto.isNotEmpty() && !prova) m.conto.silenzioso(this) { m.sincronizza(true) }
+        m.provaFinita(); if (m.memoria.conto.isNotEmpty() && !m.amici.diProva && !prova) m.conto.silenzioso(this) { m.sincronizza(true) }
     }
 
     override fun onUserInteraction() { super.onUserInteraction(); if (m.risparmia) m.toccato++ }
@@ -45,7 +45,8 @@ class MainActivity : ComponentActivity() {
 
     /** Indirizzi aperti da altre app: geo:44.49,11.34?q=... */
     private fun apri(i: Intent) {
-        val (l, t) = Luogo.daGeo(i.data?.takeIf { it.scheme == "geo" } ?: return); if (l != null) m.vaiA(l) else if (t.isNotBlank()) m.cercaTesto = t
+        val (l, t) = Luogo.daGeo(i.data?.takeIf { it.scheme == "geo" } ?: return); if (m.guida != null && i.action == "android.intent.action.NAVIGATE") m.termina() // chi chiede «portami a…» vuole una meta nuova: si vedono gli itinerari e si parte con un tocco
+        if (l != null) m.vaiA(l) else if (t.isNotBlank()) m.cercaTesto = t
     }
 
     /** Classifica, luoghi condivisi e pacchetti vocali, provati davvero con il sito di prova. */

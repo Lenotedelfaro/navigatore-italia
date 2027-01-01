@@ -56,7 +56,7 @@ svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.300;stro
 dialog{border:0;border-radius:20px;padding:18px;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--su);color:var(--ink)}dialog::backdrop{background:#0c1e3c80}
 .griglia{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.griglia button{border:2.5px solid transparent;border-radius:12px;background:var(--cam);padding:8px 4px 6px;font-weight:700;font-size:14px}.griglia button[aria-pressed=true]{border-color:var(--pri)}.griglia canvas{display:block;width:100%;aspect-ratio:1.5}
 .colori{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.colori button,.colori input{width:46px;height:46px;border-radius:23px;border:3px solid var(--su);box-shadow:0 0 0 2px var(--lin);padding:0;cursor:pointer}.colori button[aria-pressed=true]{box-shadow:0 0 0 3px var(--pri)}.colori input{overflow:hidden;background:conic-gradient(red,#ff0,lime,cyan,blue,#f0f,red)}.colori input::-webkit-color-swatch{opacity:0}
-dialog h3{margin:18px 0 6px;font-size:17px}dialog input[type=text]{width:100%;height:48px;border:2px solid var(--mut);border-radius:12px;background:none;padding:4px 12px 0}dialog a{color:var(--pri)}dialog input[type=file]{width:100%;padding:12px 0}
+dialog h3{margin:18px 0 6px;font-size:17px}dialog input:is([type=text],[type=password]){width:100%;height:48px;border:2px solid var(--mut);border-radius:12px;background:none;padding:4px 12px 0}dialog a{color:var(--pri)}dialog input[type=file]{width:100%;padding:12px 0}
 #avviso{position:fixed;left:50%;top:max(150px,18vh);transform:translateX(-50%);background:#14202b;color:#fff;border-radius:12px;padding:13px 18px 10px;font-weight:700;max-width:calc(100vw - 32px);z-index:9;text-align:center}
 .maplibregl-ctrl-attrib{font-size:11px}.maplibregl-ctrl-bottom-right{z-index:1}
 @media(max-width:600px){.maplibregl-ctrl-bottom-right{bottom:auto;top:max(134px,calc(env(safe-area-inset-top) + 134px));right:auto;left:0;max-width:calc(100vw - 76px)}.maplibregl-ctrl-bottom-right .maplibregl-ctrl{margin:0 0 0 12px}.in-guida .maplibregl-ctrl-bottom-right{display:none}}
@@ -223,3 +223,4 @@ body.con-spesi{--col:min(286px,max(41vw,262px))}.con-spesi #barra .ora-arrivo sm
 .in-guida:has(#domanda:not([hidden])) #volte{visibility:hidden}
 }
 @media(max-width:340px),(orientation:landscape) and (max-height:400px) and (max-width:700px){.strada{padding-inline:8px}.strada .n,dialog .strada .n{font-size:13px;letter-spacing:-.2px}}
+label.prova{display:block;font-weight:700;margin-top:12px}label.prova input{margin-top:4px}

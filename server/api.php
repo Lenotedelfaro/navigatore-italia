@@ -23,7 +23,7 @@ function archivio($conf) {
     // l'archivio ha un nome casuale e la cartella è chiusa: non si scarica nemmeno se .htaccess fosse ignorato
     $c = isset($conf['dati']) ? $conf['dati'] : __DIR__ . '/dati'; if (!is_dir($c) && !mkdir($c, 0700, true)) no('Il server non può scrivere nella cartella dati.', 500);
     if (!is_file("$c/.htaccess")) { file_put_contents("$c/.htaccess", "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n"); file_put_contents("$c/index.html", ''); }
-    $f = glob("$c/archivio-*.sqlite"); if (!$f) { $k = fopen("$c/.apertura", 'c'); if ($k) flock($k, LOCK_EX); clearstatcache(); $f = glob("$c/archivio-*.sqlite"); if (!$f) { $f = ["$c/archivio-" . caso(16) . '.sqlite']; touch($f[0]); } if ($k) { flock($k, LOCK_UN); fclose($k); } } $f = $f[0]; // due richieste insieme non devono creare due archivi
+    $che = empty($conf['di_prova']) ? 'archivio' : 'prova'; $f = glob("$c/$che-*.sqlite"); if (!$f) { $k = fopen("$c/.apertura", 'c'); if ($k) flock($k, LOCK_EX); clearstatcache(); $f = glob("$c/$che-*.sqlite"); if (!$f) { $f = ["$c/$che-" . caso(16) . '.sqlite']; touch($f[0]); } if ($k) { flock($k, LOCK_UN); fclose($k); } } $f = $f[0]; // due richieste insieme non devono creare due archivi
     $d = new PDO('sqlite:' . $f, null, null, $o); $d->exec('PRAGMA busy_timeout=5000'); $auto = 'INTEGER PRIMARY KEY AUTOINCREMENT'; $coda = '';
   }
   $d->exec("CREATE TABLE IF NOT EXISTS nav_utenti(id $auto, google VARCHAR(64) NOT NULL UNIQUE, email VARCHAR(190) NOT NULL, nome VARCHAR(60) NOT NULL, codice CHAR(8) NOT NULL UNIQUE, creato INT NOT NULL, visto INT NOT NULL, bloccato INT NOT NULL DEFAULT 0, attivo INT NOT NULL DEFAULT 0, presenza INT NOT NULL DEFAULT 1, gara INT NOT NULL DEFAULT 0)$coda");
@@ -254,6 +254,45 @@ function pulizia($conf, $ora) {
   if ($n['n'] > 900000) { $t = uno('SELECT agg FROM nav_tratti ORDER BY agg LIMIT 1 OFFSET 200000'); q('DELETE FROM nav_tratti WHERE agg<=?', [$t['agg']]); }
 }
 
+// --- accesso di prova, per chi controlla l'app prima di pubblicarla ---
+/** Nome utente e impronta della password stanno in accesso-prova.php, che si carica a parte: senza quel file l'accesso è spento. */
+function accessoProva() { $f = __DIR__ . '/accesso-prova.php'; if (!is_file($f)) return null; ob_start(); try { $p = @include $f; } catch (Throwable $e) { $p = null; } ob_end_clean(); return is_array($p) && !empty($p['utente']) && is_string($p['utente']) && !empty($p['impronta']) && is_string($p['impronta']) && strpos($p['impronta'], '$2') === 0 ? $p : null; }
+/** Chi entra così ha una chiave che comincia per "prova": ogni sua richiesta usa un archivio a parte, con persone inventate. Gli iscritti veri non li vede e non li tocca. */
+function suProva($conf) { return ['mysql' => null, 'admin' => [], 'di_prova' => true, 'senza_posta' => true] + $conf; }
+/** Percorsi inventati su strade vere: metri, secondi, linea. */
+const STRADE_PROVA = [
+  'Roma' => [7351, 1123, 'X3N2fkZncmhrQW9FfklnRXxEb0FqSH1AZkFPckFhQ3hDZUV3SHFCbENZdkBackF0Q2JGa0JmQ2VFZlB7UmRNd0FRRXFDdUBFSWxBakBsRnpEdkpKYENdfEJxSGRQe0ZuQmlGRnNAfkBwQ3BQZkJ0Rlx+Rn5Cfk1FdEBfS3xCZ0BsQGdHaEJ9Skh5SXlAa0JcT1xKcElpSH5DYUJqQmtBbENjRWpceUJkR19HfEpPfkZ1SkFfQXJAP3pBX09yRnNAT19LbkJhQHtCd0BLYUFyQEdoQWpBZEx5QWBBZ0h0QQ=='],
+  'Milano-Monza' => [15989, 1716, 'YXpydEdpfWR3QG5AcUVtRnVGbFFhZUBhT3lOUF9EZ0lxVWVTX1hnRXdKZ0JpUWtCX0lxSGtOeWxCX25DeUFpRmNDcWFAe0JhRXVFVHNEeEhlQmxBe2JAekVvS2NAX050SWtJfEF3SGVCcUpxUG9DcUJ5RHNAdVd4SHNQZEx3WW5DYUZ7QG9eYVBnTmNbY0R1QntEUWdGckJ5RmpIX0V8XX1PfGJAeUBkQF9BdUJiQ2NHYWxBfWdBc01tTGlgQHtUa0diRnVAaUV8QHlKZUVpQHVAbkRjQGVC'],
+  'Bologna-Firenze' => [104347, 5398, 'cWRxbkd9ZGZkQXdBaFJ5XGtGdEBsWXVKdkZvQnZZYklqU3tlQHBsQnJabFRockBocEFwXmpfQl9IbGJAY01iUmZKc0FgVXxdclBsZUBjRW5FckBjTWJ6QXN3QX52QHlKZGlAfWJAbnRDYGBAYGpFYGRCYmNAdEN0SnJKakZ0aEB0TGZKbG1BY1tiX0BvWmByQ2FfQWhYc0B6ekB4eEBidEF8bUBgdUB+R3JyQGhxQH5NbFZ+X0B6dENiTnZeYnlAdmFBcmNCbGRBeGVCaWVAYlhgRmptQGxlQGZ5QHxLbmNCc3FBbGJBb1R+b0FgR3BtQWJhQHp2QXFTdnlCbl9AanxAdUF8eEBjYEB4akNzckNyfkVhakNiXl9IZnhBfGdAdnNAdHFBfGlAeFlmYUJabGdBYGdAYGhBeFJgfkNZcHxAYlJmW2tNeGtBY2pBenxAbUF8eER2Z0RqdUBwX0FkfUBgSHBfQHhvQHRVeE50akFlVm5VYEN+ZkRkcEN+RnNGbUBnUWZvRH1yR2pMd3xAYFpmR3JWdWxBdld1VWhad3hAfFV3V3lacWlCel5oWWBHZkthSWpFfkR0Qg=='],
+  'Napoli-Salerno' => [55558, 2783, 'fWJqeEZ5bGJ2QWdGVmVJY2dCeGVAa0VoWXtoQWZAX0xpQmJJaU9nakF4VXl2QGZyQGNgQnRSe1l+ZEJja0FqdUB1d0B0aEJhdUFmaEBvfEBiXmlecmxCYXhIeEZvX0FkbEFtYURgWntQckhfTVN1ZENtT2toQXRYb35AbnxAX3BHfUN1YkBrW3F8QHNDfX5EZUlfXHlGYXRAXH1SclxlYkFLfWBEeF9Ae19CcFtjY0B4W31OaltvXXZVa2hAbmBBZV5wZEB5WHpPa0J2UGdmQHpJeUl4ZEB5TH5WckdoTW9FeFh7ZEBLd1JzUmdKY1BxY0BrV29jQWdKcXVAfU9CZGNAaWVAZmNAbk10TGliQHtIX0c='],
+  'Roma-Tivoli' => [31655, 2104, 'X3N2fkZncmhrQWVDakZiSX5JaFNzX0BgRnhEbkhhUV9Fc0VqTm1uQGxEe0BiQWVDdUZlRmNCakJ3WGdWa0ZzZEB5U3VfQFt1S2hFbVZsRHdKVHFGZUV1akBxS2FrQH1JaXZAZ0x7aUB7UGFsQHVXaWlCY017bUBvTXtfQGFdfXJAa0VjUnVBb1BgQ3FpQW1CZ3ZBfEVlWGJUa2hAdEJzTmRAYVJ1QWNUZ2RAX3FDY0ZtckBnS3tzSVxvTWxKZVFkQHNGY0JnRHFGYUB9W25Xe1ZwQ2tMeUJjWHdAX0RtQmlCZ05pQm1DZXZAc09zSXdEfUV9YUB5RGdLbUFxVWpBc3dAbU5fS3FHbU5xRm9ZfUZzSWFIYUVtSXFNZkZ6QHZAY0J9QW9DfkNtRm5FfEI=']];
+function sciogli($s) { $p = []; $i = 0; $la = 0; $lo = 0; $n = strlen($s); $v = function () use ($s, &$i, $n) { $r = 0; $k = 0; do { if ($i >= $n) return 0; $b = ord($s[$i++]) - 63; $r |= ($b & 31) << $k; $k += 5; } while ($b >= 32); return $r & 1 ? ~($r >> 1) : $r >> 1; }; while ($i < $n) { $la += $v(); $lo += $v(); $p[] = [$la, $lo]; } return $p; }
+function annoda($p, $per) { $o = ''; $la = $lo = 0; $w = function ($x) use (&$o) { $x = $x < 0 ? ~($x << 1) : $x << 1; while ($x >= 32) { $o .= chr((32 | ($x & 31)) + 63); $x >>= 5; } $o .= chr($x + 63); }; foreach ($p as $q) { $w($q[0] * $per - $la); $w($q[1] * $per - $lo); $la = $q[0] * $per; $lo = $q[1] * $per; } return $o; }
+/** Rimette a posto l'archivio di prova: lo si fa a ogni accesso, così chi controlla trova sempre le stesse cose. */
+function semina($ora) {
+  global $db; $db->beginTransaction(); foreach (['utenti', 'amici', 'viaggi', 'km', 'segnali', 'tratti', 'posti', 'passati', 'push', 'avvisi', 'storico', 'chiuse', 'inviti', 'luoghi', 'sbagliati', 'consensi'] as $t) q("DELETE FROM nav_$t");
+  // nome, amicizia con chi prova, classifica, storico, chilometri del mese e in tutto, città, paesi
+  $chi = [['Account di prova', '', 2, 0, 0, 0, 0, 0], ['Marco', 'amici', 2, 2, 812, 9340, 41, 96], ['Giulia', 'amici', 2, 1, 534, 6120, 28, 73], ['Luca', 'amici', 1, 2, 391, 4875, 22, 60], ['Elena', 'amici', 0, 0, 0, 0, 0, 0], ['Sara', 'attesa', 2, 0, 275, 3010, 15, 38], ['Davide', '', 2, 0, 1120, 12450, 52, 131], ['Chiara', '', 2, 0, 640, 7015, 33, 80], ['Paolo', '', 2, 0, 188, 2260, 9, 27], ['Anna', '', 2, 0, 97, 1480, 7, 19], ['Matteo', '', 0, 0, 0, 0, 0, 0]];
+  foreach ($chi as $i => $x) { $n = $i + 1; $nome = $i ? $x[0] . ' (prova)' : $x[0];
+    q('INSERT INTO nav_utenti(id,google,email,nome,codice,creato,visto,attivo,presenza,gara,accordo,trovabile,storico,mostrafoto,scelte) VALUES(?,?,?,?,?,?,?,?,1,?,?,1,?,0,?)', [$n, "prova-$n", ($i ? strtolower($x[0]) : 'account') . '@prova.invalid', $nome, 'PRVA' . sprintf('%04d', 2000 + $n), $ora - 90 * 86400, $ora, 0, $x[2], $ora - 80 * 86400, $x[3], $ora - 80 * 86400]);
+    if ($x[1]) q('INSERT INTO nav_amici(a,b,stato,creato) VALUES(?,1,?,?)', [$n, $x[1], $ora - 60 * 86400]);
+    if ($i && $x[2]) q('INSERT INTO nav_km(utente,disp,mese,m_mese,m_tot,citta,paesi) VALUES(?,?,?,?,?,?,?)', [$n, sprintf('%016x', $n), date('Y-m', $ora), $x[4] * 1000, $x[5] * 1000, $x[6], $x[7]]); }
+  foreach ([[2, 'Bologna-Firenze', 1, 'Bologna', 'Firenze'], [2, 'Roma', 3, 'Roma', 'Roma'], [2, 'Roma-Tivoli', 6, 'Roma', 'Tivoli'], [4, 'Napoli-Salerno', 2, 'Napoli', 'Salerno'], [4, 'Milano-Monza', 9, 'Milano', 'Monza']] as $i => $v) { list($m, $s, $l) = STRADE_PROVA[$v[1]]; $da = $ora - $v[2] * 86400 - 3600 * ($i + 2);
+    q('INSERT INTO nav_storico(utente,id,inizio,fine,modo,metri,secondi,massima,da,a,comda,coma,linea) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)', [$v[0], sprintf('%012x', $i + 1), $da, $da + $s, 'auto', $m, $s, $m > 40000 ? 124 : 71, $v[3], $v[4], $v[3], $v[4], base64_decode($l)]); }
+  foreach ([['fontana', 'Fontanella di prova', 'Piazza del Popolo, Roma', 41.91085, 12.47640], ['mangiare', 'Trattoria di prova', 'Trastevere, Roma', 41.88960, 12.46990], ['panorama', 'Belvedere di prova', 'Gianicolo, Roma', 41.89160, 12.46120], ['parcheggio', 'Parcheggio di prova', 'Stazione Centrale, Milano', 45.48450, 9.20250], ['bar', 'Bar di prova', 'Piazza Maggiore, Bologna', 44.49380, 11.34300], ['sosta', 'Area di sosta di prova', 'Lungomare, Napoli', 40.83060, 14.24800]] as $i => $x)
+    q('INSERT INTO nav_luoghi(utente,zona,tipo,nome,dove,lat,lon,creato) VALUES(?,?,?,?,?,?,?,?)', [2 + $i % 4, (int)floor($x[3]) * 100 + (int)floor($x[4]), $x[0], $x[1], $x[2], $x[3], $x[4], $ora - 30 * 86400]);
+  $db->commit();
+}
+/** Due amici inventati sono sempre in viaggio: la posizione avanza con l'orologio e ricomincia alla fine del percorso. */
+function muoviProva($ora) {
+  q('UPDATE nav_utenti SET attivo=? WHERE id IN (2,3,4)', [$ora]); q('UPDATE nav_km SET mese=? WHERE utente>1 AND mese<>?', [date('Y-m', $ora), date('Y-m', $ora)]);
+  foreach ([[2, 'Roma', 'Stadio Olimpico'], [3, 'Milano-Monza', 'Autodromo di Monza']] as $v) { if (!uno('SELECT id FROM nav_utenti WHERE id=?', [$v[0]])) continue;
+    list($m, $s, $l) = STRADE_PROVA[$v[1]]; $p = sciogli(base64_decode($l)); $d = [0]; for ($i = 1; $i < count($p); $i++) $d[$i] = $d[$i - 1] + hypot(($p[$i][0] - $p[$i - 1][0]) * 1.1132, ($p[$i][1] - $p[$i - 1][1]) * 1.1132 * cos(deg2rad($p[$i][0] / 1e5))); $tot = end($d); $vel = $tot / $s;
+    $at = fmod(microtime(true) * $vel, $tot); $i = 1; while ($i < count($p) - 1 && $d[$i] < $at) $i++; $t = $d[$i] > $d[$i - 1] ? ($at - $d[$i - 1]) / ($d[$i] - $d[$i - 1]) : 0; $la = $p[$i - 1][0] + ($p[$i][0] - $p[$i - 1][0]) * $t; $lo = $p[$i - 1][1] + ($p[$i][1] - $p[$i - 1][1]) * $t;
+    $dir = fmod(rad2deg(atan2(($p[$i][1] - $p[$i - 1][1]) * cos(deg2rad($la / 1e5)), $p[$i][0] - $p[$i - 1][0])) + 360, 360); $f = end($p);
+    q('DELETE FROM nav_viaggi WHERE utente=?', [$v[0]]); q('INSERT INTO nav_viaggi(utente,meta,dati,posto,inizio,agg) VALUES(?,?,?,?,?,?)', [$v[0], $v[2], json_encode(['percorso' => annoda($p, 10), 'modo' => 'auto', 'mlat' => $f[0] / 1e5, 'mlon' => $f[1] / 1e5]), posto(['lat' => $la / 1e5, 'lon' => $lo / 1e5, 'dir' => $dir, 'secondi' => ($tot - $at) / $vel, 'metri' => $tot - $at, 'vel' => $vel]), $ora - (int)($at / $vel), $ora]); }
+}
+
 try {
   if (!$conf) no('Manca il file config.php.', 500);
   if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['dati']) && in_array($_GET['dati'], ['prezzi.json', 'farmacie.json', 'strada.json', 'turni.json', 'vietate.bin'], true)) raccolta($conf, $_GET['dati']);
@@ -264,9 +303,12 @@ try {
   $corpo = file_get_contents('php://input', false, null, 0, 60001); if (strlen($corpo) > 60000) no('Richiesta troppo grande.', 413);
   $r = json_decode($corpo, true); if (!is_array($r) || !isset($r['azione']) || !is_string($r['azione'])) no('Richiesta non valida.');
   $ora = time(); $az = $r['azione'];
-  if ($az === 'base') { $k = isset($conf['tomtom']) ? trim((string)$conf['tomtom']) : ''; esci(['autore' => AUTORE[0] === '%' ? '' : AUTORE] + (empty($r['tt']) ? ['tomtom' => $k] : ['traffico' => $k !== '' && function_exists('curl_init')]) + ['pagina' => pagina()]); } // uguale per tutti, senza accesso. L'app e la pagina fino alla 2.3 chiedono ancora la chiave, dalla 2.4 la pagina no
+  if ($az === 'base') { $k = isset($conf['tomtom']) ? trim((string)$conf['tomtom']) : ''; esci(['autore' => AUTORE[0] === '%' ? '' : AUTORE] + (empty($r['tt']) ? ['tomtom' => $k] : ['traffico' => $k !== '' && function_exists('curl_init')]) + ['pagina' => pagina(), 'prova' => (bool)accessoProva()]); } // uguale per tutti, senza accesso. L'app e la pagina fino alla 2.3 chiedono ancora la chiave, dalla 2.4 la pagina no
   if ($az === 'tt') tomtom($conf, isset($r['via']) ? $r['via'] : null, isset($r['u']) ? $r['u'] : '', isset($r['corpo']) && is_array($r['corpo']) ? $r['corpo'] : null); // con le coordinate nel corpo, i registri del server non le conservano
+  $diProva = $az === 'entra_prova' || $az !== 'entra' && isset($r['chiave']) && is_string($r['chiave']) && strpos($r['chiave'], 'prova') === 0;
+  if ($diProva) { $prova = accessoProva(); if (!$prova) no('L’accesso di prova è spento.', $az === 'entra_prova' ? 403 : 401); $conf = suProva($conf); }
   $db = archivio($conf);
+  if ($diProva && in_array($az, ['elenco', 'segui', 'classifica'], true)) muoviProva($ora);
   if ($az === 'segnali') { // autovelox mobili segnalati nelle ultime tre ore, senza dire da chi
     $s = numero(isset($r['s']) ? $r['s'] : null, -90, 90); $w = numero(isset($r['w']) ? $r['w'] : null, -180, 180); $n = numero(isset($r['n']) ? $r['n'] : null, -90, 90); $e = numero(isset($r['e']) ? $r['e'] : null, -180, 180); $l = [];
     foreach (q('SELECT * FROM nav_segnali WHERE agg>? AND lat>=? AND lat<=? AND lon>=? AND lon<=? ORDER BY agg DESC LIMIT 300', [$ora - 10800, $s, $n, $w, $e])->fetchAll() as $x) $l[] = ['id' => (int)$x['id'], 'lat' => (float)$x['lat'], 'lon' => (float)$x['lon'], 'dir' => (int)$x['dir'], 'fa' => $ora - (int)$x['agg'], 'si' => (int)$x['si']];
@@ -297,6 +339,12 @@ try {
 
   if ($az === 'chi_invita') { // il nome di chi ha mandato il link, da mostrare prima dell'accesso
     freno('inv:' . hash('sha256', (isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '') . 'nav'), 60, 3600); $u = invito(isset($r['codice']) ? $r['codice'] : ''); if (!$u) no('Questo invito è scaduto: chiedine uno nuovo.', 404); esci(['nome' => $u['nome'], 'foto' => ritratto($u)]);
+  }
+
+  if ($az === 'entra_prova') {
+    freno('ip:' . hash('sha256', (isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '') . 'nav'), 20, 3600); $w = isset($r['password']) && is_string($r['password']) && strlen($r['password']) <= 72 ? $r['password'] : '';
+    if (!password_verify($w, $prova['impronta']) || !hash_equals(strtolower($prova['utente']), strtolower(testo(isset($r['utente']) ? $r['utente'] : '', 60)))) no('Nome utente o password non corretti.', 403);
+    semina($ora); $k = 'prova' . caso(32); q('DELETE FROM nav_chiavi WHERE usata<?', [$ora - 30 * 86400]); q('INSERT INTO nav_chiavi(impronta,utente,usata) VALUES(?,1,?)', [hash('sha256', $k), $ora]); esci(['chiave' => $k, 'io' => scheda(uno('SELECT * FROM nav_utenti WHERE id=1'))]);
   }
 
   if ($az === 'entra') {
@@ -342,7 +390,7 @@ try {
       if (isset($r['storico'])) { $s = max(0, min(2, (int)$r['storico'])); q('UPDATE nav_utenti SET storico=? WHERE id=?', [$s, $id]); if (!$s) q('DELETE FROM nav_storico WHERE utente=?', [$id]); }
       if (isset($r['trovabile'])) q('UPDATE nav_utenti SET trovabile=? WHERE id=?', [empty($r['trovabile']) ? 0 : 1, $id]);
       if (isset($r['gara'])) { q('UPDATE nav_utenti SET gara=? WHERE id=?', [max(0, min(2, (int)$r['gara'])), $id]); if (empty($r['gara'])) q('DELETE FROM nav_km WHERE utente=?', [$id]); }
-      esci(['ok' => true] + (!empty($r['foto']) && $me['foto'] === '' ? ['serve' => true] : [])); // serve: la foto arriva solo rientrando con Google
+      esci(['ok' => true] + (!empty($r['foto']) && $me['foto'] === '' && !$diProva ? ['serve' => true] : [])); // serve: la foto arriva solo rientrando con Google
     case 'storico': // i miei viaggi, oppure quelli di un amico che ha scelto di mostrarli
       $u = $me; $di = isset($r['di']) ? (int)$r['di'] : 0; $prima = isset($r['prima']) ? (int)$r['prima'] : $ora + 86400;
       if ($di && $di !== $id) { $l = legame($id, $di); $u = uno('SELECT * FROM nav_utenti WHERE id=?', [$di]); if (!$l || $l['stato'] !== 'amici' || !$u || $u['bloccato'] || (int)$u['storico'] !== 2 || !$l[(int)$l['a'] === $di ? 'a_mostra' : 'b_mostra']) no('Questa persona non mostra il suo storico.', 403); } else $di = 0;

@@ -12,16 +12,22 @@ public final class Fusione {
   public boolean fermo;
   /** Il GPS tace: la posizione è calcolata. */
   public boolean stimata;
+  /** Nessun percorso in corso: da fermi il veicolo resta inchiodato dov'è, perché non c'è una strada che nasconda il segnale che balla. */
+  public boolean libera;
+  /** Vero se il veicolo è inchiodato: posizione e direzione non cambiano finché non ci si muove davvero. */
+  public boolean ancorata;
+  private double aLat, aLon, aAcc, dPrima; private int via, lontano;
   private final Stabile base = new Stabile();
   private boolean piedi, incerta = true, pronta;
   private double tGps = -1e9, vGps, tAvanza = -1, passo;
   // giroscopio: deriva imparata da fermi, e le ultime direzioni per confrontarle con il GPS, che arriva in ritardo
+  private double tMosso = -1e9, tBussola = -1e9; // l'ultima volta che il telefono è stato girato, e la prima lettura della bussola
   private double deriva, tGiro = -1e9, tMano = -1e9, girato; private int sbagli;
   private final double[] st = new double[96], sr = new double[96]; private int si;
   // accelerometro: quanto vibra il telefono in marcia e da fermo, imparato strada facendo
   private double scossa = -1, tScossa = -1e9, quietoDa = -1, inMarcia = -1, inSosta = -1;
 
-  public void azzera() { base.azzera(); rotta = -1; incerta = true; pronta = false; stimata = false; tGps = -1e9; tAvanza = -1; sbagli = 0; }
+  public void azzera() { base.azzera(); rotta = -1; incerta = true; pronta = false; stimata = false; tGps = -1e9; tAvanza = -1; sbagli = 0; ancorata = false; tMosso = tBussola = -1e9; }
   /** Vero se il giroscopio sta lavorando. */
   public boolean gira(double t) { return t - tGiro < 0.5; }
 
@@ -31,10 +37,10 @@ public final class Fusione {
    */
   public void giro(double g, double altro, double t) {
     double dt = t - tGiro; tGiro = t; if (dt <= 0 || dt > 0.5) return;
-    girato = Math.max(Math.abs(g - deriva), Math.abs(altro));
+    girato = Math.max(Math.abs(g - deriva), Math.abs(altro)); if (girato > 12) tMosso = t;
     if (fermo && quieto(t) && Math.abs(g) < 4) { deriva += (g - deriva) * Math.min(1, dt * 0.5); return; }
     if (!piedi && (Math.abs(altro) > 45 || Math.abs(g) > 80)) tMano = t;
-    if (rotta < 0 || !piedi && (t - tMano < 0.8 || fermo && velocita < 0.3)) return;
+    if (rotta < 0 || !piedi && (t - tMano < 0.8 || (fermo || ancorata) && velocita < 0.3)) return;
     rotta = norma(rotta + (g - deriva) * dt);
     if (t - st[(si + 95) % 96] >= 0.045) { st[si] = t; sr[si] = rotta; si = (si + 1) % 96; }
   }
@@ -54,7 +60,9 @@ public final class Fusione {
   public void bussola(double dir, double errore, double t) {
     if (errore > 35) return;
     if (piedi) { rotta = rotta < 0 || incerta ? dir : norma(rotta + Geo.angle(rotta, dir) * 0.12); incerta = false; }
-    else if (incerta && velocita < 1.5) rotta = rotta < 0 ? dir : norma(rotta + Geo.angle(rotta, dir) * 0.1); // solo per il disegno: la prima direzione vera la dà il movimento
+    else if (incerta && velocita < 1.5) { // vicino al motore la bussola balla: da fermi vale all'inizio, o mentre si gira il telefono con la mano
+      if (rotta < 0) tBussola = t; else if (t - tBussola > 2.5 && t - tMosso > 1.5) return;
+      rotta = rotta < 0 ? dir : norma(rotta + Geo.angle(rotta, dir) * 0.1); } // solo per il disegno: la prima direzione vera la dà il movimento
   }
   /** La direzione viene dalla bussola di un'auto ferma: non basta per scegliere da che parte partire. */
   public boolean incerta() { return incerta; }
@@ -63,15 +71,28 @@ public final class Fusione {
   public void gps(double la, double lo, double acc, double v, double dir, double t, boolean aPiedi) {
     if (aPiedi != piedi) { piedi = aPiedi; incerta = true; }
     boolean quieto = quieto(t); stimata = false; tAvanza = -1; passo = 0; vGps = v; tGps = t;
+    boolean mosso = ancorata && libera && parte(acc, v, quieto); if (mosso) { ancorata = false; base.riparti(acc); }
     // il telefono è immobile: una velocità piccola è solo rumore del segnale
     if (quieto && v < 1.6 && pronta) { base.segnale(la, lo, acc, 0, -1, t, piedi); base.ferma(acc); } else base.segnale(la, lo, acc, v, dir, t, piedi);
-    pronta = true; lat = base.lat; lon = base.lon; velocita = base.velocita; fermo = base.fermo;
+    boolean primo = !pronta; pronta = true; lat = base.lat; lon = base.lon; velocita = base.velocita; fermo = base.fermo;
+    if (!libera) ancorata = false; else if (!mosso) inchioda(la, lo, acc, v, quieto, primo);
     if (fermo || dir < 0 || v < (piedi ? 0.9 : 1.8)) return;
     if (piedi && !incerta && t - tGiro < 1) return; // camminando conta dove si guarda
     if (rotta < 0 || incerta || !gira(t) || t - tMano < 1.5) { corregge(dir, 1); incerta = false; sbagli = 0; return; }
     double e = Geo.angle(allora(t - 0.5), dir);
     if (Math.abs(e) > 45) { if (++sbagli >= 2) { corregge(dir, 1); sbagli = 0; } }
     else { sbagli = 0; double k = Math.max(0.06, 0.3 * v / (v + 5)); corregge(norma(rotta + e * k), 0); for (int i = 0; i < 96; i++) sr[i] = norma(sr[i] + e * k); }
+  }
+  /** Vero se ci si sta muovendo davvero: una velocità sicura, oppure due di fila più piccole. */
+  private boolean parte(double acc, double v, boolean quieto) { via = v > (piedi ? 0.55 : 1.4) && !(quieto && v < 3) ? via + 1 : 0; return via >= 2 || v > (piedi ? 1.5 : 2.5) && acc <= 25 && !quieto; }
+  /** Da fermi il punto disegnato non segue il segnale: si sposta una volta sola se ne arriva uno molto più preciso, o se resta lontano a lungo. */
+  private void inchioda(double la, double lo, double acc, double v, boolean quieto, boolean primo) {
+    acc = Math.max(3, acc);
+    if (!ancorata) { if (!fermo && !(primo && v < (piedi ? 0.55 : 1.4))) return; ancorata = true; aLat = lat; aLon = lon; aAcc = acc; via = lontano = 0; dPrima = 0; }
+    else { double d = Geo.dist(aLat, aLon, la, lo); lontano = v < 0 ? d > Math.max(18, 2.5 * acc) ? lontano + 1 : 0 : d > Math.max(25, 3 * acc) && !(quieto && d < 60 + 2 * acc) ? lontano + 1 : 0; double cresce = d - dPrima; dPrima = d;
+      if (v < 0 && lontano >= 2 && cresce > 3) { ancorata = false; lat = la; lon = lo; base.riparti(acc); return; } // chi non dà la velocità si capisce dallo spostamento
+      if (d > 3 * (acc + aAcc) && d > 40 || lontano >= 8 || aAcc > 12 && acc <= aAcc * 0.5 && d > 3) { aLat = la; aLon = lo; aAcc = acc; lontano = 0; } else if (d <= 3) aAcc = Math.min(aAcc, acc); }
+    lat = aLat; lon = aLon; velocita = 0; fermo = true;
   }
   private void corregge(double r, int tutto) { rotta = norma(r); if (tutto == 1) for (int i = 0; i < 96; i++) sr[i] = rotta; }
   private double allora(double t) { double d = 1e9, r = rotta; for (int i = 0; i < 96; i++) if (Math.abs(st[i] - t) < d) { d = Math.abs(st[i] - t); r = sr[i]; } return d < 0.3 ? r : rotta; }

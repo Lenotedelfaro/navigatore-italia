@@ -40,6 +40,8 @@ class Amico(val id: Int, val nome: String, val email: String, val mostro: Boolea
 class Iscritto(val id: Int, val nome: String, val email: String, val stato: String, val foto: String = "")
 class Posto(val nome: String, val io: Boolean, val mese: Double, val totale: Double, val citta: Int, val paesi: Int, val foto: String = "", val pos: Int = -1, val id: Int = 0, val stato: String = "")
 
+/** Il nome che compare al posto dell'email con l'accesso di prova. */
+const val DI_PROVA = "Account di prova"
 /** Utenza e amicizie, gestite dal sito: l'app chiede solo questi dati, il resto lo fa il telefono. */
 class Amici(c: Context, private val sito: () -> String) {
     private val p = c.getSharedPreferences("amici", Context.MODE_PRIVATE)
@@ -98,6 +100,9 @@ class Amici(c: Context, private val sito: () -> String) {
     }
     /** [scelte]: che cosa ha accettato la persona; vuoto se vuole solo entrare. */
     fun entra(gettone: String, scelte: List<Pair<String, Any>> = emptyList()) { val r = chiedi("entra", "gettone" to gettone, *scelte.toTypedArray()); tieni(r.getString("chiave"), r.getJSONObject("io").getString("codice")) }
+    /** L'accesso di prova, per chi controlla l'app: il sito risponde con persone inventate, da un archivio a parte. */
+    fun entraProva(utente: String, password: String) { val r = chiedi("entra_prova", "utente" to utente, "password" to password); tieni(r.getString("chiave"), r.getJSONObject("io").getString("codice")) }
+    val diProva get() = chiave.startsWith("prova")
     fun aggiorna() {
         if (!iscritto) return
         val j = chiedi("elenco", "presente" to 1); fun <T> JSONArray.lista(f: (JSONObject) -> T) = (0 until length()).map { f(getJSONObject(it)) }

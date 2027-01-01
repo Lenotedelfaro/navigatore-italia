@@ -62,6 +62,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.password
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
@@ -261,8 +262,9 @@ internal val Verde = c(0x00703C); internal val Blu = c(0x0B4EA2); internal val B
 @Composable private fun BoxScope.Casa(m: Motore, apri: (String) -> Unit) {
     val k = LocalTinte.current; var t by remember { mutableStateOf("") }; var esiti by remember { mutableStateOf<List<Luogo>>(emptyList()) }; var attivo by remember { mutableStateOf(false) }; var cerca by remember { mutableStateOf(false) }; val f = LocalFocusManager.current
     LaunchedEffect(m.cercaTesto) { if (!m.auto && m.cercaTesto.isNotEmpty()) { t = m.cercaTesto; m.cercaTesto = ""; attivo = true } }
-    LaunchedEffect(t) { if (t.isBlank()) { esiti = emptyList(); return@LaunchedEffect }
-        val p = m.posizione; m.ricerca.suggerisci(t, p?.lat ?: 42.5, p?.lon ?: 12.5, m.memoria.preferiti + m.memoria.recenti, m.memoria.tomtom, { m.controllaRete(); m.online }, { cerca = it }) { esiti = it } }
+    var intera by remember { mutableStateOf("") } // premuto Cerca senza risultati: si prova anche con l'ultima riserva
+    LaunchedEffect(t, intera) { if (t.isBlank()) { esiti = emptyList(); return@LaunchedEffect }
+        val p = m.posizione; m.ricerca.suggerisci(t, p?.lat ?: 42.5, p?.lon ?: 12.5, m.memoria.preferiti + m.memoria.recenti, m.memoria.tomtom, { m.controllaRete(); m.online }, { cerca = it }, intera == t) { esiti = it } }
     fun vai(l: Luogo) { f.clearFocus(); attivo = false; t = ""; m.vaiA(l) }
     BackHandler(attivo) { f.clearFocus(); attivo = false; t = "" }
     Column(Modifier.align(Alignment.TopStart).safeDrawingPadding().padding(if (steso()) 8.dp else 12.dp).widthIn(max = if (steso()) 360.dp else 420.dp).fillMaxWidth().shadow(8.dp, RoundedCornerShape(14.dp)).background(k.su, RoundedCornerShape(14.dp))) {
@@ -271,7 +273,7 @@ internal val Verde = c(0x00703C); internal val Blu = c(0x0B4EA2); internal val B
             Box(Modifier.weight(1f).padding(top = 3.dp)) {
                 if (t.isEmpty()) T("Dove vai?", dim = 18.sp, peso = Medio, col = k.tenue)
                 BasicTextField(t, { t = it; attivo = true }, Modifier.fillMaxWidth().semantics { contentDescription = "Dove vai?" }.let { md -> md.clickable { attivo = true } }, textStyle = TextStyle(k.testo, 18.sp, Medio, fontFamily = Overpass), singleLine = true, cursorBrush = SolidColor(k.primo),
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search), keyboardActions = KeyboardActions(onSearch = { esiti.firstOrNull()?.let(::vai) }), interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }.also { s -> LaunchedEffect(s) { s.interactions.collect { i -> if (i is androidx.compose.foundation.interaction.FocusInteraction.Focus) attivo = true } } })
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search), keyboardActions = KeyboardActions(onSearch = { esiti.firstOrNull()?.let(::vai) ?: run { if (!cerca) intera = t } }), interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }.also { s -> LaunchedEffect(s) { s.interactions.collect { i -> if (i is androidx.compose.foundation.interaction.FocusInteraction.Focus) attivo = true } } })
             }
             if (!attivo) Microfono(m, Modifier.size(44.dp))
             if (cerca) CircularProgressIndicator(Modifier.size(20.dp), k.primo, 2.5.dp) else if (!attivo) Box(Modifier.clip(CircleShape).clickable { apri("profilo") }.semantics { contentDescription = if (m.memoria.conto.isEmpty()) "Accedi con Google" else "Il tuo profilo" }) { Volto(m, 38) } else if (attivo) Box(Modifier.size(44.dp).clickable { f.clearFocus(); attivo = false; t = "" }.semantics { contentDescription = "Chiudi" }, Alignment.Center) { Icona(Ic.X, Modifier.size(20.dp)) }
@@ -570,14 +572,25 @@ internal fun chilometri(m: Double) = if (m < 1000) "${Math.round(m / 10) * 10} m
     return { if (!m.occupato) m.conto.entra(att, { schermo.launch(androidx.activity.result.IntentSenderRequest.Builder(it.intentSender).build()) }, ::esito) }
 }
 @Composable private fun SezioneConto(m: Motore) { val k = LocalTinte.current; val o = m.memoria; val entra = accesso(m, true); val solo = accesso(m)
+    LaunchedEffect(m.amici.iscritto) { m.provaFinita() }
+    if (m.amici.diProva) { T(DI_PROVA, Modifier.padding(top = 8.dp), 19.sp, Forte); T("Amici, classifica e viaggi degli altri sono inventati. Preferiti, veicoli e spese restano su questo telefono: qui non si usa Google Drive.", dim = 14.sp, col = k.tenue); Bottone("Esci", Modifier.fillMaxWidth(), false) { m.esci() }; DatiMiei(m); LinkPrivacy(m); return }
     T("Account Google", Modifier.padding(top = 8.dp), 19.sp, Forte)
-    if (o.conto.isEmpty()) { T("Facoltativo: ritrovi preferiti e destinazioni sugli altri dispositivi e puoi aggiungere amici.", dim = 14.sp, col = k.tenue); Facoltativo(m); Bottone(if (m.occupato) "Attendi…" else "Accedi con Google", Modifier.fillMaxWidth(), fai = entra); Condizioni("Accedendo $PATTO"); Gettone("Entra senza comparire agli altri", false) { o.imposta("chiesto-accordo", true); solo() }; DatiMiei(m); LinkPrivacy(m) }
+    if (o.conto.isEmpty()) { T("Facoltativo: ritrovi preferiti e destinazioni sugli altri dispositivi e puoi aggiungere amici.", dim = 14.sp, col = k.tenue); Facoltativo(m); Bottone(if (m.occupato) "Attendi…" else "Accedi con Google", Modifier.fillMaxWidth(), fai = entra); Condizioni("Accedendo $PATTO"); Gettone("Entra senza comparire agli altri", false) { o.imposta("chiesto-accordo", true); solo() }; AccessoProva(m); DatiMiei(m); LinkPrivacy(m) }
     else { T("Accesso eseguito come ${o.conto}. Preferiti, veicoli e spese stanno nel tuo Google Drive, in uno spazio che vede solo questa app.", dim = 14.sp, col = k.tenue)
         Riga("Viaggi e statistiche su Google Drive", if (o.attiva("copia-drive")) "Li ritrovi su ogni dispositivo dove entri con questo account e accendi questa scelta. Delle mappe offline si salva solo l'elenco." else "Ora restano solo su questo telefono", o.attiva("copia-drive")) { m.scegliCopia(it) }; if (!o.attiva("copia-drive") && o.attiva("chiesto-copia") && m.conto.attivo) Gettone("Cancella la copia da Drive", false) { if (!m.occupato) m.togliCopia() }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { Bottone(if (m.occupato) "Attendi…" else "Sincronizza ora", Modifier.weight(1f), false) { if (!m.occupato) { if (m.conto.attivo) m.sincronizza() else solo() } }; Bottone("Esci", pieno = false) { m.esci() } }
         Riscontro(m); DatiMiei(m); LinkPrivacy(m)
         if (m.amici.iscritto) { var sicuro by remember { mutableStateOf(false) }; Gettone(if (sicuro) "Conferma: cancella utenza e amicizie" else "Cancella la mia utenza dal sito", sicuro) { if (sicuro) m.amicizia("cancella", "Utenza cancellata") else sicuro = true } } }
 }
+/** Nome utente e password per chi controlla l'app prima di pubblicarla. Gli altri entrano con Google. */
+@Composable private fun AccessoProva(m: Motore) { if (!m.provaAccesa) return; val k = LocalTinte.current; var su by remember { mutableStateOf(false) }; var u by remember { mutableStateOf("") }; var p by remember { mutableStateOf("") }; val f = LocalFocusManager.current
+    T("Accesso di prova (test account)", Modifier.clickable { su = true }.padding(vertical = 8.dp), 15.sp, Medio, k.primo)
+    if (su) Riquadro("Accesso di prova", { su = false }) { T("Solo per chi controlla l'app. Amici, classifica e viaggi sono inventati.", dim = 15.sp, col = k.tenue)
+        val entra = { f.clearFocus(); m.entraProva(u, p) { su = false } }
+        for ((n, segreto) in listOf("Nome utente (username)" to false, "Password" to true)) Column { T(n, dim = 14.sp, peso = Medio, col = k.tenue); Box(Modifier.padding(top = 4.dp).fillMaxWidth().height(50.dp).border(2.dp, k.tenue, RoundedCornerShape(12.dp)).padding(horizontal = 12.dp), Alignment.CenterStart) {
+            BasicTextField(if (segreto) p else u, { if (segreto) p = it.take(72) else u = it.take(60) }, Modifier.fillMaxWidth().padding(top = 3.dp).semantics { contentDescription = n; if (segreto) password() }, singleLine = true, textStyle = TextStyle(k.testo, 18.sp, Medio, fontFamily = Overpass), cursorBrush = SolidColor(k.primo),
+                visualTransformation = if (segreto) androidx.compose.ui.text.input.PasswordVisualTransformation() else androidx.compose.ui.text.input.VisualTransformation.None, keyboardOptions = KeyboardOptions(keyboardType = if (segreto) androidx.compose.ui.text.input.KeyboardType.Password else androidx.compose.ui.text.input.KeyboardType.Ascii, autoCorrectEnabled = false, imeAction = if (segreto) ImeAction.Go else ImeAction.Next), keyboardActions = KeyboardActions(onGo = { entra() })) } }
+        Bottone(if (m.occupato) "Attendi…" else "Entra (sign in)", Modifier.fillMaxWidth()) { entra() } } }
 /** Che cosa c'è nel Drive della persona accanto a quello che c'è qui: così può controllare prima di cambiare telefono o app. */
 @Composable private fun Riscontro(m: Motore) { val k = LocalTinte.current; val d = m.suDrive; val auto = m.parco.modifiche.let { m.parco.quanti() }; val metri = m.diario.versione.let { m.diario.somme(false).metri }; val l = m.quantiLuoghi()
     T("Che cosa c'è nel tuo Google Drive", Modifier.padding(top = 8.dp), 17.sp, Forte); if (m.suDriveAlle == 0L) { T("Tocca Sincronizza ora per contare che cosa è salvato.", dim = 14.sp, col = k.tenue); return }
@@ -603,7 +616,7 @@ private const val PATTO = "accetti che gli iscritti ti trovino nell'elenco con i
     T("$t Tocca per leggere le condizioni.", Modifier.clickable { try { ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, Uri.parse("https://www.lenotedelfaro.it/app/nav/privacy.html"))) } catch (e: Exception) { /* nessun browser */ } }.padding(vertical = 4.dp), 12.5.sp, col = k.tenue) }
 @Composable private fun PaginaAmici(m: Motore, guarda: (Viaggio) -> Unit, passati: (Int) -> Unit, chiudi: () -> Unit) = Pagina("Amici e classifica", chiudi) { val k = LocalTinte.current; val g = m.amici; val ctx = LocalContext.current; val entra = accesso(m, true); val f = LocalFocusManager.current
     var parte by rememberSaveable { mutableStateOf("") }; var togli by remember { mutableIntStateOf(0) }; var chi by remember { mutableStateOf("") }
-    if (!g.iscritto) { T("Aggiungi i tuoi amici e vedi sulla mappa i loro viaggi in corso. Loro vedono i tuoi."); Facoltativo(m); Bottone(if (m.occupato) "Attendi…" else "Accedi con Google", Modifier.fillMaxWidth(), fai = entra); Condizioni("Accedendo da qui $PATTO"); return@Pagina }
+    if (!g.iscritto) { T("Aggiungi i tuoi amici e vedi sulla mappa i loro viaggi in corso. Loro vedono i tuoi."); Facoltativo(m); Bottone(if (m.occupato) "Attendi…" else "Accedi con Google", Modifier.fillMaxWidth(), fai = entra); Condizioni("Accedendo da qui $PATTO"); AccessoProva(m); return@Pagina }
     LaunchedEffect(Unit) { m.aggiornaAmici() }
     if (!g.accordo) { T("Aggiungi i tuoi amici dall'elenco degli iscritti e vedi sulla mappa i loro viaggi in corso. Loro vedono i tuoi."); Facoltativo(m); Bottone(if (m.occupato) "Attendi…" else "Continua", Modifier.fillMaxWidth()) { if (!m.occupato) m.amicizia("preferenze", "", *m.scelteFatte().toTypedArray()) }; Condizioni("Continuando $PATTO"); return@Pagina }
     @Composable fun Carta(nuovo: Boolean = false, d: @Composable ColumnScope.() -> Unit) = Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(k.campo).border(2.5.dp, if (nuovo) k.primo else Color.Transparent, RoundedCornerShape(14.dp)).padding(14.dp, 12.dp), Arrangement.spacedBy(8.dp), content = d)
@@ -917,7 +930,7 @@ internal fun quando(t: Long): String { val f = java.text.SimpleDateFormat("EEE d
 }
 
 /** Una volta sola, a chi è entrato con Google: viaggi e statistiche anche sugli altri dispositivi. */
-@Composable private fun BoxScope.ChiediCopia(m: Motore, libero: Boolean) { val k = LocalTinte.current; val o = m.memoria; if (!libero || o.conto.isEmpty() || o.attiva("chiesto-copia")) return; val f = RoundedCornerShape(20.dp)
+@Composable private fun BoxScope.ChiediCopia(m: Motore, libero: Boolean) { val k = LocalTinte.current; val o = m.memoria; if (!libero || o.conto.isEmpty() || m.amici.diProva || o.attiva("chiesto-copia")) return; val f = RoundedCornerShape(20.dp)
     Column(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(12.dp).widthIn(max = 460.dp).fillMaxWidth().shadow(14.dp, f).background(k.su, f).padding(18.dp), Arrangement.spacedBy(12.dp)) { T("Vuoi ritrovare viaggi e statistiche sugli altri tuoi dispositivi?", dim = 20.sp, peso = Forte); T("Vanno solo nel tuo Google Drive, nello stesso spazio dei preferiti: chi gestisce il sito non può leggerli. Puoi cambiare idea dal tuo profilo.", dim = 15.sp, col = k.tenue)
         Bottone("Sì, salvali nel mio Drive", Modifier.fillMaxWidth()) { m.scegliCopia(true) }; Bottone("No, solo su questo telefono", Modifier.fillMaxWidth(), false) { m.scegliCopia(false) } } }
 

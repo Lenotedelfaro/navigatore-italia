@@ -22,7 +22,7 @@ function verso(e) {
   if (e.webkitCompassHeading != null) { if (e.webkitCompassAccuracy < 0) return; err = e.webkitCompassAccuracy || 20; d = e.webkitCompassHeading + (Math.abs(e.beta) < 50 ? schermo : 0); }
   else if (e.absolute && e.alpha != null) { if (Math.abs(e.beta) < 45 && Math.abs(e.gamma) < 45) d = 360 - e.alpha + schermo; else { // telefono in piedi: conta dove guarda la fotocamera
     const [a, b, g] = [e.alpha * R, e.beta * R, e.gamma * R], x = -Math.cos(a) * Math.sin(g) - Math.sin(a) * Math.sin(b) * Math.cos(g), y = -Math.sin(a) * Math.sin(g) + Math.cos(a) * Math.sin(b) * Math.cos(g); d = Math.atan2(x, y) / R; } }
-  if (d == null) return; ultima = t; fusione.bussola(((d + DECLINO) % 360 + 360) % 360, err);
+  if (d == null) return; ultima = t; fusione.bussola(((d + DECLINO) % 360 + 360) % 360, err, t);
 }
 /** Da chiamare dentro un tocco: su iPhone compare la richiesta la prima volta. */
 export async function accendi() {

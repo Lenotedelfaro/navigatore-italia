@@ -302,14 +302,16 @@ export function somiglia(t, nome) { const q = parole(t, false), p = parole(nome)
 /** Negozi, vie, numeri civici e paesi da TomTom, che conosce molte attività assenti in OpenStreetMap. */
 /** Il testo cercato: al sito va com'è, ci pensa lui a scriverlo nell'indirizzo. */
 const cerco = (t, chiave) => chiave === 'sito' ? t.replace(/[/?#]/g, ' ').slice(0, 100) : encodeURIComponent(t);
+const trovati = new Map(); // le ultime ricerche riuscite: cancellando una lettera non si richiedono di nuovo
 export async function cercaTomTom(t, vicino, segnale, chiave) {
+  const k = [t.trim().toLowerCase(), ...(vicino ?? []).map((x) => x.toFixed(2))].join('|'), pronti = trovati.get(k); if (pronti) return pronti.map((x) => ({ ...x }));
   const u = new URLSearchParams({ typeahead: 'true', countrySet: 'IT', language: 'it-IT', limit: '8' }); if (vicino) { u.set('lat', vicino[1].toFixed(4)); u.set('lon', vicino[0].toFixed(4)); }
   const x = await chiediTT(`/search/2/search/${cerco(t, chiave)}.json`, chiave, u, { signal: segnale }); if (!x.ok) return [];
-  return (await x.json()).results.map((o) => {
+  const l = (await x.json()).results.map((o) => {
     const d = o.address, via = [d.streetName, d.streetNumber].filter(Boolean).join(' '), paese = o.type === 'Geography', c = d.municipality ?? '', nome = o.poi?.name ?? (paese || !via ? (d.freeformAddress ?? '').replace(/^\d{5} /, '').split(',')[0] : via);
     const q = o.entryPoints?.find((e) => e.type === 'main')?.position ?? o.position; // di un negozio conta l'ingresso
     return { nome, dove: (o.poi ? [via, c] : [nome === c ? '' : c, d.countrySecondarySubdivision === c ? '' : d.countrySecondarySubdivision]).filter(Boolean).join(', '), p: [q.lon, q.lat], paese, negozio: !!o.poi };
-  }).filter((o) => o.nome);
+  }).filter((o) => o.nome); trovati.set(k, l); if (trovati.size > 40) trovati.delete(trovati.keys().next().value); return l.map((x) => ({ ...x }));
 }
 /** Posizione esatta di un'attività di cui si conosce solo il centro della via o del paese; se non si trova torna null. */
 export async function esatta(l, chiave) {
@@ -321,7 +323,7 @@ export async function esatta(l, chiave) {
   return null;
 }
 const unici = (l) => l.filter((a, i) => a.nome && !l.slice(0, i).some((b) => b.nome === a.nome && (b.dove === a.dove || !a.dove) && dist(a.p, b.p) < 400));
-/** [riserva]: Nominatim non ammette ricerche a ogni lettera, quindi si usa solo se non c'è altro. */
+/** [riserva]: Nominatim non ammette ricerche a ogni lettera, quindi si usa solo per un testo completo e se non c'è altro. */
 export async function cerca(t, vicino, segnale, riserva = true) {
   const u = new URLSearchParams({ q: t, limit: '8', bbox: '6.6,35.4,18.6,47.1' }); if (vicino) { u.set('lat', vicino[1]); u.set('lon', vicino[0]); }
   let f = null;
@@ -378,12 +380,12 @@ async function viciniOverpass(tipo, p) {
 /** GPS e sensori insieme: stesse regole dell'app (Fusione.java). Il giroscopio segue le curve, l'accelerometro dice se si è fermi, la bussola dove si guarda. */
 const norma = (d) => ((d % 360) + 360) % 360;
 export class Fusione {
-  constructor() { this.base = new Stabile(); Object.assign(this, { p: null, velocita: 0, rotta: -1, fermo: false, stimata: false, piedi: false, incerta: true, tGps: -1e9, vGps: 0, tAvanza: -1, passo: 0, deriva: 0, tGiro: -1e9, tMano: -1e9, girato: 0, sbagli: 0, st: new Float64Array(96), sr: new Float64Array(96), si: 0, sc: -1, tSc: -1e9, quietoDa: -1, inMarcia: -1, inSosta: -1 }); }
+  constructor() { this.base = new Stabile(); Object.assign(this, { p: null, velocita: 0, rotta: -1, fermo: false, stimata: false, piedi: false, incerta: true, tGps: -1e9, vGps: 0, tAvanza: -1, passo: 0, deriva: 0, tGiro: -1e9, tMano: -1e9, girato: 0, sbagli: 0, st: new Float64Array(96), sr: new Float64Array(96), si: 0, sc: -1, tSc: -1e9, quietoDa: -1, inMarcia: -1, inSosta: -1, libera: false, ancorata: false, via: 0, lontano: 0, tMosso: -1e9, tBussola: -1e9 }); } // libera: nessun percorso in corso, da fermi il veicolo resta inchiodato dov'è
   gira(t) { return t - this.tGiro < .5; }
   giro(g, altro, t) {
-    const dt = t - this.tGiro; this.tGiro = t; if (dt <= 0 || dt > .5) return; this.girato = Math.max(Math.abs(g - this.deriva), Math.abs(altro));
+    const dt = t - this.tGiro; this.tGiro = t; if (dt <= 0 || dt > .5) return; this.girato = Math.max(Math.abs(g - this.deriva), Math.abs(altro)); if (this.girato > 12) this.tMosso = t;
     if (this.fermo && this.quieto(t) && Math.abs(g) < 4) { this.deriva += (g - this.deriva) * Math.min(1, dt * .5); return; }
-    if (!this.piedi && (Math.abs(altro) > 45 || Math.abs(g) > 80)) this.tMano = t; if (this.rotta < 0 || (!this.piedi && (t - this.tMano < .8 || (this.fermo && this.velocita < .3)))) return;
+    if (!this.piedi && (Math.abs(altro) > 45 || Math.abs(g) > 80)) this.tMano = t; if (this.rotta < 0 || (!this.piedi && (t - this.tMano < .8 || ((this.fermo || this.ancorata) && this.velocita < .3)))) return;
     this.rotta = norma(this.rotta + (g - this.deriva) * dt); if (t - this.st[(this.si + 95) % 96] >= .045) { this.st[this.si] = t; this.sr[this.si] = this.rotta; this.si = (this.si + 1) % 96; }
   }
   scossa(a, t) {
@@ -393,16 +395,30 @@ export class Fusione {
     if (r < soglia && this.girato < 1.5) { if (this.quietoDa < 0) this.quietoDa = t; } else this.quietoDa = -1;
   }
   quieto(t) { return this.quietoDa >= 0 && t - this.tSc < 1 && t - this.quietoDa > 1.2; }
-  bussola(d, errore) {
+  bussola(d, errore, t) {
     if (errore > 35) return; if (this.piedi) { this.rotta = this.rotta < 0 || this.incerta ? d : norma(this.rotta + ang(this.rotta, d) * .12); this.incerta = false; }
-    else if (this.incerta && this.velocita < 1.5) this.rotta = this.rotta < 0 ? d : norma(this.rotta + ang(this.rotta, d) * .1);
+    else if (this.incerta && this.velocita < 1.5) { if (this.rotta < 0) this.tBussola = t; else if (t - this.tBussola > 2.5 && t - this.tMosso > 1.5) return; /* vicino al motore la bussola balla: da fermi vale all'inizio, o mentre si gira il telefono con la mano */
+      this.rotta = this.rotta < 0 ? d : norma(this.rotta + ang(this.rotta, d) * .1); }
   }
   gps(q, acc, v, d, t, piedi) {
     if (piedi !== this.piedi) { this.piedi = piedi; this.incerta = true; } const b = this.base; this.stimata = false; this.tAvanza = -1; this.passo = 0; this.vGps = v; this.tGps = t;
-    if (this.quieto(t) && v < 1.6 && this.p) { b.segnale(q, acc, 0, -1, t, piedi); b.ferma(acc); } else b.segnale(q, acc, v, d, t, piedi);
-    this.p = b.p.slice(); this.velocita = b.velocita; this.fermo = b.fermo; if (this.fermo || d < 0 || v < (piedi ? .9 : 1.8) || (piedi && !this.incerta && t - this.tGiro < 1)) return this;
+    const quieto = this.quieto(t), primo = !this.p, mosso = this.ancorata && this.libera && this.parte(acc, v, quieto); if (mosso) { this.ancorata = false; b.riparti(acc); }
+    if (quieto && v < 1.6 && this.p) { b.segnale(q, acc, 0, -1, t, piedi); b.ferma(acc); } else b.segnale(q, acc, v, d, t, piedi);
+    this.p = b.p.slice(); this.velocita = b.velocita; this.fermo = b.fermo; if (!this.libera) this.ancorata = false; else if (!mosso) this.inchioda(q, acc, v, quieto, primo);
+    if (this.fermo || d < 0 || v < (piedi ? .9 : 1.8) || (piedi && !this.incerta && t - this.tGiro < 1)) return this;
     if (this.rotta < 0 || this.incerta || !this.gira(t) || t - this.tMano < 1.5) { this.corregge(d); this.incerta = false; this.sbagli = 0; return this; }
     const e = ang(this.allora(t - .5), d); if (Math.abs(e) > 45) { if (++this.sbagli >= 2) { this.corregge(d); this.sbagli = 0; } } else { this.sbagli = 0; const k = Math.max(.06, .3 * v / (v + 5)); this.rotta = norma(this.rotta + e * k); for (let i = 0; i < 96; i++) this.sr[i] = norma(this.sr[i] + e * k); } return this;
+  }
+  /** Vero se ci si sta muovendo davvero: una velocità sicura, oppure due di fila più piccole. */
+  parte(acc, v, quieto) { this.via = v > (this.piedi ? .55 : 1.4) && !(quieto && v < 3) ? this.via + 1 : 0; return this.via >= 2 || (v > (this.piedi ? 1.5 : 2.5) && acc <= 25 && !quieto); }
+  /** Da fermi il punto disegnato non segue il segnale: si sposta una volta sola se ne arriva uno molto più preciso, o se resta lontano a lungo. */
+  inchioda(q, acc, v, quieto, primo) {
+    acc = Math.max(3, acc);
+    if (!this.ancorata) { if (!this.fermo && !(primo && v < (this.piedi ? .55 : 1.4))) return; this.ancorata = true; this.qui = this.p; this.aAcc = acc; this.via = this.lontano = this.dPrima = 0; }
+    else { const d = dist(this.qui, q); this.lontano = (v < 0 ? d > Math.max(18, 2.5 * acc) : d > Math.max(25, 3 * acc) && !(quieto && d < 60 + 2 * acc)) ? this.lontano + 1 : 0; const cresce = d - (this.dPrima ?? 0); this.dPrima = d;
+      if (v < 0 && this.lontano >= 2 && cresce > 3) { this.ancorata = false; this.p = q.slice(); this.base.riparti(acc); return; } // chi non dà la velocità si capisce dallo spostamento
+      if ((d > 3 * (acc + this.aAcc) && d > 40) || this.lontano >= 8 || (this.aAcc > 12 && acc <= this.aAcc * .5 && d > 3)) { this.qui = q.slice(); this.aAcc = acc; this.lontano = 0; } else if (d <= 3) this.aAcc = Math.min(this.aAcc, acc); }
+    this.p = this.qui.slice(); this.velocita = 0; this.fermo = true;
   }
   corregge(d) { this.rotta = norma(d); this.sr.fill(this.rotta); }
   allora(t) { let d = 1e9, r = this.rotta; for (let i = 0; i < 96; i++) if (Math.abs(this.st[i] - t) < d) { d = Math.abs(this.st[i] - t); r = this.sr[i]; } return d < .3 ? r : this.rotta; }
@@ -431,6 +447,8 @@ export const decode5 = (s) => decode(s).map(([x, y]) => [x * 10, y * 10]);
 export class Stabile {
   constructor() { this.pronto = false; this.rotta = -1; this.fermo = false; this.via = this.lontano = this.quieto = 0; }
   /** I sensori dicono che il dispositivo è immobile: ci si ferma subito. */
+  /** Ci si sta muovendo di sicuro: il prossimo segnale conta tutto, senza aspettarne altri. */
+  riparti(acc) { if (!this.fermo) return; this.fermo = false; this.via = this.lontano = this.quieto = 0; this.varianza = Math.max(3, acc) ** 2 * 4; }
   ferma(acc) { this.velocita = 0; if (!this.pronto) return; this.peso = Math.max(this.peso ?? 0, 30 / Math.max(3, acc) ** 2); if (this.fermo) return; this.fermo = true; this.via = this.lontano = 0; }
   segnale(q, acc, v, d0, t, piedi) {
     acc = Math.max(3, acc); const dt = Math.max(.05, Math.min(30, t - this.tempo));

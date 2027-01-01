@@ -64,8 +64,9 @@ class Ricerca(val attivita: Attivita) : Planner.Ztl {
         return o.take(20) }
     /** Mette insieme due elenchi alternandoli, prima i luoghi che contengono tutte le parole scritte. */
     private fun intreccia(t: String, a: List<Luogo>, b: List<Luogo>): List<Luogo> { val o = (0 until maxOf(a.size, b.size)).flatMap { listOfNotNull(a.getOrNull(it), b.getOrNull(it)) }; val (si, no) = o.partition { it.tipo == "luogo" || Attivita.somiglia(t, it.nome + " " + it.dove) }; return si + no }
-    /** Suggerimenti mentre si scrive: subito i propri luoghi e quello che è sul telefono, poi la rete. Lo usano la ricerca e la simulazione. */
-    suspend fun suggerisci(testo: String, lat: Double, lon: Double, voci: List<Voce>, chiave: String, rete: () -> Boolean, lavora: (Boolean) -> Unit, mostra: (List<Luogo>) -> Unit) {
+    /** Suggerimenti mentre si scrive: subito i propri luoghi e quello che è sul telefono, poi la rete. Lo usano la ricerca e la simulazione.
+     *  TomTom ha un numero di ricerche al mese: si chiama quando la mano si ferma, non a ogni lettera. [intera]: testo già completo, detto a voce o confermato con Cerca. */
+    suspend fun suggerisci(testo: String, lat: Double, lon: Double, voci: List<Voce>, chiave: String, rete: () -> Boolean, lavora: (Boolean) -> Unit, intera: Boolean = false, mostra: (List<Luogo>) -> Unit) {
         val t = testo.trim(); val miei = miei(t, voci) + if (t.length < 2) emptyList() else iscritti(t, lat, lon); mostra(miei); if (t.length < 2) return
         delay(120); val casa = withContext(Dispatchers.IO) { offline(t, lat, lon) }; var att = withContext(Dispatchers.Default) { attivita.cerca(t, lat, lon) }; var tt = emptyList<Luogo>(); var osm = emptyList<Luogo>()
         fun dai() { val sue = if (tt.isEmpty() && osm.isEmpty()) casa else casa.take(4); mostra(unisci(miei, intreccia(t, tt, att), sue, osm)) }
@@ -74,8 +75,8 @@ class Ricerca(val attivita: Attivita) : Planner.Ztl {
         try { coroutineScope {
             launch { val nuove = try { attivita.porta(t, lat, lon, si) } catch (e: CancellationException) { throw e } catch (e: Exception) { false }
                 if (nuove) { att = withContext(Dispatchers.Default) { attivita.cerca(t, lat, lon) }; if (att.isNotEmpty()) dai() } }
-            if (si) { launch { osm = withContext(Dispatchers.IO) { try { online(t, lat, lon, chiave.isEmpty()) } catch (e: CancellationException) { throw e } catch (e: Exception) { emptyList() } }; if (osm.isNotEmpty()) dai() }
-                if (chiave.isNotEmpty()) launch { tt = withContext(Dispatchers.IO) { try { tomtom(t, lat, lon, chiave) } catch (e: CancellationException) { throw e } catch (e: Exception) { emptyList() } }; if (tt.isNotEmpty()) dai() } }
+            if (si) { launch { osm = withContext(Dispatchers.IO) { try { online(t, lat, lon, intera && chiave.isEmpty()) } catch (e: CancellationException) { throw e } catch (e: Exception) { emptyList() } }; if (osm.isNotEmpty()) dai() }
+                if (chiave.isNotEmpty()) launch { if (!intera) delay(350); tt = withContext(Dispatchers.IO) { try { tomtom(t, lat, lon, chiave) } catch (e: CancellationException) { throw e } catch (e: Exception) { emptyList() } }; if (tt.isNotEmpty()) dai() } }
         } } finally { lavora(false) }
     }
     /** Lento. Posizione esatta di un'attività di cui si conosce solo il centro della via o del paese; null se non si trova. */
@@ -91,7 +92,11 @@ class Ricerca(val attivita: Attivita) : Planner.Ztl {
     private fun tt(quale: String, testo: String, u: String, chiave: String): JSONArray = JSONObject(if (chiave == TomTomRouter.SITO) TomTomRouter.sito("/search/2/$quale/${testo.replace(Regex("[/?#]"), " ").take(100)}.json", u, null, 6000)
         else Http.get("https://api.tomtom.com/search/2/$quale/${URLEncoder.encode(testo, "UTF-8").replace("+", "%20")}.json?key=$chiave&$u", 5000)).getJSONArray("results")
     /** Lento. Negozi, vie, numeri civici e paesi da TomTom, che conosce molte attività assenti in OpenStreetMap. */
-    fun tomtom(t: String, lat: Double, lon: Double, chiave: String): List<Luogo> {
+    fun tomtom(t: String, lat: Double, lon: Double, chiave: String): List<Luogo> { val k = java.lang.String.format(java.util.Locale.ROOT, "%s|%.2f|%.2f", t.trim().lowercase(), lat, lon)
+        synchronized(trovati) { trovati[k] }?.let { return it }; return daTomtom(t, lat, lon, chiave).also { synchronized(trovati) { trovati[k] = it } } }
+    /** Le ultime ricerche riuscite: cancellando una lettera non si richiedono di nuovo. */
+    private val trovati = object : LinkedHashMap<String, List<Luogo>>(64, 0.75f, true) { override fun removeEldestEntry(e: MutableMap.MutableEntry<String, List<Luogo>>?) = size > 40 }
+    private fun daTomtom(t: String, lat: Double, lon: Double, chiave: String): List<Luogo> {
         val a = tt("search", t, java.lang.String.format(java.util.Locale.ROOT, "typeahead=true&countrySet=IT&language=it-IT&limit=8&lat=%.4f&lon=%.4f", lat, lon), chiave)
         return (0 until a.length()).mapNotNull { i -> val o = a.getJSONObject(i); val d = o.getJSONObject("address"); val poi = o.optJSONObject("poi")?.optString("name") ?: ""
             val via = listOf(d.optString("streetName"), d.optString("streetNumber")).filter { it.isNotEmpty() }.joinToString(" "); val comune = d.optString("municipality"); val prov = d.optString("countrySecondarySubdivision").takeIf { it != comune } ?: ""
@@ -99,7 +104,7 @@ class Ricerca(val attivita: Attivita) : Planner.Ztl {
             val p = ingresso(o)
             if (nome.isEmpty()) null else Luogo(nome, (if (poi.isNotEmpty()) listOf(via, comune) else listOf(if (nome == comune) "" else comune, prov)).filter { it.isNotEmpty() }.joinToString(", "), p.getDouble("lat"), p.getDouble("lon"), if (paese) "luogo" else if (poi.isNotEmpty()) "negozio" else "") }
     }
-    /** [riserva]: Nominatim non ammette ricerche a ogni lettera, quindi si usa solo se non c'è altro. */
+    /** [riserva]: Nominatim non ammette ricerche a ogni lettera, quindi si usa solo per un testo completo e se non c'è altro. */
     fun online(t: String, lat: Double, lon: Double, riserva: Boolean = true): List<Luogo> {
         val q = URLEncoder.encode(t, "UTF-8")
         try {

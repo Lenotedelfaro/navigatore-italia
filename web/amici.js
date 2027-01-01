@@ -16,6 +16,9 @@ export async function sito(azione, dati = {}) {
 }
 /** [scelte]: che cosa ha accettato la persona, oppure niente se vuole solo entrare. */
 export async function entra(gettone, scelte) { const r = await sito('entra', { gettone, ...(scelte ?? {}) }); tieni(r.chiave); stato.io = r.io; }
+/** L'accesso di prova, per chi controlla l'app: il sito risponde con persone inventate, da un archivio a parte. */
+export const diProva = () => chiave.startsWith('prova');
+export async function entraProva(utente, password) { const r = await sito('entra_prova', { utente, password }); tieni(r.chiave); stato.io = r.io; }
 export async function esci() { try { await sito('esci'); } catch { /* si esce comunque */ } tieni(''); stato.io = null; stato.amici = []; }
 const avuti = (l) => { const t = performance.now(); for (const a of l) if (a.viaggio) a.viaggio.avuto = t; };
 export async function aggiorna() { if (chiave) { const x = await sito('elenco', { presente: 1 }); avuti(x.amici); Object.assign(stato, x); } return stato; }

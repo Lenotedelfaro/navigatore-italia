@@ -84,7 +84,7 @@ class SessioneAuto : Session() {
         ascoltaScritture = Snapshot.registerGlobalWriteObserver { if (inCoda.compareAndSet(false, true)) filo.post { inCoda.set(false); Snapshot.sendApplyNotifications() } }
         lifecycle.addObserver(object : DefaultLifecycleObserver { override fun onDestroy(o: LifecycleOwner) = fine() })
         try { avvisi.setSurfaceCallback(schermo) } catch (e: Exception) { android.util.Log.w("navigatore", "auto: schermo", e) }
-        navi.setNavigationManagerCallback(object : NavigationManagerCallback { override fun onStopNavigation() { m.termina() }; override fun onAutoDriveEnabled() { daSolo = true; if (m.guida == null && m.percorsi.isNotEmpty()) m.parti(true) } })
+        navi.setNavigationManagerCallback(object : NavigationManagerCallback { override fun onStopNavigation() { m.termina() }; override fun onAutoDriveEnabled() { daSolo = true; android.util.Log.i("navigatore", "auto: guida simulata accesa"); if (m.guida == null && m.percorsi.isNotEmpty()) m.parti(true) } })
         m.assistente.orecchio.sorgente = MicrofonoAuto(carContext)::apri
         accendi(); segui(); leggi(i)
         if (BuildConfig.FLAVOR == "vettura") { prova(i); sentinella(); app.registerReceiver(object : android.content.BroadcastReceiver() { override fun onReceive(c: android.content.Context, i: Intent) { if (lifecycle.currentState != androidx.lifecycle.Lifecycle.State.DESTROYED) prova(i) } }, android.content.IntentFilter("it.navigatore.italia.PROVA"), android.content.Context.RECEIVER_EXPORTED) }
@@ -96,7 +96,7 @@ class SessioneAuto : Session() {
     override fun onNewIntent(i: Intent) = leggi(i)
     override fun onCarConfigurationChanged(c: Configuration) { notte = carContext.isDarkMode }
     /** Un indirizzo arrivato da un'altra app o dall'assistente dell'auto. */
-    private fun leggi(i: Intent) { val u: Uri = i.data?.takeIf { it.scheme == "geo" } ?: return; val (l, testo) = Luogo.daGeo(u); if (l != null) m.vaiA(l) else if (testo.isNotEmpty()) m.assistente.fai("portami a $testo", testo) }
+    private fun leggi(i: Intent) { val u: Uri = i.data?.takeIf { it.scheme == "geo" } ?: return; val (l, testo) = Luogo.daGeo(u); if (l != null) { if (m.guida != null) m.termina(); m.vaiA(l) } else if (testo.isNotEmpty()) m.assistente.fai("portami a $testo", testo) }
 
     private fun fine() {
         ambito.cancel(); ascoltaScritture?.dispose(); m.assistente.orecchio.sorgente = null; schermo.chiudi(); m.auto = false
@@ -200,7 +200,7 @@ private fun SessioneAuto.prova(i: Intent) { val o = m.memoria; val che = i.getSt
             for ((n, la, lo) in listOf(Triple("Modena", 44.6471, 10.9252), Triple("Imola", 44.3531, 11.7146), Triple("Ferrara", 44.8381, 11.6198))) o.salva(Luogo(n, "", la, lo), "recente") }
         "posti" -> apri(postiAuto(this, m.guida != null)); "vicini" -> apri(viciniAuto(che.substringAfter(':'), false)); "eco" -> apri(viciniAuto("benzinai", true)); "cerca" -> apri(CercaAuto(this, che.substringAfter(':', "").replace('_', ' ')))
         "opzioni" -> apri(opzioniAuto(this)); "viaggiare" -> apri(viaggiareAuto(this)); "aspetto" -> apri(aspettoAuto(this)); "punti" -> apri(puntiAuto(this)); "voce" -> apri(voceMusica(this)); "veicoli" -> apri(veicoliAuto(this)); "menu" -> apri(menuAuto(this)); "consumi" -> apri(ConsumiAuto(this)); "chiusa" -> m.chiediChiusa = true; "esempi" -> m.esempi = true
-        "firenze" -> m.vaiA(firenze); "fiera" -> m.vaiA(fiera); "autostrada" -> { if (m.guida != null) m.termina(); m.fissa(44.4075, 11.2575); piu(1500) { m.vaiA(firenze) } }; "parti" -> { m.parti(true); m.rapidita = che.substringAfter(':', "1").toInt() }; "scegli" -> m.scegli(1); "ferma" -> m.chiediFine(); "termina" -> m.termina(); "velox" -> { m.provaVelox(); m.rapidita = 5 }
+        "firenze" -> m.vaiA(firenze); "fiera" -> m.vaiA(fiera); "geo" -> onNewIntent(Intent("androidx.car.app.action.NAVIGATE", Uri.parse("geo:" + che.substringAfter(':')))); "autostrada" -> { if (m.guida != null) m.termina(); m.fissa(44.4075, 11.2575); piu(1500) { m.vaiA(firenze) } }; "parti" -> { m.parti(true); m.rapidita = che.substringAfter(':', "1").toInt() }; "scegli" -> m.scegli(1); "ferma" -> m.chiediFine(); "termina" -> m.termina(); "velox" -> { m.provaVelox(); m.rapidita = 5 }
         "proposta" -> m.provaProposta(); "altre" -> m.inViaggio(); "sosta" -> { m.rapidita = 1; m.fermatiA(Luogo("Bar di prova", "Bologna", 44.503, 11.352)) }; "torna" -> torna(); "punto" -> m.punti.scelto = Punti.Punto("bar", 44.4950, 11.3400, "Bar di prova"); "pieno" -> m.parco.provaDomanda(Benzinaio("Distributore di prova", 44.49, 11.34, doubleArrayOf(1.799, 1.699, .749, 0.0), 0, 0, false)); "di" -> m.assistente.fai(che.substringAfter(':').replace('_', ' ')); "griglia" -> m.assistente.senzaPermesso(); "indietro" -> carContext.onBackPressedDispatcher.onBackPressed() } }
 
 /** Lo schermo dell'auto: Android Auto dà una superficie vuota, e qui ci va la stessa mappa del telefono con sopra velocità e limite. */

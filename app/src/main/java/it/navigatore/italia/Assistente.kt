@@ -125,7 +125,7 @@ class Assistente(private val app: Application, private val m: Motore) {
         if (m.guida != null || Attivita.somiglia(c.a, l[0].nome + " " + l[0].dove)) { verso(l[0], c.evita); return }; m.cercaTesto = c.a; rispondi("Ho trovato questi: tocca quello giusto")
     }
     /** I luoghi che corrispondono a quello che si è detto, con le stesse regole della ricerca scritta. */
-    suspend fun detti(t: String): List<Luogo> { var l = emptyList<Luogo>(); val p = m.posizione; try { withTimeoutOrNull(9000) { m.ricerca.suggerisci(t, p?.lat ?: 42.3, p?.lon ?: 12.5, m.memoria.luoghi, m.memoria.tomtom, { m.controllaRete(); m.online }, {}) { l = it } } } catch (e: CancellationException) { throw e } catch (e: Exception) { /* si usa quello che è arrivato */ }; return l }
+    suspend fun detti(t: String): List<Luogo> { var l = emptyList<Luogo>(); val p = m.posizione; try { withTimeoutOrNull(9000) { m.ricerca.suggerisci(t, p?.lat ?: 42.3, p?.lon ?: 12.5, m.memoria.luoghi, m.memoria.tomtom, { m.controllaRete(); m.online }, {}, true) { l = it } } } catch (e: CancellationException) { throw e } catch (e: Exception) { /* si usa quello che è arrivato */ }; return l }
     private suspend fun percorso(): Boolean { delay(300); var n = 0; while (n++ < 240 && m.percorsi.isEmpty() && m.errore.isEmpty() && m.meta != null) delay(250); return m.percorsi.isNotEmpty() }
     /** Destinazione detta a voce: a guida attiva si chiede conferma e si riparte, altrimenti si mostra e si aspetta "parti". */
     private suspend fun verso(l: Luogo, evita: String) {
