@@ -1,0 +1,17 @@
+{
+ "codice": 64,
+ "nome": "2.10",
+ "contenuti": 0,
+ "data": "2027-01-01",
+ "novita": "Viaggi, chilometri e statistiche nel tuo Google Drive, se lo scegli; nel profilo il conto di quello che è salvato; un solo file con tutti i tuoi dati, manutenzioni comprese. Se arrivi dalla 2.3 trovi anche spese del veicolo, costi prima di partire, più itinerari, punti sulla mappa, curve strette e assistente a voce.",
+ "file": {
+  "app-arm64-v8a.apk": {
+   "sha256": "a55d357b49195eddedf219491ff71eccdbec69e71810e0fcbfe2a8ae335745f3",
+   "byte": 42048313
+  },
+  "app-armeabi-v7a.apk": {
+   "sha256": "909b793a26ddd60589011d3a0869b25dffab8f2f755af9a4f5d15f2509c2f98e",
+   "byte": 37071683
+  }
+ }
+}
