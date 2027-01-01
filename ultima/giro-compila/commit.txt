@@ -1,1 +1,1 @@
-1e2592c Aggiornamento dal sito: se il file scaricato si rovina per uno spegnimento improvviso l'app lo scarta e lo riscarica
+5926882 «Cerca aggiornamenti» risponde subito anche mentre i controlli d'apertura lavorano
