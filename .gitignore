@@ -12,3 +12,10 @@ server/dati/
 /finto/
 motore-web/lavoro/
 motore-web/target/
+/consegna/
+PartiOra-chiavi/
+*.p12
+*.aab
+firma-app-privata.txt
+password-chiave.txt
+dati-sito.txt

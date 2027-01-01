@@ -18,7 +18,7 @@ android {
     }
     signingConfigs {
         if (chiavi != null) create("mia") {
-            storeFile = file(chiavi); storePassword = System.getenv("FIRMA_PASSWORD"); keyAlias = "navigatore"; keyPassword = System.getenv("FIRMA_PASSWORD")
+            storeFile = file(chiavi); storePassword = System.getenv("FIRMA_PASSWORD"); keyAlias = System.getenv("FIRMA_ALIAS") ?: "navigatore"; keyPassword = System.getenv("FIRMA_PASSWORD")
         }
     }
     buildTypes {

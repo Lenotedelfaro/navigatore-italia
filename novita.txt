@@ -1,0 +1,1 @@
+Con l'auto ferma e senza percorso la mappa non gira più quando muovi il telefono, e al chiuso l'auto non parte più da sola.

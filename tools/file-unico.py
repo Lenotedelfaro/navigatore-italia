@@ -1,4 +1,4 @@
-"""Riunisce la versione HTML in un solo file che si apre con un doppio clic."""
+"""Riunisce la versione HTML in un solo file che si apre con un doppio clic. Uso: python3 -X utf8 tools/file-unico.py PERCORSO_DI_ESBUILD partiora.html"""
 import base64, gzip, hashlib, json, pathlib, re, subprocess, sys
 R = pathlib.Path(__file__).parent.parent; W = R / 'web'; A = R / 'app/src/main/assets'
 esb = sys.argv[1]; out = pathlib.Path(sys.argv[2])
@@ -9,7 +9,7 @@ def leggero(f, nome): # la copia alleggerita da tools/leggeri.py, se è stata fa
     if nome not in segni: return f.read_bytes()
     if hashlib.sha256(f.read_bytes()).hexdigest() != segni[nome]: sys.exit(f'{nome} è cambiato: rifai le copie leggere con python3 tools/leggeri.py')
     return (L / nome).read_bytes()
-dati = {str(f.relative_to(A)): b64(gzip.compress(leggero(f, str(f.relative_to(A))), 9)) for d in ('stili', 'glyphs', 'sprite', 'modelli', 'comuni', 'brouter') for f in sorted((A / d).rglob('*')) if f.is_file()}
+dati = {f.relative_to(A).as_posix(): b64(gzip.compress(leggero(f, f.relative_to(A).as_posix()), 9)) for d in ('stili', 'glyphs', 'sprite', 'modelli', 'comuni', 'brouter') for f in sorted((A / d).rglob('*')) if f.is_file()}
 dati['motore/motore.js'] = b64(gzip.compress((W / 'motore/motore.js').read_bytes(), 9))
 lavoratore = subprocess.run([esb, str(W / 'lavoratore.js'), '--format=esm', '--minify', '--charset=utf8'], capture_output=True, text=True, check=True).stdout
 css = (W / 'stile.css').read_text()
@@ -28,4 +28,4 @@ const b=Uint8Array.from(atob(D[k]),c=>c.charCodeAt(0));const s=new Blob([b]).str
 i = h.index('<script src="lib/maplibre-gl.js">'); j = h.index('</body>')
 h = h[:i] + '<script type="application/json" id="dati">' + json.dumps(dati) + '</script>\n<script>' + interni + '</script>\n<script>' + sicuro((W / 'lib/maplibre-gl.js').read_text()) + '</script>\n<script>' + sicuro((W / 'lib/pmtiles.js').read_text()) + '</script>\n<script type="module">' + sicuro(js) + '</script>\n' + h[j:]
 assert h.count('name="peso" content="00000000"') == 1; h = h.replace('name="peso" content="00000000"', f'name="peso" content="{len(h.encode()):08d}"') # chi la scarica sa subito quanto è grande
-out.write_text(h); print(out, round(out.stat().st_size / 1e6, 1), 'MB')
+out.write_bytes(h.encode()); print(out, round(out.stat().st_size / 1e6, 1), 'MB')
