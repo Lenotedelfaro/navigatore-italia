@@ -20,11 +20,8 @@ ESBUILD = '0.28.2', {
     'darwin-arm64': 'n4KqkOQrraxHJcgjM1RvwbigfQKIKJVpM7xp+KsxiyUSrRdIXnt73VhrPAx0fV44hgfmIVKjxMN9J1t5jySVkw==',
     'darwin-x64': 'uq6suIWYP37qzGddBKPw5QEQPi6HiLGsO7UmkpfyaYNQ3D+rN6w6WfwH+nuqcGXWvawGwxOEroO4YGnFh95azw==',
     'linux-x64': '4xTZr1FUmSoQW4XIWmit3tzQrUTZM+N3P0XV8xROKYF50XfI7xeO90+1bZvNwxIufQ9hDQVRJH5YhgPVF8A/HQ=='}
-SDK = {'win': ('commandlinetools-win-17093898_latest.zip', '967ec3b35648fec8bb5720e2745b04073767a1ce'),
-       'mac-arm': ('commandlinetools-mac_arm64-17093898_latest.zip', '5b48dd166df0f8c1fd468a2420f1b763df069a9c'),
-       'mac-x64': ('commandlinetools-mac_x86_64-17093898_latest.zip', 'cb496b3939f2e07eb999cf766d5201641c485d2f'),
-       'linux': ('commandlinetools-linux-17093898_latest.zip', '004febf4fc1c08a429c3a8bb9811ce5b48c69652')}
-PEZZI_SDK = ['platforms;android-36', 'build-tools;36.0.0', 'build-tools;35.0.0', 'platform-tools']
+# l'impronta della licenza di Google per gli strumenti Android: Gradle li scarica da solo quando la trova scritta accanto
+LICENZA = '24333f8a63b6825ea9c5514f83c2829b004d1fee'
 
 
 def fai(cmd, **o):
@@ -78,28 +75,15 @@ def java():
     basta('Java è stato scaricato ma non parte.')
 
 
-def sdk(casa_java):
-    solite = [os.environ.get('ANDROID_HOME'), os.environ.get('ANDROID_SDK_ROOT'), pathlib.Path(os.environ.get('LOCALAPPDATA', CASA)) / 'Android/Sdk' if WIN else CASA / 'Library/Android/sdk' if MAC else CASA / 'Android/Sdk', STRUMENTI / 'android']
-    manca = lambda s: [p for p in PEZZI_SDK if not (s / p.replace(';', '/')).is_dir()]
-    for c in solite:
-        if c and not manca(pathlib.Path(c)): return pathlib.Path(c)
-    s = next((pathlib.Path(c) for c in solite if c and (pathlib.Path(c) / 'platforms').is_dir()), STRUMENTI / 'android')
-    attrezzi = STRUMENTI / 'attrezzi/cmdline-tools'; gestore = attrezzi / 'bin' / ('sdkmanager.bat' if WIN else 'sdkmanager')
-    if not gestore.exists():
-        nome, sha = SDK['win' if WIN else 'mac-arm' if MAC and ARM else 'mac-x64' if MAC else 'linux']; f = STRUMENTI / 'attrezzi.zip'
-        scarica('https://dl.google.com/android/repository/' + nome, f, ('sha1', bytes.fromhex(sha)))
-        shutil.rmtree(attrezzi, ignore_errors=True)
-        if WIN:
-            with zipfile.ZipFile(f) as z: z.extractall(attrezzi.parent)
-        else: attrezzi.parent.mkdir(parents=True, exist_ok=True); fai(['unzip', '-q', '-o', str(f), '-d', str(attrezzi.parent)], check=True)
-        f.unlink()
+def sdk():
+    """La cartella degli strumenti Android: quella di Android Studio se c'è, altrimenti una nostra che Gradle riempie compilando."""
+    solite = [os.environ.get('ANDROID_HOME'), os.environ.get('ANDROID_SDK_ROOT'), pathlib.Path(os.environ.get('LOCALAPPDATA', CASA)) / 'Android/Sdk' if WIN else CASA / 'Library/Android/sdk' if MAC else CASA / 'Android/Sdk']
+    s = next((pathlib.Path(c) for c in solite if c and (pathlib.Path(c) / 'platforms').is_dir()), STRUMENTI / 'android'); f = s / 'licenses/android-sdk-license'
+    if f.exists() and LICENZA in f.read_text(): return s
     di('   Gli strumenti Android sono di Google, che chiede di accettare le sue condizioni:\n   https://developer.android.com/studio/terms')
     if chiedi('   Se le accetti scrivi SI e premi Invio: ').lower() not in ('si', 'sì'): basta('senza accettare le condizioni di Google non posso scaricare gli strumenti Android.')
-    s.mkdir(parents=True, exist_ok=True); amb = dict(os.environ, JAVA_HOME=str(casa_java)); base = [str(gestore), f'--sdk_root={s}']
-    fai([*base, '--licenses'], input='y\n' * 30, text=True, env=amb, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    di('   scarico gli strumenti Android (circa 300 MB)')
-    fai([*base, *manca(s)], input='y\n' * 30, text=True, env=amb, stdout=subprocess.DEVNULL)
-    if manca(s): basta('gli strumenti Android non si sono scaricati: ' + ', '.join(manca(s)))
+    f.parent.mkdir(parents=True, exist_ok=True)
+    with open(f, 'a') as x: x.write('\n' + LICENZA)
     return s
 
 
@@ -178,7 +162,7 @@ def gradle(compito, amb, registro):
 
 def firma_di(casa_java, s, apk):
     j = casa_java / 'bin' / ('java.exe' if WIN else 'java')
-    r = fai([str(j), '-jar', str(s / 'build-tools/36.0.0/lib/apksigner.jar'), 'verify', '--print-certs', str(apk)], capture_output=True, text=True)
+    r = fai([str(j), '-jar', str(max((s / 'build-tools').glob('*/lib/apksigner.jar'))), 'verify', '--print-certs', str(apk)], capture_output=True, text=True)
     m = re.search(r'certificate SHA-256 digest: (\w+)', r.stdout); return m[1] if m and r.returncode == 0 else ''
 
 
@@ -192,7 +176,7 @@ def main():
     if shutil.disk_usage(CASA).free < 6e9: basta('servono almeno 6 GB liberi sul disco.')
     STRUMENTI.mkdir(parents=True, exist_ok=True)
 
-    passo('1 di 5: strumenti'); j = java(); s = sdk(j); e = esbuild(); py = python_con_crypto(); di('   pronti')
+    passo('1 di 5: strumenti'); j = java(); s = sdk(); e = esbuild(); py = python_con_crypto(); di('   pronti')
     tmp = STRUMENTI / 'lavoro'; shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir(mode=0o700)
     try:
         passo('2 di 5: chiavi'); k = {} if o.prova else leggi_chiavi(py, tmp)
