@@ -1,0 +1,4 @@
+total 78788
+drwxrws--- 2 shell ext_data_rw     4096 2027-01-01 08:48 .
+drwxrws--- 3 shell ext_data_rw     4096 2027-01-01 08:48 ..
+-rw-r--r-- 1 shell ext_data_rw 80658261 2027-01-01 08:46 E10_N40.rd5
