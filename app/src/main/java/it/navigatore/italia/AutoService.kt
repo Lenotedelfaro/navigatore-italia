@@ -86,12 +86,14 @@ class SessioneAuto : Session() {
         try { avvisi.setSurfaceCallback(schermo) } catch (e: Exception) { android.util.Log.w("navigatore", "auto: schermo", e) }
         navi.setNavigationManagerCallback(object : NavigationManagerCallback { override fun onStopNavigation() { m.termina() }; override fun onAutoDriveEnabled() { daSolo = true; if (m.guida == null && m.percorsi.isNotEmpty()) m.parti(true) } })
         m.assistente.orecchio.sorgente = MicrofonoAuto(carContext)::apri
-        accendi(); segui(); leggi(i); if (BuildConfig.FLAVOR == "vettura") prova(i); android.util.Log.i("navigatore", "auto: collegata, livello $livello, ${carContext.hostInfo?.packageName}")
+        accendi(); segui(); leggi(i)
+        if (BuildConfig.FLAVOR == "vettura") { prova(i); app.registerReceiver(object : android.content.BroadcastReceiver() { override fun onReceive(c: android.content.Context, i: Intent) { if (lifecycle.currentState != androidx.lifecycle.Lifecycle.State.DESTROYED) prova(i) } }, android.content.IntentFilter("it.navigatore.italia.PROVA"), android.content.Context.RECEIVER_EXPORTED) }
+        android.util.Log.i("navigatore", "auto: collegata, livello $livello, ${carContext.hostInfo?.packageName}")
         return if (m.permesso()) CasaAuto(this) else PermessoAuto(this)
     }
     /** Quello che sul telefono si fa aprendo l'app. */
     internal fun accendi() { m.controllaRete(); m.zone.aggiorna(); m.manutenzione(); if (m.permesso() && BuildConfig.FLAVOR != "vettura" /* il simulatore dell'auto sta in California */) m.ascolta() }
-    override fun onNewIntent(i: Intent) { leggi(i); if (BuildConfig.FLAVOR == "vettura") prova(i) }
+    override fun onNewIntent(i: Intent) = leggi(i)
     override fun onCarConfigurationChanged(c: Configuration) { notte = carContext.isDarkMode }
     /** Un indirizzo arrivato da un'altra app o dall'assistente dell'auto. */
     private fun leggi(i: Intent) { val u: Uri = i.data?.takeIf { it.scheme == "geo" } ?: return; val (l, testo) = Luogo.daGeo(u); if (l != null) m.vaiA(l) else if (testo.isNotEmpty()) m.assistente.fai("portami a $testo", testo) }
@@ -189,7 +191,7 @@ private fun SessioneAuto.prova(i: Intent) { val o = m.memoria; val che = i.getSt
     when (che.substringBefore(':')) {
         "inizio" -> if (m.guida == null && m.meta == null) { o.batteria = "mai"; o.stile = che.substringAfter(':', "giorno"); m.parco.esempio(false); m.fissa(44.4938, 11.3387); o.salva(Luogo("Via Emilia Levante 10", "Bologna", 44.4850, 11.3800), "casa"); o.salva(Luogo("Zona industriale Roveri", "Bologna", 44.4960, 11.4060), "lavoro"); for ((k, x) in listOf("Palestra" to 44.501, "Nonna" to 44.478, "Meccanico" to 44.512).withIndex()) o.salva(Luogo(x.first, "Bologna", x.second, 11.33 + k * .01), "preferito")
             for ((n, la, lo) in listOf(Triple("Modena", 44.6471, 10.9252), Triple("Imola", 44.3531, 11.7146), Triple("Ferrara", 44.8381, 11.6198))) o.salva(Luogo(n, "", la, lo), "recente") }
-        "posti" -> apri(postiAuto(this, m.guida != null)); "vicini" -> apri(viciniAuto(che.substringAfter(':'), false)); "eco" -> apri(viciniAuto("benzinai", true)); "cerca" -> apri(CercaAuto(this, che.substringAfter(':', "")))
+        "posti" -> apri(postiAuto(this, m.guida != null)); "vicini" -> apri(viciniAuto(che.substringAfter(':'), false)); "eco" -> apri(viciniAuto("benzinai", true)); "cerca" -> apri(CercaAuto(this, che.substringAfter(':', "").replace('_', ' ')))
         "opzioni" -> apri(opzioniAuto(this)); "viaggiare" -> apri(viaggiareAuto(this)); "aspetto" -> apri(aspettoAuto(this)); "punti" -> apri(puntiAuto(this)); "voce" -> apri(voceMusica(this)); "veicoli" -> apri(veicoliAuto(this)); "menu" -> apri(menuAuto(this)); "consumi" -> apri(ConsumiAuto(this)); "chiusa" -> m.chiediChiusa = true; "esempi" -> m.esempi = true
         "firenze" -> m.vaiA(firenze); "fiera" -> m.vaiA(fiera); "autostrada" -> { if (m.guida != null) m.termina(); m.fissa(44.4075, 11.2575); piu(1500) { m.vaiA(firenze) } }; "parti" -> { m.parti(true); m.rapidita = che.substringAfter(':', "1").toInt() }; "scegli" -> m.scegli(1); "ferma" -> m.chiediFine(); "termina" -> m.termina(); "velox" -> m.provaVelox()
         "proposta" -> m.provaProposta(); "altre" -> m.inViaggio(); "sosta" -> m.fermatiA(Luogo("Bar di prova", "Bologna", 44.503, 11.352)); "torna" -> torna(); "punto" -> m.punti.scelto = Punti.Punto("bar", 44.4950, 11.3400, "Bar di prova"); "pieno" -> m.parco.provaDomanda(Benzinaio("Distributore di prova", 44.49, 11.34, doubleArrayOf(1.799, 1.699, .749, 0.0), 0, 0, false)); "di" -> m.assistente.fai(che.substringAfter(':').replace('_', ' ')); "griglia" -> m.assistente.senzaPermesso(); "indietro" -> carContext.onBackPressedDispatcher.onBackPressed() } }
