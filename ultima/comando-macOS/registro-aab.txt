@@ -56,5 +56,5 @@ w: file:///Users/runner/codice/app/src/main/java/it/navigatore/italia/SchermateI
 > Task :app:createPlayReleaseBundleListingFileRedirect
 > Task :app:bundlePlayRelease
 
-BUILD SUCCESSFUL in 2m 56s
+BUILD SUCCESSFUL in 1m 4s
 52 actionable tasks: 40 executed, 8 from cache, 4 up-to-date

@@ -47,8 +47,8 @@ w: file:///Users/runner/codice/app/src/main/java/it/navigatore/italia/SchermateI
 > Task :app:reportSitoReleaseComposeMappingErrors
 > Task :app:minifySitoReleaseWithR8
 > Task :app:mergeSitoReleaseComposeMapping
-> Task :app:compileSitoReleaseArtProfile
 > Task :app:convertShrunkResourcesToBinarySitoRelease
+> Task :app:compileSitoReleaseArtProfile
 > Task :app:optimizeSitoReleaseResources
 > Task :app:packageSitoRelease
 > Task :app:createSitoReleaseApkListingFileRedirect
@@ -56,5 +56,5 @@ w: file:///Users/runner/codice/app/src/main/java/it/navigatore/italia/SchermateI
 
 [Incubating] Problems report is available at: file:///Users/runner/codice/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 5m 32s
+BUILD SUCCESSFUL in 2m 56s
 52 actionable tasks: 52 executed
