@@ -1,0 +1,17 @@
+{
+ "codice": 65,
+ "nome": "2.11",
+ "contenuti": 0,
+ "data": "2027-01-01",
+ "novita": "Da fermo, senza un percorso, l'auto e la mappa restano immobili. Aprendo l'app la mappa parte subito da dove sei. La ricerca aspetta che tu abbia finito di scrivere. Su Android Auto si può chiedere una destinazione anche mentre si guida.",
+ "file": {
+  "app-arm64-v8a.apk": {
+   "sha256": "8d646048a7e6d13b4e7dbc2380761842b3bbae9a1cde147fb1dfbb2a4aeb38b4",
+   "byte": 42048313
+  },
+  "app-armeabi-v7a.apk": {
+   "sha256": "2ce88f0c7f9d665c8d1bd1c36aa8ef5f13799ff0fb6a4c07b8f5bdb5f017cf7b",
+   "byte": 37071683
+  }
+ }
+}
