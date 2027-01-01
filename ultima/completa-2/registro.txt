@@ -1,0 +1,20 @@
+12-31 23:51:05.722   546  2191 W ActivityManager: Invalid packageName: it.navigatore.italia
+12-31 23:51:05.831   546  2451 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 result code=-92
+12-31 23:51:31.623   546   569 W ActivityManager: Invalid packageName: it.navigatore.italia
+12-31 23:51:31.682   546  1892 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 result code=-92
+12-31 23:52:17.222   546  1890 W ActivityManager: Invalid packageName: it.navigatore.italia
+12-31 23:52:17.246   546  1890 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 result code=-92
+12-31 23:52:32.735   546  2198 W ActivityManager: Invalid packageName: it.navigatore.italia
+12-31 23:52:32.756   546  2198 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 result code=-92
+12-31 23:53:06.129   546  1189 W ActivityManager: Invalid packageName: it.navigatore.italia
+12-31 23:53:06.150   546  1189 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 result code=-92
+12-31 23:53:51.485   546  1189 W ActivityManager: Invalid packageName: it.navigatore.italia
+12-31 23:53:51.506   546  1189 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 result code=-92
+12-31 23:54:49.808   546   996 W ActivityManager: Invalid packageName: it.navigatore.italia
+12-31 23:54:49.829   546   996 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 result code=-92
+12-31 23:58:58.413   546  1521 W ActivityManager: Invalid packageName: it.navigatore.italia
+12-31 23:58:58.433   546  1521 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 result code=-92
+12-31 23:59:28.669   546   626 W ActivityManager: Invalid packageName: it.navigatore.italia
+12-31 23:59:28.688   546   626 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 result code=-92
+12-31 23:59:42.893   546   626 W ActivityManager: Invalid packageName: it.navigatore.italia
+12-31 23:59:42.913   546   626 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=it.navigatore.italia/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 result code=-92
