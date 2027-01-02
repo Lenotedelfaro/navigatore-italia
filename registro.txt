@@ -1,0 +1,8 @@
+24019 impianti: 75 fuori provincia, 184 con un punto generico, tolti
+23760 impianti, 21172 con prezzi recenti, 438 in autostrada, dati del 2027-01-01
+prezzi.json: 910 KB, compresso 237 KB
+  https://data.comune.fi.it/datastore/download.php?id=6414&type=1: URLError <urlopen error timed out>
+  https://data.comune.fi.it/datastore/download.php?id=6414&type=1: URLError <urlopen error timed out>
+  https://data.comune.fi.it/datastore/download.php?id=6414&type=1: URLError <urlopen error timed out>
+  Firenze: BadZipFile File is not a zip file
+turni.json: 0 KB, compresso 0 KB
